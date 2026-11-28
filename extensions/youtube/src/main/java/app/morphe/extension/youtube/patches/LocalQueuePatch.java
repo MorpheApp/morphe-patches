@@ -467,7 +467,7 @@ public final class LocalQueuePatch {
     }
 
     @Nullable
-    private static JSONObject fetchOEmbed(String videoId) throws IOException, JSONException {
+    public static JSONObject fetchOEmbed(String videoId) throws IOException, JSONException {
         //noinspection CharsetObjectCanBeUsed
         String watchUrl = URLEncoder.encode("https://www.youtube.com/watch?v=" + videoId, "UTF-8");
         HttpURLConnection connection = Requester.openConnection(
