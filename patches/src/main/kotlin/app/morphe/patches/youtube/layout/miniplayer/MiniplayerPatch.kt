@@ -22,6 +22,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -35,6 +36,8 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
+import app.morphe.patches.youtube.interaction.nativeplaylistqueue.QueuePlayerCloseFlingLegacyFingerprint
+import app.morphe.patches.youtube.interaction.nativeplaylistqueue.QueuePlayerControllerFlingFingerprint
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -184,7 +187,8 @@ val miniplayerPatch = patch(
             )
         }
 
-        fun Method.findReturnIndicesReversed() = findInstructionIndicesReversedOrThrow(Opcode.RETURN)
+        fun Method.findReturnIndicesReversed(opcode: Opcode = Opcode.RETURN) =
+            findInstructionIndicesReversedOrThrow(opcode)
 
         /**
          * Adds an override to force legacy tablet miniplayer to be used or not used.
@@ -525,6 +529,41 @@ val miniplayerPatch = patch(
                 "invoke-virtual { p0, v$rectRegister }, " +
                     "$controllerType->patch_adjustSideSnap(Landroid/graphics/Rect;)V"
             )
+
+            if (is_21_44_or_greater) {
+                QueuePlayerControllerFlingFingerprint.matchSingle().method.apply {
+                    findReturnIndicesReversed(Opcode.RETURN_VOID).forEach { index ->
+                        addInstructionsAtControlFlowLabel(
+                            index,
+                            "invoke-static {}, $EXTENSION_CLASS->clearSideSnapFlingVelocity()V"
+                        )
+                    }
+
+                    addInstruction(
+                        0,
+                        "invoke-static/range { p2 .. p3 }, " +
+                            "$EXTENSION_CLASS->setSideSnapFlingVelocity(FF)V"
+                    )
+                }
+                QueuePlayerControllerFlingFingerprint.clearMatch()
+            } else if (is_21_30_or_greater) {
+                // 21.30-21.43 handle the fling in GestureDetector.OnFlingListener.
+                QueuePlayerCloseFlingLegacyFingerprint.matchSingle().method.apply {
+                    findReturnIndicesReversed(Opcode.RETURN).forEach { index ->
+                        addInstructionsAtControlFlowLabel(
+                            index,
+                            "invoke-static {}, $EXTENSION_CLASS->clearSideSnapFlingVelocity()V"
+                        )
+                    }
+
+                    addInstruction(
+                        0,
+                        "invoke-static/range { p3 .. p4 }, " +
+                            "$EXTENSION_CLASS->setSideSnapFlingVelocity(FF)V"
+                    )
+                }
+                QueuePlayerCloseFlingLegacyFingerprint.clearMatch()
+            }
         }
         // endregion
 

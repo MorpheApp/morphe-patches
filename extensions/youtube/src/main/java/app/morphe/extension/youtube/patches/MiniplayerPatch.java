@@ -104,9 +104,15 @@ public final class MiniplayerPatch {
         }
     }
 
+    /**
+     * How far ahead (in seconds) to project a fling velocity when choosing the snap target.
+     */
+    private static final float SIDE_SNAP_PROJECTION_SECONDS = 0.20f;
     private static final int MINIPLAYER_SIZE;
     private static boolean offScreenMiniplayerButtonPressed = false;
     private static int miniplayerOffscreenState = 0;
+    private static float sideSnapVelocityX;
+    private static float sideSnapVelocityY;
 
     static {
         // YT appears to use the device screen dip width, plus an unknown fixed horizontal padding size.
@@ -199,6 +205,16 @@ public final class MiniplayerPatch {
         return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
     }
 
+    public static void setSideSnapFlingVelocity(float vx, float vy) {
+        sideSnapVelocityX = vx;
+        sideSnapVelocityY = vy;
+    }
+
+    public static void clearSideSnapFlingVelocity() {
+        sideSnapVelocityX = 0f;
+        sideSnapVelocityY = 0f;
+    }
+
     /**
      * Keeps the dropped vertical position and snaps only to the left or right edge.
      * Called with the fresh corner rect that the stock snap animation is about to use.
@@ -211,9 +227,14 @@ public final class MiniplayerPatch {
             Rect bottomLeft,
             Rect bottomRight
     ) {
+        final float vx = sideSnapVelocityX;
+        final float vy = sideSnapVelocityY;
+        clearSideSnapFlingVelocity();
+
         Logger.printDebug(() -> "SideSnap: enabled=" + Settings.MINIPLAYER_SNAP_TO_SIDES.get()
                 + " type=" + Settings.MINIPLAYER_TYPE.get()
                 + " dragDisabled=" + Settings.MINIPLAYER_DISABLE_DRAG_AND_DROP.get()
+                + " vx=" + vx + " vy=" + vy
                 + " current=" + current + " target=" + target
                 + " corners=" + topLeft + "," + topRight + "," + bottomLeft + "," + bottomRight);
 
@@ -245,21 +266,24 @@ public final class MiniplayerPatch {
             return;
         }
 
+        int dx = Math.round(vx * SIDE_SNAP_PROJECTION_SECONDS);
+        int dy = Math.round(vy * SIDE_SNAP_PROJECTION_SECONDS);
+
         // The midpoint between the two side positions, not necessarily the physical
         // screen center when insets are asymmetric.
         int sideCenter = (topLeft.right + topRight.left) / 2;
-        boolean leftSide = current.centerX() < sideCenter;
+        boolean leftSide = (current.centerX() + dx) < sideCenter;
 
-        Rect top = leftSide ? topLeft : topRight;
+        Rect anchor = leftSide ? topLeft : topRight;
         Rect bottom = leftSide ? bottomLeft : bottomRight;
 
-        int minTop = Math.min(top.top, bottom.top);
-        int maxTop = Math.max(top.top, bottom.top);
-        int y = Math.max(minTop, Math.min(current.top, maxTop));
+        int minTop = Math.min(anchor.top, bottom.top);
+        int maxTop = Math.max(anchor.top, bottom.top);
+        int targetTop = Math.max(minTop, Math.min(current.top + dy, maxTop));
 
-        target.set(top);
-        target.top = y;
-        target.bottom = y + top.height();
+        target.set(anchor);
+        target.top = targetTop;
+        target.bottom = targetTop + anchor.height();
     }
 
     public static final class MiniplayerDragAndDropAvailability implements Setting.Availability {

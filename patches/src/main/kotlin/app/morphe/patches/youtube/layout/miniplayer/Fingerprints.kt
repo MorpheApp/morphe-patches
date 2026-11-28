@@ -274,12 +274,13 @@ internal object MiniplayerOffscreenHandlerFingerprint : Fingerprint(
 )
 
 /**
- * 21.44-21.46 style:
+ * 21.30-21.46 style:
  * Y(qza) { m.set(w(qza)); animator.isRunning(); animator.start(); }
  *
  * The locations keep this from matching other methods that also call w(),
  * such as the animation setup method that calls w(), set(), isRunning(), and start()
- * with many instructions in between.
+ * with many instructions in between. The corner method call is not constrained to
+ * `this` because 21.30 stores the receiver in a local register before calling it.
  */
 internal object MiniplayerSideSnapLegacyFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -288,7 +289,6 @@ internal object MiniplayerSideSnapLegacyFingerprint : Fingerprint(
     filters = listOf(
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
             parameters = listOf("L"),
             returnType = "Landroid/graphics/Rect;"
         ),
@@ -324,13 +324,11 @@ internal object MiniplayerSideSnapFingerprint : Fingerprint(
     filters = listOf(
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
             parameters = listOf("L"),
             returnType = "Landroid/graphics/Rect;"
         ),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
             parameters = listOf("Landroid/graphics/Rect;", "Z", "Z"),
             returnType = "V",
             location = MatchAfterWithin(6)
