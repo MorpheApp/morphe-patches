@@ -22,11 +22,15 @@ import android.widget.RelativeLayout;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.CodedInputStream;
+import com.google.protobuf.WireFormat;
+
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -47,6 +51,7 @@ import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.SearchDialog;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
@@ -105,6 +110,7 @@ public final class CommentsSearchFilter extends Filter {
     private static volatile String searchVideoId = "";
 
     private static final String COMMENT_THREAD_PATH = "comment_thread.eml";
+    private static final String TEMPLATE_END = ".eml";
 
     /**
      * Shortest text of a buffer that is taken as an id, such as the id of a comment
@@ -168,6 +174,33 @@ public final class CommentsSearchFilter extends Filter {
             this.hidden = hidden;
         }
     }
+
+    /**
+     * Type of the entity of a comment, the field number of its payload in the mutation of the entity.
+     * The entity has the text, the author and the date of the comment.
+     */
+    private static final int COMMENT_ENTITY_TYPE = 40;
+
+    private static final int MAX_ENTITIES = 500;
+
+    private static final class Entity {
+        final int type;
+        final byte[] payload;
+
+        Entity(int type, byte[] payload) {
+            this.type = type;
+            this.payload = payload;
+        }
+    }
+
+    /**
+     * Entities sent while searching, by the start of their key that is an id (see {@link #findIds(byte[], int)}).
+     * The element of a comment has no text of the comment, but the keys of the entities that have the texts.
+     */
+    private static final Map<String, Entity> entities = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(MAX_ENTITIES));
+
+    private static final byte[] EMPTY_ELEMENT = new byte[0];
 
     /**
      * Section lists by their list view, to reload the comments of the panel that is searched.
@@ -317,7 +350,7 @@ public final class CommentsSearchFilter extends Filter {
     @Nullable
     private static CommentDecision findCommentOfReplies(byte[] buffer, List<String> terms) {
         CommentDecision hiddenComment = null;
-        for (String id : findIds(buffer)) {
+        for (String id : findIds(buffer, MAX_IDS_PER_COMMENT)) {
             CommentDecision decision = commentIds.get(id);
             if (decision == null || decision == AMBIGUOUS_ID || decision.terms != terms) {
                 continue;
@@ -333,7 +366,7 @@ public final class CommentsSearchFilter extends Filter {
     private static void rememberIds(SearchedComment searched, CommentDecision decision) {
         List<String> ids = searched.ids;
         if (ids == null) {
-            ids = findIds(searched.buffer);
+            ids = findIds(searched.buffer, MAX_IDS_PER_COMMENT);
             searched.ids = ids;
         }
         synchronized (commentIds) {
@@ -356,7 +389,7 @@ public final class CommentsSearchFilter extends Filter {
     /**
      * @return Texts of the buffer that look like ids, such as the id of the comment.
      */
-    private static List<String> findIds(byte[] buffer) {
+    private static List<String> findIds(byte[] buffer, int maxIds) {
         List<String> ids = new ArrayList<>();
         int start = -1;
         for (int i = 0, length = buffer.length; i <= length; i++) {
@@ -367,7 +400,7 @@ public final class CommentsSearchFilter extends Filter {
             if (start >= 0) {
                 if (i - start >= MIN_ID_LENGTH) {
                     ids.add(new String(buffer, start, i - start, StandardCharsets.US_ASCII));
-                    if (ids.size() >= MAX_IDS_PER_COMMENT) break;
+                    if (ids.size() >= maxIds) break;
                 }
                 start = -1;
             }
@@ -438,7 +471,99 @@ public final class CommentsSearchFilter extends Filter {
         searchTerms = Collections.unmodifiableList(terms);
         commentIds.clear();
         searchedComments.clear();
+        entities.clear();
         Logger.printDebug(() -> "Comments search: " + terms);
+    }
+
+    /**
+     * Injection point.
+     * Called for each entity sent by the server, before the elements that refer to it.
+     *
+     * @param entityType Field number of the payload in its mutation, the type of the entity.
+     */
+    public static byte[] onEntityLoaded(int entityType, byte[] payload) {
+        if (searchTerms.isEmpty()) {
+            return payload;
+        }
+
+        try {
+            if (isSearchForCurrentVideo()) {
+                CodedInputStream input = CodedInputStream.newInstance(payload);
+                // The key of the entity is the first field of its payload.
+                final int tag = input.readTag();
+                if (WireFormat.getTagFieldNumber(tag) == 1
+                        && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                    List<String> keyIds = findIds(input.readByteArray(), 1);
+                    if (!keyIds.isEmpty()) {
+                        entities.put(keyIds.get(0), new Entity(entityType, payload));
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onEntityLoaded failure", ex);
+        }
+
+        return payload;
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread for each element that is loaded, before it's laid out.
+     * <p>
+     * The filter hides a comment only when Litho lays it out. While searching, most comments of each page are hidden,
+     * so a page fills little of the list and all its comments are laid out at once on the main thread, which makes
+     * scrolling lag. A comment that does not contain the searched words is removed here instead, before it's laid out.
+     * The comment is searched in its element and in the entities its element refers to, which the server sends before
+     * the elements. Those have every text of the comment that the filter searches, except the names of the templates
+     * that lay out the comment and the labels of its buttons, which are not words of the comment.
+     */
+    public static byte[] onElementLoaded(byte[] bytes) {
+        List<String> terms = searchTerms;
+        if (terms.isEmpty()) {
+            return bytes;
+        }
+
+        try {
+            // The identifier of the element is the first template in the element,
+            // as other elements can have a comment thread inside them.
+            String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            final int templateEnd = elementText.indexOf(TEMPLATE_END) + TEMPLATE_END.length();
+            if (!elementText.startsWith(COMMENT_THREAD_PATH, templateEnd - COMMENT_THREAD_PATH.length())
+                    || !isSearchForCurrentVideo()) {
+                return bytes;
+            }
+
+            byte[] commentEntity = null;
+            StringBuilder text = new StringBuilder(new String(bytes, StandardCharsets.UTF_8));
+            for (String id : new LinkedHashSet<>(findIds(bytes, Integer.MAX_VALUE))) {
+                Entity entity = entities.get(id);
+                if (entity != null) {
+                    if (entity.type == COMMENT_ENTITY_TYPE) {
+                        commentEntity = entity.payload;
+                    }
+                    text.append('\n').append(new String(entity.payload, StandardCharsets.UTF_8));
+                }
+            }
+            if (commentEntity == null || containsAllTerms(foldCase(text.toString()), terms)) {
+                return bytes; // The filter searches the comment when it's laid out.
+            }
+
+            // The replies of the comment can be laid out outside the comment on some app versions,
+            // and are hidden by the ids they share with the comment.
+            SearchedComment searched = new SearchedComment(commentEntity, terms, true);
+            CommentDecision decision = new CommentDecision(terms, true);
+            searched.decision = decision;
+            searchedComments.put(Arrays.hashCode(commentEntity), searched);
+            if (repliesOutsideComments) {
+                rememberIds(searched, decision);
+            }
+            Logger.printDebug(() -> "Removing comment before it's laid out");
+            return EMPTY_ELEMENT;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onElementLoaded failure", ex);
+        }
+
+        return bytes;
     }
 
     /**

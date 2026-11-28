@@ -14,10 +14,14 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
+import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
+import app.morphe.patches.youtube.misc.proto.hookEntityPayload
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -46,6 +50,8 @@ val commentSearchPatch = patch(
         lithoFilterPatch,
         engagementPanelHookPatch,
         videoInformationPatch,
+        elementProtoParserHookPatch,
+        entityPayloadHookPatch,
         patch {
             execute {
                 copyResources(
@@ -69,6 +75,11 @@ val commentSearchPatch = patch(
         )
 
         addLithoFilter(EXTENSION_FILTER)
+
+        // The comments that do not contain the searched words are removed before they are laid out,
+        // from the texts of the entities that their elements refer to.
+        hookEntityPayload("$EXTENSION_FILTER->onEntityLoaded")
+        hookElement("$EXTENSION_FILTER->onElementLoaded")
 
         // The search button is added next to the close button of the panel header. The header
         // of a panel with no subheader, such as the comments of Shorts, is set up without

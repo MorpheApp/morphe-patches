@@ -67,6 +67,8 @@ import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
+import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
+import app.morphe.patches.youtube.misc.proto.hookEntityPayload
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -140,6 +142,7 @@ val hideLayoutComponentsPatch = patch(
         hideHorizontalShelvesPatch,
         hideUpdateScreenPatch,
         elementProtoParserHookPatch,
+        entityPayloadHookPatch,
         fixProtoLibraryPatch,
         treeNodeElementHookPatch,
         inclusiveSpanPatch,
@@ -712,24 +715,7 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide guidelines sheet shown before commenting
 
-        // The parameter register is free after it's copied, and keeps the field number of the payload.
-        // The copy is the first instruction, so the indexes are found again.
-        EntityMutationPayloadFingerprint.method.cloneParameters().apply {
-            val tagIndex = indexOfFirstInstructionOrThrow(Opcode.MOVE_RESULT)
-            val tagRegister = getInstruction<OneRegisterInstruction>(tagIndex).registerA
-            val returnIndex = indexOfFirstInstructionOrThrow(Opcode.RETURN_OBJECT)
-            val payloadRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
-
-            addInstructions(
-                returnIndex,
-                """
-                    ushr-int/lit8 p0, p0, 0x3
-                    invoke-static { p0, v$payloadRegister }, $COMMENTS_FILTER->hideGuidelinesSheet(I[B)[B
-                    move-result-object v$payloadRegister
-                """
-            )
-            addInstruction(tagIndex + 1, "move p0, v$tagRegister")
-        }
+        hookEntityPayload("$COMMENTS_FILTER->hideGuidelinesSheet")
 
         // endregion
 
