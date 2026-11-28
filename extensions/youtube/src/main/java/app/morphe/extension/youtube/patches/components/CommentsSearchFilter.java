@@ -42,6 +42,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -279,6 +280,12 @@ public final class CommentsSearchFilter extends Filter {
         searched.decision = decision;
         if (repliesOutsideComments) {
             rememberIds(searched, decision);
+        }
+        if (hidden) {
+            // The comment is not the root of its element, so its list item would stay in the list with
+            // no height, and scrolling would lay out and bind many empty items for each comment shown.
+            // The list is loaded again when the search changes, which brings the removed comments back.
+            LithoFilterPatch.removeFilteredElementListItem(contextInterface);
         }
         Logger.printDebug(() -> (hidden ? "Hiding comment: " : "Showing comment: ") + commentPath);
         return hidden;
