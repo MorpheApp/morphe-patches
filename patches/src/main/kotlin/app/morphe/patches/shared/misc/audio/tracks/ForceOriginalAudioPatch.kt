@@ -48,7 +48,7 @@ internal fun forceOriginalAudioPatch(
     block: PatchDefinition.() -> Unit = {},
     executeBlock: () -> Unit = {},
     fixUseLocalizedAudioTrackFlag: () -> Boolean,
-    fixVideoFormatsMaxFrameRateFlag: () -> Boolean,
+    fixVideoFormatsMaxFrameRateFlag: () -> Boolean = { false },
     forcedServerAdaptiveStreaming: () -> Boolean,
     shortsQualityMenuController: Boolean = false,
     mainActivityOnCreateFingerprint: Fingerprint,
