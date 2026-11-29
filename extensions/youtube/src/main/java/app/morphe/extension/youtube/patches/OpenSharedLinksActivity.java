@@ -47,6 +47,19 @@ public class OpenSharedLinksActivity extends Activity {
             "youtu.be"
     );
 
+    /**
+     * Time a link opened from the share menu stays known as a link of another app.
+     */
+    private static final long SHARED_LINK_WINDOW_MILLISECONDS = 10_000;
+
+    /**
+     * Link that this activity opened last, for another app.
+     * YouTube drops the unknown extras of the intents it receives, so it is kept here.
+     */
+    @Nullable
+    private static volatile String sharedLink;
+    private static volatile long sharedLinkTime;
+
     private static final Pattern URL_PATTERN = Pattern.compile("https?://\\S+", Pattern.CASE_INSENSITIVE);
 
     /**
@@ -67,6 +80,8 @@ public class OpenSharedLinksActivity extends Activity {
                 Utils.showToastShort(str("morphe_open_shared_links_no_link"));
             } else {
                 Logger.printDebug(() -> "Opening shared link: " + uri);
+                sharedLink = uri.toString();
+                sharedLinkTime = System.currentTimeMillis();
                 startActivity(new Intent(Intent.ACTION_VIEW, uri)
                         .setClassName(this, URL_ACTIVITY_CLASS_NAME)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -76,6 +91,18 @@ public class OpenSharedLinksActivity extends Activity {
         }
 
         finish();
+    }
+
+    /**
+     * @return If the link was just opened from the share menu. Each link is reported once.
+     */
+    public static boolean consumeSharedLink(@Nullable Uri link) {
+        String shared = sharedLink;
+        if (link == null || shared == null || !shared.equals(link.toString())) {
+            return false;
+        }
+        sharedLink = null;
+        return System.currentTimeMillis() - sharedLinkTime < SHARED_LINK_WINDOW_MILLISECONDS;
     }
 
     @Nullable

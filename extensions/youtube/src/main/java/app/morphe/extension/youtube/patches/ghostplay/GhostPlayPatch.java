@@ -384,17 +384,24 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * Marks a video that is about to open as a ghost video, so that its first requests are already protected.
+     */
+    static void prepareGhostLaunch(String videoId) {
+        ensureRuntimeInitialized();
+        markGhostVideo(videoId);
+        pendingGhostVideoId = videoId;
+        pendingGhostUntilMs = System.currentTimeMillis() + PENDING_LAUNCH_WINDOW_MS;
+        pendingToastVideoId = videoId;
+    }
+
+    /**
      * Launches a video directly in Ghost mode from a flyout menu or local history.
      */
     public static void playVideoInGhostMode(String videoId, long resumeMillis) {
         if (!Utils.isNotEmpty(videoId)) {
             return;
         }
-        ensureRuntimeInitialized();
-        markGhostVideo(videoId);
-        pendingGhostVideoId = videoId;
-        pendingGhostUntilMs = System.currentTimeMillis() + PENDING_LAUNCH_WINDOW_MS;
-        pendingToastVideoId = videoId;
+        prepareGhostLaunch(videoId);
 
         StringBuilder url = new StringBuilder("https://www.youtube.com/watch?v=").append(videoId);
         if (resumeMillis >= MIN_RESUME_POSITION_MS) {

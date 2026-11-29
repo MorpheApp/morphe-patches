@@ -125,3 +125,28 @@ internal object PtrackingSendFingerprint : Fingerprint(
         string("remarketing")
     )
 )
+
+/**
+ * The activity that opens the links of other apps resolves its link with this method,
+ * before it opens the main activity.
+ */
+internal object UrlActivityResolveLinkFingerprint : Fingerprint(
+    definingClass = URL_ACTIVITY_CLASS,
+    returnType = "Z",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(smali = "Landroid/content/Intent;->getData()Landroid/net/Uri;")
+    )
+)
+
+/**
+ * The activity that opens the links of other apps opens the main activity with this method.
+ */
+internal object UrlActivityStartActivityFingerprint : Fingerprint(
+    definingClass = URL_ACTIVITY_CLASS,
+    name = "startActivity",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Intent;")
+)
+
+private const val URL_ACTIVITY_CLASS = "Lcom/google/android/apps/youtube/app/application/Shell_UrlActivity;"
