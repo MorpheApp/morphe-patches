@@ -11,6 +11,7 @@ import android.content.Context;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.HidePostButtonsPatch;
+import app.morphe.extension.reddit.patches.RepostButtonDownloadPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.shared.Utils;
@@ -24,47 +25,55 @@ public class PostButtonsPreferenceCategory extends ConditionalPreferenceCategory
 
     @Override
     public boolean getSettingsStatus() {
-        return HidePostButtonsPatch.isPatchIncluded();
+        return HidePostButtonsPatch.isPatchIncluded() || RepostButtonDownloadPatch.isPatchIncluded();
     }
 
     @Override
     public void addPreferences(Context context) {
-        addPreference(new BooleanSettingPreference(
-                context,
-                Settings.HIDE_POST_AWARD_BUTTON
-        ));
-        addPreference(new BooleanSettingPreference(
-                context,
-                Settings.HIDE_POST_COMMENT_BUTTON
-        ));
-        addPreference(new BooleanSettingPreference(
-                context,
-                Settings.HIDE_POST_JOIN_BUTTON
-        ));
-        addPreference(new BooleanSettingPreference(
-                context,
-                Settings.HIDE_POST_MOD_BUTTON
-        ));
-        addPreference(new BooleanSettingPreference(
-                context,
-                Settings.HIDE_POST_REPOST_BUTTON
-        ));
-        addPreference(new BooleanSettingPreference(
-                context,
-                Settings.HIDE_POST_SHARE_BUTTON
-        ));
-        if (HidePostButtonsPatch.isActionBarIncluded()) {
+        if (HidePostButtonsPatch.isPatchIncluded()) {
             addPreference(new BooleanSettingPreference(
                     context,
-                    Settings.HIDE_POST_VOTE_BUTTONS
+                    Settings.HIDE_POST_AWARD_BUTTON
             ));
             addPreference(new BooleanSettingPreference(
                     context,
-                    Settings.HIDE_POST_SHARE_COUNT
+                    Settings.HIDE_POST_COMMENT_BUTTON
             ));
             addPreference(new BooleanSettingPreference(
                     context,
-                    Settings.HIDE_POST_VOTE_COUNT
+                    Settings.HIDE_POST_JOIN_BUTTON
+            ));
+            addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_POST_MOD_BUTTON
+            ));
+            addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_POST_REPOST_BUTTON
+            ));
+            addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_POST_SHARE_BUTTON
+            ));
+            if (HidePostButtonsPatch.isActionBarIncluded()) {
+                addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_POST_VOTE_BUTTONS
+                ));
+                addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_POST_SHARE_COUNT
+                ));
+                addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_POST_VOTE_COUNT
+                ));
+            }
+        }
+        if (RepostButtonDownloadPatch.isPatchIncluded()) {
+            addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.REPOST_BUTTON_DOWNLOAD
             ));
         }
 
