@@ -939,7 +939,9 @@ public final class GlassNavigationBarPatch {
                 : OPACITY_PERCENT;
         final float opacity = FROSTED_ENABLED ? FROSTED_OPACITY : 1;
         final long alpha = Math.round(255 * opacityPercent * opacity / 100);
-        final long argb = (alpha << 24) | (dark ? GLASS_RGB_DARK : GLASS_RGB_LIGHT);
+        // Follows the background of the Custom theme patch, if it is used.
+        final int rgb = CustomThemePatch.getGlassColor(dark ? GLASS_RGB_DARK : GLASS_RGB_LIGHT, dark) & 0xFFFFFF;
+        final long argb = (alpha << 24) | rgb;
 
         return argb << 32;
     }

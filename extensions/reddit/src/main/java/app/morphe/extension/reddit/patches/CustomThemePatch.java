@@ -328,6 +328,17 @@ public final class CustomThemePatch {
     }
 
     /**
+     * @return The tint of the Glass navigation bar for the theme,
+     *         or {@code original} if the theme uses the app default colors.
+     */
+    @ColorInt
+    public static int getGlassColor(@ColorInt int original, boolean dark) {
+        // The stock glass is about as far from the background as the canvas is.
+        Palette palette = getPalette(dark);
+        return palette == null ? original : palette.canvas();
+    }
+
+    /**
      * @return The background of the theme, or {@code original} if the theme uses the app default colors.
      */
     @ColorInt
