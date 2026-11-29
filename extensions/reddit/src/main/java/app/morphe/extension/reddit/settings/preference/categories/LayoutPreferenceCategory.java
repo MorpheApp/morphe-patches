@@ -20,6 +20,7 @@ import app.morphe.extension.reddit.patches.AlwaysShowHidePatch;
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
+import app.morphe.extension.reddit.patches.CommentEmojiReplyPatch;
 import app.morphe.extension.reddit.patches.CopyTextPatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
@@ -124,6 +125,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 HideCommentFlairsAndBadgesPatch.isPatchIncluded() ||
                 CollapseAllCommentsPatch.isPatchIncluded() ||
                 ColorizeCommentIndentLinesPatch.isPatchIncluded() ||
+                CommentEmojiReplyPatch.isPatchIncluded() ||
                 RememberCollapsedCommentsPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
@@ -424,6 +426,13 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
             addIndentedPreference(group, new CustomDialogListPreference(
                     context,
                     Settings.COLLAPSE_ALL_COMMENTS_SCOPE
+            ));
+        }
+
+        if (CommentEmojiReplyPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.COMMENT_EMOJI_REPLY
             ));
         }
 
