@@ -60,6 +60,15 @@ public final class GlassNavigationBarPatch {
         SOLID
     }
 
+    public enum GlassTemplate {
+        CUSTOM,
+        REDDIT,
+        IOS,
+        MATERIAL,
+        ONE_UI,
+        COLOR_OS
+    }
+
     public static final class FrostedGlassAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {

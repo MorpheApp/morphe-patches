@@ -18,6 +18,7 @@ import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.DisableBottomBarAutoHidePatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
+import app.morphe.extension.reddit.patches.GlassNavigationBarTemplates;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
@@ -36,6 +37,13 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
      * field initializers, and kept here because SharedPreferences holds its listeners weakly.
      */
     private SharedPreferences.OnSharedPreferenceChangeListener glassPageSummaryListener;
+
+    /**
+     * Keeps the template setting in sync with the controlled settings.
+     * Assigned in {@link #addPreferences(Context)}, which runs in the super constructor before
+     * field initializers, and kept here because SharedPreferences holds its listeners weakly.
+     */
+    private SharedPreferences.OnSharedPreferenceChangeListener glassTemplateListener;
 
     public NavigationBarPreferenceCategory(Context context, PreferenceScreen screen) {
         super(context, screen, "morphe_navigation_bar_screen",
@@ -124,6 +132,16 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             };
             getSharedPreferences().registerOnSharedPreferenceChangeListener(glassPageSummaryListener);
             page = glassPage;
+        }
+
+        page.addPreference(new CustomDialogListPreference(
+                context,
+                Settings.GLASS_NAVIGATION_BAR_TEMPLATE
+        ));
+        glassTemplateListener = (sharedPreferences, key) -> GlassNavigationBarTemplates.onSettingChanged(key);
+        SharedPreferences sharedPreferences = getSharedPreferences();
+        if (sharedPreferences != null) {
+            sharedPreferences.registerOnSharedPreferenceChangeListener(glassTemplateListener);
         }
 
         page.addPreference(new BooleanSettingPreference(
