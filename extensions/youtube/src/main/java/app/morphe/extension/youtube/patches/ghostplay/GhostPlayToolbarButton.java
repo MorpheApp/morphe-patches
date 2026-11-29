@@ -19,6 +19,7 @@ import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -173,12 +174,37 @@ public final class GhostPlayToolbarButton {
                     positionNextToActionMenu(c, p, observedMenuRef, layoutListener);
                 };
 
+                // Some toolbars move without a new layout, such as the pinned toolbar of the You tab
+                // that is offset while the page scrolls, so the button follows the menu before every frame.
+                // Closing search results does not lay out the toolbar again either,
+                // so the hidden button is shown again here.
+                ViewTreeObserver.OnPreDrawListener menuFollower = () -> {
+                    FrameLayout c = containerRef.get();
+                    LinearLayout p = pillRef.get();
+                    if (c == null || p == null) {
+                        return true;
+                    }
+                    if (p.getVisibility() == View.VISIBLE) {
+                        View menu = observedMenuRef.view.get();
+                        if (menu != null) {
+                            alignWithMenu(c, p, menu);
+                        }
+                    } else if (!shouldHideForCurrentScreen()) {
+                        positionNextToActionMenu(c, p, observedMenuRef, layoutListener);
+                    }
+                    return true;
+                };
+
                 toolbarContainer.addOnLayoutChangeListener(containerLayoutListener);
                 pill.addOnLayoutChangeListener(layoutListener);
+                if (pill.isAttachedToWindow()) {
+                    pill.getViewTreeObserver().addOnPreDrawListener(menuFollower);
+                }
 
                 pill.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                     @Override
                     public void onViewAttachedToWindow(@NonNull View v) {
+                        v.getViewTreeObserver().addOnPreDrawListener(menuFollower);
                         FrameLayout c = containerRef.get();
                         if (c != null) {
                             positionNextToActionMenu(c, pill, observedMenuRef, layoutListener);
@@ -187,6 +213,7 @@ public final class GhostPlayToolbarButton {
 
                     @Override
                     public void onViewDetachedFromWindow(@NonNull View v) {
+                        v.getViewTreeObserver().removeOnPreDrawListener(menuFollower);
                         FrameLayout c = containerRef.get();
                         if (c != null) {
                             c.removeOnLayoutChangeListener(containerLayoutListener);
@@ -321,13 +348,20 @@ public final class GhostPlayToolbarButton {
         }
 
         final int pillWidth = pill.getWidth();
-        final int pillHeight = pill.getHeight();
-        if (container.getWidth() <= 0 || pillWidth <= 0 || pillHeight <= 0) {
+        if (container.getWidth() <= 0 || pillWidth <= 0 || pill.getHeight() <= 0) {
             return; // Not laid out yet. Called again after the layout.
         }
 
         reserveMenuSpace(actionMenu, pillWidth + Dim.dp2);
+        alignWithMenu(container, pill, actionMenu);
+    }
 
+    private static void alignWithMenu(FrameLayout container, LinearLayout pill, View actionMenu) {
+        final int pillWidth = pill.getWidth();
+        final int pillHeight = pill.getHeight();
+        if (pillWidth <= 0 || pillHeight <= 0) {
+            return;
+        }
         int[] containerLoc = new int[2];
         int[] menuLoc = new int[2];
         container.getLocationInWindow(containerLoc);
