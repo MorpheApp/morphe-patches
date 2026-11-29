@@ -8,12 +8,16 @@
 package app.morphe.extension.reddit.settings.search;
 
 import android.app.Activity;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.Toolbar;
 
+import app.morphe.extension.reddit.patches.RedditThemePatch;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
@@ -31,6 +35,16 @@ public class RedditSearchViewController extends BaseSearchViewController {
 
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
+            if (searchView.getBackground() instanceof GradientDrawable background) {
+                ColorStateList fill = background.getColor();
+                if (fill != null) {
+                    int original = fill.getDefaultColor();
+                    int color = RedditThemePatch.getSecondaryBackgroundColor(original, Utils.isDarkModeEnabled());
+                    if (color != original) {
+                        background.setColor(color);
+                    }
+                }
+            }
             // Same color as the back button.
             searchMenuItem.getIcon().setTint(RedditSettingsStyle.getTextColor());
         }

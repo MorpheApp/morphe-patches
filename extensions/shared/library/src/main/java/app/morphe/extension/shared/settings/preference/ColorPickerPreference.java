@@ -139,6 +139,13 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
         init();
     }
 
+    public ColorPickerPreference(Context context, StringSetting setting) {
+        this(context);
+        setKey(setting.key);
+        setPersistent(false);
+        colorSetting = setting;
+    }
+
     public ColorPickerPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         init();

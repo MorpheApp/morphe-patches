@@ -54,6 +54,7 @@ import app.morphe.extension.reddit.patches.KeepMediaViewerInSubredditPatch;
 import app.morphe.extension.reddit.patches.MediaViewerBlackBackgroundPatch;
 import app.morphe.extension.reddit.patches.MediaViewerFadePatch;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch;
+import app.morphe.extension.reddit.patches.RedditThemePatch;
 import app.morphe.extension.reddit.patches.RememberCollapsedCommentsPatch;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.SearchHiddenProfilesPatch;
@@ -70,7 +71,10 @@ import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreferenc
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
+import app.morphe.extension.reddit.settings.preference.RedditThemeColorPreference;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -114,6 +118,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 SearchHiddenProfilesPatch.isPatchIncluded() ||
                 HighQualityAvatarsPatch.isPatchIncluded() ||
                 ImmersiveModePatch.isPatchIncluded() ||
+                RedditThemePatch.isPatchIncluded() ||
                 SeeThroughStatusBarPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
                 FlipPostActionBarPatch.isPatchIncluded() ||
@@ -495,7 +500,21 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
         }
     }
 
+    private static void addThemeColorPreference(Context context, PreferenceGroup group, StringSetting setting) {
+        ColorPickerPreference preference = new ColorPickerPreference(context, setting);
+        preference.setTitle(str(setting.key + "_title"));
+        preference.setSummary(str(setting.key + "_summary"));
+        group.addPreference(preference);
+    }
+
     private void addAppPreferences(Context context, PreferenceGroup group) {
+        if (RedditThemePatch.isPatchIncluded()) {
+            group.addPreference(new RedditThemeColorPreference(context, true));
+            addThemeColorPreference(context, group, Settings.REDDIT_THEME_DARK_BACKGROUND);
+            group.addPreference(new RedditThemeColorPreference(context, false));
+            addThemeColorPreference(context, group, Settings.REDDIT_THEME_LIGHT_BACKGROUND);
+        }
+
         if (CopyTextPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
