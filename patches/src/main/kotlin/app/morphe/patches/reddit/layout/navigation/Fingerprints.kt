@@ -13,6 +13,8 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -35,6 +37,115 @@ internal object BottomNavScreenListBuilderFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Lcom/reddit/launch/bottomnav/BottomNavTab;"
+        )
+    )
+)
+
+/**
+ * Constructor of the factory that holds one tab UI model per navigation tab.
+ */
+internal object BottomNavTabFactoryConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "label_games")
+    )
+)
+
+/**
+ * Builds the list of tab UI models shown in the navigation bar.
+ */
+internal object BottomNavTabFactoryListFingerprint : Fingerprint(
+    classFingerprint = BottomNavTabFactoryConstructorFingerprint,
+    returnType = "L",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            smali = "Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;"
+        )
+    )
+)
+
+/**
+ * Constructor of the click handler a navigation bar tab runs when tapped.
+ */
+internal object BottomNavTabClickFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.SYNTHETIC, AccessFlags.CONSTRUCTOR),
+    parameters = listOf(
+        "Lcom/reddit/launch/bottomnav/BottomNavScreen;",
+        "L",
+        "Lcom/reddit/launch/usecase/BottomNavTabListUseCaseParams;"
+    )
+)
+
+/**
+ * Trailing slot of the Home top bar, which draws the Log in button while signed out.
+ */
+internal object HomeTopBarAccountSlotFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "Lcom/reddit/feedslegacy/switcher/impl/homepager/compose/HomePagerScreen;",
+            type = "Lcom/reddit/session/Session;"
+        ),
+        methodCall(smali = "Lcom/reddit/session/Session;->isLoggedOut()Z"),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            smali = "Lcom/reddit/ui/compose/ds/ButtonSize;->Medium:Lcom/reddit/ui/compose/ds/ButtonSize;"
+        ),
+        // Design system button: click, modifier, ..., size, ..., composer and the changed and default flags.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            returnType = "V",
+            parameters = listOf(
+                "Lkotlin/jvm/functions/Function0;",
+                "L",
+                "Lkotlin/jvm/functions/Function2;",
+                "Lkotlin/jvm/functions/Function2;",
+                "Z",
+                "Z",
+                "Lkotlin/jvm/functions/Function2;",
+                "Lkotlin/jvm/functions/Function2;",
+                "L",
+                "L",
+                "Lcom/reddit/ui/compose/ds/ButtonSize;",
+                "Ljava/lang/String;",
+                "Ljava/lang/String;",
+                "L",
+                "I",
+                "I",
+                "I"
+            )
+        )
+    )
+)
+
+/**
+ * Icon of the You tab, which shows the user's avatar while signed in.
+ */
+internal object ProfileTabAvatarIconFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "avatar_long_click_label"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lcom/reddit/session/mode/common/SessionMode;"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Lcom/reddit/session/mode/common/SessionMode;"),
+            returnType = "Z",
+            location = MatchAfterWithin(3)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("Ljava/lang/Object;", "Z", "I"),
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("I", "L", "L"),
+            returnType = "Landroidx/compose/runtime/internal/a;",
+            location = MatchAfterWithin(3)
         )
     )
 )

@@ -20,10 +20,13 @@ import app.morphe.extension.reddit.patches.DisableBottomBarAutoHidePatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.GlassNavigationBarPresetPreference;
+import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreference;
+import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.shared.Utils;
@@ -73,32 +76,16 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             }
 
             if (HideNavigationButtonsPatch.isPatchIncluded()) {
-                buttons.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_ANSWERS_BUTTON
-                ));
-                buttons.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_CHAT_BUTTON
-                ));
-                buttons.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_CREATE_BUTTON
-                ));
+                buttons.addPreference(new NavigationBarTabsPreference(context));
+                if (NavigationProfileButtonPatch.isPatchIncluded()) {
+                    buttons.addPreference(new NavigationProfileButtonPreference(context));
+                }
                 if (SubredditCreateButtonPatch.isPatchIncluded()) {
-                    addIndentedPreference(buttons, new BooleanSettingPreference(
+                    buttons.addPreference(new BooleanSettingPreference(
                             context,
                             Settings.SUBREDDIT_CREATE_BUTTON
                     ));
                 }
-                buttons.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_DISCOVER_BUTTON
-                ));
-                buttons.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_GAMES_BUTTON
-                ));
             }
         }
 
