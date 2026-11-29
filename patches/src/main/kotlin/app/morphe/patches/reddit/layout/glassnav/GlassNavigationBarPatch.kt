@@ -23,6 +23,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.layout.autoscroll.ScreenAttachFingerprint
 import app.morphe.patches.reddit.layout.autoscroll.ScreenDetachFingerprint
 import app.morphe.patches.reddit.misc.compose.MODIFIER_INTERFACE
+import app.morphe.patches.reddit.misc.compose.ModifierCompanionFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.feed.feedHookPatch

@@ -21,45 +21,39 @@ import com.android.tools.smali.dexlib2.Opcode
 internal const val QUOTE_EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/FullScreenReplyQuotePatch;"
 
+/**
+ * Selectable text with a quote action: (text, quote action, modifier, style, color, composer,
+ * changed, defaults).
+ */
+private val selectableTextParameters = listOf(
+    "Ljava/lang/String;",
+    "Lkotlin/jvm/functions/Function1;",
+    "L",
+    "L",
+    "J",
+    "L",
+    "I",
+    "I"
+)
+
+/**
+ * Post and comment preview of the full-screen reply editor. 2026.37.0+
+ */
 internal object ReplyPreviewFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     filters = listOf(
-        string("composer_post_body_expand_header_tag"),
-        methodCall(
-            returnType = "V",
-            parameters = listOf("L", "Ljava/lang/String;", "L", "J", "Z", "L", "I", "I")
-        ),
         string("composer_post_body_text_tag"),
-        methodCall(
-            returnType = "V",
-            parameters = listOf(
-                "Ljava/lang/String;",
-                "Lkotlin/jvm/functions/Function1;",
-                "L",
-                "L",
-                "J",
-                "L",
-                "I",
-                "I"
-            )
-        ),
-        methodCall(
-            returnType = "V",
-            parameters = listOf(
-                "Ljava/lang/String;",
-                "Lkotlin/jvm/functions/Function1;",
-                "L",
-                "L",
-                "J",
-                "L",
-                "I",
-                "I"
-            )
-        )
+        // Post text.
+        methodCall(returnType = "V", parameters = selectableTextParameters),
+        // Text of the comment that is replied to.
+        methodCall(returnType = "V", parameters = selectableTextParameters)
     )
 )
 
+/**
+ * Creates the quote icon of the Reddit icon set.
+ */
 internal object QuoteIconFingerprint : Fingerprint(
     name = "<clinit>",
     filters = listOf(
@@ -71,12 +65,16 @@ internal object QuoteIconFingerprint : Fingerprint(
 private object ButtonStyleToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
+    parameters = listOf(),
     filters = listOf(
         string("Secondary"),
         string("Bordered")
     )
 )
 
+/**
+ * Creates the button styles. toString returns "Secondary" for the style with id 7.
+ */
 internal object ButtonStyleSecondaryFingerprint : Fingerprint(
     classFingerprint = ButtonStyleToStringFingerprint,
     name = "<clinit>",
@@ -87,91 +85,79 @@ internal object ButtonStyleSecondaryFingerprint : Fingerprint(
             definingClass = "this",
             name = "<init>",
             parameters = listOf("I"),
-            location = MatchAfterWithin(3)
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.SPUT_OBJECT,
             definingClass = "this",
-            location = MatchAfterWithin(3)
+            location = MatchAfterWithin(5)
         )
     )
 )
 
-internal object RedditButtonFingerprint : Fingerprint(
+/**
+ * Button composable of the Reddit design system.
+ */
+internal object ButtonFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf(
-        "Lkotlin/jvm/functions/Function0;",
-        "L",
-        "Lkotlin/jvm/functions/Function2;",
-        "Lkotlin/jvm/functions/Function2;",
+        "Lkotlin/jvm/functions/Function0;", // Click action.
+        "L", // Modifier.
+        "Lkotlin/jvm/functions/Function2;", // Content.
+        "Lkotlin/jvm/functions/Function2;", // Leading icon.
         "Z",
         "Z",
         "Lkotlin/jvm/functions/Function2;",
         "Lkotlin/jvm/functions/Function2;",
         "L",
-        "L",
+        "L", // Style.
         "Lcom/reddit/ui/compose/ds/ButtonSize;",
         "Ljava/lang/String;",
         "Ljava/lang/String;",
+        "L", // Composer.
+        "I",
+        "I",
+        "I" // Defaults.
+    )
+)
+
+/**
+ * Text composable of the Reddit design system.
+ */
+internal object TextFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "L",
+        "J",
+        "J",
+        "L",
+        "L",
+        "L",
+        "J",
         "L",
         "I",
+        "J",
         "I",
-        "I"
+        "Z",
+        "I",
+        "I",
+        "Lkotlin/jvm/functions/Function1;",
+        "L",
+        "L", // Composer.
+        "I",
+        "I",
+        "I" // Defaults.
     )
 )
 
-internal object TextCallSiteFingerprint : Fingerprint(
-    filters = listOf(
-        resourceLiteral(ResourceType.STRING, "pro_landing_sign_up_cta"),
-        methodCall(
-            returnType = "V",
-            parameters = listOf(
-                "Ljava/lang/String;",
-                "L",
-                "J",
-                "J",
-                "L",
-                "L",
-                "L",
-                "J",
-                "L",
-                "I",
-                "J",
-                "I",
-                "Z",
-                "I",
-                "I",
-                "Lkotlin/jvm/functions/Function1;",
-                "L",
-                "L",
-                "I",
-                "I",
-                "I"
-            )
-        )
-    )
-)
-
-internal object GetQuoteIconFingerprint : Fingerprint(
+internal object DrawQuoteIconFingerprint : Fingerprint(
     definingClass = QUOTE_EXTENSION_CLASS,
-    name = "getQuoteIcon",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf()
-)
-
-internal object GetEmptyModifierFingerprint : Fingerprint(
-    definingClass = QUOTE_EXTENSION_CLASS,
-    name = "getEmptyModifier",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf()
-)
-
-internal object DrawIconFingerprint : Fingerprint(
-    definingClass = QUOTE_EXTENSION_CLASS,
-    name = "drawIcon",
+    name = "drawQuoteIcon",
     returnType = "V",
-    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;")
+    parameters = listOf("Ljava/lang/Object;")
 )
 
 internal object DrawTextFingerprint : Fingerprint(
