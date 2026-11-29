@@ -10,12 +10,14 @@
 
 package app.morphe.patches.youtube.layout.hide.shorts
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.booleanOption
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -35,6 +37,7 @@ import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -43,6 +46,7 @@ import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -71,6 +75,13 @@ private val hideShortsComponentsResourcePatch = patch {
     execute {
         val hideShortsAppShortcut by hideShortsAppShortcutOption
         val hideShortsWidget by hideShortsWidgetOption
+
+        // 20.26 has no horizontal carousels of Shorts.
+        if (is_20_51_or_greater) {
+            PreferenceScreen.addShortsPlayerPreferences(
+                SwitchPreference("morphe_disable_shorts_horizontal_swiping")
+            )
+        }
 
         PreferenceScreen.addShortsPlayerPreferences(
 
@@ -159,6 +170,7 @@ private val hideShortsComponentsResourcePatch = patch {
 }
 
 private const val EXTENSION_FILTER = "Lapp/morphe/extension/youtube/patches/components/ShortsFilter;"
+private const val EXTENSION_REGISTRY_CLASS = "Lcom/google/protobuf/ExtensionRegistryLite;"
 
 val hideShortsComponentsPatch = patch(
     name = "Hide Shorts components",
@@ -351,6 +363,67 @@ val hideShortsComponentsPatch = patch(
                     """
                         invoke-static { v$register }, $EXTENSION_FILTER->allowDoubleTapToLike(Z)Z
                         move-result v$register
+                    """
+                )
+            }
+        }
+
+        // endregion
+
+        // region Disable horizontal swiping.
+
+        // Some Shorts of the Shorts sequence are the first page of a carousel of Shorts
+        // that are swiped horizontally. The params of the carousel are removed from
+        // the sequence responses, so these Shorts are regular Shorts.
+        // 20.26 handles the sequence responses differently.
+        if (is_20_51_or_greater) {
+            val reelSequenceResponseFingerprint = if (is_21_23_or_greater) ReelSequenceResponseFingerprint
+                else ReelSequenceResponseLegacyFingerprint
+
+            reelSequenceResponseFingerprint.method.apply {
+                val responseClass = parameterTypes.first().toString()
+                val responseClassDef = classDefBy(responseClass)
+                // GeneratedMessageLite, whose method names are not obfuscated.
+                val messageClass = responseClassDef.superclass!!
+                val responseDefaultInstanceField = responseClassDef.fields.first {
+                    AccessFlags.STATIC.isSet(it.accessFlags) && it.type == responseClass
+                }
+
+                fun extensionMethod(name: String) = Fingerprint(definingClass = EXTENSION_FILTER, name = name).method
+
+                extensionMethod("parseMessage").addInstructions(
+                    0,
+                    """
+                        check-cast p0, $messageClass
+                        check-cast p2, $EXTENSION_REGISTRY_CLASS
+                        invoke-static { p0, p1, p2 }, $messageClass->parseFrom($messageClass[B$EXTENSION_REGISTRY_CLASS)$messageClass
+                        move-result-object p0
+                        return-object p0
+                    """
+                )
+                // The registry the app parses its own messages with.
+                extensionMethod("extensionRegistry").addInstructions(
+                    0,
+                    """
+                        invoke-static { }, $EXTENSION_REGISTRY_CLASS->getGeneratedRegistry()$EXTENSION_REGISTRY_CLASS
+                        move-result-object v0
+                        return-object v0
+                    """
+                )
+                extensionMethod("sequenceResponseDefaultInstance").addInstructions(
+                    0,
+                    """
+                        sget-object v0, $responseDefaultInstanceField
+                        return-object v0
+                    """
+                )
+
+                addInstructions(
+                    0,
+                    """
+                        invoke-static { p1 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)Ljava/lang/Object;
+                        move-result-object p1
+                        check-cast p1, $responseClass
                     """
                 )
             }
