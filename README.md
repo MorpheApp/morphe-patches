@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.5.0-dev.3](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;269 patches total
+> **[v2.5.0-dev.4](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;270 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;63 patches</summary>
 <br>
@@ -134,6 +134,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Bypass image region restrictions](#bypass-image-region-restrictions) | Adds an option to use a different host for user avatar and channel images and can fix missing images that are blocked in some countries. |  |
 | [Bypass link redirects](#bypass-link-redirects) | Adds an option to bypass redirects and open the original link directly. |  |
 | [Captions](#captions) | Adds options to disable captions from being automatically enabled, select a preferred and a secondary caption language, add more auto-translate languages, show captions in stable blocks and in picture-in-picture, and copy the transcript. Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer. |  |
+| [Casting](#casting) | Adds options to keep the Cast session connected when selecting a different video or closing the player, and to cast without ads. Casting without ads requires YouTube 21.23 or newer. |  |
 | [Change form factor](#change-form-factor) | Adds options to change the UI appearance to a phone, tablet, or automotive device, and to use the automotive layout and auto-hide the navigation bar on a car display. |  |
 | [Change header](#change-header) | Adds an option to change the header logo in the top left corner of the app. | • Custom header logo |
 | [Change picture-in-picture actions](#change-picture-in-picture-actions) | Adds options to change the buttons shown in picture-in-picture mode. |  |
@@ -226,14 +227,13 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Remove background playback restrictions](#remove-background-playback-restrictions) | Removes restrictions on background playback, including playing kids videos in the background. |  |
 | [Remove viewer discretion dialog](#remove-viewer-discretion-dialog) | Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction. |  |
 | [Replay slower button](#replay-slower-button) | Adds options to rewind and play part of the video at a slower speed, with a player button or by swiping left on the video. |  |
-| [Restore old Cast behavior](#restore-old-cast-behavior) | Adds an option to keep the Cast session connected when selecting a different video or closing the player, so videos keep playing on the TV. |  |
 | [Restore original titles](#restore-original-titles) | Adds an option to show the original video titles, video descriptions and channel descriptions instead of the auto-translated ones. |  |
 | [Return YouTube Dislike](#return-youtube-dislike) | Adds an option to show the dislike count of videos with Return YouTube Dislike, and the like count and like ratio on the thumbnails of feed videos. |  |
 | [Return YouTube Username](#return-youtube-username) | Adds an option to show channel names instead of handles in comments, below the video title and in Shorts. |  |
 | [Reverse playlist autoplay](#reverse-playlist-autoplay) | Adds an option to autoplay playlists in reverse order, from the last video to the first. |  |
 | [Sanitize sharing links](#sanitize-sharing-links) | Removes the tracking query parameters from shared links. |  |
 | [Save to Watch later](#save-to-watch-later) | Adds an option to display save to Watch later button in the video player, and adds a setting to redirect Watch later saves to a playlist of your choice. |  |
-| [Seekbar](#seekbar) | Adds options to show old seekbar thumbnails, disable precise seeking when swiping up on the seekbar, slide to seek instead of playing at 2x speed when pressing and holding, tapping the player seekbar to seek, hiding the video player seekbar, enabling seeking in live streams, customizing the seekbar thumb with an image or GIF, and expanding the live stream DVR duration. |  |
+| [Seekbar](#seekbar) | Adds options to show old seekbar thumbnails, disable precise seeking when swiping up on the seekbar, slide to seek instead of playing at 2x speed when pressing and holding, tapping the player seekbar to seek, hiding the video player seekbar, enabling seeking in live streams, customizing the seekbar thumb with an image or GIF, moving the seekbar progress continuously, and expanding the live stream DVR duration. |  |
 | [Series tracking](#series-tracking) | Adds a series library to History with local progress and episode continuation. This patch works with YouTube 21.02 and newer. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube settings screen by their visible name. |  |
 | [Shorts autoplay](#shorts-autoplay) | Adds options to automatically play the next Short, and a Shorts player menu item to turn it on or off. |  |
@@ -259,7 +259,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;70 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;71 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -308,13 +308,14 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide community menu badge](#hide-community-menu-badge) | Adds an option to hide the red dot on the community menu button. |  |
 | [Hide home tabs](#hide-home-tabs) | Adds options to hide the For You, Following and Popular tabs of the home feed. This patch works with Reddit 2026.40.0 and later. |  |
 | [Hide interactive posts](#hide-interactive-posts) | Adds an option to hide game and other interactive app posts from the home feed and other recommended feeds. |  |
-| [Hide media viewer components](#hide-media-viewer-components) | Adds options to hide the "See the conversation" button and the title, buttons and video controls of the media viewer. Hiding the title, buttons and video controls requires Reddit 2026.38.0 or newer. |  |
+| [Hide media viewer components](#hide-media-viewer-components) | Adds options to hide the "See the conversation" button, the title, buttons and video controls of the media viewer, and the status bar with them. Hiding the title, buttons and video controls requires Reddit 2026.38.0 or newer, and hiding the status bar requires Reddit 2026.40.0 or newer. |  |
 | [Hide navigation buttons](#hide-navigation-buttons) | Adds options to hide buttons in the navigation bar, and to show a Create post button in communities when the Create button is hidden. |  |
 | [Hide post buttons](#hide-post-buttons) | Adds options to hide the buttons of posts in the feeds, the post detail screen and the media viewer, such as the Join, vote, comment, award, repost and share buttons. Hiding the buttons below posts works with Reddit 2026.24.0 and newer. |  |
 | [Hide sidebar components](#hide-sidebar-components) | Adds options to hide the sidebar components. |  |
 | [High quality avatars](#high-quality-avatars) | Adds an option to show user avatars in full resolution instead of the low resolution version. |  |
 | [High-contrast navigation buttons](#high-contrast-navigation-buttons) | Adds an option to show the unselected buttons of the navigation bar in black or white instead of grey. |  |
 | [Home feed tabs](#home-feed-tabs) | Adds options to show the For You, Following and Popular tabs on the home feed, and to switch them by swiping or only by tapping. This patch works with Reddit 2026.43.0 and newer. |  |
+| [Immersive mode](#immersive-mode) | Adds an option to hide the system status bar throughout Reddit. |  |
 | [Keep feed position](#keep-feed-position) | Adds an option to keep the feed at the same position after closing a post, image or video, instead of moving the opened post to the top of the screen. |  |
 | [Keep media viewer in subreddit](#keep-media-viewer-in-subreddit) | Adds an option to show only posts from the same subreddit when swiping through the full screen media viewer. |  |
 | [Keyword filters](#keyword-filters) | Adds an option to hide feed posts with a title or text that matches a regular expression. |  |
