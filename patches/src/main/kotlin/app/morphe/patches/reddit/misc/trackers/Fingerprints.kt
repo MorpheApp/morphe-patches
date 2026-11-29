@@ -10,28 +10,17 @@ package app.morphe.patches.reddit.misc.trackers
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 
+internal const val APPS_FLYER_CLASS = "Lcom/appsflyer/AppsFlyerLib;"
+
 /**
- * Initializes the AppsFlyer attribution SDK.
+ * Initializes the AppsFlyer attribution SDK. Reddit 2026.10.0 does not include the SDK.
  */
 internal object AppsFlyerInitFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         methodCall(
-            definingClass = "Lcom/appsflyer/AppsFlyerLib;",
+            definingClass = APPS_FLYER_CLASS,
             name = "init"
-        )
-    )
-)
-
-/**
- * Starts the AppsFlyer attribution SDK session.
- */
-internal object AppsFlyerStartFingerprint : Fingerprint(
-    filters = listOf(
-        methodCall(
-            definingClass = "Lcom/appsflyer/AppsFlyerLib;",
-            name = "start",
-            parameters = listOf("Lcom/appsflyer/share/attribution/AppsFlyerRequestListener;")
         )
     )
 )
