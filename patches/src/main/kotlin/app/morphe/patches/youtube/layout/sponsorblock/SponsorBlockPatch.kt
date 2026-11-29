@@ -29,6 +29,7 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 import app.morphe.patches.youtube.interaction.downloads.YouTubeOfflineVideoEndpointFingerprint
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.chapters.TimelineMarkerFingerprint
+import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.addTopControl
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
@@ -238,6 +239,7 @@ val sponsorBlockPatch = patch(
         videoInformationPatch,
         playerTypeHookPatch,
         legacyPlayerControlsPatch,
+        chaptersHookPatch,
         sponsorBlockResourcePatch,
         versionCheckPatch
     )
@@ -421,6 +423,17 @@ val sponsorBlockPatch = patch(
                 """
                     new-instance v0, $timelineMarkerListType
                     invoke-direct { v0, p1 }, $timelineMarkerListType-><init>(Ljava/util/List;)V
+                    return-object v0
+                """
+            )
+
+            val timelineMarkersField = TimelineMarkerListConstructorFingerprint.instructionMatches.last().fieldReference
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_getMarkers",
+                """
+                    check-cast p1, $timelineMarkerListType
+                    iget-object v0, p1, $timelineMarkersField
                     return-object v0
                 """
             )

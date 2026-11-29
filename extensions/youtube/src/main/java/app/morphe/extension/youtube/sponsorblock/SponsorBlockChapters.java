@@ -11,13 +11,16 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
+import app.morphe.extension.youtube.patches.ChaptersHookPatch.TimelineMarker;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -29,7 +32,8 @@ import app.morphe.extension.youtube.settings.Settings;
  * the markers of the visible keys. SponsorBlock chapters are stored with their own key and made
  * visible, which replaces the visible original chapters until the app makes another chapters key
  * visible. Original chapters stored while SponsorBlock chapters are preferred are replaced with
- * the SponsorBlock chapters.
+ * the SponsorBlock chapters. When combining, the SponsorBlock chapters are combined with each
+ * stored list of original chapters.
  * <p>
  * Hiding the SponsorBlock key makes the previously visible chapters key visible again.
  */
@@ -39,7 +43,8 @@ public final class SponsorBlockChapters {
     public enum ChaptersMode {
         NEVER,
         PREFER_ORIGINAL,
-        PREFER_SPONSORBLOCK
+        PREFER_SPONSORBLOCK,
+        COMBINE
     }
 
     /**
@@ -55,6 +60,11 @@ public final class SponsorBlockChapters {
          * @return A new list object of timeline markers, as the store keeps them.
          */
         Object patch_createMarkerList(List<Object> markers);
+
+        /**
+         * @return The timeline markers of a list object.
+         */
+        List<TimelineMarker> patch_getMarkers(Object markerList);
 
         /**
          * Stores chapter markers with a key.
@@ -81,10 +91,11 @@ public final class SponsorBlockChapters {
     private static final String CHAPTER_MARKER_TYPE = "CHAPTER";
 
     /**
-     * Gaps between chapters shorter than this are added to the chapter before the gap,
-     * so the seekbar does not show a tiny untitled chapter.
+     * Parts of the video shorter than this that are in no SponsorBlock chapter are added to the
+     * part before them, so the seekbar does not show a tiny chapter. Such parts are gaps between
+     * chapters, or the end of an original chapter that ends just after a SponsorBlock chapter.
      */
-    private static final long MINIMUM_GAP_MILLISECONDS = 1000;
+    private static final long MINIMUM_PART_MILLISECONDS = 1000;
 
     /**
      * Title of the parts of the video that are in no chapter.
@@ -107,6 +118,19 @@ public final class SponsorBlockChapters {
     private static volatile Object sponsorBlockMarkerList;
 
     /**
+     * SponsorBlock chapters of the current video, while they are shown.
+     */
+    @Nullable
+    private static volatile List<SponsorChapter> sponsorBlockChapters;
+
+    /**
+     * Marker lists created by this class, so they are not taken as original chapters
+     * when this class stores them.
+     */
+    private static final Set<Object> createdMarkerLists =
+            Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
+
+    /**
      * Injection point.
      */
     public static void setTimelineMarkerStore(Object store) {
@@ -119,7 +143,13 @@ public final class SponsorBlockChapters {
      */
     public static void timelineMarkersCleared() {
         originalChapters.clear();
+        clearSponsorBlockChapters();
+    }
+
+    private static void clearSponsorBlockChapters() {
         sponsorBlockMarkerList = null;
+        sponsorBlockChapters = null;
+        createdMarkerLists.clear();
     }
 
     /**
@@ -137,17 +167,24 @@ public final class SponsorBlockChapters {
                 return markerList;
             }
 
-            Object sponsorBlockMarkers = sponsorBlockMarkerList;
-            if (markerList == sponsorBlockMarkers) {
+            if (createdMarkerLists.contains(markerList)) {
                 // Stored by this class.
                 return markerList;
             }
 
             originalChapters.put(key, markerList);
 
+            Object sponsorBlockMarkers = sponsorBlockMarkerList;
             if (mode == ChaptersMode.PREFER_SPONSORBLOCK && sponsorBlockMarkers != null) {
                 Logger.printDebug(() -> "Replacing original chapters: " + key);
                 return sponsorBlockMarkers;
+            }
+
+            List<SponsorChapter> chapters = sponsorBlockChapters;
+            TimelineMarkerStore store = markerStore;
+            if (mode == ChaptersMode.COMBINE && chapters != null && store != null) {
+                Logger.printDebug(() -> "Combining original chapters: " + key);
+                return createMarkerList(store, chapters, markerList);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setTimelineMarkers failure", ex);
@@ -185,13 +222,30 @@ public final class SponsorBlockChapters {
                 return;
             }
 
-            Object markerList = store.patch_createMarkerList(createChapterMarkers(store, chapters));
-            sponsorBlockMarkerList = markerList;
+            Object originalMarkers = null;
+            if (mode == ChaptersMode.COMBINE) {
+                String[] keys = getOriginalChapterKeys();
+                if (keys.length > 0) {
+                    // Usually a video has only one list of original chapters.
+                    originalMarkers = originalChapters.get(keys[keys.length - 1]);
+                }
+            }
 
+            Object markerList = createMarkerList(store, chapters, originalMarkers);
+            sponsorBlockMarkerList = markerList;
+            sponsorBlockChapters = chapters;
+
+            // The app can make the original chapters visible again later.
             if (mode == ChaptersMode.PREFER_SPONSORBLOCK) {
-                // The app can make the original chapters visible again later.
                 for (String key : getOriginalChapterKeys()) {
                     store.patch_setChapterMarkers(key, markerList);
+                }
+            } else if (mode == ChaptersMode.COMBINE) {
+                for (String key : getOriginalChapterKeys()) {
+                    Object keyMarkers = originalChapters.get(key);
+                    store.patch_setChapterMarkers(key, keyMarkers == originalMarkers
+                            ? markerList
+                            : createMarkerList(store, chapters, keyMarkers));
                 }
             }
 
@@ -208,7 +262,7 @@ public final class SponsorBlockChapters {
      */
     private static void removeChapters(TimelineMarkerStore store) {
         // Must be cleared first, otherwise the restored original chapters are replaced again.
-        sponsorBlockMarkerList = null;
+        clearSponsorBlockChapters();
 
         for (String key : getOriginalChapterKeys()) {
             Object originalMarkers = originalChapters.get(key);
@@ -227,13 +281,34 @@ public final class SponsorBlockChapters {
         }
     }
 
+    /**
+     * A SponsorBlock or an original chapter.
+     */
+    private static final class Chapter {
+        final long start;
+        final long end;
+        final CharSequence title;
+        final boolean isSponsorBlock;
+
+        Chapter(long start, long end, CharSequence title, boolean isSponsorBlock) {
+            this.start = start;
+            this.end = end;
+            this.title = title;
+            this.isSponsorBlock = isSponsorBlock;
+        }
+
+        long length() {
+            return end - start;
+        }
+    }
+
     private static final class ChapterPart {
         long start;
         long end;
         @Nullable
-        final SponsorChapter chapter;
+        final Chapter chapter;
 
-        ChapterPart(long start, long end, @Nullable SponsorChapter chapter) {
+        ChapterPart(long start, long end, @Nullable Chapter chapter) {
             this.start = start;
             this.end = end;
             this.chapter = chapter;
@@ -241,17 +316,41 @@ public final class SponsorBlockChapters {
     }
 
     /**
+     * @param originalMarkers Original chapters to combine the SponsorBlock chapters with.
+     */
+    private static Object createMarkerList(TimelineMarkerStore store,
+                                           List<SponsorChapter> sponsorBlockChapters,
+                                           @Nullable Object originalMarkers) {
+        List<Chapter> chapters = new ArrayList<>();
+        for (SponsorChapter chapter : sponsorBlockChapters) {
+            chapters.add(new Chapter(chapter.start, chapter.end, chapter.title, true));
+        }
+        if (originalMarkers != null) {
+            for (TimelineMarker marker : store.patch_getMarkers(originalMarkers)) {
+                CharSequence title = marker.patch_getTitle();
+                chapters.add(new Chapter(marker.patch_getStartMillis(), marker.patch_getEndMillis(),
+                        title == null ? UNTITLED_CHAPTER_TITLE : title, false));
+            }
+        }
+
+        Object markerList = store.patch_createMarkerList(createChapterMarkers(store, chapters));
+        createdMarkerLists.add(markerList);
+        return markerList;
+    }
+
+    /**
      * The seekbar needs chapters that follow each other from the start to the end of the video.
      * SponsorBlock chapters can be nested and can have gaps between them, so the video is split
-     * at every chapter start and end. Each part gets the shortest chapter that contains it,
-     * and parts that are in no chapter become untitled chapters.
+     * at every chapter start and end. Each part gets the shortest SponsorBlock chapter that
+     * contains it, otherwise the shortest original chapter, and parts that are in no chapter
+     * become untitled chapters.
      */
-    private static List<Object> createChapterMarkers(TimelineMarkerStore store, List<SponsorChapter> chapters) {
+    private static List<Object> createChapterMarkers(TimelineMarkerStore store, List<Chapter> chapters) {
         final long videoLength = VideoInformation.getVideoLength();
 
         TreeSet<Long> boundaries = new TreeSet<>();
         boundaries.add(0L);
-        for (SponsorChapter chapter : chapters) {
+        for (Chapter chapter : chapters) {
             boundaries.add(chapter.start);
             boundaries.add(chapter.end);
         }
@@ -264,15 +363,20 @@ public final class SponsorBlockChapters {
         Long partStart = null;
         for (Long partEnd : boundaries) {
             if (partStart != null) {
-                parts.add(new ChapterPart(partStart, partEnd, findShortestChapter(chapters, partStart, partEnd)));
+                Chapter chapter = findShortestChapter(chapters, partStart, partEnd, true);
+                if (chapter == null) {
+                    chapter = findShortestChapter(chapters, partStart, partEnd, false);
+                }
+                parts.add(new ChapterPart(partStart, partEnd, chapter));
             }
             partStart = partEnd;
         }
 
-        // Add short gaps to the chapter before them, or after them for a gap at the start.
+        // Add short parts to the part before them, or after them for a part at the start.
         for (int i = 0; i < parts.size() && parts.size() > 1; i++) {
             ChapterPart part = parts.get(i);
-            if (part.chapter == null && part.end - part.start < MINIMUM_GAP_MILLISECONDS) {
+            if ((part.chapter == null || !part.chapter.isSponsorBlock)
+                    && part.end - part.start < MINIMUM_PART_MILLISECONDS) {
                 if (i > 0) {
                     parts.get(i - 1).end = part.end;
                 } else {
@@ -296,17 +400,19 @@ public final class SponsorBlockChapters {
         List<Object> markers = new ArrayList<>(joinedParts.size());
         for (int i = 0, size = joinedParts.size(); i < size; i++) {
             ChapterPart part = joinedParts.get(i);
-            String title = part.chapter == null ? UNTITLED_CHAPTER_TITLE : part.chapter.title;
+            CharSequence title = part.chapter == null ? UNTITLED_CHAPTER_TITLE : part.chapter.title;
             markers.add(store.patch_createChapterMarker(part.start, part.end, i, title));
         }
         return markers;
     }
 
     @Nullable
-    private static SponsorChapter findShortestChapter(List<SponsorChapter> chapters, long start, long end) {
-        SponsorChapter shortest = null;
-        for (SponsorChapter chapter : chapters) {
-            if (chapter.start <= start && end <= chapter.end
+    private static Chapter findShortestChapter(List<Chapter> chapters, long start, long end,
+                                               boolean isSponsorBlock) {
+        Chapter shortest = null;
+        for (Chapter chapter : chapters) {
+            if (chapter.isSponsorBlock == isSponsorBlock
+                    && chapter.start <= start && end <= chapter.end
                     && (shortest == null || chapter.length() < shortest.length())) {
                 shortest = chapter;
             }

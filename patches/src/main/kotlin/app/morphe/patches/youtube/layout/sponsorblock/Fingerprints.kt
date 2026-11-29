@@ -141,6 +141,18 @@ internal object TimelineMarkerTypeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Constructor of the timeline marker list class that takes a list of markers.
+ */
+internal object TimelineMarkerListConstructorFingerprint : Fingerprint(
+    definingClass = { SetTimelineMarkersFingerprint.originalMethod.parameterTypes[2] },
+    name = "<init>",
+    parameters = listOf("Ljava/util/List;"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT)
+    )
+)
+
 internal object TimelineMarkerConstructorFingerprint : Fingerprint(
     definingClass = { TimelineMarkerFingerprint.originalClassDef.type },
     name = "<init>",
