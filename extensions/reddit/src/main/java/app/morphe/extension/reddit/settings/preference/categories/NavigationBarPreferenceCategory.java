@@ -53,77 +53,90 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
 
     @Override
     public void addPreferences(Context context) {
+        final boolean modernStyle = RedditSettingsStyle.isModernStyle();
+        PreferenceGroup topGroup = page != null ? page : this;
+
+        if (GlassNavigationBarPatch.isPatchIncluded()) {
+            addGlassPreferences(context, modernStyle);
+        }
+
+        if (HighContrastNavigationButtonsPatch.isPatchIncluded()
+                || HideNavigationButtonsPatch.isPatchIncluded()) {
+            PreferenceGroup buttons = addPageCategory(context, topGroup, modernStyle,
+                    "morphe_glass_navigation_bar_category_buttons");
+
+            if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
+                buttons.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
+                ));
+            }
+
+            if (HideNavigationButtonsPatch.isPatchIncluded()) {
+                buttons.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_ANSWERS_BUTTON
+                ));
+                buttons.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_CHAT_BUTTON
+                ));
+                buttons.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_CREATE_BUTTON
+                ));
+                if (SubredditCreateButtonPatch.isPatchIncluded()) {
+                    addIndentedPreference(buttons, new BooleanSettingPreference(
+                            context,
+                            Settings.SUBREDDIT_CREATE_BUTTON
+                    ));
+                }
+                buttons.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_DISCOVER_BUTTON
+                ));
+                buttons.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.HIDE_GAMES_BUTTON
+                ));
+            }
+        }
+
         if (DisableBottomBarAutoHidePatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
+            PreferenceGroup behavior = addPageCategory(context, topGroup, modernStyle,
+                    "morphe_navigation_bar_category_behavior");
+            behavior.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE
             ));
         }
 
-        if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
-            ));
-        }
-
-        if (GlassNavigationBarPatch.isPatchIncluded()) {
-            addGlassPreferences(context);
-        }
-
-        if (HideNavigationButtonsPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_ANSWERS_BUTTON
-            ));
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_CHAT_BUTTON
-            ));
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_CREATE_BUTTON
-            ));
-            if (SubredditCreateButtonPatch.isPatchIncluded()) {
-                addIndentedPreference(this, new BooleanSettingPreference(
-                        context,
-                        Settings.SUBREDDIT_CREATE_BUTTON
-                ));
-            }
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_DISCOVER_BUTTON
-            ));
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_GAMES_BUTTON
-            ));
-        }
-
-        Utils.setPreferenceTitlesToMultiLine(this);
+        Utils.setPreferenceTitlesToMultiLine(topGroup);
     }
 
-    private void addGlassPreferences(Context context) {
+    private void addGlassPreferences(Context context, boolean modernStyle) {
         // The modern style shows the settings on their own page, the legacy settings a flat list.
-        final boolean modernStyle = RedditSettingsStyle.isModernStyle();
         PreferenceGroup page = this;
+        SharedPreferences sharedPreferences = getSharedPreferences();
 
         if (modernStyle) {
             PreferenceScreen glassPage = RedditSettingsStyle.createSubPage(
                     getPreferenceManager(),
                     context,
                     "morphe_glass_navigation_bar_screen",
-                    str("morphe_glass_navigation_bar_title"),
+                    str("morphe_navigation_bar_style_screen_title"),
                     null
             );
             addPreference(glassPage);
             updateGlassPageSummary(glassPage);
-            glassPageSummaryListener = (sharedPreferences, key) -> {
+            glassPageSummaryListener = (prefs, key) -> {
                 if (Settings.GLASS_NAVIGATION_BAR.key.equals(key)) {
                     updateGlassPageSummary(glassPage);
                 }
             };
-            getSharedPreferences().registerOnSharedPreferenceChangeListener(glassPageSummaryListener);
+            if (sharedPreferences != null) {
+                sharedPreferences.registerOnSharedPreferenceChangeListener(glassPageSummaryListener);
+            }
             page = glassPage;
         }
 
@@ -160,6 +173,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 context,
                 Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS
         ));
+        look.addPreference(new BooleanSettingPreference(
+                context,
+                Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS
+        ));
 
         PreferenceGroup size = addPageCategory(context, page, modernStyle,
                 "morphe_glass_navigation_bar_category_size");
@@ -176,18 +193,14 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 Settings.GLASS_NAVIGATION_BAR_POSITION
         ));
 
-        PreferenceGroup buttons = addPageCategory(context, page, modernStyle,
-                "morphe_glass_navigation_bar_category_buttons");
-        buttons.addPreference(new BooleanSettingPreference(
-                context,
-                Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS
-        ));
         if (GlassNavigationBarPatch.isSearchButtonSupported()) {
-            buttons.addPreference(new BooleanSettingPreference(
+            PreferenceGroup searchAndTabs = addPageCategory(context, page, modernStyle,
+                    "morphe_glass_navigation_bar_category_search_tabs");
+            searchAndTabs.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON
             ));
-            buttons.addPreference(new BooleanSettingPreference(
+            searchAndTabs.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_TOP_TABS
             ));
@@ -195,15 +208,15 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
     }
 
     /**
-     * @return A new titled category on the page with the modern style, otherwise the page itself.
+     * @return A new titled category on the group with the modern style, otherwise the group itself.
      */
-    private static PreferenceGroup addPageCategory(Context context, PreferenceGroup page,
+    private static PreferenceGroup addPageCategory(Context context, PreferenceGroup group,
                                                    boolean modernStyle, String titleKey) {
-        if (!modernStyle) return page;
+        if (!modernStyle) return group;
 
         PreferenceCategory category = new PreferenceCategory(context);
         category.setTitle(str(titleKey));
-        page.addPreference(category);
+        group.addPreference(category);
         return category;
     }
 
