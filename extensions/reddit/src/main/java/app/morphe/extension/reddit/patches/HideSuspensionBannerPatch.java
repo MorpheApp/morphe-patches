@@ -26,4 +26,14 @@ public final class HideSuspensionBannerPatch {
     public static boolean hideSuspensionBanner() {
         return Settings.HIDE_SUSPENSION_BANNER.get();
     }
+
+    /**
+     * Injection point. Before Reddit 2026.37.0.
+     *
+     * @param isSuspended If the account is suspended.
+     * @return If the suspension banner is shown.
+     */
+    public static boolean showSuspensionBannerLegacy(boolean isSuspended) {
+        return isSuspended && !Settings.HIDE_SUSPENSION_BANNER.get();
+    }
 }

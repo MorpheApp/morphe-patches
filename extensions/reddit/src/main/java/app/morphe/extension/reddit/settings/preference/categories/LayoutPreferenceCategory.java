@@ -224,13 +224,6 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
             ));
         }
 
-        if (HideSuspensionBannerPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_SUSPENSION_BANNER
-            ));
-        }
-
         if (TabletGridFeedPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
@@ -574,6 +567,13 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_COMMUNITY_MENU_BADGE
+            ));
+        }
+
+        if (HideSuspensionBannerPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_SUSPENSION_BANNER
             ));
         }
     }
