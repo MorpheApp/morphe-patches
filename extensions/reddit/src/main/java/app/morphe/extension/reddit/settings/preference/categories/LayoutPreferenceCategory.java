@@ -44,6 +44,7 @@ import app.morphe.extension.reddit.patches.HideInteractivePostsPatch;
 import app.morphe.extension.reddit.patches.HideMediaViewerComponentsPatch;
 import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
 import app.morphe.extension.reddit.patches.HideRelatedPostsSectionPatch;
+import app.morphe.extension.reddit.patches.HideSuspensionBannerPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HighQualityAvatarsPatch;
@@ -98,6 +99,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 HideInteractivePostsPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideRelatedPostsSectionPatch.isPatchIncluded() ||
+                HideSuspensionBannerPatch.isPatchIncluded() ||
                 HideTrendingShelvesPatch.isPatchIncluded() ||
                 HideVideosForYouShelfPatch.isPatchIncluded() ||
                 AlwaysShowHidePatch.isPatchIncluded() ||
@@ -219,6 +221,13 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.DISABLE_REFRESH_ON_BACK
+            ));
+        }
+
+        if (HideSuspensionBannerPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_SUSPENSION_BANNER
             ));
         }
 
