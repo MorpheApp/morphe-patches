@@ -632,12 +632,36 @@ message AddToPlaylistButtonViewModel {
 
 message InnertubeCommandHolder {
     InnertubeCommand innertubeCommand = 169495254;
+    SerialCommand serialCommand = 170382688;
+}
+
+// Commands that run one after another, such as a log command before the command of a button.
+message SerialCommand {
+    repeated InnertubeCommandHolder commands = 1;
 }
 
 message InnertubeCommand {
     BrowseEndpoint browseEndpoint = 48687626;
+    WatchEndpoint watchEndpoint = 48687757;
     LikeEndpoint likeEndpoint = 63158558;
     OpenPopupAction openPopupAction = 98150882;
+    SignInEndpoint signInEndpoint = 49706687;
+    // Opens the Save to playlist panel of the video.
+    AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
+}
+
+message WatchEndpoint {
+    string videoId = 1;
+}
+
+// Command of the buttons that need an account, in a response without the account.
+message SignInEndpoint {
+    // Command that opened the response, such as the watch page of the video.
+    InnertubeCommand nextEndpoint = 2;
+}
+
+message AddToPlaylistEndpoint {
+    string videoId = 1;
 }
 
 // Command of the menu button of the feed videos.
