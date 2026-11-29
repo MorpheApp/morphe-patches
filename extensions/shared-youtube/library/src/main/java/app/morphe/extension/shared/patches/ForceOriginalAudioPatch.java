@@ -111,6 +111,16 @@ public class ForceOriginalAudioPatch {
     /**
      * Injection point.
      */
+    public static boolean disableVideoFormatsMaxFrameRate(boolean original) {
+        if (FORCE_ORIGINAL_AUDIO) {
+            return false;
+        }
+        return original;
+    }
+
+    /**
+     * Injection point.
+     */
     public static boolean isDefaultAudioStream(boolean isDefault, String audioTrackId, String audioTrackDisplayName) {
         if (FORCE_ORIGINAL_AUDIO) {
             try {

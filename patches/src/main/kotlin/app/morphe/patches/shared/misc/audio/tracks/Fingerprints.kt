@@ -200,7 +200,16 @@ internal fun getShortsQualityMenuControllerIsShortsPlayerFingerprint(
  */
 internal object SelectAudioStreamFingerprint : Fingerprint(
     filters = listOf(
-        // Replaced with 45673827L?
         literal(45666189L)
+    )
+)
+
+/**
+ * Flag that limits video formats to the max frame rate of the format filter config.
+ * Removed in YT 21.45+ and YTM 9.46+, where the limit is always used.
+ */
+internal object VideoFormatsMaxFrameRateFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45673827L)
     )
 )
