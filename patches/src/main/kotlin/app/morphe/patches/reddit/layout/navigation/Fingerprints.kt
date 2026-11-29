@@ -8,11 +8,14 @@
 package app.morphe.patches.reddit.layout.navigation
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
+import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
@@ -37,6 +40,40 @@ internal object BottomNavScreenListBuilderFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Lcom/reddit/launch/bottomnav/BottomNavTab;"
+        )
+    )
+)
+
+/**
+ * Integer constant, such as the Compose group key or lambda case number passed to the next call.
+ */
+private fun intConstant(location: InstructionLocation = InstructionLocation.MatchAfterAnywhere()) = anyInstruction(
+    opcode(Opcode.CONST_4),
+    opcode(Opcode.CONST_16),
+    opcode(Opcode.CONST),
+    opcode(Opcode.CONST_HIGH16),
+    location = location
+)
+
+/**
+ * Navigation tab UI model toString.
+ */
+internal object BottomNavTabUiModelToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("BottomNavTabUiModel(tab="),
+        string(", labelResId="),
+        fieldAccess(
+            opcode = Opcode.IGET,
+            type = "I",
+            location = MatchAfterWithin(5)
+        ),
+        string(", icon="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(5)
         )
     )
 )
@@ -88,9 +125,12 @@ internal object HomeTopBarAccountSlotFingerprint : Fingerprint(
             type = "Lcom/reddit/session/Session;"
         ),
         methodCall(smali = "Lcom/reddit/session/Session;->isLoggedOut()Z"),
+        // Plain button style of the Log in button.
+        fieldAccess(opcode = Opcode.SGET_OBJECT),
         fieldAccess(
             opcode = Opcode.SGET_OBJECT,
-            smali = "Lcom/reddit/ui/compose/ds/ButtonSize;->Medium:Lcom/reddit/ui/compose/ds/ButtonSize;"
+            smali = "Lcom/reddit/ui/compose/ds/ButtonSize;->Medium:Lcom/reddit/ui/compose/ds/ButtonSize;",
+            location = MatchAfterImmediately()
         ),
         // Design system button: click, modifier, ..., size, ..., composer and the changed and default flags.
         methodCall(
@@ -135,17 +175,21 @@ internal object ProfileTabAvatarIconFingerprint : Fingerprint(
             returnType = "Z",
             location = MatchAfterWithin(3)
         ),
+        // Lambda case number.
+        intConstant(MatchAfterWithin(5)),
         methodCall(
             opcode = Opcode.INVOKE_DIRECT,
             name = "<init>",
             parameters = listOf("Ljava/lang/Object;", "Z", "I"),
-            location = MatchAfterWithin(5)
+            location = MatchAfterImmediately()
         ),
+        // Compose group key.
+        intConstant(MatchAfterImmediately()),
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("I", "L", "L"),
             returnType = "Landroidx/compose/runtime/internal/a;",
-            location = MatchAfterWithin(3)
+            location = MatchAfterImmediately()
         )
     )
 )

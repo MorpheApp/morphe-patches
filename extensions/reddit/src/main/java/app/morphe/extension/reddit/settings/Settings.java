@@ -13,6 +13,7 @@ import static app.morphe.extension.shared.settings.Setting.parent;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 import static app.morphe.extension.shared.settings.Setting.parentsAll;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch.AutoModeratorComments;
@@ -62,14 +63,11 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SEARCH_BUTTON = new BooleanSetting("morphe_glass_navigation_bar_search_button", FALSE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs", TRUE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
     public static final StringSetting NAVIGATION_BAR_TABS = new StringSetting("morphe_navigation_bar_tabs", "", true);
-    public static final BooleanSetting HIDE_ANSWERS_BUTTON = new BooleanSetting("morphe_hide_answers_button", FALSE, true);
-    public static final BooleanSetting HIDE_CHAT_BUTTON = new BooleanSetting("morphe_hide_chat_button", FALSE, true);
-    public static final BooleanSetting HIDE_CREATE_BUTTON = new BooleanSetting("morphe_hide_create_button", FALSE, true);
     public static final BooleanSetting SUBREDDIT_CREATE_BUTTON = new BooleanSetting("morphe_subreddit_create_button", FALSE, true,
             new Setting.Availability() {
                 @Override
                 public boolean isAvailable() {
-                    return HideNavigationButtonsPatch.isTabRemoved("Post");
+                    return HideNavigationButtonsPatch.isTabRemoved(HideNavigationButtonsPatch.TAB_POST);
                 }
 
                 @Override
@@ -77,8 +75,6 @@ public class Settings extends BaseSettings {
                     return List.of(NAVIGATION_BAR_TABS);
                 }
             });
-    public static final BooleanSetting HIDE_DISCOVER_BUTTON = new BooleanSetting("morphe_hide_discover_button", FALSE, true);
-    public static final BooleanSetting HIDE_GAMES_BUTTON = new BooleanSetting("morphe_hide_games_button", FALSE, true);
 
     // Post buttons
     public static final BooleanSetting HIDE_POST_AWARD_BUTTON = new BooleanSetting("morphe_hide_post_award_button", FALSE, true);
@@ -217,6 +213,11 @@ public class Settings extends BaseSettings {
     private static final BooleanSetting DEPRECATED_HIDE_TRENDING_TODAY_SHELF = new BooleanSetting("morphe_hide_trending_today_shelf", FALSE, true);
     private static final BooleanSetting DEPRECATED_SANITIZE_URL_QUERY = new BooleanSetting("morphe_sanitize_url_query", TRUE);
     private static final BooleanSetting DEPRECATED_SHOW_VIEW_COUNT = new BooleanSetting("morphe_show_view_count", FALSE, true);
+    private static final BooleanSetting DEPRECATED_HIDE_ANSWERS_BUTTON = new BooleanSetting("morphe_hide_answers_button", FALSE, true);
+    private static final BooleanSetting DEPRECATED_HIDE_CHAT_BUTTON = new BooleanSetting("morphe_hide_chat_button", FALSE, true);
+    private static final BooleanSetting DEPRECATED_HIDE_CREATE_BUTTON = new BooleanSetting("morphe_hide_create_button", FALSE, true);
+    private static final BooleanSetting DEPRECATED_HIDE_DISCOVER_BUTTON = new BooleanSetting("morphe_hide_discover_button", FALSE, true);
+    private static final BooleanSetting DEPRECATED_HIDE_GAMES_BUTTON = new BooleanSetting("morphe_hide_games_button", FALSE, true);
 
     static {
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_BLUR,
@@ -238,6 +239,28 @@ public class Settings extends BaseSettings {
         if (DEPRECATED_SHOW_VIEW_COUNT.get()) {
             VIEW_COUNT.save(ViewCount.SHOW);
             DEPRECATED_SHOW_VIEW_COUNT.resetToDefault();
+        }
+
+        // Hide button switches were replaced by the navigation bar editor.
+        // Removed tabs are prefixed with '-', and tabs the setting doesn't mention keep their app position.
+        List<String> removedTabs = new ArrayList<>();
+        if (DEPRECATED_HIDE_ANSWERS_BUTTON.get()) removedTabs.add("-Answers");
+        if (DEPRECATED_HIDE_CHAT_BUTTON.get()) removedTabs.add("-Chat");
+        if (DEPRECATED_HIDE_CREATE_BUTTON.get()) removedTabs.add("-Post");
+        if (DEPRECATED_HIDE_DISCOVER_BUTTON.get()) {
+            removedTabs.add("-Communities");
+            removedTabs.add("-MyCommunities");
+        }
+        if (DEPRECATED_HIDE_GAMES_BUTTON.get()) removedTabs.add("-Games");
+        if (!removedTabs.isEmpty()) {
+            if (NAVIGATION_BAR_TABS.isSetToDefault()) {
+                NAVIGATION_BAR_TABS.save(String.join(",", removedTabs));
+            }
+            DEPRECATED_HIDE_ANSWERS_BUTTON.resetToDefault();
+            DEPRECATED_HIDE_CHAT_BUTTON.resetToDefault();
+            DEPRECATED_HIDE_CREATE_BUTTON.resetToDefault();
+            DEPRECATED_HIDE_DISCOVER_BUTTON.resetToDefault();
+            DEPRECATED_HIDE_GAMES_BUTTON.resetToDefault();
         }
 
         // endregion

@@ -35,7 +35,7 @@ public final class NavigationProfileButtonPreference extends SwitchPreference im
         setSummaryOff(str("morphe_navigation_bar_profile_button_summary_off"));
         updateFromSetting();
         setOnPreferenceChangeListener((preference, newValue) -> {
-            HideNavigationButtonsPatch.setTabRemoved("Profile", (Boolean) newValue);
+            HideNavigationButtonsPatch.setTabRemoved(HideNavigationButtonsPatch.TAB_PROFILE, (Boolean) newValue);
             AbstractPreferenceFragment.setRestartNeeded();
             return true;
         });
@@ -43,6 +43,6 @@ public final class NavigationProfileButtonPreference extends SwitchPreference im
 
     @Override
     public void updateFromSetting() {
-        setChecked(HideNavigationButtonsPatch.isTabRemoved("Profile"));
+        setChecked(HideNavigationButtonsPatch.isTabRemoved(HideNavigationButtonsPatch.TAB_PROFILE));
     }
 }

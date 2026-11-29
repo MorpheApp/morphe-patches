@@ -62,8 +62,21 @@ public final class HideNavigationButtonsPatch {
         Object[] patch_getTabModels();
     }
 
+    public static final String TAB_HOME = "Home";
+    public static final String TAB_POST = "Post";
+    public static final String TAB_PROFILE = "Profile";
+
+    /**
+     * Prefix of a tab name in the setting that marks the tab as removed.
+     */
+    private static final String REMOVED_PREFIX = "-";
+    private static final String SEPARATOR = ",";
+
     private static final Map<String, NavigationButtonLegacy> labelToButtonLegacy = new HashMap<>();
     private static final Map<String, Integer> offeredTabs = new LinkedHashMap<>();
+    /**
+     * Tabs the app builds but doesn't show, which are offered as removed tabs.
+     */
     private static final Set<String> extraTabs = new HashSet<>();
     private static volatile boolean reorderSupported;
     @Nullable
@@ -94,11 +107,11 @@ public final class HideNavigationButtonsPatch {
         return reorderSupported;
     }
 
-    public static boolean isUnremovable(@Nullable String name) {
-        if ("Profile".equals(name)) {
+    public static boolean isUnremovable(String name) {
+        if (TAB_PROFILE.equals(name)) {
             return !NavigationProfileButtonPatch.isPatchIncluded();
         }
-        return "Home".equals(name);
+        return TAB_HOME.equals(name);
     }
 
     @Nullable
@@ -113,16 +126,50 @@ public final class HideNavigationButtonsPatch {
     }
 
     public static void openProfileTab() {
-        try {
-            Object screen = navigationScreenRef.get();
-            Object model = profileTabModel;
-            Object params = navigationParams;
-            if (screen instanceof NavigationScreenInterface navigationScreen && model != null && params != null) {
-                navigationScreen.patch_openTab(model, params);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "openProfileTab failure", ex);
+        Object screen = navigationScreenRef.get();
+        Object model = profileTabModel;
+        Object params = navigationParams;
+        if (screen instanceof NavigationScreenInterface navigationScreen && model != null && params != null) {
+            navigationScreen.patch_openTab(model, params);
         }
+    }
+
+    /**
+     * @return Offered tabs mapped to their label string resource id (0 if unknown), in app order.
+     */
+    public static Map<String, Integer> getOfferedTabs() {
+        synchronized (offeredTabs) {
+            if (!offeredTabs.isEmpty()) {
+                return new LinkedHashMap<>(offeredTabs);
+            }
+        }
+
+        // The navigation bar was not built yet.
+        Map<String, Integer> fallback = new LinkedHashMap<>();
+        for (String name : List.of(TAB_HOME, "Communities", TAB_POST, "Chat", "Inbox", TAB_PROFILE)) {
+            fallback.put(name, 0);
+        }
+        return fallback;
+    }
+
+    /**
+     * Tab names of the setting in bar order, mapped to whether the tab is removed.
+     */
+    private static Map<String, Boolean> parseSetting() {
+        Map<String, Boolean> tabs = new LinkedHashMap<>();
+        for (String part : Settings.NAVIGATION_BAR_TABS.get().split(SEPARATOR)) {
+            String token = part.trim();
+            boolean removed = token.startsWith(REMOVED_PREFIX);
+            String name = removed ? token.substring(REMOVED_PREFIX.length()).trim() : token;
+            if (!name.isEmpty() && !tabs.containsKey(name)) {
+                tabs.put(name, removed && !isUnremovable(name));
+            }
+        }
+        return tabs;
+    }
+
+    public static boolean isTabRemoved(String name) {
+        return Boolean.TRUE.equals(parseSetting().get(name));
     }
 
     /**
@@ -134,73 +181,23 @@ public final class HideNavigationButtonsPatch {
         computeTabLists(visible, removedTabs);
         visible.remove(name);
         removedTabs.remove(name);
-        if (removed) {
-            removedTabs.add(name);
-        } else {
-            visible.add(name);
-        }
+        (removed ? removedTabs : visible).add(name);
         saveTabLists(visible, removedTabs);
     }
 
     public static void saveTabLists(List<String> visible, List<String> removed) {
-        List<String> tokens = new ArrayList<>(visible.size() + removed.size());
-        tokens.addAll(visible);
+        List<String> tokens = new ArrayList<>(visible);
         for (String name : removed) {
-            tokens.add("-" + name);
+            tokens.add(REMOVED_PREFIX + name);
         }
-        Settings.NAVIGATION_BAR_TABS.save(String.join(",", tokens));
-    }
-
-    /**
-     * @return Offered tabs mapped to their label string resource id, in app order.
-     */
-    public static Map<String, Integer> getOfferedTabs() {
-        synchronized (offeredTabs) {
-            if (!offeredTabs.isEmpty()) {
-                return new LinkedHashMap<>(offeredTabs);
+        // Keep tabs the app doesn't offer now, such as Chat while signed out.
+        for (Map.Entry<String, Boolean> entry : parseSetting().entrySet()) {
+            String name = entry.getKey();
+            if (!visible.contains(name) && !removed.contains(name)) {
+                tokens.add(entry.getValue() ? REMOVED_PREFIX + name : name);
             }
         }
-        Map<String, Integer> fallback = new LinkedHashMap<>();
-        fallback.put("Home", 0);
-        fallback.put("Communities", 0);
-        fallback.put("Post", 0);
-        fallback.put("Chat", 0);
-        fallback.put("Inbox", 0);
-        fallback.put("Profile", 0);
-        return fallback;
-    }
-
-    public static boolean hasAnyLegacyHideSwitch() {
-        return Settings.HIDE_ANSWERS_BUTTON.get()
-                || Settings.HIDE_CHAT_BUTTON.get()
-                || Settings.HIDE_CREATE_BUTTON.get()
-                || Settings.HIDE_DISCOVER_BUTTON.get()
-                || Settings.HIDE_GAMES_BUTTON.get();
-    }
-
-    public static void resetLegacyHideSwitches() {
-        Settings.HIDE_ANSWERS_BUTTON.resetToDefault();
-        Settings.HIDE_CHAT_BUTTON.resetToDefault();
-        Settings.HIDE_CREATE_BUTTON.resetToDefault();
-        Settings.HIDE_DISCOVER_BUTTON.resetToDefault();
-        Settings.HIDE_GAMES_BUTTON.resetToDefault();
-    }
-
-    public static boolean isTabRemoved(@Nullable String name) {
-        if (name == null || isUnremovable(name)) {
-            return false;
-        }
-        String raw = Settings.NAVIGATION_BAR_TABS.get().trim();
-        if (raw.isEmpty()) {
-            return isLegacyHidden(name);
-        }
-        for (String part : raw.split(",")) {
-            String token = part.trim();
-            if (token.startsWith("-") && token.substring(1).trim().equals(name)) {
-                return true;
-            }
-        }
-        return false;
+        Settings.NAVIGATION_BAR_TABS.save(String.join(SEPARATOR, tokens));
     }
 
     public static void computeTabLists(List<String> outVisible, List<String> outRemoved) {
@@ -210,92 +207,42 @@ public final class HideNavigationButtonsPatch {
     private static void computeTabLists(Collection<String> appOrder,
                                         List<String> outVisible,
                                         List<String> outRemoved) {
+        for (Map.Entry<String, Boolean> entry : parseSetting().entrySet()) {
+            String name = entry.getKey();
+            if (appOrder.contains(name)) {
+                (entry.getValue() ? outRemoved : outVisible).add(name);
+            }
+        }
+
         Set<String> extra;
         synchronized (extraTabs) {
             extra = new HashSet<>(extraTabs);
         }
-        String raw = Settings.NAVIGATION_BAR_TABS.get().trim();
-        if (raw.isEmpty()) {
-            for (String tab : appOrder) {
-                if (extra.contains(tab) || (!isUnremovable(tab) && isLegacyHidden(tab))) {
-                    outRemoved.add(tab);
-                } else {
-                    outVisible.add(tab);
-                }
-            }
-            return;
-        }
 
-        Set<String> appSet = new LinkedHashSet<>(appOrder);
-        Set<String> mentioned = new HashSet<>();
-        for (String part : raw.split(",")) {
-            String token = part.trim();
-            if (token.isEmpty()) {
-                continue;
-            }
-            boolean removed = token.startsWith("-");
-            String name = removed ? token.substring(1).trim() : token;
-            if (name.isEmpty()) {
-                continue;
-            }
-            if (isUnremovable(name) && removed) {
-                continue;
-            }
-            if (!mentioned.add(name) || !appSet.contains(name)) {
-                continue;
-            }
-            if (removed) {
-                outRemoved.add(name);
-            } else {
-                outVisible.add(name);
-            }
-        }
-
-        // Keep tabs offered by the app that aren't in the setting in their app position relative to neighbours.
+        // Tabs the setting doesn't mention keep their app position relative to their neighbours.
         List<String> appList = new ArrayList<>(appOrder);
-        for (int i = 0; i < appList.size(); i++) {
+        for (int i = 0, size = appList.size(); i < size; i++) {
             String tab = appList.get(i);
-            if (mentioned.contains(tab)) {
+            if (outVisible.contains(tab) || outRemoved.contains(tab)) {
                 continue;
             }
             if (extra.contains(tab)) {
                 outRemoved.add(tab);
                 continue;
             }
-            int insertAt = -1;
-            for (int prev = i - 1; prev >= 0; prev--) {
-                int idx = outVisible.indexOf(appList.get(prev));
-                if (idx >= 0) {
-                    insertAt = idx + 1;
-                    break;
-                }
-            }
-            if (insertAt < 0) {
-                for (int next = i + 1; next < appList.size(); next++) {
-                    int idx = outVisible.indexOf(appList.get(next));
-                    if (idx >= 0) {
-                        insertAt = idx;
-                        break;
-                    }
-                }
-            }
-            if (insertAt < 0) {
-                outVisible.add(tab);
-            } else {
-                outVisible.add(insertAt, tab);
-            }
-        }
-    }
 
-    private static boolean isLegacyHidden(String name) {
-        return switch (name) {
-            case "Answers" -> Settings.HIDE_ANSWERS_BUTTON.get();
-            case "Chat" -> Settings.HIDE_CHAT_BUTTON.get();
-            case "Post" -> Settings.HIDE_CREATE_BUTTON.get();
-            case "Communities", "MyCommunities" -> Settings.HIDE_DISCOVER_BUTTON.get();
-            case "Games" -> Settings.HIDE_GAMES_BUTTON.get();
-            default -> false;
-        };
+            int insertAt = -1;
+            for (int previous = i - 1; previous >= 0 && insertAt < 0; previous--) {
+                int index = outVisible.indexOf(appList.get(previous));
+                if (index >= 0) {
+                    insertAt = index + 1;
+                }
+            }
+            for (int next = i + 1; next < size && insertAt < 0; next++) {
+                insertAt = outVisible.indexOf(appList.get(next));
+            }
+            outVisible.add(insertAt < 0 ? outVisible.size() : insertAt, tab);
+        }
     }
 
     /**
@@ -359,7 +306,7 @@ public final class HideNavigationButtonsPatch {
             Set<String> added = new HashSet<>();
             for (Object model : models) {
                 String name = getTabName(model);
-                if (name == null || "Home".equals(name) || "Profile".equals(name)
+                if (name == null || TAB_HOME.equals(name) || TAB_PROFILE.equals(name)
                         || listed.contains(name) || !added.add(name)) {
                     continue;
                 }
@@ -411,7 +358,7 @@ public final class HideNavigationButtonsPatch {
                     if (tabEnum != null) {
                         String name = tabEnum.name();
                         // The icon getter is only added with the profile button.
-                        if ("Profile".equals(name) && NavigationProfileButtonPatch.isPatchIncluded()) {
+                        if (TAB_PROFILE.equals(name) && NavigationProfileButtonPatch.isPatchIncluded()) {
                             profileTabModel = item;
                             profileIcon = tabItem.patch_getIcon();
                         }
@@ -434,13 +381,12 @@ public final class HideNavigationButtonsPatch {
             synchronized (extraTabs) {
                 hasExtraTabs = !extraTabs.isEmpty();
             }
-            if (!hasExtraTabs && Settings.NAVIGATION_BAR_TABS.get().trim().isEmpty() && !hasAnyLegacyHideSwitch()) {
+            if (!hasExtraTabs && Settings.NAVIGATION_BAR_TABS.get().isEmpty()) {
                 return tabs;
             }
 
             List<String> visibleNames = new ArrayList<>(seenOffered.size());
-            List<String> removedNames = new ArrayList<>();
-            computeTabLists(seenOffered.keySet(), visibleNames, removedNames);
+            computeTabLists(seenOffered.keySet(), visibleNames, new ArrayList<>());
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());
             for (String name : visibleNames) {
@@ -460,7 +406,7 @@ public final class HideNavigationButtonsPatch {
     private enum NavigationButtonLegacy {
         ANSWERS("Answers", "answers_label"),
         CHAT("Chat", "label_chat"),
-        CREATE("Post", "action_create"),
+        CREATE(TAB_POST, "action_create"),
         DISCOVER("Communities", "communities_label"),
         GAMES("Games", "label_games");
 

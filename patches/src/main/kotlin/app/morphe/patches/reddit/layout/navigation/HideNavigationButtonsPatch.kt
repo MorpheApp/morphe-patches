@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -35,7 +34,6 @@ import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
@@ -60,10 +58,6 @@ private const val EXTENSION_PROFILE_BUTTON_CLASS =
 
 private const val EXTENSION_AVATAR_ICON_FACTORY_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/NavigationProfileButtonPatch$AvatarIconFactory;"
-
-private const val COMPOSABLE_LAMBDA_TYPE = "Landroidx/compose/runtime/internal/a;"
-
-private val CONST_OPCODES = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST, Opcode.CONST_HIGH16)
 
 private const val EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS =
     "Lapp/morphe/extension/reddit/patches/SubredditCreateButtonPatch;"
@@ -120,9 +114,12 @@ val hideNavigationButtonsPatch = patch(
         val tabModelType = BottomNavScreenListBuilderFingerprint.let {
             val tabField = it.instructionMatches.last().fieldReference
             mutableClassDefBy(tabField.definingClass).apply {
-                val labelResIdField = instanceFields.first { field -> field.type == "I" }
                 addPatchInterface(EXTENSION_NAVIGATION_TAB_INTERFACE, "patch_getTab", tabField)
-                addPatchInterface(EXTENSION_NAVIGATION_TAB_INTERFACE, "patch_getLabelResId", labelResIdField)
+                addPatchInterface(
+                    EXTENSION_NAVIGATION_TAB_INTERFACE,
+                    "patch_getLabelResId",
+                    BottomNavTabUiModelToStringFingerprint.instructionMatches[2].fieldReference
+                )
             }
 
             it.method.addInstructions(
@@ -196,10 +193,11 @@ val hideNavigationButtonsPatch = patch(
         // region Profile button in the top bar
 
         if (is_2026_46_0_or_greater) {
-            mutableClassDefBy(tabModelType).apply {
-                val iconField = instanceFields.first { field -> field.type == COMPOSABLE_LAMBDA_TYPE }
-                addPatchInterface(EXTENSION_NAVIGATION_TAB_INTERFACE, "patch_getIcon", iconField)
-            }
+            mutableClassDefBy(tabModelType).addPatchInterface(
+                EXTENSION_NAVIGATION_TAB_INTERFACE,
+                "patch_getIcon",
+                BottomNavTabUiModelToStringFingerprint.instructionMatches.last().fieldReference
+            )
 
             val clickConstructor = BottomNavTabClickFingerprint.method
             val clickType = clickConstructor.definingClass
@@ -238,24 +236,17 @@ val hideNavigationButtonsPatch = patch(
             ProfileTabAvatarIconFingerprint.let {
                 val sessionModeField = it.instructionMatches[1].fieldReference
                 val signedInMethod = it.instructionMatches[2].methodReference
-                val iconConstructorMatch = it.instructionMatches[3]
-                val iconConstructor = iconConstructorMatch.methodReference
-                val rememberMatch = it.instructionMatches[4]
-                val rememberMethod = rememberMatch.methodReference
-
-                fun literalBefore(index: Int): Int {
-                    val instruction = it.method.getInstruction(index - 1)
-                    if (instruction.opcode !in CONST_OPCODES || instruction !is NarrowLiteralInstruction) {
-                        throw PatchException("Expected a constant before index $index: ${instruction.opcode}")
-                    }
-                    return instruction.narrowLiteral
-                }
-
-                val iconCase = literalBefore(iconConstructorMatch.index)
-                val rememberKey = literalBefore(rememberMatch.index)
+                val iconCase = it.method.getInstruction<NarrowLiteralInstruction>(
+                    it.instructionMatches[3].index
+                ).narrowLiteral
+                val iconConstructor = it.instructionMatches[4].methodReference
+                val rememberKey = it.method.getInstruction<NarrowLiteralInstruction>(
+                    it.instructionMatches[5].index
+                ).narrowLiteral
+                val rememberMethod = it.instructionMatches[6].methodReference
 
                 mutableClassDefBy(sessionModeField.definingClass).apply {
-                    // Builds the avatar icon the You tab shows while signed in.
+                    // Builds the avatar icon the You tab shows while signed in, in its unselected state.
                     ImmutableMethod(
                         type,
                         "patch_createAvatarIcon",
@@ -302,28 +293,13 @@ val hideNavigationButtonsPatch = patch(
 
             HomeTopBarAccountSlotFingerprint.let {
                 val loggedOutMatch = it.instructionMatches[1]
-                val buttonSizeMatch = it.instructionMatches[2]
-                val buttonMatch = it.instructionMatches[3]
+                val plainStyleField = it.instructionMatches[2].fieldReference
+                val buttonMatch = it.instructionMatches.last()
                 val buttonMethod = buttonMatch.methodReference
                 val buttonParameters = buttonMethod.parameterTypes
 
-                // The hard-coded Compose flags below only fit this signature.
-                if (buttonParameters.size != 17 ||
-                    buttonParameters[10].toString() != "Lcom/reddit/ui/compose/ds/ButtonSize;" ||
-                    buttonParameters.takeLast(3).any { type -> type.toString() != "I" }
-                ) {
-                    throw PatchException("Unexpected design system button signature: $buttonMethod")
-                }
-
-                val plainStyleInstruction = it.method.getInstruction(buttonSizeMatch.index - 1)
-                if (plainStyleInstruction.opcode != Opcode.SGET_OBJECT || plainStyleInstruction !is ReferenceInstruction) {
-                    throw PatchException(
-                        "Expected a button style before index ${buttonSizeMatch.index}: ${plainStyleInstruction.opcode}"
-                    )
-                }
-                val plainStyleField = plainStyleInstruction.reference
-
                 // Draws an icon-only Brand style XSmall button, like the app's own top bar buttons.
+                // 0xc30, 0x6 and 0x19f4 are the Compose changed and default flags for the arguments passed here.
                 val drawProfileButtonMethod = ImmutableMethod(
                     it.classDef.type,
                     "patch_drawProfileButton",

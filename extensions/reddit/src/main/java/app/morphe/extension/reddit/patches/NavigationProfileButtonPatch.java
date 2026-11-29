@@ -37,7 +37,7 @@ public final class NavigationProfileButtonPatch {
 
     // Read once so the Compose slot table shape stays fixed until restart.
     private static final boolean ENABLED =
-            isPatchIncluded() && HideNavigationButtonsPatch.isTabRemoved("Profile");
+            isPatchIncluded() && HideNavigationButtonsPatch.isTabRemoved(HideNavigationButtonsPatch.TAB_PROFILE);
 
     // Must use anonymous declaration.
     // Using a lambda creates a different bytecode that throws AbstractMethodError when clicked.

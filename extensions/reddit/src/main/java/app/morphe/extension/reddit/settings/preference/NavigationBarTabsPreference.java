@@ -14,7 +14,6 @@ import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.preference.Preference;
 import android.util.Pair;
@@ -116,26 +115,17 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 () -> {
                     List<String> newVisible = collectTags(editor.visibleContainer);
                     List<String> newRemoved = collectTags(editor.removedContainer);
-                    boolean changed = !newVisible.equals(initialVisible)
-                            || !newRemoved.equals(initialRemoved);
-                    boolean migrating = Settings.NAVIGATION_BAR_TABS.get().trim().isEmpty()
-                            && HideNavigationButtonsPatch.hasAnyLegacyHideSwitch();
-
-                    if (changed || migrating) {
+                    if (!newVisible.equals(initialVisible) || !newRemoved.equals(initialRemoved)) {
                         HideNavigationButtonsPatch.saveTabLists(newVisible, newRemoved);
                         updateFromSetting();
-                        if (changed) {
-                            AbstractPreferenceFragment.setRestartNeeded();
-                        }
+                        AbstractPreferenceFragment.setRestartNeeded();
                     }
                 },
                 () -> {},
                 str("morphe_settings_reset"),
                 () -> {
-                    if (!Settings.NAVIGATION_BAR_TABS.isSetToDefault()
-                            || HideNavigationButtonsPatch.hasAnyLegacyHideSwitch()) {
+                    if (!Settings.NAVIGATION_BAR_TABS.isSetToDefault()) {
                         Settings.NAVIGATION_BAR_TABS.resetToDefault();
-                        HideNavigationButtonsPatch.resetLegacyHideSwitches();
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
@@ -250,7 +240,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
 
             if (!HideNavigationButtonsPatch.isUnremovable(tabName)) {
                 View minusButton = createActionButton(
-                        context, minusIconId, "\u2212", textColor, str("morphe_settings_remove"));
+                        context, minusIconId, "−", textColor, str("morphe_settings_remove"));
                 minusButton.setOnClickListener(v -> {
                     visibleContainer.removeView(row);
                     addRemovedRow(tabName);
@@ -418,23 +408,17 @@ public final class NavigationBarTabsPreference extends Preference implements Set
 
     private static String getTabLabel(Context context, String tabName, int labelResId) {
         if (labelResId != 0) {
-            try {
-                String label = context.getString(labelResId);
-                if (!label.isEmpty()) {
-                    return label;
-                }
-            } catch (Resources.NotFoundException ignored) {
-            }
+            return context.getString(labelResId);
         }
         return switch (tabName) {
-            case "Home" -> str("morphe_navigation_bar_tab_home");
+            case HideNavigationButtonsPatch.TAB_HOME -> str("morphe_navigation_bar_tab_home");
             case "Communities", "MyCommunities" -> str("morphe_navigation_bar_tab_communities");
             case "Answers" -> str("morphe_navigation_bar_tab_answers");
-            case "Post" -> str("morphe_navigation_bar_tab_create");
+            case HideNavigationButtonsPatch.TAB_POST -> str("morphe_navigation_bar_tab_create");
             case "Chat" -> str("morphe_navigation_bar_tab_chat");
             case "Inbox", "UnifiedInbox" -> str("morphe_navigation_bar_tab_inbox");
             case "Games" -> str("morphe_navigation_bar_tab_games");
-            case "Profile" -> str("morphe_navigation_bar_tab_profile");
+            case HideNavigationButtonsPatch.TAB_PROFILE -> str("morphe_navigation_bar_tab_profile");
             default -> tabName;
         };
     }

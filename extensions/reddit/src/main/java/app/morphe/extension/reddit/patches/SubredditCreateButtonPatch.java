@@ -40,7 +40,7 @@ public final class SubredditCreateButtonPatch {
 
     // Read once so the Compose slot table shape stays fixed until restart.
     private static final boolean ENABLED =
-            HideNavigationButtonsPatch.isTabRemoved("Post") && Settings.SUBREDDIT_CREATE_BUTTON.get();
+            HideNavigationButtonsPatch.isTabRemoved(HideNavigationButtonsPatch.TAB_POST) && Settings.SUBREDDIT_CREATE_BUTTON.get();
 
     private static final String SUBREDDIT_PREFIX = "r/";
 
