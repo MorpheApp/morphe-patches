@@ -56,9 +56,9 @@ private const val TOP_TABS_LIST_STATE_INTERFACE =
 
 @Suppress("unused")
 val glassNavigationBarPatch = patch(
-    name = "Glass navigation bar",
-    description = "Adds an option to show the bottom navigation bar, or the side rail on tablets, " +
-        "as a floating translucent capsule. This patch works with Reddit 2026.24.0 and newer."
+    name = "Customize navigation bar",
+    description = "Adds options to restyle the bottom navigation bar, or the side rail on tablets, " +
+        "as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -67,7 +67,7 @@ val glassNavigationBarPatch = patch(
     execute {
         if (!is_2026_24_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Glass navigation bar' requires Reddit 2026.24.0+"
+                "'Customize navigation bar' requires Reddit 2026.24.0+"
             )
         }
 
