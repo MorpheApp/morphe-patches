@@ -726,6 +726,52 @@ internal fun sharedLithoFilterPatch(
             }
 
             // endregion
+
+            // region Filtered views
+
+            // A filtered view of a list, such as the related videos of the watch page in landscape, keeps the
+            // positions of its items in the list. When items are removed from the list, the view notifies its
+            // observers before it moves back the positions of its items after them. The watch page reads the
+            // view during the notification, which then reads past the end of the list and throws, and the view
+            // never moves the positions back. The next read of the view, such as when the device is rotated, then
+            // crashes the app. So the positions are moved back before the observers are notified.
+            FilteredListViewItemsRemovedFingerprint.let {
+                it.method.apply {
+                    val positionsField = it.instructionMatches[0].fieldReference
+                    val notifyIndex = it.instructionMatches[3].index
+                    val notifyMethod = it.instructionMatches[3].methodReference
+                    val notifyCall = getInstruction<FiveRegisterInstruction>(notifyIndex)
+                    val viewRegister = notifyCall.registerC
+                    val startRegister = notifyCall.registerD
+                    val countRegister = notifyCall.registerE
+                    // The number of items removed from the list.
+                    val removedCountRegister = implementation!!.registerCount - 1
+                    val positionsRegister = getFreeRegisterProvider(
+                        notifyIndex,
+                        1,
+                        viewRegister,
+                        startRegister,
+                        countRegister,
+                        removedCountRegister
+                    ).getFreeRegister()
+
+                    // The notification keeps its labels, and the method returns after it.
+                    replaceInstruction(
+                        notifyIndex,
+                        "iget-object v$positionsRegister, v$viewRegister, $positionsField"
+                    )
+                    addInstructions(
+                        notifyIndex + 1,
+                        """
+                            invoke-static { v$positionsRegister, v$startRegister, v$removedCountRegister }, $EXTENSION_CLASS->moveFilteredViewPositionsBack(Ljava/util/ArrayList;II)V
+                            invoke-virtual { v$viewRegister, v$startRegister, v$countRegister }, $notifyMethod
+                            return-void
+                        """
+                    )
+                }
+            }
+
+            // endregion
         }
 
         // endregion

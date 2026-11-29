@@ -554,6 +554,29 @@ public final class LithoFilterPatch {
 
     /**
      * Injection point.
+     * Called on the main thread when items are removed from the list of a filtered view, such as the related videos
+     * of the watch page in landscape, before the view notifies its observers.
+     * <p>
+     * The view keeps the positions of its items in the list, and moves back the positions of its items after the
+     * removed items only after the notification. The watch page reads the view during the notification,
+     * so the positions are moved back here.
+     *
+     * @param positions The positions of the items of the view in the list, without the removed items.
+     * @param start     The index in the view of the first item after the removed items.
+     * @param count     The number of items removed from the list.
+     */
+    public static void moveFilteredViewPositionsBack(ArrayList<Integer> positions, int start, int count) {
+        try {
+            for (int i = start, size = positions.size(); i < size; i++) {
+                positions.set(i, positions.get(i) - count);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "moveFilteredViewPositionsBack failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
      * Called for each item after an item that is removed from a grid, on the main thread.
      * <p>
      * The item moves back by one position, and can move to another column. The position is changed
