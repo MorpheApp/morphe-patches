@@ -113,12 +113,13 @@ public class SBRequester {
 
                     String uuid = obj.getString("UUID");
                     final boolean locked = obj.getInt("locked") == 1;
+                    final int votes = obj.getInt("votes");
                     String categoryKey = obj.getString("category");
                     SegmentCategory category = SegmentCategory.byCategoryKey(categoryKey);
                     if (category == null) {
                         Logger.printException(() -> "Received unknown category: " + categoryKey); // should never happen
                     } else if ((end - start) >= minSegmentDuration || category == SegmentCategory.HIGHLIGHT) {
-                        segments.add(new SponsorSegment(category, uuid, start, end, locked));
+                        segments.add(new SponsorSegment(category, uuid, start, end, locked, votes));
                     }
                 }
                 Logger.printDebug(() -> {
@@ -154,22 +155,22 @@ public class SBRequester {
             segments.clear();
             // Test auto-hide skip button:
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 5000, 120000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 5000, 120000, false, 0));
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 10000, 60000, false));
+            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 10000, 60000, false, 0));
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.INTERACTION, "debug", 15000, 20000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTERACTION, "debug", 15000, 20000, false, 0));
             // Button should appear _twice_ (at 21s and 27s)
-            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 21000, 30000, false));
+            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 21000, 30000, false, 0));
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.OUTRO, "debug", 24000, 27000, false));
+            segments.add(new SponsorSegment(SegmentCategory.OUTRO, "debug", 24000, 27000, false, 0));
 
 
             // Test seekbar visibility:
             // All three segments should be viewable on the seekbar
-            segments.add(new SponsorSegment(SegmentCategory.MUSIC_OFFTOPIC, "debug", 200000, 300000, false));
-            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 200000, 250000, false));
-            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 200000, 330000, false));
+            segments.add(new SponsorSegment(SegmentCategory.MUSIC_OFFTOPIC, "debug", 200000, 300000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 200000, 250000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 200000, 330000, false, 0));
         }
 
         // Test undo skip functionality.
@@ -181,15 +182,15 @@ public class SBRequester {
             // Skip button should show at 2 seconds, and again at 8 seconds.
             // Self promo at 8 second time should not autoskip.
             segments.clear();
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 2000, 12000, false));
-            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 8000, 15000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 2000, 12000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 8000, 15000, false, 0));
 
             // Test multiple autoskip dialogs rapidly showing.
             // Only one toast should be shown at any time.
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 16000, 17000, false));
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 18000, 19000, false));
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 20000, 21000, false));
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 22000, 23000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 16000, 17000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 18000, 19000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 20000, 21000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 22000, 23000, false, 0));
         }
 
         return segments.toArray(new SponsorSegment[0]);
