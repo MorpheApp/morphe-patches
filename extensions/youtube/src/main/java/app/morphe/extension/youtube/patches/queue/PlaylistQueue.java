@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.patches.queue;
 
+import android.annotation.SuppressLint;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -105,6 +107,7 @@ public final class PlaylistQueue {
         return new PlaylistQueue(entries, 0, REPEAT_OFF, null, entries.size(), null);
     }
 
+    @SuppressLint("NewApi")
     static PlaylistQueue fromSavedVideoIds(List<String> videoIds, int selectedIndex, int repeatMode) {
         List<Entry> entries = videoIds.stream().map(videoId -> new Entry(videoId, videoId)).toList();
         return new PlaylistQueue(entries, selectedIndex, repeatMode, null, entries.size(), null);

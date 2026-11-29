@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.queue;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -2874,6 +2875,7 @@ public final class NativePlaylistQueuePatch {
                 && (type == PlayerType.NONE || type == PlayerType.INLINE_MINIMAL);
     }
 
+    @SuppressLint("NewApi")
     @Nullable
     public static PlaybackSessionSnapshot.Queue captureSessionQueue(String videoId) {
         if (!isPatchIncluded()) return null;
