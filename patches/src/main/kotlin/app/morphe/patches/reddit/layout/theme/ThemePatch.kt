@@ -44,7 +44,7 @@ val redditThemePatch = patch(
         )
 
         // The palette starts with the main background and page canvas.
-        // The 5th, 14th and 16th colors are the raised container, strong and weak backgrounds.
+        // The 5th, 11th, 14th and 16th colors are the raised container, hovered, strong and weak backgrounds.
         // Select the canvas while the original background still identifies the palette.
         NeutralPaletteConstructorFingerprint.method.addInstructions(
             0,
@@ -55,6 +55,8 @@ val redditThemePatch = patch(
                 move-result-wide p1
                 invoke-static/range { p9 .. p10 }, $EXTENSION_CLASS->getStrongContainerBackgroundColor(J)J
                 move-result-wide p9
+                invoke-static/range { p21 .. p22 }, $EXTENSION_CLASS->getHoveredBackgroundColor(J)J
+                move-result-wide p21
                 invoke-static/range { p27 .. p28 }, $EXTENSION_CLASS->getStrongBackgroundColor(J)J
                 move-result-wide p27
                 invoke-static/range { p31 .. p32 }, $EXTENSION_CLASS->getWeakBackgroundColor(J)J
@@ -107,6 +109,26 @@ val redditThemePatch = patch(
                     """
                 )
             }
+        }
+
+        ProfileAboutInflateFingerprint.let {
+            val index = it.instructionMatches.last().index
+            val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
+            it.method.addInstruction(
+                index + 1,
+                "invoke-static/range { v$register .. v$register }, " +
+                        "$EXTENSION_CLASS->setProfileAboutBackground(Landroid/view/View;)V"
+            )
+        }
+
+        LegacyOptionSheetFrameFingerprint.let {
+            val index = it.instructionMatches.last().index
+            val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
+            it.method.addInstruction(
+                index + 1,
+                "invoke-static/range { v$register .. v$register }, " +
+                        "$EXTENSION_CLASS->applyLegacyOptionSheetBackground(Landroid/view/View;)V"
+            )
         }
 
         NativeSheetBackgroundFingerprint.method.addInstruction(

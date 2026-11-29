@@ -21,6 +21,8 @@ import androidx.core.graphics.ColorUtils;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
@@ -162,6 +164,14 @@ public final class RedditThemePatch {
     }
 
     /**
+     * Injection point. Saved and subreddit sort bars use the hovered neutral background.
+     */
+    public static long getHoveredBackgroundColor(long original) {
+        Palette palette = getPalette(original, ORIGINAL_LIGHT_WEAK_BACKGROUND, ORIGINAL_DARK_STRONG_BACKGROUND);
+        return palette == null ? original : toComposeColor(palette.canvas());
+    }
+
+    /**
      * Injection point. Compose bottom sheets use the strong neutral background.
      */
     public static long getStrongBackgroundColor(long original) {
@@ -216,13 +226,40 @@ public final class RedditThemePatch {
      * which can be different from the system theme.
      */
     public static void setCommunityDrawerBackground(View drawer) {
-        if (drawer.getBackground() instanceof ColorDrawable background) {
-            int original = background.getColor();
-            boolean dark = ColorUtils.calculateLuminance(original) < 0.5;
-            int color = getSettingsBackgroundColor(original, dark);
-            if (color != original) {
-                drawer.setBackgroundColor(color);
-            }
+        applyViewBackground(drawer, false);
+    }
+
+    /**
+     * Injection point. About embeds a legacy layout whose toolbar and canvas colors
+     * are resolved from XML, outside the profile's Compose palette.
+     */
+    public static void setProfileAboutBackground(View root) {
+        applyViewBackground(root, false);
+        applyViewBackground(root.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "brand_official_label")), true);
+        applyViewBackground(root.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "trophies_title")), true);
+    }
+
+    private static void applyViewBackground(@Nullable View view, boolean canvas) {
+        if (view == null || !(view.getBackground() instanceof ColorDrawable background)) return;
+
+        int original = background.getColor();
+        BackgroundColors active = colors;
+        Palette palette = ColorUtils.calculateLuminance(original) < 0.5 ? active.dark() : active.light();
+        if (palette == null) return;
+
+        int color = canvas ? palette.canvas() : palette.background();
+        if (color != original) {
+            view.setBackgroundColor(color);
+        }
+    }
+
+    /**
+     * Injection point. Legacy option sheets, including subreddit sort, inflate their
+     * shape from XML and never call the native sheet background setter.
+     */
+    public static void applyLegacyOptionSheetBackground(View frame) {
+        if (frame != null) {
+            applyNativeSheetBackground(frame.getBackground());
         }
     }
 
