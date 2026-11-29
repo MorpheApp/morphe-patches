@@ -161,12 +161,16 @@ function findVersionProblems(fields, patchesVersions, appVersions) {
     const listsKnown = selected.every((app) => appVersions[app] && appVersions[app].size > 0);
     const compatible = selected.some((app) => appVersions[app] && appVersions[app].has(appVersion));
     // A version of another app means the version or the selected app is wrong.
-    const otherApp = Object.keys(appVersions).some(
+    const otherApps = Object.keys(appVersions).filter(
       (app) => !selected.includes(app) && appVersions[app].has(appVersion)
     );
     if (listsKnown && !compatible) {
-      if (otherApp) {
-        invalid = true;
+      if (otherApps.length > 0) {
+        problems.push(
+          `The app version ${appVersion} is a version of ${otherApps.join(' or ')}, not ${appName}. ` +
+            `Please select the app you patched and include its version as shown in ` +
+            `Settings > Morphe > About`
+        );
       } else {
         problems.push(`You are patching a non recommended version of ${appName}`);
       }
