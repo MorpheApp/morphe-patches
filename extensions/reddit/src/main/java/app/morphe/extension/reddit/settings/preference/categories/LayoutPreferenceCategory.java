@@ -10,6 +10,7 @@ package app.morphe.extension.reddit.settings.preference.categories;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.os.Build;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
@@ -63,6 +64,7 @@ import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
+import app.morphe.extension.reddit.patches.WallpaperColorsPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
@@ -126,7 +128,8 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
                 PostSidePanelPatch.isPatchIncluded() ||
-                VideoPlaybackSpeedPatch.isPatchIncluded();
+                VideoPlaybackSpeedPatch.isPatchIncluded() ||
+                WallpaperColorsPatch.isPatchIncluded();
     }
 
     @Override
@@ -513,6 +516,24 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (ForceSystemFontPatch.isPatchIncluded()) {
             group.addPreference(new ForceSystemFontPreference(context));
+        }
+
+        if (WallpaperColorsPatch.isPatchIncluded()
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.WALLPAPER_COLORS
+            ));
+            addIndentedPreference(group, new CustomDialogListPreference(
+                    context,
+                    Settings.WALLPAPER_COLORS_STRENGTH
+            ));
+            if (WallpaperColorsPatch.isLogoSupported()) {
+                addIndentedPreference(group, new BooleanSettingPreference(
+                        context,
+                        Settings.WALLPAPER_COLORS_LOGO
+                ));
+            }
         }
 
         if (ImmersiveModePatch.isPatchIncluded()) {

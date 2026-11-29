@@ -27,6 +27,7 @@ import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch.PrivateBrows
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch.GridColumns;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
+import app.morphe.extension.reddit.patches.WallpaperColorsPatch.WallpaperColorsStrength;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
@@ -165,6 +166,9 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting TABLET_GRID_FEED = new BooleanSetting("morphe_tablet_grid_feed", TRUE);
     public static final EnumSetting<GridColumns> TABLET_GRID_COLUMNS = new EnumSetting<>("morphe_tablet_grid_columns", GridColumns.AUTO, parent(TABLET_GRID_FEED));
     public static final EnumSetting<ViewCount> VIEW_COUNT = new EnumSetting<>("morphe_view_count", ViewCount.DEFAULT, true);
+    public static final BooleanSetting WALLPAPER_COLORS = new BooleanSetting("morphe_wallpaper_colors", FALSE, true);
+    public static final EnumSetting<WallpaperColorsStrength> WALLPAPER_COLORS_STRENGTH = new EnumSetting<>("morphe_wallpaper_colors_strength", WallpaperColorsStrength.VIVID, true, parent(WALLPAPER_COLORS));
+    public static final BooleanSetting WALLPAPER_COLORS_LOGO = new BooleanSetting("morphe_wallpaper_colors_logo", TRUE, true, parent(WALLPAPER_COLORS));
 
     // Miscellaneous
     public static final BooleanSetting DOWNLOAD_ALL_FROM_GALLERY = new BooleanSetting("morphe_download_all_from_gallery", TRUE);

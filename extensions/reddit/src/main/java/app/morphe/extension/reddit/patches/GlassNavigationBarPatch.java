@@ -345,7 +345,7 @@ public final class GlassNavigationBarPatch {
      */
     public static long getBarColor(long color) {
         if (!GLASS_ENABLED) {
-            return color;
+            return WallpaperColorsPatch.getBarColor(color);
         }
 
         updateTheme(color);
@@ -989,7 +989,11 @@ public final class GlassNavigationBarPatch {
                 : OPACITY_PERCENT;
         final float opacity = FROSTED_ENABLED ? FROSTED_OPACITY : 1;
         final long alpha = Math.round(255 * opacityPercent * opacity / 100);
-        final long argb = (alpha << 24) | (dark ? GLASS_RGB_DARK : GLASS_RGB_LIGHT);
+        final int wallpaperSurface = WallpaperColorsPatch.getSurfaceColor(dark);
+        final int rgb = wallpaperSurface != 0
+                ? wallpaperSurface & 0xFFFFFF
+                : (dark ? GLASS_RGB_DARK : GLASS_RGB_LIGHT);
+        final long argb = (alpha << 24) | rgb;
 
         return argb << 32;
     }

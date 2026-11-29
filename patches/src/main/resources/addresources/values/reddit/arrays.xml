@@ -85,6 +85,16 @@
         <item>MUTED</item>
     </string-array>
 
+    <!-- layout.wallpapercolors.wallpaperColorsPatch -->
+    <string-array name="morphe_wallpaper_colors_strength_entries">
+        <item>@string/morphe_wallpaper_colors_strength_entry_subtle</item>
+        <item>@string/morphe_wallpaper_colors_strength_entry_vivid</item>
+    </string-array>
+    <string-array name="morphe_wallpaper_colors_strength_entry_values" translatable="false">
+        <item>SUBTLE</item>
+        <item>VIVID</item>
+    </string-array>
+
     <!-- layout.post.customizePostLayoutPatch -->
     <string-array name="morphe_view_count_entries">
         <item>@string/morphe_view_count_entry_default</item>
