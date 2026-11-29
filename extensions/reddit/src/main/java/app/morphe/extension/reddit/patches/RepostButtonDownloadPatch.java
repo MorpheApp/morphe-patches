@@ -7,8 +7,6 @@
 
 package app.morphe.extension.reddit.patches;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
@@ -42,7 +40,7 @@ public final class RepostButtonDownloadPatch {
      */
     public interface ShareSheetLinkLoader {
         @Nullable
-        Object patch_getShareActionHandler();
+        ShareActionHandler patch_getShareActionHandler();
     }
 
     /**
@@ -64,8 +62,10 @@ public final class RepostButtonDownloadPatch {
      */
     private static volatile long pendingDownloadTime;
 
-    @Nullable
-    private static volatile String downloadDescription;
+    /**
+     * Content description of the Download action of the share sheet.
+     */
+    private static final String DOWNLOAD_DESCRIPTION = ResourceUtils.getString("action_download");
 
     /**
      * Click of a download button, which runs the share click of the post.
@@ -106,17 +106,6 @@ public final class RepostButtonDownloadPatch {
         return false;  // Modified during patching.
     }
 
-    private static String getDownloadDescription() {
-        String description = downloadDescription;
-        if (description == null) {
-            description = ResourceUtils.getStringIdentifier("action_download") != 0
-                    ? ResourceUtils.getString("action_download")
-                    : str("morphe_repost_button_download_description");
-            downloadDescription = description;
-        }
-        return description;
-    }
-
     /**
      * Injection point. Called by the action bar of posts.
      *
@@ -133,7 +122,7 @@ public final class RepostButtonDownloadPatch {
             if (shareClick == null) return repost;
 
             return ((ActionBarAction) repost).patch_newDownloadAction(
-                    getDownloadDescription(), new DownloadClick(shareClick));
+                    DOWNLOAD_DESCRIPTION, new DownloadClick(shareClick));
         } catch (Exception ex) {
             Logger.printException(() -> "getRepostButton failure", ex);
             return repost;
@@ -146,6 +135,10 @@ public final class RepostButtonDownloadPatch {
      * @return If the button is a download button, which shows the download icon.
      */
     public static boolean isDownloadAction(Object action) {
+        if (!Settings.REPOST_BUTTON_DOWNLOAD.get()) {
+            return false;
+        }
+
         try {
             return ((ActionBarAction) action).patch_getOnClick() instanceof DownloadClick;
         } catch (Exception ex) {
@@ -166,15 +159,15 @@ public final class RepostButtonDownloadPatch {
         }
 
         try {
-            Object handler = loader.patch_getShareActionHandler();
+            ShareActionHandler handler = loader.patch_getShareActionHandler();
             if (handler == null) return;
 
-            Object block = ((ShareActionHandler) handler).patch_newDownloadMedia();
+            Object block = handler.patch_newDownloadMedia();
             if (handler instanceof DownloadAllFromGalleryPatch.ShareActionHandler galleryHandler) {
                 // Galleries then get the dialog of 'Download all from gallery'.
                 DownloadAllFromGalleryPatch.launchDownload(galleryHandler, block);
             } else {
-                ((ShareActionHandler) handler).patch_launchMediaDownload(block);
+                handler.patch_launchMediaDownload(block);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onShareSheetLinkLoaded failure", ex);

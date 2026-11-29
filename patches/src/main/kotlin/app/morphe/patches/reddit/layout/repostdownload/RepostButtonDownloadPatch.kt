@@ -13,11 +13,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.reddit.layout.collapseall.ActionBarActionConstructorFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
-import app.morphe.patches.reddit.layout.postbuttons.LinkFooterActionBarFingerprint
-import app.morphe.patches.reddit.layout.postbuttons.PostDetailActionBarFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.PostFooterFingerprint
 import app.morphe.patches.reddit.misc.downloadall.ShareActionDownloadMediaFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -25,6 +24,10 @@ import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -94,27 +97,55 @@ private fun hookActionBar() {
         }
     }
 
-    // Only the action bars of posts are used, as comments use the same composable
-    // but pass no repost button.
-    // Parameters since 2026.39.0: vote state, comment, modifier, appearance, repost, share, mod, composer, flags.
+    // All post action bars call the same composable, which comments also use but without a repost button.
+    // Parameters: vote state, comment, modifier, appearance, repost, share, mod, composer, flags.
     val actionType = ActionBarActionToStringFingerprint.originalClassDef.type
-    listOf(PostFooterFingerprint, LinkFooterActionBarFingerprint, PostDetailActionBarFingerprint)
-        .map { it.instructionMatches.last() }
-        .distinctBy { it.methodReference.toString() }
-        .forEach { match ->
-            match.getMethodCalled().addInstructions(
-                0,
-                """
-                    invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getRepostButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-                    move-result-object p4
-                    check-cast p4, $actionType
-                """
-            )
-        }
+    PostFooterFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
+        0,
+        """
+            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getRepostButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object p4
+            check-cast p4, $actionType
+        """
+    )
 
-    // Parameters: action, icon, ...
+    // The download icon in the style of the other buttons, outlined or filled. The style is read
+    // without a composable call, as this runs before the button starts its restart group.
+    val iconStyleMatches = IconStyleFingerprint.instructionMatches
+    val consumeMethod = iconStyleMatches[1].methodReference
+    val outlinedIcon = OutlinedDownloadIconFingerprint.instructionMatches.last().fieldReference
+    val filledIcon = FilledDownloadIconFingerprint.instructionMatches.last().fieldReference
+    val getDownloadIconMethod = ImmutableMethod(
+        ActionBarButtonFingerprint.classDef.type,
+        "patch_getDownloadIcon",
+        listOf(ImmutableMethodParameter(IconStyleFingerprint.method.parameterTypes.first().toString(), null, null)),
+        outlinedIcon.type,
+        AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
+        null,
+        null,
+        MutableMethodImplementation(3)
+    ).toMutable().apply {
+        addInstructionsWithLabels(
+            0,
+            """
+                check-cast p0, ${consumeMethod.definingClass}
+                sget-object v0, ${iconStyleMatches[0].fieldReference}
+                invoke-virtual { p0, v0 }, $consumeMethod
+                move-result-object v0
+                sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
+                if-ne v0, v1, :outlined
+                sget-object v0, $filledIcon
+                return-object v0
+                :outlined
+                sget-object v0, $outlinedIcon
+                return-object v0
+            """
+        )
+    }
+    ActionBarButtonFingerprint.classDef.methods.add(getDownloadIconMethod)
+
+    // Parameters: action, icon, appearance, modifier, ..., composer, flags.
     ActionBarButtonFingerprint.method.apply {
-        val iconField = DownloadIconFingerprint.matchAll().first().instructionMatches.first().fieldReference
         val register = findFreeRegister(0)
 
         addInstructionsWithLabels(
@@ -123,7 +154,8 @@ private fun hookActionBar() {
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->isDownloadAction(Ljava/lang/Object;)Z
                 move-result v$register
                 if-eqz v$register, :keep_icon
-                sget-object p1, $iconField
+                invoke-static/range { p7 .. p7 }, $getDownloadIconMethod
+                move-result-object p1
                 :keep_icon
                 nop
             """

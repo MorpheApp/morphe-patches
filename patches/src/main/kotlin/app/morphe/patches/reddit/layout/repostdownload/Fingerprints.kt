@@ -10,7 +10,9 @@ package app.morphe.patches.reddit.layout.repostdownload
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
@@ -19,16 +21,44 @@ import app.morphe.patches.reddit.misc.downloadall.ShareSheetLoadLinkFingerprint
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import com.android.tools.smali.dexlib2.Opcode
 
+internal const val ICON_STYLE_CLASS = "Lcom/reddit/ui/compose/icons/IconStyle;"
+
 private val shareActionHandlerType get() = ShareActionDownloadMediaFingerprint.originalClassDef.type
 
 /**
- * Download icon of the share sheet, read right before the content description of its Download action.
- * Two share sheet layouts read the same icon, so the first match is used.
+ * Icon of the Download button of the media viewer, which reads the current icon style.
  */
-internal object DownloadIconFingerprint : Fingerprint(
+internal object IconStyleFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/fullbleedplayer/composables/IconType$Download;",
+    name = "toIcon",
     filters = listOf(
-        opcode(Opcode.SGET_OBJECT),
-        resourceLiteral(ResourceType.STRING, "content_description_download_from_share", location = MatchAfterWithin(3))
+        // Icon style composition local.
+        fieldAccess(opcode = Opcode.SGET_OBJECT),
+        // Composer.consume
+        methodCall(returnType = "Ljava/lang/Object;", location = MatchAfterWithin(3)),
+        checkCast(ICON_STYLE_CLASS, location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * Static initializer of the outlined icons, which sets the download icon.
+ */
+internal object OutlinedDownloadIconFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, "icon_download"),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * Static initializer of the filled icons, which sets the download icon.
+ */
+internal object FilledDownloadIconFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, "icon_download_fill"),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, location = MatchAfterWithin(5))
     )
 )
 
