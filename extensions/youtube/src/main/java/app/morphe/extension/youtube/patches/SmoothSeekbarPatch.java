@@ -12,7 +12,10 @@ import android.os.SystemClock;
 import android.view.View;
 
 import java.lang.ref.WeakReference;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
@@ -21,9 +24,14 @@ import app.morphe.extension.youtube.settings.Settings;
 /**
  * The player updates the seekbar progress about once a second, so on short videos
  * the played part and the thumb move in steps of many pixels.
- * Each step that follows the playback is drawn as a movement over the time until the next update.
+ * Between two updates, the played part is drawn at the time the video has really played since the time
+ * the last update set it to, on the scale of the seekbar. It so moves with the playback from the first update,
+ * also right after a seek, stops with the playback (pause, buffering) and ends with the video.
  * The seekbar is drawn again only when the drawn position moves by a pixel,
- * so steps of one pixel (long videos) draw the seekbar exactly as often as before.
+ * so on long videos the seekbar is drawn as often as before.
+ * <p>
+ * Seeks that do not drag the thumb, such as a double tap or a chapter selected from a list,
+ * move the played part to the new time with a short transition.
  * <p>
  * All methods are called on the main thread.
  */
@@ -31,21 +39,36 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class SmoothSeekbarPatch {
 
     /**
-     * Smallest step that is animated. A step of one pixel looks the same with or without the movement.
+     * Seekbar of the player.
      */
-    private static final int MIN_ANIMATED_STEP_PX = 2;
+    public interface ProgressBar {
+        /**
+         * @return The bounds of the whole seekbar, which the played part is a part of.
+         */
+        Rect patch_getProgressBarBounds();
+
+        /**
+         * @return The time in milliseconds the whole seekbar stands for.
+         */
+        long patch_getProgressDuration();
+
+        /**
+         * @return The time in milliseconds of the played part, which the seekbar progress was last set to.
+         */
+        long patch_getProgressTime();
+    }
 
     /**
-     * Longest time between two steps of a playing video. A longer time means playback was paused,
-     * and the step is animated over the time between the steps before the pause.
+     * Sources of the seeks that move the played part with a transition.
+     * Seeks that drag the thumb are not, as the thumb is already at the new time.
      */
-    private static final long MAX_UPDATE_INTERVAL_MS = 2000;
+    private static final Set<String> TRANSITION_SEEK_SOURCES = new HashSet<>(Arrays.asList(
+            "SEEK_SOURCE_DOUBLE_TAP_TO_SEEK",
+            "SEEK_SOURCE_DOUBLE_TAP_TO_SKIP_CHAPTER",
+            "SEEK_SOURCE_MACRO_MARKER_LIST_ITEM"
+    ));
 
-    /**
-     * Steps of a playing video have about the same size, up to one pixel of rounding.
-     * A larger difference (fraction of the previous step) is a seek or a playback speed change.
-     */
-    private static final int STEP_TOLERANCE_DIVISOR = 4;
+    private static final long SEEK_TRANSITION_DURATION_MS = 250;
 
     /**
      * Progress of each seekbar. The player keeps several seekbars, which are all updated.
@@ -69,19 +92,31 @@ public final class SmoothSeekbarPatch {
         int playedRight;
 
         /**
+         * Time of the played part set by the last progress update.
+         */
+        long playedTime;
+
+        /**
          * Right edge of the played part in the current draw.
          */
         int drawnRight;
 
-        int animationStartRight;
-        long animationStartTime;
-        long animationDuration;
+        /**
+         * Playback time of the last draw.
+         */
+        long drawnTime;
 
-        int lastStep;
-        long lastStepTime;
-        long updateInterval;
+        /**
+         * Right edge of the played part when the last seek with a transition started.
+         */
+        int transitionStartRight;
 
-        SeekbarProgress(View seekbar, Rect played) {
+        /**
+         * Start of the last seek with a transition, in {@link SystemClock#uptimeMillis()}.
+         */
+        long transitionStartTime = -SEEK_TRANSITION_DURATION_MS;
+
+        SeekbarProgress(View seekbar) {
             WeakReference<View> seekbarRef = new WeakReference<>(seekbar);
             invalidate = () -> {
                 View view = seekbarRef.get();
@@ -89,17 +124,6 @@ public final class SmoothSeekbarPatch {
                     view.invalidate();
                 }
             };
-            playedRect = played;
-            playedRight = played.right;
-            drawnRight = playedRight;
-        }
-
-        int getDrawnRight(long now) {
-            final long elapsed = now - animationStartTime;
-            if (elapsed >= animationDuration || animationStartRight >= playedRight) {
-                return playedRight;
-            }
-            return animationStartRight + (int) ((playedRight - animationStartRight) * elapsed / animationDuration);
         }
     }
 
@@ -116,37 +140,39 @@ public final class SmoothSeekbarPatch {
 
             SeekbarProgress progress = seekbars.get(seekbar);
             if (progress == null) {
-                seekbars.put(seekbar, new SeekbarProgress(seekbar, played));
-                return;
-            }
-
-            final int right = played.right;
-            if (right != progress.playedRight) {
-                final long now = SystemClock.uptimeMillis();
-                final int step = right - progress.playedRight;
-                long interval = now - progress.lastStepTime;
-                if (interval > MAX_UPDATE_INTERVAL_MS) {
-                    interval = progress.updateInterval;
-                } else {
-                    progress.updateInterval = interval;
-                }
-
-                final int lastStep = progress.lastStep;
-                final boolean isPlaybackStep = interval > 0
-                        && step >= MIN_ANIMATED_STEP_PX
-                        && Math.abs(step - lastStep) <= Math.max(1, lastStep / STEP_TOLERANCE_DIVISOR);
-
-                progress.animationStartRight = progress.getDrawnRight(now);
-                progress.animationStartTime = now;
-                progress.animationDuration = isPlaybackStep ? interval : 0;
-                progress.lastStep = step;
-                progress.lastStepTime = now;
-                progress.playedRight = right;
+                progress = new SeekbarProgress(seekbar);
+                seekbars.put(seekbar, progress);
             }
 
             progress.playedRect = played;
+            progress.playedRight = played.right;
+            progress.drawnRight = played.right;
+            progress.playedTime = ((ProgressBar) seekbar).patch_getProgressTime();
+            // The first draw after an update always checks if the playback goes on.
+            progress.drawnTime = -1;
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayedRect failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Called when the player seeks, with the source of the seek.
+     */
+    public static void onSeek(Enum<?> source) {
+        try {
+            if (!Settings.SMOOTH_SEEKBAR.get() || !TRANSITION_SEEK_SOURCES.contains(source.name())) {
+                return;
+            }
+
+            final long now = SystemClock.uptimeMillis();
+            for (Map.Entry<View, SeekbarProgress> entry : seekbars.entrySet()) {
+                SeekbarProgress progress = entry.getValue();
+                progress.transitionStartRight = progress.drawnRight;
+                progress.transitionStartTime = now;
+                entry.getKey().invalidate();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSeek failure", ex);
         }
     }
 
@@ -160,23 +186,52 @@ public final class SmoothSeekbarPatch {
             }
 
             SeekbarProgress progress = seekbars.get(seekbar);
-            if (progress == null) {
+            // A live stream seekbar shows a window of the stream that moves with the live edge,
+            // so the played part does not move with the playback time.
+            if (progress == null || VideoInformation.isLiveStream()) {
                 return;
             }
 
-            final long now = SystemClock.uptimeMillis();
-            final int drawnRight = progress.getDrawnRight(now);
+            ProgressBar bar = (ProgressBar) seekbar;
+            Rect bounds = bar.patch_getProgressBarBounds();
+            final long duration = bar.patch_getProgressDuration();
+            final int width = bounds.width();
+            final long time = VideoInformation.getVideoTime();
+            if (duration <= 0 || width <= 0 || time < 0) {
+                return;
+            }
+
+            final long playedSinceUpdate = Math.max(0, time - progress.playedTime);
+            final int timeRight = (int) Math.min(bounds.right,
+                    progress.playedRight + playedSinceUpdate * width / duration);
+
+            final long transitionElapsed = SystemClock.uptimeMillis() - progress.transitionStartTime;
+            if (transitionElapsed < SEEK_TRANSITION_DURATION_MS) {
+                // Decelerates towards the time, which keeps moving with the playback.
+                final float remaining = 1 - (float) transitionElapsed / SEEK_TRANSITION_DURATION_MS;
+                final int drawnRight = timeRight
+                        - Math.round((timeRight - progress.transitionStartRight) * remaining * remaining);
+                progress.drawnRight = drawnRight;
+                progress.playedRect.right = drawnRight;
+                progress.drawnTime = -1;
+                seekbar.postInvalidateOnAnimation();
+                return;
+            }
+
+            final int drawnRight = timeRight;
             progress.drawnRight = drawnRight;
             progress.playedRect.right = drawnRight;
 
-            if (drawnRight < progress.playedRight) {
-                // Draw again when the drawn position reaches the next pixel.
-                final long pixels = progress.playedRight - progress.animationStartRight;
-                final long nextPixel = drawnRight - progress.animationStartRight + 1;
-                final long nextPixelTime = progress.animationStartTime
-                        + (nextPixel * progress.animationDuration + pixels - 1) / pixels;
+            // Paused, buffering or ended: the next progress update draws again.
+            final boolean playing = time != progress.drawnTime;
+            progress.drawnTime = time;
+            if (playing && drawnRight < bounds.right) {
+                // Draw again when the playback reaches the next pixel.
+                final long nextPixelTime = progress.playedTime
+                        + ((drawnRight - progress.playedRight + 1) * duration + width - 1) / width;
+                final long delay = (long) Math.ceil((nextPixelTime - time) / VideoInformation.getPlaybackSpeed());
                 seekbar.removeCallbacks(progress.invalidate);
-                seekbar.postDelayed(progress.invalidate, Math.max(0, nextPixelTime - now));
+                seekbar.postDelayed(progress.invalidate, Math.max(0, delay));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onSeekbarDraw failure", ex);

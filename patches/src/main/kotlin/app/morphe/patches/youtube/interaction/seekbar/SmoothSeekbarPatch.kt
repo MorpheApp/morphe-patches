@@ -11,23 +11,31 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.video.information.SeekFingerprint
+import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/SmoothSeekbarPatch;"
 
+private const val EXTENSION_PROGRESS_BAR_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/SmoothSeekbarPatch$ProgressBar;"
+
 val smoothSeekbarPatch = patch(
     description = "Adds an option to move the seekbar progress continuously while the video plays."
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        // The playback time and the seeks of the player.
+        videoInformationPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -35,6 +43,35 @@ val smoothSeekbarPatch = patch(
     execute {
         PreferenceScreen.SEEKBAR.addPreferences(
             SwitchPreference("morphe_smooth_seekbar", summary = true)
+        )
+
+        // The scale of the seekbar: the played part is drawn at the time played since the time
+        // of the last progress update.
+        SeekbarProgressScaleFingerprint.let {
+            val boundsField = it.instructionMatches[1].fieldReference
+            val durationHolderField = it.instructionMatches[7].fieldReference
+            val durationField = it.instructionMatches.last().fieldReference
+            val timeGetter = it.instructionMatches[3].methodReference
+
+            it.classDef.apply {
+                addPatchInterface(EXTENSION_PROGRESS_BAR_INTERFACE, "patch_getProgressBarBounds", boundsField)
+                addPatchInterface(
+                    EXTENSION_PROGRESS_BAR_INTERFACE,
+                    "patch_getProgressDuration",
+                    """
+                        iget-object v0, p0, $durationHolderField
+                        iget-wide v0, v0, $durationField
+                        return-wide v0
+                    """
+                )
+                addPatchInterface(EXTENSION_PROGRESS_BAR_INTERFACE, "patch_getProgressTime", timeGetter)
+            }
+        }
+
+        // Seeks of some sources move the played part with a transition.
+        SeekFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->onSeek(Ljava/lang/Enum;)V"
         )
 
         SeekbarCopyPlayedRectFingerprint.let {

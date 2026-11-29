@@ -451,3 +451,36 @@ internal object SeekbarOnDrawThumbXFingerprint : Fingerprint(
         methodCall(smali = "Ljava/lang/Math;->min(II)I", location = MatchAfterImmediately())
     )
 )
+
+/**
+ * The progress update of the player seekbar. The second instruction match reads the bounds of the whole seekbar,
+ * the fourth calls the getter of the time of the played part (followed by the getter of the time of the thumb),
+ * and the last two read the holder of the duration the seekbar stands for and set its duration on change.
+ */
+internal object SeekbarProgressScaleFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Landroid/graphics/Rect;"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(parameters = listOf(), returnType = "J"),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        methodCall(parameters = listOf(), returnType = "J", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterImmediately()),
+        opcode(Opcode.CMP_LONG, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_WIDE, type = "J", location = MatchAfterImmediately())
+    )
+)
