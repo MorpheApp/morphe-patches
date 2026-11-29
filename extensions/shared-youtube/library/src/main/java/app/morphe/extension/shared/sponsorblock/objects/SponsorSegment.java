@@ -1,3 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5566
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.shared.sponsorblock.objects;
 
 import static app.morphe.extension.shared.StringRef.sf;
@@ -49,18 +59,24 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
     public final long start;
     public final long end;
     public final boolean isLocked;
+    /**
+     * Vote score of the segment. Can be negative.
+     */
+    public final int votes;
     public boolean didAutoSkipped = false;
     /**
      * If this segment has been counted as 'skipped'
      */
     public boolean recordedAsSkipped = false;
 
-    public SponsorSegment(@NonNull SegmentCategory category, @Nullable String UUID, long start, long end, boolean isLocked) {
+    public SponsorSegment(@NonNull SegmentCategory category, @Nullable String UUID, long start, long end,
+                          boolean isLocked, int votes) {
         this.category = category;
         this.UUID = UUID;
         this.start = start;
         this.end = end;
         this.isLocked = isLocked;
+        this.votes = votes;
     }
 
     public boolean shouldAutoSkip() {

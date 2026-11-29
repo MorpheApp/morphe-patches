@@ -21,7 +21,10 @@ import android.graphics.Typeface;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
 import android.util.Pair;
 import android.widget.EditText;
@@ -57,6 +60,12 @@ import app.morphe.extension.youtube.sponsorblock.ui.SponsorBlockViewController;
  */
 public class SponsorBlockUtils {
     private static final int LOCKED_COLOR = Color.parseColor("#FFC83D");
+    /**
+     * Text size and opacity of the score line in the segment list,
+     * the same as the details of the DeArrow vote dialog.
+     */
+    private static final float SCORE_TEXT_SIZE = 13f / 16f;
+    private static final int SCORE_TEXT_ALPHA = 179; // 70% opacity.
     private static final String MANUAL_EDIT_TIME_TEXT_HINT = "hh:mm:ss.sss";
     private static final Pattern manualEditTimePattern
             = Pattern.compile("((\\d{1,2}):)?(\\d{1,2}):(\\d{2})(\\.(\\d{1,3}))?");
@@ -389,6 +398,24 @@ public class SponsorBlockUtils {
                 spannableBuilder.setSpan(new StyleSpan(Typeface.BOLD),
                         0, spannableBuilder.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
 
+                spannableBuilder.append('\n');
+                final int scoreStart = spannableBuilder.length();
+                spannableBuilder.append(str("morphe_sb_vote_segment_score",
+                        statsNumberFormatter.format(segment.votes)));
+                if (segment.isLocked) {
+                    spannableBuilder.append(" · ").append(str("morphe_sb_vote_segment_locked"));
+                }
+                final int scoreEnd = spannableBuilder.length();
+                spannableBuilder.setSpan(new RelativeSizeSpan(SCORE_TEXT_SIZE),
+                        scoreStart, scoreEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                // Fade the text color of the dialog theme, which differs from the app theme.
+                spannableBuilder.setSpan(new CharacterStyle() {
+                    @Override
+                    public void updateDrawState(TextPaint paint) {
+                        paint.setAlpha(SCORE_TEXT_ALPHA);
+                    }
+                }, scoreStart, scoreEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
                 titleList.add(spannableBuilder);
                 segmentList.add(segment);
             }
@@ -441,7 +468,7 @@ public class SponsorBlockUtils {
                 SegmentPlaybackController.removeUnsubmittedSegments(); // If user hits preview more than once before playing.
                 SegmentPlaybackController.addUnsubmittedSegment(
                         new SponsorSegment(SegmentCategory.UNSUBMITTED, null,
-                                newSponsorSegmentStartMillis, newSponsorSegmentEndMillis, false));
+                                newSponsorSegmentStartMillis, newSponsorSegmentEndMillis, false, 0));
                 VideoInformation.seekTo(newSponsorSegmentStartMillis - 2000);
             }
         } catch (Exception ex) {
