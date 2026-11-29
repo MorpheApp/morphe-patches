@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import app.morphe.extension.reddit.patches.CustomThemePatch.ThemeBackground;
+import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.settings.preference.IconListPreference;
 import app.morphe.extension.shared.ui.ColorDot;
@@ -28,14 +28,14 @@ import app.morphe.extension.shared.ui.ColorDot;
  * Only lists the presets the theme and the Android version support.
  */
 @SuppressWarnings("deprecation")
-public final class CustomThemePresetPreference extends IconListPreference {
+public final class ThemePresetPreference extends IconListPreference {
     private final boolean dark;
     private final List<ThemeBackground> backgrounds = new ArrayList<>();
 
-    public CustomThemePresetPreference(Context context, boolean dark) {
+    public ThemePresetPreference(Context context, boolean dark) {
         super(context);
         this.dark = dark;
-        setKey((dark ? Settings.CUSTOM_THEME_DARK : Settings.CUSTOM_THEME_LIGHT).key);
+        setKey((dark ? Settings.THEME_DARK : Settings.THEME_LIGHT).key);
         setTitle(str(getKey() + "_title"));
 
         List<CharSequence> entries = new ArrayList<>();
@@ -57,8 +57,8 @@ public final class CustomThemePresetPreference extends IconListPreference {
             case CUSTOM -> str("morphe_settings_name_custom_item");
             case PURE_BLACK, MATERIAL_YOU_NEUTRAL, MATERIAL_YOU_PRIMARY,
                  MATERIAL_YOU_SECONDARY, MATERIAL_YOU_TERTIARY ->
-                    str("morphe_custom_theme_entry_" + background.name().toLowerCase(Locale.ROOT));
-            default -> str("morphe_custom_theme_entry_" + (dark ? "dark_" : "light_")
+                    str("morphe_theme_entry_" + background.name().toLowerCase(Locale.ROOT));
+            default -> str("morphe_theme_entry_" + (dark ? "dark_" : "light_")
                     + background.name().toLowerCase(Locale.ROOT));
         };
     }

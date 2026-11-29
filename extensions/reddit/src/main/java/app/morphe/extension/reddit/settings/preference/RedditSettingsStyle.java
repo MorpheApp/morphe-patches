@@ -56,8 +56,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.patches.CustomFontPatch;
-import app.morphe.extension.reddit.patches.CustomThemePatch;
 import app.morphe.extension.reddit.patches.ImmersiveModePatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -294,7 +294,7 @@ public final class RedditSettingsStyle {
         // uses Reddit's elevated dialog surface color and custom text/button styling.
         final int background = getBackgroundColor();
         ThemeUtils.setThemeLightColor(currentPalette.isDark
-                ? CustomThemePatch.getThemeBackgroundColor(Palette.LIGHT.background, false)
+                ? ThemePatch.getThemeBackgroundColor(Palette.LIGHT.background, false)
                 : background);
         ThemeUtils.setThemeDarkColor(background);
         ThemeUtils.setDialogThemeColors(
@@ -525,7 +525,7 @@ public final class RedditSettingsStyle {
      */
     public static int getBackgroundColor() {
         if (!themeColorsLoaded) return ThemeUtils.getAppBackgroundColor();
-        return CustomThemePatch.getThemeBackgroundColor(currentPalette.background, currentPalette.isDark);
+        return ThemePatch.getThemeBackgroundColor(currentPalette.background, currentPalette.isDark);
     }
 
     /**

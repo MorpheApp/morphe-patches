@@ -22,7 +22,6 @@ import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
 import app.morphe.extension.reddit.patches.CopyTextPatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
-import app.morphe.extension.reddit.patches.CustomThemePatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisablePostDetailSwipePatch;
@@ -63,15 +62,16 @@ import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
-import app.morphe.extension.reddit.settings.preference.CustomThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
+import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
@@ -91,7 +91,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 DisableScreenshotPopupPatch.isPatchIncluded() ||
                 CopyTextPatch.isPatchIncluded() ||
                 CustomFontPatch.isPatchIncluded() ||
-                CustomThemePatch.isPatchIncluded() ||
+                ThemePatch.isPatchIncluded() ||
                 ForceSystemFontPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -500,16 +500,16 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addAppPreferences(Context context, PreferenceGroup group) {
-        if (CustomThemePatch.isPatchIncluded()) {
-            group.addPreference(new CustomThemePresetPreference(context, true));
+        if (ThemePatch.isPatchIncluded()) {
+            group.addPreference(new ThemePresetPreference(context, true));
             addIndentedPreference(group, new ColorPickerPreference(
                     context,
-                    Settings.CUSTOM_THEME_DARK_COLOR
+                    Settings.THEME_DARK_COLOR
             ));
-            group.addPreference(new CustomThemePresetPreference(context, false));
+            group.addPreference(new ThemePresetPreference(context, false));
             addIndentedPreference(group, new ColorPickerPreference(
                     context,
-                    Settings.CUSTOM_THEME_LIGHT_COLOR
+                    Settings.THEME_LIGHT_COLOR
             ));
         }
 

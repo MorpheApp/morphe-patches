@@ -23,14 +23,13 @@ import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/CustomThemePatch;"
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ThemePatch;"
 
 @Suppress("unused")
-val customThemePatch = patch(
-    name = "Custom theme",
+val themePatch = patch(
+    name = "Theme",
     description = "Adds options to change the background color of the light and dark themes. " +
-            "This patch works with Reddit 2026.37.0 and newer.",
-    default = false
+            "This patch works with Reddit 2026.37.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -39,7 +38,7 @@ val customThemePatch = patch(
     execute {
         if (!is_2026_37_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Custom theme' requires Reddit 2026.37.0+"
+                "'Theme' requires Reddit 2026.37.0+"
             )
         }
 

@@ -35,7 +35,7 @@ internal object NeutralPaletteToStringFingerprint : Fingerprint(
  * Parameters are the colors in the order of [NeutralPaletteToStringFingerprint].
  */
 internal object NeutralPaletteConstructorFingerprint : Fingerprint(
-    definingClass = { NeutralPaletteToStringFingerprint.originalClassDef.type },
+    classFingerprint = NeutralPaletteToStringFingerprint,
     name = "<init>",
     returnType = "V",
     parameters = List(25) { "J" }
@@ -52,7 +52,7 @@ private object SecondaryPaletteToStringFingerprint : Fingerprint(
  * R8 merged other palettes into this class, and the last parameter tells which one it is.
  */
 internal object SecondaryPaletteConstructorFingerprint : Fingerprint(
-    definingClass = { SecondaryPaletteToStringFingerprint.originalClassDef.type },
+    classFingerprint = SecondaryPaletteToStringFingerprint,
     name = "<init>",
     returnType = "V",
     parameters = List(7) { "J" } + "I"
@@ -68,7 +68,7 @@ private object ProfileHeaderColorsToStringFingerprint : Fingerprint(
  * The 8th parameter is the banner background.
  */
 internal object ProfileHeaderColorsConstructorFingerprint : Fingerprint(
-    definingClass = { ProfileHeaderColorsToStringFingerprint.originalClassDef.type },
+    classFingerprint = ProfileHeaderColorsToStringFingerprint,
     name = "<init>",
     returnType = "V",
     parameters = List(9) { "J" }
@@ -83,7 +83,7 @@ private object ProfileBannerBoxFingerprint : Fingerprint(
  * Fade of the profile banner, from transparent at 10% to black at 90%.
  */
 internal object ProfileBannerGradientFingerprint : Fingerprint(
-    definingClass = { ProfileBannerBoxFingerprint.originalClassDef.type },
+    classFingerprint = ProfileBannerBoxFingerprint,
     returnType = "V",
     parameters = listOf("L", "L", "I"),
     filters = listOf(

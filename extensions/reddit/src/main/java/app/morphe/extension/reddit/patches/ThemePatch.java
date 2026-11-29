@@ -32,7 +32,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 
 @SuppressWarnings("unused")
-public final class CustomThemePatch {
+public final class ThemePatch {
 
     // Stock colors of the Reddit palettes, as packed Compose sRGB colors.
     private static final long LIGHT_BACKGROUND = toComposeColor(0xFFFFFFFF);
@@ -86,7 +86,7 @@ public final class CustomThemePatch {
         YELLOW(0xFFFDFFCC, 0xFF282900),
         ORANGE(0xFFFFE6CC, 0xFF291800),
         RED(0xFFFFD6D6, 0xFF290000),
-        /** Uses the color of {@link Settings#CUSTOM_THEME_LIGHT_COLOR} or {@link Settings#CUSTOM_THEME_DARK_COLOR}. */
+        /** Uses the color of {@link Settings#THEME_LIGHT_COLOR} or {@link Settings#THEME_DARK_COLOR}. */
         CUSTOM(0, 0);
 
         /**
@@ -121,8 +121,8 @@ public final class CustomThemePatch {
             }
             if (this == CUSTOM) {
                 return parseCustomColor(darkTheme
-                        ? Settings.CUSTOM_THEME_DARK_COLOR
-                        : Settings.CUSTOM_THEME_LIGHT_COLOR);
+                        ? Settings.THEME_DARK_COLOR
+                        : Settings.THEME_LIGHT_COLOR);
             }
             final int color = darkTheme ? dark : light;
             return materialYou ? context.getColor(color) : color;
@@ -190,8 +190,8 @@ public final class CustomThemePatch {
      */
     public static void initialize() {
         try {
-            lightPalette = readPalette(Settings.CUSTOM_THEME_LIGHT, false);
-            darkPalette = readPalette(Settings.CUSTOM_THEME_DARK, true);
+            lightPalette = readPalette(Settings.THEME_LIGHT, false);
+            darkPalette = readPalette(Settings.THEME_DARK, true);
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -211,7 +211,7 @@ public final class CustomThemePatch {
         try {
             return Color.parseColor(setting.get()) | Color.BLACK;
         } catch (IllegalArgumentException ex) {
-            Logger.printException(() -> "Invalid custom theme color: " + setting.key, ex);
+            Logger.printException(() -> "Invalid theme color: " + setting.key, ex);
             return Color.parseColor(setting.defaultValue);
         }
     }

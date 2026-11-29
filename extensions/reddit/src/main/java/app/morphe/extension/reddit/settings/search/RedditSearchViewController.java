@@ -14,7 +14,7 @@ import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.Toolbar;
 
-import app.morphe.extension.reddit.patches.CustomThemePatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
@@ -35,12 +35,12 @@ public class RedditSearchViewController extends BaseSearchViewController {
 
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
-            if (CustomThemePatch.isPatchIncluded()
+            if (ThemePatch.isPatchIncluded()
                     && searchView.getBackground() instanceof GradientDrawable background) {
                 // Same fill as the Reddit search fields.
                 ColorStateList fill = background.getColor();
                 if (fill != null) {
-                    background.setColor(CustomThemePatch.getSecondaryBackgroundColor(
+                    background.setColor(ThemePatch.getSecondaryBackgroundColor(
                             fill.getDefaultColor(), Utils.isDarkModeEnabled()));
                 }
             }
