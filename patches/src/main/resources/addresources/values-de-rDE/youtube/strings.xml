@@ -581,6 +581,28 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_playlist_search_results">Playlist-Suchergebnisse</string>
   <string name="morphe_playlist_search_no_results">In dieser Playlist wurde nichts gefunden</string>
   <string name="morphe_playlist_search_failed">Diese Playlist konnte nicht durchsucht werden</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Übertragen</string>
+  <string name="morphe_cast_screen_summary">Halten Sie die Cast-Sitzung verbunden und casten Sie ohne Werbung</string>
+  <string name="morphe_restore_old_cast_behavior_title">Altes Cast-Verhalten wiederherstellen</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Die Cast-Sitzung bleibt verbunden, wenn ein anderes Video ausgewählt oder der Player geschlossen wird, sodass Videos auf dem Fernseher weiter abgespielt werden</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Cast-Geräte ohne Werbung im Cast-Menü anzeigen</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Listet die Cast-Geräte dieses Netzwerks ein zweites Mal im Cast-Menü als \"(keine Werbung)\" auf. Die Auswahl eines Geräts spielt das Video ohne Werbung über dieses Telefon ab</string>
+  <string name="morphe_cast_ad_free_codecs_title">Video-Codecs</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Neuere Codecs bieten eine bessere Qualität und höhere Auflösungen, aber ältere Cast-Geräte können diese möglicherweise nicht wiedergeben</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (alle Geräte, bis zu 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 und VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 und AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Videoqualität</string>
+  <string name="morphe_cast_ad_free_quality_summary">Höchste Qualität wird an das Cast-Gerät gesendet. Bei langsamer Netzwerkverbindung werden niedrigere Qualitäten abgespielt</string>
+  <string name="morphe_cast_ad_free_preparing">Video wird für %s vorbereitet</string>
+  <string name="morphe_cast_ad_free_casting">Übertragung an %s</string>
+  <string name="morphe_cast_ad_free_play">Abspielen</string>
+  <string name="morphe_cast_ad_free_pause">Pause</string>
+  <string name="morphe_cast_ad_free_stop">Übertragung stoppen</string>
+  <string name="morphe_cast_ad_free_no_streams">Dieses Video kann nicht ohne Werbung übertragen werden. Live-Streams werden nicht unterstützt</string>
+  <string name="morphe_cast_ad_free_failed">Konnte nicht an %s übertragen</string>
+  <string name="morphe_cast_ad_free_notification_channel">Werbefreies Casting</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Link in Zwischenablage kopiert</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link mit Zeitstempel in Zwischenablage kopiert</string>
@@ -950,6 +972,9 @@ Um das zu beheben, aktiviere 'Video-Streams vortäuschen' und ändere den 'Stand
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Tippen zum Springen aktivieren</string>
   <string name="morphe_tap_to_seek_summary">Tippe an eine beliebige Stelle der Zeitleiste, um an diese Position zu springen, anstatt sie zu ziehen</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Flüssigen Seekbar aktivieren</string>
+  <string name="morphe_smooth_seekbar_summary">Der Fortschritt der Seekbar bewegt sich kontinuierlich während die Video abgespielt wird, anstatt einmal pro Sekunde zu springen</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Benutzerdefinierten Seekbar-Regler aktivieren</string>
   <string name="morphe_custom_seekbar_thumb_summary">Ersetzt den Seekbar-Regler durch ein benutzerdefiniertes Bild oder ein animiertes GIF</string>
@@ -1265,9 +1290,6 @@ Einstellungen → Wiedergabe (oder Automatische Wiedergabe) → Nächstes Video 
   <string name="morphe_autoplay_mix_stop_after_summary">Im Modus Automatisch stoppt ein Mix nach dieser Anzahl von Videos. 0 = kein Limit</string>
   <string name="morphe_autoplay_mix_length">Mix: %s Videos</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: kein Limit</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Altes Cast-Verhalten wiederherstellen</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Die Cast-Sitzung bleibt verbunden, wenn ein anderes Video ausgewählt oder der Player geschlossen wird, sodass Videos auf dem Fernseher weiter abgespielt werden</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"Weiter schauen?\"-Abfrage</string>
   <string name="morphe_continue_watching_prompt_entry_1">Standard</string>
@@ -1440,6 +1462,8 @@ Automobil-Layout
   <string name="morphe_feed_card_layout_entry_5">Karten mit Like-, Kommentar- und Speicher-Buttons und Avatar-Leuchten</string>
   <string name="morphe_feed_card_layout_comments">Kommentare</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Beim Start weiter schauen</string>
+  <string name="morphe_miniplayer_restore_session_summary">Speichert die Wiedergabe und die Warteschlange auf diesem Gerät und öffnet sie pausiert, wenn YouTube startet</string>
   <string name="morphe_miniplayer_disable_resuming_title">Fortsetzen des Miniplayers deaktivieren</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Deaktiviert den Miniplayer „Weiter ansehen“, ein YouTube Premium-Feature, das beim Starten der App angezeigt wird.</string>
   <string name="morphe_miniplayer_screen_summary">Passe das Erscheinungsbild und das Verhalten des minimierten Videoplayers an</string>

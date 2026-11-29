@@ -581,6 +581,28 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_playlist_search_results">Resultados da busca na lista de reprodución</string>
   <string name="morphe_playlist_search_no_results">Non se atopou nada nesta lista de reprodución</string>
   <string name="morphe_playlist_search_failed">Non se puido buscar nesta lista de reprodución</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Transmisión</string>
+  <string name="morphe_cast_screen_summary">Mantén a sesión de transmisión conectada e transmite sen anuncios</string>
+  <string name="morphe_restore_old_cast_behavior_title">Restaurar o comportamento antigo de Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">A sesión de Cast mantense conectada ao seleccionar un vídeo diferente ou ao pechar o reprodutor, polo que os vídeos seguen reproducíndose na TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Amosar dispositivos de transmisión sen anuncios no menú de transmisión</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Enumera os dispositivos de transmisión desta rede unha segunda vez no menú de transmisión, como \"(sen anuncios)\". Ao elixir un, reprodúcese o vídeo sen anuncios a través deste teléfono</string>
+  <string name="morphe_cast_ad_free_codecs_title">Códecs de vídeo</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Os códecs máis recentes ofrecen mellor calidade e resolucións máis altas, pero é posible que os dispositivos de transmisión máis antigos non os reproduzan</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (todos os dispositivos, ata 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 e VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 e AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Calidade do vídeo</string>
+  <string name="morphe_cast_ad_free_quality_summary">Envíase a calidade máis alta ao dispositivo Cast. Reprodúcese en calidades máis baixas cando a rede é lenta</string>
+  <string name="morphe_cast_ad_free_preparing">Preparando o vídeo para %s</string>
+  <string name="morphe_cast_ad_free_casting">Emitindo a %s</string>
+  <string name="morphe_cast_ad_free_play">Reprodur</string>
+  <string name="morphe_cast_ad_free_pause">Pausa</string>
+  <string name="morphe_cast_ad_free_stop">Deter emisión</string>
+  <string name="morphe_cast_ad_free_no_streams">Este vídeo non se pode emitir sen anuncios. As transmisións en directo non están compatibles</string>
+  <string name="morphe_cast_ad_free_failed">Non foi posible emitir a %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Emitir sen anuncios</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Ligazón copiada ao portapapeis</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Ligazón con marca temporal copiada ao portapapeis</string>
@@ -950,6 +972,9 @@ Para solucionar isto, activa 'Spoof video streams' e cambia o 'Cliente predefini
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Activar tocar para buscar</string>
   <string name="morphe_tap_to_seek_summary">Toca en calquera punto da barra de progreso para saltar a esa posición en lugar de arrastrar</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Activar a barra de progreso suavea</string>
+  <string name="morphe_smooth_seekbar_summary">O progreso da barra de progreso móvese continuamente mentres se reproduce o vídeo, en lugar de saltar unha vez por segundo</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Activar sestador de barra de busca personalizado</string>
   <string name="morphe_custom_seekbar_thumb_summary">Substituir o sestador da barra de busca por unha imaxe personalizada ou un GIF animado</string>
@@ -1265,9 +1290,6 @@ Configuración → Reprodución (ou Reprodución automática) → Reprodución a
   <string name="morphe_autoplay_mix_stop_after_summary">No modo Auto, unha Mezcla detense despois deste número de vídeos. 0 = sen límite</string>
   <string name="morphe_autoplay_mix_length">Mezcla: %s vídeos</string>
   <string name="morphe_autoplay_mix_no_limit">Mezcla: sen límite</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Restaurar o comportamento antigo de Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">A sesión de Cast mantense conectada ao seleccionar un vídeo diferente ou ao pechar o reprodutor, polo que os vídeos seguen reproducíndose na TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Aviso de \"Continuar vendo\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Predefinido</string>
@@ -1440,6 +1462,8 @@ Disposición para automóbil
   <string name="morphe_feed_card_layout_entry_5">Tarxetas con botóns de gustar, comentar e gardar e brillo no avatar</string>
   <string name="morphe_feed_card_layout_comments">Comentarios</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Continuar vendo ao iniciar</string>
+  <string name="morphe_miniplayer_restore_session_summary">Garda a túa reprodución e a cola neste dispositivo e ábreo en pausa cando YouTube comece</string>
   <string name="morphe_miniplayer_disable_resuming_title">Desactivar a reanudación do miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Desactiva o miniplayer de \'Continuar vendo\', unha función de YouTube Premium que aparece ao iniciar a aplicación</string>
   <string name="morphe_miniplayer_screen_summary">Personaliza a aparencia e o comportamento do reprodutor de vídeo minimizado</string>

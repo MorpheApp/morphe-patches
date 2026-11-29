@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">תוצאות חיפוש ברשימת השמעה</string>
   <string name="morphe_playlist_search_no_results">לא נמצאו תוצאות ברשימת השמעה זו</string>
   <string name="morphe_playlist_search_failed">לא ניתן היה לחפש ברשימת השמעה זו</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">שידור</string>
+  <string name="morphe_cast_screen_summary">שמור על חיבור סשן השידור ושדר ללא פרסומות</string>
+  <string name="morphe_restore_old_cast_behavior_title">שחזור התנהגות Cast ישנה</string>
+  <string name="morphe_restore_old_cast_behavior_summary">סשן ה-Cast נשאר מחובר בעת בחירת סרטון אחר או סגירת הנגן, כך שסרטונים ממשיכים להתנגן בטלוויזיה</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">הצג מכשירי שידור ללא פרסומות בתפריט השידור</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">מציג את מכשירי השידור של רשת זו פעם שנייה בתפריט השידור, כ\"(ללא פרסומות)\". בחירה באחד מהם תפעיל את הסרטון ללא פרסומות, דרך טלפון זה</string>
+  <string name="morphe_cast_ad_free_codecs_title">מקודדי וידאו</string>
+  <string name="morphe_cast_ad_free_codecs_summary">מקודדים חדישים יותר מספקים איכות טובה יותר ורזולוציות גבוהות יותר, אך ייתכן שמכשירי שידור ישנים לא יסוגו אותם</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (כל המכשירים, עד 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 ו-VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 ו-AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">איכות וידאו</string>
+  <string name="morphe_cast_ad_free_quality_summary">האיכות הגבוהה ביותר נשלחת למכשיר ה-Cast. במקרים של רשת איטית, יופעלו איכויות נמוכות יותר</string>
+  <string name="morphe_cast_ad_free_preparing">מכין וידאו עבור %s</string>
+  <string name="morphe_cast_ad_free_casting">שידור ל-%s</string>
+  <string name="morphe_cast_ad_free_play">נגן</string>
+  <string name="morphe_cast_ad_free_pause">השהה</string>
+  <string name="morphe_cast_ad_free_stop">הפסק שידור</string>
+  <string name="morphe_cast_ad_free_no_streams">לא ניתן לשדר וידאו זה ללא פרסומות. שידורים חיים אינם נתמכים</string>
+  <string name="morphe_cast_ad_free_failed">לא ניתן היה לשדר ל-%s</string>
+  <string name="morphe_cast_ad_free_notification_channel">שידור ללא פרסומות</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">קישור הועתק ללוח הגזירים</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">קישור עם חותמת זמן הועתק ללוח הגזירים</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">הפעל הקשה כדי לדלג</string>
   <string name="morphe_tap_to_seek_summary">הקש בכל מקום בסרגל ההתקדמות כדי לקפוץ למיקום זה במקום לגרור</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">הפעל סרגל חיפוש חלק</string>
+  <string name="morphe_smooth_seekbar_summary">ההתקדמות בסרגל החיפוש נעה באופן רציף בזמן שהסרטון מוכרח, במקום לקפוץ פעם בשנייה</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">הפעל סמן סרגל דילוג מותאם אישית</string>
   <string name="morphe_custom_seekbar_thumb_summary">החלף את סמן סרגל הדילוג בתמונה מותאמת אישית או ב-GIF מונפש</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">במצב אוטומטי, Mix נעצר לאחר מספר זה של סרטונים. 0 = ללא הגבלה</string>
   <string name="morphe_autoplay_mix_length">מיקס: %s סרטונים</string>
   <string name="morphe_autoplay_mix_no_limit">מיקס: ללא הגבלה</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">שחזור התנהגות Cast ישנה</string>
-  <string name="morphe_restore_old_cast_behavior_summary">סשן ה-Cast נשאר מחובר בעת בחירת סרטון אחר או סגירת הנגן, כך שסרטונים ממשיכים להתנגן בטלוויזיה</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">הודעת \"המשך לצפות\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">ברירת מחדל</string>
@@ -1440,6 +1462,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">כרטיסים עם כפתורי לייק, תגובה ושמירה והילה מסביב לאווטאר</string>
   <string name="morphe_feed_card_layout_comments">תגובות</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">המשך צפייה בהפעלה</string>
+  <string name="morphe_miniplayer_restore_session_summary">שומר את הניגון ואת התור במכשיר זה ופותח אותם במצב השהיה כאשר YouTube נפתח</string>
   <string name="morphe_miniplayer_disable_resuming_title">השבת המשך נגן מיני</string>
   <string name="morphe_miniplayer_disable_resuming_summary">משבית את הנגן המיני \'המשך צפייה\', תכונה בתשלום של YouTube Premium שמופיעה בעת הפעלת האפליקציה</string>
   <string name="morphe_miniplayer_screen_summary">התאם אישית את המראה וההתנהגות של נגן הווידאו הממוזער</string>

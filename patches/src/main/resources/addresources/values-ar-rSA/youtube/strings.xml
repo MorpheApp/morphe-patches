@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">نتائج البحث في قائمة التشغيل</string>
   <string name="morphe_playlist_search_no_results">لم يتم العثور على شيء في قائمة التشغيل هذه</string>
   <string name="morphe_playlist_search_failed">تعذر البحث في قائمة التشغيل هذه</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">البث</string>
+  <string name="morphe_cast_screen_summary">حافظ على اتصال جلسة البث وقم بالبث بدون إعلانات</string>
+  <string name="morphe_restore_old_cast_behavior_title">استعادة سلوك البث القديم</string>
+  <string name="morphe_restore_old_cast_behavior_summary">تظل جلسة البث متصلة عند اختيار فيديو مختلف أو إغلاق المشغل، بحيث تستمر الفيديوهات في التشغيل على التلفاز</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">إظهار أجهزة البث بدون إعلانات في قائمة البث</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">يسرد أجهزة البث الخاصة بهذه الشبكة مرة ثانية في قائمة البث، تحت اسم \"(بدون إعلانات)\". يؤدي اختيار أحدها إلى تشغيل الفيديو بدون إعلانات، من خلال هذا الهاتف</string>
+  <string name="morphe_cast_ad_free_codecs_title">ترميزات الفيديو</string>
+  <string name="morphe_cast_ad_free_codecs_summary">توفر الترميزات الأحدث جودة أفضل ودقة أعلى، ولكن قد لا تدعمها أجهزة البث القديمة</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (جميع الأجهزة، حتى 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 و VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264 وVP9 وAV1</string>
+  <string name="morphe_cast_ad_free_quality_title">جودة الفيديو</string>
+  <string name="morphe_cast_ad_free_quality_summary">يتم إرسال أعلى جودة إلى جهاز Cast. ويتم تشغيل جودات أقل عندما تكون الشبكة بطيئة</string>
+  <string name="morphe_cast_ad_free_preparing">جاري تحضير الفيديو لـ %s</string>
+  <string name="morphe_cast_ad_free_casting">جاري البث إلى %s</string>
+  <string name="morphe_cast_ad_free_play">تشغيل</string>
+  <string name="morphe_cast_ad_free_pause">إيقاف مؤقت</string>
+  <string name="morphe_cast_ad_free_stop">إيقاف البث</string>
+  <string name="morphe_cast_ad_free_no_streams">لا يمكن بث هذا الفيديو بدون إعلانات. البث المباشر غير مدعوم</string>
+  <string name="morphe_cast_ad_free_failed">تعذر البث إلى %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">بث بدون إعلانات</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">تم نسخ الرابط إلى الحافظة</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">تم نسخ الرابط مع الطابع الزمني إلى الحافظة</string>
@@ -954,6 +976,9 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">تمكين النقر للتمرير</string>
   <string name="morphe_tap_to_seek_summary">النقر في أي مكان على شريط التقدم للانتقال إلى ذلك الموضع بدلًا من السحب</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">تمكين شريط التقدم السلس</string>
+  <string name="morphe_smooth_seekbar_summary">يتحرك تقدم شريط التقدم باستمرار أثناء تشغيل الفيديو، بدلًا من القفز مرة واحدة كل ثانية</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">تمكين مقبض شريط التقدم المخصص</string>
   <string name="morphe_custom_seekbar_thumb_summary">استبدال مقبض شريط التقدم بصورة مخصصة أو صورة GIF متحركة</string>
@@ -1269,9 +1294,6 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_autoplay_mix_stop_after_summary">في الوضع التلقائي، يتوقف المزيج بعد هذا العدد من الفيديوهات. 0 = لا يوجد حد</string>
   <string name="morphe_autoplay_mix_length">مزيج: %s من الفيديوهات</string>
   <string name="morphe_autoplay_mix_no_limit">مزيج: بلا حدود</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">استعادة سلوك Cast القديم</string>
-  <string name="morphe_restore_old_cast_behavior_summary">تظل جلسة Cast متصلة عند اختيار فيديو مختلف أو إغلاق المشغل، بحيث تستمر الفيديوهات في التشغيل على التلفاز</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">الرسالة المنبثقة \'متابعة المشاهدة؟\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">الوضع الافتراضي</string>
@@ -1444,6 +1466,8 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_feed_card_layout_entry_5">بطاقات تحتوي على أزرار الإعجاب والتعليق والحفظ وتوهج الصورة الرمزية</string>
   <string name="morphe_feed_card_layout_comments">التعليقات</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">متابعة المشاهدة عند بدء التشغيل</string>
+  <string name="morphe_miniplayer_restore_session_summary">يحفظ حالة التشغيل وقائمة الانتظار على هذا الجهاز ويفتحها في وضع الإيقاف المؤقت عند بدء تشغيل YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">تعطيل استئناف مشغل الفيديو المصغر</string>
   <string name="morphe_miniplayer_disable_resuming_summary">يعطّل مشغل \'متابعة المشاهدة\' المصغر، وهي ميزة YouTube Premium تظهر عند بدء تشغيل التطبيق</string>
   <string name="morphe_miniplayer_screen_summary">تخصيص مظهر ونمط مشغل الفيديو المصغر</string>
@@ -1660,7 +1684,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_external_browser_title">فتح الروابط في المتصفح</string>
   <string name="morphe_external_browser_summary">يفتح الروابط في متصفح خارجي بدلًا من المتصفح داخل التطبيق</string>
   <!-- misc.links.openSharedLinksPatch -->
-  <string name="morphe_open_shared_links_no_link">لا يوجد رابط YouTube في النص المشترك</string>
+  <string name="morphe_open_shared_links_no_link">لا يوجد رابط YouTube في النص المشارك</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">حجم المخزن المؤقت للتشغيل</string>
   <string name="morphe_playback_buffer_size_entry_default">الوضع الافتراضي</string>

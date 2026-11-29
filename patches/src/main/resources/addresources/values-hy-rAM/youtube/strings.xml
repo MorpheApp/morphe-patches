@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">Պլեյլիստի որոնման արդյունքները</string>
   <string name="morphe_playlist_search_no_results">Այս պլեյլիստում ոչինչ չի գտնվել</string>
   <string name="morphe_playlist_search_failed">Չհաջողվեց որոնել այս պլեյլիստում</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Тրանսլյացիա</string>
+  <string name="morphe_cast_screen_summary">Պահպանեք Cast սեսիայի կապը և տրանսլյացիա իրականացրեք առանց գովազդների</string>
+  <string name="morphe_restore_old_cast_behavior_title">Վերականգնել Cast-ի հին վարքագիծը</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Cast սեսիան մնում է միացած այլ տեսանյութ ընտրելիս կամ նվագարկիչը փակելիս, ուստի տեսանյութերը շարունակում են նվագարկվել հեռուստացույցում</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Ցուցադրել Cast սարքերը առանց գովազդների Cast մենյուում</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Այս ցանցի Cast սարքերի ցանկը երկրորդ անգամ ներկայացվում է Cast մենյուում որպես \"(առանց գովազդների)\": Ընտրելով դրանցից մեկը՝ տեսանյութը կնվագի առանց գովազդների՝ այս հեռախոսի միջոցով</string>
+  <string name="morphe_cast_ad_free_codecs_title">Տեսանյութերի կոդեկներ</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Ավելի նոր կոդեկները ապահովում են ավելի լավ որակ և ավելի բարձր կետայնություն, սակայն հին Cast սարքերը հնարավոր է չunterstütեն դրանք</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (բոլոր սարքերի համար, մինչև 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 և VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 և AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Տեսանյութի որակը</string>
+  <string name="morphe_cast_ad_free_quality_summary">Cast սարքին ուղարկվում է ամենաբարձր որակը: Երբ ցանցը դանդաղ է, նվագարկվում են ավելի ցածր որակներ</string>
+  <string name="morphe_cast_ad_free_preparing">Տեսանյութի պատրաստում %s-ի համար</string>
+  <string name="morphe_cast_ad_free_casting">Հեռարձակում %s-ի վրա</string>
+  <string name="morphe_cast_ad_free_play">Նվագարկել</string>
+  <string name="morphe_cast_ad_free_pause">Դադարեցնել</string>
+  <string name="morphe_cast_ad_free_stop">Դադարեցնել հեռարձակումը</string>
+  <string name="morphe_cast_ad_free_no_streams">Այս տեսանյութը հնարավոր չէ հեռարձակել առանց գովազդների: Ուղի հեռարձակումները չեն աջակցվի</string>
+  <string name="morphe_cast_ad_free_failed">Չհաջողվեց հեռարձակել %s-ի վրա</string>
+  <string name="morphe_cast_ad_free_notification_channel">Հեռարձակում առանց գովազդների</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Հղումը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Ժամանակային նշումով հղումը պատճենվեց սեղմատախտակին</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Միացնել հպումով փնտրելը</string>
   <string name="morphe_tap_to_seek_summary">Սեղմեք ժամանակացույցի ցանկացած հատվածում՝ տվյալ դիրքին անցնելու համար, քաշելու փոխարեն</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Միացնել սահուն առաջդիմության սահիչը</string>
+  <string name="morphe_smooth_seekbar_summary">Առաջդիմության սահիչի ընթացքը շարժվում է անընդհատ տեսանյութի ընթացքում, փոխանակ վայրկյանում մեկ անգամ թռիչք կատարելու</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Միացնել seekbar-ի հատուկ կոճակը</string>
   <string name="morphe_custom_seekbar_thumb_summary">Փոխարինել seekbar-ի կոճակը հատուկ պատկերով կամ անիմացիոն GIF-ով</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">Ավտոմատ ռեժիմում Mix-ը կանգնում է այսքան տեսանյութերից հետո: 0 = առանց սահմանափակման</string>
   <string name="morphe_autoplay_mix_length">Mix. %s տեսանյութ</string>
   <string name="morphe_autoplay_mix_no_limit">Mix. առանց սահմանափակման</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Վերականգնել Cast-ի հին վարքագիծը</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Cast սեսիան մնում է միացած այլ տեսանյութ ընտրելիս կամ նվագարկիչը փակելիս, ուստի տեսանյութերը շարունակում են նվագարկվել հեռուստացույցում</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">«Շարունակե՞լ դիտումը» հրդեհում</string>
   <string name="morphe_continue_watching_prompt_entry_1">Լռելյայն</string>
@@ -1440,6 +1462,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">Քարտեր՝ հավանման, մեկնաբանության և պահպանման կոճակներով ու ավատարի փայլով</string>
   <string name="morphe_feed_card_layout_comments">Մեկնաբանություններ</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Շարունակել դիտումը միացմանពេល</string>
+  <string name="morphe_miniplayer_restore_session_summary">Պահպանում է ձեր ընկնող հոսքը և հերթը այս սարքի վրա և բացում է այն դադարեցված վիճակում, երբ YouTube-ը միացնում է</string>
   <string name="morphe_miniplayer_disable_resuming_title">Անջատել մինի-նվագիչի վերսկսումը</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Անջատում է \"Շարունակել դիտումը\" մինիպլեյերը՝ YouTube Premium-ի հնարավորությունը, որը հայտնվում է հավելվածի միացման ժամանակ</string>
   <string name="morphe_miniplayer_screen_summary">Անհատականացրեք փոքրացված տեսանյութերի նվագարկիչի տեսքն ու վարքը</string>

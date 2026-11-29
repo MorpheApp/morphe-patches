@@ -193,8 +193,8 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_hide_join_button_title">「メンバーになる」ボタンを非表示</string>
   <string name="morphe_hide_links_preview_title">リンクのプレビューを非表示</string>
   <string name="morphe_hide_links_preview_summary">チャンネルの説明文の末尾の「…さらに表示」ボタンの下に表示される、リンクの一覧を呼び出すボタンを非表示にします</string>
-  <string name="morphe_hide_members_only_chip_title">「メンバー限定」チップを非表示</string>
-  <string name="morphe_hide_members_only_chip_summary">チャンネルフィルタバーの「メンバー限定」チップを非表示にし、「公開」チップを選択します</string>
+  <string name="morphe_hide_members_only_chip_title">「メンバー限定」ボタンを非表示</string>
+  <string name="morphe_hide_members_only_chip_summary">チャンネル ページのフィルタバーに表示される「メンバー限定」ボタンを非表示にし、「公開」ボタンをデフォルトで選択します</string>
   <string name="morphe_hide_members_shelf_title">メンバー欄を非表示</string>
   <string name="morphe_hide_members_shelf_summary">横一列のチャンネル メンバーのリストを非表示にします</string>
   <string name="morphe_hide_posts_shelf_title">「投稿」欄を非表示</string>
@@ -365,9 +365,9 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears if the user IP is from a specific region such as the USA or EU. -->
   <string name="morphe_hide_ask_button_title">「質問する」ボタンを非表示</string>
-  <string name="morphe_hide_channel_profile_button_title">チャンネルとチャンネル登録ボタンを非表示</string>
-  <string name="morphe_hide_channel_profile_button_summary">アクションバーの先頭にあるチャンネルのアバターとチャンネル登録ボタンを非表示にします</string>
-  <string name="morphe_hide_channel_profile_subscribe_button_summary">アクションバーの先頭にあるチャンネルアバターの横の「チャンネル登録」ボタンと「メンバーになる」ボタンを非表示にします</string>
+  <string name="morphe_hide_channel_profile_button_title">チャンネル アイコンとチャンネル登録ボタンを非表示</string>
+  <string name="morphe_hide_channel_profile_button_summary">アクションバーの左端に表示されるチャンネル アイコンとチャンネル登録ボタンを非表示にします</string>
+  <string name="morphe_hide_channel_profile_subscribe_button_summary">アクションバーの左端のチャンネル アイコンの隣に表示されるチャンネル登録ボタンと「メンバーになる」ボタンを非表示にします</string>
   <!-- 'Clip' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_clip_button_title">クリップボタンを非表示</string>
   <string name="morphe_hide_clip_button_summary">この機能は、一部のユーザー アカウントでは正常に動作しない場合があります</string>
@@ -582,6 +582,28 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_playlist_search_results">プレイリストの検索結果</string>
   <string name="morphe_playlist_search_no_results">このプレイリスト内には何も見つかりませんでした</string>
   <string name="morphe_playlist_search_failed">このプレイリスト内を検索できませんでした</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">キャスト</string>
+  <string name="morphe_cast_screen_summary">キャストセッションを接続したままにし、広告なしでキャストします</string>
+  <string name="morphe_restore_old_cast_behavior_title">以前のCast動作を復元する</string>
+  <string name="morphe_restore_old_cast_behavior_summary">別の動画を選択したりプレーヤーを閉じたりしてもCastセッションが接続されたままになるため、テレビで動画の再生が継続されます</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">キャストメニューに広告なしでキャストデバイスを表示する</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">このネットワークのキャストデバイスを、キャストメニューに「(広告なし)」として再度リストします。選択すると、この電話経由で広告なしでビデオが再生されます</string>
+  <string name="morphe_cast_ad_free_codecs_title">ビデオコーデック</string>
+  <string name="morphe_cast_ad_free_codecs_summary">新しいコーデックほど画質が向上し、より高い解像度になりますが、古いキャストデバイスでは再生できない場合があります</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (すべてのデバイス、最大1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 および VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264、VP9 および AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">ビデオ画質</string>
+  <string name="morphe_cast_ad_free_quality_summary">最高画質でCastデバイスに送信されます。ネットワークが遅い場合は低画質で再生されます</string>
+  <string name="morphe_cast_ad_free_preparing">%s 用にビデオを準備しています</string>
+  <string name="morphe_cast_ad_free_casting">%s へキャスト中</string>
+  <string name="morphe_cast_ad_free_play">再生</string>
+  <string name="morphe_cast_ad_free_pause">一時停止</string>
+  <string name="morphe_cast_ad_free_stop">キャストを停止</string>
+  <string name="morphe_cast_ad_free_no_streams">このビデオは広告なしでキャストできません。ライブストリームはサポートされていません</string>
+  <string name="morphe_cast_ad_free_failed">%s にキャストできませんでした</string>
+  <string name="morphe_cast_ad_free_notification_channel">広告なしでキャスト</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">リンクをコピーしました</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">タイムスタンプ付きリンクをコピーしました</string>
@@ -951,6 +973,9 @@ APIキーは決して共有しないでください。アクセス権を持つ�
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">タップによるシークを有効化</string>
   <string name="morphe_tap_to_seek_summary">シークバーをタップすると、ドラッグせずにその位置にジャンプします</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">スムーズなシークバーを有効にする</string>
+  <string name="morphe_smooth_seekbar_summary">ビデオの再生中、シークバーの進行状況が1秒ごとにジャンプするのではなく、連続的に移動します</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">カスタム シークバーのつまみを有効にする</string>
   <string name="morphe_custom_seekbar_thumb_summary">シークバーのつまみをカスタム画像またはアニメーション GIF に置き換えます</string>
@@ -1266,9 +1291,6 @@ APIキーは決して共有しないでください。アクセス権を持つ�
   <string name="morphe_autoplay_mix_stop_after_summary">自動モードでは、ミックスはこの本数のビデオ後に停止します。0 = 無制限</string>
   <string name="morphe_autoplay_mix_length">ミックス: %s 本のビデオ</string>
   <string name="morphe_autoplay_mix_no_limit">ミックス: 無制限</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">以前のCast動作を復元する</string>
-  <string name="morphe_restore_old_cast_behavior_summary">別の動画を選択したりプレーヤーを閉じたりしてもCastセッションが接続されたままになるため、テレビで動画の再生が継続されます</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">「続きを視聴しますか？」ポップアップ</string>
   <string name="morphe_continue_watching_prompt_entry_1">デフォルト</string>
@@ -1441,6 +1463,8 @@ Automotive レイアウト
   <string name="morphe_feed_card_layout_entry_5">高評価、コメント、保存ボタンおよびアバターグロウ付きのカード</string>
   <string name="morphe_feed_card_layout_comments">コメント</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">起動時に続きを視聴する</string>
+  <string name="morphe_miniplayer_restore_session_summary">このデバイスで再生状態とキューを保存し、YouTubeの起動時に一時停止状態で開きます</string>
   <string name="morphe_miniplayer_disable_resuming_title">ミニプレーヤーの再開を無効化</string>
   <string name="morphe_miniplayer_disable_resuming_summary">アプリの起動にミニプレーヤーで動画を再開する YouTube Premium 機能「続きを見る」を無効にします</string>
   <string name="morphe_miniplayer_screen_summary">アプリ内に表示される小さな画面のプレーヤーの外観と動作をカスタマイズします</string>

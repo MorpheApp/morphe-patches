@@ -581,6 +581,28 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_playlist_search_results">Speellys soekresultate</string>
   <string name="morphe_playlist_search_no_results">Niks in hierdie speellys gevind nie</string>
   <string name="morphe_playlist_search_failed">Kon nie in hierdie speellys soek nie</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Uitsending</string>
+  <string name="morphe_cast_screen_summary">Hou die Cast-sessie verbind en stroom sonder advertensies</string>
+  <string name="morphe_restore_old_cast_behavior_title">Herstel ou Cast-gedrag</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Die Cast-sessie bly verbind wanneer \'n ander video gekies word of die speler toegemaak word, sodat video\'s aanhou speel op die TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Wys Cast-toestelle sonder advertensies in die Cast-kieslys</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Lys die Cast-toestelle van hierdie netwerk \'n tweede keer in die Cast-kieslys as \"(geen advertensies)\". Die keuse van een speel die video sonder advertensies via hierdie foon</string>
+  <string name="morphe_cast_ad_free_codecs_title">Video-kodeks</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Nuwer kodeks bied beter gehalte en hoër resolusies, maar ouer Cast-toestelle kan hulle dalk nie speel nie</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (alle toestelle, tot 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 en VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 en AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Video-gehalte</string>
+  <string name="morphe_cast_ad_free_quality_summary">Hoogste gehalte word na die Cast-toestel gestuur. Dit speel laer gehaltes wanneer die netwerk stadig is</string>
+  <string name="morphe_cast_ad_free_preparing">Berei video voor vir %s</string>
+  <string name="morphe_cast_ad_free_casting">Cast na %s</string>
+  <string name="morphe_cast_ad_free_play">Speel</string>
+  <string name="morphe_cast_ad_free_pause">Pouse</string>
+  <string name="morphe_cast_ad_free_stop">Stop cast</string>
+  <string name="morphe_cast_ad_free_no_streams">Hierdie video kan nie sonder advertensies gecast word nie. Regstreekse strome word nie ondersteun nie</string>
+  <string name="morphe_cast_ad_free_failed">Kon nie na %s cast nie</string>
+  <string name="morphe_cast_ad_free_notification_channel">Cast sonder advertensies</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Skakel na knipbord gekopieer</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Skakel met tydstempel na knipbord gekopieer</string>
@@ -950,6 +972,9 @@ Om dit reg te stel, skakel 'Vervals videostrome' aan en verander die 'Verstekkli
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Aktiveer tik om te soek</string>
   <string name="morphe_tap_to_seek_summary">Tik enige plek op die soekbalk om na daardie posisie te spring in plaas daarvan om te sleep</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Aktiveer gladde soekbalk</string>
+  <string name="morphe_smooth_seekbar_summary">Die soekbalk-vordering beweeg kontinuerlik terwyl die video speel, in plaas daarvan om een keer per sekonde te spring</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Aktiveer pasgemaakte seekbar-duim</string>
   <string name="morphe_custom_seekbar_thumb_summary">Vervang die seekbar-duim met \'n pasgemaakte beeld of geanimeerde GIF</string>
@@ -1265,9 +1290,6 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_autoplay_mix_stop_after_summary">In modus Outomaties, stop \'n Mix na hierdie aantal video\'s. 0 = geen limiet</string>
   <string name="morphe_autoplay_mix_length">Mix: %s video\'s</string>
   <string name="morphe_autoplay_mix_no_limit">Mengsel: geen limiet</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Herstel ou Cast-gedrag</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Die Cast-sessie bly verbind wanneer \'n ander video gekies word of die speler toegemaak word, sodat video\'s aanhou speel op die TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\'Gaan voort om te kyk?\'-aanvraag</string>
   <string name="morphe_continue_watching_prompt_entry_1">Verstek</string>
@@ -1440,6 +1462,8 @@ Automotive-uitleg
   <string name="morphe_feed_card_layout_entry_5">Kaarte met hou-, kommentaar- en stoorknoppies en avatar-gloed</string>
   <string name="morphe_feed_card_layout_comments">Kommentaar</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Gaan voort om te kyk by opstart</string>
+  <string name="morphe_miniplayer_restore_session_summary">Stoor jou terugspeel en tou op hierdie toestel en maak dit gepouseer oop wanneer YouTube begin</string>
   <string name="morphe_miniplayer_disable_resuming_title">Deaktiveer hervatting van mini-speler</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Deaktiveer die \'Gaan voort om te kyk\' minispeler, \'n YouTube Premium-funksie wat op app-opstart verskyn</string>
   <string name="morphe_miniplayer_screen_summary">Pas die voorkoms en gedrag van die verkleinde videospeler aan</string>

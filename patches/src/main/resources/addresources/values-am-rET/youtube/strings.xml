@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">የዘፈን ዝርዝር ፍለጋ ውጤቶች</string>
   <string name="morphe_playlist_search_no_results">በዚህ ዘፈን ዝርዝር ውስጥ ምንም አልተገኘም</string>
   <string name="morphe_playlist_search_failed">ይህንን ዘፈን ዝርዝር መፈለግ አልተቻለም</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">ካስቲንግ</string>
+  <string name="morphe_cast_screen_summary">የካስት ክፍለ ጊዜው ተገናኝቶ እንዲቆይ ያድርጉ እና ያለ ማስታወቂያ ካስት ያድርጉ</string>
+  <string name="morphe_restore_old_cast_behavior_title">የድሮውን የ Cast ባህሪ ወደ ነበረበት መልስ</string>
+  <string name="morphe_restore_old_cast_behavior_summary">ሌላ ቪዲዮ ሲመረጥ ወይም ፕሌየሩ ሲዘጋ የ Cast ክፍለ-ጊዜው ግንኙነቱ እንዳይቋረጥ ያደርጋል፣ ስለዚህ ቪዲዮዎች በቲቪው ላይ መጫወታቸውን ይቀጥላሉ</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">በካስት ሜኑ ውስጥ የካስት መሳሪያዎችን ያለ ማስታወቂያ ያሳዩ</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">የዚህን ኔትወርክ የካስት መሳሪያዎች በካስት ሜኑ ውስጥ \"(ያለ ማስታወቂያ)\" በሚል በሁለተኛ ጊዜ ይዘረዝራል። አንዱን በመምረጥ ቪዲዮውን በዚህ ስልክ በኩል ያለ ማስታወቂያ ማጫወት ይቻላል</string>
+  <string name="morphe_cast_ad_free_codecs_title">የቪዲዮ ኮዴኮች</string>
+  <string name="morphe_cast_ad_free_codecs_summary">አዳዲስ ኮዴኮች የተሻለ ጥራት እና ከፍተኛ রেজሉሽን ይሰጣሉ፣ ነገር ግን የቆዩ የካስት መሳሪያዎች ላያጫውቷቸው ይችላሉ</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (ለሁሉም መሳሪያዎች፣ እስከ 1080p ድረስ)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 እና VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 እና AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">የቪዲዮ ጥራት</string>
+  <string name="morphe_cast_ad_free_quality_summary">ከፍተኛው ጥራት ወደ Cast መሣሪያው ይላካል። የኔትወርክ ፍጥነት ዝቅተኛ በሚሆንበት ጊዜ ዝቅተኛ ጥራቶችን ያጫውታል</string>
+  <string name="morphe_cast_ad_free_preparing">ቪዲዮ ለ %s እየተዘጋጀ ነው</string>
+  <string name="morphe_cast_ad_free_casting">ወደ %s እየተላከ ነው</string>
+  <string name="morphe_cast_ad_free_play">አጫውት</string>
+  <string name="morphe_cast_ad_free_pause">አቁም</string>
+  <string name="morphe_cast_ad_free_stop">ላክ ማድረግን አቁም</string>
+  <string name="morphe_cast_ad_free_no_streams">ይህ ቪዲዮ ያለ ማስታወቂያ ሊላክ አይችልም። የቀጥታ ስርጭቶች አይደገፉም</string>
+  <string name="morphe_cast_ad_free_failed">ወደ %s መላክ አልተቻለም</string>
+  <string name="morphe_cast_ad_free_notification_channel">ያለ ማስታወቂያ ላክ</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">ሊንኩ ወደ ክሊፕቦርድ ተቀድቷል</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">የጊዜ ምልክት ያለው ሊንክ ወደ ክሊፕቦርድ ተቀድቷል</string>
@@ -950,6 +972,9 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">መንካትን ለመፈለግ ያብሩ</string>
   <string name="morphe_tap_to_seek_summary">ከመጎተት ይልቅ ወደዚያ ቦታ ለመዝለል በፍለጋ አሞሌው ላይ የትም ቦታ ይጫኑ</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">ለስላሳ የፍለጋ አሞሌን አግብር</string>
+  <string name="morphe_smooth_seekbar_summary">ቪዲዮው በሚጫወትበት ጊዜ የፍለጋ አሞሌው ሂደት በየሰከንዱ ከመዝለል ይልቅ በተከታታይ ይንቀሳቀሳል</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">ብጁ የseekbar thumbን አግብር</string>
   <string name="morphe_custom_seekbar_thumb_summary">የseekbar thumbን በብጁ ምስል ወይም በanimated GIF ይተኩ</string>
@@ -1265,9 +1290,6 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">በራስ-ሰር ሁነታ፣ አንድ ሚክስ ከዚህ የቪዲዮ ብዛት በኋላ ይቆማል። 0 = ገደብ የለም</string>
   <string name="morphe_autoplay_mix_length">ሚክስ፦ %s ቪዲዮዎች</string>
   <string name="morphe_autoplay_mix_no_limit">ድብልቅ፡ ገደብ የሌለው</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">የድሮውን የ Cast ባህሪ ወደ ነበረበት መልስ</string>
-  <string name="morphe_restore_old_cast_behavior_summary">ሌላ ቪዲዮ ሲመረጥ ወይም ፕሌየሩ ሲዘጋ የ Cast ክፍለ-ጊዜው ግንኙነቱ እንዳይቋረጥ ያደርጋል፣ ስለዚህ ቪዲዮዎች በቲቪው ላይ መጫወታቸውን ይቀጥላሉ</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"መመልከት ይቀጥሉ?\" የሚል መጠየቂያ</string>
   <string name="morphe_continue_watching_prompt_entry_1">መደበኛ</string>
@@ -1440,6 +1462,8 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_feed_card_layout_entry_5">ላይክ፣ አስተያየት እና ማስቀመጫ ቁልፎች እንዲሁም የአቫታር ብርሃን ያላቸው ካርዶች</string>
   <string name="morphe_feed_card_layout_comments">አስተያየቶች</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">ሲጀምር ማየቱን ቀጥል</string>
+  <string name="morphe_miniplayer_restore_session_summary">የማጫወቻ ሁኔታዎን እና ተርታዎን በዚህ መሳሪያ ላይ ያስቀምጣል እንዲሁም YouTube ሲጀምር በቆመበት ሁኔታ ይከፍተዋል</string>
   <string name="morphe_miniplayer_disable_resuming_title">ሚኒ ፕሌየርን መቀጠል አግድ</string>
   <string name="morphe_miniplayer_disable_resuming_summary">በመተግበሪያው መጀመሪያ ላይ የሚታየውን የYouTube Premium ባህሪ የሆነውን \'መመልከት ይቀጥሉ\' የሚለውን ሚኒ-ፕሌየር ያጠፋል</string>
   <string name="morphe_miniplayer_screen_summary">የተቀነሰውን የቪዲዮ ማጫወቻ ገጽታ እና ባህሪ ያስተካክሉ</string>

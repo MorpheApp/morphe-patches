@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">播放清單搜尋結果</string>
   <string name="morphe_playlist_search_no_results">此播放清單中找不到任何內容</string>
   <string name="morphe_playlist_search_failed">無法搜尋此播放清單</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">投放</string>
+  <string name="morphe_cast_screen_summary">保持投放工作階段連線並在無廣告的情況下投放</string>
+  <string name="morphe_restore_old_cast_behavior_title">還原舊版 Cast 行為</string>
+  <string name="morphe_restore_old_cast_behavior_summary">在選擇不同影片或關閉播放器時，Cast 工作階段仍保持連線，因此影片會在電視上繼續播放</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">在投放選單中顯示無廣告的投放裝置</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">在投放選單中再次列出此網路的投放裝置，並標記為 \"(無廣告)\"。選擇其中一個將透過此手機在無廣告的情況下播放影片</string>
+  <string name="morphe_cast_ad_free_codecs_title">影片編解碼器</string>
+  <string name="morphe_cast_ad_free_codecs_summary">較新的編解碼器可提供更好的品質和更高的解析度，但較舊的投放裝置可能無法播放</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (所有裝置，最高支援 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 和 VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264、VP9 和 AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">影片品質</string>
+  <string name="morphe_cast_ad_free_quality_summary">將最高品質發送到投放裝置。當網路速度較慢時，將播放較低品質的影片</string>
+  <string name="morphe_cast_ad_free_preparing">正在為 %s 準備影片</string>
+  <string name="morphe_cast_ad_free_casting">正在投放至 %s</string>
+  <string name="morphe_cast_ad_free_play">播放</string>
+  <string name="morphe_cast_ad_free_pause">暫停</string>
+  <string name="morphe_cast_ad_free_stop">停止投放</string>
+  <string name="morphe_cast_ad_free_no_streams">此影片無法在無廣告狀態下投放。不支援直播串流</string>
+  <string name="morphe_cast_ad_free_failed">無法投放至 %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">無廣告投放</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">已將網址複製到剪貼簿</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">已將帶時間戳的連結複製到剪貼簿</string>
@@ -948,6 +970,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">啟用輕觸以跳轉</string>
   <string name="morphe_tap_to_seek_summary">點擊進度條上的任何位置即可跳到該位置，無需拖曳。</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">啟用平滑進度條</string>
+  <string name="morphe_smooth_seekbar_summary">影片播放時，進度條會連續移動，而不是每秒跳轉一次</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">啟用自訂跳轉列滑桿</string>
   <string name="morphe_custom_seekbar_thumb_summary">將跳轉列滑桿替換為自訂圖片或動畫 GIF</string>
@@ -1263,9 +1288,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">在自動模式下，混音集在播放此數量的影片後停止。0 = 無限制</string>
   <string name="morphe_autoplay_mix_length">混音集：%s 部影片</string>
   <string name="morphe_autoplay_mix_no_limit">混音集：無限制</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">還原舊版 Cast 行為</string>
-  <string name="morphe_restore_old_cast_behavior_summary">在選擇不同影片或關閉播放器時，Cast 工作階段仍保持連線，因此影片會在電視上繼續播放</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">“繼續觀看？”提示</string>
   <string name="morphe_continue_watching_prompt_entry_1">預設</string>
@@ -1438,6 +1460,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">帶有按讚、評論、儲存按鈕及頭像發光效果的卡片</string>
   <string name="morphe_feed_card_layout_comments">留言區</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">啟動時繼續觀看</string>
+  <string name="morphe_miniplayer_restore_session_summary">將您的播放進度與播放隊列儲存在此裝置上，並在 YouTube 啟動時以暫停狀態開啟</string>
   <string name="morphe_miniplayer_disable_resuming_title">停用迷你播放器恢復功能</string>
   <string name="morphe_miniplayer_disable_resuming_summary">停用「繼續觀看」迷你播放器，這是 YouTube Premium 的功能，會在應用程式啟動時顯示</string>
   <string name="morphe_miniplayer_screen_summary">自訂迷你影片播放器的外觀和行為</string>

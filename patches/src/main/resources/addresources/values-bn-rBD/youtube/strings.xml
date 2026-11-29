@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">প্লেলিস্ট অনুসন্ধানের ফলাফল</string>
   <string name="morphe_playlist_search_no_results">এই প্লেলিস্টে কিছু পাওয়া যায়নি</string>
   <string name="morphe_playlist_search_failed">এই প্লেলিস্টটি অনুসন্ধান করা সম্ভব হয়নি</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">কাস্টিং</string>
+  <string name="morphe_cast_screen_summary">কাস্ট সেশনটি সংযুক্ত রাখুন এবং বিজ্ঞাপন ছাড়াই কাস্ট করুন</string>
+  <string name="morphe_restore_old_cast_behavior_title">পুরানো Cast আচরণ পুনরুদ্ধার করুন</string>
+  <string name="morphe_restore_old_cast_behavior_summary">অন্য কোনো ভিডিও নির্বাচন করার সময় বা প্লেয়ার বন্ধ করার সময় Cast সেশন সংযুক্ত থাকে, যাতে টিভি-তে ভিডিও চলতে থাকে</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">কাস্ট মেনুতে বিজ্ঞাপন ছাড়াই কাস্ট ডিভাইসগুলো দেখান</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">কাস্ট মেনুতে এই নেটওয়ার্কের কাস্ট ডিভাইসগুলোর তালিকা দ্বিতীয়বার \"(no ads)\" হিসেবে দেখাবে। একটি নির্বাচন করলে এই ফোনের মাধ্যমে বিজ্ঞাপন ছাড়াই ভিডিও চলবে</string>
+  <string name="morphe_cast_ad_free_codecs_title">ভিডিও কোডেকস</string>
+  <string name="morphe_cast_ad_free_codecs_summary">নতুন কোডেকস উন্নত মান এবং উচ্চ রেজোলিউশন প্রদান করে, তবে পুরনো কাস্ট ডিভাইসগুলো সেগুলো চালাতে পারবে না</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (সব ডিভাইস, ১০৮০পি পর্যন্ত)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 এবং VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 এবং AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">ভিডিওর মান</string>
+  <string name="morphe_cast_ad_free_quality_summary">কাস্ট ডিভাইসে সর্বোচ্চ মানের ভিডিও পাঠানো হয়েছে। নেটওয়ার্ক ধীর হলে এটি নিম্ন মানের ভিডিও চালায়</string>
+  <string name="morphe_cast_ad_free_preparing">%s-এর জন্য ভিডিও প্রস্তুত করা হচ্ছে</string>
+  <string name="morphe_cast_ad_free_casting">%s-এ কাস্ট করা হচ্ছে</string>
+  <string name="morphe_cast_ad_free_play">চালান</string>
+  <string name="morphe_cast_ad_free_pause">স্থগিত করুন</string>
+  <string name="morphe_cast_ad_free_stop">কাস্টিং বন্ধ করুন</string>
+  <string name="morphe_cast_ad_free_no_streams">বিজ্ঞাপন ছাড়া এই ভিডিওটি কাস্ট করা সম্ভব নয়। লাইভ স্ট্রিম সমর্থিত নয়</string>
+  <string name="morphe_cast_ad_free_failed">%s-এ কাস্ট করা যায়নি</string>
+  <string name="morphe_cast_ad_free_notification_channel">বিজ্ঞাপন ছাড়া কাস্ট করুন</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">লিঙ্ক ক্লিপবোর্ডে কপি করা হয়েছে</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">টাইমস্ট্যাম্পসহ লিঙ্কটি ক্লিপবোর্ডে অনুলিপি করা হয়েছে</string>
@@ -950,6 +972,9 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">ভিডিওর নির্দিষ্ট অংশে যেতে ট্যাপ করা সক্রিয় করুন</string>
   <string name="morphe_tap_to_seek_summary">ড্র্যাগ করার পরিবর্তে সরাসরি নির্দিষ্ট অবস্থানে যেতে সিকবারের যেকোনো জায়গায় ট্যাপ করুন</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">স্মুথ সিকবার সক্রিয় করুন</string>
+  <string name="morphe_smooth_seekbar_summary">ভিডিও চলাকালীন সিকবারের প্রগ্রেস প্রতি সেকেন্ডে একবার লাফ দেওয়ার পরিবর্তে অবিরামভাবে সামনে এগোবে</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">কাস্টম সিকবার থাম্ব সক্রিয় করুন</string>
   <string name="morphe_custom_seekbar_thumb_summary">সিকবার থাম্বটি একটি কাস্টম ইমেজ বা অ্যানিমেটেড GIF দিয়ে প্রতিস্থাপন করুন</string>
@@ -1265,9 +1290,6 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_autoplay_mix_stop_after_summary">অটো মোডে, একটি মিক্স এই সংখ্যক ভিডিওর পর থেমে যায়। ০ = কোনো সীমা নেই</string>
   <string name="morphe_autoplay_mix_length">মিক্স: %s টি ভিডিও</string>
   <string name="morphe_autoplay_mix_no_limit">মিক্স: কোনো সীমা নেই</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">পুরানো Cast আচরণ পুনরুদ্ধার করুন</string>
-  <string name="morphe_restore_old_cast_behavior_summary">অন্য কোনো ভিডিও নির্বাচন করার সময় বা প্লেয়ার বন্ধ করার সময় Cast সেশন সংযুক্ত থাকে, যাতে টিভি-তে ভিডিও চলতে থাকে</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\'দেখা চালিয়ে যাবেন?\' প্রম্পট</string>
   <string name="morphe_continue_watching_prompt_entry_1">ডিফল্ট</string>
@@ -1440,6 +1462,8 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_feed_card_layout_entry_5">লাইক, কমেন্ট এবং সেভ বাটন এবং অ্যাভাটার গ্লো সহ কার্ডগুলি</string>
   <string name="morphe_feed_card_layout_comments">মন্তব্য</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">স্টার্টআপের সময় দেখা চালিয়ে যান</string>
+  <string name="morphe_miniplayer_restore_session_summary">এই ডিভাইসে আপনার প্লেব্যাক এবং কিউ সেভ করে এবং YouTube শুরু হলে এটি পজ করা অবস্থায় খোলে</string>
   <string name="morphe_miniplayer_disable_resuming_title">মিনিপ্লেয়ারে আবার শুরু করা বন্ধ করুন</string>
   <string name="morphe_miniplayer_disable_resuming_summary">\'কন্টিনিউ ওয়াচিং\' মিনিপ্লেয়ারকে নিষ্ক্রিয় করে, যা একটি ইউটিউব প্রিমিয়াম বৈশিষ্ট্য যা অ্যাপ চালু করার সময় প্রদর্শিত হয়</string>
   <string name="morphe_miniplayer_screen_summary">সংক্ষেপিত ভিডিও প্লেয়ারের চেহারা এবং আচরণ কাস্টমাইজ করুন</string>

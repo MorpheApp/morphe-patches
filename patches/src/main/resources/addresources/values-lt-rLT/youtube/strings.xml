@@ -581,6 +581,28 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_playlist_search_results">Grojaraščio paieškos rezultatai</string>
   <string name="morphe_playlist_search_no_results">Šiame grojaraštyje nieko nerasta</string>
   <string name="morphe_playlist_search_failed">Nepavyko ieškoti šiame grojaraštyje</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Transliacija logarithms</string>
+  <string name="morphe_cast_screen_summary">Išlaikykite Cast sesijos ryšį ir transliuokite be reklamų</string>
+  <string name="morphe_restore_old_cast_behavior_title">Atstatyti seną Cast elgseną</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Pasirenkant kitą vaizdo įrašą arba uždaryjant grotuvą, Cast sesija išlieka prijungta, todėl vaizdo įrašai toliau groja televizoriuje</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Rodyti Cast įrenginius be reklamų Cast</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Cast meniu dar kartą iškloja šio tinklo Cast įrenginius su prierašu \"(be reklamų)\". Pasirinkus vieną iš jų, vaizdo įrašas bus paleistas be reklamų per šį telefoną</string>
+  <string name="morphe_cast_ad_free_codecs_title">Vaizdo įrašų kodekai</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Naujesni kodekai užtikrina geresnę kokybę ir didesnę raišą, tačiau senesni Cast įrenginiai jų gali nepalaikyti</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (visi įrenginiai, iki 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 ir VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 ir AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Vaizdo kokybė</string>
+  <string name="morphe_cast_ad_free_quality_summary">Į „Cast“ įrenginį siunčiama aukščiausia kokybė. Jei tinklo greitis mažas, vaizdas girthamas mažesne kokybe</string>
+  <string name="morphe_cast_ad_free_preparing">Ruošiamas vaizdo įrašas %s</string>
+  <string name="morphe_cast_ad_free_casting">Transliuojama į %s</string>
+  <string name="morphe_cast_ad_free_play">Leisti</string>
+  <string name="morphe_cast_ad_free_pause">Pristabdyti</string>
+  <string name="morphe_cast_ad_free_stop">Stop transliukciją</string>
+  <string name="morphe_cast_ad_free_no_streams">Šio vaizdo įrašo transliukcija be reklamų neįgalima. Tiesiogios transliukcijos nepalaikomos</string>
+  <string name="morphe_cast_ad_free_failed">Nepavyko transliuoti į %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Transliuoti be reklamų</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Nuoroda nukopijuota į mainų sritį</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Nuoroda su laiko žyme nukopijuota į mainų sritį</string>
@@ -950,6 +972,9 @@ Norėdami tai ištaisyti, įjunkite „Maskuoti vaizdo įrašų srautus“ ir pa
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Įjungti perėjimą bakstelint</string>
   <string name="morphe_tap_to_seek_summary">Bakstelėkite bet kurią slankiklio vietą, kad peršoktumėte į tą padėtį, vietoj vilkimo</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Įjungti sklandų ieškymo juostą</string>
+  <string name="morphe_smooth_seekbar_summary">Ieškumo juostos pažanga juda nuolat vaizdo įrašui leidžiant, vietoj šokinėjimo kartą per sekundę</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Įjungti specialų ieškimo juostos žymeklį</string>
   <string name="morphe_custom_seekbar_thumb_summary">Pakeiskite ieškimo juostos žymeklį specialiu vaizdu arba animuotu GIF failu</string>
@@ -1265,9 +1290,6 @@ Nustatymai → Atkūrimas (arba Automatinis atkūrimas) → Automatiškai leisti
   <string name="morphe_autoplay_mix_stop_after_summary">Režime „Auto“ miksas sustoja po šio kiekio vaizdo įrašų. 0 = be apriboties</string>
   <string name="morphe_autoplay_mix_length">Miksas: %s vaizdo įrašai</string>
   <string name="morphe_autoplay_mix_no_limit">Miksas: be apriboties</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Atstatyti seną Cast elgseną</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Pasirenkant kitą vaizdo įrašą arba uždaryjant grotuvą, Cast sesija išlieka prijungta, todėl vaizdo įrašai toliau groja televizoriuje</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"Tęsti žiūrėjimą?\" raginimas</string>
   <string name="morphe_continue_watching_prompt_entry_1">Numatytasis</string>
@@ -1440,6 +1462,8 @@ Automobilio išdėstymas
   <string name="morphe_feed_card_layout_entry_5">Kortelės su patinkimo, komentavimo ir išsaugavimo mygtukais bei avatarų švytėjimu</string>
   <string name="morphe_feed_card_layout_comments">Komentarai</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Tęsti peržiūrą paleidžiant programą</string>
+  <string name="morphe_miniplayer_restore_session_summary">Išsaugoti jūsų atkūrimo vietą ir eilę šiame įrenginyje ir atidaryti juos sustabdytus, kai paleidžiama \"YouTube\"</string>
   <string name="morphe_miniplayer_disable_resuming_title">Išjungti mini grotuvo atkūrimą</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Išjungia mini grotuvą „Tęsti žiūrėjimą“, „YouTube Premium“ funkciją, rodomą paleidžiant programą</string>
   <string name="morphe_miniplayer_screen_summary">Tinkinkite sumažinto vaizdo grotuvo išvaizdą ir elgesį</string>

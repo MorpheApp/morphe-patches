@@ -581,6 +581,28 @@ Muga these:
   <string name="morphe_playlist_search_results">Zerrendako bilaketa emaitzak</string>
   <string name="morphe_playlist_search_no_results">Ezer ez da aurkitu zerrenda honetan</string>
   <string name="morphe_playlist_search_failed">Ezin izan da zerrenda hau bilatu</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Cast-ing</string>
+  <string name="morphe_cast_screen_summary">Mantendu Cast saioa konektatuta eta cast-ezu iragarkien gabe</string>
+  <string name="morphe_restore_old_cast_behavior_title">Lehengo Cast jokabidea berrezarri</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Cast saioa konektatuta geratzen da bideo beste bat hautatzean edo playera itxitean, beraz, bideoak telebisioan erreprodukitzen jarraitzen dira</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Erakutsi Cast gailak iragarkien gabe Cast menuan</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Sare honetako Cast gailak berrizta ere zerrendatzen ditu Cast menuan, \"(iragarkirik gabe)\" gisa. Bat aukeratzeak bideoa iragarkien gabe joko du, telefono honen bidez</string>
+  <string name="morphe_cast_ad_free_codecs_title">Bideo kodekak</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Kodek berriagoek kalitate hobea eta resoluzio altuagoa ematen dute, baina Cast gailu zaharkituak agian ez dituzte erreproduzi</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (gailu guztiek, 1080p arte)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 eta VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 eta AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Bideoaren kalitatea</string>
+  <string name="morphe_cast_ad_free_quality_summary">Kalitatezuneren bideoa bidali da Cast gailugetxera. Sareak motela dagoenean, kalitate baxuagoak erreproduzitzen ditu</string>
+  <string name="morphe_cast_ad_free_preparing">Bideoa prestatzen ari da %s ra</string>
+  <string name="morphe_cast_ad_free_casting">%s ra transmititzen ari da</string>
+  <string name="morphe_cast_ad_free_play">Erreproduzitu</string>
+  <string name="morphe_cast_ad_free_pause">Pausatu</string>
+  <string name="morphe_cast_ad_free_stop">Gelditu transmisioa</string>
+  <string name="morphe_cast_ad_free_no_streams">Bideo hau ezin da iragarkigabe transmititu. Zuzeneko emanak ez daude onartuta</string>
+  <string name="morphe_cast_ad_free_failed">Ezin izan da %s ra transmititu</string>
+  <string name="morphe_cast_ad_free_notification_channel">Transmititu iragarkigabe</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Esteka arbelera kopiatu da</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Denbora-zigiluarekin esteka arbelera kopiatu da</string>
@@ -950,6 +972,9 @@ Hau konpontzeko, aktibatu 'Bideo-emisioak imitatzea' eta aldatu 'Lehenetsitako b
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Gaitu ukitu eta bilatu aukera</string>
   <string name="morphe_tap_to_seek_summary">Sakatu bilatzailearen edozein tokitan posizio horretara joateko, arrastatu beharrean</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Gaitu bilatzaile leuna</string>
+  <string name="morphe_smooth_seekbar_summary">Bilatzaile leunaren progresua etengabe mugitzen da bideoa erreproduzitzen den bitartean, segundoko salto bat egiteko ordez</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Gaitu seekbar-ren thumb pertsonalizatua</string>
   <string name="morphe_custom_seekbar_thumb_summary">Sustitu seekbar-ren thumb-a irudi pertsonalizatu batez edo GIF animatu batez</string>
@@ -1265,9 +1290,6 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_autoplay_mix_stop_after_summary">Auto moduan, Mix bat bideo kopuru honen ondoren gelditzen da. 0 = mugaikertzatua</string>
   <string name="morphe_autoplay_mix_length">Mix: %s bideo</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: mugarik gabe</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Lehengo Cast jokabidea berrezarri</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Cast saioa konektatuta geratzen da bideo beste bat hautatzean edo playera itxitean, beraz, bideoak telebisioan erreprodukitzen jarraitzen dira</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"Jarraitu ikusten?\" gomendioa</string>
   <string name="morphe_continue_watching_prompt_entry_1">Lehenagoa</string>
@@ -1440,6 +1462,8 @@ Automobilen diseinua
   <string name="morphe_feed_card_layout_entry_5">Atsegin, komentatu eta gorde botoiak eta avatarrez distira duten txartak</string>
   <string name="morphe_feed_card_layout_comments">Komentarioak</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Jarraitu ikusten hasieranBeimena</string>
+  <string name="morphe_miniplayer_restore_session_summary">Gorde playback-a etaQUEUE-a gailu honetan eta ireki paused-ean YouTube hasieran</string>
   <string name="morphe_miniplayer_disable_resuming_title">Desaktibatu miniplayer-a berrekitea</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Desaktibatzen du \'Jarraitu ikusten\' miniplayer-a, aplikazioa hasterakoan agertzen den YouTube Premium ezaugarria</string>
   <string name="morphe_miniplayer_screen_summary">Pantaila txikiagotutako bideo erreproduktorearen itxura eta portaera pertsonalizatu</string>

@@ -31,8 +31,8 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_navigation_bar_screen_summary">Przyciski dolnego paska i szklany pasek</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Wyłącz automatyczne ukrywanie dolnego paska</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Utrzymuje widoczność dolnego paska nawigacji podczas przewijania</string>
-  <string name="morphe_high_contrast_navigation_buttons_title">Wysoki kontrast przycisków nawigacji</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niewybrane przyciski paska nawigacji w kolorze czarnym w trybie jasnym i białym w trybie ciemnym, zamiast szarego</string>
+  <string name="morphe_high_contrast_navigation_buttons_title">Przyciski nawigacji o wysokim kontraście</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
   <string name="morphe_glass_navigation_bar_title">Szklany pasek nawigacji</string>
   <string name="morphe_glass_navigation_bar_summary">Wyświetla pasek nawigacji jako pływającą, półprzezroczystą kapsułę nad stroną główną. Na tabletach boczny pasek ma taki sam wygląd</string>
   <string name="morphe_glass_navigation_bar_screen_summary_on">Włączono</string>
@@ -78,8 +78,8 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_hide_chat_button_title">Ukryj przycisk Czaty</string>
   <string name="morphe_hide_discover_button_title">Ukryj przycisk Społeczności</string>
   <string name="morphe_hide_games_button_title">Ukryj przycisk Gry</string>
-  <string name="morphe_subreddit_create_button_title">Przycisk tworzenia w społecznościach</string>
-  <string name="morphe_subreddit_create_button_summary">Wyświetla przycisk obok wyszukiwania w każdej społeczności, który umożliwia utworzenie tam posta</string>
+  <string name="morphe_subreddit_create_button_title">Przycisk \"Utwórz\" w społecznościach</string>
+  <string name="morphe_subreddit_create_button_summary">Wyświetla przycisk obok wyszukiwania w każdej społeczności, który pozwala utworzyć tam post</string>
   <string name="morphe_subreddit_create_button_label">Utwórz post</string>
   <string name="morphe_subreddit_create_button_description">Utwórz post w r/%s</string>
   <string name="morphe_screen_sidebar_title">Pasek boczny</string>
@@ -203,6 +203,8 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_show_flairs_in_home_feed_title">Pokaż wyróżniki na stronie głównej</string>
   <string name="morphe_show_flairs_in_home_feed_summary">Wyświetla odznaki wyróżników postów na stronie głównej</string>
   <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Niektóre elementy na stronie głównej mogą nie wyświetlać wyróżnika</string>
+  <string name="morphe_immersive_mode_title">Tryb immersyjny</string>
+  <string name="morphe_immersive_mode_summary">Ukrywa systemowy pasek stanu w całej aplikacji Reddit. Przesuń w dół od górnej krawędzi, aby tymczasowo go wyświetlić</string>
   <string name="morphe_see_through_status_bar_title">Przezroczysty pasek stanu</string>
   <string name="morphe_see_through_status_bar_summary">Strona główna przewija się pod paskiem stanu i płynnie w nim zanika. Tylko w układzie telefonu</string>
   <string name="morphe_view_count_title">Liczba wyświetleń na postach</string>
@@ -305,6 +307,8 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_download_location_account_anonymous">Anonimowe (wylogowano lub tryb incognito)</string>
   <string name="morphe_hide_media_viewer_overlay_title">Ukryj nakładkę przeglądarki multimediów</string>
   <string name="morphe_hide_media_viewer_overlay_summary">Ukrywa tytuł, przyciski i elementy sterujące odtwarzacza po otwarciu obrazu lub filmu. Dotknij multimediów, aby je pokazać</string>
+  <string name="morphe_hide_media_viewer_status_bar_title">Ukryj pasek stanu przeglądarki multimediów</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">Stopniowo pojawia i znika systemowy pasek stanu wraz z tytułem, przyciskami i kontrolkami wideo</string>
   <string name="morphe_hide_join_conversation_button_title">Ukryj przycisk \"Zobacz konwersację\"</string>
   <string name="morphe_hide_join_conversation_button_summary">Ukrywa przycisk \"Zobacz konwersację\" na dole przeglądarki multimediów</string>
   <string name="morphe_media_viewer_black_background_title">Czarne tło przeglądarki multimediów</string>

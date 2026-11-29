@@ -581,6 +581,28 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_playlist_search_results">Rezultate căutare listă de redare</string>
   <string name="morphe_playlist_search_no_results">Nu s-a găsit nimic în această listă de redare</string>
   <string name="morphe_playlist_search_failed">Căutarea în această listă de redare a eșuat</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Transmitare</string>
+  <string name="morphe_cast_screen_summary">Menține sesiunea de Cast conectată și transmite fără reclame</string>
+  <string name="morphe_restore_old_cast_behavior_title">Restaurare comportament Cast vechi</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Sesiunea Cast rămâne conectată atunci când selectezi un alt videoclip sau închizi playerul, astfel încât videoclipurile continuă să ruleze pe TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Afișează dispozitivele Cast fără reclame în meniul Cast</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Listează dispozitivele Cast ale acestei rețele a doua oară în meniul Cast, ca \"(fără reclame)\". Selectarea unuia redă videoclipul fără reclame, prin intermediul acestui telefon</string>
+  <string name="morphe_cast_ad_free_codecs_title">Codecuri video</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Codecurile mai noi oferă o calitate mai bună și rezoluții mai mari, dar dispozitivele Cast mai vechi s-ar putea să nu le redă</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (toate dispozitivele, până la 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 și VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 și AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Calitate video</string>
+  <string name="morphe_cast_ad_free_quality_summary">Cea mai înaltă calitate este trimisă către dispozitivul Cast. Se redau calități mai scăzute atunci când rețeaua este lentă</string>
+  <string name="morphe_cast_ad_free_preparing">Se pregătește videoclipul pentru %s</string>
+  <string name="morphe_cast_ad_free_casting">Se transmite către %s</string>
+  <string name="morphe_cast_ad_free_play">Redare</string>
+  <string name="morphe_cast_ad_free_pause">Pauză</string>
+  <string name="morphe_cast_ad_free_stop">Oprire transmitere</string>
+  <string name="morphe_cast_ad_free_no_streams">Acest videoclip nu poate fi transmis fără reclame. Stream-urile live nu sunt suportate</string>
+  <string name="morphe_cast_ad_free_failed">Nu s-a putut transmite către %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Transmitere fără reclame</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Link copiat în clipboard</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link cu marcaj temporal copiat în clipboard</string>
@@ -950,6 +972,9 @@ Pentru a remedia, activează 'Falsifică fluxurile video' și schimbă 'clientul
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Activează atingerea pentru a căuta</string>
   <string name="morphe_tap_to_seek_summary">Atingeți oriunde pe bara de progres pentru a sări la acea poziție în loc de glisare</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Activează bara de căutare fluidă</string>
+  <string name="morphe_smooth_seekbar_summary">Progresul barei de căutare se deplasează continuu în timp ce videoclipul este redat, în loc să sară o dată pe secundă</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Activează indicatorul personalizat al barei de căutare</string>
   <string name="morphe_custom_seekbar_thumb_summary">Înlocuiește indicatorul barei de căutare cu o imagine personalizată sau un GIF animat</string>
@@ -1265,9 +1290,6 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_autoplay_mix_stop_after_summary">În modul Auto, un Mix se oprește după acest număr de videoclipuri. 0 = fără limită</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videoclipuri</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: fără limită</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Restaurare comportament Cast vechi</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Sesiunea Cast rămâne conectată atunci când selectezi un alt videoclip sau închizi playerul, astfel încât videoclipurile continuă să ruleze pe TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Solicitare \"Continuați vizionarea\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Implicit</string>
@@ -1440,6 +1462,8 @@ Aspect pentru automotive
   <string name="morphe_feed_card_layout_entry_5">Carduri cu butoane de like, comentariu și salvare și strălucire a avatarului</string>
   <string name="morphe_feed_card_layout_comments">Comentarii</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Continuă vizionarea la pornire</string>
+  <string name="morphe_miniplayer_restore_session_summary">Salvează redarea și coada pe acest dispozitiv și le deschide în pauză când YouTube porneste</string>
   <string name="morphe_miniplayer_disable_resuming_title">Dezactivează reluarea miniplayer-ului</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Dezactivează playerul mini „Urmărește mai departe”, o funcție YouTube Premium care apare la pornirea aplicației</string>
   <string name="morphe_miniplayer_screen_summary">Personalizează aspectul și comportamentul miniplayerului mic</string>

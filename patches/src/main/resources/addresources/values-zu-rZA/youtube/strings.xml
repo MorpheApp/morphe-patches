@@ -581,6 +581,28 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_playlist_search_results">Imiphumela yokusesha ohlwini lwengoma</string>
   <string name="morphe_playlist_search_no_results">Akukho okutholakele kulolu hlu lwengoma</string>
   <string name="morphe_playlist_search_failed">Kwakungeke kwenzeke ukusesha kulolu hlu lwengoma</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Uku-Cast</string>
+  <string name="morphe_cast_screen_summary">Gcina iseshini ye-Cast ixhumekile futhi u-cast ngaphandle kwezikhangiso</string>
+  <string name="morphe_restore_old_cast_behavior_title">Buyisela indlela yakudala ye-Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Iseshini ye-Cast ihlala ixhumene lapho ukhetha i-vidiyo ehlukile noma uvala i-player, ngakho ama-vidiyo aqhubeka adlalwe ku-TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Khombisa amadivayisi e-Cast ngaphandle kwezikhangiso kumenyu ye-Cast</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Uhlista amadivayisi e-Cast alolu network okwesibili kumenyu ye-Cast, njenge \"(no ads)\". Ukukhetha okukodwa kudlala ividiyo ngaphandle kwezikhangiso, ngale foni</string>
+  <string name="morphe_cast_ad_free_codecs_title">Ama-codec evidiyo</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Ama-codec amasha anikeza izinga elingcono nezimiso eziphezulu, kodwa amadivayisi e-Cast amadala angase angawadlali</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (onke amadivayisi, kufika ku-1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 kanye ne-VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 kanye ne-AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Ikhwalithi yevidiyo</string>
+  <string name="morphe_cast_ad_free_quality_summary">Ikhwalithi ephakeme ithunyelwa kudivayisi ye-Cast. Idlala ikhwalithi ephansi lapho inethiwekhi ihamba kancane</string>
+  <string name="morphe_cast_ad_free_preparing">Kulungiswa ividiyo ku-%s</string>
+  <string name="morphe_cast_ad_free_casting">Kuthunyelwa ku-%s</string>
+  <string name="morphe_cast_ad_free_play">Dlala</string>
+  <string name="morphe_cast_ad_free_pause">Misa</string>
+  <string name="morphe_cast_ad_free_stop">Yema ukuthumela</string>
+  <string name="morphe_cast_ad_free_no_streams">Le vidiyo ayikwazi ukuthunyelwa ngaphandle kwezikhangiso. Izinhlelo zokuqondile azisekelwe</string>
+  <string name="morphe_cast_ad_free_failed">Akukwazanga ukuthumela ku-%s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Thumela ngaphandle kwezikhangiso</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">I-link ikopishwe ku-clipboard</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">I-link enesikhathi ikopishwe ku-clipboard</string>
@@ -950,6 +972,9 @@ Ukuze ulungise lokhu, vula 'Spoof video streams' bese ushintsha 'Default client'
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Vumela ukuthinta ukuze ufune</string>
   <string name="morphe_tap_to_seek_summary">Thinta noma kuphi kubha yokufuna ukuze ugxume kulelo khona esikhundleni sokukwehlela</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Vula i-seekbar elula</string>
+  <string name="morphe_smooth_seekbar_summary">Inqubo ye-seekbar ihamba ngokuqhubeka ngenkathi i-video idlala, esikhundleni sokugxuma kanye ngomzuzu</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Vula i-thumb yeseekbar eyisipesheli</string>
   <string name="morphe_custom_seekbar_thumb_summary">Thatha indawo ye-thumb yeseekbar ngesithombe esisipesheli noma i-GIF enyakazayo</string>
@@ -1265,9 +1290,6 @@ Izilungiselelo → Playback (noma Autoplay) → Autoplay next video"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">Kwemodi ye-Auto, iMix iyama emva kwalezi zividiyo. 0 = ayinasimiso</string>
   <string name="morphe_autoplay_mix_length">Mix: izividiyo u%s</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: ayinasimiso</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Buyisela indlela yakudala ye-Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Iseshini ye-Cast ihlala ixhumene lapho ukhetha i-vidiyo ehlukile noma uvala i-player, ngakho ama-vidiyo aqhubeka adlalwe ku-TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Isicelo sika \'Qhubeka ubuke\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">Okujwayelekile</string>
@@ -1440,6 +1462,8 @@ Indlela yokuhlela yezimoto
   <string name="morphe_feed_card_layout_entry_5">Amakhadi anezinkinobho ze-like, ze-comment nezokugcina kanye nokukhanya kwe-avatar</string>
   <string name="morphe_feed_card_layout_comments">Imibono</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Qhubeka ubukele lapho kuqala ukusebenza</string>
+  <string name="morphe_miniplayer_restore_session_summary">Igcina ukudlala kwakho kanye nomugqa kulolu hlobo lwedivayisi futhi ikuvule ukumisa lapho iYouTube iqala</string>
   <string name="morphe_miniplayer_disable_resuming_title">Vala ukuqhubeka kweminiplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Kukhishwa ukusebenza kwe-miniplayer ye-\'Qhubeka nokubuka\', okuyisici se-YouTube Premium esivela lapho kuvulwa i-app</string>
   <string name="morphe_miniplayer_screen_summary">Lungisa ukubonakala nokusebenza komdlali wevidiyo ocishwe</string>

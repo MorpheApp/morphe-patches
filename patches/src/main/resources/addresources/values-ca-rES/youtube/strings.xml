@@ -581,6 +581,28 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_playlist_search_results">Resultats de la cerca a la llista de reproducció</string>
   <string name="morphe_playlist_search_no_results">No s\'ha trobat res en aquesta llista de reproducció</string>
   <string name="morphe_playlist_search_failed">No s\'ha pogut cercar a aquesta llista de reproducció</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Transmissió</string>
+  <string name="morphe_cast_screen_summary">Mantingues la sessió de transmissió connectada i transmets sense anuncis</string>
+  <string name="morphe_restore_old_cast_behavior_title">Restaura el comportament antic de Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">La sessió de Cast es manté connectada en seleccionar un vídeo diferent o en tancar el reproductor, de manera que els vídeos continuen reproduint-se a la TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Mostra els dispositius de transmissió sense anuncis al menú de transmissió</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Llista els dispositius de transmissió d\'aquesta xarxa una segona vegada al menú de transmissió, com a \"(sense anuncis)\". Si n\'en tries un, el vídeo es reprodut sense anuncis a través d\'aquest telèfon</string>
+  <string name="morphe_cast_ad_free_codecs_title">Còdecs de vídeo</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Els còdecs més recents ofereixen millor qualitat i resolucions més altes, però els dispositius de transmissió més antics potser no els reproduئين</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (tous els dispositius, fins a 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 i VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 i AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Qualitat del vídeo</string>
+  <string name="morphe_cast_ad_free_quality_summary">S\'envia la qualitat més alta al dispositiu Cast. Es reproduixen qualitats més baixes quan la xarxa és lenta</string>
+  <string name="morphe_cast_ad_free_preparing">Preparant el vídeo per a %s</string>
+  <string name="morphe_cast_ad_free_casting">Transmetent a %s</string>
+  <string name="morphe_cast_ad_free_play">Reproduir</string>
+  <string name="morphe_cast_ad_free_pause">Pausa</string>
+  <string name="morphe_cast_ad_free_stop">Aturar la transmissió</string>
+  <string name="morphe_cast_ad_free_no_streams">Aquest vídeo no es pot transmetre sense anuncis. Les retransmissions en directe no estan suportades</string>
+  <string name="morphe_cast_ad_free_failed">No s\'ha pogut transmetre a %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Transmetre sense anuncis</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Enllaç copiat al porta-retals</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Enllaç amb marca de temps copiat al porta-retals</string>
@@ -950,6 +972,9 @@ Per solucionar-ho, activa 'Simular fluxos de vídeo' i canvia el 'Client per def
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Activa tocar per desplaçar-te</string>
   <string name="morphe_tap_to_seek_summary">Toqueu qualsevol punt de la barra de cerca per saltar a aquesta posició en lloc d\'arrossegar</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Activa la barra de cerca suau</string>
+  <string name="morphe_smooth_seekbar_summary">El progrés de la barra de cerca es mou contínuament mentre es reprodueix el vídeo, en lloc de saltar una vegada per segon</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Habilitar l\'indicador de barra de recerca personalitzat</string>
   <string name="morphe_custom_seekbar_thumb_summary">Substitueix l\'indicador de la barra de recerca per una imatge personalitzada o un GIF animat</string>
@@ -1265,9 +1290,6 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_autoplay_mix_stop_after_summary">En el mode Auto, un Mix s\'atura després d\'aquest nombre de vídeos. 0 = sense límit</string>
   <string name="morphe_autoplay_mix_length">Mix: %s vídeos</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: sense límit</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Restaura el comportament antic de Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">La sessió de Cast es manté connectada en seleccionar un vídeo diferent o en tancar el reproductor, de manera que els vídeos continuen reproduint-se a la TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Avís de \"Vols continuar mirant\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Per defecte</string>
@@ -1440,6 +1462,8 @@ Disseny d'automoció
   <string name="morphe_feed_card_layout_entry_5">Targetes amb botons de m\'agrada, comentari i desar, i resplandor de l\'avatar</string>
   <string name="morphe_feed_card_layout_comments">Comentaris</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Continua mirant a l\'inici</string>
+  <string name="morphe_miniplayer_restore_session_summary">Desa la reproducció i la cua en aquest dispositiu i l\'obre en pausa quan s\'inicia YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Desactivar la represa del miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Desactiva el miniplayer de \"Continua mirant\", una funció de YouTube Premium que apareix en iniciar l\'aplicació</string>
   <string name="morphe_miniplayer_screen_summary">Personalitza l\'aparença i el comportament del reproductor de vídeo minimitzat</string>

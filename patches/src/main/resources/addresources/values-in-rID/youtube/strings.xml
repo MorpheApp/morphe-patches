@@ -581,6 +581,28 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_playlist_search_results">Hasil pencarian daftar putar</string>
   <string name="morphe_playlist_search_no_results">Tidak ada yang ditemukan di daftar putar ini</string>
   <string name="morphe_playlist_search_failed">Tidak dapat menelusuri daftar putar ini</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Pemeranan</string>
+  <string name="morphe_cast_screen_summary">Jaga sesi Cast tetap terhubung dan cast tanpa iklan</string>
+  <string name="morphe_restore_old_cast_behavior_title">Kembalikan perilaku Cast lama</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Sesi Cast tetap terhubung saat memilih video lain atau menutup pemutar, sehingga video tetap diputar di TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Tampilkan perangkat Cast tanpa iklan di menu Cast</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Mendaftarkan perangkat Cast jaringan ini untuk kedua kalinya di menu Cast, sebagai \"(tanpa iklan)\". Memilih salah satunya akan memutar video tanpa iklan, melalui ponsel ini</string>
+  <string name="morphe_cast_ad_free_codecs_title">Codec video</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Codec yang lebih baru memberikan kualitas dan resolusi yang lebih tinggi, tetapi perangkat Cast lama mungkin tidak dapat memutarnya</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (semua perangkat, hingga 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 dan VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 dan AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Kualitas video</string>
+  <string name="morphe_cast_ad_free_quality_summary">Kualitas tertinggi dikirim ke perangkat Cast. Kualitas yang lebih rendah akan diputar saat jaringan lambat</string>
+  <string name="morphe_cast_ad_free_preparing">Menyiapkan video untuk %s</string>
+  <string name="morphe_cast_ad_free_casting">Melakukan casting ke %s</string>
+  <string name="morphe_cast_ad_free_play">Putar</string>
+  <string name="morphe_cast_ad_free_pause">Jeda</string>
+  <string name="morphe_cast_ad_free_stop">Hentikan casting</string>
+  <string name="morphe_cast_ad_free_no_streams">Video ini tidak dapat di-cast tanpa iklan. Streaming langsung tidak didukung</string>
+  <string name="morphe_cast_ad_free_failed">Tidak dapat melakukan casting ke %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Cast tanpa iklan</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Tautan disalin ke papan klip</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Tautan dengan tanda waktu disalin ke papan klip</string>
@@ -950,6 +972,9 @@ Untuk mengatasinya, aktifkan 'Palsukan aliran video' dan ubah 'Klien bawaan' men
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Aktifkan ketuk untuk mencari</string>
   <string name="morphe_tap_to_seek_summary">Ketuk di mana saja pada bilah geser untuk melompat ke posisi tersebut alih-alih menyeretnya</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Aktifkan seekbar halus</string>
+  <string name="morphe_smooth_seekbar_summary">Progres seekbar bergerak terus-menerus saat video diputar, alih-alih melompat sekali per detik</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Aktifkan thumb seekbar khusus</string>
   <string name="morphe_custom_seekbar_thumb_summary">Ganti thumb seekbar dengan gambar khusus atau GIF animasi</string>
@@ -1265,9 +1290,6 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_autoplay_mix_stop_after_summary">Dalam mode Otomatis, Mix berhenti setelah jumlah video sebanyak ini. 0 = tidak ada batas</string>
   <string name="morphe_autoplay_mix_length">Mix: %s video</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: tidak ada batas</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Kembalikan perilaku Cast lama</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Sesi Cast tetap terhubung saat memilih video lain atau menutup pemutar, sehingga video tetap diputar di TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Prompt \"Lanjutkan menonton\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Bawaan</string>
@@ -1439,6 +1461,8 @@ Tata letak Otomotif
   <string name="morphe_feed_card_layout_entry_5">Kartu dengan tombol suka, komentar, dan simpan serta pendar avatar</string>
   <string name="morphe_feed_card_layout_comments">Komentar</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Lanjutkan menonton saat startup</string>
+  <string name="morphe_miniplayer_restore_session_summary">Menyimpan pemutaran dan antrean Anda di perangkat ini dan membukanya dalam keadaan jeda saat YouTube dimulai</string>
   <string name="morphe_miniplayer_disable_resuming_title">Nonaktifkan melanjutkan pemutar mini</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Menonaktifkan pemutar mini \'Lanjutkan menonton\', fitur YouTube Premium yang muncul saat aplikasi dimulai</string>
   <string name="morphe_miniplayer_screen_summary">Kustomisasi tampilan dan perilaku pemutar video yang diperkecil</string>

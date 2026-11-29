@@ -581,6 +581,28 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_playlist_search_results">Matokeo ya utafutaji wa orodha ya nyimbo</string>
   <string name="morphe_playlist_search_no_results">Hakuna kilichopatikana katika orodha hii ya nyimbo</string>
   <string name="morphe_playlist_search_failed">Hakuwezekana kutafuta katika orodha hii ya nyimbo</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Kurusha</string>
+  <string name="morphe_cast_screen_summary">Weka kikao cha Cast kikiwa kimeunganishwa na utume bila matangazo</string>
+  <string name="morphe_restore_old_cast_behavior_title">Rejesha tabia ya zamani ya Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Kipindi cha Cast kinabaki kimeunganishwa unapochagua video tofauti au kufunga kicheza video, hivyo video zinaendelea kucheza kwenye TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Onyesha vifaa vya Cast bila matangazo kwenye menyu ya Cast</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Orodhesha vifaa vya Cast vya mtandao huu kwa mara ya pili kwenye menyu ya Cast, kama \"(bila matangazo)\". Kuchagua kimoja hucheza video bila matangazo, kupitia simu hii</string>
+  <string name="morphe_cast_ad_free_codecs_title">Codecs za video</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Codecs mpya hutoa ubora bora na azimio la juu zaidi, lakini vifaa vya zamani vya Cast huenda visiweze kuvicheza</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (vifaa vyote, hadi 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 na VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 na AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Ubora wa video</string>
+  <string name="morphe_cast_ad_free_quality_summary">Ubora wa juu zaidi umetumwa kwenye kifaa cha Cast. Inacheza ubora wa chini zaidi wakati mtandao unapokuwa wa polepole</string>
+  <string name="morphe_cast_ad_free_preparing">Inaandaa video kwa ajili ya %s</string>
+  <string name="morphe_cast_ad_free_casting">Inatuma kwa %s</string>
+  <string name="morphe_cast_ad_free_play">Cheza</string>
+  <string name="morphe_cast_ad_free_pause">Sitanisha</string>
+  <string name="morphe_cast_ad_free_stop">Acha kutuma</string>
+  <string name="morphe_cast_ad_free_no_streams">Video hii haiwezi kutumwa bila matangazo. Virutubisho vya moja kwa moja havijumuishwi</string>
+  <string name="morphe_cast_ad_free_failed">Imeshindwa kutuma kwa %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Tuma bila matangazo</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Kiungo kimenakiliwa kwenye ubao wa kunakili</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Kiungo chenye alama ya muda kimenakiliwa kwenye ubao wa kunakili</string>
@@ -950,6 +972,9 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Washa kugusa ili kutafuta</string>
   <string name="morphe_tap_to_seek_summary">Gusa popote kwenye bar ya utafutaji ili kuruka hadi nafasi hiyo badala ya kuburuta</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Washa seekbar nyororo</string>
+  <string name="morphe_smooth_seekbar_summary">Maendeleo ya seekbar husogea mfululizo wakati video inacheza, badala ya kuruka mara moja kwa sekunde</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Washa kishale cha seekbar cha kistaili</string>
   <string name="morphe_custom_seekbar_thumb_summary">Badilisha kishale cha seekbar kwa picha ya kistaili au GIF inayocheza</string>
@@ -1265,9 +1290,6 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">Katika modi ya Kiotomatiki, Mix inasimama baada ya idadi hii ya video. 0 = hakuna kikomo</string>
   <string name="morphe_autoplay_mix_length">Mix: video %s</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: hakuna kikomo</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Rejesha tabia ya zamani ya Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Kipindi cha Cast kinabaki kimeunganishwa unapochagua video tofauti au kufunga kicheza video, hivyo video zinaendelea kucheza kwenye TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Ombi la \"Endelea kutazama\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Kawaida</string>
@@ -1440,6 +1462,8 @@ Mpangilio wa Automotive
   <string name="morphe_feed_card_layout_entry_5">Kadi zenye vitufe vya kupenda, kufanya maoni na kuhifadhi pamoja na mng\'ao wa avatar</string>
   <string name="morphe_feed_card_layout_comments">Maoni</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Endelea kutazama wakati wa kuanza</string>
+  <string name="morphe_miniplayer_restore_session_summary">Hifadhi uchezaji na foleni yako kwenye kifaa hiki na ifungue ikiwa imesitishwa wakati YouTube inapoanza</string>
   <string name="morphe_miniplayer_disable_resuming_title">Zima kurejea kwa miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Huondoa miniplayer ya \'Endelea kutazama\', kipengele cha YouTube Premium kinachotokea wakati programu inaanza</string>
   <string name="morphe_miniplayer_screen_summary">Badilisha mwonekano na utendaji wa kicheza video kilichopunguzwa</string>

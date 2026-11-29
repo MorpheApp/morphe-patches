@@ -581,6 +581,12 @@ Məhdudiyyətlər:
   <string name="morphe_playlist_search_results">Pleylist axtarış nəticələri</string>
   <string name="morphe_playlist_search_no_results">Bu pleylistdə heç nə tapılmadı</string>
   <string name="morphe_playlist_search_failed">Bu pleylisti axtarmaq olmadı</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_restore_old_cast_behavior_title">Köhnə Yayım davranışını bərpa et</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Başqa video seçdikdə və ya oynadıcını bağladıqda Yayım sessiyası qoşulu qalır, buna görə də videolar televizorda oynadılmağa davam edir</string>
+  <string name="morphe_cast_ad_free_casting">%s \'ə yayımlanır</string>
+  <string name="morphe_cast_ad_free_play">Səsləndir</string>
+  <string name="morphe_cast_ad_free_pause">Fasilə ver</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Link buferə köçürüldü</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Vaxt möhürü olan link buferə köçürüldü</string>
@@ -950,6 +956,9 @@ Bunu düzəltmək üçün 'Video yayımlarını saxtalaşdır'-ı aktivləşdir 
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Çevirmək üçün toxunu aktivləşdir</string>
   <string name="morphe_tap_to_seek_summary">Sürükləmək əvəzinə həmin mövqeyə keçmək üçün çevirmə zolağında istənilən yerə toxun</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Hamar çevirmə zolağını aktivləşdir</string>
+  <string name="morphe_smooth_seekbar_summary">Video oynadıldıqda çevirmə zolağı saniyədə bir dəfə hoppanmaq əvəzinə, davamlı hərəkət edir</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Fərdi çevirmə cizgisi baş barmağını aktivləşdir</string>
   <string name="morphe_custom_seekbar_thumb_summary">Çəkmə cizgisi baş barmağını fərdi şəkil və ya animasiyalı GIF ilə əvəzlə</string>
@@ -1265,7 +1274,6 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_autoplay_mix_stop_after_summary">Avtomatik rejimdə Miks bu sayda videodan sonra dayanır. 0 = limit yoxdur</string>
   <string name="morphe_autoplay_mix_length">Miks: %s video</string>
   <string name="morphe_autoplay_mix_no_limit">Miks: limit yoxdur</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"İzləməyə davam edilsin?\" sorğusu</string>
   <string name="morphe_continue_watching_prompt_entry_1">İlkin</string>
@@ -1438,6 +1446,8 @@ Avtomobil tərtibatı
   <string name="morphe_feed_card_layout_entry_5">Bəyənmə, şərh, saxla düymələri və avatar parıltısı olan kartlar</string>
   <string name="morphe_feed_card_layout_comments">Şərhlər</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Başlanğıcda izləməyə davam et</string>
+  <string name="morphe_miniplayer_restore_session_summary">Oynatmanızı və növbənizi bu cihazda saxlayır və YouTube başladıqda onu dayandırılmış şəkildə açır</string>
   <string name="morphe_miniplayer_disable_resuming_title">Kiçik oynadıcı davam etdirilməsini qapat</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Tətbiqin açılışında görünən, YouTube Premium xüsusiyyəti olan \"İzləməyə davam et\" kiçik oynadıcısını qapadır</string>
   <string name="morphe_miniplayer_screen_summary">Kiçildilmiş video oynadıcı görünüşünü və davranışını fərdiləşdir</string>
@@ -1654,6 +1664,7 @@ Avtomobil tərtibatı
   <string name="morphe_external_browser_title">Bağlantıları brauzerdə aç</string>
   <string name="morphe_external_browser_summary">Linkləri tətbiqdaxili brauzer əvəzinə, xarici brauzerdə açır</string>
   <!-- misc.links.openSharedLinksPatch -->
+  <string name="morphe_open_shared_links_no_link">Paylaşılan mətndə YouTube linki yoxdur</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Oynatma buferinin həcmi</string>
   <string name="morphe_playback_buffer_size_entry_default">İlkin</string>

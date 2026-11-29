@@ -577,6 +577,28 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_playlist_search_results">Плейлистти издөөнүн жыйынтыктары</string>
   <string name="morphe_playlist_search_no_results">Бул плейлисттен эч нерсе табылган жок</string>
   <string name="morphe_playlist_search_failed">Бул плейлистти издөө мүмкүн болбоду</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Трансляция</string>
+  <string name="morphe_cast_screen_summary">Трансляция сессиясын туташтырыңыз жана жарнамасыз трансляциялаңыз</string>
+  <string name="morphe_restore_old_cast_behavior_title">Эски Cast жүрүм-турумун калыбына келтирүү</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Башка видеону тандаганда же плеерди жапканда Cast сессиясы туташып калат, ошондуктан видеолор ТВ\'де ойноло берет</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Трансляция менюсунда трансляция түзүлүштөрүн жарнамасыз көрсөтүү</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Бул тармактын трансляция түзүлүштөрүн трансляция менюсунда экинчи жолу \"(жарнамасыз)\" деп тизмелейт. Бирөөнү тандасаңыз, видео ушул телефон аркылуу жарнамасыз ойнотулат</string>
+  <string name="morphe_cast_ad_free_codecs_title">Видео кодектери</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Жаңы кодектер жакшыраак сапат жана жогорку роздірүү берет, бирок эски трансляция түзүлүштөрү аларды ойното албашы мүмкүн</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (бардык түзүлүштөр, 1080p чейин)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 жана VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 жана AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Видео сапаты</string>
+  <string name="morphe_cast_ad_free_quality_summary">Cast түзүлүшүнө эң жогорку сапат жөнөтүлөт. Тармак жай иштегенде төмөн сапатта ойнотулат</string>
+  <string name="morphe_cast_ad_free_preparing">Видео %s үчүн даярдалууда</string>
+  <string name="morphe_cast_ad_free_casting">%s түзүлүшүнө жиберилүүдө</string>
+  <string name="morphe_cast_ad_free_play">Ойнотуу</string>
+  <string name="morphe_cast_ad_free_pause">Токтотуу</string>
+  <string name="morphe_cast_ad_free_stop">Жиберүүнү токтотуу</string>
+  <string name="morphe_cast_ad_free_no_streams">Бул видеону жарнамасыз жиберүү мүмкүн эмес. Түз эфирлер колдостуу эмес</string>
+  <string name="morphe_cast_ad_free_failed">%s க்கு transmitir кылуу мүмкүн болгон жок</string>
+  <string name="morphe_cast_ad_free_notification_channel">Жарнамасыз transmitir кылуу</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Шилтеме буферге көчүрүлдү</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Убакыт белгиси бар шилтеме буферге көчүрүлдү</string>
@@ -946,6 +968,9 @@ OpenRouter.ai сайтын ачуу үчүн бул жерди басыңыз"</
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Издөө үчүн басууну күйгүзүү</string>
   <string name="morphe_tap_to_seek_summary">Сүйрөөnүн ордуна, ошол позицияга өтүү үчүн издөө панелинин каалаган жерине басыңыз</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Түзseek-барды күйгүзүү</string>
+  <string name="morphe_smooth_seekbar_summary">Видео ойнотулганда, seek-бардын прогресси секунд сайын секирбей, үзгүлтүксүз кыймылдайт</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Seekbar\'дын жекечеленген берилмесин күйгүзүү</string>
   <string name="morphe_custom_seekbar_thumb_summary">Seekbar берилмесин жеке сүрөт же анимацияланган GIF менен алмаштырыңыз</string>
@@ -1261,9 +1286,6 @@ OpenRouter.ai сайтын ачуу үчүн бул жерди басыңыз"</
   <string name="morphe_autoplay_mix_stop_after_summary">Авто режиминде Микс ушул көптүктөгү видеолордон кийин токтотот. 0 = чектөө жок</string>
   <string name="morphe_autoplay_mix_length">Микс: %s видео</string>
   <string name="morphe_autoplay_mix_no_limit">Микс: чектөө жок</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Эски Cast жүрүм-турумун калыбына келтирүү</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Башка видеону тандаганда же плеерди жапканда Cast сессиясы туташып калат, ошондуктан видеолор ТВ\'де ойноло берет</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"Көрүүгө улантуу?\" суроосу</string>
   <string name="morphe_continue_watching_prompt_entry_1">Ыйык</string>
@@ -1436,6 +1458,8 @@ OpenRouter.ai сайтын ачуу үчүн бул жерди басыңыз"</
   <string name="morphe_feed_card_layout_entry_5">Жактыруу, комментарий жана сактоо баскычтары, ошондой эле аватардын нуру бар карталар</string>
   <string name="morphe_feed_card_layout_comments">Комментарийлер</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Иштеткенде көрүүнү улантуу</string>
+  <string name="morphe_miniplayer_restore_session_summary">Бул түзүлүштөгү ойнотууну жана кезекти сактайт жана YouTube иштегенде аны токтотулган абалда ачат</string>
   <string name="morphe_miniplayer_disable_resuming_title">Миниплеерди кайра ачууну өчүрүү</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Тиркеме ишке киргенде пайда болгон YouTube Premium функциясы болгон «Көрүүгө улантуу» миниплеерин өчүрөт</string>
   <string name="morphe_miniplayer_screen_summary">Кичирейтилген видео ойноткучтун көрүнүшүн жана жүрүм-турумун жөнгө салыңыз</string>

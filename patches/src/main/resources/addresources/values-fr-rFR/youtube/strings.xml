@@ -581,6 +581,28 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_playlist_search_results">Résultats de recherche dans la playlist</string>
   <string name="morphe_playlist_search_no_results">Aucun résultat trouvé dans cette playlist</string>
   <string name="morphe_playlist_search_failed">Impossible de rechercher dans cette playlist</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Diffusion</string>
+  <string name="morphe_cast_screen_summary">Maintenez la session de diffusion connectée et diffusez sans publicités</string>
+  <string name="morphe_restore_old_cast_behavior_title">Rétablir l\'ancien comportement \'Caster\'</string>
+  <string name="morphe_restore_old_cast_behavior_summary">La session \'Caster\' reste connectée lorsque vous sélectionnez une autre vidéo ou fermez le lecteur, afin que les vidéos continuent d\'être lues sur la TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Afficher les appareils de diffusion sans publicités dans le menu de diffusion</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Liste les appareils de diffusion de ce réseau une seconde fois dans le menu de diffusion, sous le nom \"(sans publicités)\". En choisir un permet de lire la vidéo sans publicités, via ce téléphone</string>
+  <string name="morphe_cast_ad_free_codecs_title">Codecs vidéo</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Les codecs plus récents offrent une meilleure qualité et des résolutions plus élevées, mais les anciens appareils de diffusion pourraient ne pas les lire</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (tous les appareils, jusqu\'à 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 et VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 et AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Qualité vidéo</string>
+  <string name="morphe_cast_ad_free_quality_summary">La qualité la plus élevée est envoyée à l\'appareil Cast. Des qualités inférieures sont utilisées lorsque le réseau est lent</string>
+  <string name="morphe_cast_ad_free_preparing">Préparation de la vidéo pour %s</string>
+  <string name="morphe_cast_ad_free_casting">Diffusion vers %s</string>
+  <string name="morphe_cast_ad_free_play">Lire</string>
+  <string name="morphe_cast_ad_free_pause">Pause</string>
+  <string name="morphe_cast_ad_free_stop">Arrêter la diffusion</string>
+  <string name="morphe_cast_ad_free_no_streams">Cette vidéo ne peut pas être diffusée sans publicités. Les flux en direct ne sont pas pris en charge</string>
+  <string name="morphe_cast_ad_free_failed">Impossible de diffuser vers %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Diffuser sans publicités</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Lien copié dans le presse-papiers</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Lien avec horodatage copié dans le presse-papiers</string>
@@ -950,6 +972,9 @@ Pour corriger cela, activez 'Falsifier les flux vidéo' et définissez 'Client p
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Activer la navigation par appui</string>
   <string name="morphe_tap_to_seek_summary">Appuyez n\'importe où sur la barre de progression pour accéder directement à cette position au lieu de glisser</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Activer la barre de progression fluide</string>
+  <string name="morphe_smooth_seekbar_summary">La progression de la barre de lecture avance continuellement pendant la lecture de la vidéo, au lieu de sauter une fois par seconde</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Activer le curseur personnalisé de la barre de progression</string>
   <string name="morphe_custom_seekbar_thumb_summary">Remplace le curseur de la barre de progression par une image personnalisée ou un GIF animé</string>
@@ -1266,9 +1291,6 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_autoplay_mix_stop_after_summary">En mode Auto, un Mix s\'arrête après ce nombre de vidéos. 0 = aucune limite</string>
   <string name="morphe_autoplay_mix_length">Mix : %s vidéos</string>
   <string name="morphe_autoplay_mix_no_limit">Mix : aucune limite</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Rétablir l\'ancien comportement de Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">La session Cast reste connectée lors de la sélection d\'une autre vidéo ou de la fermeture du lecteur, ainsi les vidéos continuent d\'être diffusées sur la TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Invite \'Continuer à regarder ?\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">Par défaut</string>
@@ -1437,10 +1459,12 @@ Mise en page pour automobile
   <string name="morphe_feed_card_layout_entry_1">Classique</string>
   <string name="morphe_feed_card_layout_entry_2">Cartes</string>
   <string name="morphe_feed_card_layout_entry_3">Cartes avec des boutons j\'aime, commentaire et enregistrer</string>
-  <string name="morphe_feed_card_layout_entry_4">Cartes avec éclat de l\'avatar</string>
-  <string name="morphe_feed_card_layout_entry_5">Cartes avec des boutons j\'aime, commentaire et enregistrer et éclat de l\'avatar</string>
+  <string name="morphe_feed_card_layout_entry_4">Cartes avec lueur autour de l\'avatar</string>
+  <string name="morphe_feed_card_layout_entry_5">Cartes avec boutons j\'aime, commentaire et enregistrer, et une lueur autour de l\'avatar</string>
   <string name="morphe_feed_card_layout_comments">Commentaires</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Continuer à regarder au démarrage</string>
+  <string name="morphe_miniplayer_restore_session_summary">Enregistre votre lecture et votre file d\'attente sur cet appareil puis les ouvre en pause au démarrage de YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Désactiver la reprise du mini-lecteur</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Désactive le mini-lecteur \'Continuer à regarder\', une fonctionnalité de YouTube Premium qui s\'affiche au démarrage de l\'application</string>
   <string name="morphe_miniplayer_screen_summary">Personnalisez l\'apparence et le comportement du mini-lecteur vidéo</string>

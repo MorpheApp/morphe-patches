@@ -581,6 +581,28 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_playlist_search_results">Encamên lêgerîna playlistê</string>
   <string name="morphe_playlist_search_no_results">Di vê playlistê de tiştek nehat dîtin</string>
   <string name="morphe_playlist_search_failed">Nekaribû di vê playlistê de lêgerîn bike</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Castkirin</string>
+  <string name="morphe_cast_screen_summary">Rûniştina Cast bipêvegirandî bihêle û bêyî reklamên cast bike</string>
+  <string name="morphe_restore_old_cast_behavior_title">Rêvegera tevgera kevn a Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Dema vîdyoyeke din tê hilbijartin an lîstera tê girtin, rûniştina Cast spîr girêdayî dimîne, da ku vîdyo li ser TVyê berdewam bikin lîkirinê</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Amûrên Cast bêyî reklamê di menyuya Cast de nîşan bide</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Amûrên Cast ên vê torê carekê din di menyuya Cast de wekî \"(bêyî reklamê)\" radize</string>
+  <string name="morphe_cast_ad_free_codecs_title">Kodekên vîdyoyê</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Kodekên nû kalîteyek baştir û rezolûsyoneke bilindtir didin, lê belkî amûrên Cast ên kevin wan neyê lîkirin</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (hemû amûran, heta 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 û VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 û AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Kalîteya vîdyoyê</string>
+  <string name="morphe_cast_ad_free_quality_summary">Kalîteya herî bilind ji bo amûrê Cast tê şandin. Gava tor hêdî ye, kalîteyên kêmtir lê dide</string>
+  <string name="morphe_cast_ad_free_preparing">Amadekirina vîdyoyê ji bo %s</string>
+  <string name="morphe_cast_ad_free_casting">Castkirin bo %s</string>
+  <string name="morphe_cast_ad_free_play">Lê bide</string>
+  <string name="morphe_cast_ad_free_pause">Sekine</string>
+  <string name="morphe_cast_ad_free_stop">Castkirinê rawestîne</string>
+  <string name="morphe_cast_ad_free_no_streams">Ev vîdyo bêyî reklaman nayê castkirin. Streamên zindî nayên piştgirîkirin</string>
+  <string name="morphe_cast_ad_free_failed">Neşiyayê we bi %s bêguastirîn</string>
+  <string name="morphe_cast_ad_free_notification_channel">Bê reklaman guastirîne</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Lînkê hat kopîkirin ser klîpbordê</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Lînkê bi demê hat kopîkirin ser klîpbordê</string>
@@ -950,6 +972,9 @@ Ji bo rastkirina vê, 'Spoof video streams' çalak bike û 'Default client' bike
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Lêgerînê bi tikandinê çalak bike</string>
   <string name="morphe_tap_to_seek_summary">Li her derê ya seekbarê bitikîne da ku li şûna xişandinê, tu rasterast biçî wê pozîsyonê</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Seekbara nerm çalak bike</string>
+  <string name="morphe_smooth_seekbar_summary">Piştî ku vîdyo tê lîstinkirin, pêşkefta seekbarê bi şêweyekî berdewam dimeşe, li şûmê ku her saniyekê carekê baz dide</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Tîrêya seekbar a taybet etkin bike</string>
   <string name="morphe_custom_seekbar_thumb_summary">Tîrêya seekbar bi wêneyekî taybet an GIFekî animated biguherîne</string>
@@ -1265,9 +1290,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">Di moda Otomatîk de, Mix piştî vê qas vîdyoyan dinqewire. 0 = bê sînor</string>
   <string name="morphe_autoplay_mix_length">Mix: %s vîdyo</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: bê sînor</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Rêvegera tevgera kevn a Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Dema vîdyoyeke din tê hilbijartin an lîstera tê girtin, rûniştina Cast spîr girêdayî dimîne, da ku vîdyo li ser TVyê berdewam bikin lîkirinê</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">pirsê \'Bidomîne temaşe kirin\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">Bixweber</string>
@@ -1440,6 +1462,8 @@ Layouta otomotîvê
   <string name="morphe_feed_card_layout_entry_5">Kartên bi bişkojên like, şîrove û tomarkirinê û ronahiya avatarê</string>
   <string name="morphe_feed_card_layout_comments">Şîrove</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Li destpêkê berdewam bike li temaşe kirinê</string>
+  <string name="morphe_miniplayer_restore_session_summary">Lîstika we û rêza we li ser vê amûrê diparêze û gava YouTube dest pê dike, wê bi rawestandinê vedike</string>
   <string name="morphe_miniplayer_disable_resuming_title">Vekirina mînîlîstikê asteng bike</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Minilîstika \'Continue watching\' asteng dike, ev taybetmendiya YouTube Premium e ku dema destpêkirina sepanê xuya dibe</string>
   <string name="morphe_miniplayer_screen_summary">Xuya û tevgera lîstikvana biçûkkirî biguhere</string>

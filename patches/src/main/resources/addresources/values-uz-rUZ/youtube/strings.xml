@@ -581,6 +581,28 @@ Cheklovlar:
   <string name="morphe_playlist_search_results">Pleylist qidiruv natijalari</string>
   <string name="morphe_playlist_search_no_results">Ushbu pleylistdan hech narsa topilmadi</string>
   <string name="morphe_playlist_search_failed">Ushbu pleylistdan qidirishning imkoni bo\"lmadi</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Translyatsiya</string>
+  <string name="morphe_cast_screen_summary">Cast sessiyasini ulangan holda saqlang va reklamasiz translyatsiya qiling</string>
+  <string name="morphe_restore_old_cast_behavior_title">Eski Cast xulqini tiklash</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Boshqa video tanlanganda yoki pleyerni yopganda Cast seansining aloqasi uzilmaydi, shuning uchun videolar televizorda ijro etilishda davom etadi</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Cast menyusida Cast qurilmalarini reklamasiz ko\'rsatish</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Cast menyusida ushbu tarmoqdagi Cast qurilmalarini ikkinchi marta \"(reklamasiz)\" ko\'rinishida ro\'yxatga oladi. Birini tanlasangiz, video ushbu telefon orqali reklamasiz ijro etiladi</string>
+  <string name="morphe_cast_ad_free_codecs_title">Video kodeklari</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Yangi kodeklar yaxshiroq sifat va yuqoriroq aniqlikni ta\'minlaydi, ammo eski Cast qurilmalari ularni qo\'llab-quvvatlamasligi mumkin</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (barcha qurilmalar, 1080p gacha)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 va VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 va AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Video sifati</string>
+  <string name="morphe_cast_ad_free_quality_summary">Cast qurilmasiga eng yuqori sifat yuboriladi. Tarmoq sekin bo\'lganda pastroq sifatlarda ijro etiladi</string>
+  <string name="morphe_cast_ad_free_preparing">Video %s uchun tayyorlanmoqda</string>
+  <string name="morphe_cast_ad_free_casting">%s qurilmasiga uzatilmoqda</string>
+  <string name="morphe_cast_ad_free_play">Ijro etish</string>
+  <string name="morphe_cast_ad_free_pause">To\'xtatish</string>
+  <string name="morphe_cast_ad_free_stop">Uzatishni to\'xtatish</string>
+  <string name="morphe_cast_ad_free_no_streams">Ushbu videoni reklamasiz uzatib bo\'lmaydi. Jonli efirlar qo\'llab-quvvatlanmaydi</string>
+  <string name="morphe_cast_ad_free_failed">%s qurilmasiga uzatib bo\'lmadi</string>
+  <string name="morphe_cast_ad_free_notification_channel">Reklamasiz uzatish</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Havola buferga nusxalandi</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Vaqt belgisi bilan havola buferga nusxalandi</string>
@@ -948,6 +970,9 @@ Buni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing va 
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Sekib o\'tish uchun teginishni yoqish</string>
   <string name="morphe_tap_to_seek_summary">Surish o\'rniga, o\'sha pozitsiyaga o\'tish uchun seekbarning istalgan joyiga bosing</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Silliq seekbarni yoqish</string>
+  <string name="morphe_smooth_seekbar_summary">Video ijro etilayotganda seekbar progressi har soniyada bir marta sakrash o\'rniga uzluksiz harakatlanadi</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Maxsus seekbar belgisini yoqish</string>
   <string name="morphe_custom_seekbar_thumb_summary">Seekbar belgisini maxsus rasm yoki animatsion GIF bilan almashtiring</string>
@@ -1263,9 +1288,6 @@ Sozlamalar → Oynatish (yoki Avtoijro) → Keyingi videoni avtomatik ravishda i
   <string name="morphe_autoplay_mix_stop_after_summary">Avto rejimida Miks shuncha videodan keyin to\'xtaydi. 0 = cheklovsiz</string>
   <string name="morphe_autoplay_mix_length">Miks: %s ta video</string>
   <string name="morphe_autoplay_mix_no_limit">Miks: cheklovsiz</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Eski Cast xulqini tiklash</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Boshqa video tanlanganda yoki pleyerni yopganda Cast seansining aloqasi uzilmaydi, shuning uchun videolar televizorda ijro etilishda davom etadi</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"Tomosha qilishda davom etish?\" so\'rovi</string>
   <string name="morphe_continue_watching_prompt_entry_1">Standart</string>
@@ -1438,6 +1460,8 @@ Avtomobil maketi
   <string name="morphe_feed_card_layout_entry_5">Layk, izoh va saqlash tugmalari hamda avatar nuri bo\'lgan kartochkalar</string>
   <string name="morphe_feed_card_layout_comments">Izohlar</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Ishga tushirishda tomosha qilishni davom ettirish</string>
+  <string name="morphe_miniplayer_restore_session_summary">Ijro va navbatni ushbu qurilmaga saqlaydi va YouTube ishga tushganda uni to\'xtatilgan holatda ochadi</string>
   <string name="morphe_miniplayer_disable_resuming_title">Mini-pleerni qayta boshlashni oʻchirish</string>
   <string name="morphe_miniplayer_disable_resuming_summary">YouTube Premium xususiyati bo\'lgan mini-pleyerning qayta tiklanishini o\'chirish</string>
   <string name="morphe_miniplayer_screen_summary">Kichraytirilgan video pleerni ko\'rinishi va xulq-atvorini sozlash</string>

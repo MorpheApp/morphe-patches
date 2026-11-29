@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">Вынікі пошуку ў плэйлісце</string>
   <string name="morphe_playlist_search_no_results">У гэтым плэйлісце нічога не знойдзена</string>
   <string name="morphe_playlist_search_failed">Не ўдалося выканаць пошук у гэтым плэйлісце</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Трансляцыяを</string>
+  <string name="morphe_cast_screen_summary">Захоўвайце сесію трансляцыі падключанай і трансліруйце без рэкламы</string>
+  <string name="morphe_restore_old_cast_behavior_title">ВернуьҬ давниӞtermineки араванье Эаваньци Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Сесия Эаваньци Cast застаецца падключанай пры выбары іншага відэа або закрыцці плэера, таму відэа працягваюць праігравацца на ТВ</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Паказваць прылады Cast без рэкламы ў меню трансляцыі</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Паўторна спіс прылад Cast гэтай сеткі ў меню трансляцыі з пазначкай \"(без рэкламы)\". Выбар прылады дазваляе запусціць відэа без рэкламы праз гэты тэлефон</string>
+  <string name="morphe_cast_ad_free_codecs_title">Відэакадэкі</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Новейшыя кадэкі забяспечваюць лепшую якасць і вышэйшае разразённе, але старыя прылады Cast могуць іх не падтрымліваць</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (усе прылады, да 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 і VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 і AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Якасць відэа</string>
+  <string name="morphe_cast_ad_free_quality_summary">На прыладу Cast адпраўляецца найвышэйшая якасць. Пры павольнай сетцы працуе ніжэйшая якасць</string>
+  <string name="morphe_cast_ad_free_preparing">Падрыхтоўка відэа для %s</string>
+  <string name="morphe_cast_ad_free_casting">Трансляцыя на %s</string>
+  <string name="morphe_cast_ad_free_play">Прайграць</string>
+  <string name="morphe_cast_ad_free_pause">Паўза</string>
+  <string name="morphe_cast_ad_free_stop">Спыніць трансляцыю</string>
+  <string name="morphe_cast_ad_free_no_streams">Гэта відэа нельга транляваць без рэкламы. Прымыя трансляцыі не падтрымліваюцца</string>
+  <string name="morphe_cast_ad_free_failed">Не ўдалося запусціць трансляцыю на %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Трансляцыя без рэкламы</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Спасылка скопіявана ў буфер абмена</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Спасылка з меткай часу скапіявана ў буфер абмена</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Уключаць перамотку па націсканні</string>
   <string name="morphe_tap_to_seek_summary">Націсніце ў любым месцы палосы пракруткі, каб скакаць да гэтай пазіцыі замест перацягвання</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Уключаць плаўны паўзунок перамоткі</string>
+  <string name="morphe_smooth_seekbar_summary">Прагрэс паўзунка перамоткі рухаецца бесперапынна падчас пракрыслоўка відэа, замест таго каб скакаць раз у секунду</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Уключыць кастомны бегунок seekbar</string>
   <string name="morphe_custom_seekbar_thumb_summary">Замяніць бегунок seekbar кастомным выявам або анімаваным GIF</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">У рэжыме Аўта Мікс спыняецца пасля гэтай колькасці відэа. 0 = без абмежавання</string>
   <string name="morphe_autoplay_mix_length">Мікс: %s відэа</string>
   <string name="morphe_autoplay_mix_no_limit">Мікс: без абмежавання</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">ВернуьҬ давниӞtermineки араванье Эаваньци Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Сесия Эаваньци Cast застаецца падключанай пры выбары іншага відэа або закрыцці плэера, таму відэа працягваюць праігравацца на ТВ</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Запыт \"Працягнуць прагляд\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Звычайны</string>
@@ -1440,6 +1462,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">Карткі з кнопкамі \"Падабаецца\", \"Каментар\" і \"Захаваць\", а таксама святэннем аватара</string>
   <string name="morphe_feed_card_layout_comments">Каментары</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Працяваць прагляд пры запуску</string>
+  <string name="morphe_miniplayer_restore_session_summary">Захоўвае ваш прагляд і чаргу на гэтай прыладзе і адкрывае іх паўзаванымі пры запуску YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Адключыць аднаўленне мініплэера</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Выключае мініплэер \"Працягнуць прагляд\", функцыю YouTube Premium, якая з\'яўляецца пры запуску праграмы</string>
   <string name="morphe_miniplayer_screen_summary">Настройце выгляд і паводзіны згорнутага відэапрайгравальніка</string>

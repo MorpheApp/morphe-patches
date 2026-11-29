@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">Результаты поиска по плейлисту</string>
   <string name="morphe_playlist_search_no_results">В этом плейлисте ничего не найдено</string>
   <string name="morphe_playlist_search_failed">Не удалось выполнить поиск по этому плейлисту</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Трансляция</string>
+  <string name="morphe_cast_screen_summary">Поддерживайте подключение сеанса трансляции и транслируйте без рекламы</string>
+  <string name="morphe_restore_old_cast_behavior_title">Восстановить старое поведение Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Сеанс Cast остается активным при выборе другого видео или закрытии плеера, поэтому видео продолжают воспроизводиться на ТВ</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Показывать устройства трансляции без рекламы в меню трансляции</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Повторно выводит список устройств трансляции этой сети в меню трансляции с пометкой \"(без рекламы)\". Выбор одного из них запускает воспроизведение видео без рекламы через этот телефон</string>
+  <string name="morphe_cast_ad_free_codecs_title">Видеокодеки</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Более новые кодеки обеспечивают лучшее качество и более высокое разрешение, но старые устройства трансляции могут их не поддерживать</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (все устройства, до 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 и VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 и AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Качество видео</string>
+  <string name="morphe_cast_ad_free_quality_summary">На устройство Cast отправляется видео в самом высоком качестве. При медленном соединении качество будет снижено</string>
+  <string name="morphe_cast_ad_free_preparing">Подготовка видео для %s</string>
+  <string name="morphe_cast_ad_free_casting">Трансляция на %s</string>
+  <string name="morphe_cast_ad_free_play">Воспроизвести</string>
+  <string name="morphe_cast_ad_free_pause">Пауза</string>
+  <string name="morphe_cast_ad_free_stop">Остановить трансляцию</string>
+  <string name="morphe_cast_ad_free_no_streams">Это видео нельзя транслировать без рекламы. Прямые трансляции не поддерживаются</string>
+  <string name="morphe_cast_ad_free_failed">Не удалось транслировать на %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Трансляция без рекламы</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Ссылка скопирована в буфер обмена</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Ссылка с отметкой времени скопирована в буфер обмена</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Включить перемотку нажатием</string>
   <string name="morphe_tap_to_seek_summary">Нажмите в любом месте полосы прокрутки, чтобы мгновенно перейти к этому моменту вместо перетаскивания</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Включить плавный ползунок перемотки</string>
+  <string name="morphe_smooth_seekbar_summary">Прогресс ползунка перемотки перемещается непрерывно во время воспроизведения видео, а не прыжками раз в секунду</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Включить кастомный ползунок полосы прогресса</string>
   <string name="morphe_custom_seekbar_thumb_summary">Замените ползунок полосы прогресса на кастомное изображение или анимированный GIF</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">В автоматическом режиме Микс останавливается после такого количества видео. 0 = без ограничений</string>
   <string name="morphe_autoplay_mix_length">Смешивание: %s видео</string>
   <string name="morphe_autoplay_mix_no_limit">Микс: без ограничений</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Восстановить старое поведение Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Сеанс Cast остается активным при выборе другого видео или закрытии плеера, поэтому видео продолжают воспроизводиться на ТВ</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Запрос «Продолжить просмотр»</string>
   <string name="morphe_continue_watching_prompt_entry_1">По умолчанию</string>
@@ -1440,6 +1462,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">Карточки с кнопками лайка, комментария и сохранения, а также со свечением аватара</string>
   <string name="morphe_feed_card_layout_comments">Комментарии</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Продолжать просмотр при запуске</string>
+  <string name="morphe_miniplayer_restore_session_summary">Сохраняет состояние воспроизведения и очередь на этом устройстве и открывает их на паузе при запуске YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Отключить возобновление мини-плеера</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Отключает мини-плеер \"Продолжить просмотр\", функцию YouTube Premium, которая появляется при запуске приложения</string>
   <string name="morphe_miniplayer_screen_summary">Настройка внешнего вида и поведения мини-плеера</string>

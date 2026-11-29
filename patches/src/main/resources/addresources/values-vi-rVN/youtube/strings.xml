@@ -581,6 +581,28 @@ Hạn chế:
   <string name="morphe_playlist_search_results">Kết quả tìm kiếm danh sách phát</string>
   <string name="morphe_playlist_search_no_results">Không tìm thấy gì trong danh sách phát này</string>
   <string name="morphe_playlist_search_failed">Không thể tìm kiếm danh sách phát này</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Truyền</string>
+  <string name="morphe_cast_screen_summary">Giữ kết nối phiên Truyền và truyền không quảng cáo</string>
+  <string name="morphe_restore_old_cast_behavior_title">Khôi phục hành vi Cast cũ</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Phiên Cast vẫn duy trì kết nối khi chọn video khác hoặc đóng trình phát, nhờ đó các video tiếp tục phát trên TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Hiển thị các thiết bị Truyền không quảng cáo trong menu Truyền</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Liệt kê các thiết bị Truyền của mạng này lần thứ hai trong menu Truyền, dưới dạng \"(không quảng cáo)\". Khi chọn một thiết bị sẽ phát video không quảng cáo thông qua điện thoại này</string>
+  <string name="morphe_cast_ad_free_codecs_title">Codec video</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Các codec mới hơn mang lại chất lượng tốt hơn và độ phân giải cao hơn, nhưng các thiết bị Truyền cũ hơn có thể không phát được</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (tất cả thiết bị, lên đến 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 và VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 và AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Chất lượng video</string>
+  <string name="morphe_cast_ad_free_quality_summary">Chất lượng cao nhất được gửi đến thiết bị Cast. Video sẽ phát ở chất lượng thấp hơn khi mạng chậm</string>
+  <string name="morphe_cast_ad_free_preparing">Đang chuẩn bị video cho %s</string>
+  <string name="morphe_cast_ad_free_casting">Đang truyền đến %s</string>
+  <string name="morphe_cast_ad_free_play">Phát</string>
+  <string name="morphe_cast_ad_free_pause">Tạm dừng</string>
+  <string name="morphe_cast_ad_free_stop">Dừng truyền</string>
+  <string name="morphe_cast_ad_free_no_streams">Video này không thể truyền mà không có quảng cáo. Các luồng trực tiếp không được hỗ trợ</string>
+  <string name="morphe_cast_ad_free_failed">Không thể truyền đến %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Truyền không quảng cáo</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Đã sao chép liên kết vào bảng nhớ tạm</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Đã sao chép liên kết với dấu thời gian vào bảng nhớ tạm</string>
@@ -950,6 +972,9 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Bật chạm để tua</string>
   <string name="morphe_tap_to_seek_summary">Nhấn vào bất kỳ đâu trên thanh tua để nhảy đến vị trí đó thay vì kéo</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Bật thanh tua mượt mà</string>
+  <string name="morphe_smooth_seekbar_summary">Tiến trình của thanh tua di chuyển liên tục trong khi video phát, thay vì nhảy một lần mỗi giây</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Bật tùy chỉnh nút kéo thanh tiến trình</string>
   <string name="morphe_custom_seekbar_thumb_summary">Thay thế nút kéo thanh tiến trình bằng hình ảnh tùy chỉnh hoặc GIF động</string>
@@ -1265,9 +1290,6 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_autoplay_mix_stop_after_summary">Ở chế độ Tự động, một bản Mix sẽ dừng sau số lượng video này. 0 = không giới hạn</string>
   <string name="morphe_autoplay_mix_length">Mix: %s video</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: không giới hạn</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Khôi phục hành vi Cast cũ</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Phiên Cast vẫn duy trì kết nối khi chọn video khác hoặc đóng trình phát, nhờ đó các video tiếp tục phát trên TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Thông báo \'Tiếp tục xem\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">Mặc định</string>
@@ -1440,6 +1462,8 @@ Giao diện ô tô
   <string name="morphe_feed_card_layout_entry_5">Thẻ có các nút thích, bình luận, lưu và hiệu ứng phát sáng quanh ảnh đại diện</string>
   <string name="morphe_feed_card_layout_comments">Bình luận</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Tiếp tục xem khi khởi động</string>
+  <string name="morphe_miniplayer_restore_session_summary">Lưu trạng thái phát và hàng chờ trên thiết bị này, sau đó mở ở trạng thái tạm dừng khi YouTube khởi chạy</string>
   <string name="morphe_miniplayer_disable_resuming_title">Tắt tiếp tục phát trong trình phát thu nhỏ</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Ngăn không cho trình phát thu nhỏ \"tiếp tục xem\" khi mở ứng dụng (một tính năng Premium)</string>
   <string name="morphe_miniplayer_screen_summary">Tùy chỉnh giao diện và hành vi của trình phát thu nhỏ</string>

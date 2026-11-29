@@ -581,6 +581,28 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_playlist_search_results">Výsledky vyhľadávania v playliste</string>
   <string name="morphe_playlist_search_no_results">V tomto playliste sa nič nenašlo</string>
   <string name="morphe_playlist_search_failed">Nepodarilo sa vyhľadať v tomto playliste</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Prenos</string>
+  <string name="morphe_cast_screen_summary">Udržujte prenosové relácie pripojené a prenášajte bez reklám</string>
+  <string name="morphe_restore_old_cast_behavior_title">Obnoviť staré správanie Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Pri výbere iného videa alebo zatvorení prehrávača zostáva relia Cast pripojená, takže videá sa na TV prehrávajú ďalej</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Zobrazovať prenosové zariadenia bez reklám v menu Prenos</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Zobrazí prenosové zariadenia tejto siete v menu Prenos znova s označením \"(bez reklám)\". Výber jedného z nich spustí prehrávanie videa bez reklám prostredníctvom tohto telefónu</string>
+  <string name="morphe_cast_ad_free_codecs_title">Videokódeky</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Novšie kodeky poskytujú lepšiu kvalitu a vyššie rozlíšenie, ale staršie prenosové zariadenia ich nemusia podporovať</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (všetky zariadenia, až do 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 a VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 a AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Kvalita videa</string>
+  <string name="morphe_cast_ad_free_quality_summary">Na Cast zariadenie sa posiela najvyššia kvalita. Pri pomalšej sieti sa prehrávajú nižšie kvality</string>
+  <string name="morphe_cast_ad_free_preparing">Pripravovanie videa pre %s</string>
+  <string name="morphe_cast_ad_free_casting">Prenos na %s</string>
+  <string name="morphe_cast_ad_free_play">Prehrať</string>
+  <string name="morphe_cast_ad_free_pause">Poznať</string>
+  <string name="morphe_cast_ad_free_stop">Zastaviť prenos</string>
+  <string name="morphe_cast_ad_free_no_streams">Toto video nemožno preniesť bez reklám. Live streamy nie sú podporované</string>
+  <string name="morphe_cast_ad_free_failed">Nepodarilo sa preniesť na %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Prenos bez reklám</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Odkaz skopírovaný do schránky</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Odkaz s časovou pečiatkou skopírovaný do schránky</string>
@@ -948,6 +970,9 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Povoliť posúvanie klepnutím</string>
   <string name="morphe_tap_to_seek_summary">Ťuknite kamkoľvek na posúvaciu lištu, aby ste preskokli na danú pozíciu namiesto ťahania</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Povoliť plynulý posuvník</string>
+  <string name="morphe_smooth_seekbar_summary">Pokrok posuvníka sa počas prehrávania videa pohybuje plynule namiesto skakovania raz za sekundu</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Povoliť vlastný ukazovateľ priebehu</string>
   <string name="morphe_custom_seekbar_thumb_summary">Nahraďte ukazovateľ priebehu vlastným obrázkom alebo animovaným GIF-om</string>
@@ -1263,9 +1288,6 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_autoplay_mix_stop_after_summary">V režime Automaticky sa Mix zastaví po tomto počte videí. 0 = bez limitu</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videí</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: bez limitu</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Obnoviť staré správanie Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Pri výbere iného videa alebo zatvorení prehrávača zostáva relia Cast pripojená, takže videá sa na TV prehrávajú ďalej</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Výzva \"Pokračovať v sledovaní\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Predvolený</string>
@@ -1438,6 +1460,8 @@ Rozloženie pre automobil
   <string name="morphe_feed_card_layout_entry_5">Karty s tlačidlami páči sa to, komentovať a uložiť a žiarivým avatarom</string>
   <string name="morphe_feed_card_layout_comments">Komentáre</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Pokračovať v sledovaní pri spustení</string>
+  <string name="morphe_miniplayer_restore_session_summary">Uloží vaše prehrávanie a frontu v tomto zariadení a po spustení YouTube ich otvorí v pozastavenom stave</string>
   <string name="morphe_miniplayer_disable_resuming_title">Zakázať obnovovanie mini-prehrávača</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Zakáže miniplayer s pokračovaním sledovania, funkciu YouTube Premium, ktorá sa zobrazuje pri spustení aplikácie</string>
   <string name="morphe_miniplayer_screen_summary">Prispôsobte vzhľad a správanie zmenšeného prehrávača videa</string>

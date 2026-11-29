@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">ຜົນການຄົ້ນຫາລາຍການເພງ</string>
   <string name="morphe_playlist_search_no_results">ບໍ່ພົບຫຍັງເລີຍໃນລາຍການເພງນີ້</string>
   <string name="morphe_playlist_search_failed">ບໍ່ສາມາດຄົ້ນຫາລາຍການເພງນີ້ໄດ້</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">ການສົ່ງພາບ ແລະ ສຽງ</string>
+  <string name="morphe_cast_screen_summary">ຮັກສາການເຊື່ອມຕໍ່ການ Cast ແລະ Cast ໂດຍບໍ່ມີໂຄສະນາ</string>
+  <string name="morphe_restore_old_cast_behavior_title">ຟື້ນຟູພຶດຕິກຳການ Cast ແບບເກົ່າ</string>
+  <string name="morphe_restore_old_cast_behavior_summary">ເຊດຊັນການ Cast ຈະຍັງຄົງເຊື່ອມຕໍ່ຢູ່ ເມື່ອເລືອກວິດີໂອອື່ນ ຫຼື ປິດເຄື່ອງຫຼິ້ນ, ດັ່ງນັ້ນວິດີໂອຈຶ່ງຫຼິ້ນຕໍ່ໄປໃນທີວີ</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">ສະແດງອຸປະກອນ Cast ໂດຍບໍ່ມີໂຄສະນາໃນເມນູ Cast</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">ລາຍຊື່ສຳຮອງຂອງອຸປະກອນ Cast ໃນເຄືອຂ່າຍນີ້ໃນເມນູ Cast ໂດຍໃຊ້ຊື່ \"(no ads)\". ເມື່ອເລືອກອຸປະກອນໃດໜຶ່ງ ຈະຫຼິ້ນວິດີໂອໂດຍບໍ່ມີໂຄສະນາ ຜ່ານໂທລະສັບເຄື່ອງນີ້</string>
+  <string name="morphe_cast_ad_free_codecs_title">ຕົວຖອດລະຫັດວິດີໂອ</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Codecs ທີ່ໃໝ່ກວ່າຈະໃຫ້ຄຸນນະພາບ ແລະ ຄວາມລະອຽດທີ່ສູງກວ່າ, ແຕ່ອຸປະກອນ Cast ເກົ່າອາດຈະບໍ່ສາມາດຫຼິ້ນໄດ້</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (ທຸກອຸປະກອນ, ສູງສຸດ 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 ແລະ VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 ແລະ AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">ຄຸນນະພາບວິດີໂອ</string>
+  <string name="morphe_cast_ad_free_quality_summary">ສົ່ງຄຸນນະພາບສູງສຸດໄປຍັງອຸປະກອນ Cast. ມັນຈະຫຼິ້ນຄຸນນະພາບທີ່ຕ່ຳລົງເມື່ອເຄືອຂ່າຍຊ້າ</string>
+  <string name="morphe_cast_ad_free_preparing">ກຳລັງກຽມວິດີໂອສຳລັບ %s</string>
+  <string name="morphe_cast_ad_free_casting">ກຳລັງ Cast ໄປຍັງ %s</string>
+  <string name="morphe_cast_ad_free_play">ຫຼິ້ນ</string>
+  <string name="morphe_cast_ad_free_pause">ຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_cast_ad_free_stop">ຢຸດການ Cast</string>
+  <string name="morphe_cast_ad_free_no_streams">ວິດີໂອນີ້ບໍ່ສາມາດ Cast ໄດ້ໂດຍບໍ່ມີໂຄສະນາ. ບໍ່ຮອງຮັບການສະຕຣີມສົດ</string>
+  <string name="morphe_cast_ad_free_failed">ບໍ່ສາມາດ Cast ໄປຍັງ %s ໄດ້</string>
+  <string name="morphe_cast_ad_free_notification_channel">Cast ໂດຍບໍ່ມີໂຄສະນາ</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">ຄັດລອກລິ້ງໄປຍັງຄລິບບອດແລ້ວ</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">ຄັດລອກລິ້ງພ້ອມເວລາທີ່ກຳນົດໄວ້ໄປຍັງຄລິບບອດແລ້ວ</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">ເປີດໃຊ້ງານການແຕະເພື່ອຊອກຫາ</string>
   <string name="morphe_tap_to_seek_summary">ແຕະບ່ອນໃດກໍໄດ້ໃນແຖບເລື່ອນ ເພື່ອຂ້າມໄປຫາຕຳແໜ່ງນັ້ນ ແທນທີ່ຈະລາກ</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">ເປີດໃຊ້ງານ seekbar ແບບລະອຽດ</string>
+  <string name="morphe_smooth_seekbar_summary">ແຖບຄວາມຄືບໜ້າຂອງ seekbar ຈະເຄື່ອນທີ່ຢ່າງຕໍ່ເນື່ອງໃນຂະນະທີ່ວິດີໂອກຳລັງຫຼິ້ນ, ແທນທີ່ຈະໂດດເທື່ອລະວິນາທີ</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">ເປີດໃຊ້ງານປຸ່ມເລື່ອນ seekbar ແບບກຳນົດເອງ</string>
   <string name="morphe_custom_seekbar_thumb_summary">ປ່ຽນປຸ່ມເລື່ອນ seekbar ດ້ວຍຮູບພາບກຳນົດເອງ ຫຼື GIF ທີ່ເຄື່ອນໄຫວໄດ້</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">ໃນໂໝດອັດຕະໂນມັດ, Mix ຈະຢຸດຫຼັງຈາກວິດີໂອຈຳນວນນີ້. 0 = ບໍ່ມີຂີດຈຳກັດ</string>
   <string name="morphe_autoplay_mix_length">Mix: %s ວິດີໂອ</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: ບໍ່ມີຂີດຈຳກັດ</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">ຟື້ນຟູພຶດຕິກຳການ Cast ແບບເກົ່າ</string>
-  <string name="morphe_restore_old_cast_behavior_summary">ເຊດຊັນການ Cast ຈະຍັງຄົງເຊື່ອມຕໍ່ຢູ່ ເມື່ອເລືອກວິດີໂອອື່ນ ຫຼື ປິດເຄື່ອງຫຼິ້ນ, ດັ່ງນັ້ນວິດີໂອຈຶ່ງຫຼິ້ນຕໍ່ໄປໃນທີວີ</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">ຄຳແນະນຳ \'ເບິ່ງຕໍ່ ຫຼື ບໍ່?\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">ຄ່າເລີ່ມຕົ້ນ</string>
@@ -1440,6 +1462,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">ບັດທີ່ມີປຸ່ມຖືກໃຈ, ຄອມເມັ້ນ ແລະ ບັນທຶກ ພ້ອມກັບແສງເຮືອງ redorຮູບໂປຣໄຟລ໌</string>
   <string name="morphe_feed_card_layout_comments">ຄຳຄິດເຫັນ</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">ເບິ່ງຕໍ່ໃນເວລາເລີ່ມຕົ້ນ</string>
+  <string name="morphe_miniplayer_restore_session_summary">ບັນທຶກການຫຼິ້ນ ແລະ ລາຍການຖັດໄປຂອງທ່ານໃນອຸປະກອນນີ້ ແລະ ເປີດມັນໃນລັກສະນະຢຸດຊົ່ວຄາວເມື່ອ YouTube ເລີ່ມເຮັດວຽກ</string>
   <string name="morphe_miniplayer_disable_resuming_title">ປິດການຫຼິ້ນຕໍ່ຂອງ miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">ປິດການໃຊ້ງານເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ \'ເບິ່ງຕໍ່\', ເຊິ່ງເປັນຄຸນສົມບັດຂອງ YouTube Premium ທີ່ປາກົດຂຶ້ນເມື່ອເປີດແອັບ</string>
   <string name="morphe_miniplayer_screen_summary">ປັບແຕ່ງຮູບລັກສະນະ ແລະ ພຶດຕິກຳຂອງເຄື່ອງຫຼິ້ນວິດີໂອຂະໜາດນ້ອຍ</string>

@@ -47,7 +47,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Renkli</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Buzlu cam</string>
   <string name="morphe_glass_navigation_bar_strength_title">Cam gücü</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_clear">Temizle</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">Temiz</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Dengeli</string>
   <string name="morphe_glass_navigation_bar_strength_entry_solid">Katı</string>
   <string name="morphe_glass_navigation_bar_blur_title">Cam bulanıklığı</string>
@@ -202,6 +202,8 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_show_flairs_in_home_feed_title">Ana akışta etiketleri göster</string>
   <string name="morphe_show_flairs_in_home_feed_summary">Gönderi etiketi rozetlerini ana akışta gösterir</string>
   <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Bazı akış öğeleri bir etiket göstermeyebilir</string>
+  <string name="morphe_immersive_mode_title">Sürükleyici mod</string>
+  <string name="morphe_immersive_mode_summary">Reddit genelinde sistem durum çubuğunu gizler. Geçici olarak görünür yapmak için üstten aşağı kaydırın</string>
   <string name="morphe_see_through_status_bar_title">Şeffaf durum çubuğu</string>
   <string name="morphe_see_through_status_bar_summary">Ana akış durum çubuğunun altında yukarı kaydırılır ve içinde kaybolur. Yalnızca telefon düzeni</string>
   <string name="morphe_view_count_title">Gönderilerdeki görüntülenme sayısı</string>
@@ -240,7 +242,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_media_viewer_fade_title">Medya görüntüleyici karartma gücü</string>
   <string name="morphe_media_viewer_fade_summary">Görselleri ve videoları görüntülerken başlığın arkasındaki koyu karartmanın gücü; 0 (karartma yok) ile 1 (Reddit\'in varsayılanı) arasında değişir</string>
   <string name="morphe_keep_feed_position_title">Akış konumunu koru</string>
-  <string name="morphe_keep_feed_position_summary">Bir gönderi, görsel veya video kapattıktan sonra akışı aynı konumda tutar; açılan gönderiyi en üste taşımak yerine</string>
+  <string name="morphe_keep_feed_position_summary">Bir gönderi, görsel veya videoyu kapattıktan sonra, açılan gönderiyi en üste taşımak yerine akışı aynı konumda tutar</string>
   <string name="morphe_disable_home_feed_auto_refresh_title">Ana akış otomatik yenilemeyi devre dışı bırak</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Bir süre sonra uygulamaya dönüldüğünde ana akış artık yeniden yüklenmez ve en üste taşınmaz. Aşağı çekerek yenileme hâlâ çalışır</string>
   <string name="morphe_post_side_panel_title">Gönderi yan paneli</string>
@@ -304,6 +306,8 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_download_location_account_anonymous">İsimsiz (çıkış yapıldı veya gizli hesap)</string>
   <string name="morphe_hide_media_viewer_overlay_title">Medya görüntüleyici katmanını gizle</string>
   <string name="morphe_hide_media_viewer_overlay_summary">Bir görsel veya video açtığınızda başlığı, düğmeleri ve video kontrollerini gizler. Bunları göstermek için medyaya dokunun</string>
+  <string name="morphe_hide_media_viewer_status_bar_title">Medya görüntüleyici durum çubuğunu gizle</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">Sistem durum çubuğunu başlık, düğmeler ve video kontrolleriyle birlikte yavaşça görünür ve görünmez yapar</string>
   <string name="morphe_hide_join_conversation_button_title">Konuşmayı Gör düğmesini gizle</string>
   <string name="morphe_hide_join_conversation_button_summary">Medya görüntüleyicinin alt kısmındaki \"Konuşmayı Gör\" düğmesini gizler</string>
   <string name="morphe_media_viewer_black_background_title">Medya görüntüleyicide siyah arka plan</string>

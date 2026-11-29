@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">প্লেলিষ্ট সন্ধানৰ ফলাফলসমূহ</string>
   <string name="morphe_playlist_search_no_results">এই প্লেলিষ্টত একো পোৱা নগ\'ল</string>
   <string name="morphe_playlist_search_failed">এই প্লেলিষ্টটোত সন্ধান কৰিব পৰা নগ\'ল</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">কাস্টিং</string>
+  <string name="morphe_cast_screen_summary">কাস্ট ছেছনটো সংযুক্ত কৰি ৰাখক আৰু বিজ্ঞাপন অবিহনে কাস্ট কৰক</string>
+  <string name="morphe_restore_old_cast_behavior_title">পুৰণি Cast ব্যৱহাৰ পুনৰুদ্ধাৰ কৰক</string>
+  <string name="morphe_restore_old_cast_behavior_summary">বেলেগ ভিডিঅ’ নিৰ্বাচন কৰিলে বা প্লেয়াৰটো বন্ধ কৰিলে Cast চেছনটো সংযুক্ত হৈ থাকে, যাতে টিভিৰত ভিডিঅ’বোৰ চলি থাকে</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">কাস্ট মেনুত বিজ্ঞাপন অবিহনে কাস্ট ডিভাইচসমূহ দেখুৱাওক</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">কাস্ট মেনুত এই নেটৱৰ্কৰ কাস্ট ডিভাইচসমূহক দ্বিতীয়বাৰ \"(no ads)\" হিচাপে তালিকাভুক্ত কৰে। এটা বাছনি কৰিলে এই ফোনটোৰ জৰিয়তে বিজ্ঞাপন অবিহনে ভিডিঅ\'টো প্লে হয়</string>
+  <string name="morphe_cast_ad_free_codecs_title">ভিডিঅ\' কোডেকছ</string>
+  <string name="morphe_cast_ad_free_codecs_summary">নতুন কোডেকছে অধিক গুণমান আৰু উচ্চ ৰিজলিউচন প্ৰদান কৰে, কিন্তু পুৰণি কাস্ট ডিভাইচসমূহে সেইবোৰ প্লে নকৰিব পাৰে</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (সকলো ডিভাইচ, ১০৮০পি পৰ্যন্ত)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 আৰু VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 আৰু AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">ভিডিঅ’ৰ মান</string>
+  <string name="morphe_cast_ad_free_quality_summary">Cast ডিভাইচলৈ সৰ্বোচ্চ মানত পঠিয়াই দিয়া হয়। নেটৱৰ্ক লেহৰীয়া হ’লে ই কম মানত চলে</string>
+  <string name="morphe_cast_ad_free_preparing">%s ৰ বাবে ভিডিঅ’ প্ৰস্তুত কৰা হৈছে</string>
+  <string name="morphe_cast_ad_free_casting">%s লৈ Cast কৰা হৈছে</string>
+  <string name="morphe_cast_ad_free_play">চলাওক</string>
+  <string name="morphe_cast_ad_free_pause">পজ কৰক</string>
+  <string name="morphe_cast_ad_free_stop">Cast কৰা বন্ধ কৰক</string>
+  <string name="morphe_cast_ad_free_no_streams">বিজ্ঞাপন অবিহনে এই ভিডিঅ’টো Cast কৰিব নোৱাৰি। লাইভ ষ্ট্ৰিমৰ বাবে সমৰ্থন কৰা হোৱা নাই</string>
+  <string name="morphe_cast_ad_free_failed">%s লৈ Cast কৰিব পৰা নগ’ল</string>
+  <string name="morphe_cast_ad_free_notification_channel">বিজ্ঞাপন অবিহনে Cast কৰক</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">লিংকটো ক্লিপবৰ্ডলৈ কপি কৰা হ\'ল</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">টাইমষ্টেম্পৰ সৈতে লিংকটো ক্লিপবৰ্ডলৈ কপি কৰা হ\'ল</string>
@@ -950,6 +972,9 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">ট্যাপ কৰি আগবঢ়োৱা সক্ৰিয় কৰক</string>
   <string name="morphe_tap_to_seek_summary">ড্ৰেগ কৰাৰ পৰিৱৰ্তে সেই স্থানলৈ যাবলৈ ছিকবাৰৰ যিকোনো ঠাইতে টেপ কৰক</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">স্মুথ ছিকবাৰ সক্ৰিয় কৰক</string>
+  <string name="morphe_smooth_seekbar_summary">ভিডিঅ’টো চলি থকাৰ সময়ত ছিকবাৰৰ প্ৰগতিটো প্ৰতি ছেকেণ্ডত এবাৰ জাপ মৰাৰ পৰিৱৰ্তে নিৰন্তৰভাৱে আগুৱাই যায়</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">কাষ্টম seekbar thumb সক্ৰিয় কৰক</string>
   <string name="morphe_custom_seekbar_thumb_summary">Seekbar thumb টো এটা কাষ্টম ছবি বা এনিমেটেড GIF ৰ সৈতে সলনি কৰক</string>
@@ -1265,9 +1290,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">অটো মোডত, ইমানবোৰ ভিডিঅ’ৰ পিছত এটা মিক্স বন্ধ হয়। ০ = কোনো সীমা নাই</string>
   <string name="morphe_autoplay_mix_length">মিক্স: %s ভিডিঅ’</string>
   <string name="morphe_autoplay_mix_no_limit">মিক্স: কোনো সীমা নাই</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">পুৰণি Cast ব্যৱহাৰ পুনৰুদ্ধাৰ কৰক</string>
-  <string name="morphe_restore_old_cast_behavior_summary">বেলেগ ভিডিঅ’ নিৰ্বাচন কৰিলে বা প্লেয়াৰটো বন্ধ কৰিলে Cast চেছনটো সংযুক্ত হৈ থাকে, যাতে টিভিৰত ভিডিঅ’বোৰ চলি থাকে</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\'চাব continuité?\' প্ৰম্পট</string>
   <string name="morphe_continue_watching_prompt_entry_1">ডিফল্ট</string>
@@ -1440,6 +1462,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_feed_card_layout_entry_5">লাইক, কমেন্ট আৰু সেভ বুটাম তথা অৱতাৰ গ্লো থকা কাৰ্ডসমূহ</string>
   <string name="morphe_feed_card_layout_comments">মন্তব্য</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">ষ্টাৰ্টআপত চোৱা অব্যাহত ৰাখক</string>
+  <string name="morphe_miniplayer_restore_session_summary">এই ডিভাইচত আপোনাৰ প্লেবেক আৰু কিউ সংৰক্ষণ কৰে আৰু YouTube আৰম্ভ হোৱাৰ পিছত ইয়াক পজ অৱস্থাত খোলা হয়</string>
   <string name="morphe_miniplayer_disable_resuming_title">Miniplayer ৰিজিউমিং নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_miniplayer_disable_resuming_summary">\'Continue watching\' মিনিপ্লেয়াৰটো নিষ্ক্ৰীয় কৰে, যিটো এটা YouTube Premium বৈশিষ্ট্য আৰু এপটো আৰম্ভ হোৱাৰ সময়ত দেখা যায়</string>
   <string name="morphe_miniplayer_screen_summary">মিনিমাইজ কৰা ভিডিঅ\' প্লেয়াৰৰ ৰূপ আৰু আচৰণ পছন্দ অনুযায়ী সজাই লওক</string>

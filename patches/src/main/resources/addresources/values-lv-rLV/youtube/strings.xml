@@ -581,6 +581,28 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_playlist_search_results">Atskaņošanas saraksta meklēšanas rezultāti</string>
   <string name="morphe_playlist_search_no_results">Šajā atskaņošanas sarakstā nekas netika atrasts</string>
   <string name="morphe_playlist_search_failed">Neizdevās meklēt šajā atskaņošanas sarakstā</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Pārraidīšana</string>
+  <string name="morphe_cast_screen_summary">Uzturiet savienojumu ar pārraidīšanas sesiju un pārraidiet bez reklāmām</string>
+  <string name="morphe_restore_old_cast_behavior_title">Atjaunot vecāko Cast darbību</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Cast sesija paliek savienota, izvēloties citu video vai aizverot atskaņotāju, tādējādi video turpina skaitīties televizorā</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Rādīt pārraidīšanas ierīces bez reklāmām pārraidīšanas izvēlnē</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Pārraidīšanas izvēlnē atkārtoti uzskaita šī tīkla pārraidīšanas ierīces ar apzīmējumu \"(bez reklāmām)\". Izvēloties kādu no tām, video tiek atskaņots bez reklāmām, izmantojot šo tālruni</string>
+  <string name="morphe_cast_ad_free_codecs_title">Video kodeki</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Jaunāki kodeki nodrošina labāku kvalitāti un augstāku izšķirtspēju, taču vecākas pārraidīšanas ierīces tos var neatskaņot</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (visas ierīces, līdz 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 un VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 un AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Video kvalitāte</string>
+  <string name="morphe_cast_ad_free_quality_summary">Cast ierīcei tiek sūtīta augstākā kvalitāte. Ja tīkls darbojas lēni, tiek atskaņota zemāka kvalitāte</string>
+  <string name="morphe_cast_ad_free_preparing">Sagatavoju video ierīcei %s</string>
+  <string name="morphe_cast_ad_free_casting">Pārraidu uz %s</string>
+  <string name="morphe_cast_ad_free_play">Atskaņot</string>
+  <string name="morphe_cast_ad_free_pause">Pauzēt</string>
+  <string name="morphe_cast_ad_free_stop">Pārtraukt pārraidīšanu</string>
+  <string name="morphe_cast_ad_free_no_streams">Šo video nevar pārraidīt bez reklāmām. Tiešraides netiek atbalstītas</string>
+  <string name="morphe_cast_ad_free_failed">Neizdevās pārraidīt uz %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Pārraidīšana bez reklāmām</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Saite nokopēta starpliktuvē</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Saite ar laika zīmogu nokopēta starpliktuvē</string>
@@ -950,6 +972,9 @@ Lai to labotu, ieslēdziet \"Viltot video straumes\" un mainiet \"Privāto klien
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Iespējot pieskārumu meklēšanai</string>
   <string name="morphe_tap_to_seek_summary">Nospiediet jebkurā vietā meklēšanas joslā, lai pārejiet uz šo pozīciju, nevis velkot to</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Iespēgt vienmērīgu norēzeslīdēju</string>
+  <string name="morphe_smooth_seekbar_summary">Norēzeslīdēja progress pārvietojas nepārtraukti video atskaņošanas laikā, nevis lec reizi sekundē</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Kārtot pielaikotu sairvestības rādītāja pogas elementu</string>
   <string name="morphe_custom_seekbar_thumb_summary">Aiznomāt sairvestības rādītāja pogas elementu ar pielaikotu attēlu vai animētu GIF failu</string>
@@ -1265,9 +1290,6 @@ Iestatījumi → Atskaņošana (vai Automātiska atskaņošana) → Automātiski
   <string name="morphe_autoplay_mix_stop_after_summary">Režīmā Auto Miksa apstājas pēc šī daudzuma video. 0 = nav ierobežojuma</string>
   <string name="morphe_autoplay_mix_length">Miksa: %s video</string>
   <string name="morphe_autoplay_mix_no_limit">Miksa: nav ierobežojuma</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Atjaunot vecāko Cast darbību</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Cast sesija paliek savienota, izvēloties citu video vai aizverot atskaņotāju, tādējādi video turpina skaitīties televizorā</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Azis \"Turpināt skatīties\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Noklusējums</string>
@@ -1440,6 +1462,8 @@ Automašīnas izkārtojums
   <string name="morphe_feed_card_layout_entry_5">Kartes ar patīšanas, komentēšanas un saglabāšanas pogām un avatāra mirdzēšanu</string>
   <string name="morphe_feed_card_layout_comments">Komentāri</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Turpināt skatīties pēc startēšanas</string>
+  <string name="morphe_miniplayer_restore_session_summary">Saglabā jūsu atskaites pozīciju un rindu šajā ierīcē un atver tās pauzē, kad YouTube startē</string>
   <string name="morphe_miniplayer_disable_resuming_title">Atslēgt miniatūrā atskaņotāja atjaunošanu</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Atslēdz miniatūro atskaņotāju „Turpināt skatīšanu”, kas ir YouTube Premium funkcija un parādās lietotnes palaišanas laikā</string>
   <string name="morphe_miniplayer_screen_summary">Pielāgo minimizētā video atskaņotāja izskatu un darbību</string>

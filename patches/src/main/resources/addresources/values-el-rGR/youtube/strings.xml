@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">Αποτελέσματα αναζήτησης λίστας αναπαραγωγής</string>
   <string name="morphe_playlist_search_no_results">Δεν βρέθηκε τίποτα σε αυτή τη λίστα αναπαραγωγής</string>
   <string name="morphe_playlist_search_failed">Δεν ήταν δυνατή η αναζήτηση σε αυτή τη λίστα αναπαραγωγής</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Μετάδοση</string>
+  <string name="morphe_cast_screen_summary">Διατηρήστε τη συνεδρία Μετάδοσης συνδεδεμένη και μεταδώστε χωρίς διαφημίσεις</string>
+  <string name="morphe_restore_old_cast_behavior_title">Επαναφορά παλιάς συμπεριφοράς Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Η συνεδρία Cast παραμένει συνδεδεμένη κατά την επιλογή διαφορετικού βίντεο ή το κλείσιμο του προγράμματος αναπαραγωγής, έτσι ώστε τα βίντεο να συνεχίσουν να αναπαράγονται στην τηλεόραση</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Εμφάνιση συσκευών Μετάδοσης χωρίς διαφημίσεις στο μενού Μετάδοσης</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Περιγράφει τις συσκευές Μετάδοσης αυτού του δικτύου δεύτερη φορά στο μενού Μετάδοσης, ως \"(χωρίς διαφημίσεις)\". Η επιλογή μιας συσκευέας αναπαράγει το βίντεο χωρίς διαφημίσεις, μέσω αυτού του τηλεφώνου</string>
+  <string name="morphe_cast_ad_free_codecs_title">Κωδικοποιητές βίντεο</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Οι νεότεροι κωδικοποιητές προσφέρουν καλύτερη ποιότητα και υψηλότερες αναλύσεις, αλλά οι παλαιότερες συσκευές Μετάδοσης ενδέχεται να μην τους υποστηρίζουν</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (όλες οι συσκευές, έως 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 και VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 και AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Ποιότητα βίντεο</string>
+  <string name="morphe_cast_ad_free_quality_summary">Αποστολή της υψηλότερης ποιότητας στη συσκευή Cast. Αναπαραγωγή χαμηλότερης ποιότητας όταν το δίκτυο είναι αργό</string>
+  <string name="morphe_cast_ad_free_preparing">Προετοιμασία βίντεο για %s</string>
+  <string name="morphe_cast_ad_free_casting">Μεταφορά σε %s</string>
+  <string name="morphe_cast_ad_free_play">Αναπαραγωγή</string>
+  <string name="morphe_cast_ad_free_pause">Παύση</string>
+  <string name="morphe_cast_ad_free_stop">Διακοπή μεταφοράς</string>
+  <string name="morphe_cast_ad_free_no_streams">Αυτό το βίντεο δεν μπορεί να μεταφερθεί χωρίς διαφημίσεις. Οι ζωντανές μεταδόσεις δεν υποστηρίζονται</string>
+  <string name="morphe_cast_ad_free_failed">Δεν ήταν δυνατή η μεταφορά σε %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Μεταφορά χωρίς διαφημίσεις</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Η διεύθυνση URL αντιγράφηκε στο πρόχειρο</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Η διεύθυνση URL με χρονοσήμανση αντιγράφηκε στο πρόχειρο</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Πάτημα για αναζήτηση στη γραμμή προόδου</string>
   <string name="morphe_tap_to_seek_summary">Πατήστε οπουδήποτε στη μπάρα προόδου για να μεταπηδήσετε σε εκείνη τη θέση αντί να την σύρετε</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Ενεργοποίηση ομαλής γραμμής προόδου</string>
+  <string name="morphe_smooth_seekbar_summary">Η πρόοδος της γραμμής προόδου κινείται συνεχώς κατά τη διάρκεια της αναπαραγωγής του βίντεο, αντί να μεταπηδά μία φορά ανά δευτερόλεπτο</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Ενεργοποίηση προσαρμοσμένου δείκτη γραμμής προόδου</string>
   <string name="morphe_custom_seekbar_thumb_summary">Αντικατάσταση του δείκτη της γραμμής προόδου με μια προσαρμοσμένη εικόνα ή ένα κινούμενο GIF</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">Στον Αυτόματο τρόπο, ένα Mix σταματά μετά από αυτόν τον αριθμό βίντεο. 0 = χωρίς όριο</string>
   <string name="morphe_autoplay_mix_length">Mix: %s βίντεο</string>
   <string name="morphe_autoplay_mix_no_limit">Ανάμειξη: χωρίς όριο</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Επαναφορά παλιάς συμπεριφοράς Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Η συνεδρία Cast παραμένει συνδεδεμένη κατά την επιλογή διαφορετικού βίντεο ή το κλείσιμο του προγράμματος αναπαραγωγής, έτσι ώστε τα βίντεο να συνεχίσουν να αναπαράγονται στην τηλεόραση</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Ειδοποίηση \"Συνέχεια προβολής\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Προεπιλογή</string>
@@ -1440,6 +1462,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">Κάρτες με κουμπιά «Μου αρέσει», «Σχόλια» και «Αποθήκευση» και λάμψη avatar</string>
   <string name="morphe_feed_card_layout_comments">Σχόλια</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Συνέχεια προβολής κατά την εκκίνηση</string>
+  <string name="morphe_miniplayer_restore_session_summary">Αποθηκεύει την αναπαραγωγή και την ουρά σας σε αυτή τη συσκευή και την ανοίγει σε αναμονή όταν ξεκινά το YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Απενεργοποίηση συνέχισης του miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Απενεργοποιεί το μίνι player \"Συνέχιση παρακολούθησης\", μια λειτουργία YouTube Premium που εμφανίζεται κατά την εκκίνηση της εφαρμογής</string>
   <string name="morphe_miniplayer_screen_summary">Προσαρμόστε την εμφάνιση και τη συμπεριφορά του μίνι αναπαραγωγέα βίντεο</string>

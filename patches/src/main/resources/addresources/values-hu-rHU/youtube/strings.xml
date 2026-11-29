@@ -581,6 +581,28 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_playlist_search_results">Lejátszási lista keresési találatok</string>
   <string name="morphe_playlist_search_no_results">Nem található semmi ebben a lejátszási listában</string>
   <string name="morphe_playlist_search_failed">Nem sikerült át keresni ezt a lejátszási listát</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Kics projection</string>
+  <string name="morphe_cast_screen_summary">Tartsa csatlakoztatva a Cast sessiont, és sugározzon hirdetések nélkül</string>
+  <string name="morphe_restore_old_cast_behavior_title">Régi Cast-viselkedés visszaállítása</string>
+  <string name="morphe_restore_old_cast_behavior_summary">A Cast-menet kapcsolódva marad egy másik videó kiválasztásakor vagy a lejátszó bezárásakor, így a videók tovább futnak a TV-n</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Mutassa a Cast eszközöket hirdetések nélkül a Cast menüben</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Másodjára listázza a hálózat Cast eszközeit a Cast menüben, \"(hirdetések nélkül)\" megjelöléssel. Egy eszköz kiválasztásával a videó hirdetések nélkül, ezen a telefonon keresztül fut le</string>
+  <string name="morphe_cast_ad_free_codecs_title">Videókódolók</string>
+  <string name="morphe_cast_ad_free_codecs_summary">A újabb kódolók jobb minőséget és nagyobb felbontást biztosítanak, de a régebbi Cast eszközök esetleg nem tudják lejátszani őket</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (minden eszköz, akár 1080p-ig)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 és VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 és AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Videóminőség</string>
+  <string name="morphe_cast_ad_free_quality_summary">A legmagasabb minőség kerül továbbításra a Cast eszközre. Lassú hálózat esetén alacsonyabb minőségeket játszik</string>
+  <string name="morphe_cast_ad_free_preparing">Videó előkészítése: %s</string>
+  <string name="morphe_cast_ad_free_casting">Továbbítás: %s</string>
+  <string name="morphe_cast_ad_free_play">Lejátszás</string>
+  <string name="morphe_cast_ad_free_pause">Szünet</string>
+  <string name="morphe_cast_ad_free_stop">Továbbítás leállítása</string>
+  <string name="morphe_cast_ad_free_no_streams">Ez a videó nem továbbítható hirdetések nélkül. az élő közvetítések nem támogatottak</string>
+  <string name="morphe_cast_ad_free_failed">Sikertetlen továbbítás: %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Továbbítás hirdetések nélkül</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Link másolva a vágólapra</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">A videó időbélyeggel ellátott linkje másolva a vágólapra</string>
@@ -950,6 +972,9 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Érintésre keresés engedélyezése</string>
   <string name="morphe_tap_to_seek_summary">Koppintson a lejátszási sáv bármelyik részére az adott pozícióba való ugráshoz a húzás helyett</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Sima keresősáv engedélyezése</string>
+  <string name="morphe_smooth_seekbar_summary">A keresősáv haladása folyamatosan mozog a videó lejátszása közben, nem pedig másodenként ugrik</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Egyéni keresősáv jelző engedélyezése</string>
   <string name="morphe_custom_seekbar_thumb_summary">Cserélje le a keresősáv jelzőjét egy egyéni képre vagy animált GIF-re</string>
@@ -1265,9 +1290,6 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_autoplay_mix_stop_after_summary">Az Automatikus módban a Mix ennyi videó után megáll. 0 = nincs korlát</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videó</string>
   <string name="morphe_autoplay_mix_no_limit">Keverés: korlátlan</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Régi Cast-viselkedés visszaállítása</string>
-  <string name="morphe_restore_old_cast_behavior_summary">A Cast-menet kapcsolódva marad egy másik videó kiválasztásakor vagy a lejátszó bezárásakor, így a videók tovább futnak a TV-n</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">\"Folytassa a megtekintést?\" felugró ablak</string>
   <string name="morphe_continue_watching_prompt_entry_1">Alapértelmezett</string>
@@ -1440,6 +1462,8 @@ Autós elrendezés
   <string name="morphe_feed_card_layout_entry_5">Kártyák lájkolási, kommentelési és mentési gombokkal, valamint avatar fényzéssel</string>
   <string name="morphe_feed_card_layout_comments">Megjegyzések</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Folytatás a lejátszással az indításkor</string>
+  <string name="morphe_miniplayer_restore_session_summary">Menti a lejátszást és a sorát ezen a készüléken, majd szünetelt állapotban nyitja meg őket, amikor a YouTube indul</string>
   <string name="morphe_miniplayer_disable_resuming_title">A miniplayer folytatásának letiltása</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Letiltja a „Folytatás” minilejátszót, a YouTube Premium funkciót, amely az alkalmazás indításakor jelenik meg.</string>
   <string name="morphe_miniplayer_screen_summary">A minimalizált videólejátszó megjelenésének és viselkedésének testreszabása</string>

@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">Результати пошуку в списку відтворення</string>
   <string name="morphe_playlist_search_no_results">У цьому списку відтворення нічого не знайдено</string>
   <string name="morphe_playlist_search_failed">Не вдалося виконати пошук у цьому списку відтворення</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Трансляція</string>
+  <string name="morphe_cast_screen_summary">Підтримуйте підключення сесії трансляції та транслюйте без реклами</string>
+  <string name="morphe_restore_old_cast_behavior_title">Відновити стару поведінку Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Сеанс Cast залишається підключеним під час вибору іншого відео або закриття плеєра, тому відео продовжують відтворюватися на телевізорі</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Показувати пристрої Cast без реклами в меню трансляції</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Повторно виводить список пристроїв Cast цієї мережі в меню трансляції з позначкою \"(без реклами)\". Вибір такого пристрою дозволяє відтворювати відео без реклами через цей телефон</string>
+  <string name="morphe_cast_ad_free_codecs_title">Відеокодеки</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Новіші кодеки забезпечують кращу якість і вищу роздільну здатність, але старіші пристрої Cast можуть їх не підтримувати</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (усі пристрої, до 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 та VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 та AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Якість відео</string>
+  <string name="morphe_cast_ad_free_quality_summary">Найвища якість надсилається на пристрій Cast. При повільній мережі відтворюються нижчі якості</string>
+  <string name="morphe_cast_ad_free_preparing">Підготовка відео для %s</string>
+  <string name="morphe_cast_ad_free_casting">Трансляція на %s</string>
+  <string name="morphe_cast_ad_free_play">Відтворити</string>
+  <string name="morphe_cast_ad_free_pause">Пауза</string>
+  <string name="morphe_cast_ad_free_stop">Зупинити трансляцію</string>
+  <string name="morphe_cast_ad_free_no_streams">Це відео неможливо транслювати без реклами. Прямі ефіри не підтримуються</string>
+  <string name="morphe_cast_ad_free_failed">Не вдалося транслювати на %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Трансляція без реклами</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Посилання скопійовано в буфер обміну</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Посилання з позначкою часу скопійовано в буфер обміну</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Увімкнути перемотування дотиком</string>
   <string name="morphe_tap_to_seek_summary">Натисніть будь-де на смузі відтворення, щоб перейти до цієї позиції замість перетягування</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Увімкнути плавний повзунок перемотування</string>
+  <string name="morphe_smooth_seekbar_summary">Прогрес повзунка перемотування рухається безперервно під час відтворення відео, замість того щоб стрибати раз на секунду</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Увімкнути власний бігунок смуги відтворення</string>
   <string name="morphe_custom_seekbar_thumb_summary">Замінює бігунок смуги відтворення власним зображенням або анімованим GIF</string>
@@ -1264,9 +1289,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">У режимі \"Авто\" Мікс зупиняється після такої кількості відео. 0 = без обмежень</string>
   <string name="morphe_autoplay_mix_length">Мікс: %s відео</string>
   <string name="morphe_autoplay_mix_no_limit">Мікс: без обмежень</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Відновити стару поведінку Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Сеанс Cast залишається підключеним під час вибору іншого відео або закриття плеєра, тому відео продовжують відтворюватися на телевізорі</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Запит \"Продовжити перегляд?\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Типово</string>
@@ -1369,7 +1391,7 @@ Second \"item\" text"</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Відновити стару поведінку субтитрів</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Відновити старе збереження до списку відтворення</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Вимкнути товсті іконки</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Вимкнути товсті значки</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Відновити назву каналу під відеоплеєром</string>
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
   <string name="morphe_override_youtube_music_buttons_title">Перевизначити кнопки YouTube Music</string>
@@ -1439,6 +1461,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">Картки з кнопками лайків, коментарів та збереження, а також сяйвом аватара</string>
   <string name="morphe_feed_card_layout_comments">Коментарі</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Продовжувати перегляд під час запуску</string>
+  <string name="morphe_miniplayer_restore_session_summary">Зберігає відтворення й чергу на цьому пристрої та відкриває їх на паузі під час запуску YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Вимкнути відновлення мініплеєра</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Вимикає мініплеєр \"Продовжити перегляд\", функцію YouTube Premium, що з\'являється при запуску застосунку</string>
   <string name="morphe_miniplayer_screen_summary">Налаштування вигляду та поведінки мінімізованого відеоплеєра</string>
@@ -1510,7 +1534,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_light_custom_title">Власний фон світлої теми</string>
   <string name="morphe_theme_color_light_custom_summary">Встановити колір фону світлої теми</string>
   <string name="morphe_theme_color_change_foreground_title">Змінити колір тексту</string>
-  <string name="morphe_theme_color_change_foreground_summary">Використовувати колір теми для тексту та іконок</string>
+  <string name="morphe_theme_color_change_foreground_summary">Використовувати колір теми для тексту та значків</string>
   <string name="morphe_gradient_loading_screen_title">Увімкнути градієнт завантаження</string>
   <string name="morphe_gradient_loading_screen_summary">Показує градієнтний фон на екрані завантаження замість суцільного кольору</string>
   <string name="morphe_seekbar_custom_color_title">Увімкнути власний колір смуги відтворення</string>
@@ -1520,13 +1544,13 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Встановлює додатковий колір смуги прогресу відтворення відео</string>
   <string name="morphe_seekbar_custom_color_invalid">Недійсне значення кольору смуги відтворення</string>
   <!-- layout.branding.customBrandingPatch -->
-  <string name="morphe_custom_branding_icon_entry_8">Оригінальна - аналог</string>
-  <string name="morphe_custom_branding_icon_entry_9">Оригінальна - торт</string>
-  <string name="morphe_custom_branding_icon_entry_10">Оригінальна - метал</string>
-  <string name="morphe_custom_branding_icon_entry_11">Оригінальне хутро</string>
-  <string name="morphe_custom_branding_icon_entry_12">Оригінальна акварель</string>
-  <string name="morphe_custom_branding_icon_entry_13">Оригінальна класика</string>
-  <string name="morphe_custom_branding_icon_entry_14">Оригінальний ретро-телевізор</string>
+  <string name="morphe_custom_branding_icon_entry_8">Оригінальний - аналог</string>
+  <string name="morphe_custom_branding_icon_entry_9">Оригінальний - торт</string>
+  <string name="morphe_custom_branding_icon_entry_10">Оригінальний - метал</string>
+  <string name="morphe_custom_branding_icon_entry_11">Оригінальний - хутро</string>
+  <string name="morphe_custom_branding_icon_entry_12">Оригінальний - акварель</string>
+  <string name="morphe_custom_branding_icon_entry_13">Оригінальний - класика</string>
+  <string name="morphe_custom_branding_icon_entry_14">Оригінальний - ретро-телевізор</string>
   <!-- layout.branding.header.changeHeaderPatch -->
   <string name="morphe_header_logo_entry_1">Стандартний</string>
   <string name="morphe_header_logo_entry_2">Звичайний</string>
@@ -1546,7 +1570,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_library_title">Вкладка \"Ви\"</string>
   <string name="morphe_dearrow_titles_player_title">Списки відтворення та рекомендації плеєра</string>
   <string name="morphe_dearrow_titles_search_title">Результати пошуку</string>
-  <string name="morphe_dearrow_titles_icon_title">Показувати іконку DeArrow</string>
+  <string name="morphe_dearrow_titles_icon_title">Показувати значок DeArrow</string>
   <string name="morphe_dearrow_titles_icon_summary">Показує значок DeArrow на назвах відео, що мають назву або мініатюру від спільноти. Натисніть на значок, щоб показати оригінальну назву та мініатюру</string>
   <string name="morphe_dearrow_clean_up_titles_title">Очищення назв</string>
   <string name="morphe_dearrow_clean_up_titles_summary">Очищає назви відео, які не мають назви DeArrow. Слова великими літерами змінюються на звичайний регістр, а емодзі, декоративний текст і повторювані знаки оклику видаляються</string>
@@ -1655,7 +1679,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_title">Відкривати посилання у браузері</string>
   <string name="morphe_external_browser_summary">Відкриває посилання у зовнішньому браузері замість вбудованого</string>
   <!-- misc.links.openSharedLinksPatch -->
-  <string name="morphe_open_shared_links_no_link">У спільному тексті немає посилання на YouTube</string>
+  <string name="morphe_open_shared_links_no_link">У тексті, яким поділилися, немає посилання на YouTube</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Розмір буфера відтворення</string>
   <string name="morphe_playback_buffer_size_entry_default">Типовий</string>
@@ -1792,13 +1816,13 @@ AVC (H.264)
   <string name="morphe_video_action_bar_layout_entry_4">Класичний дворядковий</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Обмеження: класичні макети повертають старий стиль накладки \"Інші відео\"</string>
   <!-- layout.player.icons.playerIconStylePatch -->
-  <string name="morphe_player_icon_style_title">Стиль іконок плеєра</string>
+  <string name="morphe_player_icon_style_title">Стиль значків плеєра</string>
   <string name="morphe_player_icon_style_entry_auto">Автоматичний</string>
   <string name="morphe_player_icon_style_entry_default">Типовий</string>
   <string name="morphe_player_icon_style_entry_regular">Тонкий</string>
   <string name="morphe_player_icon_style_entry_bold">Жирний</string>
   <string name="morphe_player_icon_style_entry_custom">Власний</string>
-  <string name="morphe_shorts_icon_style_title">Стиль іконок Shorts</string>
+  <string name="morphe_shorts_icon_style_title">Стиль значків Shorts</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Відстеження серіалів</string>
   <string name="morphe_series_tracker_screen_summary">Стежте за списками відтворення як за серіалами та зберігайте місце перегляду</string>

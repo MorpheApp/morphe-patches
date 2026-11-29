@@ -581,6 +581,28 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_playlist_search_results">Torthaí cuardaigh seinmliostaí</string>
   <string name="morphe_playlist_search_no_results">Níor aimsíodh aon rud sa seinmliosta seo</string>
   <string name="morphe_playlist_search_failed">Níorbh fhéidir cuardach a dhéanamh sa seinmliosta seo</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Teilgean</string>
+  <string name="morphe_cast_screen_summary">Coinctáil sheansún teilgeana agus teilgean gan fógraí</string>
+  <string name="morphe_restore_old_cast_behavior_title">Athchóirigh iompar Cast d\'aois</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Fanann seisiún Cast nasctha nuair a roghnaítear físeán difráthach nó nuair a dhúsas an pleálaí, ionas go leanfaidh físeáin a seinm ar an teilifís</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Taispeáin gléasanna teilgeana gan fógraí sa rhoiú teilgeana</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Liostaíonn sé gléasanna teilgeana an líonra seo an dara huair sa rhoiú teilgeana, mar \"(gan fógraí)\". Nuair a roghnaítear ceann, seinntear an físeán gan fógraí, trí an bhfón seo</string>
+  <string name="morphe_cast_ad_free_codecs_title">Códeicí físeáin</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Tugann códeicí nua cáilíocht níos fearr agus resolutiona níos airde, ach seans ólann gléasanna teilgeana níos sean iad</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (gach gléas, go dtí 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 agus VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 agus AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Cáilíocht físeáin</string>
+  <string name="morphe_cast_ad_free_quality_summary">An cáilíocht is airde a sheoltar chuig an ngleas Cast. Seinníonn sé cáilíochtaí níos íse ag an am a bhíonn an líonra go mall</string>
+  <string name="morphe_cast_ad_free_preparing">Tá físeán á ullmhú do %s</string>
+  <string name="morphe_cast_ad_free_casting">Ag teilgean chuig %s</string>
+  <string name="morphe_cast_ad_free_play">Seinn</string>
+  <string name="morphe_cast_ad_free_pause">Sos</string>
+  <string name="morphe_cast_ad_free_stop">Stop castáil</string>
+  <string name="morphe_cast_ad_free_no_streams">Ní féidir an físeán seo a castáil gan fógraí. Ní thacaítear le sruthanna beo</string>
+  <string name="morphe_cast_ad_free_failed">Níorbh fhéidir castáil go %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Castáil gan fógraí</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Nasc cóipeáilte chuig an ghearrthaisce</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Nasc le stampa ama cóipeáilte chuig an ghearrthaisce</string>
@@ -950,6 +972,9 @@ Chun é seo a shocrú, cuir 'Spoof video streams' ar siúl agus athraigh an 'Cli
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Cumasaigh tapáil chun cuardach a dhéanamh</string>
   <string name="morphe_tap_to_seek_summary">Tapáil aon áit ar an barra cuardaigh chun léim go dtí an suíomh sin in ionad é a tharraingt</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Cumasaigh seekbar réidh</string>
+  <string name="morphe_smooth_seekbar_summary">Bogann cosúlacht an seekbar go leanúnach agus an físeán ag seinm, in ionad léim a dhéanamh uair sa shecond</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Cumasaigh cnaipe saincheaptha ar an mbarra cuardaigh</string>
   <string name="morphe_custom_seekbar_thumb_summary">Cuir íomhá shaincheaptha nó GIF beoite in áit an chnaipe ar an mbarra cuardaigh</string>
@@ -1265,9 +1290,6 @@ Socruithe → Athsheinm (nó Uathsheinm) → Uathsheinm an chéad fhíseán eile
   <string name="morphe_autoplay_mix_stop_after_summary">Sa mhód Uathoibríoch, stopann Meascán tar éis an líon físeán seo. 0 = gan teorainn</string>
   <string name="morphe_autoplay_mix_length">Meascán: %s físeán</string>
   <string name="morphe_autoplay_mix_no_limit">Meascán: gan teorainn</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Athchóirigh iompar Cast d\'aois</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Fanann seisiún Cast nasctha nuair a roghnaítear físeán difráthach nó nuair a dhúsas an pleálaí, ionas go leanfaidh físeáin a seinm ar an teilifís</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Leid \'Lean ar aghaidh ag féachaint?\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">Réamhshocrú</string>
@@ -1440,6 +1462,8 @@ Leagan amach feithicleach
   <string name="morphe_feed_card_layout_entry_5">Cártaí le cnaipe líonta, trácht agus sábháil agus gloí avatars</string>
   <string name="morphe_feed_card_layout_comments">Tráchtanna</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Lean ort ag breathnú nuair a thosaíonn séに着</string>
+  <string name="morphe_miniplayer_restore_session_summary">Sábhálaíonn sé do sheastán seirbhíse agus do chaoiú ar an ngleas seo agus osclaíonn sé é stoptha nuair a thosaíonn YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Díchumasaigh atosú an mhionimreoir</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Díchumasaíonn sé an miniplayer \'Lean ar aghaidh ag breathnú\', gné de chuid YouTube Premium a thaispeántar nuair a thosaítear an aip</string>
   <string name="morphe_miniplayer_screen_summary">Saincheap cuma agus iompar an seinnteora físe íoslaghdaithe</string>

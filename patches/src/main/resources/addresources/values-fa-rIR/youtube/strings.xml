@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">نتایج جست‌وجوی لیست پخش</string>
   <string name="morphe_playlist_search_no_results">چیزی در این لیست پخش پیدا نشد</string>
   <string name="morphe_playlist_search_failed">نمی‌توان در این لیست پخش جست‌وجو کرد</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">کست</string>
+  <string name="morphe_cast_screen_summary">جلسه کست را متصل نگه دارید و بدون تبلیغات کست کنید</string>
+  <string name="morphe_restore_old_cast_behavior_title">بازگردانی رفتار قدیمی Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">هنگام انتخاب یک ویدیوی دیگر یا بستن پخش‌کننده، نشست Cast متصل می‌ماند تا ویدیوها به پخش خود روی تلویزیون ادامه دهند</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">نمایش دستگاه‌های کست بدون تبلیغات در منوی کست</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">دستگاه‌های کست این شبکه را برای بار دوم در منوی کست با عنوان \"(بدون تبلیغات)\" لیست می‌کند. انتخاب یکی از آن‌ها، ویدیو را بدون تبلیغات و از طریق این گوشی پخش می‌کند</string>
+  <string name="morphe_cast_ad_free_codecs_title">کدک‌های ویدیو</string>
+  <string name="morphe_cast_ad_free_codecs_summary">کدک‌های جدیدتر کیفیت بهتر و رزولوشن‌های بالاتری ارائه می‌دهند، اما دستگاه‌های کست قدیمی‌تر ممکن است قادر به پخش آن‌ها نباشند</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (تمام دستگاه‌ها، تا 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 و VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264، VP9 و AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">کیفیت ویدیو</string>
+  <string name="morphe_cast_ad_free_quality_summary">بالاترین کیفیت به دستگاه Cast ارسال می‌شود. در صورت کند بودن شبکه، کیفیت‌های پایین‌تر پخش می‌شوند</string>
+  <string name="morphe_cast_ad_free_preparing">در حال آماده‌سازی ویدیو برای %s</string>
+  <string name="morphe_cast_ad_free_casting">در حال پخش روی %s</string>
+  <string name="morphe_cast_ad_free_play">پخش</string>
+  <string name="morphe_cast_ad_free_pause">مکث</string>
+  <string name="morphe_cast_ad_free_stop">توقف پخش</string>
+  <string name="morphe_cast_ad_free_no_streams">این ویدیو را نمی‌توان بدون تبلیغات پخش کرد. پخش زنده پشتیبانی نمی‌شود</string>
+  <string name="morphe_cast_ad_free_failed">پخش روی %s امکان‌پذیر نبود</string>
+  <string name="morphe_cast_ad_free_notification_channel">پخش بدون تبلیغات</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">پیوند در کلیپ‌بورد کپی شد</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">پیوند همراه با زمان‌نما در کلیپ‌بورد کپی شد</string>
@@ -950,6 +972,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">فعال‌کردن ضربه برای جست‌وجو</string>
   <string name="morphe_tap_to_seek_summary">برای پرش به آن موقعیت، به جای کشیدن، روی هر جای نوار جست‌وجو ضربه بزنید</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">فعال‌سازی نوار پیشرفت روان</string>
+  <string name="morphe_smooth_seekbar_summary">پیشرفت نوار پیشرفت هنگام پخش ویدیو به‌جای پرش در هر ثانیه، به‌طور پیوسته حرکت می‌کند</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">فعال‌کردن شست سفارشی نوار جست‌وجو</string>
   <string name="morphe_custom_seekbar_thumb_summary">جایگزینی شست نوار جست‌وجو با یک تصویر سفارشی یا GIF متحرک</string>
@@ -1265,9 +1290,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">در حالت خودکار، یک میکس پس از این تعداد ویدیو متوقف می‌شود. ۰ = بدون محدودیت</string>
   <string name="morphe_autoplay_mix_length">Mix: %s ویدیو</string>
   <string name="morphe_autoplay_mix_no_limit">میکس: بدون محدودیت</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">بازگردانی رفتار قدیمی Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">هنگام انتخاب یک ویدیوی دیگر یا بستن پخش‌کننده، نشست Cast متصل می‌ماند تا ویدیوها به پخش خود روی تلویزیون ادامه دهند</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">اعلان \"ادامه تماشا\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">پیش‌فرض</string>
@@ -1439,6 +1461,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">کارت‌هایی با دکمه‌های لایک، کامنت و ذخیره و درخشش آواتار</string>
   <string name="morphe_feed_card_layout_comments">دیدگاه‌ها</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">ادامه تماشای ویدیو هنگام شروع برنامه</string>
+  <string name="morphe_miniplayer_restore_session_summary">وضعیت پخش و صف شما را روی این دستگاه ذخیره می‌کند و هنگام شروع YouTube، آن را در حالت توقف باز می‌کند</string>
   <string name="morphe_miniplayer_disable_resuming_title">غیرفعال‌کردن ادامهٔ پخش در مینی‌پخش‌کننده</string>
   <string name="morphe_miniplayer_disable_resuming_summary">مینی‌پخش‌کنندهٔ «ادامهٔ تماشا» را که یکی از قابلیت‌های YouTube Premium است و هنگام راه‌اندازی برنامه ظاهر می‌شود غیرفعال می‌کند</string>
   <string name="morphe_miniplayer_screen_summary">ظاهر و رفتار پخش‌کنندهٔ ویدئوی کوچک‌شده را سفارشی کنید</string>

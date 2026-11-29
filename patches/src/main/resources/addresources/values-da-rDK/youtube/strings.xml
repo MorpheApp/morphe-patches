@@ -581,6 +581,28 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_playlist_search_results">Søgeresultater for afspilningsliste</string>
   <string name="morphe_playlist_search_no_results">Intet fundet i denne afspilningsliste</string>
   <string name="morphe_playlist_search_failed">Kunne ikke søge i denne afspilningsliste</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Streaming</string>
+  <string name="morphe_cast_screen_summary">Hold Cast-sessionen forbundet og cast uden reklamer</string>
+  <string name="morphe_restore_old_cast_behavior_title">Gendan gammel Cast-adfærd</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Cast-sessionen forbliver forbundet, når der vælges en anden video, eller afspilleren lukkes, så videoer fortsætter med at blive afspillet på TV\'et</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Vis Cast-enheder uden reklamer i Cast-menuen</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Lister Cast-enhederne på dette netværk anden gang i Cast-menuen som \"(uden reklamer)\". Ved at vælge en af dem afspilles videoen uden reklamer via denne telefon</string>
+  <string name="morphe_cast_ad_free_codecs_title">Videocodecs</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Nyere codecs giver bedre kvalitet og højere opløsninger, men ældre Cast-enheder kan muligvis ikke afspille dem</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (alle enheder, op til 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 og VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 og AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Videokvalitet</string>
+  <string name="morphe_cast_ad_free_quality_summary">Højeste kvalitet sendes til Cast-enheden. Den afspiller lavere kvaliteter, når netværket er langsomt</string>
+  <string name="morphe_cast_ad_free_preparing">Forbereder video til %s</string>
+  <string name="morphe_cast_ad_free_casting">Caster til %s</string>
+  <string name="morphe_cast_ad_free_play">Afspil</string>
+  <string name="morphe_cast_ad_free_pause">Pause</string>
+  <string name="morphe_cast_ad_free_stop">Stop streaming</string>
+  <string name="morphe_cast_ad_free_no_streams">Denne video kan ikke castes uden reklamer. Live-streams understøttes ikke</string>
+  <string name="morphe_cast_ad_free_failed">Kunne ikke caste til %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Cast uden reklamer</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Link kopieret til udklipsholder</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link med tidsstempel kopieret til udklipsholder</string>
@@ -950,6 +972,9 @@ For at løse dette skal du slå 'Spoof video streams' til og ændre 'Standardkli
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Aktivér tryk for at søge</string>
   <string name="morphe_tap_to_seek_summary">Tryk hvor som helst på søgelinjen for at springe til den position i stedet for at trække</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Aktiver jævn søgelinje</string>
+  <string name="morphe_smooth_seekbar_summary">Søgelinjens fremdrift bevæger sig kontinuerligt, mens videoen afspilles, i stedet for at springe én gang i sekundet</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Aktivér brugerdefineret søgelinje-knap</string>
   <string name="morphe_custom_seekbar_thumb_summary">Erstat søgelinjens knap med et brugerdefineret billede eller en animeret GIF</string>
@@ -1265,9 +1290,6 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_autoplay_mix_stop_after_summary">I tilstanden Auto stopper et Mix efter dette antal videoer. 0 = ingen grænse</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videoer</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: ingen grænse</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Gendan gammel Cast-adfærd</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Cast-sessionen forbliver forbundet, når der vælges en anden video, eller afspilleren lukkes, så videoer fortsætter med at blive afspillet på TV\'et</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Prompten \"Fortsæt med at se\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Standard</string>
@@ -1440,6 +1462,8 @@ Automotive-layout
   <string name="morphe_feed_card_layout_entry_5">Kort med knapper til synes godt om, kommenter og gem samt avatar-glød</string>
   <string name="morphe_feed_card_layout_comments">Kommentarer</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Fortsæt med at se ved opstart</string>
+  <string name="morphe_miniplayer_restore_session_summary">Gemmer din afspilning og kø på denne enhed og åbner den på pause, når YouTube starter</string>
   <string name="morphe_miniplayer_disable_resuming_title">Deaktiver fortsættelse af miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Deaktiverer \'Fortsæt med at se\'-miniafspilleren, en YouTube Premium-funktion, der vises, når appen startes</string>
   <string name="morphe_miniplayer_screen_summary">Tilpas udseendet og adfærden af den minimerede videoplayer</string>

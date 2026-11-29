@@ -581,6 +581,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">재생목록 검색 결과</string>
   <string name="morphe_playlist_search_no_results">이 재생목록에서 아무것도 찾을 수 없습니다</string>
   <string name="morphe_playlist_search_failed">이 재생목록을 검색할 수 없습니다</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">캐스팅</string>
+  <string name="morphe_cast_screen_summary">캐스트 세션을 연결된 상태로 유지하고 광고 없이 캐스팅하세요</string>
+  <string name="morphe_restore_old_cast_behavior_title">이전 Cast 동작 복원</string>
+  <string name="morphe_restore_old_cast_behavior_summary">다른 동영상을 선택하거나 플레이어를 닫아도 Cast 세션이 연결된 상태로 유지되어 TV에서 동영상이 계속 재생됩니다</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">캐스트 메뉴에서 광고 없이 캐스트 기기 표시</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">캐스트 메뉴에 이 네트워크의 캐스트 기기를 \"(광고 없음)\"으로 한 번 더 표시합니다. 해당 기기를 선택하면 이 휴대전화를 통해 광고 없이 동영상을 재생합니다</string>
+  <string name="morphe_cast_ad_free_codecs_title">동영상 코덱</string>
+  <string name="morphe_cast_ad_free_codecs_summary">최신 코덱은 더 나은 품질과 더 높은 해상도를 제공하지만, 오래된 캐스트 기기에서는 재생되지 않을 수 있습니다</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (모든 기기, 최대 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 및 VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 및 AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">화질</string>
+  <string name="morphe_cast_ad_free_quality_summary">캐스트 기기로 최고 화질이 전송됩니다. 네트워크 속도가 느리면 더 낮은 화질로 재생됩니다</string>
+  <string name="morphe_cast_ad_free_preparing">%s에 맞는 비디오 준비 중</string>
+  <string name="morphe_cast_ad_free_casting">%s로 캐스팅 중</string>
+  <string name="morphe_cast_ad_free_play">재생</string>
+  <string name="morphe_cast_ad_free_pause">일시 정지</string>
+  <string name="morphe_cast_ad_free_stop">캐스팅 중지</string>
+  <string name="morphe_cast_ad_free_no_streams">이 동영상은 광고 없이 캐스팅할 수 없습니다. 라이브 스트림은 지원되지 않습니다</string>
+  <string name="morphe_cast_ad_free_failed">%s로 캐스트할 수 없습니다</string>
+  <string name="morphe_cast_ad_free_notification_channel">광고 없이 캐스트</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">링크를 클립보드에 복사하였습니다</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">타임스탬프가 표기된 링크를 클립보드에 복사하였습니다</string>
@@ -952,6 +974,9 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">재생바 터치 조작 활성화하기</string>
   <string name="morphe_tap_to_seek_summary">드래그 대신 재생바의 아무 곳이나 탭하여 해당 위치로 이동할 수 있습니다</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">부드러운 재생바 활성화</string>
+  <string name="morphe_smooth_seekbar_summary">동영상이 재생되는 동안 재생바 진행 표시가 초 단위로 끊기지 않고 연속적으로 이동합니다</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">사용자 정의 재생바 핸들 활성화하기</string>
   <string name="morphe_custom_seekbar_thumb_summary">시크바 핸들을 사용자 정의 이미지 또는 애니메이션 GIF로 교체합니다</string>
@@ -1267,14 +1292,11 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_autoplay_mix_stop_after_summary">자동 모드에서 믹스는 지정된 수의 동영상 후에 중단됩니다. 0 = 제한 없음</string>
   <string name="morphe_autoplay_mix_length">믹스: %s개 동영상</string>
   <string name="morphe_autoplay_mix_no_limit">믹스: 제한 없음</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">이전 Cast 동작 복원</string>
-  <string name="morphe_restore_old_cast_behavior_summary">다른 동영상을 선택하거나 플레이어를 닫아도 Cast 세션이 연결된 상태로 유지되어 TV에서 동영상이 계속 재생됩니다</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
-  <string name="morphe_continue_watching_prompt_title">\'계속 시청하시겠습니까?\' 메시지</string>
+  <string name="morphe_continue_watching_prompt_title">\'아직 시청 중이신가요?\' 프롬프트</string>
   <string name="morphe_continue_watching_prompt_entry_1">기본값</string>
   <string name="morphe_continue_watching_prompt_entry_2">사용 안함</string>
-  <string name="morphe_continue_watching_prompt_entry_3">비활성화됨. 항상 자동 재생 카운트다운 표시</string>
+  <string name="morphe_continue_watching_prompt_entry_3">비활성화됨, 항상 자동 재생 카운트다운 표시</string>
   <!-- layout.player.fullscreen.exitFullscreenPatch -->
   <string name="morphe_exit_fullscreen_title">동영상 종료 시 전체 화면 모드 나가기</string>
   <string name="morphe_exit_fullscreen_entry_1">사용 안함</string>
@@ -1441,6 +1463,8 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_feed_card_layout_entry_5">좋아요, 댓글 및 저장 버튼과 아바타 글로우가 있는 카드</string>
   <string name="morphe_feed_card_layout_comments">댓글</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">앱 시작 시 이어서 시청하기</string>
+  <string name="morphe_miniplayer_restore_session_summary">이 기기에서 재생 상태와 대기열을 저장하며, YouTube가 시작될 때 일시중지된 상태로 엽니다</string>
   <string name="morphe_miniplayer_disable_resuming_title">미니 플레이어 다시 시작 비활성화하기</string>
   <string name="morphe_miniplayer_disable_resuming_summary">앱 시작 시 \'이어서 시청하기\' 미니플레이어가 나타나지 않도록 합니다. 이 기능은 YouTube Premium 기능입니다</string>
   <string name="morphe_miniplayer_screen_summary">최소화된 동영상 플레이어의 레이아웃 및 동작을 설정할 수 있습니다</string>

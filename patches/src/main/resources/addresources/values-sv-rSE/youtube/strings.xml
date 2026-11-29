@@ -581,6 +581,28 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_playlist_search_results">Sökresultat för spellista</string>
   <string name="morphe_playlist_search_no_results">Ingenting hittades i den här spellistan</string>
   <string name="morphe_playlist_search_failed">Kunde inte söka i den här spellistan</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Sändning</string>
+  <string name="morphe_cast_screen_summary">Håll sändningssessionen ansluten och sänd utan annonser</string>
+  <string name="morphe_restore_old_cast_behavior_title">Återställ gammalt Cast-beteende</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Cast-sessionen förblir ansluten när du väljer en annan video eller stänger spelaren, så att videor fortsätter att spelas upp på TV:n</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Visa sändningsenheter utan annonser i sändningsmenyn</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Listar nätverkets sändningsenheter en andra gång i sändningsmenyn som \"(inga annonser)\". Om du väljer en av dem spelas videon utan annonser via den här telefonen</string>
+  <string name="morphe_cast_ad_free_codecs_title">Videocodecs</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Nyare codecs ger bättre kvalitet och högre upplösningar, men äldre sändningsenheter kan sakna stöd för dem</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (alla enheter, upp till 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 och VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 och AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Videokvalitet</string>
+  <string name="morphe_cast_ad_free_quality_summary">Högsta kvalitet skickas till Cast-enheten. Lägre kvaliteter spelas upp när nätverket är långsamt</string>
+  <string name="morphe_cast_ad_free_preparing">Förbereder video för %s</string>
+  <string name="morphe_cast_ad_free_casting">Castar till %s</string>
+  <string name="morphe_cast_ad_free_play">Spela</string>
+  <string name="morphe_cast_ad_free_pause">Pausa</string>
+  <string name="morphe_cast_ad_free_stop">Sluta casta</string>
+  <string name="morphe_cast_ad_free_no_streams">Den här videon kan inte castas utan annonser. Liveströmmar stöds inte</string>
+  <string name="morphe_cast_ad_free_failed">Kunde inte casta till %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Sänd utan annonser</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Länk kopierad till urklipp</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Länk med tidsstämpel kopierad till urklipp</string>
@@ -950,6 +972,9 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">Aktivera Tryck för att söka</string>
   <string name="morphe_tap_to_seek_summary">Tryck var som helst på sökfältet för att hoppa till den positionen istället för att dra</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">Aktivera mjuk söklist</string>
+  <string name="morphe_smooth_seekbar_summary">Söklistens framsteg rör sig kontinuerligt medan videon spelas, istället för att hoppa en gång per sekund</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Aktivera anpassad markör för sökreglaget</string>
   <string name="morphe_custom_seekbar_thumb_summary">Ersätt sökreglagets markör med en anpassad bild eller animerad GIF</string>
@@ -1265,9 +1290,6 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_autoplay_mix_stop_after_summary">I läget Auto stoppas en Mix efter så här många videor. 0 = ingen gräns</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videor</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: ingen gräns</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Återställ gammalt Cast-beteende</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Cast-sessionen förblir ansluten när du väljer en annan video eller stänger spelaren, så att videor fortsätter att spelas upp på TV:n</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">Uppmaningen \"Fortsätt titta\"</string>
   <string name="morphe_continue_watching_prompt_entry_1">Standard</string>
@@ -1440,6 +1462,8 @@ Billayout
   <string name="morphe_feed_card_layout_entry_5">Kort med knappar för gilla, kommentera och spara samt glödande avatar</string>
   <string name="morphe_feed_card_layout_comments">Kommentarer</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Fortsätt titta vid uppstart</string>
+  <string name="morphe_miniplayer_restore_session_summary">Sparar din uppspelning och kö på den här enheten och öppnar den pausad när YouTube startar</string>
   <string name="morphe_miniplayer_disable_resuming_title">Inaktivera att minispelaren fortsätter</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Inaktiverar minispelaren \'Fortsätt titta\', en YouTube Premium-funktion som visas vid appstart</string>
   <string name="morphe_miniplayer_screen_summary">Anpassa den minimerade videospelarens utseende och beteende</string>

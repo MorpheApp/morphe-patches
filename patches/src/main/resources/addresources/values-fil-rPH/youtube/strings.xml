@@ -581,6 +581,28 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_playlist_search_results">Mga resulta ng paghahanap sa playlist</string>
   <string name="morphe_playlist_search_no_results">Walang nahanap sa playlist na ito</string>
   <string name="morphe_playlist_search_failed">Hindi mahanap ang playlist na ito</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">Pag-cast</string>
+  <string name="morphe_cast_screen_summary">Panatilihing konektado ang Cast session at mag-cast nang walang mga ad</string>
+  <string name="morphe_restore_old_cast_behavior_title">Ibalik ang lumang gawi ng Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">Mananatiling nakakonekta ang Cast session kapag pumipili ng ibang video o isinasara ang player, kaya patuloy na magpe-play ang mga video sa TV</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Ipakita ang mga Cast device nang walang mga ad sa Cast menu</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Inililista ang mga Cast device ng network na ito sa ikalawang pagkakataon sa Cast menu, bilang \"(no ads)\". Ang pagpili ng isa ay magpe-play ng video nang walang mga ad, sa pamamagitan ng phone na ito</string>
+  <string name="morphe_cast_ad_free_codecs_title">Mga video codec</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Ang mga mas bagong codec ay nagbibigay ng mas magandang kalidad at mas mataas na resolution, ngunit maaaring hindi ito ma-play ng mga lumang Cast device</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (lahat ng device, hanggang 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 at VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 at AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">Kalidad ng video</string>
+  <string name="morphe_cast_ad_free_quality_summary">Pinakamataas na kalidad ang ipinapadala sa Cast device. Nagpe-play ito ng mas mababang kalidad kapag mabagal ang network</string>
+  <string name="morphe_cast_ad_free_preparing">Inihahanda ang video para sa %s</string>
+  <string name="morphe_cast_ad_free_casting">Nagka-cast sa %s</string>
+  <string name="morphe_cast_ad_free_play">I-play</string>
+  <string name="morphe_cast_ad_free_pause">I-pause</string>
+  <string name="morphe_cast_ad_free_stop">Itigil ang pag-cast</string>
+  <string name="morphe_cast_ad_free_no_streams">Hindi ma-i-cast ang videong ito nang walang mga ad. Hindi suportado ang mga live stream</string>
+  <string name="morphe_cast_ad_free_failed">Hindi ma-i-cast sa %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">I-cast nang walang mga ad</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Nakopya ang link sa clipboard</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Nakopya ang link na may timestamp sa clipboard</string>
@@ -950,6 +972,9 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">I-enable ang tap to seek</string>
   <string name="morphe_tap_to_seek_summary">I-tap ang kahit saan sa seekbar upang tumalon sa posisyong iyon sa halip na i-drag</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">I-enable ang smooth seekbar</string>
+  <string name="morphe_smooth_seekbar_summary">Ang progress ng seekbar ay gumagalaw nang tuloy-tuloy habang nagpe-play ang video, sa halip na tumalon bawat segundo</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">I-enable ang custom seekbar thumb</string>
   <string name="morphe_custom_seekbar_thumb_summary">Palitan ang seekbar thumb ng isang custom image o animated GIF</string>
@@ -1265,9 +1290,6 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_autoplay_mix_stop_after_summary">Sa mode na Auto, hihinto ang Mix pagkatapos ng ganitong dami ng mga video. 0 = walang limitasyon</string>
   <string name="morphe_autoplay_mix_length">Mix: %s na mga video</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: walang limitasyon</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">Ibalik ang lumang gawi ng Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">Mananatiling nakakonekta ang Cast session kapag pumipili ng ibang video o isinasara ang player, kaya patuloy na magpe-play ang mga video sa TV</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">prompt na \'Itutuloy ang panonood\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">Awtomatiko</string>
@@ -1440,6 +1462,8 @@ Automotive layout
   <string name="morphe_feed_card_layout_entry_5">Mga card na may mga button para sa like, comment at save at may avatar glow</string>
   <string name="morphe_feed_card_layout_comments">Mga Komento</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">Ipagpatuloy ang panonood sa startup</string>
+  <string name="morphe_miniplayer_restore_session_summary">I-save ang iyong playback at queue sa device na ito at bubuksan itong naka-pause kapag nagsimula ang YouTube</string>
   <string name="morphe_miniplayer_disable_resuming_title">Huwag paganahin ang pagpapatuloy ng miniplayer</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Hindi pinapagana ang \'Continue watching\' miniplayer, isang tampok ng YouTube Premium na lumalabas sa paglunsad ng app.</string>
   <string name="morphe_miniplayer_screen_summary">I-customize ang hitsura at pag-uugali ng minimize video player</string>

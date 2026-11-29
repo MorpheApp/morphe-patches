@@ -582,6 +582,28 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_results">ئەنجامەکانی گەڕانی لیستی گۆرانییەکان</string>
   <string name="morphe_playlist_search_no_results">هیچ شتێک لەم لیستی گۆرانییەدا نەدۆزرایەوە</string>
   <string name="morphe_playlist_search_failed">نەتوانرا گەڕان لەم لیستی گۆرانییەدا بکرێت</string>
+  <!-- interaction.cast.castingPatch -->
+  <string name="morphe_cast_screen_title">کاستکردن</string>
+  <string name="morphe_cast_screen_summary">دانیشانی خولی کاستەکە و کاستکردنی بێ ڕیکلام</string>
+  <string name="morphe_restore_old_cast_behavior_title">گەڕاندنەوەی ڕەفتاری کۆنی Cast</string>
+  <string name="morphe_restore_old_cast_behavior_summary">دانیشتنی Cast بەستراوەتەوە دەمێنێت کاتێک ڤیدیۆیەکی تر هەڵدەبژێریت یان پلەیەرەکە دادەخیت، بۆ ئەوەی ڤیدیۆکان بەردەوام بن لە لێدان لەسەر تەلەفزیۆنەکە</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">پیشاندانی ئامێرەکانی کاست بێ ڕیکلام لە مێنیۆی کاست</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">ئامێرەکانی کاستی ئەم تۆڕە بۆ جاری دووەم لە مێنیۆی کاستدا لیست دەکات، وەک \"(بێ ڕیکلام)\". هەڵبژاردنی یەکێکیان ڤیدیۆکە بێ ڕیکلام لەرێگەی ئەم مۆبایلەوە لێدەدات</string>
+  <string name="morphe_cast_ad_free_codecs_title">کۆدێکەکانی ڤیدیۆ</string>
+  <string name="morphe_cast_ad_free_codecs_summary">کۆدێکە نوێترانە کوالێتی باشتر و ڕەزۆلۆشنی بەرزتر دەدەن، بەڵام ئامێرە کۆنەکانی کاست ڕەنگە نەتوانن لێیان بدات</string>
+  <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (هەموو ئامێرەکان، تا 1080p)</string>
+  <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 و VP9</string>
+  <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 و AV1</string>
+  <string name="morphe_cast_ad_free_quality_title">کوالێتی ڤیدیۆ</string>
+  <string name="morphe_cast_ad_free_quality_summary">بەرزترین کوالێتی دەنێردرێت بۆ ئامێری Cast. کاتێک تۆڕەکە خاوە، کوالێتی نزمتر لێدەدات</string>
+  <string name="morphe_cast_ad_free_preparing">ئامادەکردنی ڤیدیۆ بۆ %s</string>
+  <string name="morphe_cast_ad_free_casting">ناردن بۆ %s</string>
+  <string name="morphe_cast_ad_free_play">لێدان</string>
+  <string name="morphe_cast_ad_free_pause">وەستانتن</string>
+  <string name="morphe_cast_ad_free_stop">ڕاگرتنی Cast</string>
+  <string name="morphe_cast_ad_free_no_streams">ئەم ڤیدیۆیە ناتوانرێت بەبێ ڕیکلام Cast بکرێت. پەخشی ڕاستەوخۆ پشتگیری ناکرێت</string>
+  <string name="morphe_cast_ad_free_failed">نەتوانرا گوازرێتەوە بۆ %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">گواستنەوە بێ ڕیکلام</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">لینکی کۆپی کرا بۆ ڕوونووسگە</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">لینکی لەگەڵ کاتی دیاریکراو کۆپی کرا بۆ ڕوونووسگە</string>
@@ -951,6 +973,9 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
   <string name="morphe_tap_to_seek_title">دەست لێدان بۆ گەڕان چالاک بکە</string>
   <string name="morphe_tap_to_seek_summary">لە هەر شوێنێکی seekbar-ەکە دابگرە بۆ ئەوەی ڕاستەوخۆ بچیتە ئەو شوێنە لەجیاتی ڕاکێشانی</string>
+  <!-- interaction.seekbar.smoothSeekbarPatch -->
+  <string name="morphe_smooth_seekbar_title">چالاککردنی سێکباری نەرم</string>
+  <string name="morphe_smooth_seekbar_summary">پێشکەوتنی سێکبارەکە بە بەردەوامی دەجوڵێت لە کاتی لێدانی ڤیدیۆکەدا، لە جیاتی ئەوەی لە هەر چرکەیەکدا جارێک باز بدات</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">چالاندانی پەنجەی تایبەتی شریتی پێشکەوتن</string>
   <string name="morphe_custom_seekbar_thumb_summary">گۆڕینی پەنجەی شریتی پێشکەوتن بە وێنەیەکی تایبەت یان GIFـێکی جوڵاو</string>
@@ -1266,9 +1291,6 @@ Second \"item\" text"</string>
   <string name="morphe_autoplay_mix_stop_after_summary">لە شێوازی خۆکاردا، میکس دوای ئەم ژمارەیە لە ڤیدیۆکان دەوەستێت. 0 = بێ سنوور</string>
   <string name="morphe_autoplay_mix_length">میکس: %s ڤیدیۆ</string>
   <string name="morphe_autoplay_mix_no_limit">میکس: بێ سنوور</string>
-  <!-- interaction.cast.restoreOldCastPatch -->
-  <string name="morphe_restore_old_cast_behavior_title">گەڕاندنەوەی ڕەفتاری کۆنی Cast</string>
-  <string name="morphe_restore_old_cast_behavior_summary">دانیشتنی Cast بەستراوەتەوە دەمێنێت کاتێک ڤیدیۆیەکی تر هەڵدەبژێریت یان پلەیەرەکە دادەخیت، بۆ ئەوەی ڤیدیۆکان بەردەوام بن لە لێدان لەسەر تەلەفزیۆنەکە</string>
   <!-- interaction.continuewatching.disableContinueWatchingPromptPatch -->
   <string name="morphe_continue_watching_prompt_title">پرسیارێتی \'بەردەوامبە لە بینین\'</string>
   <string name="morphe_continue_watching_prompt_entry_1">بنەڕەت</string>
@@ -1441,6 +1463,8 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_entry_5">کارتەکان بە دوگمەکانی لایک، کۆمێنت و پاشکەوتکردن و درەوشانەوەی وێنەی پرۆفایل</string>
   <string name="morphe_feed_card_layout_comments">کۆمێنتەکان</string>
   <!-- layout.miniplayer.miniplayerPatch -->
+  <string name="morphe_miniplayer_restore_session_title">بەردەوامبە لە بینین لە کاتی دەستپێکردندا</string>
+  <string name="morphe_miniplayer_restore_session_summary">پەیباک و ڕیزبەندی بینینەکانت لەم ئامێرە پاشەکەوت دەکات و کاتێک YouTube دەستپێدەکات بە شێوەی وەستانراو دەیگەرێنێتەوە</string>
   <string name="morphe_miniplayer_disable_resuming_title">ناچالاککردنی بەردەوامبوونی مینی پلەیەر</string>
   <string name="morphe_miniplayer_disable_resuming_summary">ناچالاککردنی مینیپلەیەری \'بەردەوامبە لە بینین\'، تایبەتمەندییەکی YouTube Premium کە لە کاتی دەستپێکردنی ئەپەکەدا دەردەکەوێت</string>
   <string name="morphe_miniplayer_screen_summary">شێوە و ڕەفتاری دیسپڵەی ڤیدیۆی بچکۆکراو دەستکاری بکە</string>
