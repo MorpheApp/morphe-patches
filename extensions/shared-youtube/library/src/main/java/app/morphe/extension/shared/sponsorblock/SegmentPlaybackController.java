@@ -50,6 +50,7 @@ import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.UiBridge;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.VideoInformationAdapter;
 import app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -426,8 +427,9 @@ public class SegmentPlaybackController {
         Utils.verifyOffMainThread();
 
         SponsorSegment[] segments;
+        List<SponsorChapter> chapters = settings().fetchChapters() ? new ArrayList<>() : null;
         if (Utils.isNetworkConnected()) {
-            segments = SBRequester.getSegments(videoId);
+            segments = SBRequester.getSegments(videoId, chapters);
             // Keep the saved segments of downloaded videos up to date.
             if (segments.length > 0 && SponsorBlockOfflineStorage.hasSavedSegments(videoId)) {
                 SponsorBlockOfflineStorage.saveSegments(videoId, segments);
@@ -446,6 +448,9 @@ public class SegmentPlaybackController {
                 return;
             }
             setSegments(segments);
+            if (chapters != null && !chapters.isEmpty()) {
+                ui().setChapters(chapters);
+            }
 
             final long videoTime = video().getVideoTime();
             if (highlightSegment != null) {

@@ -14,6 +14,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
@@ -27,6 +28,7 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.youtube.interaction.downloads.YouTubeOfflineVideoEndpointFingerprint
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.misc.chapters.TimelineMarkerFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.addTopControl
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
@@ -84,6 +86,7 @@ private val sponsorBlockResourcePatch = patch {
                     SwitchPreference("morphe_sb_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
                     ListPreference(key = "morphe_sb_toast_on_skip_duration"),
                     SwitchPreference("morphe_sb_video_length_without_segments", summary = true),
+                    ListPreference("morphe_sb_chapters"),
                     SwitchPreference("morphe_sb_square_layout", summary = true)
                 )
             ),
@@ -220,6 +223,10 @@ private const val EXTENSION_SPONSORBLOCK_UTILS_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockUtils;"
 private const val EXTENSION_SPONSORBLOCK_VIEW_CONTROLLER_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/ui/SponsorBlockViewController;"
+private const val EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS =
+    "Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockChapters;"
+private const val EXTENSION_TIMELINE_MARKER_STORE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockChapters$TimelineMarkerStore;"
 
 val sponsorBlockPatch = patch(
     name = "SponsorBlock",
@@ -362,6 +369,79 @@ val sponsorBlockPatch = patch(
             "invoke-static/range { p3 .. p4 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->" +
                     "offlineVideoAction(Ljava/lang/String;Ljava/lang/Enum;)V"
         )
+
+        // Show SponsorBlock chapters in the seekbar.
+        val setTimelineMarkersMethod = SetTimelineMarkersFingerprint.method
+        val timelineMarkerListType = setTimelineMarkersMethod.parameterTypes[2]
+
+        setTimelineMarkersMethod.addInstructions(
+            0,
+            """
+                invoke-static { p1, p2, p3 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setTimelineMarkers(Ljava/lang/String;Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
+                move-result-object p3
+                check-cast p3, $timelineMarkerListType
+            """
+        )
+
+        TimelineMarkerStoreConstructorFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index,
+                "invoke-static { p0 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setTimelineMarkerStore(Ljava/lang/Object;)V"
+            )
+        }
+
+        ClearTimelineMarkersFingerprint.method.addInstruction(
+            0,
+            "invoke-static { }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->timelineMarkersCleared()V"
+        )
+
+        SetTimelineMarkersFingerprint.classDef.apply {
+            val timelineMarkerType = TimelineMarkerFingerprint.originalClassDef.type
+            val timelineMarkerConstructor = TimelineMarkerConstructorFingerprint.method
+            val chapterMarkerType = TimelineMarkerTypeFingerprint.instructionMatches.last().fieldReference
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_createChapterMarker",
+                """
+                    new-instance v0, $timelineMarkerType
+                    move-wide/from16 v1, p1
+                    move-wide/from16 v3, p3
+                    move/from16 v5, p5
+                    move-object/from16 v6, p6
+                    const/4 v7, 0x0
+                    invoke-direct/range { v0 .. v7 }, $timelineMarkerConstructor
+                    return-object v0
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_createMarkerList",
+                """
+                    new-instance v0, $timelineMarkerListType
+                    invoke-direct { v0, p1 }, $timelineMarkerListType-><init>(Ljava/util/List;)V
+                    return-object v0
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_setChapterMarkers",
+                """
+                    check-cast p2, $timelineMarkerListType
+                    sget-object v0, $chapterMarkerType
+                    invoke-virtual { p0, p1, v0, p2 }, $setTimelineMarkersMethod
+                    return-void
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_setMarkersVisible",
+                SetTimelineMarkersVisibleFingerprint.method
+            )
+        }
 
         // FIXME: Skip buttons do not show in new player controls layout.
         //        Skip buttons may need to be added at runtime like other overlay buttons.

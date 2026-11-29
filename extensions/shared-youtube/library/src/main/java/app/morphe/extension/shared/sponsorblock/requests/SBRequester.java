@@ -44,6 +44,7 @@ import app.morphe.extension.shared.sponsorblock.SponsorBlockApi;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.SettingsAdapter;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockHelpers;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.objects.UserStats;
@@ -93,10 +94,20 @@ public class SBRequester {
 
     @NonNull
     public static SponsorSegment[] getSegments(String videoId) {
+        return getSegments(videoId, null);
+    }
+
+    /**
+     * @param chapters If not null, chapters of the video are also fetched and added to this list.
+     */
+    @NonNull
+    public static SponsorSegment[] getSegments(String videoId, @Nullable List<SponsorChapter> chapters) {
         Utils.verifyOffMainThread();
         List<SponsorSegment> segments = new ArrayList<>();
         try {
-            HttpURLConnection connection = getConnectionFromRoute(SBRoutes.GET_SEGMENTS, videoId, SegmentCategory.sponsorBlockAPIFetchCategories);
+            HttpURLConnection connection = chapters == null
+                    ? getConnectionFromRoute(SBRoutes.GET_SEGMENTS, videoId, SegmentCategory.sponsorBlockAPIFetchCategories)
+                    : getConnectionFromRoute(SBRoutes.GET_SEGMENTS_AND_CHAPTERS, videoId, SegmentCategory.sponsorBlockAPIFetchCategoriesWithChapters);
             final int responseCode = connection.getResponseCode();
 
             if (responseCode == HTTP_STATUS_CODE_SUCCESS) {
@@ -111,10 +122,17 @@ public class SBRequester {
                     final long start = (long) (segment.getDouble(0) * 1000);
                     final long end = (long) (segment.getDouble(1) * 1000);
 
+                    String categoryKey = obj.getString("category");
+                    if (categoryKey.equals(SponsorChapter.API_KEY)) {
+                        if (chapters != null) {
+                            chapters.add(new SponsorChapter(start, end, obj.getString("description")));
+                        }
+                        continue;
+                    }
+
                     String uuid = obj.getString("UUID");
                     final boolean locked = obj.getInt("locked") == 1;
                     final int votes = obj.getInt("votes");
-                    String categoryKey = obj.getString("category");
                     SegmentCategory category = SegmentCategory.byCategoryKey(categoryKey);
                     if (category == null) {
                         Logger.printException(() -> "Received unknown category: " + categoryKey); // should never happen
@@ -126,6 +144,11 @@ public class SBRequester {
                     StringBuilder builder = new StringBuilder("Downloaded segments:");
                     for (SponsorSegment segment : segments) {
                         builder.append('\n').append(segment);
+                    }
+                    if (chapters != null) {
+                        for (SponsorChapter chapter : chapters) {
+                            builder.append('\n').append(chapter);
+                        }
                     }
                     return builder.toString();
                 });
