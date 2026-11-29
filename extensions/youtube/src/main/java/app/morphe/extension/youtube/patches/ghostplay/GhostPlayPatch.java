@@ -549,10 +549,19 @@ public final class GhostPlayPatch {
         if (!isEnabled() || url == null || headers == null || headers.isEmpty()) {
             return headers;
         }
-        if (!Settings.GHOST_PLAY_ANONYMIZE_REQUESTS.get()) {
-            return headers;
-        }
         try {
+            // A search sent with the account is saved to its search history.
+            // Not a playback request, so it does not depend on the setting to anonymize them.
+            if (isSearchRequest(url)) {
+                if (!isSessionGhostActive()) {
+                    return headers;
+                }
+                Logger.printDebug(() -> "Search without the account in Ghost mode");
+                return stripAuthHeaders(headers);
+            }
+            if (!Settings.GHOST_PLAY_ANONYMIZE_REQUESTS.get()) {
+                return headers;
+            }
             return processRequestHeaders(
                     url,
                     headers,
@@ -654,6 +663,11 @@ public final class GhostPlayPatch {
                 || (pendingGhostActive && (videoId == null || videoId.isEmpty()));
 
         return shouldAnonymize ? stripAuthHeaders(headers) : headers;
+    }
+
+    static boolean isSearchRequest(String url) {
+        String path = extractPath(url);
+        return path != null && path.equals(INNERTUBE_PATH + "search");
     }
 
     private static boolean isAuthOrVisitorHeader(String key) {

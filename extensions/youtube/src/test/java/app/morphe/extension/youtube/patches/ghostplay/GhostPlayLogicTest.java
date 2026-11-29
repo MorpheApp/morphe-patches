@@ -173,6 +173,15 @@ public class GhostPlayLogicTest {
     }
 
     @Test
+    public void findsSearchRequestsOnly() {
+        assertTrue(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/search?key=abc"));
+        assertTrue(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/search"));
+        assertFalse(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/browse"));
+        assertFalse(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/music/get_search_suggestions"));
+        assertFalse(GhostPlayPatch.isSearchRequest("https://suggestqueries-clients6.youtube.com/complete/search?q=a"));
+    }
+
+    @Test
     public void matchesAndRemovesChannelEntriesPrecisely() {
         GhostChannelStore.ChannelEntry ch1 = new GhostChannelStore.ChannelEntry(
                 "UC1234567890123456789012",
