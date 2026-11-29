@@ -1066,11 +1066,13 @@ public final class FlyoutUtils {
                     allButtonsVideoId
             );
 
-            if (GhostPlayPatch.isPatchIncluded()) {
+            // Not in the menu of the video player, where it would only restart the video
+            // that is already in the watch history.
+            if (GhostPlayPatch.isPatchIncluded() && !flyoutVideoId.isEmpty()) {
                 nextButtonIndex = GhostPlayPatch.addFlyoutButton(
                         flyoutPanel,
                         nextButtonIndex,
-                        allButtonsVideoId
+                        flyoutVideoId
                 );
             }
 
