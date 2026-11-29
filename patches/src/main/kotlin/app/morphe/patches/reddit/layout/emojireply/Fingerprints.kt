@@ -8,7 +8,7 @@
 package app.morphe.patches.reddit.layout.emojireply
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -16,12 +16,12 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-internal const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/reddit/patches/CommentEmojiReplyPatch;"
-
 private const val CREATE_MARKDOWN_CONTINUATION =
     $$"Lcom/reddit/comment/data/repository/RedditCommentRepository$createMarkdown$1;"
 
+/**
+ * Pointer input handler of a comment.
+ */
 internal object CommentGestureInvokeFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/comments/elements/usercomment/composables/",
     name = "invoke",
@@ -32,6 +32,9 @@ internal object CommentGestureInvokeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Parameters are the double tap, haptic feedback, long press, press and tap handlers.
+ */
 internal object CommentGestureConstructorFingerprint : Fingerprint(
     classFingerprint = CommentGestureInvokeFingerprint,
     name = "<init>",
@@ -53,28 +56,31 @@ internal object OnClickCommentEventToStringFingerprint : Fingerprint(
     )
 )
 
-internal fun commentActionLambdaFingerprint(collapseEventType: String) = Fingerprint(
+/**
+ * Comment click and long press action, which sends a click event for the comment.
+ */
+internal object CommentActionLambdaFingerprint : Fingerprint(
     name = "invoke",
     returnType = "Ljava/lang/Object;",
     parameters = listOf(),
     filters = listOf(
-        newInstance(collapseEventType),
+        newInstance(type = { OnClickCommentEventToStringFingerprint.originalClassDef }),
+        // Comment id.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
             type = "Ljava/lang/String;"
         ),
         methodCall(
-            opcodes = listOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RANGE),
-            definingClass = collapseEventType,
+            definingClass = { OnClickCommentEventToStringFingerprint.originalClassDef.type },
             name = "<init>"
         ),
+        // Event sink.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this"
         ),
         methodCall(
-            opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE),
             name = "onEvent",
             returnType = "V"
         )
@@ -87,13 +93,13 @@ internal object CreateMarkdownFingerprint : Fingerprint(
     filters = listOf(
         newInstance(CREATE_MARKDOWN_CONTINUATION),
         methodCall(
-            opcodes = listOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RANGE),
             definingClass = CREATE_MARKDOWN_CONTINUATION,
             name = "<init>"
         ),
         fieldAccess(
             opcode = Opcode.SGET_OBJECT,
-            definingClass = "Lkotlin/coroutines/intrinsics/CoroutineSingletons;"
+            definingClass = "Lkotlin/coroutines/intrinsics/CoroutineSingletons;",
+            name = "COROUTINE_SUSPENDED"
         ),
         fieldAccess(
             opcode = Opcode.IPUT,
@@ -101,19 +107,16 @@ internal object CreateMarkdownFingerprint : Fingerprint(
             name = "label",
             type = "I"
         ),
+        // Value of the successful result.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Ljava/lang/Object;"
         ),
         checkCast(
             "Lcom/reddit/domain/model/Comment;",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(2)
         )
-    ),
-    custom = { method, _ ->
-        method.parameterTypes.firstOrNull()?.toString() ==
-            "Lcom/reddit/domain/model/comment/CreateCommentParentType;"
-    }
+    )
 )
 
 internal object RepositoryConstructorFingerprint : Fingerprint(
@@ -121,7 +124,6 @@ internal object RepositoryConstructorFingerprint : Fingerprint(
     name = "<init>",
     filters = listOf(
         methodCall(
-            opcodes = listOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RANGE),
             definingClass = "Ljava/lang/Object;",
             name = "<init>"
         )
@@ -149,32 +151,4 @@ internal object ReceiveCommentReplyEventConstructorFingerprint : Fingerprint(
         "Z",
         "Z"
     )
-)
-
-internal object StartReplyStubFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "startReply",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/Object;")
-)
-
-internal object IsSuspendedStubFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "isSuspended",
-    returnType = "Z",
-    parameters = listOf("Ljava/lang/Object;")
-)
-
-internal object GetCreatedCommentStubFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "getCreatedComment",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;")
-)
-
-internal object DispatchReplyEventStubFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "dispatchReplyEvent",
-    returnType = "V",
-    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/String;")
 )

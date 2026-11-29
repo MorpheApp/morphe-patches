@@ -11,11 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Application;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.Typeface;
@@ -23,11 +21,9 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
-import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.ActionMode;
 import android.view.Gravity;
-import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.KeyboardShortcutGroup;
 import android.view.Menu;
@@ -48,16 +44,26 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.ColorUtils;
+
+import com.reddit.domain.model.Comment;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.SharedPrefCategory;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SheetBottomDialog;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function0;
@@ -69,31 +75,48 @@ import kotlin.jvm.functions.Function0;
 public final class CommentEmojiReplyPatch {
 
     /**
-     * Comment long-press action lambda. Interface and methods are added during patching.
+     * Comment long press action. Added during patching.
      */
     public interface CommentAction {
-        @Nullable
         String patch_getCommentId();
 
-        @Nullable
-        Object patch_getEventSink();
+        /**
+         * Adds a posted reply to the comment thread, the same way Reddit does after
+         * a reply is posted with the composer.
+         */
+        void patch_addReplyToThread(Comment reply);
     }
 
     /**
-     * Continuation passed to Reddit's createMarkdown coroutine.
-     * The obfuscated Kotlin Continuation interface is added during patching.
+     * Comment repository. Added during patching.
+     */
+    public interface CommentRepository {
+        /**
+         * @param completion Gets the result if posting suspends.
+         * @return The result, or null if posting suspended and the result goes to the completion.
+         */
+        @Nullable
+        Object patch_createReply(String parentId, String markdown, ReplyCompletion completion);
+    }
+
+    /**
+     * Successful result of a repository call. Added during patching.
+     */
+    public interface SuccessResult {
+        @Nullable
+        Object patch_getValue();
+    }
+
+    /**
+     * Completion of the coroutine that posts a reply.
+     * The renamed Kotlin Continuation interface of the app is added during patching.
      */
     public static final class ReplyCompletion {
-        private final Context appContext;
-        private final String parentCommentId;
-        private final Object eventSink;
+        private final CommentAction action;
         private final String emoji;
-        private boolean handled;
 
-        ReplyCompletion(Context appContext, String parentCommentId, Object eventSink, String emoji) {
-            this.appContext = appContext;
-            this.parentCommentId = parentCommentId;
-            this.eventSink = eventSink;
+        private ReplyCompletion(CommentAction action, String emoji) {
+            this.action = action;
             this.emoji = emoji;
         }
 
@@ -102,78 +125,68 @@ public final class CommentEmojiReplyPatch {
         }
 
         public void resumeWith(@Nullable Object result) {
-            try {
-                if (!markHandled()) {
-                    return;
-                }
-                postResultToMain(appContext, parentCommentId, eventSink, emoji, result);
-            } catch (Exception ex) {
-                Logger.printException(() -> "resumeWith failure", ex);
-            }
-        }
-
-        synchronized boolean markHandled() {
-            if (handled) {
-                return false;
-            }
-            handled = true;
-            return true;
+            Utils.runOnMainThread(() -> onReplyResult(action, emoji, result));
         }
     }
 
-    private static final String PREFS_NAME = "morphe_comment_emoji_reply";
-    private static final String COUNT_PREFIX = "count_";
-    private static final String TS_PREFIX = "ts_";
-
     private static final String[] DEFAULT_EMOJIS = {
-        "👍", "❤️", "😂", "😮", "😢", "🙏"
+            "👍", "❤️", "😂", "😮", "😢", "🙏"
     };
 
     private static final String[] PICKER_EMOJIS = {
-        "👍", "👎", "❤️", "😂", "😮", "😢",
-        "🙏", "🔥", "💯", "👏", "🎉", "🤩",
-        "😍", "🥰", "🤔", "🤷", "🙄", "😭",
-        "😡", "🤯", "😱", "🥳", "😎", "💀",
-        "🤡", "👀", "🫡", "🤝", "🙌", "💪",
-        "🫶", "💔", "💖", "✨", "⭐", "⚡",
-        "🚀", "🏆", "🎯", "💡", "✅", "❌",
-        "😅", "🤣", "😊", "🥲", "😌", "😏",
-        "😬", "🫠", "🤨", "😴", "🤢", "🤮",
-        "☕", "🍻", "🍿", "🐶", "🐱", "🌈"
+            "👍", "👎", "❤️", "😂", "😮", "😢",
+            "🙏", "🔥", "💯", "👏", "🎉", "🤩",
+            "😍", "🥰", "🤔", "🤷", "🙄", "😭",
+            "😡", "🤯", "😱", "🥳", "😎", "💀",
+            "🤡", "👀", "🫡", "🤝", "🙌", "💪",
+            "🫶", "💔", "💖", "✨", "⭐", "⚡",
+            "🚀", "🏆", "🎯", "💡", "✅", "❌",
+            "😅", "🤣", "😊", "🥲", "😌", "😏",
+            "😬", "🫠", "🤨", "😴", "🤢", "🤮",
+            "☕", "🍻", "🍿", "🐶", "🐱", "🌈"
     };
 
-    private static final int GRID_COLUMNS = 6;
-    private static final long POPUP_ANIMATION_DURATION_MS = 150L;
-    private static final float POPUP_INITIAL_SCALE = 0.82f;
-    private static final int DARK_SURFACE_COLOR = 0xFF222426;
-    private static final int LIGHT_SURFACE_COLOR = 0xFFFFFFFF;
-    private static final int DARK_TEXT_COLOR = 0xFFE8EAED;
-    private static final int LIGHT_TEXT_COLOR = 0xFF1A1A1A;
-    private static final int DARK_BORDER_COLOR = 0x26FFFFFF;
-    private static final int LIGHT_BORDER_COLOR = 0x18000000;
-    private static final int OLED_LIFT_THRESHOLD = 24;
+    /**
+     * Read once, because the setting requires a restart.
+     */
+    private static final boolean ENABLED = isPatchIncluded() && Settings.COMMENT_EMOJI_REPLY.get();
+
+    private static final int BAR_EMOJI_COUNT = DEFAULT_EMOJIS.length;
+    private static final int PICKER_COLUMNS = 6;
+    private static final float EMOJI_TEXT_SIZE_SP = 26;
+    private static final float MORE_BUTTON_TEXT_SIZE_SP = 22;
+    private static final int EMOJI_SIZE = Dim.dp(44);
+    private static final int MORE_BUTTON_SIZE = Dim.dp36;
+    private static final int BAR_SHADOW_PADDING = Dim.dp12;
+    private static final int BAR_SCREEN_MARGIN = Dim.dp10;
+    /**
+     * Distance of the bar center above the touch point, so the finger does not cover it.
+     */
+    private static final int BAR_OFFSET_ABOVE_TOUCH = Dim.dp(64);
+    /**
+     * Distance of the bar top below the touch point, if there is no room above it.
+     */
+    private static final int BAR_OFFSET_BELOW_TOUCH = Dim.dp(36);
+    private static final long BAR_ANIMATION_DURATION_MS = 150;
+    private static final float BAR_INITIAL_SCALE = 0.82f;
+    private static final int PICKER_ANIMATION_DURATION_MS = 200;
     private static final int RIPPLE_ALPHA = 38;
-    private static final int PLUS_FILL_ALPHA = 22;
-    private static final int HANDLE_ALPHA = 64;
+    private static final int BORDER_ALPHA = 30;
+    private static final int MORE_BUTTON_FILL_ALPHA = 22;
 
-    private static boolean lifecycleRegistered;
-    @Nullable
-    private static WeakReference<Activity> currentActivityRef;
-    @Nullable
-    private static WeakReference<Object> commentRepositoryRef;
-    @Nullable
-    private static WeakReference<PopupWindow> activePopupRef;
-    @Nullable
-    private static WeakReference<Dialog> activeDialogRef;
-    @Nullable
-    private static List<String> cachedTopEmojis;
+    private static WeakReference<Activity> resumedActivityRef = new WeakReference<>(null);
+    private static WeakReference<CommentRepository> commentRepositoryRef = new WeakReference<>(null);
 
-    private static float lastTouchRawX;
-    private static float lastTouchRawY;
+    @Nullable
+    private static PopupWindow emojiBar;
+    @Nullable
+    private static SheetBottomDialog.SlideDialog emojiPicker;
+
+    /**
+     * Screen position of the last touch down.
+     */
+    private static float lastTouchX, lastTouchY;
     private static boolean hasTouchPoint;
-
-    private CommentEmojiReplyPatch() {
-    }
 
     /**
      * @return If this patch was included during patching.
@@ -186,196 +199,376 @@ public final class CommentEmojiReplyPatch {
     /**
      * Injection point.
      */
-    public static void setCommentRepository(@Nullable Object repository) {
-        if (repository != null) {
+    public static void initialize(Application application) {
+        if (!ENABLED) {
+            return;
+        }
+
+        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityResumed(@NonNull Activity activity) {
+                try {
+                    resumedActivityRef = new WeakReference<>(activity);
+                    trackTouches(activity.getWindow());
+                } catch (Exception ex) {
+                    Logger.printException(() -> "onActivityResumed failure", ex);
+                }
+            }
+
+            @Override
+            public void onActivityPaused(@NonNull Activity activity) {
+                try {
+                    resumedActivityRef = new WeakReference<>(null);
+                    dismissEmojiViews();
+                } catch (Exception ex) {
+                    Logger.printException(() -> "onActivityPaused failure", ex);
+                }
+            }
+
+            @Override
+            public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
+
+            @Override
+            public void onActivityStarted(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivityStopped(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
+
+            @Override
+            public void onActivityDestroyed(@NonNull Activity activity) {}
+        });
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void setCommentRepository(CommentRepository repository) {
+        if (ENABLED) {
             commentRepositoryRef = new WeakReference<>(repository);
         }
     }
 
     /**
      * Injection point.
+     *
+     * @param longPress Long press handler of a comment.
      */
-    public static void onActivityResumed(@Nullable Activity activity) {
-        try {
-            if (activity == null || !Settings.COMMENT_EMOJI_REPLY.get()) {
-                return;
-            }
-            currentActivityRef = new WeakReference<>(activity);
-            wrapWindowCallback(activity);
-            registerLifecycleCallbacks(activity.getApplication());
-        } catch (Exception ex) {
-            Logger.printException(() -> "onActivityResumed failure", ex);
+    public static Function0<?> wrapLongPress(Function0<?> longPress) {
+        if (ENABLED && longPress instanceof CommentAction action) {
+            return new ShowEmojiBarAction(action);
         }
+        return longPress;
     }
 
     /**
-     * Injection point.
+     * Shows the emoji bar instead of the original long press action.
+     * A named class, because the extension shrinker can drop the method of a lambda that the app calls.
      */
-    @Nullable
-    public static Function0<?> wrapLongPress(@Nullable Function0<?> original) {
-        try {
-            if (original == null || !Settings.COMMENT_EMOJI_REPLY.get()) {
-                return original;
-            }
-            if (!(original instanceof CommentAction action)) {
-                return original;
-            }
-            String commentId = action.patch_getCommentId();
-            Object eventSink = action.patch_getEventSink();
-            if (commentId == null || commentId.isEmpty() || eventSink == null) {
-                return original;
-            }
-            return new LongPressWrapper(original, commentId, eventSink);
-        } catch (Exception ex) {
-            Logger.printException(() -> "wrapLongPress failure", ex);
-            return original;
-        }
-    }
+    private static final class ShowEmojiBarAction implements Function0<Object> {
+        private final CommentAction action;
 
-    /**
-     * Starts creating a comment reply via Reddit's repository.
-     */
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    public static Object startReply(Object repository, String parentId, String markdown, Object completion) {
-        return null; // Modified during patching.
-    }
-
-    /**
-     * @return If the coroutine return value is COROUTINE_SUSPENDED.
-     */
-    @SuppressWarnings("SameReturnValue")
-    public static boolean isSuspended(@Nullable Object value) {
-        return false; // Modified during patching.
-    }
-
-    /**
-     * @return The created Comment from a successful repository result, or null.
-     */
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    public static Object getCreatedComment(@Nullable Object result) {
-        return null; // Modified during patching.
-    }
-
-    /**
-     * Dispatches OnReceiveCommentReplyEvent into the comment event sink.
-     */
-    @SuppressWarnings("EmptyMethod")
-    public static void dispatchReplyEvent(Object sink, Object comment, String parentId) {
-        // Modified during patching.
-    }
-
-    private static final class LongPressWrapper implements Function0<Object> {
-        private final Function0<?> original;
-        private final String commentId;
-        private final Object eventSink;
-
-        LongPressWrapper(Function0<?> original, String commentId, Object eventSink) {
-            this.original = original;
-            this.commentId = commentId;
-            this.eventSink = eventSink;
+        private ShowEmojiBarAction(CommentAction action) {
+            this.action = action;
         }
 
         @Override
+        @Nullable
         public Object invoke() {
-            try {
-                if (Settings.COMMENT_EMOJI_REPLY.get()) {
-                    showEmojiBarOnMain(commentId, eventSink);
-                    return null;
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "LongPressWrapper invoke failure", ex);
-            }
-            return original.invoke();
+            showEmojiBar(action);
+            return null;
         }
     }
 
-    private static void registerLifecycleCallbacks(@Nullable Application app) {
-        if (app == null || lifecycleRegistered) {
-            return;
+    /**
+     * Wraps the window callback to know where the user touches,
+     * because the long press handler does not get the position on the screen.
+     */
+    private static void trackTouches(Window window) {
+        Window.Callback callback = window.getCallback();
+        if (callback != null && !(callback instanceof TouchTrackingCallback)) {
+            window.setCallback(new TouchTrackingCallback(callback));
         }
-        lifecycleRegistered = true;
-        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override
-            public void onActivityCreated(@NonNull Activity a, @Nullable Bundle savedInstanceState) {
+    }
+
+    private static void dismissEmojiViews() {
+        if (emojiBar != null) {
+            emojiBar.dismiss();
+        }
+        if (emojiPicker != null) {
+            emojiPicker.dismiss();
+        }
+    }
+
+    private static void showEmojiBar(CommentAction action) {
+        try {
+            Activity activity = resumedActivityRef.get();
+            if (activity == null) {
+                return;
             }
 
-            @Override
-            public void onActivityStarted(@NonNull Activity a) {
-            }
+            dismissEmojiViews();
 
-            @Override
-            public void onActivityResumed(@NonNull Activity a) {
-                try {
-                    if (!Settings.COMMENT_EMOJI_REPLY.get()) {
-                        return;
-                    }
-                    currentActivityRef = new WeakReference<>(a);
-                    wrapWindowCallback(a);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "lifecycle onActivityResumed failure", ex);
+            // Sets the dialog colors of the current Reddit theme.
+            RedditSettingsStyle.loadThemeColors(activity);
+            final int textColor = ThemeUtils.getDialogTextColor();
+            final int rippleColor = ColorUtils.setAlphaComponent(textColor, RIPPLE_ALPHA);
+
+            LinearLayout bar = new LinearLayout(activity);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            bar.setPadding(Dim.dp8, Dim.dp4, Dim.dp8, Dim.dp4);
+            GradientDrawable barBackground = new GradientDrawable();
+            barBackground.setCornerRadius(Dim.dp24);
+            barBackground.setColor(ThemeUtils.getDialogBackgroundColor());
+            barBackground.setStroke(Dim.dp1, ColorUtils.setAlphaComponent(textColor, BORDER_ALPHA));
+            bar.setBackground(barBackground);
+            bar.setElevation(Dim.dp8);
+
+            for (String emoji : EmojiUsage.getMostUsed()) {
+                bar.addView(createEmojiView(activity, emoji, rippleColor, action),
+                        new LinearLayout.LayoutParams(EMOJI_SIZE, EMOJI_SIZE));
+            }
+            bar.addView(createMoreButton(activity, textColor, rippleColor, action));
+
+            // Leaves room for the shadow of the bar.
+            FrameLayout content = new FrameLayout(activity);
+            content.setClipToPadding(false);
+            content.setClipChildren(false);
+            content.setPadding(BAR_SHADOW_PADDING, BAR_SHADOW_PADDING, BAR_SHADOW_PADDING, BAR_SHADOW_PADDING);
+            content.addView(bar);
+            final int unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+            content.measure(unspecified, unspecified);
+            final int barWidth = content.getMeasuredWidth() - 2 * BAR_SHADOW_PADDING;
+            final int barHeight = content.getMeasuredHeight() - 2 * BAR_SHADOW_PADDING;
+
+            View decorView = activity.getWindow().getDecorView();
+            Rect visibleFrame = new Rect();
+            decorView.getWindowVisibleDisplayFrame(visibleFrame);
+            final float touchX = hasTouchPoint ? lastTouchX : visibleFrame.centerX();
+            final float touchY = hasTouchPoint ? lastTouchY : visibleFrame.centerY();
+
+            // Centered above the finger, or below it if there is no room above.
+            int barX = Math.round(touchX - barWidth / 2f);
+            int barY = Math.round(touchY - BAR_OFFSET_ABOVE_TOUCH - barHeight / 2f);
+            final int minX = visibleFrame.left + BAR_SCREEN_MARGIN;
+            final int minY = visibleFrame.top + BAR_SCREEN_MARGIN;
+            if (barY < minY) {
+                barY = Math.round(touchY + BAR_OFFSET_BELOW_TOUCH);
+            }
+            barX = Utils.clamp(barX, minX, Math.max(minX, visibleFrame.right - BAR_SCREEN_MARGIN - barWidth));
+            barY = Utils.clamp(barY, minY, Math.max(minY, visibleFrame.bottom - BAR_SCREEN_MARGIN - barHeight));
+
+            PopupWindow popup = new PopupWindow(content,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
+            popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            popup.setOutsideTouchable(true);
+            popup.setElevation(0);
+            popup.setOnDismissListener(() -> {
+                if (emojiBar == popup) {
+                    emojiBar = null;
                 }
-            }
+            });
+            popup.showAtLocation(decorView, Gravity.NO_GRAVITY,
+                    barX - BAR_SHADOW_PADDING, barY - BAR_SHADOW_PADDING);
+            emojiBar = popup;
 
-            @Override
-            public void onActivityPaused(@NonNull Activity a) {
-                try {
-                    WeakReference<Activity> ref = currentActivityRef;
-                    if (ref != null && ref.get() == a) {
-                        currentActivityRef = null;
-                        dismissActivePopups();
-                    }
-                } catch (Exception ex) {
-                    Logger.printException(() -> "lifecycle onActivityPaused failure", ex);
-                }
-            }
+            bar.setAlpha(0);
+            bar.setScaleX(BAR_INITIAL_SCALE);
+            bar.setScaleY(BAR_INITIAL_SCALE);
+            bar.animate()
+                    .alpha(1)
+                    .scaleX(1)
+                    .scaleY(1)
+                    .setDuration(BAR_ANIMATION_DURATION_MS)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        } catch (Exception ex) {
+            Logger.printException(() -> "showEmojiBar failure", ex);
+        }
+    }
 
-            @Override
-            public void onActivityStopped(@NonNull Activity a) {
-            }
-
-            @Override
-            public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle outState) {
-            }
-
-            @Override
-            public void onActivityDestroyed(@NonNull Activity a) {
+    private static TextView createEmojiView(Context context, String emoji, int rippleColor, CommentAction action) {
+        TextView view = new TextView(context);
+        view.setGravity(Gravity.CENTER);
+        view.setIncludeFontPadding(false);
+        view.setText(emoji);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, EMOJI_TEXT_SIZE_SP);
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(rippleColor), null,
+                createCircle(Color.WHITE)));
+        view.setOnClickListener(v -> {
+            try {
+                dismissEmojiViews();
+                postReply(action, emoji);
+            } catch (Exception ex) {
+                Logger.printException(() -> "Emoji click failure", ex);
             }
         });
+        return view;
     }
 
-    private static void wrapWindowCallback(Activity activity) {
-        Window window = activity.getWindow();
-        if (window == null) {
-            return;
+    private static TextView createMoreButton(Activity activity, int textColor, int rippleColor, CommentAction action) {
+        TextView view = new TextView(activity);
+        view.setGravity(Gravity.CENTER);
+        view.setIncludeFontPadding(false);
+        view.setText("+");
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, MORE_BUTTON_TEXT_SIZE_SP);
+        view.setTypeface(Typeface.DEFAULT_BOLD);
+        view.setTextColor(textColor);
+        view.setContentDescription(str("morphe_comment_emoji_reply_more"));
+        GradientDrawable circle = createCircle(ColorUtils.setAlphaComponent(textColor, MORE_BUTTON_FILL_ALPHA));
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(rippleColor), circle, circle));
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(MORE_BUTTON_SIZE, MORE_BUTTON_SIZE);
+        params.setMargins(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
+        view.setLayoutParams(params);
+
+        view.setOnClickListener(v -> {
+            try {
+                dismissEmojiViews();
+                showEmojiPicker(activity, rippleColor, action);
+            } catch (Exception ex) {
+                Logger.printException(() -> "More emojis click failure", ex);
+            }
+        });
+        return view;
+    }
+
+    private static GradientDrawable createCircle(int color) {
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(color);
+        return circle;
+    }
+
+    private static void showEmojiPicker(Activity activity, int rippleColor, CommentAction action) {
+        SheetBottomDialog.DraggableLinearLayout layout = SheetBottomDialog.createMainLayout(activity, null);
+        layout.addView(SheetBottomDialog.createTitle(activity,
+                str("morphe_comment_emoji_reply_more"), ThemeUtils.getDialogTextColor()));
+
+        LinearLayout grid = new LinearLayout(activity);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setPadding(Dim.dp8, 0, Dim.dp8, Dim.dp8);
+        LinearLayout row = null;
+        for (int i = 0; i < PICKER_EMOJIS.length; i++) {
+            if (i % PICKER_COLUMNS == 0) {
+                row = new LinearLayout(activity);
+                grid.addView(row);
+            }
+            row.addView(createEmojiView(activity, PICKER_EMOJIS[i], rippleColor, action),
+                    new LinearLayout.LayoutParams(0, Dim.dp48, 1));
         }
-        Window.Callback existing = window.getCallback();
-        if (existing == null || existing instanceof TouchTrackingCallback) {
-            return;
+
+        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(activity);
+        scrollView.addView(grid);
+        layout.addView(scrollView);
+
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
+                activity, layout, PICKER_ANIMATION_DURATION_MS);
+        dialog.setOnDismissListener(d -> {
+            if (emojiPicker == dialog) {
+                emojiPicker = null;
+            }
+        });
+        dialog.show();
+        emojiPicker = dialog;
+    }
+
+    private static void postReply(CommentAction action, String emoji) {
+        try {
+            EmojiUsage.recordUse(emoji);
+
+            CommentRepository repository = commentRepositoryRef.get();
+            if (repository == null) {
+                Logger.printException(() -> "Comment repository is not available");
+                Utils.showToastShort(str("morphe_comment_emoji_reply_failed"));
+                return;
+            }
+
+            Object result = repository.patch_createReply(action.patch_getCommentId(), emoji,
+                    new ReplyCompletion(action, emoji));
+            if (result != null) {
+                onReplyResult(action, emoji, result);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "postReply failure", ex);
+            Utils.showToastShort(str("morphe_comment_emoji_reply_failed"));
         }
-        window.setCallback(new TouchTrackingCallback(existing));
+    }
+
+    private static void onReplyResult(CommentAction action, String emoji, @Nullable Object result) {
+        if (result instanceof SuccessResult success && success.patch_getValue() instanceof Comment reply) {
+            action.patch_addReplyToThread(reply);
+            Utils.showToastShort(str("morphe_comment_emoji_reply_sent", emoji));
+        } else {
+            Logger.printInfo(() -> "Could not post the reply: " + result);
+            Utils.showToastShort(str("morphe_comment_emoji_reply_failed"));
+        }
+    }
+
+    /**
+     * How often each emoji was picked, kept on the device so the bar shows the ones used most.
+     */
+    private static final class EmojiUsage {
+        private static final String COUNT_PREFIX = "count_";
+        private static final String LAST_USE_PREFIX = "ts_";
+
+        private static final SharedPreferences prefs =
+                new SharedPrefCategory("morphe_comment_emoji_reply").preferences;
+
+        @Nullable
+        private static List<String> mostUsed;
+
+        static List<String> getMostUsed() {
+            if (mostUsed == null) {
+                List<String> used = new ArrayList<>();
+                for (String key : prefs.getAll().keySet()) {
+                    if (key.startsWith(COUNT_PREFIX)) {
+                        used.add(key.substring(COUNT_PREFIX.length()));
+                    }
+                }
+                used.sort(Comparator.comparingInt(EmojiUsage::getCount)
+                        .thenComparingLong(EmojiUsage::getLastUse)
+                        .reversed());
+
+                Set<String> emojis = new LinkedHashSet<>(used);
+                Collections.addAll(emojis, DEFAULT_EMOJIS);
+                mostUsed = new ArrayList<>(emojis).subList(0, BAR_EMOJI_COUNT);
+            }
+            return mostUsed;
+        }
+
+        static void recordUse(String emoji) {
+            prefs.edit()
+                    .putInt(COUNT_PREFIX + emoji, getCount(emoji) + 1)
+                    .putLong(LAST_USE_PREFIX + emoji, System.currentTimeMillis())
+                    .apply();
+            mostUsed = null;
+        }
+
+        private static int getCount(String emoji) {
+            return prefs.getInt(COUNT_PREFIX + emoji, 0);
+        }
+
+        private static long getLastUse(String emoji) {
+            return prefs.getLong(LAST_USE_PREFIX + emoji, 0);
+        }
     }
 
     private static final class TouchTrackingCallback implements Window.Callback {
         private final Window.Callback delegate;
 
-        TouchTrackingCallback(Window.Callback delegate) {
+        private TouchTrackingCallback(Window.Callback delegate) {
             this.delegate = delegate;
         }
 
         @Override
         public boolean dispatchTouchEvent(MotionEvent event) {
-            try {
-                if (event != null
-                        && event.getActionMasked() == MotionEvent.ACTION_DOWN
-                        && Settings.COMMENT_EMOJI_REPLY.get()) {
-                    lastTouchRawX = event.getRawX();
-                    lastTouchRawY = event.getRawY();
-                    hasTouchPoint = true;
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "dispatchTouchEvent failure", ex);
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                lastTouchX = event.getRawX();
+                lastTouchY = event.getRawY();
+                hasTouchPoint = true;
             }
             return delegate.dispatchTouchEvent(event);
         }
@@ -494,10 +687,7 @@ public final class CommentEmojiReplyPatch {
         }
 
         @Override
-        public void onProvideKeyboardShortcuts(
-                List<KeyboardShortcutGroup> data,
-                @Nullable Menu menu,
-                int deviceId) {
+        public void onProvideKeyboardShortcuts(List<KeyboardShortcutGroup> data, @Nullable Menu menu, int deviceId) {
             delegate.onProvideKeyboardShortcuts(data, menu, deviceId);
         }
 
@@ -505,595 +695,5 @@ public final class CommentEmojiReplyPatch {
         public void onPointerCaptureChanged(boolean hasCapture) {
             delegate.onPointerCaptureChanged(hasCapture);
         }
-    }
-
-    @Nullable
-    private static Activity getCurrentActivity() {
-        WeakReference<Activity> ref = currentActivityRef;
-        if (ref == null) {
-            return null;
-        }
-        Activity activity = ref.get();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return null;
-        }
-        return activity;
-    }
-
-    private static void dismissActivePopups() {
-        WeakReference<PopupWindow> popupRef = activePopupRef;
-        activePopupRef = null;
-        if (popupRef != null) {
-            PopupWindow popup = popupRef.get();
-            if (popup != null && popup.isShowing()) {
-                try {
-                    popup.dismiss();
-                } catch (Exception ex) {
-                    Logger.printException(() -> "popup dismiss failure", ex);
-                }
-            }
-        }
-        WeakReference<Dialog> dialogRef = activeDialogRef;
-        activeDialogRef = null;
-        if (dialogRef != null) {
-            Dialog dialog = dialogRef.get();
-            if (dialog != null && dialog.isShowing()) {
-                try {
-                    dialog.dismiss();
-                } catch (Exception ex) {
-                    Logger.printException(() -> "dialog dismiss failure", ex);
-                }
-            }
-        }
-    }
-
-    private static void showEmojiBarOnMain(String commentId, Object eventSink) {
-        Utils.runOnMainThreadNowOrLater(() -> showEmojiBar(commentId, eventSink));
-    }
-
-    private static void showEmojiBar(String commentId, Object eventSink) {
-        try {
-            Activity activity = getCurrentActivity();
-            if (activity == null) {
-                return;
-            }
-            Window window = activity.getWindow();
-            View decorView = window != null ? window.getDecorView() : null;
-            if (decorView == null || decorView.getWindowToken() == null) {
-                return;
-            }
-
-            dismissActivePopups();
-
-            int[] colors = resolveSurfaceColors(activity);
-            final int surfaceColor = colors[0];
-            final int textColor = colors[1];
-            final int borderColor = colors[2];
-
-            final int shadowPad = dp(activity, 12);
-            FrameLayout wrapper = new FrameLayout(activity);
-            wrapper.setClipToPadding(false);
-            wrapper.setClipChildren(false);
-            wrapper.setPadding(shadowPad, shadowPad, shadowPad, shadowPad);
-
-            LinearLayout pill = new LinearLayout(activity);
-            pill.setOrientation(LinearLayout.HORIZONTAL);
-            pill.setGravity(Gravity.CENTER_VERTICAL);
-            final int hPad = dp(activity, 8);
-            final int vPad = dp(activity, 4);
-            pill.setPadding(hPad, vPad, hPad, vPad);
-
-            GradientDrawable pillBg = new GradientDrawable();
-            pillBg.setShape(GradientDrawable.RECTANGLE);
-            pillBg.setCornerRadius(dp(activity, 24));
-            pillBg.setColor(surfaceColor);
-            pillBg.setStroke(dp(activity, 1), borderColor);
-            pill.setBackground(pillBg);
-            pill.setElevation(dp(activity, 8));
-
-            PopupWindow popup = new PopupWindow(
-                    wrapper,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    true
-            );
-            popup.setOutsideTouchable(true);
-            popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            popup.setElevation(0f);
-
-            final int targetSize = dp(activity, 44);
-            final int rippleColor = Color.argb(
-                    RIPPLE_ALPHA, Color.red(textColor), Color.green(textColor), Color.blue(textColor));
-
-            List<String> topEmojis = getTopEmojis(activity);
-            for (String emoji : topEmojis) {
-                TextView emojiView = new TextView(activity);
-                emojiView.setLayoutParams(new LinearLayout.LayoutParams(targetSize, targetSize));
-                emojiView.setGravity(Gravity.CENTER);
-                emojiView.setIncludeFontPadding(false);
-                emojiView.setText(emoji);
-                emojiView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f);
-                emojiView.setBackground(createCircleRipple(0, rippleColor));
-                emojiView.setOnClickListener(v -> {
-                    try {
-                        dismissActivePopups();
-                        onEmojiPicked(activity, commentId, eventSink, emoji);
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "emoji click failure", ex);
-                    }
-                });
-                pill.addView(emojiView);
-            }
-
-            TextView plusView = createPlusButton(activity, textColor, rippleColor, commentId, eventSink);
-            pill.addView(plusView);
-
-            wrapper.addView(pill, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            ));
-
-            wrapper.measure(
-                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-            );
-            final int pillW = wrapper.getMeasuredWidth() - 2 * shadowPad;
-            final int pillH = wrapper.getMeasuredHeight() - 2 * shadowPad;
-
-            Rect visibleFrame = new Rect();
-            decorView.getWindowVisibleDisplayFrame(visibleFrame);
-            if (visibleFrame.width() <= 0 || visibleFrame.height() <= 0) {
-                DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-                visibleFrame.set(0, 0, dm.widthPixels, dm.heightPixels);
-            }
-
-            final float touchX = hasTouchPoint ? lastTouchRawX : visibleFrame.centerX();
-            final float touchY = hasTouchPoint ? lastTouchRawY : visibleFrame.centerY();
-
-            final int screenMargin = dp(activity, 10);
-            final int minPillX = visibleFrame.left + screenMargin;
-            final int maxPillX = Math.max(minPillX, visibleFrame.right - screenMargin - pillW);
-            int pillX = Math.round(touchX - pillW / 2f);
-            pillX = Math.max(minPillX, Math.min(maxPillX, pillX));
-
-            final int minPillY = visibleFrame.top + screenMargin;
-            final int maxPillY = Math.max(minPillY, visibleFrame.bottom - screenMargin - pillH);
-            final int offsetAbove = dp(activity, 64);
-            int pillY = Math.round(touchY - offsetAbove - pillH / 2f);
-            if (pillY < minPillY) {
-                pillY = Math.round(touchY + dp(activity, 36));
-            }
-            pillY = Math.max(minPillY, Math.min(maxPillY, pillY));
-
-            activePopupRef = new WeakReference<>(popup);
-            popup.setOnDismissListener(() -> {
-                try {
-                    WeakReference<PopupWindow> ref = activePopupRef;
-                    if (ref != null && ref.get() == popup) {
-                        activePopupRef = null;
-                        hasTouchPoint = false;
-                    }
-                } catch (Exception ex) {
-                    Logger.printException(() -> "popup onDismiss failure", ex);
-                }
-            });
-
-            decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-            popup.showAtLocation(decorView, Gravity.NO_GRAVITY, pillX - shadowPad, pillY - shadowPad);
-
-            pill.setAlpha(0f);
-            pill.setScaleX(POPUP_INITIAL_SCALE);
-            pill.setScaleY(POPUP_INITIAL_SCALE);
-            pill.animate()
-                    .alpha(1f)
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setDuration(POPUP_ANIMATION_DURATION_MS)
-                    .setInterpolator(new DecelerateInterpolator())
-                    .start();
-        } catch (Exception ex) {
-            Logger.printException(() -> "showEmojiBar failure", ex);
-        }
-    }
-
-    private static TextView createPlusButton(
-            Activity activity,
-            int textColor,
-            int rippleColor,
-            String commentId,
-            Object eventSink) {
-        final int plusCircleFill = Color.argb(
-                PLUS_FILL_ALPHA, Color.red(textColor), Color.green(textColor), Color.blue(textColor));
-        TextView plusView = new TextView(activity);
-        plusView.setGravity(Gravity.CENTER);
-        plusView.setIncludeFontPadding(false);
-        plusView.setText("+");
-        plusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f);
-        plusView.setTypeface(Typeface.DEFAULT_BOLD);
-        plusView.setTextColor(textColor);
-        String moreDesc = str("morphe_comment_emoji_reply_more");
-        if (!moreDesc.isEmpty()) {
-            plusView.setContentDescription(moreDesc);
-        }
-
-        final int circleInset = dp(activity, 4);
-        GradientDrawable plusCircle = new GradientDrawable();
-        plusCircle.setShape(GradientDrawable.OVAL);
-        plusCircle.setColor(plusCircleFill);
-        plusView.setBackground(new RippleDrawable(ColorStateList.valueOf(rippleColor), plusCircle, plusCircle));
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                dp(activity, 36),
-                dp(activity, 36)
-        );
-        params.setMargins(circleInset, circleInset, circleInset, circleInset);
-        plusView.setLayoutParams(params);
-        plusView.setOnClickListener(v -> {
-            try {
-                dismissActivePopups();
-                showEmojiPickerDialog(activity, commentId, eventSink);
-            } catch (Exception ex) {
-                Logger.printException(() -> "plus button click failure", ex);
-            }
-        });
-        return plusView;
-    }
-
-    private static void showEmojiPickerDialog(Activity activity, String commentId, Object eventSink) {
-        try {
-            if (activity.isFinishing() || activity.isDestroyed()) {
-                return;
-            }
-            int[] colors = resolveSurfaceColors(activity);
-            final int surfaceColor = colors[0];
-            final int textColor = colors[1];
-            final int borderColor = colors[2];
-
-            Dialog dialog = new Dialog(activity);
-            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-
-            LinearLayout container = new LinearLayout(activity);
-            container.setOrientation(LinearLayout.VERTICAL);
-            container.setPadding(dp(activity, 12), dp(activity, 10), dp(activity, 12), dp(activity, 16));
-
-            GradientDrawable sheetBg = new GradientDrawable();
-            sheetBg.setShape(GradientDrawable.RECTANGLE);
-            final float r = dp(activity, 20);
-            sheetBg.setCornerRadii(new float[]{r, r, r, r, 0f, 0f, 0f, 0f});
-            sheetBg.setColor(surfaceColor);
-            sheetBg.setStroke(dp(activity, 1), borderColor);
-            container.setBackground(sheetBg);
-
-            View handle = new View(activity);
-            LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(dp(activity, 36), dp(activity, 4));
-            handleParams.gravity = Gravity.CENTER_HORIZONTAL;
-            handleParams.bottomMargin = dp(activity, 10);
-            handle.setLayoutParams(handleParams);
-            GradientDrawable handleBg = new GradientDrawable();
-            handleBg.setShape(GradientDrawable.RECTANGLE);
-            handleBg.setCornerRadius(dp(activity, 2));
-            handleBg.setColor(Color.argb(
-                    HANDLE_ALPHA, Color.red(textColor), Color.green(textColor), Color.blue(textColor)));
-            handle.setBackground(handleBg);
-            container.addView(handle);
-
-            String title = str("morphe_comment_emoji_reply_more");
-            if (!title.isEmpty()) {
-                TextView titleView = new TextView(activity);
-                LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                );
-                titleParams.setMargins(dp(activity, 6), 0, dp(activity, 6), dp(activity, 8));
-                titleView.setLayoutParams(titleParams);
-                titleView.setText(title);
-                titleView.setTextColor(textColor);
-                titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-                titleView.setTypeface(Typeface.DEFAULT_BOLD);
-                container.addView(titleView);
-            }
-
-            DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-            final int maxScrollHeight = Math.max(
-                    dp(activity, 140),
-                    Math.min(dp(activity, 360), (int) (dm.heightPixels * 0.45f)));
-
-            ScrollView scrollView = new ScrollView(activity);
-            scrollView.setLayoutParams(new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    maxScrollHeight
-            ));
-
-            LinearLayout grid = new LinearLayout(activity);
-            grid.setOrientation(LinearLayout.VERTICAL);
-
-            final int cellHeight = dp(activity, 48);
-            final int rippleColor = Color.argb(
-                    RIPPLE_ALPHA, Color.red(textColor), Color.green(textColor), Color.blue(textColor));
-
-            LinearLayout currentRow = null;
-            for (int i = 0; i < PICKER_EMOJIS.length; i++) {
-                if (i % GRID_COLUMNS == 0) {
-                    currentRow = new LinearLayout(activity);
-                    currentRow.setOrientation(LinearLayout.HORIZONTAL);
-                    currentRow.setLayoutParams(new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    ));
-                    grid.addView(currentRow);
-                }
-                String emoji = PICKER_EMOJIS[i];
-                TextView cell = new TextView(activity);
-                cell.setLayoutParams(new LinearLayout.LayoutParams(0, cellHeight, 1f));
-                cell.setGravity(Gravity.CENTER);
-                cell.setIncludeFontPadding(false);
-                cell.setText(emoji);
-                cell.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f);
-                cell.setBackground(createCircleRipple(0, rippleColor));
-                cell.setOnClickListener(v -> {
-                    try {
-                        dismissActivePopups();
-                        onEmojiPicked(activity, commentId, eventSink, emoji);
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "picker emoji click failure", ex);
-                    }
-                });
-                currentRow.addView(cell);
-            }
-
-            scrollView.addView(grid);
-            container.addView(scrollView);
-
-            final int sheetWidth = Math.min(dm.widthPixels, dp(activity, 480));
-            dialog.setContentView(container);
-            dialog.setCanceledOnTouchOutside(true);
-            Window dialogWindow = dialog.getWindow();
-            if (dialogWindow != null) {
-                dialogWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-                dialogWindow.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-                dialogWindow.setLayout(sheetWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
-            }
-
-            activeDialogRef = new WeakReference<>(dialog);
-            dialog.setOnDismissListener(d -> {
-                try {
-                    WeakReference<Dialog> ref = activeDialogRef;
-                    if (ref != null && ref.get() == dialog) {
-                        activeDialogRef = null;
-                    }
-                } catch (Exception ex) {
-                    Logger.printException(() -> "dialog onDismiss failure", ex);
-                }
-            });
-            dialog.show();
-        } catch (Exception ex) {
-            Logger.printException(() -> "showEmojiPickerDialog failure", ex);
-        }
-    }
-
-    private static List<String> getTopEmojis(Context context) {
-        if (cachedTopEmojis != null) {
-            return cachedTopEmojis;
-        }
-        List<String> result = new ArrayList<>(DEFAULT_EMOJIS.length);
-        try {
-            SharedPreferences prefs = context.getApplicationContext()
-                    .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            Map<String, ?> all = prefs.getAll();
-            List<EmojiScore> scored = new ArrayList<>();
-            for (Map.Entry<String, ?> entry : all.entrySet()) {
-                String key = entry.getKey();
-                if (key != null && key.startsWith(COUNT_PREFIX) && entry.getValue() instanceof Number countVal) {
-                    final int count = countVal.intValue();
-                    if (count > 0) {
-                        String emoji = key.substring(COUNT_PREFIX.length());
-                        Object tsObj = all.get(TS_PREFIX + emoji);
-                        final long ts = tsObj instanceof Number tsVal ? tsVal.longValue() : 0L;
-                        scored.add(new EmojiScore(emoji, count, ts));
-                    }
-                }
-            }
-            scored.sort((a, b) -> {
-                if (b.count != a.count) {
-                    return Integer.compare(b.count, a.count);
-                }
-                return Long.compare(b.timestamp, a.timestamp);
-            });
-            for (EmojiScore item : scored) {
-                if (!result.contains(item.emoji)) {
-                    result.add(item.emoji);
-                    if (result.size() == DEFAULT_EMOJIS.length) {
-                        cachedTopEmojis = result;
-                        return result;
-                    }
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "getTopEmojis failure", ex);
-        }
-        for (String def : DEFAULT_EMOJIS) {
-            if (!result.contains(def)) {
-                result.add(def);
-                if (result.size() == DEFAULT_EMOJIS.length) {
-                    break;
-                }
-            }
-        }
-        cachedTopEmojis = result;
-        return result;
-    }
-
-    private static final class EmojiScore {
-        final String emoji;
-        final int count;
-        final long timestamp;
-
-        EmojiScore(String emoji, int count, long timestamp) {
-            this.emoji = emoji;
-            this.count = count;
-            this.timestamp = timestamp;
-        }
-    }
-
-    private static void recordEmojiUsage(Context context, String emoji) {
-        try {
-            SharedPreferences prefs = context.getApplicationContext()
-                    .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            final int nextCount = prefs.getInt(COUNT_PREFIX + emoji, 0) + 1;
-            prefs.edit()
-                    .putInt(COUNT_PREFIX + emoji, nextCount)
-                    .putLong(TS_PREFIX + emoji, System.currentTimeMillis())
-                    .apply();
-            cachedTopEmojis = null;
-            getTopEmojis(context);
-        } catch (Exception ex) {
-            Logger.printException(() -> "recordEmojiUsage failure", ex);
-        }
-    }
-
-    private static void onEmojiPicked(
-            Context context,
-            String commentId,
-            Object eventSink,
-            String emoji) {
-        Context appContext = context.getApplicationContext();
-        recordEmojiUsage(appContext, emoji);
-
-        Object repo = commentRepositoryRef != null ? commentRepositoryRef.get() : null;
-        if (repo == null) {
-            showFailureToast();
-            return;
-        }
-
-        ReplyCompletion completion = new ReplyCompletion(appContext, commentId, eventSink, emoji);
-        try {
-            Object ret = startReply(repo, commentId, emoji, completion);
-            if (!isSuspended(ret) && completion.markHandled()) {
-                postResultToMain(appContext, commentId, eventSink, emoji, ret);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onEmojiPicked failure", ex);
-            if (completion.markHandled()) {
-                showFailureToast();
-            }
-        }
-    }
-
-    private static void postResultToMain(
-            Context appContext,
-            String parentCommentId,
-            Object eventSink,
-            String emoji,
-            @Nullable Object result) {
-        Utils.runOnMainThreadNowOrLater(
-                () -> handlePostResult(parentCommentId, eventSink, emoji, result));
-    }
-
-    private static void handlePostResult(
-            String parentCommentId,
-            Object eventSink,
-            String emoji,
-            @Nullable Object result) {
-        if (result == null) {
-            showFailureToast();
-            return;
-        }
-
-        Object comment = getCreatedComment(result);
-        if (comment == null) {
-            showFailureToast();
-            return;
-        }
-
-        try {
-            dispatchReplyEvent(eventSink, comment, parentCommentId);
-        } catch (Exception ex) {
-            Logger.printException(() -> "dispatchReplyEvent failure", ex);
-        }
-        showSuccessToast(emoji);
-    }
-
-    private static void showSuccessToast(String emoji) {
-        Utils.runOnMainThreadNowOrLater(
-                () -> Utils.showToastShort(str("morphe_comment_emoji_reply_sent", emoji)));
-    }
-
-    private static void showFailureToast() {
-        Utils.runOnMainThreadNowOrLater(
-                () -> Utils.showToastShort(str("morphe_comment_emoji_reply_failed")));
-    }
-
-    private static int[] resolveSurfaceColors(Context context) {
-        int bgColor = resolveColor(context, android.R.attr.colorBackgroundFloating);
-        if (bgColor == 0 || Color.alpha(bgColor) < 255) {
-            bgColor = resolveColor(context, android.R.attr.colorBackground);
-        }
-        if (bgColor == 0 || Color.alpha(bgColor) < 255) {
-            bgColor = resolveColor(context, android.R.attr.windowBackground);
-        }
-
-        final boolean nightMode = (context.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        if (bgColor == 0 || Color.alpha(bgColor) < 255) {
-            bgColor = nightMode ? DARK_SURFACE_COLOR : LIGHT_SURFACE_COLOR;
-        } else {
-            bgColor = 0xFF000000 | (bgColor & 0x00FFFFFF);
-        }
-
-        final int r = Color.red(bgColor);
-        final int g = Color.green(bgColor);
-        final int b = Color.blue(bgColor);
-        final double luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
-        final boolean darkSurface = luminance < 0.5;
-        if (darkSurface && r < OLED_LIFT_THRESHOLD && g < OLED_LIFT_THRESHOLD && b < OLED_LIFT_THRESHOLD) {
-            // Lift pure black surfaces slightly so the floating pill stays distinct from OLED backgrounds.
-            bgColor = DARK_SURFACE_COLOR;
-        }
-
-        int textColor = resolveColor(context, android.R.attr.textColorPrimary);
-        if (textColor == 0) {
-            textColor = darkSurface ? DARK_TEXT_COLOR : LIGHT_TEXT_COLOR;
-        }
-        final int borderColor = darkSurface ? DARK_BORDER_COLOR : LIGHT_BORDER_COLOR;
-        return new int[]{bgColor, textColor, borderColor};
-    }
-
-    private static int resolveColor(Context context, int attr) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(attr, typedValue, true)) {
-            if (typedValue.type >= TypedValue.TYPE_FIRST_COLOR_INT
-                    && typedValue.type <= TypedValue.TYPE_LAST_COLOR_INT) {
-                return typedValue.data;
-            }
-            if (typedValue.resourceId != 0) {
-                try {
-                    return context.getColor(typedValue.resourceId);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "resolveColor failure", ex);
-                }
-            }
-        }
-        return 0;
-    }
-
-    private static RippleDrawable createCircleRipple(int fillColor, int rippleColor) {
-        GradientDrawable mask = new GradientDrawable();
-        mask.setShape(GradientDrawable.OVAL);
-        mask.setColor(Color.WHITE);
-        GradientDrawable content = null;
-        if (fillColor != 0) {
-            content = new GradientDrawable();
-            content.setShape(GradientDrawable.OVAL);
-            content.setColor(fillColor);
-        }
-        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
-    }
-
-    private static int dp(Context context, float dp) {
-        return (int) TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP,
-                dp,
-                context.getResources().getDisplayMetrics()
-        );
     }
 }
