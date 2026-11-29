@@ -8,45 +8,46 @@
 package app.morphe.patches.youtube.layout.shortsactionbuttons
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
-import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
+import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
-import java.util.logging.Logger
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/ShortsActionButtonsPatch;"
+internal const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/ShortsActionButtonsPatch;"
+
+private const val EXTENSION_REEL_WATCH_FRAGMENT_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/ShortsActionButtonsPatch$ReelWatchFragment;"
 
 @Suppress("unused")
 val shortsActionButtonsPatch = patch(
     name = "Shorts action buttons",
     description = "Adds clear screen and download buttons to the Shorts player, " +
-        "and an option to hide the labels of the Shorts action buttons.",
+        "and an option to hide the labels of the Shorts action buttons. " +
+        "The clear screen button works with YouTube 21.20 and newer.",
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
         videoInformationPatch,
-        textComponentPatch,
+        lithoSpannableStringPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
         PreferenceScreen.addShortsPlayerPreferences(
-            SwitchPreference("morphe_shorts_clear_screen_button", summary = true),
             SwitchPreference("morphe_shorts_download_action_button", summary = true),
             SwitchPreference("morphe_shorts_hide_action_button_labels"),
         )
@@ -62,62 +63,40 @@ val shortsActionButtonsPatch = patch(
 
         // region Clear screen.
 
-        // The clear screen is not in every app version, and the download button works without it.
-        runCatching {
-            val controllerType = ClearScreenControllerFingerprint.originalClassDef.type
-            val stateType = ClearScreenStateEnumFingerprint.originalClassDef.type
-            val activeStateField = ClearScreenStateEnumFingerprint.instructionMatches.last().fieldReference
+        // Older versions have no clear screen.
+        if (!is_21_20_or_greater) return@execute
 
-            setClearScreenStateFingerprint(controllerType, stateType).let {
-                val fragmentType = it.originalClassDef.type
-                val setStateMethod = it.method
+        PreferenceScreen.addShortsPlayerPreferences(
+            SwitchPreference("morphe_shorts_clear_screen_button", summary = true),
+        )
 
-                // Turns the clear screen on the same way as the command of its item in the Shorts player menu.
-                val enterClearScreenMethod = ImmutableMethod(
-                    fragmentType,
-                    "patch_enterClearScreen",
-                    listOf(ImmutableMethodParameter("Ljava/lang/Object;", null, null)),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(2),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            instance-of v0, p0, $fragmentType
-                            if-eqz v0, :not_fragment
-                            check-cast p0, $fragmentType
-                            sget-object v0, $activeStateField
-                            invoke-virtual { p0, v0 }, $setStateMethod
-                            :not_fragment
-                            return-void
-                        """
-                    )
-                }
-                it.classDef.methods.add(enterClearScreenMethod)
+        copyResources(
+            "shortsactionbuttons",
+            ResourceGroup("drawable", "morphe_shorts_clear_screen.xml")
+        )
 
-                EnterClearScreenFingerprint.method.addInstructions(
-                    0,
-                    """
-                        invoke-static { p0 }, $fragmentType->patch_enterClearScreen(Ljava/lang/Object;)V
-                        return-void
-                    """
-                )
-            }
+        val activeStateField = ClearScreenStateEnumFingerprint.instructionMatches.last().fieldReference
 
-            ReelWatchFragmentStartPlaybackFingerprint.method.addInstruction(
-                0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setReelWatchFragment(Ljava/lang/Object;)V"
-            )
-
-            IsClearScreenIncludedFingerprint.method.returnEarly(true)
-        }.onFailure {
-            Logger.getLogger(this::class.java.name).warning(
-                "Shorts clear screen not found, the clear screen button is not added: ${it.message}"
+        // Turns the clear screen on the same way as the command of its item in the Shorts player menu.
+        SetClearScreenStateFingerprint.let {
+            it.classDef.addPatchInterface(
+                EXTENSION_REEL_WATCH_FRAGMENT_INTERFACE,
+                "patch_enterClearScreen",
+                """
+                    sget-object v0, $activeStateField
+                    invoke-virtual { p0, v0 }, ${it.method}
+                    return-void
+                """
             )
         }
+
+        ReelWatchFragmentStartPlaybackFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                "setReelWatchFragment($EXTENSION_REEL_WATCH_FRAGMENT_INTERFACE)V"
+        )
+
+        IsClearScreenIncludedFingerprint.method.returnEarly(true)
 
         // endregion
     }

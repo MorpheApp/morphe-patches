@@ -26,18 +26,22 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
+ * The Shorts watch fragment. 21.47+ no longer uses the layout reel_watch_fragment.
+ */
+internal object ReelWatchFragmentClassFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string($$"$ReelSequenceControllerStateKey")
+    )
+)
+
+/**
  * Reads from the configuration of a Shorts page whether the navigation bar is hidden.
  * The first instruction match is the field of the navigation bar settings in the configuration,
  * and the fourth one is the mode of the navigation bar.
  */
 internal object ShortsNavigationBarModeFingerprint : Fingerprint(
-    // The Shorts watch fragment. 21.47+ no longer uses the layout reel_watch_fragment.
-    classFingerprint = Fingerprint(
-        name = "<clinit>",
-        filters = listOf(
-            string($$"$ReelSequenceControllerStateKey")
-        )
-    ),
+    classFingerprint = ReelWatchFragmentClassFingerprint,
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT),
         opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
