@@ -455,6 +455,7 @@ internal object SeekbarOnDrawThumbXFingerprint : Fingerprint(
 /**
  * The progress update of the player seekbar. The second instruction match reads the bounds of the whole seekbar,
  * the fourth calls the getter of the time of the played part (followed by the getter of the time of the thumb),
+ * the eighth calls the getter of whether the thumb is dragged, which then is at the time of the thumb,
  * and the last two read the holder of the duration the seekbar stands for and set its duration on change.
  */
 internal object SeekbarProgressScaleFingerprint : Fingerprint(
@@ -477,6 +478,10 @@ internal object SeekbarProgressScaleFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
         methodCall(parameters = listOf(), returnType = "J", location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        // Whether the thumb is dragged. Then the thumb is at the time of the thumb, else at the time of the played part.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQ, location = MatchAfterWithin(1)),
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterImmediately()),
         opcode(Opcode.CMP_LONG, location = MatchAfterImmediately()),

@@ -19,16 +19,21 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.VideoState;
 
 /**
  * The player updates the seekbar progress about once a second, so on short videos
  * the played part and the thumb move in steps of many pixels.
  * Between two updates, the played part is drawn at the time the video has really played since the time
  * the last update set it to, on the scale of the seekbar. It so moves with the playback from the first update,
- * also right after a seek, stops with the playback (pause, buffering) and ends with the video.
- * The seekbar is drawn again only when the drawn position moves by a pixel,
- * so on long videos the seekbar is drawn as often as before.
+ * also right after a seek, stops while the playback waits (buffering) and ends with the video.
+ * The seekbar is drawn again only when the drawn position moves by a pixel, and only while the player plays,
+ * so on long videos the seekbar is drawn as often as before. When the player plays again, the seekbar is drawn again.
+ * <p>
+ * The thumb moves with the drawn played part while it is where the last progress update put it,
+ * at the time of the played part. It stays where it is while it is dragged, and where a seek puts it.
  * <p>
  * Seeks that do not drag the thumb, such as a double tap or a chapter selected from a list,
  * move the played part to the new time with a short transition.
@@ -56,6 +61,17 @@ public final class SmoothSeekbarPatch {
          * @return The time in milliseconds of the played part, which the seekbar progress was last set to.
          */
         long patch_getProgressTime();
+
+        /**
+         * @return If the thumb is dragged. Then the thumb is at the time it is dragged to,
+         *         else the progress updates put it at the time of the played part.
+         */
+        boolean patch_isThumbDragged();
+
+        /**
+         * @return The x of the thumb.
+         */
+        int patch_getThumbX();
     }
 
     /**
@@ -97,14 +113,14 @@ public final class SmoothSeekbarPatch {
         long playedTime;
 
         /**
+         * X of the thumb set by the last progress update.
+         */
+        int playedThumbX;
+
+        /**
          * Right edge of the played part in the current draw.
          */
         int drawnRight;
-
-        /**
-         * Playback time of the last draw.
-         */
-        long drawnTime;
 
         /**
          * Right edge of the played part when the last seek with a transition started.
@@ -127,7 +143,22 @@ public final class SmoothSeekbarPatch {
         }
     }
 
+    static {
+        // While the player does not play, the seekbars are not drawn again.
+        VideoState.getOnChange().addObserver((VideoState state) -> {
+            if (state == VideoState.PLAYING) {
+                Utils.runOnMainThreadNowOrLater(SmoothSeekbarPatch::drawSeekbarsAgain);
+            }
+        });
+    }
+
     private SmoothSeekbarPatch() {}
+
+    private static void drawSeekbarsAgain() {
+        for (View seekbar : seekbars.keySet()) {
+            seekbar.invalidate();
+        }
+    }
 
     /**
      * Injection point. Called after a progress update copied the played part for drawing.
@@ -144,12 +175,12 @@ public final class SmoothSeekbarPatch {
                 seekbars.put(seekbar, progress);
             }
 
+            ProgressBar bar = (ProgressBar) seekbar;
             progress.playedRect = played;
             progress.playedRight = played.right;
             progress.drawnRight = played.right;
-            progress.playedTime = ((ProgressBar) seekbar).patch_getProgressTime();
-            // The first draw after an update always checks if the playback goes on.
-            progress.drawnTime = -1;
+            progress.playedTime = bar.patch_getProgressTime();
+            progress.playedThumbX = bar.patch_getThumbX();
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayedRect failure", ex);
         }
@@ -213,7 +244,6 @@ public final class SmoothSeekbarPatch {
                         - Math.round((timeRight - progress.transitionStartRight) * remaining * remaining);
                 progress.drawnRight = drawnRight;
                 progress.playedRect.right = drawnRight;
-                progress.drawnTime = -1;
                 seekbar.postInvalidateOnAnimation();
                 return;
             }
@@ -222,11 +252,10 @@ public final class SmoothSeekbarPatch {
             progress.drawnRight = drawnRight;
             progress.playedRect.right = drawnRight;
 
-            // Paused, buffering or ended: the next progress update draws again.
-            final boolean playing = time != progress.drawnTime;
-            progress.drawnTime = time;
-            if (playing && drawnRight < bounds.right) {
-                // Draw again when the playback reaches the next pixel.
+            // Paused or ended: drawn again when the player plays again.
+            if (VideoState.getCurrent() == VideoState.PLAYING && drawnRight < bounds.right) {
+                // Draw again when the playback reaches the next pixel. While the playback waits, such as right
+                // after a seek, the time does not move, and the seekbar is drawn again after the same delay.
                 final long nextPixelTime = progress.playedTime
                         + ((drawnRight - progress.playedRight + 1) * duration + width - 1) / width;
                 final long delay = (long) Math.ceil((nextPixelTime - time) / VideoInformation.getPlaybackSpeed());
@@ -241,15 +270,17 @@ public final class SmoothSeekbarPatch {
     /**
      * Injection point.
      *
-     * @return The x of the thumb to draw. The thumb follows the drawn played part,
-     *         unless it is somewhere else (such as while it is dragged).
+     * @return The x of the thumb to draw. The thumb moves with the drawn played part while it is where the last
+     *         progress update put it at the time of the played part, so not while it is dragged,
+     *         or after a seek moved it before the next progress update.
      */
     public static int getThumbX(View seekbar, int thumbX) {
         try {
             if (Settings.SMOOTH_SEEKBAR.get()) {
                 SeekbarProgress progress = seekbars.get(seekbar);
-                if (progress != null && thumbX == progress.playedRight) {
-                    return progress.drawnRight;
+                if (progress != null && thumbX == progress.playedThumbX
+                        && !((ProgressBar) seekbar).patch_isThumbDragged()) {
+                    return thumbX + progress.drawnRight - progress.playedRight;
                 }
             }
         } catch (Exception ex) {

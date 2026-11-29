@@ -49,7 +49,8 @@ val smoothSeekbarPatch = patch(
         // of the last progress update.
         SeekbarProgressScaleFingerprint.let {
             val boundsField = it.instructionMatches[1].fieldReference
-            val durationHolderField = it.instructionMatches[7].fieldReference
+            val thumbDraggedGetter = it.instructionMatches[7].methodReference
+            val durationHolderField = it.instructionMatches[10].fieldReference
             val durationField = it.instructionMatches.last().fieldReference
             val timeGetter = it.instructionMatches[3].methodReference
 
@@ -65,6 +66,7 @@ val smoothSeekbarPatch = patch(
                     """
                 )
                 addPatchInterface(EXTENSION_PROGRESS_BAR_INTERFACE, "patch_getProgressTime", timeGetter)
+                addPatchInterface(EXTENSION_PROGRESS_BAR_INTERFACE, "patch_isThumbDragged", thumbDraggedGetter)
             }
         }
 
@@ -93,6 +95,12 @@ val smoothSeekbarPatch = patch(
         // Other patches change the drawing method.
         SeekbarOnDrawThumbXFingerprint.clearMatch()
         SeekbarOnDrawThumbXFingerprint.let {
+            it.classDef.addPatchInterface(
+                EXTENSION_PROGRESS_BAR_INTERFACE,
+                "patch_getThumbX",
+                it.instructionMatches[1].fieldReference
+            )
+
             it.method.apply {
                 // The later index first, so the earlier one is not shifted.
                 val thumbXIndex = it.instructionMatches[1].index
