@@ -11,9 +11,9 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 import java.util.TreeSet;
 
 import app.morphe.extension.shared.Logger;
@@ -30,6 +30,8 @@ import app.morphe.extension.youtube.settings.Settings;
  * visible, which replaces the visible original chapters until the app makes another chapters key
  * visible. Original chapters stored while SponsorBlock chapters are preferred are replaced with
  * the SponsorBlock chapters.
+ * <p>
+ * Hiding the SponsorBlock key makes the previously visible chapters key visible again.
  */
 @SuppressWarnings("unused")
 public final class SponsorBlockChapters {
@@ -84,13 +86,19 @@ public final class SponsorBlockChapters {
      */
     private static final long MINIMUM_GAP_MILLISECONDS = 1000;
 
+    /**
+     * Title of the parts of the video that are in no chapter.
+     * Not empty, because the app keeps showing the previous chapter title if a chapter has no title.
+     */
+    private static final String UNTITLED_CHAPTER_TITLE = " ";
+
     @Nullable
     private static volatile TimelineMarkerStore markerStore;
 
     /**
-     * Keys of the original chapters of the current video.
+     * Keys and marker lists of the original chapters of the current video.
      */
-    private static final Set<String> originalChapterKeys = Collections.synchronizedSet(new HashSet<>());
+    private static final Map<String, Object> originalChapters = Collections.synchronizedMap(new LinkedHashMap<>());
 
     /**
      * Marker list of the SponsorBlock chapters of the current video.
@@ -110,7 +118,7 @@ public final class SponsorBlockChapters {
      * Called when the timeline markers of the previous video are removed.
      */
     public static void timelineMarkersCleared() {
-        originalChapterKeys.clear();
+        originalChapters.clear();
         sponsorBlockMarkerList = null;
     }
 
@@ -129,9 +137,14 @@ public final class SponsorBlockChapters {
                 return markerList;
             }
 
-            originalChapterKeys.add(key);
-
             Object sponsorBlockMarkers = sponsorBlockMarkerList;
+            if (markerList == sponsorBlockMarkers) {
+                // Stored by this class.
+                return markerList;
+            }
+
+            originalChapters.put(key, markerList);
+
             if (mode == ChaptersMode.PREFER_SPONSORBLOCK && sponsorBlockMarkers != null) {
                 Logger.printDebug(() -> "Replacing original chapters: " + key);
                 return sponsorBlockMarkers;
@@ -144,7 +157,10 @@ public final class SponsorBlockChapters {
     }
 
     /**
-     * Shows the SponsorBlock chapters of the current video.
+     * Shows the SponsorBlock chapters of the current video,
+     * or replaces the SponsorBlock chapters that are already shown.
+     *
+     * @param chapters If empty, the SponsorBlock chapters are removed.
      */
     public static void setChapters(List<SponsorChapter> chapters) {
         try {
@@ -154,8 +170,18 @@ public final class SponsorBlockChapters {
                 return;
             }
 
-            if (mode == ChaptersMode.PREFER_ORIGINAL && !originalChapterKeys.isEmpty()) {
+            if (mode == ChaptersMode.PREFER_ORIGINAL && !originalChapters.isEmpty()) {
                 Logger.printDebug(() -> "Video has original chapters, ignoring SponsorBlock chapters");
+                return;
+            }
+
+            if (sponsorBlockMarkerList != null) {
+                // The store copies the markers of a key when the key is made visible,
+                // so the key must be hidden before its markers can be replaced.
+                removeChapters(store);
+            }
+
+            if (chapters.isEmpty()) {
                 return;
             }
 
@@ -164,7 +190,7 @@ public final class SponsorBlockChapters {
 
             if (mode == ChaptersMode.PREFER_SPONSORBLOCK) {
                 // The app can make the original chapters visible again later.
-                for (String key : originalChapterKeys.toArray(new String[0])) {
+                for (String key : getOriginalChapterKeys()) {
                     store.patch_setChapterMarkers(key, markerList);
                 }
             }
@@ -174,6 +200,30 @@ public final class SponsorBlockChapters {
             Logger.printDebug(() -> "Showing SponsorBlock chapters");
         } catch (Exception ex) {
             Logger.printException(() -> "setChapters failure", ex);
+        }
+    }
+
+    /**
+     * Removes the SponsorBlock chapters and restores the original chapters.
+     */
+    private static void removeChapters(TimelineMarkerStore store) {
+        // Must be cleared first, otherwise the restored original chapters are replaced again.
+        sponsorBlockMarkerList = null;
+
+        for (String key : getOriginalChapterKeys()) {
+            Object originalMarkers = originalChapters.get(key);
+            if (originalMarkers != null) {
+                store.patch_setChapterMarkers(key, originalMarkers);
+            }
+        }
+
+        store.patch_setMarkersVisible(SPONSORBLOCK_CHAPTERS_KEY, false);
+        Logger.printDebug(() -> "Removed SponsorBlock chapters");
+    }
+
+    private static String[] getOriginalChapterKeys() {
+        synchronized (originalChapters) {
+            return originalChapters.keySet().toArray(new String[0]);
         }
     }
 
@@ -246,7 +296,7 @@ public final class SponsorBlockChapters {
         List<Object> markers = new ArrayList<>(joinedParts.size());
         for (int i = 0, size = joinedParts.size(); i < size; i++) {
             ChapterPart part = joinedParts.get(i);
-            String title = part.chapter == null ? "" : part.chapter.title;
+            String title = part.chapter == null ? UNTITLED_CHAPTER_TITLE : part.chapter.title;
             markers.add(store.patch_createChapterMarker(part.start, part.end, i, title));
         }
         return markers;

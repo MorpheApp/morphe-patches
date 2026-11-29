@@ -122,17 +122,19 @@ public class SBRequester {
                     final long start = (long) (segment.getDouble(0) * 1000);
                     final long end = (long) (segment.getDouble(1) * 1000);
 
+                    String uuid = obj.getString("UUID");
+                    final boolean locked = obj.getInt("locked") == 1;
+                    final int votes = obj.getInt("votes");
+
                     String categoryKey = obj.getString("category");
                     if (categoryKey.equals(SponsorChapter.API_KEY)) {
                         if (chapters != null) {
-                            chapters.add(new SponsorChapter(start, end, obj.getString("description")));
+                            chapters.add(new SponsorChapter(uuid, start, end,
+                                    obj.getString("description"), locked, votes));
                         }
                         continue;
                     }
 
-                    String uuid = obj.getString("UUID");
-                    final boolean locked = obj.getInt("locked") == 1;
-                    final int votes = obj.getInt("votes");
                     SegmentCategory category = SegmentCategory.byCategoryKey(categoryKey);
                     if (category == null) {
                         Logger.printException(() -> "Received unknown category: " + categoryKey); // should never happen
@@ -298,15 +300,26 @@ public class SBRequester {
     }
 
     public static void voteForSegmentOnBackgroundThread(SponsorSegment segment, SegmentVote voteOption) {
-        voteOrRequestCategoryChange(segment, voteOption, null);
+        voteOrRequestCategoryChange(segment.UUID, segment, voteOption, null, null);
     }
     public static void voteToChangeCategoryOnBackgroundThread(SponsorSegment segment, SegmentCategory categoryToVoteFor) {
-        voteOrRequestCategoryChange(segment, SegmentVote.CATEGORY_CHANGE, categoryToVoteFor);
+        voteOrRequestCategoryChange(segment.UUID, segment, SegmentVote.CATEGORY_CHANGE, categoryToVoteFor, null);
     }
-    private static void voteOrRequestCategoryChange(SponsorSegment segment, SegmentVote voteOption, SegmentCategory categoryToVoteFor) {
+    /**
+     * @param onSuccess Called on the main thread if the vote succeeds.
+     */
+    public static void voteForChapterOnBackgroundThread(SponsorChapter chapter, SegmentVote voteOption,
+                                                        @Nullable Runnable onSuccess) {
+        voteOrRequestCategoryChange(chapter.UUID, chapter, voteOption, null, onSuccess);
+    }
+    /**
+     * @param voteTarget The segment or chapter, used only for logging.
+     */
+    private static void voteOrRequestCategoryChange(String segmentUuid, Object voteTarget, SegmentVote voteOption,
+                                                    @Nullable SegmentCategory categoryToVoteFor,
+                                                    @Nullable Runnable onSuccess) {
         Utils.runOnBackgroundThread(() -> {
             try {
-                String segmentUuid = segment.UUID;
                 String uuid = SponsorBlockHelpers.getOrGenerateSBPrivateUserID();
                 HttpURLConnection connection = (voteOption == SegmentVote.CATEGORY_CHANGE)
                         ? getConnectionFromRoute(SBRoutes.VOTE_ON_SEGMENT_CATEGORY, uuid, segmentUuid, categoryToVoteFor.keyValue)
@@ -316,7 +329,10 @@ public class SBRequester {
                 String userMessage;
                 switch (responseCode) {
                     case HTTP_STATUS_CODE_SUCCESS:
-                        Logger.printDebug(() -> "Vote success for segment: " + segment);
+                        Logger.printDebug(() -> "Vote success for: " + voteTarget);
+                        if (onSuccess != null) {
+                            Utils.runOnMainThread(onSuccess);
+                        }
                         return;
                     case HTTP_STATUS_CODE_FORBIDDEN:
                         userMessage = str("morphe_sb_vote_failed_forbidden",

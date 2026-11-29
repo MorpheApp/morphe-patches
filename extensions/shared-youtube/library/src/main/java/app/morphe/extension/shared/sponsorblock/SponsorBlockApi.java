@@ -234,6 +234,7 @@ public final class SponsorBlockApi {
         /**
          * Called on the main thread with the chapters of the current video, if
          * {@link SettingsAdapter#fetchChapters()} is enabled and the video has chapters.
+         * Called again after a chapter is removed, with an empty list if no chapters are left.
          */
         void setChapters(@NonNull List<SponsorChapter> chapters);
 

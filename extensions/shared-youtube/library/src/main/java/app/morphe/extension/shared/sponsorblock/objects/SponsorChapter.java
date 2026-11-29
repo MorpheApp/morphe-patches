@@ -18,15 +18,23 @@ public final class SponsorChapter {
      */
     public static final String API_KEY = "chapter";
 
+    public final String UUID;
     public final long start;
     public final long end;
-    @NonNull
     public final String title;
+    public final boolean isLocked;
+    /**
+     * Vote score of the chapter. Can be negative.
+     */
+    public final int votes;
 
-    public SponsorChapter(long start, long end, @NonNull String title) {
+    public SponsorChapter(String UUID, long start, long end, String title, boolean isLocked, int votes) {
+        this.UUID = UUID;
         this.start = start;
         this.end = end;
         this.title = title;
+        this.isLocked = isLocked;
+        this.votes = votes;
     }
 
     public long length() {
