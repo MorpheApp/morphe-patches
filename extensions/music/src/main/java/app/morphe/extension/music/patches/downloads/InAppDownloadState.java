@@ -285,9 +285,8 @@ public final class InAppDownloadState {
             }
 
             MenuState[] labelStates = spanned.getSpans(0, spanned.length(), MenuState.class);
-            if (labelStates.length == 0 || !state.videoId.equals(labelStates[0].videoId)) {
-                return original;
-            }
+            // The marker identifies a Download row, even if Litho cached it for another song.
+            if (labelStates.length == 0) return original;
             if (state.downloaded) {
                 SpannableStringBuilder downloaded = downloadedLabel(original);
                 for (MenuState labelState : labelStates) {

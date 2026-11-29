@@ -67,10 +67,8 @@ public final class SongMenuFilter extends Filter {
      * Reads if the song of a menu is downloaded, from the command that opens the menu.
      */
     public static void readMenuDownloadState(byte[] menuCommand) {
-        String videoId = findLikeButtonVideoId(menuCommand);
-        if (videoId != null) {
-            InAppDownloadState.onMenuHeader(videoId);
-        }
+        // Clear the previous state when the command cannot identify the new song.
+        InAppDownloadState.onMenuHeader(findLikeButtonVideoId(menuCommand));
     }
 
     @Override
