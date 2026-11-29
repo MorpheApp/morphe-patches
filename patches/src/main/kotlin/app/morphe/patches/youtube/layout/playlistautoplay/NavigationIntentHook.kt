@@ -78,8 +78,8 @@ internal fun navigationIntentHook(
         return method
     }
 
-    val methods = navigationMethods
-        ?: navigationMethodFingerprint(wrapperType).matchAll().mapTo(ArrayList()) { it.method }
+    val methods = navigationMethods ?: NavigationMethodFingerprint.matchAll()
+        .mapTo(ArrayList()) { it.method }
     methods.replaceAll(::hook)
     navigationMethods = methods
 

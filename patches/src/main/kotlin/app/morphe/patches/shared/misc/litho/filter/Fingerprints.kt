@@ -407,7 +407,7 @@ internal object StickyHeaderRestoreItemFingerprint : Fingerprint(
 /**
  * Creates the sticky copy of the header, at the position saved when the copy was posted.
  */
-internal fun stickyHeaderCreateFingerprint(stickyHeadersType: String) = Fingerprint(
+internal object StickyHeaderCreateFingerprint : Fingerprint(
     name = "run",
     returnType = "V",
     parameters = listOf(),
@@ -415,7 +415,7 @@ internal fun stickyHeaderCreateFingerprint(stickyHeadersType: String) = Fingerpr
         methodCall(definingClass = "Landroid/view/ViewGroup;", name = "removeView"),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = stickyHeadersType,
+            definingClass = { StickyHeadersFingerprint.originalClassDef.type },
             type = "Landroid/view/ViewGroup;",
             location = MatchAfterWithin(4)
         ),
@@ -425,7 +425,7 @@ internal fun stickyHeaderCreateFingerprint(stickyHeadersType: String) = Fingerpr
         methodCall(parameters = listOf("Landroid/view/ViewGroup;", "I"), location = MatchAfterWithin(2)),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
-            definingClass = stickyHeadersType,
+            definingClass = { StickyHeadersFingerprint.originalClassDef.type },
             type = "Landroid/view/View;",
             location = MatchAfterWithin(3)
         ),

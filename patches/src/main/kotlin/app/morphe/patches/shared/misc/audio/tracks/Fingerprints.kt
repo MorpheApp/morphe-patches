@@ -83,9 +83,7 @@ private object AudioTrackItemOnClickParentFingerprint : Fingerprint(
  * YT 21.26+
  * YTM 9.26+
  */
-internal fun getAudioTrackItemOnClickFingerprint(
-    audioTrackRecordClass: String
-) = object : Fingerprint(
+internal object AudioTrackItemOnClickFingerprint : Fingerprint(
     classFingerprint = AudioTrackItemOnClickParentFingerprint,
     name = "onItemClick",
     returnType = "V",
@@ -93,7 +91,7 @@ internal fun getAudioTrackItemOnClickFingerprint(
         // id
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = audioTrackRecordClass,
+            definingClass = { AudioTrackRecordToStringFingerprint.originalClassDef.type },
             type = "Ljava/lang/String;"
         ),
         methodCall(
@@ -102,15 +100,13 @@ internal fun getAudioTrackItemOnClickFingerprint(
             location = MatchAfterWithin(3)
         )
     )
-) {}
+)
 
 /**
  * YT 21.26+
  * YTM 9.26+
  */
-internal fun getCurrentAudioFormatConstructorFingerprint(
-    audioTrackRecordClass: String
-) = object : Fingerprint(
+internal object CurrentAudioFormatConstructorFingerprint : Fingerprint(
     classFingerprint = CurrentAudioVideoFormatToStringFingerprint,
     name = "<init>",
     returnType = "V",
@@ -118,10 +114,10 @@ internal fun getCurrentAudioFormatConstructorFingerprint(
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            type = "[$audioTrackRecordClass"
+            type = { "[${AudioTrackRecordToStringFingerprint.originalClassDef.type}" }
         )
     )
-) {}
+)
 
 /**
  * YT 21.26+

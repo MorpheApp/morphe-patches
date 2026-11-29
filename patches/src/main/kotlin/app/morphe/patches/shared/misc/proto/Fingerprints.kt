@@ -73,13 +73,13 @@ internal object RenderNextEnablementCheckFingerprint : Fingerprint(
  * Converts an element. The bytes of the element are parsed for the RenderNext check,
  * and the converted element parses them again.
  */
-internal fun elementConverterFingerprint(renderNextEnablementCheck: MethodReference) = Fingerprint(
+internal object ElementConverterFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "L",
     parameters = listOf("L"),
     filters = listOf(
         methodCall(returnType = "[B"),
-        methodCall(reference = renderNextEnablementCheck)
+        methodCall(reference = { RenderNextEnablementCheckFingerprint.method })
     )
 )
 

@@ -174,8 +174,7 @@ internal fun forceOriginalAudioPatch(
         // Since mapping the proto field and finding the appropriate hooking point is very difficult,
         // 'Default audio track' patches has been implemented (like 'Default video quality' patches).
         if (forcedServerAdaptiveStreaming()) {
-            val audioTrackRecordClass = with(AudioTrackRecordToStringFingerprint) {
-                val definingClass = classDef.type
+            with(AudioTrackRecordToStringFingerprint) {
                 mapOf(
                     0 to "patch_getId",
                     1 to "patch_getDisplayName",
@@ -184,19 +183,14 @@ internal fun forceOriginalAudioPatch(
                     val fieldReference = instructionMatches[matchIndex].fieldReference
                     classDef.addPatchInterface(EXTENSION_AUDIO_TRACK_INTERFACE, methodName, fieldReference)
                 }
-
-                definingClass
             }
 
-            val setAudioTrackMethod =
-                getAudioTrackItemOnClickFingerprint(audioTrackRecordClass)
-                    .instructionMatches.last().methodReference
+            val setAudioTrackMethod = AudioTrackItemOnClickFingerprint.instructionMatches.last().methodReference
 
             val playerControllerClass = setAudioTrackMethod.definingClass
 
             val audioTrackRecordArrayField =
-                getCurrentAudioFormatConstructorFingerprint(audioTrackRecordClass)
-                    .instructionMatches.last().fieldReference
+                CurrentAudioFormatConstructorFingerprint.instructionMatches.last().fieldReference
 
             getSetVideoQualityListFingerprint(
                 audioVideoFormatClass = audioTrackRecordArrayField.definingClass,

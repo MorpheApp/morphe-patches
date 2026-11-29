@@ -624,7 +624,7 @@ internal fun sharedLithoFilterPatch(
             // scrolling, the copy shows another item, which stays over the list. The position of the current
             // header is used instead.
             val stickyHeadersClass = StickyHeadersFingerprint.classDef
-            stickyHeaderCreateFingerprint(stickyHeadersClass.type).matchSingle().let {
+            StickyHeaderCreateFingerprint.let {
                 val currentId = it.instructionMatches.last().methodReference
                 val headerList = stickyHeaderCurrentIdFingerprint(currentId.definingClass, currentId.name).matchSingle()
                 val headerIndexField = headerList.instructionMatches[0].fieldReference
@@ -684,26 +684,26 @@ internal fun sharedLithoFilterPatch(
                 val observerType = it.instructionMatches[0].fieldReference.type
 
                 val notifyItemsRemoved = ObservableListRemoveFingerprint
-                    .matchSingle().instructionMatches.first().methodReference.let { notify ->
+                    .instructionMatches.first().methodReference.let { notify ->
                         if (notify.parameterTypes.size == 2) {
                             notify
                         } else {
                             listNotifyItemRemovedFingerprint(notify.definingClass, notify.name)
-                                .matchSingle().instructionMatches.first().methodReference
+                                .instructionMatches.first().methodReference
                         }
                     }
                 val itemsRemovedMethodName = listNotifyItemsRemovedFingerprint(
                     notifyItemsRemoved.definingClass,
                     notifyItemsRemoved.name
-                ).matchSingle().instructionMatches.first().methodReference.name
+                ).instructionMatches.first().methodReference.name
 
                 listObserverItemsRemovedFingerprint(observerType, itemsRemovedMethodName)
-                    .matchSingle().method.addInstruction(
+                    .method.addInstruction(
                         0,
                         "invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onListItemsRemoved(Ljava/lang/Object;II)V"
                     )
 
-                listObserverReloadFingerprint(observerType).matchSingle().method.addInstruction(
+                listObserverReloadFingerprint(observerType).method.addInstruction(
                     0,
                     "invoke-static { p0 }, $EXTENSION_CLASS->onListReloaded(Ljava/lang/Object;)V"
                 )

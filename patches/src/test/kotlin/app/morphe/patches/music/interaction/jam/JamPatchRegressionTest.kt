@@ -42,7 +42,7 @@ class JamPatchRegressionTest {
                 val presenter = PlayerMetadataViewsFingerprint.matchSingle().originalClassDef
                 val controls = PlaybackControlViewsFingerprint.matchSingle().originalClassDef
                 val miniClicks = playbackButtonClickFingerprint(presenter.type).matchAll()
-                val fullClicks = playbackControlsClickFingerprint(controls.type).matchAll()
+                val fullClicks = PlaybackControlsClickFingerprint.matchAll()
                 for (click in miniClicks + fullClicks) {
                     assertTrue(ui.buttons.any { it.click == click.originalMethod })
                 }

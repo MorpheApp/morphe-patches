@@ -24,6 +24,7 @@ import app.morphe.patcher.string
 import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
 import app.morphe.patches.shared.initialResolutionField
 import app.morphe.patches.shared.misc.videoinformation.VideoQualityFingerprint
+import app.morphe.patches.youtube.video.information.PlaybackStartDescriptorToStringFingerprint
 import app.morphe.patches.youtube.video.information.SetVideoQualityFingerprint
 import app.morphe.patches.youtube.video.information.VideoQualitySetterFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -607,18 +608,15 @@ internal object PlaybackStartParametersInitialResolutionFingerprint : Fingerprin
  * A method of the class of [PlaybackStartParametersInitialResolutionFingerprint] that gets
  * the playback start descriptor of its player, which has the video the player loads.
  */
-internal fun getPlayerPlaybackStartDescriptorFingerprint(
-    playbackStartParametersGetterClass: String,
-    playbackStartDescriptorClass: String
-) = Fingerprint(
-    definingClass = playbackStartParametersGetterClass,
+internal object PlayerPlaybackStartDescriptorFingerprint : Fingerprint(
+    classFingerprint = PlaybackStartParametersInitialResolutionFingerprint,
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this"
         ),
         methodCall(
-            returnType = playbackStartDescriptorClass,
+            returnType = { PlaybackStartDescriptorToStringFingerprint.originalClassDef.type },
             parameters = listOf(),
             location = MatchAfterImmediately()
         )
@@ -676,7 +674,7 @@ internal object SetVideoQualityResolutionFingerprint : Fingerprint(
  * The item click listener of the Shorts quality menu, which sets the selected quality by its resolution.
  * The listener is either the menu of [VideoQualityItemOnClickFingerprint] or a class it calls.
  */
-internal fun getVideoQualityItemSetResolutionFingerprint(setResolutionMethod: MethodReference) = Fingerprint(
+internal object VideoQualityItemSetResolutionFingerprint : Fingerprint(
     name = "onItemClick",
     returnType = "V",
     parameters = listOf(
@@ -686,7 +684,7 @@ internal fun getVideoQualityItemSetResolutionFingerprint(setResolutionMethod: Me
         "J"
     ),
     filters = listOf(
-        methodCall(reference = setResolutionMethod)
+        methodCall(reference = { SetVideoQualityResolutionFingerprint.originalMethod })
     )
 )
 

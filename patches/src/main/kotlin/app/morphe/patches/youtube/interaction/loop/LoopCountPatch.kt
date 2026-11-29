@@ -17,10 +17,9 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.playlistautoplay.NativeNavigationStateFingerprint
+import app.morphe.patches.youtube.layout.playlistautoplay.NavigationMethodFingerprint
 import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHook
 import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHookPatch
-import app.morphe.patches.youtube.layout.playlistautoplay.navigationMethodFingerprint
-import app.morphe.patches.youtube.layout.playlistautoplay.NavigationRequestFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -116,7 +115,6 @@ val loopCountPatch = patch(
 
         navigationIntentHook(EXTENSION_CLASS, "onNavigation")
 
-        val requestType = NavigationRequestFingerprint.originalClassDef.type
         val setRepeatMode = NavigatorSetRepeatModeFingerprint.originalMethod
 
         // After the navigation hook, as the hook can replace the navigation methods.
@@ -124,11 +122,13 @@ val loopCountPatch = patch(
         val setNavigatorInstruction = "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
                 "setNavigator($EXTENSION_NAVIGATOR_INTERFACE)V"
         val navigatorTypes = mutableSetOf<String>()
-        navigationMethodFingerprint(requestType).matchAll().forEach { match ->
+        NavigationMethodFingerprint.matchAll().forEach { match ->
             if (navigatorTypes.add(match.originalClassDef.type)) {
                 val navigatorClass = match.classDef
 
-                navigatorCanNavigateFingerprint(requestType).match(navigatorClass)
+                // The match is cached, so it is cleared before matching another navigator class.
+                NavigatorCanNavigateFingerprint.clearMatch()
+                NavigatorCanNavigateFingerprint.match(navigatorClass)
                     .method.addInstruction(0, setNavigatorInstruction)
 
                 navigatorClass.addPatchInterface(

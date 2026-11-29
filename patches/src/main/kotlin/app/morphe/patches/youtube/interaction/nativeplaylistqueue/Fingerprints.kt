@@ -37,13 +37,13 @@ internal object QueueSaveRequestFingerprint : Fingerprint(
 )
 
 /** The picker fragment reads its serialized endpoint from its arguments. */
-internal fun queueSavePickerFingerprint(requestType: String) = Fingerprint(
+internal object QueueSavePickerFingerprint : Fingerprint(
     parameters = listOf("Landroid/os/Bundle;"),
     returnType = "V",
     filters = listOf(
         fieldAccess(type = "Landroid/os/Bundle;", opcode = Opcode.IGET_OBJECT),
         string("navigation_endpoint", location = MatchAfterImmediately()),
-        methodCall(definingClass = requestType, name = "<init>")
+        methodCall(definingClass = { QueueSaveRequestFingerprint.originalClassDef.type }, name = "<init>")
     )
 )
 

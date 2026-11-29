@@ -103,7 +103,7 @@ internal fun createElementProtoParserHookPatch(
                         getReference<MethodReference>()?.name == "setHookedElement"
                     }
 
-                    elementConverterFingerprint(RenderNextEnablementCheckFingerprint.method).let { converter ->
+                    ElementConverterFingerprint.let { converter ->
                         converter.method.addInstruction(
                             converter.instructionMatches.first().index,
                             "invoke-static { }, $EXTENSION_CLASS->onRenderNextCheck()V"

@@ -75,8 +75,8 @@ internal object QueueNavigationItemFingerprint : Fingerprint(
  * Each implementation of the navigation method. These share no common instructions
  * (some are empty or only delegate), so the request parameter is what identifies them.
  */
-internal fun navigationMethodFingerprint(requestType: String) = Fingerprint(
+internal object NavigationMethodFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf(requestType)
+    parameters = { listOf(NavigationRequestFingerprint.originalClassDef.type) }
 )

@@ -143,9 +143,9 @@ internal fun videoEffectsPatch(
             }
 
             listOf(
-                imageReaderDrawFrameFingerprint(it.classDef.type) to
+                ImageReaderDrawFrameFingerprint to
                         "setVideoDataSpace(Landroid/media/Image;)V",
-                surfaceTextureDrawFrameFingerprint(it.classDef.type) to
+                SurfaceTextureDrawFrameFingerprint to
                         "setVideoDataSpace(Landroid/graphics/SurfaceTexture;)V"
             ).forEach { (fingerprint, setDataSpaceMethod) ->
                 fingerprint.let { match ->

@@ -158,7 +158,7 @@ internal object EglCreateSurfaceFingerprint : Fingerprint(
 /**
  * Draws the latest frame that the decoder put into an image reader.
  */
-internal fun imageReaderDrawFrameFingerprint(eglHelperType: String) = Fingerprint(
+internal object ImageReaderDrawFrameFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/libraries/youtube/media/player/exo2/ImageReaderMediaGlRenderer;",
     returnType = "V",
     parameters = listOf(),
@@ -166,7 +166,7 @@ internal fun imageReaderDrawFrameFingerprint(eglHelperType: String) = Fingerprin
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
-            type = eglHelperType
+            type = { EglCreateSurfaceFingerprint.originalClassDef.type }
         ),
         methodCall(
             definingClass = "Landroid/media/Image;",
@@ -178,14 +178,14 @@ internal fun imageReaderDrawFrameFingerprint(eglHelperType: String) = Fingerprin
 /**
  * Draws the latest frame that the decoder put into a surface texture.
  */
-internal fun surfaceTextureDrawFrameFingerprint(eglHelperType: String) = Fingerprint(
+internal object SurfaceTextureDrawFrameFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
-            type = eglHelperType
+            type = { EglCreateSurfaceFingerprint.originalClassDef.type }
         ),
         methodCall(
             definingClass = "Landroid/graphics/SurfaceTexture;",

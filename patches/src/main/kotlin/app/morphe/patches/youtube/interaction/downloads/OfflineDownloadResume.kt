@@ -94,14 +94,14 @@ internal fun hookOfflineDownloadResume() {
     val successMatchIndex: Int
     if (is_21_46_or_greater) {
         // The worker loads the saved player response in a Runnable, and its methods are public.
-        worker = offlinePlaybackWorkerRunnableFingerprint(descriptorType)
+        worker = OfflinePlaybackWorkerRunnableFingerprint
         val entryGetterMatch = worker.instructionMatches[1]
         entryGetter = entryGetterMatch.methodReference
         entryGetterOpcode = entryGetterMatch.instruction.opcode.name
         workerClassDef = mutableClassDefBy(entryGetter.definingClass)
         successMatchIndex = 2
     } else {
-        worker = offlinePlaybackWorkerLegacyFingerprint(descriptorType)
+        worker = OfflinePlaybackWorkerLegacyFingerprint
         entryGetter = offlinePlaybackEntryLegacyFingerprint(worker.classDef.type).method
         entryGetterOpcode = Opcode.INVOKE_DIRECT.name
         workerClassDef = worker.classDef

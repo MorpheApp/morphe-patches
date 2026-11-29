@@ -86,12 +86,16 @@ internal object PlaybackStartDescriptorIdsFingerprint : Fingerprint(
  * Runnable of the worker that loads the saved player response of a saved video
  * and returns it to the callback.
  */
-internal fun offlinePlaybackWorkerRunnableFingerprint(descriptorType: String) = Fingerprint(
+internal object OfflinePlaybackWorkerRunnableFingerprint : Fingerprint(
     name = "run",
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = descriptorType),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = { PlaybackStartDescriptorIdsFingerprint.originalClassDef.type }
+        ),
         // Returns the Downloads entry of a video ID from the store of the current account.
         methodCall(parameters = listOf("Ljava/lang/String;"), returnType = "L"),
         // Callback with the player response, after which the method returns.
@@ -109,7 +113,7 @@ internal fun offlinePlaybackWorkerRunnableFingerprint(descriptorType: String) = 
  * 21.46+
  *
  * Reads the worker of its Runnable.
- * Must be matched against the method of [offlinePlaybackWorkerRunnableFingerprint].
+ * Must be matched against the method of [OfflinePlaybackWorkerRunnableFingerprint].
  */
 internal fun offlinePlaybackRunnableWorkerFingerprint(workerType: String) = Fingerprint(
     filters = listOf(
@@ -122,10 +126,10 @@ internal fun offlinePlaybackRunnableWorkerFingerprint(workerType: String) = Fing
  *
  * Loads the saved player response of a saved video and returns it to the callback.
  */
-internal fun offlinePlaybackWorkerLegacyFingerprint(descriptorType: String) = Fingerprint(
+internal object OfflinePlaybackWorkerLegacyFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf(descriptorType, "L"),
+    parameters = { listOf(PlaybackStartDescriptorIdsFingerprint.originalClassDef.type, "L") },
     filters = listOf(
         // Callback with the player response, after which the method returns.
         methodCall(

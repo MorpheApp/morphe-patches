@@ -113,8 +113,8 @@ internal object NavigatorSetRepeatModeFingerprint : Fingerprint(
  * Checks if a navigator can navigate. The player checks this when the video starts,
  * long before the navigator plays another video.
  */
-internal fun navigatorCanNavigateFingerprint(requestType: String) = Fingerprint(
+internal object NavigatorCanNavigateFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf(requestType)
+    parameters = { listOf(NavigationRequestFingerprint.originalClassDef.type) }
 )
