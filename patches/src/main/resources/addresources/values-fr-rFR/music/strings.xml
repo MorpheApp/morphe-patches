@@ -127,7 +127,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_menu_summary">L\'option Télécharger des menus ouvre votre téléchargeur externe à la place</string>
   <string name="morphe_download_force_4k_summary">Enregistre les téléchargements en 1440p et 4K même si YouTube Music décide que cet appareil ne peut pas les lire</string>
   <string name="morphe_music_sync_in_app_downloads_title">Afficher les chansons téléchargées</string>
-  <string name="morphe_music_sync_in_app_downloads_summary">Les menus des chansons affichent \"Téléchargé\" pour les chansons téléchargées, et \"Télécharger\" propose de supprimer une chanson téléchargée</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">Les menus des chansons affichent \'Téléchargés\' pour les chansons téléchargées, et \'Télécharger\' pour proposer de supprimer une chanson téléchargée</string>
   <string name="morphe_export_download_folder_title">Exporter les téléchargements</string>
   <string name="morphe_export_download_folder_summary">"Exportez les chansons et vidéos enregistrées dans l'application vers le stockage de votre appareil à l'aide du menu déroulant de téléchargement dans l'application. Appuyez pour changer le dossier d'exportation
 
@@ -204,7 +204,7 @@ Dossier d'exportation : %s"</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
   <string name="morphe_music_crossfade_visionos_toast">Le fondu enchaîné ne fonctionne pas avec \'visionOS\'. Définissez \'Client par défaut\' dans \'Falsifier les flux vidéo\' sur \'TV Simply\'</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Le fondu enchaîné ne fonctionne pas avec ce client de falsification des flux vidéo</string>
-  <string name="morphe_music_crossfade_cast_unstable_toast">Le fondu enchaîné est désactivé pendant la diffusion</string>
+  <string name="morphe_music_crossfade_cast_unstable_toast">Le fondu enchaîné est désactivé pendant le casting sur un autre appareil</string>
   <string name="morphe_music_crossfade_about_how_title">Comment ça marche</string>
   <string name="morphe_music_crossfade_about_how_summary">"Le fondu enchaîné superpose la fin d'une chanson au début de la suivante, en utilisant la durée et la courbe que vous avez définies
 
@@ -220,7 +220,7 @@ L'écran de verrouillage ou la notification peut brièvement afficher un état o
 
 Mettre le fondu enchaîné en pause pour regarder un clip musical peut entraîner l'affichage d'un écran noir sur certaines vidéos. Mettre le fondu enchaîné en pause avant de sélectionner la chanson permet d'éviter ce problème"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Non pris en charge</string>
-  <string name="morphe_music_crossfade_about_unsupported_summary">Diffusion ou duplication audio (Chromecast, duplication de l\'écran ou audio)</string>
+  <string name="morphe_music_crossfade_about_unsupported_summary">Casting ou duplication audio (Chromecast, duplication de l\'écran ou audio)</string>
   <string name="morphe_music_crossfade_about_credit_title">Crédit</string>
   <string name="morphe_music_crossfade_about_credit_summary">Fonctionnalité de fondu enchaîné par VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
@@ -236,7 +236,7 @@ Mettre le fondu enchaîné en pause pour regarder un clip musical peut entraîne
   <string name="morphe_music_sonos_cast_sheet_title">Se connecter à un appareil</string>
   <string name="morphe_music_sonos_cast_searching">Recherche d\'enceintes sur votre réseau Wi-Fi…</string>
   <string name="morphe_music_sonos_cast_choose_speaker">Choisissez une enceinte sur votre réseau Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_casting_to">Diffusion vers %s</string>
+  <string name="morphe_music_sonos_cast_casting_to">Casting vers %s</string>
   <string name="morphe_music_sonos_cast_connected">Connectée</string>
   <string name="morphe_music_sonos_cast_disconnect">Déconnecter</string>
   <string name="morphe_music_sonos_cast_speakers_header">Enceintes sur le Wi-Fi</string>

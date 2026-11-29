@@ -582,27 +582,27 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_playlist_search_no_results">Aucun résultat trouvé dans cette playlist</string>
   <string name="morphe_playlist_search_failed">Impossible de rechercher dans cette playlist</string>
   <!-- interaction.cast.castingPatch -->
-  <string name="morphe_cast_screen_title">Diffusion</string>
-  <string name="morphe_cast_screen_summary">Maintenez la session de diffusion connectée et diffusez sans publicités</string>
+  <string name="morphe_cast_screen_title">Casting</string>
+  <string name="morphe_cast_screen_summary">Maintenez la session \'Caster\' connectée et diffusez sans publicité</string>
   <string name="morphe_restore_old_cast_behavior_title">Rétablir l\'ancien comportement \'Caster\'</string>
   <string name="morphe_restore_old_cast_behavior_summary">La session \'Caster\' reste connectée lorsque vous sélectionnez une autre vidéo ou fermez le lecteur, afin que les vidéos continuent d\'être lues sur la TV</string>
-  <string name="morphe_cast_ad_free_cast_menu_title">Afficher les appareils de diffusion sans publicités dans le menu de diffusion</string>
-  <string name="morphe_cast_ad_free_cast_menu_summary">Liste les appareils de diffusion de ce réseau une seconde fois dans le menu de diffusion, sous le nom \"(sans publicités)\". En choisir un permet de lire la vidéo sans publicités, via ce téléphone</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Afficher les appareils \'Caster\' sans publicité dans le menu \'Caster\'</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Liste une seconde fois les appareils \'Caster\' de ce réseau dans le menu \'Caster\', avec (sans publicité). En choisir un lit la vidéo sans publicité, via ce téléphone</string>
   <string name="morphe_cast_ad_free_codecs_title">Codecs vidéo</string>
-  <string name="morphe_cast_ad_free_codecs_summary">Les codecs plus récents offrent une meilleure qualité et des résolutions plus élevées, mais les anciens appareils de diffusion pourraient ne pas les lire</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Les codecs récents offrent une meilleure qualité et des résolutions plus élevées, mais les anciens appareils \'Caster\' peuvent ne pas les lire</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (tous les appareils, jusqu\'à 1080p)</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 et VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 et AV1</string>
   <string name="morphe_cast_ad_free_quality_title">Qualité vidéo</string>
-  <string name="morphe_cast_ad_free_quality_summary">La qualité la plus élevée est envoyée à l\'appareil Cast. Des qualités inférieures sont utilisées lorsque le réseau est lent</string>
+  <string name="morphe_cast_ad_free_quality_summary">Qualité maximale envoyée à l\'appareil \'Caster\'. Des qualités inférieures sont utilisées lorsque le réseau est lent</string>
   <string name="morphe_cast_ad_free_preparing">Préparation de la vidéo pour %s</string>
-  <string name="morphe_cast_ad_free_casting">Diffusion vers %s</string>
+  <string name="morphe_cast_ad_free_casting">Casting vers %s</string>
   <string name="morphe_cast_ad_free_play">Lire</string>
   <string name="morphe_cast_ad_free_pause">Pause</string>
-  <string name="morphe_cast_ad_free_stop">Arrêter la diffusion</string>
-  <string name="morphe_cast_ad_free_no_streams">Cette vidéo ne peut pas être diffusée sans publicités. Les flux en direct ne sont pas pris en charge</string>
-  <string name="morphe_cast_ad_free_failed">Impossible de diffuser vers %s</string>
-  <string name="morphe_cast_ad_free_notification_channel">Diffuser sans publicités</string>
+  <string name="morphe_cast_ad_free_stop">Arrêter le casting</string>
+  <string name="morphe_cast_ad_free_no_streams">Cette vidéo ne peut pas être castée sans publicité. Les flux en direct ne sont pas prises en charge</string>
+  <string name="morphe_cast_ad_free_failed">Impossible de caster vers %s</string>
+  <string name="morphe_cast_ad_free_notification_channel">Caster sans publicité</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
   <string name="morphe_share_copy_link_button_success">Lien copié dans le presse-papiers</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Lien avec horodatage copié dans le presse-papiers</string>
@@ -1281,9 +1281,9 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_reverse_playlist_autoplay_title">Lecture automatique de la playlist en ordre inverse</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Les playlists se lisent automatiquement de la dernière vidéo à la première. Les mix ne sont pas inversés</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
-  <string name="morphe_autoplay_control_title">Contrôle de la lecture auto</string>
+  <string name="morphe_autoplay_control_title">Contrôle de la lecture automatique</string>
   <string name="morphe_autoplay_control_summary">Ajoute un bouton au lecteur et une règle pour la vidéo suivante. Les playlists et les files d\'attente continuent, un Mix s\'arrête après un certain nombre de vidéos, une vidéo suggérée ne se lance jamais. Appuyez sur le bouton pour passer au mode suivant, ou appuyez longuement pour la liste</string>
-  <string name="morphe_autoplay_mode_title">Mode de lecture auto</string>
+  <string name="morphe_autoplay_mode_title">Mode de lecture automatique</string>
   <string name="morphe_autoplay_mode_entry_1">Auto</string>
   <string name="morphe_autoplay_mode_entry_2">Unique</string>
   <string name="morphe_autoplay_mode_entry_3">Désactivée</string>
@@ -1425,7 +1425,7 @@ Mise en page pour automobile
   <string name="morphe_shorts_player_type_regular_player">Le lecteur normal</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Lecteur normal en plein écran</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
-  <string name="morphe_shorts_autoplay_title">Lecture auto. des Shorts</string>
+  <string name="morphe_shorts_autoplay_title">Lecture automatique des Shorts</string>
   <string name="morphe_shorts_autoplay_summary">Passe automatiquement au Short suivant au lieu de répéter le Short actuel</string>
   <string name="morphe_shorts_autoplay_background_title">Lecture automatique en arrière-plan</string>
   <string name="morphe_shorts_autoplay_background_summary">Passe automatiquement au Short suivant lors de la lecture en arrière-plan</string>
@@ -1552,7 +1552,7 @@ Mise en page pour automobile
   <string name="morphe_custom_branding_icon_entry_11">Originale fourrure</string>
   <string name="morphe_custom_branding_icon_entry_12">Originale aquarelle</string>
   <string name="morphe_custom_branding_icon_entry_13">Originale classique</string>
-  <string name="morphe_custom_branding_icon_entry_14">Téléviseur rétro d\'origine</string>
+  <string name="morphe_custom_branding_icon_entry_14">Originale rétro TV</string>
   <!-- layout.branding.header.changeHeaderPatch -->
   <string name="morphe_header_logo_entry_1">Par défaut</string>
   <string name="morphe_header_logo_entry_2">Normal</string>
@@ -2043,7 +2043,7 @@ L'enregistrement automatique est facultatif. Il s'arrête en navigation privée 
   <string name="morphe_ghost_play_enabled_title">Activer le mode Fantôme</string>
   <string name="morphe_ghost_play_enabled_summary">Permet de regarder des vidéos, des Shorts, des recherches, des chaînes ou des sessions entières sélectionnés sans affecter l\'historique de visionnage ni les recommandations</string>
   <string name="morphe_ghost_play_mode_active_title">Mode Fantôme actif</string>
-  <string name="morphe_ghost_play_mode_active_summary">Lorsque activée, chaque vidéo que vous ouvrez normalement depuis les flux, les vidéos similaires ou la recherche est lue en mode Fantôme sans avoir à utiliser le menu à trois points</string>
+  <string name="morphe_ghost_play_mode_active_summary">Lorsque activée, chaque vidéo que vous ouvrez normalement depuis les flux, les vidéos similaires ou la recherche est lue en mode Fantôme sans avoir à utiliser le menu à trois points, et les recherches ne sont pas enregistrées dans l\'historique de recherche</string>
   <string name="morphe_ghost_play_persist_mode_title">Mémoriser le mode Fantôme après chaque redémarrage</string>
   <string name="morphe_ghost_play_persist_mode_summary">Maintient le mode Fantôme ACTIVÉ même après avoir fermé et rouvert YouTube</string>
   <string name="morphe_ghost_play_toolbar_button_title">Afficher un bouton \'Mode Fantôme\' dans la barre supérieure</string>

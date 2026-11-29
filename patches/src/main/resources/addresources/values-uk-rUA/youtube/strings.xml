@@ -583,11 +583,11 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_search_failed">Не вдалося виконати пошук у цьому списку відтворення</string>
   <!-- interaction.cast.castingPatch -->
   <string name="morphe_cast_screen_title">Трансляція</string>
-  <string name="morphe_cast_screen_summary">Підтримуйте підключення сесії трансляції та транслюйте без реклами</string>
+  <string name="morphe_cast_screen_summary">Зберігайте підключення сеансу Cast і транслюйте без реклами</string>
   <string name="morphe_restore_old_cast_behavior_title">Відновити стару поведінку Cast</string>
   <string name="morphe_restore_old_cast_behavior_summary">Сеанс Cast залишається підключеним під час вибору іншого відео або закриття плеєра, тому відео продовжують відтворюватися на телевізорі</string>
   <string name="morphe_cast_ad_free_cast_menu_title">Показувати пристрої Cast без реклами в меню трансляції</string>
-  <string name="morphe_cast_ad_free_cast_menu_summary">Повторно виводить список пристроїв Cast цієї мережі в меню трансляції з позначкою \"(без реклами)\". Вибір такого пристрою дозволяє відтворювати відео без реклами через цей телефон</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Повторно виводить список пристроїв Cast цієї мережі в меню трансляції з позначкою \"(без реклами)\". Якщо вибрати такий пристрій, відео відтворюється без реклами через цей телефон</string>
   <string name="morphe_cast_ad_free_codecs_title">Відеокодеки</string>
   <string name="morphe_cast_ad_free_codecs_summary">Новіші кодеки забезпечують кращу якість і вищу роздільну здатність, але старіші пристрої Cast можуть їх не підтримувати</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (усі пристрої, до 1080p)</string>
@@ -600,7 +600,7 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_play">Відтворити</string>
   <string name="morphe_cast_ad_free_pause">Пауза</string>
   <string name="morphe_cast_ad_free_stop">Зупинити трансляцію</string>
-  <string name="morphe_cast_ad_free_no_streams">Це відео неможливо транслювати без реклами. Прямі ефіри не підтримуються</string>
+  <string name="morphe_cast_ad_free_no_streams">Це відео неможливо транслювати без реклами. Прямі трансляції не підтримуються</string>
   <string name="morphe_cast_ad_free_failed">Не вдалося транслювати на %s</string>
   <string name="morphe_cast_ad_free_notification_channel">Трансляція без реклами</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
@@ -974,7 +974,7 @@ Second \"item\" text"</string>
   <string name="morphe_tap_to_seek_summary">Натисніть будь-де на смузі відтворення, щоб перейти до цієї позиції замість перетягування</string>
   <!-- interaction.seekbar.smoothSeekbarPatch -->
   <string name="morphe_smooth_seekbar_title">Увімкнути плавний повзунок перемотування</string>
-  <string name="morphe_smooth_seekbar_summary">Прогрес повзунка перемотування рухається безперервно під час відтворення відео, замість того щоб стрибати раз на секунду</string>
+  <string name="morphe_smooth_seekbar_summary">Прогрес повзунка перемотування рухається безперервно під час відтворення відео, а не стрибками раз на секунду</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
   <string name="morphe_custom_seekbar_thumb_title">Увімкнути власний бігунок смуги відтворення</string>
   <string name="morphe_custom_seekbar_thumb_summary">Замінює бігунок смуги відтворення власним зображенням або анімованим GIF</string>
@@ -2041,7 +2041,7 @@ AVC (H.264)
   <string name="morphe_ghost_play_enabled_title">Увімкнути режим привида</string>
   <string name="morphe_ghost_play_enabled_summary">Дозволяє переглядати вибрані відео, Shorts, пошукові запити, канали або цілі сеанси, не впливаючи на історію переглядів або рекомендації</string>
   <string name="morphe_ghost_play_mode_active_title">Режим привида активний</string>
-  <string name="morphe_ghost_play_mode_active_summary">Якщо ввімкнено, кожне відео, яке ви відкриваєте звичайним способом зі стрічок, пов\'язаних відео чи пошуку, відтворюється в режимі привида без використання меню з трьома крапками</string>
+  <string name="morphe_ghost_play_mode_active_summary">Якщо ввімкнено, кожне відео, яке ви відкриваєте звичайним способом зі стрічок, пов\'язаних відео чи пошуку, відтворюється в режимі привида без використання меню з трьома крапками, а пошукові запити не зберігаються в історії пошуку</string>
   <string name="morphe_ghost_play_persist_mode_title">Запам\'ятовувати режим привида після перезапусків</string>
   <string name="morphe_ghost_play_persist_mode_summary">Залишає режим привида увімкненим навіть після закриття та повторного відкриття YouTube</string>
   <string name="morphe_ghost_play_toolbar_button_title">Показувати перемикач режиму привида у верхній панелі</string>
