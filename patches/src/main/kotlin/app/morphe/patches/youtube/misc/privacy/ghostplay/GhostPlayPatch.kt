@@ -234,7 +234,7 @@ val ghostPlayPatch = patch(
             addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static { p0, p1 }, $EXTENSION_EXTERNAL_LINKS_CLASS->shouldBlockStart(Landroid/app/Activity;Landroid/content/Intent;)Z
+                    invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->shouldBlockStart(Landroid/app/Activity;)Z
                     move-result v0
                     if-eqz v0, :start
                     return-void

@@ -429,23 +429,11 @@ public final class LocalQueuePatch {
 
         Utils.runOnBackgroundThread(() -> {
             try {
-                JSONObject details = fetchOEmbed(item.videoId);
-                String title;
-                String author;
-                if (details != null) {
-                    title = details.optString("title");
-                    author = details.optString("author_name");
-                } else {
-                    // oEmbed has no title for videos whose uploader disabled embedding.
-                    details = fetchPlayerDetails(item.videoId);
-                    if (details == null) return;
-                    title = details.optString("title");
-                    author = details.optString("author");
-                }
-                if (title.isEmpty() && author.isEmpty()) return;
+                VideoDetails details = fetchVideoDetails(item.videoId);
+                if (details == null) return;
 
-                if (!title.isEmpty()) item.title = title;
-                if (!author.isEmpty()) item.author = author;
+                if (!details.title().isEmpty()) item.title = details.title();
+                if (!details.author().isEmpty()) item.author = details.author();
                 synchronized (LOCK) {
                     save();
                 }
@@ -466,8 +454,38 @@ public final class LocalQueuePatch {
         });
     }
 
+    /**
+     * Title and channel name of a video. One of them can be empty.
+     */
+    public record VideoDetails(String title, String author) {
+    }
+
+    /**
+     * Fetches the title and channel name of a video, without the account.
+     *
+     * @return The details, or null if the video has neither.
+     */
     @Nullable
-    public static JSONObject fetchOEmbed(String videoId) throws IOException, JSONException {
+    public static VideoDetails fetchVideoDetails(String videoId) throws IOException, JSONException {
+        JSONObject details = fetchOEmbed(videoId);
+        String title;
+        String author;
+        if (details != null) {
+            title = details.optString("title");
+            author = details.optString("author_name");
+        } else {
+            // oEmbed has no title for videos whose uploader disabled embedding.
+            details = fetchPlayerDetails(videoId);
+            if (details == null) return null;
+            title = details.optString("title");
+            author = details.optString("author");
+        }
+        if (title.isEmpty() && author.isEmpty()) return null;
+        return new VideoDetails(title, author);
+    }
+
+    @Nullable
+    private static JSONObject fetchOEmbed(String videoId) throws IOException, JSONException {
         //noinspection CharsetObjectCanBeUsed
         String watchUrl = URLEncoder.encode("https://www.youtube.com/watch?v=" + videoId, "UTF-8");
         HttpURLConnection connection = Requester.openConnection(

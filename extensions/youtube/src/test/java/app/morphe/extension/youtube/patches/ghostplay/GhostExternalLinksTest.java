@@ -8,9 +8,7 @@
 package app.morphe.extension.youtube.patches.ghostplay;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -25,6 +23,7 @@ public class GhostExternalLinksTest {
                 "https://youtube.com/watch?v=" + ID + "&t=42s",
                 "https://m.youtube.com/watch?feature=share&v=" + ID,
                 "https://www.youtube.com/watch?v=" + ID + "&list=PL0123456789",
+                "https://www.youtube.com/watch?v=" + ID + "#t=10",
                 "http://www.youtube.com/watch?v=" + ID,
                 "https://WWW.YouTube.com/watch?v=" + ID,
                 "https://youtu.be/" + ID,
@@ -66,14 +65,5 @@ public class GhostExternalLinksTest {
         for (String link : links) {
             assertNull(link, GhostExternalLinks.parseVideoId(link));
         }
-    }
-
-    @Test
-    public void recognizesShortsLinks() {
-        assertTrue(GhostExternalLinks.isShortsLink("https://www.youtube.com/shorts/" + ID));
-        assertTrue(GhostExternalLinks.isShortsLink("https://m.youtube.com/shorts/" + ID));
-        assertFalse(GhostExternalLinks.isShortsLink("https://www.youtube.com/watch?v=" + ID));
-        assertFalse(GhostExternalLinks.isShortsLink("https://youtu.be/" + ID));
-        assertFalse(GhostExternalLinks.isShortsLink(null));
     }
 }

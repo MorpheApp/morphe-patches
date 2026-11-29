@@ -8,7 +8,6 @@
 package app.morphe.extension.youtube.patches.ghostplay;
 
 import android.app.Activity;
-import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
 
@@ -17,11 +16,13 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.OpenSharedLinksActivity;
+import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -39,25 +40,28 @@ public final class GhostExternalLinks {
         GHOST
     }
 
-    private static final Pattern VIDEO_ID_PATTERN = Pattern.compile("[A-Za-z0-9_-]{11}");
+    private static final List<String> YOUTUBE_HOSTS = Arrays.asList(
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com"
+    );
+
+    private static final String SHORTS_PATH_PREFIX = "/shorts/";
 
     /**
-     * The activity of the link that waits for the choice. It must not open the app.
+     * Paths that are followed by the video id.
+     */
+    private static final List<String> VIDEO_PATH_PREFIXES = Arrays.asList(
+            SHORTS_PATH_PREFIX,
+            "/live/",
+            "/embed/",
+            "/v/"
+    );
+
+    /**
+     * Link activity that waits for the choice. It must not open the app.
      */
     private static WeakReference<Activity> askingActivityRef = new WeakReference<>(null);
-
-    /**
-     * Time the link of a choice opens without asking again.
-     */
-    private static final long CHOSEN_LINK_WINDOW_MILLISECONDS = 10_000;
-
-    /**
-     * Link of the last choice. It opens again with the intent of the other app, which can name that app
-     * as the referrer, and YouTube drops unknown extras, so it is kept here.
-     */
-    @Nullable
-    private static volatile String chosenLink;
-    private static volatile long chosenLinkTime;
 
     private GhostExternalLinks() {
     }
@@ -79,16 +83,13 @@ public final class GhostExternalLinks {
             }
             Intent intent = activity.getIntent();
             Uri link = intent.getData();
-            String url = link == null ? null : link.toString();
-            if (consumeChosenLink(url)) {
-                return true;
-            }
-            String videoId = parseVideoId(url);
+            String videoId = parseVideoId(link == null ? null : link.toString());
             if (videoId == null || !isFromOtherApp(activity, link)) {
                 return true;
             }
-            if (GhostPlayPatch.isSessionGhostActive()
-                    || (isShortsLink(url) && Settings.GHOST_PLAY_AUTO_SHORTS.get())) {
+            String path = link.getPath();
+            if (GhostPlayPatch.isSessionGhostActive() || (Settings.GHOST_PLAY_AUTO_SHORTS.get()
+                    && path != null && path.startsWith(SHORTS_PATH_PREFIX))) {
                 // Plays in Ghost mode anyway.
                 return true;
             }
@@ -100,9 +101,9 @@ public final class GhostExternalLinks {
             }
 
             Logger.printDebug(() -> "Asking how to open link of another app: " + videoId);
-            askingActivityRef = new WeakReference<>(activity);
             activity.startActivity(new Intent(activity, GhostLinkActivity.class)
                     .putExtra(GhostLinkActivity.EXTRA_LINK, new Intent(intent)));
+            askingActivityRef = new WeakReference<>(activity);
             return false;
         } catch (Exception ex) {
             Logger.printException(() -> "onResolveLink failure", ex);
@@ -112,37 +113,17 @@ public final class GhostExternalLinks {
 
     /**
      * Injection point. The activity that opens the links of other apps opens the app.
-     * Some versions open the app even if the link is not resolved.
+     * Some app versions open the app even if the link is not resolved.
      *
      * @return If the app must not open, as the link waits for the choice.
      */
-    public static boolean shouldBlockStart(Activity activity, Intent intent) {
-        if (askingActivityRef.get() != activity) {
-            return false;
-        }
-        ComponentName component = intent.getComponent();
-        return component == null || !GhostLinkActivity.class.getName().equals(component.getClassName());
+    public static boolean shouldBlockStart(Activity activity) {
+        return askingActivityRef.get() == activity;
     }
 
     /**
-     * The link opens next without asking, as it was chosen how to open it.
-     */
-    static void setChosenLink(String url) {
-        chosenLink = url;
-        chosenLinkTime = System.currentTimeMillis();
-    }
-
-    private static boolean consumeChosenLink(@Nullable String url) {
-        String chosen = chosenLink;
-        if (url == null || !url.equals(chosen)) {
-            return false;
-        }
-        chosenLink = null;
-        return System.currentTimeMillis() - chosenLinkTime < CHOSEN_LINK_WINDOW_MILLISECONDS;
-    }
-
-    /**
-     * The app also opens links with this activity, such as the links that other apps send to the share menu.
+     * The links that the app opens itself come from this app, except the links
+     * that other apps send to the share menu.
      */
     private static boolean isFromOtherApp(Activity activity, Uri link) {
         Uri referrer = activity.getReferrer();
@@ -168,60 +149,47 @@ public final class GhostExternalLinks {
                 return null;
             }
             scheme = scheme.toLowerCase(Locale.ROOT);
-
             if (scheme.equals("vnd.youtube")) {
                 // vnd.youtube:VIDEO_ID or vnd.youtube://VIDEO_ID
                 return toVideoId(firstSegment(uri.getSchemeSpecificPart()));
             }
-            if (!scheme.equals("http") && !scheme.equals("https") || uri.getHost() == null) {
+
+            String host = uri.getHost();
+            if (!scheme.equals("http") && !scheme.equals("https") || host == null) {
                 return null;
             }
-
-            String host = uri.getHost().toLowerCase(Locale.ROOT);
+            host = host.toLowerCase(Locale.ROOT);
             String path = uri.getPath() == null ? "" : uri.getPath();
             if (host.equals("youtu.be")) {
                 return toVideoId(firstSegment(path));
             }
-            if (!host.equals("youtube.com") && !host.equals("www.youtube.com") && !host.equals("m.youtube.com")) {
+            if (!YOUTUBE_HOSTS.contains(host)) {
                 return null;
             }
             if (path.equals("/watch") || path.equals("/watch/")) {
-                return toVideoId(queryParameter(uri.getRawQuery(), "v"));
+                return toVideoId(GhostPlayPatch.extractQueryParam(url, "v"));
             }
-            for (String prefix : new String[]{"/shorts/", "/live/", "/embed/", "/v/"}) {
+            for (String prefix : VIDEO_PATH_PREFIXES) {
                 if (path.startsWith(prefix)) {
                     return toVideoId(firstSegment(path.substring(prefix.length())));
                 }
             }
             return null;
         } catch (URISyntaxException ex) {
-            Logger.printDebug(() -> "Could not parse link: " + url);
+            Logger.printDebug(() -> "Could not parse link: " + url, ex);
             return null;
-        }
-    }
-
-    static boolean isShortsLink(@Nullable String url) {
-        try {
-            URI uri = new URI(url);
-            return uri.getPath() != null && uri.getPath().startsWith("/shorts/") && parseVideoId(url) != null;
-        } catch (Exception ex) {
-            return false;
         }
     }
 
     @Nullable
     private static String toVideoId(@Nullable String value) {
-        return value != null && VIDEO_ID_PATTERN.matcher(value).matches() ? value : null;
+        return VideoInformation.isVideoId(value) ? value : null;
     }
 
     /**
      * @return The text up to the first '/', '?' or '#', after any leading slashes.
      */
-    @Nullable
-    private static String firstSegment(@Nullable String value) {
-        if (value == null) {
-            return null;
-        }
+    private static String firstSegment(String value) {
         int start = 0;
         while (start < value.length() && value.charAt(start) == '/') {
             start++;
@@ -231,19 +199,5 @@ public final class GhostExternalLinks {
             end++;
         }
         return value.substring(start, end);
-    }
-
-    @Nullable
-    private static String queryParameter(@Nullable String query, String key) {
-        if (query == null) {
-            return null;
-        }
-        String prefix = key + "=";
-        for (String part : query.split("&")) {
-            if (part.startsWith(prefix)) {
-                return part.substring(prefix.length());
-            }
-        }
-        return null;
     }
 }

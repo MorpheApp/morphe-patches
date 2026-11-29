@@ -133,7 +133,10 @@ internal object PtrackingSendFingerprint : Fingerprint(
 internal object UrlActivityResolveLinkFingerprint : Fingerprint(
     definingClass = URL_ACTIVITY_CLASS,
     returnType = "Z",
-    parameters = listOf("Z")
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(smali = "Landroid/content/Intent;->getData()Landroid/net/Uri;")
+    )
 )
 
 /**

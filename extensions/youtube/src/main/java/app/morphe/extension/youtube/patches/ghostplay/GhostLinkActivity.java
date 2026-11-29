@@ -31,8 +31,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import org.json.JSONObject;
-
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 
@@ -232,11 +231,8 @@ public class GhostLinkActivity extends Activity {
         ImageView icon = new ImageView(context);
         int iconSize = ghost ? Dim.dp24 : Dim.dp20;
         icon.setLayoutParams(new FrameLayout.LayoutParams(iconSize, iconSize, Gravity.CENTER));
-        int iconId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
-                ghost ? "morphe_ghost_play_flyout" : "morphe_ghost_play_open_normally");
-        if (iconId != 0) {
-            icon.setImageResource(iconId);
-        }
+        icon.setImageResource(ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
+                ghost ? "morphe_ghost_play_flyout" : "morphe_ghost_play_open_normally"));
         icon.setImageTintList(ColorStateList.valueOf(ghost ? GhostTheme.onAccent() : foreground));
         orb.addView(icon);
         card.addView(orb);
@@ -251,7 +247,7 @@ public class GhostLinkActivity extends Activity {
         TextView title = new TextView(context);
         title.setText(str(ghost
                 ? "morphe_ghost_play_external_links_open_ghost"
-                : "morphe_ghost_play_external_links_open_normally"));
+                : "morphe_ghost_play_external_links_entry_normal"));
         title.setTextColor(foreground);
         title.setTextSize(15f);
         title.setTypeface(null, Typeface.BOLD);
@@ -278,21 +274,22 @@ public class GhostLinkActivity extends Activity {
             }
         });
         Utils.runOnBackgroundThread(() -> {
-            JSONObject details = null;
+            LocalQueuePatch.VideoDetails details = null;
             try {
-                details = LocalQueuePatch.fetchOEmbed(videoId);
-            } catch (Exception ex) {
+                details = LocalQueuePatch.fetchVideoDetails(videoId);
+            } catch (IOException ex) {
                 Logger.printInfo(() -> "Could not load details of: " + videoId, ex);
+            } catch (Exception ex) {
+                Logger.printException(() -> "loadDetails failure", ex);
             }
-            final String videoTitle = details == null ? "" : details.optString("title");
-            final String author = details == null ? "" : details.optString("author_name");
+            final LocalQueuePatch.VideoDetails result = details;
             Utils.runOnMainThread(() -> {
-                if (videoTitle.isEmpty()) {
+                if (result == null || result.title().isEmpty()) {
                     title.setText(url);
                     channel.setText(str("morphe_ghost_play_external_links_no_details"));
                 } else {
-                    title.setText(videoTitle);
-                    channel.setText(author);
+                    title.setText(result.title());
+                    channel.setText(result.author());
                 }
                 placeholder.setVisibility(View.GONE);
                 texts.setVisibility(View.VISIBLE);
@@ -312,10 +309,12 @@ public class GhostLinkActivity extends Activity {
             } finally {
                 connection.disconnect();
             }
-        } catch (Exception ex) {
+        } catch (IOException ex) {
             Logger.printInfo(() -> "Could not load thumbnail of: " + videoId, ex);
-            return null;
+        } catch (Exception ex) {
+            Logger.printException(() -> "downloadThumbnail failure", ex);
         }
+        return null;
     }
 
     private void choose(Intent link, String videoId, boolean ghost, boolean remember) {
@@ -333,10 +332,13 @@ public class GhostLinkActivity extends Activity {
             if (ghost) {
                 GhostPlayPatch.prepareGhostLaunch(videoId);
             }
-            GhostExternalLinks.setChosenLink(String.valueOf(link.getData()));
             // Without the flags of the other app, as a new task flag would only bring back
-            // the task of this activity, which has the same intent.
-            startActivity(new Intent(link).setFlags(0));
+            // the task of this activity, which has the same intent. Without the referrer
+            // of the other app, so the link now comes from this app and is not asked again.
+            Intent intent = new Intent(link).setFlags(0);
+            intent.removeExtra(Intent.EXTRA_REFERRER);
+            intent.removeExtra(Intent.EXTRA_REFERRER_NAME);
+            startActivity(intent);
         } catch (Exception ex) {
             Logger.printException(() -> "choose failure", ex);
         }
