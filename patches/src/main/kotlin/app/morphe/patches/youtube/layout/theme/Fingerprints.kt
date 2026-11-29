@@ -505,16 +505,3 @@ internal object CinematicBackgroundPropertyFingerprint : Fingerprint(
         methodCall(smali = "Landroid/widget/FrameLayout;->setAlpha(F)V")
     )
 )
-
-/**
- * Constructor of the linear gradient of an Elements component, which keeps the colors of the gradient. Matches
- * 2 classes, one for each Elements renderer of the app.
- */
-internal object ElementsLinearGradientConstructorFingerprint : Fingerprint(
-    name = "<init>",
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "[I"),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "[F"),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/graphics/PointF;")
-    )
-)

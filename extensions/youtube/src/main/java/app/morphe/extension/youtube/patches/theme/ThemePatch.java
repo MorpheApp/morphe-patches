@@ -58,6 +58,10 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
+import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
+import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.patches.components.Filter;
+import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -67,7 +71,6 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
@@ -318,44 +321,24 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * Injection point.
-     * <p>
-     * The colors of a linear gradient of an Elements component, which the server gives as values.
-     * <p>
-     * The end of the collapsed text of the description panel is faded with gradients that start transparent and end
-     * in one color: the opaque dark or light background of the app, and the translucent tint of the text box over
-     * it. The background is the one of the app and not the selected one, so the fade shows as a band. The fade
-     * into the background is given the selected background color, and the fade into the tint is kept as is,
-     * because the tint is drawn over the selected background the same way.
+     * Removes the fade at the end of the collapsed text of a description, an image of the description element
+     * with a gradient into the background color of the app. The app does not give the element the selected
+     * background color, so with a theme color the fade shows as a band over the end of the text.
      */
-    public static int[] getGradientColors(int[] colors) {
-        try {
-            if (colors == null || colors.length < 2 || Color.alpha(colors[0]) != 0
-                    || ThemeColorPatch.isAppDefaultColor() || !EngagementPanel.isDescription()) {
-                return colors;
-            }
+    public static final class DescriptionFadeFilter extends Filter {
+        private static final String DESCRIPTION_TEXT_PATH = "description_rich_text_list.e";
 
-            final int rgb = colors[0] & 0x00FFFFFF;
-            for (int color : colors) {
-                if ((color & 0x00FFFFFF) != rgb) return colors;
-            }
-
-            // Only the fade into the background ends opaque.
-            if (Color.alpha(colors[colors.length - 1]) != 0xFF) {
-                return colors;
-            }
-
-            final int backgroundRgb = getThemeBackgroundColor() & 0x00FFFFFF;
-            // A new array, the app can use the array of the colors elsewhere.
-            final int[] themedColors = new int[colors.length];
-            for (int i = 0; i < colors.length; i++) {
-                themedColors[i] = (colors[i] & 0xFF000000) | backgroundRgb;
-            }
-            return themedColors;
-        } catch (Exception ex) {
-            Logger.printException(() -> "getGradientColors failure", ex);
+        public DescriptionFadeFilter() {
+            addPathCallbacks(new StringFilterGroup(null, "gradient_container.e"));
         }
-        return colors;
+
+        @Override
+        public boolean isFiltered(ContextInterface contextInterface, String identifier, String accessibility,
+                                  CharSequence path, byte[] buffer, BufferAsciiStrings asciiStrings,
+                                  StringFilterGroup matchedGroup, FilterContentType contentType,
+                                  int contentIndex) {
+            return !ThemeColorPatch.isAppDefaultColor() && Utils.contains(path, DESCRIPTION_TEXT_PATH);
+        }
     }
 
     /**
