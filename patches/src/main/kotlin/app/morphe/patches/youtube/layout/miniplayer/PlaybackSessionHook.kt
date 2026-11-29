@@ -91,7 +91,9 @@ internal fun installPlaybackSessionHooks() {
         "$EXTENSION_SESSION_CLASS->attachAccount"
     )
 
+    // Other patches can hook the same method, so its instructions are matched again.
     MediaSessionFingerprint.let {
+        it.clearMatch()
         it.method.apply {
             val index = it.instructionMatches.first().index
             val register = getInstruction<FiveRegisterInstruction>(index).registerC

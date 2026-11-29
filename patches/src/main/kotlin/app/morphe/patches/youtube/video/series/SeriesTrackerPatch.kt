@@ -143,7 +143,9 @@ val seriesTrackerPatch = patch(
             )
         }
 
+        // Other patches can hook the same method, so its instructions are matched again.
         MediaSessionFingerprint.let {
+            it.clearMatch()
             it.method.apply {
                 val index = it.instructionMatches.first().index
                 val register = this.getInstruction<FiveRegisterInstruction>(index).registerC
