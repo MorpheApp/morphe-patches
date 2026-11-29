@@ -12,19 +12,20 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patches.reddit.misc.feed.FeedContextToStringFingerprint
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
 
 /**
- * Lambda case that constructs and dispatches [OnVoteClicked] when a feed vote button is tapped.
- * Captures the feed event sink field, the score bar fields, and the [OnVoteClicked] constructor.
+ * Feed vote button click, which sends OnVoteClicked to the onEvent function of the feed context.
+ * Reads the fields of the score bar in this order: link id, vote, promoted, unique id, identifier.
  */
-internal object VoteButtonLambdaFingerprint : Fingerprint(
+internal object VoteButtonClickFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
+            definingClass = { FeedContextToStringFingerprint.classDef.type },
             type = "Lkotlin/jvm/functions/Function1;"
         ),
         fieldAccess(
@@ -63,7 +64,7 @@ internal object VoteButtonLambdaFingerprint : Fingerprint(
 )
 
 /**
- * Constructor of the score bar UI model. Matched against the score bar class.
+ * Constructor of the score bar model. Matched against the score bar class.
  */
 internal object ScoreBarConstructorFingerprint : Fingerprint(
     name = "<init>",
@@ -72,14 +73,16 @@ internal object ScoreBarConstructorFingerprint : Fingerprint(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
             type = "Lcom/reddit/domain/model/vote/VoteDirection;"
-        )
+        ),
+        opcode(Opcode.RETURN_VOID)
     )
 )
 
 /**
- * Primary constructor of the feed event sink wrapper class. Matched against the sink class.
+ * Constructor of the feed context, which sets the onEvent function that receives all feed events.
  */
-internal object SinkConstructorFingerprint : Fingerprint(
+internal object FeedContextConstructorFingerprint : Fingerprint(
+    classFingerprint = FeedContextToStringFingerprint,
     name = "<init>",
     filters = listOf(
         fieldAccess(
@@ -87,81 +90,74 @@ internal object SinkConstructorFingerprint : Fingerprint(
             definingClass = "this",
             type = "Lkotlin/jvm/functions/Function1;"
         )
-    ),
-    custom = { method, _ ->
-        method.parameterTypes.firstOrNull()?.toString() == "Lkotlin/jvm/functions/Function1;" &&
-            !AccessFlags.SYNTHETIC.isSet(method.accessFlags)
-    }
+    )
 )
 
-internal object TransitionParamsToStringFingerprint : Fingerprint(
+internal object PostTransitionParamsToStringFingerprint : Fingerprint(
     name = "toString",
-    parameters = listOf(),
     returnType = "Ljava/lang/String;",
+    parameters = listOf(),
     filters = listOf(
         string("PostTransitionParams(postBounds="),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = "this",
-            type = "Landroid/graphics/RectF;",
-            location = MatchAfterWithin(5)
-        ),
-        string(", postMediaBounds="),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = "this",
-            type = "Landroid/graphics/RectF;",
-            location = MatchAfterWithin(5)
-        )
+        string(", postMediaBounds=")
     )
 )
-
-private fun clickEventConstructorFilters(includeClickLocation: Boolean) = buildList {
-    add(
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = "Ljava/lang/String;"
-        )
-    )
-    if (includeClickLocation) {
-        add(
-            fieldAccess(
-                opcode = Opcode.IPUT_OBJECT,
-                definingClass = "this",
-                type = "Lcom/reddit/ads/analytics/ClickLocation;"
-            )
-        )
-    }
-    add(
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = { TransitionParamsToStringFingerprint.originalClassDef }
-        )
-    )
-}
-
-private fun hasFirstStringParameter(method: Method) =
-    method.parameterTypes.firstOrNull()?.toString() == "Ljava/lang/String;"
 
 internal object OnClickLinkConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/feeds/ui/events/OnClickLink;",
     name = "<init>",
-    filters = clickEventConstructorFilters(includeClickLocation = true),
-    custom = { method, _ -> hasFirstStringParameter(method) }
+    filters = listOf(
+        // Link id.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/ads/analytics/ClickLocation;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { PostTransitionParamsToStringFingerprint.classDef.type }
+        )
+    )
 )
 
 internal object OnClickImageConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/feeds/ui/events/OnClickImage;",
     name = "<init>",
-    filters = clickEventConstructorFilters(includeClickLocation = false),
-    custom = { method, _ -> hasFirstStringParameter(method) }
+    filters = listOf(
+        // Link id.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { PostTransitionParamsToStringFingerprint.classDef.type }
+        )
+    )
 )
 
 internal object OnClickGalleryImageConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/feeds/ui/events/OnClickGalleryImage;",
     name = "<init>",
-    filters = clickEventConstructorFilters(includeClickLocation = false),
-    custom = { method, _ -> hasFirstStringParameter(method) }
+    filters = listOf(
+        // Link id.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { PostTransitionParamsToStringFingerprint.classDef.type }
+        )
+    )
 )
