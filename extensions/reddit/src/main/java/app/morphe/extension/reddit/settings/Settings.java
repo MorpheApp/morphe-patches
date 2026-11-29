@@ -13,11 +13,11 @@ import static app.morphe.extension.shared.settings.Setting.parent;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 import static app.morphe.extension.shared.settings.Setting.parentsAll;
 
-import java.util.List;
-
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch.AutoModeratorComments;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch.CollapseAllScope;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch.CommentLinePalette;
+import app.morphe.extension.reddit.patches.CustomThemePatch.CustomColorAvailability;
+import app.morphe.extension.reddit.patches.CustomThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch.ScrollSpeed;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.FrostedGlassAvailability;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassColor;
@@ -26,7 +26,6 @@ import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.FeedDim;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.PanelWidth;
 import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch.PrivateBrowsingMode;
-import app.morphe.extension.reddit.patches.RedditThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch.GridColumns;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
@@ -35,7 +34,6 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
@@ -112,6 +110,10 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting COPY_TEXT = new BooleanSetting("morphe_copy_text", FALSE, true);
     public static final BooleanSetting CUSTOM_FONT = new BooleanSetting("morphe_custom_font", FALSE, true);
     public static final StringSetting CUSTOM_FONT_FILE_PATH = new StringSetting("morphe_custom_font_file_path", "", true);
+    public static final EnumSetting<ThemeBackground> CUSTOM_THEME_DARK = new EnumSetting<>("morphe_custom_theme_dark", ThemeBackground.APP_DEFAULT, true);
+    public static final StringSetting CUSTOM_THEME_DARK_COLOR = new StringSetting("morphe_custom_theme_dark_color", "#263756", true, new CustomColorAvailability(CUSTOM_THEME_DARK));
+    public static final EnumSetting<ThemeBackground> CUSTOM_THEME_LIGHT = new EnumSetting<>("morphe_custom_theme_light", ThemeBackground.APP_DEFAULT, true);
+    public static final StringSetting CUSTOM_THEME_LIGHT_COLOR = new StringSetting("morphe_custom_theme_light_color", "#F3EBDD", true, new CustomColorAvailability(CUSTOM_THEME_LIGHT));
     public static final BooleanSetting DISABLE_HOME_FEED_AUTO_REFRESH = new BooleanSetting("morphe_disable_home_feed_auto_refresh", FALSE);
     public static final BooleanSetting DISABLE_HOME_FEED_SWIPE = new BooleanSetting("morphe_disable_home_feed_swipe", FALSE, true);
     public static final BooleanSetting DISABLE_MODERN_HOME = new BooleanSetting("morphe_disable_modern_home", FALSE, true);
@@ -158,16 +160,6 @@ public class Settings extends BaseSettings {
             new BooleanSetting("morphe_post_side_panel_remember_width", TRUE, parent(POST_SIDE_PANEL));
     public static final EnumSetting<FeedDim> POST_SIDE_PANEL_DIM =
             new EnumSetting<>("morphe_post_side_panel_dim", FeedDim.MEDIUM, parent(POST_SIDE_PANEL));
-    public static final EnumSetting<ThemeBackground> REDDIT_THEME_LIGHT_PRESET = new EnumSetting<>(
-            "morphe_reddit_theme_light_preset", ThemeBackground.APP_DEFAULT, true);
-    public static final EnumSetting<ThemeBackground> REDDIT_THEME_DARK_PRESET = new EnumSetting<>(
-            "morphe_reddit_theme_dark_preset", ThemeBackground.APP_DEFAULT, true);
-    public static final StringSetting REDDIT_THEME_LIGHT_BACKGROUND = new StringSetting(
-            "morphe_reddit_theme_light_background", "#F3EBDD", true,
-            new CustomThemeColorAvailability(REDDIT_THEME_LIGHT_PRESET));
-    public static final StringSetting REDDIT_THEME_DARK_BACKGROUND = new StringSetting(
-            "morphe_reddit_theme_dark_background", "#263756", true,
-            new CustomThemeColorAvailability(REDDIT_THEME_DARK_PRESET));
     public static final BooleanSetting REMEMBER_COLLAPSED_COMMENTS = new BooleanSetting("morphe_remember_collapsed_comments", TRUE);
     public static final BooleanSetting REMOVE_NOTIFICATION_DIALOG = new BooleanSetting("morphe_remove_notification_dialog", FALSE, true);
     public static final BooleanSetting REMOVE_NSFW_DIALOG = new BooleanSetting("morphe_remove_nsfw_dialog", FALSE, true);
@@ -211,18 +203,6 @@ public class Settings extends BaseSettings {
     private static final BooleanSetting DEPRECATED_HIDE_TRENDING_TODAY_SHELF = new BooleanSetting("morphe_hide_trending_today_shelf", FALSE, true);
     private static final BooleanSetting DEPRECATED_SANITIZE_URL_QUERY = new BooleanSetting("morphe_sanitize_url_query", TRUE);
     private static final BooleanSetting DEPRECATED_SHOW_VIEW_COUNT = new BooleanSetting("morphe_show_view_count", FALSE, true);
-
-    private record CustomThemeColorAvailability(EnumSetting<ThemeBackground> preset) implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return preset.get() == ThemeBackground.CUSTOM;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(preset);
-        }
-    }
 
     static {
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_BLUR,

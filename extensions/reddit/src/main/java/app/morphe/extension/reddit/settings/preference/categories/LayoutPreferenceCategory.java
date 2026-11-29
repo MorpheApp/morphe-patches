@@ -22,6 +22,7 @@ import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
 import app.morphe.extension.reddit.patches.CopyTextPatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
+import app.morphe.extension.reddit.patches.CustomThemePatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisablePostDetailSwipePatch;
@@ -54,7 +55,6 @@ import app.morphe.extension.reddit.patches.KeepMediaViewerInSubredditPatch;
 import app.morphe.extension.reddit.patches.MediaViewerBlackBackgroundPatch;
 import app.morphe.extension.reddit.patches.MediaViewerFadePatch;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch;
-import app.morphe.extension.reddit.patches.RedditThemePatch;
 import app.morphe.extension.reddit.patches.RememberCollapsedCommentsPatch;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.SearchHiddenProfilesPatch;
@@ -68,12 +68,11 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
+import app.morphe.extension.reddit.settings.preference.CustomThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
-import app.morphe.extension.reddit.settings.preference.RedditThemeColorPreference;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
@@ -92,6 +91,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 DisableScreenshotPopupPatch.isPatchIncluded() ||
                 CopyTextPatch.isPatchIncluded() ||
                 CustomFontPatch.isPatchIncluded() ||
+                CustomThemePatch.isPatchIncluded() ||
                 ForceSystemFontPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -118,7 +118,6 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 SearchHiddenProfilesPatch.isPatchIncluded() ||
                 HighQualityAvatarsPatch.isPatchIncluded() ||
                 ImmersiveModePatch.isPatchIncluded() ||
-                RedditThemePatch.isPatchIncluded() ||
                 SeeThroughStatusBarPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
                 FlipPostActionBarPatch.isPatchIncluded() ||
@@ -500,19 +499,18 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
         }
     }
 
-    private static void addThemeColorPreference(Context context, PreferenceGroup group, StringSetting setting) {
-        ColorPickerPreference preference = new ColorPickerPreference(context, setting);
-        preference.setTitle(str(setting.key + "_title"));
-        preference.setSummary(str(setting.key + "_summary"));
-        group.addPreference(preference);
-    }
-
     private void addAppPreferences(Context context, PreferenceGroup group) {
-        if (RedditThemePatch.isPatchIncluded()) {
-            group.addPreference(new RedditThemeColorPreference(context, true));
-            addThemeColorPreference(context, group, Settings.REDDIT_THEME_DARK_BACKGROUND);
-            group.addPreference(new RedditThemeColorPreference(context, false));
-            addThemeColorPreference(context, group, Settings.REDDIT_THEME_LIGHT_BACKGROUND);
+        if (CustomThemePatch.isPatchIncluded()) {
+            group.addPreference(new CustomThemePresetPreference(context, true));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.CUSTOM_THEME_DARK_COLOR
+            ));
+            group.addPreference(new CustomThemePresetPreference(context, false));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.CUSTOM_THEME_LIGHT_COLOR
+            ));
         }
 
         if (CopyTextPatch.isPatchIncluded()) {
