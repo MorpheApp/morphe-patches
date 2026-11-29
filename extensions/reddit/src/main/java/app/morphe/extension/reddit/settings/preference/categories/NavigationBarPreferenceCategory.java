@@ -23,6 +23,7 @@ import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
+import app.morphe.extension.reddit.settings.preference.GlassNavigationBarPresetPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.shared.Utils;
@@ -125,6 +126,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             getSharedPreferences().registerOnSharedPreferenceChangeListener(glassPageSummaryListener);
             page = glassPage;
         }
+
+        page.addPreference(new GlassNavigationBarPresetPreference(context));
 
         page.addPreference(new BooleanSettingPreference(
                 context,
