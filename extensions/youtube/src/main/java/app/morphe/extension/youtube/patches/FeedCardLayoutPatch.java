@@ -1831,6 +1831,12 @@ public class FeedCardLayoutPatch {
             view.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
             view.setClipToOutline(false);
         }
+        // The rounded corners clip each drawing of the card on its own, so at the corners the partly transparent
+        // edge pixels of a layer show the layers below it, such as the bright color of the avatar glow below
+        // the dark background of the metadata, as a light arc. A card drawn into a layer is clipped once as a whole.
+        if (outline != null || current instanceof CardOutlineProvider) {
+            view.setLayerType(outline != null ? View.LAYER_TYPE_HARDWARE : View.LAYER_TYPE_NONE, null);
+        }
     }
 
     /**
