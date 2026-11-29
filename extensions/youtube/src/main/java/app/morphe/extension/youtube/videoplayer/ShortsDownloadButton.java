@@ -40,7 +40,7 @@ public final class ShortsDownloadButton {
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 
-    static final String DOWNLOAD_ICON = USE_EXPERIMENTAL_ICONS
+    public static final String DOWNLOAD_ICON = USE_EXPERIMENTAL_ICONS
             ? "yt_outline_experimental_download_vd_theme_24"
             : "yt_outline_download_black_24";
 
