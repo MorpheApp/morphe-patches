@@ -34,7 +34,6 @@ final class PlayerLiveLyricsArtwork {
                 Path.Direction.CW);
         target.addRect(stemLeft, topY, stemRight, headCy, Path.Direction.CW);
 
-        // Flowing eighth-note flag anchored cleanly to the stem top.
         target.moveTo(stemLeft, topY);
         target.cubicTo(stemRight + widthPx * 0.26f, heightPx * 0.16f,
                 widthPx * 0.98f, heightPx * 0.30f,

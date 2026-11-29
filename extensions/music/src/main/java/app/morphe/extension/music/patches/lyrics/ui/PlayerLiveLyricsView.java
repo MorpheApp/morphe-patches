@@ -59,6 +59,8 @@ import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsGlyphMaskCache.ClusterMaskCache;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.DotPhase;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.GapKind;
+import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.LiveTextPlan;
+import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.LiveTextSource;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.StateSnapshot;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WipeResult;
 import app.morphe.extension.music.patches.lyrics.ui.WordSweepAnimator.EmphasisSample;
@@ -178,7 +180,8 @@ public final class PlayerLiveLyricsView extends View
     private Lyrics currentLyrics;
     @Nullable
     private Lyrics derivedForLyrics;
-    private String derivedMode = Settings.LIVE_MODE_ORIGINAL;
+    private boolean requestedTranslation;
+    private boolean requestedRomanization;
     private int derivedGeneration;
     @Nullable
     private List<String> liveTranslatedLines;
@@ -461,11 +464,7 @@ public final class PlayerLiveLyricsView extends View
         clearDerivedLyrics();
         invalidateLineCache();
         outgoingTransition.release();
-        revealFraction = 0f;
-        revealStartFraction = 0f;
-        revealTargetFraction = 0f;
-        revealAnimStartMs = 0L;
-        lastMeasuredHeight = -1;
+        resetRevealState();
         try {
             LyricsManager.getInstance().removeListener(this);
         } catch (Exception ex) {
@@ -660,59 +659,82 @@ public final class PlayerLiveLyricsView extends View
         releaseMaskCache();
     }
 
+    private static LiveTextPlan currentTextPlan() {
+        return LiveTextPlan.of(
+                Settings.LYRICS_TRANSLATE_ONLY.get(),
+                Settings.LYRICS_ROMANIZE_ONLY.get(),
+                Settings.LYRICS_SWAP_TRANS_ROMA.get());
+    }
+
     private void clearDerivedLyrics() {
         derivedGeneration++;
         derivedForLyrics = null;
-        derivedMode = Settings.LIVE_MODE_ORIGINAL;
+        requestedTranslation = false;
+        requestedRomanization = false;
         liveTranslatedLines = null;
         liveRomanizedLines = null;
     }
 
     private void requestDerivedLyricsIfNeeded(boolean force) {
         final Lyrics lyrics = currentLyrics;
-        final String mode = Settings.LYRICS_PLAYER_LIVE_MODE.get();
-        if (!hasSyncedLyrics() || lyrics == null || Settings.LIVE_MODE_ORIGINAL.equals(mode)) {
+        final LiveTextPlan plan = currentTextPlan();
+        if (!hasSyncedLyrics() || lyrics == null || plan.primary() == LiveTextSource.ORIGINAL) {
             clearDerivedLyrics();
             return;
         }
-        if (!force && lyrics == derivedForLyrics && mode.equals(derivedMode)) {
+        final boolean needTranslation = plan.uses(LiveTextSource.TRANSLATED);
+        final boolean needRomanization = plan.uses(LiveTextSource.ROMANIZED);
+        if (force || lyrics != derivedForLyrics) {
+            clearDerivedLyrics();
+        }
+        final boolean fetchTranslation = needTranslation && !requestedTranslation;
+        final boolean fetchRomanization = needRomanization && !requestedRomanization;
+        if (!fetchTranslation && !fetchRomanization) {
             return;
         }
-        clearDerivedLyrics();
-        derivedForLyrics = lyrics;
-        derivedMode = mode;
-        final int generation = derivedGeneration;
         final TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
         if (track == null) {
             return;
         }
+        derivedForLyrics = lyrics;
+        final int generation = derivedGeneration;
         final String source = lyrics.providerName() != null ? lyrics.providerName() : "";
-
-        if (Settings.LIVE_MODE_TRANSLATED.equals(mode)) {
-            LyricsTranslator.translate(track, lyrics, source,
-                    (translatedLines, fromGoogle, fromAI, aiModel, skipped) -> {
-                        if (generation != derivedGeneration
-                                || currentLyrics != lyrics
-                                || !Settings.LIVE_MODE_TRANSLATED.equals(Settings.LYRICS_PLAYER_LIVE_MODE.get())) {
-                            return;
-                        }
-                        if (!skipped && translatedLines != null && hasAnyNonEmptyLine(translatedLines)) {
-                            applyDerivedResult(translatedLines, null);
-                        }
-                    });
-        } else if (Settings.LIVE_MODE_ROMANIZED.equals(mode)) {
-            LyricsRomanizer.romanize(track, lyrics, source,
-                    (romanizedLines, fromGoogle, fromAI, aiModel, perWord, localDict, fromEmbedded, skipped) -> {
-                        if (generation != derivedGeneration
-                                || currentLyrics != lyrics
-                                || !Settings.LIVE_MODE_ROMANIZED.equals(Settings.LYRICS_PLAYER_LIVE_MODE.get())) {
-                            return;
-                        }
-                        if (!skipped && hasAnyNonEmptyLyricsLine(romanizedLines)) {
-                            applyDerivedResult(null, romanizedLines);
-                        }
-                    });
+        if (fetchTranslation) {
+            requestedTranslation = true;
+            requestTranslation(track, lyrics, source, generation);
         }
+        if (fetchRomanization) {
+            requestedRomanization = true;
+            requestRomanization(track, lyrics, source, generation);
+        }
+    }
+
+    private void requestTranslation(TrackInfo track, Lyrics lyrics, String source, int generation) {
+        LyricsTranslator.translate(track, lyrics, source,
+                (translatedLines, fromGoogle, fromAI, aiModel, skipped) -> {
+                    if (generation != derivedGeneration
+                            || currentLyrics != lyrics
+                            || !currentTextPlan().uses(LiveTextSource.TRANSLATED)) {
+                        return;
+                    }
+                    if (!skipped && translatedLines != null && hasAnyNonEmptyLine(translatedLines)) {
+                        applyDerivedResult(translatedLines, liveRomanizedLines);
+                    }
+                });
+    }
+
+    private void requestRomanization(TrackInfo track, Lyrics lyrics, String source, int generation) {
+        LyricsRomanizer.romanize(track, lyrics, source,
+                (romanizedLines, fromGoogle, fromAI, aiModel, perWord, localDict, fromEmbedded, skipped) -> {
+                    if (generation != derivedGeneration
+                            || currentLyrics != lyrics
+                            || !currentTextPlan().uses(LiveTextSource.ROMANIZED)) {
+                        return;
+                    }
+                    if (!skipped && hasAnyNonEmptyLyricsLine(romanizedLines)) {
+                        applyDerivedResult(liveTranslatedLines, romanizedLines);
+                    }
+                });
     }
 
     private void applyDerivedResult(@Nullable List<String> translatedLines,
@@ -821,6 +843,17 @@ public final class PlayerLiveLyricsView extends View
                 revealStartFraction, revealTargetFraction, eased);
     }
 
+    private void resetRevealState() {
+        revealFraction = 0f;
+        revealStartFraction = 0f;
+        revealTargetFraction = 0f;
+        revealAnimStartMs = 0L;
+        lineTransitionStartMs = 0L;
+        outgoingTransition.clearOutgoingFlag();
+        lastFrameKind = KIND_NONE;
+        lastMeasuredHeight = -1;
+    }
+
     private void syncVisibilityAndLoop() {
         final boolean show = shouldShow();
         final boolean settingsActive = isLiveLyricsEnabled();
@@ -843,24 +876,10 @@ public final class PlayerLiveLyricsView extends View
             }
         } else {
             if (getVisibility() != View.VISIBLE) {
-                revealFraction = 0f;
-                revealStartFraction = 0f;
-                revealTargetFraction = 0f;
-                revealAnimStartMs = 0L;
-                lineTransitionStartMs = 0L;
-                outgoingTransition.clearOutgoingFlag();
-                lastFrameKind = KIND_NONE;
-                lastMeasuredHeight = -1;
+                resetRevealState();
             } else if (!settingsActive || !isShown()
                     || (lastFrameKind == KIND_NONE && !outgoingTransition.hasOutgoingSnapshot())) {
-                revealFraction = 0f;
-                revealStartFraction = 0f;
-                revealTargetFraction = 0f;
-                revealAnimStartMs = 0L;
-                lineTransitionStartMs = 0L;
-                outgoingTransition.clearOutgoingFlag();
-                lastFrameKind = KIND_NONE;
-                lastMeasuredHeight = -1;
+                resetRevealState();
                 setVisibility(View.GONE);
             } else {
                 if (lastFrameKind != KIND_NONE) {
@@ -914,11 +933,7 @@ public final class PlayerLiveLyricsView extends View
                 requestLayout();
             }
             if (revealAnimStartMs == 0L && revealTargetFraction < 0.5f && !shouldShow()) {
-                revealFraction = 0f;
-                lineTransitionStartMs = 0L;
-                outgoingTransition.clearOutgoingFlag();
-                lastFrameKind = KIND_NONE;
-                lastMeasuredHeight = -1;
+                resetRevealState();
                 setVisibility(View.GONE);
                 stopFrameLoop();
                 return;
@@ -1143,6 +1158,19 @@ public final class PlayerLiveLyricsView extends View
         finishTransitionLoopIfDone();
     }
 
+    @Nullable
+    private String resolveGapDirectionText(LyricsLine line, int index, LiveTextSource source) {
+        if (source == LiveTextSource.TRANSLATED) {
+            final String trans = LyricsSpanBuilder.translationAt(line, index, liveTranslatedLines);
+            return (trans != null && !trans.isEmpty()) ? trans : null;
+        }
+        if (source == LiveTextSource.ROMANIZED) {
+            final String roma = LyricsSpanBuilder.romanizationForOnlyMode(line, index, liveRomanizedLines);
+            return (roma != null && !roma.isEmpty()) ? roma : null;
+        }
+        return null;
+    }
+
     private boolean isGapRightAligned(StateSnapshot snapshot) {
         final Lyrics lyrics = currentLyrics;
         if (lyrics == null || lyrics.lines().isEmpty()) {
@@ -1150,19 +1178,12 @@ public final class PlayerLiveLyricsView extends View
         }
         final int targetIdx = Math.max(0, Math.min(lyrics.lines().size() - 1, snapshot.lineIndex()));
         final LyricsLine line = lyrics.lines().get(targetIdx);
-        final String mode = Settings.LYRICS_PLAYER_LIVE_MODE.get();
-        if (Settings.LIVE_MODE_TRANSLATED.equals(mode)) {
-            final String trans = LyricsSpanBuilder.translationAt(line, targetIdx, liveTranslatedLines);
-            if (trans != null && !trans.isEmpty()) {
-                return ScriptDetector.isLineRtl(trans);
-            }
-        } else if (Settings.LIVE_MODE_ROMANIZED.equals(mode)) {
-            final String roma = LyricsSpanBuilder.romanizationForOnlyMode(line, targetIdx, liveRomanizedLines);
-            if (roma != null && !roma.isEmpty()) {
-                return ScriptDetector.isLineRtl(roma);
-            }
+        final LiveTextPlan plan = currentTextPlan();
+        String dirText = resolveGapDirectionText(line, targetIdx, plan.primary());
+        if (dirText == null && plan.fallback() != null) {
+            dirText = resolveGapDirectionText(line, targetIdx, plan.fallback());
         }
-        return snapshot.gapRightAligned();
+        return dirText != null ? ScriptDetector.isLineRtl(dirText) : snapshot.gapRightAligned();
     }
 
     private void drawFetchingState(Canvas canvas, int viewportWidth, long now,
@@ -1258,6 +1279,35 @@ public final class PlayerLiveLyricsView extends View
                 .build();
     }
 
+    private record DerivedLineCandidate(String text, List<WordTiming> timings) {
+    }
+
+    @Nullable
+    private DerivedLineCandidate resolveDerivedCandidate(List<LyricsLine> lines,
+                                                         LyricsLine line,
+                                                         int lineIndex,
+                                                         LiveTextSource source,
+                                                         boolean wantWordSync) {
+        if (source == LiveTextSource.TRANSLATED) {
+            final String trans = LyricsSpanBuilder.translationAt(line, lineIndex, liveTranslatedLines);
+            return (trans != null && !trans.isEmpty())
+                    ? new DerivedLineCandidate(trans, Collections.emptyList())
+                    : null;
+        }
+        if (source == LiveTextSource.ROMANIZED) {
+            final List<WordTiming> origTimings = LyricsWordTimingCalc.computeWordTimings(lines, lineIndex, false);
+            final LyricsReadingCalc.Romanized romanized = LyricsReadingCalc.romanizedWithTimings(
+                    line, lineIndex, liveRomanizedLines, origTimings);
+            if (romanized.text() != null && !romanized.text().isEmpty()) {
+                final List<WordTiming> romaTimings = (wantWordSync && romanized.spans() != null && !romanized.spans().isEmpty())
+                        ? romanized.spans()
+                        : Collections.emptyList();
+                return new DerivedLineCandidate(romanized.text(), romaTimings);
+            }
+        }
+        return null;
+    }
+
     private void prepareLine(int lineIndex, int viewportWidth) {
         releaseMaskCache();
         resetLineSweepGuard();
@@ -1276,26 +1326,19 @@ public final class PlayerLiveLyricsView extends View
         activeLineStartMs = Math.max(0L, line.startTimeMs());
         activeLineEndMs = PlayerLiveLyricsSupport.resolveLineEndMs(lines, lineIndex);
 
-        final String mode = Settings.LYRICS_PLAYER_LIVE_MODE.get();
+        final LiveTextPlan plan = currentTextPlan();
         final boolean wantWordSync = Settings.LYRICS_WORD_SYNC.get();
-        String baseRaw = null;
-        List<WordTiming> timings = Collections.emptyList();
-
-        if (Settings.LIVE_MODE_TRANSLATED.equals(mode)) {
-            baseRaw = LyricsSpanBuilder.translationAt(line, lineIndex, liveTranslatedLines);
-        } else if (Settings.LIVE_MODE_ROMANIZED.equals(mode)) {
-            final List<WordTiming> origTimings = LyricsWordTimingCalc.computeWordTimings(lines, lineIndex, false);
-            final LyricsReadingCalc.Romanized romanized = LyricsReadingCalc.romanizedWithTimings(
-                    line, lineIndex, liveRomanizedLines, origTimings);
-            if (romanized.text() != null && !romanized.text().isEmpty()) {
-                baseRaw = romanized.text();
-                if (wantWordSync && romanized.spans() != null && !romanized.spans().isEmpty()) {
-                    timings = romanized.spans();
-                }
-            }
+        DerivedLineCandidate candidate = resolveDerivedCandidate(lines, line, lineIndex, plan.primary(), wantWordSync);
+        if (candidate == null && plan.fallback() != null) {
+            candidate = resolveDerivedCandidate(lines, line, lineIndex, plan.fallback(), wantWordSync);
         }
 
-        if (baseRaw == null || baseRaw.isEmpty()) {
+        final String baseRaw;
+        final List<WordTiming> timings;
+        if (candidate != null) {
+            baseRaw = candidate.text();
+            timings = candidate.timings();
+        } else {
             baseRaw = LyricsTextUtils.displayLineText(line);
             timings = wantWordSync
                     ? LyricsWordTimingCalc.computeWordTimings(lines, lineIndex, false)
@@ -1387,7 +1430,6 @@ public final class PlayerLiveLyricsView extends View
         }
         Arrays.sort(visualOrder, 0, wordCount, (a, b) -> Float.compare(wordVisualL[a], wordVisualL[b]));
 
-        // Rasterize ALPHA_8 masks via LyricsGlyphMaskCache for bilinear subpixel smooth motion.
         if (lineMotionOff) {
             maskCache = new ClusterMaskCache(1, maskPadPx);
             maskCache.obtain(0, textLayout);
@@ -1466,15 +1508,7 @@ public final class PlayerLiveLyricsView extends View
         drawGlowAlpha = new float[count];
     }
 
-    /**
-     * Evaluates {@link WordSweepAnimator}-aligned motion for all words on the active line:
-     * <ul>
-     *   <li>{@code elevate glow}: sustained words (>= 1000ms, 1..7 chars, non-joining) run
-     *       spring emphasis lift, subtle pulse scale, and soft glow fade.</li>
-     *   <li>{@code elevate}: normal words gently elevate via 1000ms ease-in-out and hold.</li>
-     *   <li>{@code elevate non glow}: RTL / joining scripts skip per-word glow/clip splitting.</li>
-     * </ul>
-     */
+    /** Updates word lift, emphasis scale, and glow intensity using {@link WordSweepAnimator} curves. */
     private boolean stepWordMotions(long positionMs, long now, boolean smoothSweepEnabled) {
         if (!smoothSweepEnabled || !hasWordSweep || wordCount <= 0) {
             for (int i = 0; i < wordCount; i++) {

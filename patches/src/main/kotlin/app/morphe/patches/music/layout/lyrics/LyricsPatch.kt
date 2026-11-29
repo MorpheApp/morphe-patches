@@ -269,7 +269,6 @@ val lyricsPatch = patch(
                     ),
                     SwitchPreference("morphe_music_lyrics_sb_matching", summary = true),
                     SwitchPreference("morphe_music_lyrics_player_live", summary = true),
-                    ListPreference("morphe_music_lyrics_player_live_mode"),
                     SwitchPreference("morphe_music_lyrics_miniplayer", summary = true),
                     SwitchPreference("morphe_music_lyrics_mediasession", summary = true),
                     NonInteractivePreference(

@@ -182,9 +182,6 @@ public final class LyricsPanelInstaller {
                 return;
             }
             final LyricsPanelView panelView = panelReference.get();
-            if (panelView == null) {
-                return;
-            }
             final boolean translateButtonOff =
                     Settings.LYRICS_SHOW_TRANSLATE_BUTTON.key.equals(key)
                             && !Settings.LYRICS_SHOW_TRANSLATE_BUTTON.get();
@@ -192,7 +189,10 @@ public final class LyricsPanelInstaller {
                     Settings.LYRICS_SHOW_ROMANIZE_BUTTON.key.equals(key)
                             && !Settings.LYRICS_SHOW_ROMANIZE_BUTTON.get();
             if (translateButtonOff || romanizeButtonOff) {
-                panelView.releaseOnlyModesForHiddenButtons(translateButtonOff, romanizeButtonOff);
+                releaseOnlyModesForHiddenButtons(panelView, translateButtonOff, romanizeButtonOff);
+            }
+            if (panelView == null) {
+                return;
             }
             if (Settings.LYRICS_SHOW_COPY_BUTTON.key.equals(key)
                     || Settings.LYRICS_SHOW_TRANSLATE_BUTTON.key.equals(key)
@@ -246,12 +246,14 @@ public final class LyricsPanelInstaller {
                 || Settings.LYRICS_WORD_SMOOTH_SWEEP.key.equals(key)
                 || Settings.LYRICS_GAP_DOTS.key.equals(key)
                 || Settings.LYRICS_OFFSET_MS.key.equals(key)
-                || Settings.LYRICS_SB_MATCHING.key.equals(key);
+                || Settings.LYRICS_SB_MATCHING.key.equals(key)
+                || Settings.LYRICS_TRANSLATE_ONLY.key.equals(key)
+                || Settings.LYRICS_ROMANIZE_ONLY.key.equals(key)
+                || Settings.LYRICS_SWAP_TRANS_ROMA.key.equals(key);
     }
 
     private static boolean affectsPlayerLiveLyricsDerived(String key) {
-        return Settings.LYRICS_PLAYER_LIVE_MODE.key.equals(key)
-                || Settings.LYRICS_TRANSLATION_PROVIDERS.key.equals(key)
+        return Settings.LYRICS_TRANSLATION_PROVIDERS.key.equals(key)
                 || Settings.LYRICS_TRANSLATION_LANGUAGE.key.equals(key)
                 || Settings.LYRICS_ROMANIZATION_PROVIDERS.key.equals(key)
                 || Settings.LYRICS_ROMANIZE_LANGUAGE.key.equals(key)
@@ -268,6 +270,21 @@ public final class LyricsPanelInstaller {
                 || Settings.LYRICS_AI_ROMANIZATION_PROMPT.key.equals(key)
                 || Settings.LYRICS_AI_EXTRA_BODY.key.equals(key)
                 || Settings.LYRICS_AI_EXTRA_HEADERS.key.equals(key);
+    }
+
+    private static void releaseOnlyModesForHiddenButtons(@Nullable LyricsPanelView panelView,
+                                                         boolean translateOff,
+                                                         boolean romanizeOff) {
+        if (panelView != null) {
+            panelView.releaseOnlyModesForHiddenButtons(translateOff, romanizeOff);
+            return;
+        }
+        if (translateOff && Settings.LYRICS_TRANSLATE_ONLY.get()) {
+            Settings.LYRICS_TRANSLATE_ONLY.save(false);
+        }
+        if (romanizeOff && Settings.LYRICS_ROMANIZE_ONLY.get()) {
+            Settings.LYRICS_ROMANIZE_ONLY.save(false);
+        }
     }
 
     private static void uninstallLyricsPanel() {

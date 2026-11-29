@@ -43,6 +43,33 @@ final class PlayerLiveLyricsSupport {
         OUTRO
     }
 
+    enum LiveTextSource {
+        ORIGINAL,
+        TRANSLATED,
+        ROMANIZED
+    }
+
+    record LiveTextPlan(LiveTextSource primary, @Nullable LiveTextSource fallback) {
+        static LiveTextPlan of(boolean translateOnly, boolean romanizeOnly, boolean swapTransRoma) {
+            if (translateOnly && romanizeOnly) {
+                return swapTransRoma
+                        ? new LiveTextPlan(LiveTextSource.TRANSLATED, LiveTextSource.ROMANIZED)
+                        : new LiveTextPlan(LiveTextSource.ROMANIZED, LiveTextSource.TRANSLATED);
+            }
+            if (translateOnly) {
+                return new LiveTextPlan(LiveTextSource.TRANSLATED, null);
+            }
+            if (romanizeOnly) {
+                return new LiveTextPlan(LiveTextSource.ROMANIZED, null);
+            }
+            return new LiveTextPlan(LiveTextSource.ORIGINAL, null);
+        }
+
+        boolean uses(LiveTextSource source) {
+            return primary == source || fallback == source;
+        }
+    }
+
     static final StateSnapshot HIDDEN =
             new StateSnapshot(false, false, GapKind.NONE, false, -1, 0L, 0L, 0L);
 

@@ -336,4 +336,40 @@ public class PlayerLiveLyricsSupportTest {
         assertEquals(0f, PlayerLiveLyricsSupport.computeSweepX(
                 rtlStartX, rtlEndX, startMs, endMs, 3, 300f, 2300L, true), 0.01f);
     }
+
+    @Test
+    public void liveTextPlanDerivesFromOnlyAndDualModes() {
+        assertEquals(
+                new PlayerLiveLyricsSupport.LiveTextPlan(
+                        PlayerLiveLyricsSupport.LiveTextSource.ORIGINAL, null),
+                PlayerLiveLyricsSupport.LiveTextPlan.of(false, false, false));
+
+        assertEquals(
+                new PlayerLiveLyricsSupport.LiveTextPlan(
+                        PlayerLiveLyricsSupport.LiveTextSource.TRANSLATED, null),
+                PlayerLiveLyricsSupport.LiveTextPlan.of(true, false, false));
+
+        assertEquals(
+                new PlayerLiveLyricsSupport.LiveTextPlan(
+                        PlayerLiveLyricsSupport.LiveTextSource.ROMANIZED, null),
+                PlayerLiveLyricsSupport.LiveTextPlan.of(false, true, true));
+
+        // Dual mode follows LYRICS_SWAP_TRANS_ROMA: default prioritizes romanization, swapped prioritizes translation.
+        assertEquals(
+                new PlayerLiveLyricsSupport.LiveTextPlan(
+                        PlayerLiveLyricsSupport.LiveTextSource.ROMANIZED,
+                        PlayerLiveLyricsSupport.LiveTextSource.TRANSLATED),
+                PlayerLiveLyricsSupport.LiveTextPlan.of(true, true, false));
+        assertEquals(
+                new PlayerLiveLyricsSupport.LiveTextPlan(
+                        PlayerLiveLyricsSupport.LiveTextSource.TRANSLATED,
+                        PlayerLiveLyricsSupport.LiveTextSource.ROMANIZED),
+                PlayerLiveLyricsSupport.LiveTextPlan.of(true, true, true));
+
+        PlayerLiveLyricsSupport.LiveTextPlan dualPlan =
+                PlayerLiveLyricsSupport.LiveTextPlan.of(true, true, false);
+        assertTrue(dualPlan.uses(PlayerLiveLyricsSupport.LiveTextSource.ROMANIZED));
+        assertTrue(dualPlan.uses(PlayerLiveLyricsSupport.LiveTextSource.TRANSLATED));
+        assertFalse(dualPlan.uses(PlayerLiveLyricsSupport.LiveTextSource.ORIGINAL));
+    }
 }
