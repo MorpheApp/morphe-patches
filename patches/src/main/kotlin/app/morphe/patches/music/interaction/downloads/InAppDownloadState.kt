@@ -7,12 +7,19 @@
 
 package app.morphe.patches.music.interaction.downloads
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
+import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
@@ -20,10 +27,13 @@ import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
 import app.morphe.patches.shared.TextComponentLookupFingerprint
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState;"
@@ -33,6 +43,35 @@ private const val TRACK_STORE =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$TrackStore;"
 private const val ALREADY_SAVED_CALLBACK =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$AlreadySavedCallback;"
+
+private const val STRING = "Ljava/lang/String;"
+private const val OBJECT = "Ljava/lang/Object;"
+private const val DRAWABLE = "Landroid/graphics/drawable/Drawable;"
+private const val ANDROID_CONTEXT = "Landroid/content/Context;"
+
+private object GlideImageFingerprint : Fingerprint(
+    name = "<init>",
+    strings = listOf("GlideImage"),
+)
+
+private object ElementsDrawableNameFingerprint : Fingerprint(
+    returnType = "I",
+    parameters = listOf(ANDROID_CONTEXT, "L"),
+    strings = listOf("drawable"),
+    filters = listOf(methodCall(
+        parameters = listOf(ANDROID_CONTEXT, STRING, STRING),
+        returnType = "I",
+    )),
+)
+
+private object ElementsImageTargetFingerprint : Fingerprint(
+    returnType = DRAWABLE,
+    parameters = listOf(DRAWABLE, "L", "L"),
+    strings = listOf("Failed to parse PB Image Processor Extension in ImageProcessorExtensionResolver."),
+    filters = listOf(methodCall(smali = "$DRAWABLE->setAutoMirrored(Z)V")),
+)
+
+private fun Method.calls() = implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }
 
 /**
  * Shows the downloaded songs in their menus, and asks to remove the download
@@ -147,5 +186,67 @@ internal fun hookInAppDownloadState() {
                 move-result-object v$textRegister
             """
         )
+    }
+
+    hookLithoDownloadIcon()
+}
+
+private fun hookLithoDownloadIcon() {
+    // The converter and Glide target both hold the original Elements image source.
+    val target = ElementsImageTargetFingerprint.method
+    val sourceType = target.parameterTypes[1].toString()
+    val namedResourceMethods = ElementsDrawableNameFingerprint.matchAll().map { it.method }
+    val drawableLookupClasses = namedResourceMethods.map { it.definingClass }.distinct()
+    val sourceResourceId = drawableLookupClasses.flatMap { classDefBy(it).methods }.single { method ->
+        method.returnType == "I" && method.parameterTypes == listOf(ANDROID_CONTEXT, sourceType)
+                && method.calls().any { call -> namedResourceMethods.any { it.toString() == call.toString() } }
+    }
+    val component = GlideImageFingerprint
+    Fingerprint(
+        returnType = "L",
+        filters = listOf(
+            methodCall(reference = component.method),
+            fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = component.classDef.type, type = sourceType),
+        ),
+    ).let { converter ->
+        val sourceStore = converter.instructionMatches.last()
+        val source = (sourceStore.instruction as TwoRegisterInstruction).registerA
+        val androidContextField = classDefBy(converter.method.parameterTypes.first().toString())
+            .fields.single { it.type == ANDROID_CONTEXT }
+
+        converter.method.cloneParameters().apply {
+            // The converter reuses its original parameter registers before storing the image source.
+            val insertIndex = sourceStore.index + numberOfParameterRegistersLogical + 1
+            val scratch = getFreeRegisterProvider(insertIndex, 2, source)
+            val conversionContext = scratch.getFreeRegister()
+            val resourceId = scratch.getFreeRegister()
+            addInstructions(
+                insertIndex,
+                """
+                    move-object/from16 v$conversionContext, p1
+                    iget-object v$conversionContext, v$conversionContext, $androidContextField
+                    invoke-static { v$conversionContext, v$source }, $sourceResourceId
+                    move-result v$resourceId
+                    move-object/from16 v$conversionContext, p2
+                    invoke-static { v$conversionContext, v$source, v$resourceId }, $EXTENSION_CLASS->markLithoMenuIcon($OBJECT${OBJECT}I)V
+                """,
+            )
+        }
+    }
+
+    // Wrap the final drawable after the app has applied the native theme and image styling.
+    target.cloneParameters().apply {
+        findInstructionIndicesReversedOrThrow(opcode(Opcode.RETURN_OBJECT)).forEach { index ->
+            val result = getInstruction<OneRegisterInstruction>(index).registerA
+            addInstructionsAtControlFlowLabel(
+                index,
+                """
+                    move-object/from16 v0, v$result
+                    move-object/from16 v1, p2
+                    invoke-static { v0, v1 }, $EXTENSION_CLASS->wrapLithoMenuIcon($DRAWABLE$OBJECT)$DRAWABLE
+                    move-result-object v$result
+                """,
+            )
+        }
     }
 }

@@ -111,9 +111,7 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
             }
             // Items of song menus.
             if (InAppDownloadState.isMenuSyncEnabled()
-                    && (Utils.startsWith(path, "list_item.")
-                    || Utils.contains(path, "|list_item.")
-                    || Utils.contains(path, "tile_button_carousel."))) {
+                    && InAppDownloadState.isLithoMenuPath(path)) {
                 return InAppDownloadState.onLithoMenuTextLoaded(original, downloadButtonLabel);
             }
         } catch (Exception ex) {

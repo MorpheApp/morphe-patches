@@ -7,6 +7,10 @@
 
 package app.morphe.extension.music.patches.downloads;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
 import android.os.SystemClock;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -21,6 +25,10 @@ import androidx.annotation.Nullable;
 import com.google.common.util.concurrent.ListenableFuture;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -31,6 +39,7 @@ import app.morphe.extension.shared.innertube.Offline.OfflineVideoAction;
 import app.morphe.extension.shared.innertube.Offline.OfflineVideoEndpoint;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
+import app.morphe.extension.shared.patches.components.ContextInterface;
 
 /**
  * Shows the downloaded songs in their menus, and asks to remove the download
@@ -78,6 +87,10 @@ public final class InAppDownloadState {
         static final int DOWNLOAD_LABEL = ResourceUtils.getStringIdentifier("action_add_to_offline_songs");
         static final int DOWNLOADED_LABEL = ResourceUtils.getStringIdentifier("notification_offline_video_completed");
         static final int DOWNLOADED_ICON = ResourceUtils.getDrawableIdentifier("yt_fill_downloaded_vd_theme_24");
+        static final int DOWNLOAD_ARROW = ResourceUtils.getDrawableIdentifier("yt_outline_download_vd_theme_24");
+        static final int EXPERIMENTAL_DOWNLOAD_ARROW = ResourceUtils.getDrawableIdentifier(
+                "yt_outline_experimental_download_vd_theme_24");
+        static final int WHITE_DOWNLOAD_ARROW = ResourceUtils.getDrawableIdentifier("yt_outline_download_white_24");
         static final int MENU_ITEM_ICON = ResourceUtils.getIdIdentifier("icon");
     }
 
@@ -91,6 +104,8 @@ public final class InAppDownloadState {
      * labels change, so the download state is read only once in this time.
      */
     private static final long MENU_HEADER_READ_INTERVAL_MILLISECONDS = 1_000;
+
+    private static final Map<Object, MenuState> lithoDownloadIcons = new WeakHashMap<>();
 
     private static volatile WeakReference<EndpointResolver> endpointResolverRef = new WeakReference<>(null);
 
@@ -114,6 +129,7 @@ public final class InAppDownloadState {
      */
     private static final class MenuState implements LithoRelayoutPatch.RelayoutSpan {
         final String videoId;
+        final List<WeakReference<DownloadIcon>> icons = new ArrayList<>();
         volatile long readTime;
         volatile boolean downloaded;
         volatile WeakReference<TextView> nativeLabelRef = new WeakReference<>(null);
@@ -126,6 +142,34 @@ public final class InAppDownloadState {
         @Override
         public boolean isOutdated() {
             return downloaded && this == menu && isMenuSyncEnabled();
+        }
+    }
+
+    /**
+     * The original Litho image remains mounted while the local status lookup runs.
+     * Both drawables use its bounds and tint, including when the sheet is translucent.
+     */
+    private static final class DownloadIcon extends DrawableWrapper {
+        private final MenuState state;
+        private final Drawable downloadedIcon;
+
+        DownloadIcon(MenuState state, Drawable original, Drawable downloadedIcon) {
+            super(original);
+            this.state = state;
+            this.downloadedIcon = downloadedIcon;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            if (state.downloaded && isMenuSyncEnabled()) {
+                Drawable original = getDrawable();
+                downloadedIcon.setBounds(original.getBounds());
+                downloadedIcon.setAlpha(original.getAlpha());
+                downloadedIcon.setColorFilter(original.getColorFilter());
+                downloadedIcon.draw(canvas);
+            } else {
+                super.draw(canvas);
+            }
         }
     }
 
@@ -249,12 +293,76 @@ public final class InAppDownloadState {
             state.downloaded = true;
             Logger.printDebug(() -> "Menu song is downloaded: " + state.videoId);
 
-            if (state.nativeLabelRef.get() != null) {
-                Utils.runOnMainThreadNowOrLater(() -> updateNativeLabel(state));
-            }
+            Utils.runOnMainThreadNowOrLater(() -> {
+                updateNativeLabel(state);
+                synchronized (state.icons) {
+                    for (WeakReference<DownloadIcon> reference : state.icons) {
+                        DownloadIcon icon = reference.get();
+                        if (icon != null) icon.invalidateSelf();
+                    }
+                    state.icons.clear();
+                }
+            });
             LithoRelayoutPatch.relayoutOutdatedTexts();
         } catch (Exception ex) {
             Logger.printException(() -> "onTrackStateRead failure", ex);
+        }
+    }
+
+    public static boolean isLithoMenuPath(CharSequence path) {
+        return Utils.startsWith(path, "list_item.") || Utils.contains(path, "|list_item.")
+                || Utils.contains(path, "tile_button_carousel.");
+    }
+
+    /** Records the association during conversion, before the path is reused for the next component. */
+    public static void markLithoMenuIcon(Object conversionContext, Object imageSource, int drawableId) {
+        try {
+            MenuState current = menu;
+            if (drawableId == 0 || current == null || !isMenuSyncEnabled()
+                    || !(conversionContext instanceof ContextInterface context)
+                    || !(drawableId == AppResources.DOWNLOAD_ARROW
+                    || drawableId == AppResources.EXPERIMENTAL_DOWNLOAD_ARROW
+                    || drawableId == AppResources.WHITE_DOWNLOAD_ARROW)
+                    || !isLithoMenuPath(context.patch_getPathBuilder())) return;
+
+            synchronized (lithoDownloadIcons) {
+                lithoDownloadIcons.put(imageSource, current);
+            }
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "Could not identify the Litho menu download icon", ex);
+        }
+    }
+
+    /** Called after the app finishes preparing the drawable for the Litho image target. */
+    @Nullable
+    public static Drawable wrapLithoMenuIcon(@Nullable Drawable original, Object imageSource) {
+        try {
+            if (original == null || !isMenuSyncEnabled()) return original;
+
+            MenuState marked;
+            synchronized (lithoDownloadIcons) {
+                marked = lithoDownloadIcons.get(imageSource);
+            }
+            MenuState current = menu;
+            if (marked == null || current == null || !current.videoId.equals(marked.videoId)) return original;
+
+            Context context = Utils.getContext();
+            int downloadedId = AppResources.DOWNLOADED_ICON;
+            if (context == null || downloadedId == 0) return original;
+            Drawable downloadedIcon = context.getDrawable(downloadedId);
+            if (downloadedIcon == null) return original;
+
+            DownloadIcon icon = new DownloadIcon(current, original, downloadedIcon.mutate());
+            synchronized (current.icons) {
+                if (!current.downloaded) {
+                    current.icons.removeIf(reference -> reference.get() == null);
+                    current.icons.add(new WeakReference<>(icon));
+                }
+            }
+            return icon;
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "Could not bind the Litho menu download icon", ex);
+            return original;
         }
     }
 
