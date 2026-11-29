@@ -79,6 +79,14 @@ internal val composePatch = patch {
             )
         }
 
+        GetEmptyModifierFingerprint.method.addFreeRegisters(1).first.addInstructions(
+            0,
+            """
+                sget-object v0, ${ModifierCompanionFingerprint.instructionMatches[0].fieldReference}
+                return-object v0
+            """
+        )
+
         if (is_2026_45_0_or_greater) {
             // Each RowScope and ColumnScope implementation creates the same weight element.
             val weightInit = WeightElementFingerprint.matchAll().first().instructionMatches[1].methodReference

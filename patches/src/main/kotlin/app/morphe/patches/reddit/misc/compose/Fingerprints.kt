@@ -72,6 +72,33 @@ internal object LottieAnimationDrawFingerprint : Fingerprint(
     )
 )
 
+private object ModifierCompanionToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("Modifier")
+    )
+)
+
+/**
+ * Creates the empty Modifier.
+ */
+internal object ModifierCompanionFingerprint : Fingerprint(
+    classFingerprint = ModifierCompanionToStringFingerprint,
+    name = "<clinit>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this")
+    )
+)
+
+internal object GetEmptyModifierFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/utils/ComposeUtils;",
+    name = "getEmptyModifier",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf()
+)
+
 /**
  * Modifier.offset
  */

@@ -114,6 +114,15 @@ public final class ComposeUtils {
     }
 
     /**
+     * @return The empty Modifier (Modifier.Companion), as a {@link Modifier}.
+     */
+    @SuppressWarnings("SameReturnValue")
+    @Nullable
+    public static Object getEmptyModifier() {
+        return null; // Modified during patching.
+    }
+
+    /**
      * Weight modifier of a row or column child. Available only with 2026.45.0+
      */
     @SuppressWarnings("SameReturnValue")
