@@ -121,8 +121,11 @@ public final class HideMediaViewerComponentsPatch {
             View content = activity.findViewById(android.R.id.content);
             content.setOnApplyWindowInsetsListener((view, insets) -> {
                 WindowInsets rootInsets = view.getRootWindowInsets();
+                final int navigationBars = WindowInsets.Type.navigationBars();
+                // Some devices omit navigation bar insets when the gesture indicator is hidden.
                 final boolean hidden = rootInsets != null
-                        && !rootInsets.isVisible(WindowInsets.Type.navigationBars());
+                        && !Insets.NONE.equals(rootInsets.getInsetsIgnoringVisibility(navigationBars))
+                        && !rootInsets.isVisible(navigationBars);
                 if (systemBarsHidden && !hidden) {
                     // Reddit shows all system bars again, such as when a video is rotated back
                     // to portrait.
