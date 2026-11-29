@@ -81,6 +81,20 @@ internal object ProfileBannerGradientFingerprint : Fingerprint(
     )
 )
 
+internal object ModToolHighlightBackgroundFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/mod/tools/screen/",
+    returnType = "V",
+    strings = listOf("mod_tool_item"),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = emptyList(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        methodCall(parameters = emptyList(), returnType = "J", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_WIDE, MatchAfterImmediately())
+    )
+)
+
 /**
  * The community drawer uses a legacy XML background outside the Compose palette.
  */
@@ -98,6 +112,31 @@ internal object ProfileAboutInflateFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.LAYOUT, "profile_account"),
         methodCall("Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
+)
+
+internal object SubredditAboutWidgetInflateFingerprint : Fingerprint(
+    parameters = listOf("Landroid/view/ViewGroup;", "I"),
+    returnType = "L",
+    filters = listOf(
+        resourceLiteral(ResourceType.LAYOUT, "widget_rule_v2"),
+        resourceLiteral(ResourceType.LAYOUT, "widget_header_v2"),
+        methodCall(
+            parameters = listOf("Landroid/view/ViewGroup;", "I", "Landroid/view/ViewGroup;", "Z"),
+            returnType = "Landroid/view/View;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
+)
+
+internal object SubredditAboutDividerFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screens/about/SubredditAboutScreen;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;"),
+    returnType = "Landroid/view/View;",
+    filters = listOf(
+        resourceLiteral(ResourceType.ATTR, "rdt_horizontal_divider_listing_large_drawable"),
+        methodCall(parameters = listOf("Landroid/content/Context;", "I"), returnType = "Landroid/graphics/drawable/Drawable;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
     )
 )

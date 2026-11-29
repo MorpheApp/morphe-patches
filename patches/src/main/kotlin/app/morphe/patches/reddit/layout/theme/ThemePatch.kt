@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.reddit.misc.extension.hooks.redditApplicationOnCreateHook
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
@@ -18,6 +19,7 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/RedditThemePatch;"
@@ -77,13 +79,27 @@ val redditThemePatch = patch(
             """
         )
 
+        // Mod Tools uses the gilded neutral fill for highlighted rows such as Mod Guide.
+        // Match the sort bar tint here and preserve gilded backgrounds elsewhere.
+        ModToolHighlightBackgroundFingerprint.let {
+            val index = it.instructionMatches.last().index
+            val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
+            it.method.addInstructions(
+                index + 1,
+                """
+                    invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->getHoveredBackgroundColor(J)J
+                    move-result-wide v$register
+                """
+            )
+        }
+
         CommunityDrawerInflateFingerprint.let {
             val index = it.instructionMatches[1].index
             val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
             it.method.addInstruction(
                 index + 1,
                 "invoke-static/range { v$register .. v$register }, " +
-                        "$EXTENSION_CLASS->setCommunityDrawerBackground(Landroid/view/View;)V"
+                        "$EXTENSION_CLASS->applyLegacyBodyBackground(Landroid/view/View;)V"
             )
         }
 
@@ -118,6 +134,34 @@ val redditThemePatch = patch(
                 index + 1,
                 "invoke-static/range { v$register .. v$register }, " +
                         "$EXTENSION_CLASS->setProfileAboutBackground(Landroid/view/View;)V"
+            )
+        }
+
+        // About widgets inflate legacy body fills. Its separate drawable supplies the section spacing.
+        SubredditAboutWidgetInflateFingerprint.let {
+            val method = it.method
+            val inflateMethod = method.getInstruction(it.instructionMatches[2].index).getReference<MethodReference>()
+            val instructions = method.implementation!!.instructions
+            for (index in instructions.indices.reversed()) {
+                if (instructions[index].getReference<MethodReference>() != inflateMethod) continue
+
+                val resultIndex = index + 1
+                val register = method.getInstruction<OneRegisterInstruction>(resultIndex).registerA
+                method.addInstruction(
+                    resultIndex + 1,
+                    "invoke-static/range { v$register .. v$register }, " +
+                            "$EXTENSION_CLASS->applyLegacyBodyBackground(Landroid/view/View;)V"
+                )
+            }
+        }
+
+        SubredditAboutDividerFingerprint.let {
+            val index = it.instructionMatches.last().index
+            val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
+            it.method.addInstruction(
+                index + 1,
+                "invoke-static/range { v$register .. v$register }, " +
+                        "$EXTENSION_CLASS->applySubredditAboutDivider(Landroid/graphics/drawable/Drawable;)V"
             )
         }
 

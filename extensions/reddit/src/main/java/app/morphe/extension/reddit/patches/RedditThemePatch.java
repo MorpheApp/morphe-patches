@@ -222,11 +222,11 @@ public final class RedditThemePatch {
     }
 
     /**
-     * Injection point. The drawer's XML background resolves against Reddit's active theme,
-     * which can be different from the system theme.
+     * Injection point. The community drawer and subreddit About widgets use legacy XML fills
+     * resolved against Reddit's active theme.
      */
-    public static void setCommunityDrawerBackground(View drawer) {
-        applyViewBackground(drawer, false);
+    public static void applyLegacyBodyBackground(View view) {
+        applyViewBackground(view, false);
     }
 
     /**
@@ -243,14 +243,18 @@ public final class RedditThemePatch {
         if (view == null || !(view.getBackground() instanceof ColorDrawable background)) return;
 
         int original = background.getColor();
-        BackgroundColors active = colors;
-        Palette palette = ColorUtils.calculateLuminance(original) < 0.5 ? active.dark() : active.light();
-        if (palette == null) return;
-
-        int color = canvas ? palette.canvas() : palette.background();
+        int color = getLegacyBackgroundColor(original, canvas);
         if (color != original) {
             view.setBackgroundColor(color);
         }
+    }
+
+    private static int getLegacyBackgroundColor(int original, boolean canvas) {
+        BackgroundColors active = colors;
+        Palette palette = ColorUtils.calculateLuminance(original) < 0.5 ? active.dark() : active.light();
+        if (palette == null) return original;
+
+        return canvas ? palette.canvas() : palette.background();
     }
 
     /**
@@ -268,13 +272,25 @@ public final class RedditThemePatch {
      * optional stroke. Replace its solid fill using the mode of the original drawable.
      */
     public static void applyNativeSheetBackground(@Nullable Drawable drawable) {
+        applyDrawableBackground(drawable, false);
+    }
+
+    /**
+     * Injection point. The subreddit About list draws its section gaps with an XML canvas drawable.
+     * Theme the drawable alongside the widget fills so stock bands do not show between sections.
+     */
+    public static void applySubredditAboutDivider(@Nullable Drawable drawable) {
+        applyDrawableBackground(drawable, true);
+    }
+
+    private static void applyDrawableBackground(@Nullable Drawable drawable, boolean canvas) {
         if (!(drawable instanceof GradientDrawable background)) return;
 
         ColorStateList fill = background.getColor();
         if (fill == null) return;
 
         int original = fill.getDefaultColor();
-        int color = getSettingsBackgroundColor(original, ColorUtils.calculateLuminance(original) < 0.5);
+        int color = getLegacyBackgroundColor(original, canvas);
         if (color != original) {
             background.mutate();
             background.setColor(color);
