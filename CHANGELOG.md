@@ -1,3 +1,20 @@
+## [2.5.0-dev.5](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.4...v2.5.0-dev.5) (2026-11-29)
+
+### ✨ New Features
+
+* **YouTube - Ghost mode:** Don't save searches to the search history while Ghost mode is on ([#5553](https://github.com/MorpheApp/morphe-patches/issues/5553)) ([fb1f896](https://github.com/MorpheApp/morphe-patches/commit/fb1f896148d483a3c28c8a02b3f9f0f45398f088))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Hide media viewer components:** Restore status bar toggling on HyperOS ([#5548](https://github.com/MorpheApp/morphe-patches/issues/5548)) ([d57d6a5](https://github.com/MorpheApp/morphe-patches/commit/d57d6a56adb60799ed02ea2d40c7808f28820a18))
+* **YouTube - Ghost mode:** Hide "Play in Ghost mode" from the video player menu ([#5552](https://github.com/MorpheApp/morphe-patches/issues/5552)) ([c670277](https://github.com/MorpheApp/morphe-patches/commit/c6702772f4339ccdcd7fc0c1662192ef15014452))
+* **YouTube - Ghost mode:** Save button opens the account switcher instead of saving the video ([37fc7db](https://github.com/MorpheApp/morphe-patches/commit/37fc7dbb0460a521f47ab8a391c746e7ab7606db))
+* **YouTube - Ghost mode:** Toolbar button moves away on the You tab and does not come back after search results ([#5554](https://github.com/MorpheApp/morphe-patches/issues/5554)) ([11edf03](https://github.com/MorpheApp/morphe-patches/commit/11edf03e98fbab9b743f4046a4c43fafb1ce89fa))
+* **YouTube - Seekbar:** Improve the smooth seekbar code ([2b27056](https://github.com/MorpheApp/morphe-patches/commit/2b2705641f54f65ba85c0ac9a26eab194a82bf2a))
+* **YouTube - Series tracking:** App crashes on playback when the media session hooks run after Restore original titles ([0099557](https://github.com/MorpheApp/morphe-patches/commit/0099557946250e493f023b22efb944c74a5728f9))
+* **YouTube - Theme:** Generalize the removal of the fade at the end of the collapsed description by hiding its element instead of matching its gradient colors ([7b40b99](https://github.com/MorpheApp/morphe-patches/commit/7b40b999b3d6bf16b84c3c612eb6ada598e9c2cb))
+* **YouTube / YouTube Music - Force original audio:** Video quality can be limited to 480p after returning from the background ([b55f138](https://github.com/MorpheApp/morphe-patches/commit/b55f1385dd5bcb67f74ebeb151df195a8b6e1f0e))
+
 ## [2.5.0-dev.4](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.3...v2.5.0-dev.4) (2026-11-29)
 
 ### ✨ New Features
