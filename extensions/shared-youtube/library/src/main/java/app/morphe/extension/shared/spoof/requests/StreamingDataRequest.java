@@ -49,6 +49,7 @@ import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Playabilit
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerConfig;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerGestureConfig;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerResponse;
+import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Status;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamingData;
 import app.morphe.extension.shared.innertube.ReelItemWatchResponseOuterClass.ReelItemWatchResponse;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
@@ -254,6 +255,12 @@ public class StreamingDataRequest {
      * A fetch runs on a single thread, and other fetches running at the same time must not see this.
      */
     private static final ThreadLocal<String> visitorIdOnThread = new ThreadLocal<>();
+
+    /**
+     * If the last response built on the thread asks its signed out player request to sign in.
+     * A fetch runs on a single thread, and other fetches running at the same time must not see this.
+     */
+    private static final ThreadLocal<Boolean> signedOutLoginRequiredOnThread = ThreadLocal.withInitial(() -> false);
 
     /**
      * Fetches of a visionOS client, each with another visitor id, before the next client is used.
@@ -677,7 +684,7 @@ public class StreamingDataRequest {
             connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
 
             signedInOnThread.set(false);
-            visitorIdOnThread.set(null);
+            visitorIdOnThread.remove();
             // Authorization header of the request, or null if the request is signed out.
             String requestAuthorization = null;
 
@@ -858,6 +865,9 @@ public class StreamingDataRequest {
 
             String status = playabilityStatus.getStatus().name();
             if (!"OK".equals(status)) {
+                if (!signedIn && playabilityStatus.getStatus() == Status.LOGIN_REQUIRED) {
+                    signedOutLoginRequiredOnThread.set(true);
+                }
                 handleDebugToast("Debug: Ignoring unplayable video (%s)", clientType, videoId);
                 String reason = playabilityStatus.getReason();
                 if (Utils.isNotEmpty(reason)) {
@@ -1109,6 +1119,10 @@ public class StreamingDataRequest {
         final boolean debugEnabled = Logger.isDebugEnabled();
         final long fetchStartTime = System.currentTimeMillis();
         String authorization = playerHeaders.get(AUTHORIZATION_HEADER);
+        // First client whose signed out request was asked to sign in, or null if there is none.
+        ClientType signedOutLoginRequiredClient = null;
+        // Visitor id of the request of that client.
+        String signedOutLoginRequiredVisitorId = null;
 
         // Retry with different client if empty response body is received.
         int i = 0;
@@ -1133,6 +1147,7 @@ public class StreamingDataRequest {
                     send(clientType, videoId, authorization, showErrorToast, includeVideoDetails);
             fallbackWithTVDashOnThread.set(false);
             newVisitorIdOnThread.set(false);
+            signedOutLoginRequiredOnThread.set(false);
             StreamData streamingData = buildPlayerResponseBuffer(clientType, connection, videoId);
 
             for (int attempt = 1; attempt < VISITOR_ID_ATTEMPTS && Boolean.TRUE.equals(newVisitorIdOnThread.get()); attempt++) {
@@ -1157,6 +1172,20 @@ public class StreamingDataRequest {
                     ? "streams from " + resultClientType + " after " + (System.currentTimeMillis() - fetchStartTime) + "ms"
                     : resultClientType + " gave no playable streams") + (isDownload ? " (download)" : ""));
 
+            if (streamingData == null) {
+                if (signedOutLoginRequiredClient == null && Boolean.TRUE.equals(signedOutLoginRequiredOnThread.get())) {
+                    signedOutLoginRequiredClient = clientType;
+                    signedOutLoginRequiredVisitorId = visitorIdOnThread.get();
+                }
+            } else if (signedOutLoginRequiredClient != null && !streamingData.signedIn()) {
+                // The server asks a signed out request to sign in for a video that needs it, such as an age
+                // restricted video, and to confirm it is not a bot. The video does not need it,
+                // because this client plays it signed out, so the visitor id of the first client
+                // was asked to confirm it is not a bot.
+                VisitorIdRequester.discardBotCheckedVisitorId(signedOutLoginRequiredClient,
+                        signedOutLoginRequiredVisitorId);
+            }
+
             if (streamingData != null) {
                 // Stats for nerds and the SABR choice describe what is playing,
                 // so the client is set when the streams are given to the player, and not here.
@@ -1174,6 +1203,29 @@ public class StreamingDataRequest {
                             ", took: " + (System.currentTimeMillis() - fetchStartTime) + "ms");
                 }
 
+                return streamingData;
+            }
+        }
+
+        // Every client failed, and the server asked a signed out request to sign in.
+        // If it asked the visitor id of the client to confirm it is not a bot, the client plays the video
+        // with a new visitor id. A video that needs a sign in, such as an age restricted video, still fails.
+        if (signedOutLoginRequiredClient != null
+                && VisitorIdRequester.discardBotCheckedVisitorId(signedOutLoginRequiredClient,
+                signedOutLoginRequiredVisitorId)) {
+            final ClientType clientType = signedOutLoginRequiredClient;
+            Logger.printDebug(() -> "Fetching again with a new visitor id: " + clientType + ", videoId: " + videoId);
+            fallbackWithTVDashOnThread.set(false);
+            newVisitorIdOnThread.set(false);
+            StreamData streamingData = buildPlayerResponseBuffer(clientType,
+                    send(clientType, videoId, authorization, debugEnabled && !isDownload, includeVideoDetails),
+                    videoId);
+            fallbackWithTVDashOnThread.set(false);
+            newVisitorIdOnThread.set(false);
+            if (streamingData != null) {
+                if (!isDownload) {
+                    PreferredClientCheck.onStreamsFetched(videoId, false, clientType);
+                }
                 return streamingData;
             }
         }

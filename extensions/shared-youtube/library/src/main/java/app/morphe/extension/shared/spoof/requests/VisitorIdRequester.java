@@ -55,6 +55,13 @@ public final class VisitorIdRequester {
      */
     private static final String SIGNED_OUT_KEY_SUFFIX = "_SIGNED_OUT";
 
+    /**
+     * A visitor id the server asked to confirm it is not a bot is replaced only if it is at least this old.
+     * If the server asks this again of a newer visitor id, it asks it of the network and not of the visitor id,
+     * so a new visitor id is not fetched for each video.
+     */
+    private static final long MIN_VISITOR_ID_AGE_TO_REPLACE_AFTER_BOT_CHECK_MS = 60 * 1000;
+
     // To prevent bot scores from increasing, a different visitorId must be used for each client.
     // Generally, the expiration date of a visitorId is quite long (over 2 years).
     @GuardedBy("itself")
@@ -132,6 +139,35 @@ public final class VisitorIdRequester {
         synchronized (cache) {
             cache.remove(key);
             saveCache();
+        }
+    }
+
+    /**
+     * Removes the visitor id of the signed out requests of a client, after the server asked a request
+     * with it to sign in to confirm it is not a bot, so a new one is fetched for the next request of the client.
+     * The server keeps asking this of the same visitor id, so every request of the client then fails,
+     * such as after many Shorts are scrolled in the incognito mode of the app.
+     *
+     * @param visitorId The visitor id the request was sent with, or null if it was sent without one.
+     * @return If the next request of the client is sent with another visitor id: the visitor id was removed,
+     *         or another request of the client was asked the same and already replaced it.
+     */
+    public static boolean discardBotCheckedVisitorId(ClientType clientType, @Nullable String visitorId) {
+        String key = getCacheKey(clientType, false);
+        synchronized (cache) {
+            VisitorData visitor = cache.get(key);
+            if (visitor == null || !visitor.visitorId.equals(visitorId)) {
+                Logger.printDebug(() -> "VisitorId already replaced after bot check for key: " + key);
+                return true;
+            }
+            if (System.currentTimeMillis() - visitor.fetchedTime < MIN_VISITOR_ID_AGE_TO_REPLACE_AFTER_BOT_CHECK_MS) {
+                Logger.printDebug(() -> "Keeping new visitorId after bot check for key: " + key);
+                return false;
+            }
+            Logger.printDebug(() -> "Discard visitorId after bot check for key: " + key);
+            cache.remove(key);
+            saveCache();
+            return true;
         }
     }
 
