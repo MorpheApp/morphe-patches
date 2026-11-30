@@ -29,7 +29,6 @@ import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -60,13 +59,7 @@ public final class GhostChannelSearchApi {
     private static final Pattern HANDLE_URL_PATTERN = Pattern.compile("youtube\\.com/(@[a-zA-Z0-9._-]+)");
 
     private static final Map<String, Bitmap> avatarCache = Collections.synchronizedMap(
-            new LinkedHashMap<>(32, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Bitmap> eldest) {
-                    return size() > 64;
-                }
-            }
-    );
+            Utils.createSizeRestrictedMap(64, true));
 
     public interface SearchCallback {
         void onResults(List<GhostChannelStore.ChannelEntry> results, boolean error);
