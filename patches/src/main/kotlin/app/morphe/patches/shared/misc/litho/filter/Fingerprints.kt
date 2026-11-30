@@ -552,3 +552,27 @@ internal fun listObserverReloadFingerprint(observerType: String) = Fingerprint(
         fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterImmediately())
     )
 )
+
+/**
+ * Called on a filtered view of a list, such as the related videos of the watch page in landscape,
+ * when items are removed from the list. The view removes the positions of its removed items,
+ * notifies its observers, and then moves back the positions of its items after them.
+ */
+internal object FilteredListViewItemsRemovedFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        // The positions of the items of the view in the list.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/ArrayList;"),
+        methodCall(
+            definingClass = "Ljava/util/ArrayList;",
+            name = "subList",
+            location = MatchAfterWithin(2)
+        ),
+        methodCall(definingClass = "Ljava/util/List;", name = "clear", location = MatchAfterWithin(2)),
+        // The notification of the removed range of the view.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "V", parameters = listOf("I", "I")),
+        // Moves back the positions of the items after the removed range.
+        methodCall(definingClass = "Ljava/util/ArrayList;", name = "set")
+    )
+)

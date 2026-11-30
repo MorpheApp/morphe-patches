@@ -47,6 +47,7 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
@@ -137,6 +138,21 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
     public ColorPickerPreference(Context context) {
         super(context);
         init();
+    }
+
+    /**
+     * Uses the title and summary declared for the setting key.
+     */
+    public ColorPickerPreference(Context context, StringSetting setting) {
+        super(context);
+        setKey(setting.key);
+        init();
+
+        setTitle(str(setting.key + "_title"));
+        String summaryKey = setting.key + "_summary";
+        if (ResourceUtils.getStringIdentifier(summaryKey) != 0) {
+            setSummary(str(summaryKey));
+        }
     }
 
     public ColorPickerPreference(Context context, AttributeSet attrs) {

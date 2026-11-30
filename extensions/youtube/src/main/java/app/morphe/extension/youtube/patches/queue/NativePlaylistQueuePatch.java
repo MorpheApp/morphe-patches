@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.patches.queue;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -2875,7 +2874,6 @@ public final class NativePlaylistQueuePatch {
                 && (type == PlayerType.NONE || type == PlayerType.INLINE_MINIMAL);
     }
 
-    @SuppressLint("NewApi")
     @Nullable
     public static PlaybackSessionSnapshot.Queue captureSessionQueue(String videoId) {
         if (!isPatchIncluded()) return null;
@@ -2884,9 +2882,11 @@ public final class NativePlaylistQueuePatch {
             if (controller == null || !videoId.equals(controller.patch_getVideoId())) return null;
             if (queue != null && controller.patch_getModel() == publishedModel
                     && videoId.equals(queue.currentEntry().videoId())) {
-                return new PlaybackSessionSnapshot.Queue(
-                        queue.entries().stream().map(PlaylistQueue.Entry::videoId).toList(), queue.selectedIndex(),
-                        queue.repeatMode());
+                List<String> videoIds = new ArrayList<>(queue.entries().size());
+                for (PlaylistQueue.Entry entry : queue.entries()) {
+                    videoIds.add(entry.videoId());
+                }
+                return new PlaybackSessionSnapshot.Queue(videoIds, queue.selectedIndex(), queue.repeatMode());
             }
         } catch (Exception ex) {
             Logger.printException(() -> "captureSessionQueue failure", ex);

@@ -7,7 +7,7 @@
 
 package app.morphe.extension.shared.spoof;
 
-import android.annotation.SuppressLint;
+import android.os.Build;
 import android.webkit.CookieManager;
 import android.webkit.WebStorage;
 import android.webkit.WebView;
@@ -96,7 +96,6 @@ public final class WebViewProfiles {
      *
      * @return The cookies of Web.
      */
-    @SuppressLint("NewApi")
     private static CookieManager findWebProfile() {
         Utils.verifyOnMainThread();
         CookieManager cookieManager = webCookieManager;
@@ -104,9 +103,12 @@ public final class WebViewProfiles {
             return cookieManager;
         }
         try {
-            Class<?> glue = Class.forName(SUPPORT_LIBRARY_GLUE_CLASS, false, WebView.getWebViewClassLoader());
-            InvocationHandler factory = (InvocationHandler)
-                    glue.getDeclaredMethod("createWebViewProviderFactory").invoke(null);
+            // The class loader of the WebView is available since Android 9. Before it, the WebView has no profiles.
+            InvocationHandler factory = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                Class<?> glue = Class.forName(SUPPORT_LIBRARY_GLUE_CLASS, false, WebView.getWebViewClassLoader());
+                factory = (InvocationHandler) glue.getDeclaredMethod("createWebViewProviderFactory").invoke(null);
+            }
             String[] features = factory == null ? null : (String[]) call(factory,
                     "WebViewProviderFactoryBoundaryInterface", "getSupportedFeatures", new Class<?>[0]);
             if (features != null && Arrays.asList(features).contains(MULTI_PROFILE_FEATURE)) {
