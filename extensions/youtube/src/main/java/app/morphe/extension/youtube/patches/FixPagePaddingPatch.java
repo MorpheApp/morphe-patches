@@ -10,14 +10,21 @@ package app.morphe.extension.youtube.patches;
 import android.app.Activity;
 import android.os.Build;
 import android.view.View;
+import android.view.ViewParent;
 import android.view.WindowInsets;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public final class FixPagePaddingPatch {
+
+    /**
+     * The panel container shown above the page instead of on the watch page.
+     */
+    private static final int APP_ENGAGEMENT_PANEL_ID = ResourceUtils.getIdIdentifier("app_engagement_panel");
 
     private static volatile boolean keyboardMarginRemoved;
 
@@ -35,13 +42,24 @@ public final class FixPagePaddingPatch {
      * the layout and moves the bottom navigation bar up on top of the soft keyboard.
      * Replacing the keyboard height with no margin (0) keeps the navigation bar at the bottom
      * behind the keyboard, except while the legacy miniplayer is shown.
+     * <p>
+     * The original margin is kept while the watch page is open. The watch page covers the navigation bar,
+     * and the panels of the watch page with a text field, such as the Ask panel, rely on the margin
+     * to stay above the keyboard. A panel shown above the page instead keeps its text field above
+     * the keyboard with its own padding, and the margin would raise it twice and hide the keyboard.
      *
      * @param original The keyboard height the app computed for the margin.
-     * @return 0 to keep the layout at the bottom, or the keyboard height if legacy miniplayer is active.
+     * @return 0 to keep the layout at the bottom, or the keyboard height if the watch page
+     *         or the legacy miniplayer is shown.
      */
     public static int getKeyboardMargin(int original) {
         try {
-            if (PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED
+            final PlayerType playerType = PlayerType.getCurrent();
+            if (playerType.isMaximizedOrFullscreen() && !isFocusInAppEngagementPanel()) {
+                return original;
+            }
+
+            if (playerType == PlayerType.WATCH_WHILE_MINIMIZED
                     && !MiniplayerPatch.getCurrentMiniplayerType().isModern()
                     && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Activity activity = Utils.getActivity();
@@ -58,6 +76,24 @@ public final class FixPagePaddingPatch {
 
         keyboardMarginRemoved = true;
         return 0;
+    }
+
+    /**
+     * @return If the focused view is in the panel container shown above the page.
+     */
+    private static boolean isFocusInAppEngagementPanel() {
+        Activity activity = Utils.getActivity();
+        View focus = activity == null ? null : activity.getCurrentFocus();
+        if (focus == null || APP_ENGAGEMENT_PANEL_ID == 0) {
+            return false;
+        }
+
+        for (ViewParent parent = focus.getParent(); parent instanceof View view; parent = view.getParent()) {
+            if (view.getId() == APP_ENGAGEMENT_PANEL_ID) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
