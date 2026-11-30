@@ -208,6 +208,44 @@ fun addBrowseClientFormFactorHook(descriptor: String) {
     Endpoint.BROWSE.smaliInstructions += smaliInstructions
 }
 
+/**
+ * Overrides the incognito flag of the user info of the context.
+ * The user info is copied before it is changed, because the app reuses it for other requests.
+ *
+ * @param descriptor Method that takes the incognito flag and returns the flag to use.
+ */
+fun addUserIncognitoHook(endPoint: Endpoint, descriptor: String) {
+    val messageLiteBuilderField = messageLiteBuilderFieldRef.get()!!
+    val messageLiteBuilderClass = messageLiteBuilderField.definingClass
+    val messageLiteClass = messageLiteBuilderField.type
+    val userInfoFingerprint = BuildIncognitoUserInfoFingerprint(clientInfoFieldRef.get()!!.definingClass)
+    val incognitoField = userInfoFingerprint.instructionMatches[1].fieldReference
+    val userInfoField = userInfoFingerprint.instructionMatches.last().fieldReference
+    val userInfoClass = userInfoField.type
+
+    val smaliInstructions = """
+        iget-object v2, v0, $userInfoField
+        if-eqz v2, :skip_user_incognito
+        iget-boolean v3, v2, $incognitoField
+        invoke-static { v3 }, $descriptor
+        move-result v4
+        if-eq v3, v4, :skip_user_incognito
+        invoke-virtual { v2 }, $messageLiteClass->toBuilder()$messageLiteBuilderClass
+        move-result-object v2
+        invoke-virtual { v2 }, $messageLiteBuilderClass->copyOnWrite()V
+        iget-object v3, v2, $messageLiteBuilderField
+        check-cast v3, $userInfoClass
+        iput-boolean v4, v3, $incognitoField
+        invoke-virtual { v2 }, $messageLiteBuilderClass->build()$messageLiteClass
+        move-result-object v2
+        check-cast v2, $userInfoClass
+        iput-object v2, v0, $userInfoField
+        :skip_user_incognito
+        """
+
+    endPoint.smaliInstructions += smaliInstructions
+}
+
 fun addClientVersionHook(endPoint: Endpoint, descriptor: String) {
     val clientVersionField = clientVersionFieldRef.get()!!
     val smaliInstructions = """
