@@ -7,9 +7,13 @@
 
 package app.morphe.patches.music.misc.audiovideoswitch
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getMutableMethod
+import app.morphe.patches.music.interaction.jam.addBridge
 import app.morphe.patches.music.interaction.jam.concreteImplementationsOf
 import app.morphe.patches.music.interaction.jam.resolveQueueTextMetadata
 import app.morphe.patches.music.interaction.jam.decode
@@ -17,6 +21,11 @@ import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
 import app.morphe.patches.music.interaction.jam.invokeKind
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch;"
@@ -135,6 +144,52 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
     }
     installQueueListener(queue.storage.listenerType)
     installAudioVideoSwitchCapture(queue)
+    installRestoredQueueSignal(queue.storage.type)
+}
+
+private fun installRestoredQueueSignal(storageType: String) {
+    val match = Fingerprint(
+        strings = listOf("Restoration successful. Replacing queue contents. %s"),
+        returnType = "V",
+    ).matchAllOrNull()?.singleOrNull() ?: return
+    val method = match.originalMethod
+    // The successful restoration path hands the primary list and selected index to the
+    // native queue manager. Keep the same call and mark only that path.
+    val prefix = listOf("Ljava/util/List;", "Ljava/util/List;", "I")
+    val candidate = method.implementation?.instructions?.withIndex()?.mapNotNull { (index, instruction) ->
+        val ref = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: return@mapNotNull null
+        if (ref.definingClass != storageType || ref.returnType != "V" ||
+            ref.parameterTypes.size != 4 || ref.parameterTypes.take(3) != prefix ||
+            !ref.parameterTypes[3].startsWith("L")
+        ) return@mapNotNull null
+        val args = when {
+            instruction.opcode == Opcode.INVOKE_VIRTUAL && instruction is FiveRegisterInstruction &&
+                instruction.registerCount == 5 ->
+                "invoke-virtual {v${instruction.registerC}, v${instruction.registerD}, v${instruction.registerE}, v${instruction.registerF}, v${instruction.registerG}}"
+            instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE && instruction is RegisterRangeInstruction &&
+                instruction.registerCount == 5 ->
+                "invoke-virtual/range {v${instruction.startRegister} .. v${instruction.startRegister + 4}}"
+            else -> return@mapNotNull null
+        }
+        Triple(index, ref, args)
+    }?.singleOrNull() ?: return
+    val (index, stock, args) = candidate
+    val parameters = stock.parameterTypes.map(CharSequence::toString)
+    val bridge = "patch_atvRestoreQueue"
+    mutableClassDefBy(storageType).addBridge(
+        bridge,
+        parameters,
+        "V",
+        5,
+        body = """
+            invoke-virtual {p0, p1, p2, p3, p4}, $stock
+            invoke-static {p1, p3}, $EXTENSION_CLASS->onQueueRestored(Ljava/util/List;I)V
+            return-void
+        """,
+    )
+    method.getMutableMethod().replaceInstruction(
+        index, "$args, $storageType->$bridge(${parameters.joinToString("")})V",
+    )
 }
 
 /**

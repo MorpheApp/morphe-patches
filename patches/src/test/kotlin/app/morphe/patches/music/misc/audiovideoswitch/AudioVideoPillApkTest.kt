@@ -60,6 +60,13 @@ class AudioVideoPillApkTest {
             dex.stream.buffered().use { DexBackedDexFile.fromInputStream(null, it) }
         }
         val classes = dexFiles.flatMap { it.classes }
+        val restorationBridge = classes.asSequence().flatMap { it.methods.asSequence() }
+            .single { it.name == "patch_atvRestoreQueue" }
+        assertEquals(listOf("Ljava/util/List;", "Ljava/util/List;", "I"), restorationBridge.parameterTypes.take(3))
+        val restorationSignal = restorationBridge.implementation!!.instructions.mapNotNull {
+            (it as? ReferenceInstruction)?.reference as? MethodReference
+        }.single { it.name == "onQueueRestored" }
+        assertEquals(listOf("Ljava/util/List;", "I"), restorationSignal.parameterTypes)
         val silentMode = classes.single {
             it.interfaces.any { type -> type.endsWith("EnableAudioVideoSwitchPatch\$NativeSilentModeAccess;") }
         }

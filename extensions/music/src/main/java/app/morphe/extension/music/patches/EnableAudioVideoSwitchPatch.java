@@ -18,6 +18,9 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.lang.ref.WeakReference;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.List;
@@ -125,7 +128,12 @@ public final class EnableAudioVideoSwitchPatch {
         }
     }
 
-    record VersionPair(String headphones, String picture, @Nullable Long offsetToPicture, QueueOccurrence at) {
+    record VersionPair(String headphones, String picture, @Nullable Long offsetToPicture, QueueOccurrence at,
+                       boolean videoPair) {
+        VersionPair(String headphones, String picture, @Nullable Long offsetToPicture, QueueOccurrence at) {
+            this(headphones, picture, offsetToPicture, at, false);
+        }
+
         boolean has(String id) {
             return headphones.equals(id) || picture.equals(id);
         }
@@ -137,6 +145,78 @@ public final class EnableAudioVideoSwitchPatch {
         @Nullable Long offset(boolean toVideo) {
             return offsetToPicture == null || toVideo ? offsetToPicture
                     : offsetToPicture == Long.MIN_VALUE ? null : -offsetToPicture;
+        }
+    }
+
+    // The native restoration callback carries the selected instance, not merely its video ID.
+    record RestoredQueue(WeakReference<QueueAccess> queue, WeakReference<Object> item, int index) {
+        boolean matches(QueueOccurrence at) {
+            return queue.get() == at.queue() && item.get() == at.item() && index == at.index();
+        }
+    }
+
+    private static final AtomicReference<RestoredQueue> restoredQueue = new AtomicReference<>();
+    private static final AtomicBoolean restoringPair = new AtomicBoolean();
+    private static final int MAX_SESSION_QUEUE_ITEMS = 512;
+
+    public static void onQueueRestored(List<?> items, int index) {
+        if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return;
+        QueueAccess access = capturedQueue();
+        if (access == null || index < 0 || index >= items.size()) return;
+        Object item = items.get(index);
+        if (item != null) restoredQueue.set(new RestoredQueue(new WeakReference<>(access), new WeakReference<>(item), index));
+    }
+
+    @Nullable
+    private static String queueDigest(QueueOccurrence at) {
+        QueueAccess access = at.queue();
+        Object[] items = access.patch_atvItems();
+        if (items == null || items.length > MAX_SESSION_QUEUE_ITEMS || at.index() < 0
+                || at.index() >= items.length || items[at.index()] != at.item()) return null;
+        try {
+            var digest = MessageDigest.getInstance("SHA-256");
+            for (Object item : items) {
+                String id = item == null ? null : access.patch_atvVideoId(item);
+                if (!VideoInformation.isVideoId(id)) return null;
+                digest.update(id.getBytes(StandardCharsets.US_ASCII));
+            }
+            if (!at.matches(access)) return null;
+            var hex = new StringBuilder(64);
+            for (byte value : digest.digest()) {
+                hex.append(Character.forDigit((value >>> 4) & 15, 16)).append(Character.forDigit(value & 15, 16));
+            }
+            return hex.toString();
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    static @Nullable SmartVideoCache.SessionPair snapshotPair(VersionPair pair) {
+        QueueOccurrence at = pair.at();
+        String selected = at.queue().patch_atvVideoId(at.item());
+        String digest = queueDigest(at);
+        return digest == null || !pair.has(selected) ? null : new SmartVideoCache.SessionPair(
+                pair.headphones(), pair.picture(), selected, at.index(), digest, pair.videoPair(), pair.offsetToPicture());
+    }
+
+    static @Nullable VersionPair bindRestoredPair(@Nullable SmartVideoCache.SessionPair saved, RestoredQueue restored,
+                                                   QueueOccurrence at, String id, String type) {
+        if (saved == null || !restored.matches(at) || !at.matches(at.queue()) || saved.index() != at.index()
+                || !saved.selected().equals(id) || !id.equals(at.queue().patch_atvVideoId(at.item()))
+                || !VideoInformation.isVideoId(saved.headphones()) || !VideoInformation.isVideoId(saved.picture())
+                || saved.headphones().equals(saved.picture())) return null;
+        boolean onHeadphones = saved.headphones().equals(id);
+        if (!onHeadphones && !saved.picture().equals(id)) return null;
+        boolean expectsAudio = onHeadphones && !saved.videoPair();
+        if (expectsAudio != AUDIO_TYPE.equals(type) || !saved.queueDigest().equals(queueDigest(at))) return null;
+        return new VersionPair(saved.headphones(), saved.picture(), saved.offsetMs(), at, saved.videoPair());
+    }
+
+    private static void savePair(VersionPair pair, long ticket) {
+        if (versionPair != pair || !pair.at().matches(capturedQueue())) return;
+        var saved = snapshotPair(pair);
+        if (saved != null) {
+            SmartVideoCache.saveSession(Utils.getContext(), ticket, saved, () -> versionPair == pair);
         }
     }
 
@@ -186,7 +266,7 @@ public final class EnableAudioVideoSwitchPatch {
         VideoInformation.addVideoIdListener(id -> {
             playbackVideoRevision.incrementAndGet();
             VersionPair pair = versionPair;
-            if (pair != null && !pair.has(id)) versionPair = null;
+            if (pair != null && !pair.has(id) && movingVersion.get() == null) recheckVersionPair();
             observeNativeHandoff();
             if (!id.equals(confirmedFallbackId)) confirmedFallbackId = null;
             signalPlaybackChange();
@@ -306,6 +386,7 @@ public final class EnableAudioVideoSwitchPatch {
             requestVersion(track, dispatcher, pair);
             return true;
         }
+        if (tryRestoredPair(track, dispatcher, nativeAccess, nativeAvailable, audioSelected)) return true;
         long clickedAt = SystemClock.uptimeMillis();
         if (lastNativeClickTrack == track && clickedAt - lastNativeClickTime < NATIVE_CLICK_INTERVAL_MS) return true;
         boolean stalePill = track.id().equals(confirmedFallbackId)
@@ -339,6 +420,49 @@ public final class EnableAudioVideoSwitchPatch {
         return true;
     }
 
+    private static boolean tryRestoredPair(Track track, Object dispatcher, boolean nativeAccess,
+                                           boolean nativeAvailable, boolean audioSelected) {
+        RestoredQueue restored = restoredQueue.get();
+        if (restoringPair.get()) return true;
+        QueueAccess access = capturedQueue();
+        if (restored == null || access == null) return false;
+        var at = QueueOccurrence.capture(access);
+        if (at == null || !restored.matches(at) || !at.matches(access)
+                || !track.id().equals(access.patch_atvVideoId(at.item()))) return false;
+        if (!restoredQueue.compareAndSet(restored, null) || !restoringPair.compareAndSet(false, true)) return true;
+        long ticket = SmartVideoCache.ticket();
+        long revision = playbackVideoRevision.get();
+        var handler = new WeakReference<>(dispatcher);
+        try {
+            Utils.runOnBackgroundThread(() -> {
+                try {
+                    var saved = SmartVideoCache.readSession(Utils.getContext(), ticket);
+                    var pair = bindRestoredPair(saved, restored, at, track.id(), track.type());
+                    Utils.runOnMainThread(() -> {
+                        restoringPair.set(false);
+                        Object currentDispatcher = handler.get();
+                        if (currentDispatcher == null || pendingSwitch.get() != null || !isCurrentTrack(track)
+                                || revision != playbackVideoRevision.get() || !at.matches(capturedQueue())) return;
+                        if (pair != null && SmartVideoCache.current(ticket)) versionPair = pair;
+                        if (!handlePillClick(currentDispatcher, nativeAccess, nativeAvailable, audioSelected)
+                                && currentDispatcher instanceof NativeClickAccess click
+                                && click.patch_atvCanSwitchNatively()) {
+                            click.patch_atvRunNativeSwitch();
+                        }
+                    });
+                } catch (RuntimeException ex) {
+                    restoringPair.set(false);
+                    Logger.printException(() -> "Could not restore the Audio/Video session pair", ex);
+                }
+            });
+            return true;
+        } catch (RuntimeException ex) {
+            restoringPair.set(false);
+            Logger.printException(() -> "Could not schedule Audio/Video session restoration", ex);
+            return false;
+        }
+    }
+
     private static boolean requestVersion(Track track, Object dispatcher, VersionPair pair) {
         QueueAccess access = capturedQueue();
         if (access == null || !access.patch_atvLocal() || JamMirror.active()) return false;
@@ -362,7 +486,19 @@ public final class EnableAudioVideoSwitchPatch {
 
     private static void recheckVersionPair() {
         VersionPair pair = versionPair;
-        if (pair != null && movingVersion.get() == null && !pair.at().matches(capturedQueue())) versionPair = null;
+        if (pair == null || movingVersion.get() != null || pair.at().matches(capturedQueue())) return;
+        versionPair = null;
+        // Queue wrapper recreation can occur during startup. Only retire the saved record
+        // when a different selected item is actually published by the same live queue.
+        QueueAccess access = capturedQueue();
+        if (access == null || access != pair.at().queue()) return;
+        var current = QueueOccurrence.capture(access);
+        if (current == null || current.item() == pair.at().item()
+                || !VideoInformation.getVideoId().equals(access.patch_atvVideoId(current.item()))) return;
+        long ticket = SmartVideoCache.ticket();
+        long operation = operationIds.get();
+        Utils.runOnBackgroundThread(() -> SmartVideoCache.clearSession(Utils.getContext(), ticket,
+                () -> versionPair == null && operationIds.get() == operation));
     }
 
     private static boolean runOrDeferNative(Track track, Object dispatcher, boolean video, boolean pictureOnly) {
@@ -449,9 +585,13 @@ public final class EnableAudioVideoSwitchPatch {
                 || !target.id().equals(access.patch_atvVideoId(at.item()))
                 || !sameWithReplacement(handoff.order(), access.patch_atvItems(), at.index(), at.item())) return;
         String source = handoff.source().id();
-        versionPair = handoff.toVideo() ? new VersionPair(source, target.id(), null, at)
+        var pair = handoff.toVideo()
+                ? new VersionPair(source, target.id(), null, at, !AUDIO_TYPE.equals(handoff.source().type()))
                 : new VersionPair(target.id(), source, null, at);
+        versionPair = pair;
         nativeHandoff = null;
+        long ticket = SmartVideoCache.ticket();
+        Utils.runOnBackgroundThread(() -> savePair(pair, ticket));
     }
 
     private static long fadeDeadline() {
@@ -760,6 +900,7 @@ public final class EnableAudioVideoSwitchPatch {
         VersionPair previousPair = selection == null ? null : selection.pair();
         movingVersion.set(request);
         boolean switched;
+        VersionPair savedPair = null;
         try {
             switched = AutoSongVersionPatch.switchManually(context, access, source.id(), target, sourceItem,
                     current, new ManualPlayback(request.toVideo(), offset, operation, request.dispatcher(),
@@ -769,12 +910,13 @@ public final class EnableAudioVideoSwitchPatch {
                     && target.equals(VideoInformation.getVideoId())) {
                 if (previousPair != null) {
                     versionPair = new VersionPair(previousPair.headphones(), previousPair.picture(),
-                            previousPair.offsetToPicture(), occurrence);
+                            previousPair.offsetToPicture(), occurrence, previousPair.videoPair());
                 } else if (request.toVideo()) {
-                    versionPair = new VersionPair(source.id(), target, offset, occurrence);
+                    versionPair = new VersionPair(source.id(), target, offset, occurrence, selection != null);
                 } else {
                     versionPair = new VersionPair(target, source.id(), offset == null ? null : -offset, occurrence);
                 }
+                savedPair = versionPair;
             }
         } finally {
             movingVersion.compareAndSet(request, null);
@@ -811,12 +953,16 @@ public final class EnableAudioVideoSwitchPatch {
                 publishNativeMode(dispatcher, request.toVideo());
             }
         });
-        if (selection != null) return false;
+        if (selection != null) {
+            if (savedPair != null) savePair(savedPair, cacheTicket);
+            return false;
+        }
         rememberSwitch(cacheTicket, source.id(), target);
         if (result.evidence() != null) {
             if (cacheHit) SmartVideoCache.touch(context, cacheTicket, result.evidence(), operation);
             else SmartVideoCache.saveConfirmed(context, cacheTicket, result.evidence(), switched, operation);
         }
+        if (savedPair != null) savePair(savedPair, cacheTicket);
         return false;
     }
 
@@ -918,6 +1064,7 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     static void clearRamMappings() {
+        restoredQueue.set(null);
         switchedVersions.clear();
     }
 

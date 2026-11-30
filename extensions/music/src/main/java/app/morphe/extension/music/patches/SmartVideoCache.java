@@ -26,7 +26,8 @@ import app.morphe.extension.music.shared.VideoInformation;
 public final class SmartVideoCache {
     private static final String NAME = "smart_video_cache.db";
     private static final String TABLE = "verified_links";
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
+    private static final String SESSION_TABLE = "queue_pair_session";
     private static final int LOOKUP_LIMIT = 2;
     // Reserved for a future reliable negative result. No negative rows are written in Phase 4.
     static final long NEGATIVE_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1_000L;
@@ -53,6 +54,82 @@ public final class SmartVideoCache {
 
         String target(AudioVideoSearch.Direction direction) {
             return direction == AudioVideoSearch.Direction.VIDEO ? videoId : audioId;
+        }
+    }
+
+    record SessionPair(String headphones, String picture, String selected, int index, String queueDigest,
+                       boolean videoPair, @Nullable Long offsetMs) {
+    }
+
+    static void saveSession(@Nullable Context context, long ticket, SessionPair pair, EnableAudioVideoSwitchPatch.Condition stillCurrent) {
+        if (!usable(context)) return;
+        synchronized (DISK_LOCK) {
+            if (!current(ticket) || !stillCurrent.ok()) return;
+            try {
+                var values = new ContentValues();
+                values.put("slot", 0);
+                values.put("headphones", pair.headphones());
+                values.put("picture", pair.picture());
+                values.put("selected", pair.selected());
+                values.put("queue_index", pair.index());
+                values.put("queue_digest", pair.queueDigest());
+                values.put("video_pair", pair.videoPair() ? 1 : 0);
+                values.put("offset_ms", pair.offsetMs());
+                database(context).getWritableDatabase().replaceOrThrow(SESSION_TABLE, null, values);
+            } catch (RuntimeException ex) {
+                logError(0, ex);
+            }
+        }
+    }
+
+    static void clearSession(@Nullable Context context, long ticket, EnableAudioVideoSwitchPatch.Condition stillCurrent) {
+        if (!usable(context)) return;
+        synchronized (DISK_LOCK) {
+            if (!current(ticket) || !stillCurrent.ok()) return;
+            try {
+                if (context.getDatabasePath(NAME).exists()) {
+                    database(context).getWritableDatabase().delete(SESSION_TABLE, "slot = 0", null);
+                }
+            } catch (RuntimeException ex) {
+                logError(0, ex);
+            }
+        }
+    }
+
+    @Nullable
+    static SessionPair readSession(@Nullable Context context, long ticket) {
+        if (!usable(context)) return null;
+        synchronized (DISK_LOCK) {
+            if (!current(ticket)) return null;
+            try {
+                if (!context.getDatabasePath(NAME).exists()) return null;
+                var db = database(context).getReadableDatabase();
+                try (Cursor row = db.query(SESSION_TABLE, new String[]{"headphones", "picture", "selected",
+                        "queue_index", "queue_digest", "video_pair", "offset_ms"},
+                        "slot = 0", null, null, null, null)) {
+                    if (!row.moveToFirst()) return null;
+                    String headphones = row.getString(0);
+                    String picture = row.getString(1);
+                    boolean videoPair = row.getInt(5) != 0;
+                    Long offset = row.isNull(6) ? null : row.getLong(6);
+                    if (!videoPair) {
+                        // Only this exact confirmed Audio/Video mapping may supply persistent timing.
+                        try (Cursor mapping = db.query(TABLE, new String[]{"active", "offset_ms"},
+                                "audio_id = ? AND video_id = ?", new String[]{headphones, picture},
+                                null, null, null)) {
+                            if (mapping.moveToFirst()) {
+                                if (mapping.getInt(0) == 0) return null;
+                                if (!mapping.isNull(1)) offset = mapping.getLong(1);
+                            }
+                        }
+                    }
+                    return new SessionPair(headphones, picture, row.getString(2), row.getInt(3),
+                            row.getString(4), videoPair, offset);
+                }
+            } catch (RuntimeException ex) {
+                logError(0, ex);
+                return null;
+            }
         }
     }
 
@@ -307,16 +384,30 @@ public final class SmartVideoCache {
                     )
                     """);
             createIndexes(db);
+            createSessionTable(db);
         }
 
         @Override
         public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-            if (oldVersion == 1 && newVersion == 2) {
+            if (oldVersion < 1 || oldVersion > 2 || newVersion != 3) {
+                throw new SQLiteException("Unsupported cache migration");
+            }
+            if (oldVersion == 1) {
                 db.execSQL("ALTER TABLE verified_links ADD COLUMN offset_ms INTEGER");
                 createIndexes(db);
-                return;
             }
-            throw new SQLiteException("Unsupported cache migration");
+            createSessionTable(db);
+        }
+
+        private static void createSessionTable(SQLiteDatabase db) {
+            db.execSQL("""
+                    CREATE TABLE queue_pair_session (
+                        slot INTEGER PRIMARY KEY CHECK (slot = 0), headphones TEXT NOT NULL,
+                        picture TEXT NOT NULL, selected TEXT NOT NULL, queue_index INTEGER NOT NULL,
+                        queue_digest TEXT NOT NULL, video_pair INTEGER NOT NULL CHECK (video_pair IN (0, 1)),
+                        offset_ms INTEGER
+                    )
+                    """);
         }
 
         private static void createIndexes(SQLiteDatabase db) {

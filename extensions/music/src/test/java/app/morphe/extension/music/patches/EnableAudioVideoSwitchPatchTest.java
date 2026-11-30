@@ -21,6 +21,7 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.lang.ref.WeakReference;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -473,6 +474,59 @@ public class EnableAudioVideoSwitchPatchTest {
                 }
             }
         }
+    }
+
+    @Test
+    public void processDeathRestoresEitherPairOnlyFromTheNativeRestoredQueue() {
+        String originalVideo = "X1234567890";
+        for (boolean videoPair : new boolean[]{false, true}) {
+            String original = videoPair ? originalVideo : AUDIO_ID;
+            var before = new RestorableTestQueue(AUDIO_ID, VIDEO_ID, originalVideo);
+            var oldOccurrence = EnableAudioVideoSwitchPatch.QueueOccurrence.capture(before);
+            var pair = new EnableAudioVideoSwitchPatch.VersionPair(original, VIDEO_ID, 2_500L, oldOccurrence, videoPair);
+            var saved = EnableAudioVideoSwitchPatch.snapshotPair(pair);
+            assertTrue(saved != null);
+
+            // A fresh queue and occurrence model a new process. Only the persisted row and
+            // the new native restoration callback remain available.
+            var after = new RestorableTestQueue(AUDIO_ID, VIDEO_ID, originalVideo);
+            var restored = EnableAudioVideoSwitchPatch.QueueOccurrence.capture(after);
+            var marker = new EnableAudioVideoSwitchPatch.RestoredQueue(new WeakReference<>(after),
+                    new WeakReference<>(restored.item()), restored.index());
+            var result = EnableAudioVideoSwitchPatch.bindRestoredPair(saved, marker, restored, VIDEO_ID,
+                    EnableAudioVideoSwitchPatch.VIDEO_TYPE);
+            assertTrue(result != null);
+            assertSame(restored, result.at());
+            assertEquals(original, result.target(false));
+            assertEquals(Long.valueOf(-2_500), result.offset(false));
+            assertEquals(0, after.enqueued);
+
+            var independent = new RestorableTestQueue(AUDIO_ID, VIDEO_ID, originalVideo);
+            assertEquals(null, EnableAudioVideoSwitchPatch.bindRestoredPair(saved, marker,
+                    EnableAudioVideoSwitchPatch.QueueOccurrence.capture(independent), VIDEO_ID,
+                    EnableAudioVideoSwitchPatch.VIDEO_TYPE));
+
+            var differentOrder = new RestorableTestQueue(originalVideo, VIDEO_ID, AUDIO_ID);
+            var different = EnableAudioVideoSwitchPatch.QueueOccurrence.capture(differentOrder);
+            var differentMarker = new EnableAudioVideoSwitchPatch.RestoredQueue(new WeakReference<>(differentOrder),
+                    new WeakReference<>(different.item()), different.index());
+            assertEquals(null, EnableAudioVideoSwitchPatch.bindRestoredPair(saved, differentMarker, different, VIDEO_ID,
+                    EnableAudioVideoSwitchPatch.VIDEO_TYPE));
+        }
+    }
+
+    private static final class RestorableTestQueue extends TestQueue {
+        private record Item(String id) {}
+        private final Item[] items;
+
+        RestorableTestQueue(String first, String selected, String last) {
+            super(Runnable::run);
+            items = new Item[]{new Item(first), new Item(selected), new Item(last)};
+        }
+
+        @Override public int patch_atvCurrentIndex() { return 1; }
+        @Override public Object[] patch_atvItems() { return items.clone(); }
+        @Override public String patch_atvVideoId(Object item) { return ((Item) item).id(); }
     }
 
     private static final class TestPill extends View {
