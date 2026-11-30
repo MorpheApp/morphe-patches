@@ -623,6 +623,10 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
             ));
             group.addPreference(new BooleanSettingPreference(
                     context,
+                    Settings.REMOVE_MATURE_POST_DIALOG
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
                     Settings.REMOVE_NOTIFICATION_DIALOG
             ));
         }
