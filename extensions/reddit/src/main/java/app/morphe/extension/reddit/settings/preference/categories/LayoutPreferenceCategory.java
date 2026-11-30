@@ -31,6 +31,7 @@ import app.morphe.extension.reddit.patches.DisableScreenshotPopupPatch;
 import app.morphe.extension.reddit.patches.DoubleTapUpvotePatch;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch;
 import app.morphe.extension.reddit.patches.FeedMediaMaxHeightPatch;
+import app.morphe.extension.reddit.patches.FinerTextSizePatch;
 import app.morphe.extension.reddit.patches.FlipPostActionBarPatch;
 import app.morphe.extension.reddit.patches.ForceSystemFontPatch;
 import app.morphe.extension.reddit.patches.FullScreenReplyPatch;
@@ -92,6 +93,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 CopyTextPatch.isPatchIncluded() ||
                 CustomFontPatch.isPatchIncluded() ||
                 ForceSystemFontPatch.isPatchIncluded() ||
+                FinerTextSizePatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HideCommunitiesShelfPatch.isPatchIncluded() ||
@@ -533,6 +535,13 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (ForceSystemFontPatch.isPatchIncluded()) {
             group.addPreference(new ForceSystemFontPreference(context));
+        }
+
+        if (FinerTextSizePatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.FINER_TEXT_SIZE
+            ));
         }
 
         if (ImmersiveModePatch.isPatchIncluded()) {
