@@ -45,7 +45,12 @@ public final class HighContrastNavigationButtonsPatch {
         }
 
         try {
-            return contrastColor(color, true);
+            // Buttons on the glass bar must contrast with the glass, which can differ from the theme.
+            if (GlassNavigationBarPatch.isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get()) {
+                return GlassNavigationBarPatch.isGlassDark() ? WHITE : BLACK;
+            }
+
+            return getHighContrastColor(color);
         } catch (Exception ex) {
             Logger.printException(() -> "getUnselectedButtonColor failure", ex);
         }
@@ -65,7 +70,7 @@ public final class HighContrastNavigationButtonsPatch {
         }
 
         try {
-            return contrastColor(color, false);
+            return getHighContrastColor(color);
         } catch (Exception ex) {
             Logger.printException(() -> "getUnselectedTabColor failure", ex);
         }
@@ -73,14 +78,8 @@ public final class HighContrastNavigationButtonsPatch {
         return color;
     }
 
-    private static long contrastColor(long color, boolean checkGlass) {
-        // Buttons on the glass bar must contrast with the glass, which can differ from the theme.
-        final boolean dark = checkGlass
-                && GlassNavigationBarPatch.isPatchIncluded()
-                && Settings.GLASS_NAVIGATION_BAR.get()
-                ? GlassNavigationBarPatch.isGlassDark()
-                // A Compose color uses the same packed format as a color long.
-                : Color.luminance(color) > DARK_MODE_MIN_LUMINANCE;
-        return dark ? WHITE : BLACK;
+    private static long getHighContrastColor(long color) {
+        // A Compose color uses the same packed format as a color long.
+        return Color.luminance(color) > DARK_MODE_MIN_LUMINANCE ? WHITE : BLACK;
     }
 }

@@ -13,8 +13,6 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
-import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -30,7 +28,7 @@ val highContrastNavigationButtonsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch)
 
     execute {
         /**
@@ -72,11 +70,8 @@ val highContrastNavigationButtonsPatch = patch(
             }
         }
 
-        // Top tabs were only verified from 2026.40.0.
-        if (is_2026_40_0_or_greater) {
-            TopTabContentColorFingerprint.let {
-                it.method.hookUnselectedColor(it.instructionMatches[5].index, "getUnselectedTabColor")
-            }
+        TopTabContentColorFingerprint.let {
+            it.method.hookUnselectedColor(it.instructionMatches[5].index, "getUnselectedTabColor")
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
