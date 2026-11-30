@@ -1002,6 +1002,46 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_manage">Manage</string>
     <string name="morphe_music_opacity_title">Opacity</string>
     <string name="morphe_music_rim_brightness_title">Rim brightness</string>
+
     <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
     <string name="morphe_music_tags">Tags</string>
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+    <string name="morphe_music_discord_rpc_screen_summary">Display currently playing tracks on your Discord profile</string>
+    <string name="morphe_music_discord_rpc_enabled_title">Enable Discord Rich Presence</string>
+    <string name="morphe_music_discord_rpc_token_title">Discord Account</string>
+    <string name="morphe_music_discord_rpc_token_summary_logged_in">Connected. Tap to manage token</string>
+    <string name="morphe_music_discord_rpc_token_summary_logged_out">Not connected. Tap to configure</string>
+    <string name="morphe_music_discord_rpc_token_dialog_instruction">Log in with Discord or paste your Discord token to enable Rich Presence</string>
+    <string name="morphe_music_discord_rpc_token_dialog_hint">Discord Token</string>
+    <string name="morphe_music_discord_rpc_login_button">Login</string>
+    <string name="morphe_music_discord_rpc_token_toast_saved">Discord token saved</string>
+    <string name="morphe_music_discord_rpc_token_toast_cleared">Discord token cleared</string>
+    <string name="morphe_music_discord_rpc_token_extracted">Token extracted! Tap Save to connect.</string>
+    <string name="morphe_music_discord_rpc_token_status_empty">Please enter a token first</string>
+    <string name="morphe_music_discord_rpc_token_status_validating">Validating token…</string>
+    <string name="morphe_music_discord_rpc_token_status_valid">Connected as %s</string>
+    <string name="morphe_music_discord_rpc_token_status_invalid">Validation failed: %s</string>
+    <string name="morphe_music_discord_rpc_display_category_title">Display</string>
+    <string name="morphe_music_discord_rpc_show_timestamps_title">Show timestamps</string>
+    <string name="morphe_music_discord_rpc_show_timestamps_summary">Display song elapsed and remaining time on Discord</string>
+    <string name="morphe_music_discord_rpc_show_album_title">Show album name</string>
+    <string name="morphe_music_discord_rpc_show_album_summary">Display the album name below the artist on Discord</string>
+    <string name="morphe_music_discord_rpc_show_buttons_title">Show action button</string>
+    <string name="morphe_music_discord_rpc_show_buttons_summary">Include a button linking to the track on YouTube Music</string>
+    <string name="morphe_music_discord_rpc_hide_when_paused_title">Hide when paused</string>
+    <string name="morphe_music_discord_rpc_hide_when_paused_summary">Clear Discord status when playback is paused</string>
+    <string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
+    <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter like \"Official Video\", \"Remastered\", and \"- Topic\"</string>
+    <string name="morphe_music_discord_rpc_templates_category_title">Templates</string>
+    <string name="morphe_music_discord_rpc_details_template_title">Details template</string>
+    <string name="morphe_music_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_music_discord_rpc_state_template_title">State template</string>
+    <string name="morphe_music_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_music_discord_rpc_button_label_title">Button label</string>
+    <string name="morphe_music_discord_rpc_button_label_summary">Text shown on the YouTube Music link button</string>
+    <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence connects to the Discord Gateway to show your currently playing YouTube Music track on your profile.
+
+To keep Rich Presence active during background playback, set YouTube Music's battery usage to \"Unrestricted\"."</string>
+
 </resources>
