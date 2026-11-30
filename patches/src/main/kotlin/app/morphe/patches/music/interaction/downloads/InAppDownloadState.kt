@@ -25,7 +25,9 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
 import app.morphe.patches.shared.TextComponentLookupFingerprint
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
