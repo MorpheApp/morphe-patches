@@ -13,15 +13,23 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.flair.FeedElementProcessorFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
+import app.morphe.patches.reddit.shared.feedElementToStringFingerprint
 import app.morphe.util.setExtensionIsPatchIncluded
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch;"
-private const val POST_ELEMENT_INTERFACE = $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$PostElement;"
-private const val CROSSPOST_ELEMENT_INTERFACE = $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$CrosspostElement;"
-private const val VIDEO_ELEMENT_INTERFACE = $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$VideoElement;"
-private const val IMAGE_ELEMENT_INTERFACE = $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$ImageElement;"
-private const val LINK_ELEMENT_INTERFACE = $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$LinkElement;"
-private const val CLASSIC_POST_ELEMENT_INTERFACE = $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$ClassicPostElement;"
+private const val EXTENSION_CLASS =
+    "Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch;"
+private const val POST_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$PostElement;"
+private const val CROSSPOST_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$CrosspostElement;"
+private const val VIDEO_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$VideoElement;"
+private const val IMAGE_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$ImageElement;"
+private const val LINK_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$LinkElement;"
+private const val CLASSIC_POST_ELEMENT_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ContentTypeFilterPatch$ClassicPostElement;"
 
 @Suppress("unused")
 val contentTypeFilterPatch = patch(
@@ -33,11 +41,11 @@ val contentTypeFilterPatch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        // Each feed page, with the feed type and the elements already in the feed.
+        // The feed type and the feed elements of each feed page.
         FeedElementProcessorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p3 }, $EXTENSION_CLASS->filterFeedElements(Ljava/lang/Object;Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+                invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
                 move-result-object p2
             """
         )
@@ -50,35 +58,37 @@ val contentTypeFilterPatch = patch(
             )
         }
 
-        CrosspostElementToStringFingerprint.classDef.let { crosspost ->
-            crosspost.addPatchInterface(
+        CrosspostElementConstructorFingerprint.let {
+            it.classDef.addPatchInterface(
                 CROSSPOST_ELEMENT_INTERFACE,
                 "patch_getPost",
-                crosspost.fields.single { it.type == PostElementToStringFingerprint.classDef.type }
+                it.instructionMatches[4].fieldReference
             )
         }
 
-        // Element types that the extension checks with instanceof.
+        // Feed element types that the extension checks with instanceof, by the name in their toString().
         mapOf(
             VIDEO_ELEMENT_INTERFACE to listOf(
-                VideoElementToStringFingerprint,
-                YouTubeElementToStringFingerprint
+                "VideoElement",
+                "YouTubeElement"
             ),
             IMAGE_ELEMENT_INTERFACE to listOf(
-                PostSelfImageElementToStringFingerprint,
-                GalleryElementToStringFingerprint,
-                GalleryWithLinkFooterElementToStringFingerprint
+                "PostSelfImageElement",
+                "GalleryElement",
+                "GalleryWithLinkFooterElement"
             ),
             LINK_ELEMENT_INTERFACE to listOf(
-                PostMediaWebsiteElementToStringFingerprint,
-                TitleWithLinkedPreviewElementToStringFingerprint,
-                TitleWithThumbnailElementToStringFingerprint
+                "PostMediaWebsiteElement",
+                "TitleWithLinkedPreviewElement",
+                "TitleWithThumbnailElement"
             ),
             CLASSIC_POST_ELEMENT_INTERFACE to listOf(
-                ClassicPostElementToStringFingerprint
+                "ClassicPostElement"
             )
-        ).forEach { (type, fingerprints) ->
-            fingerprints.forEach { it.classDef.interfaces.add(type) }
+        ).forEach { (interfaceType, elementNames) ->
+            elementNames.forEach { name ->
+                feedElementToStringFingerprint(name).classDef.interfaces.add(interfaceType)
+            }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

@@ -16,8 +16,11 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
 /**
- * Filters feed posts in the Home and Popular feeds by content type (videos, images, text, or links).
- * Posts in the Classic view are always shown.
+ * Shows only the posts of one content type (videos, images, text or links)
+ * in the Home and Popular feeds.
+ * <p>
+ * The type of a post is the type of the first media element the post shows.
+ * A post without media is a text post. Posts in the Classic view are always shown.
  */
 @SuppressWarnings("unused")
 public final class ContentTypeFilterPatch {
@@ -30,7 +33,7 @@ public final class ContentTypeFilterPatch {
     }
 
     /**
-     * Added to Reddit's PostElement class during patching.
+     * Added to Reddit's post feed element during patching.
      */
     public interface PostElement {
         @Nullable
@@ -38,7 +41,7 @@ public final class ContentTypeFilterPatch {
     }
 
     /**
-     * Added to Reddit's CrosspostElement class during patching.
+     * Added to Reddit's crosspost feed element during patching.
      */
     public interface CrosspostElement {
         @Nullable
@@ -46,30 +49,28 @@ public final class ContentTypeFilterPatch {
     }
 
     /**
-     * Added to Reddit's video and YouTube feed element classes during patching.
+     * Added to Reddit's video and YouTube feed elements during patching.
      */
     public interface VideoElement {
     }
 
     /**
-     * Added to Reddit's image and gallery feed element classes during patching.
+     * Added to Reddit's image and gallery feed elements during patching.
      */
     public interface ImageElement {
     }
 
     /**
-     * Added to Reddit's link preview feed element classes during patching.
+     * Added to Reddit's link preview feed elements during patching.
      */
     public interface LinkElement {
     }
 
     /**
-     * Added to Reddit's ClassicPostElement class during patching.
+     * Added to Reddit's Classic view post feed element during patching.
      */
     public interface ClassicPostElement {
     }
-
-    private static final int MAX_DEPTH = 4;
 
     private ContentTypeFilterPatch() {
     }
@@ -83,16 +84,15 @@ public final class ContentTypeFilterPatch {
     }
 
     /**
-     * Injection point. Filters each page of the Home and Popular feeds.
+     * Injection point. Filters each page of the modern feeds.
      *
      * @param feedType Reddit's FeedType enum.
-     * @param elements Feed elements of the new page.
-     * @param feed     Feed elements already in the feed, empty for the first page.
+     * @param elements Feed elements of the page.
      */
-    public static List<?> filterFeedElements(@Nullable Object feedType, List<?> elements, List<?> feed) {
+    public static List<?> filterFeedElements(@Nullable Object feedType, List<?> elements) {
         try {
-            ContentType target = Settings.CONTENT_TYPE_FILTER.get();
-            if (target == ContentType.ALL || !isTargetFeed(feedType) || elements.isEmpty()) {
+            ContentType shownType = Settings.CONTENT_TYPE_FILTER.get();
+            if (shownType == ContentType.ALL || !isFilteredFeed(feedType)) {
                 return elements;
             }
 
@@ -104,9 +104,9 @@ public final class ContentTypeFilterPatch {
 
             for (int i = 0; i < size; i++) {
                 Object element = elements.get(i);
-                if (isPost(element)) {
+                if (element instanceof PostElement || element instanceof CrosspostElement) {
                     lastPostIndex = i;
-                    if (shouldKeepPost(element, target)) {
+                    if (isShown(element, shownType)) {
                         keptPost = true;
                         filtered.add(element);
                     } else {
@@ -118,7 +118,7 @@ public final class ContentTypeFilterPatch {
             }
 
             if (lastPostIndex >= 0 && !keptPost) {
-                // Keep one post per page so the feed never becomes empty and keeps loading on scroll.
+                // Keep one post, so the feed is not empty and loads the next page on scroll.
                 filtered.add(lastPostFilteredIndex, elements.get(lastPostIndex));
             }
 
@@ -127,7 +127,7 @@ public final class ContentTypeFilterPatch {
                 return elements;
             }
 
-            Logger.printDebug(() -> "Hid " + hiddenCount + " posts not matching " + target);
+            Logger.printDebug(() -> "Hiding " + hiddenCount + " posts that are not " + shownType);
             return filtered;
         } catch (Exception ex) {
             Logger.printException(() -> "filterFeedElements failure", ex);
@@ -135,55 +135,53 @@ public final class ContentTypeFilterPatch {
         }
     }
 
-    private static boolean isTargetFeed(@Nullable Object feedType) {
+    private static boolean isFilteredFeed(@Nullable Object feedType) {
         if (!(feedType instanceof Enum<?> type)) return false;
 
         String name = type.name();
         return "HOME".equals(name) || "POPULAR".equals(name);
     }
 
-    private static boolean isPost(@Nullable Object element) {
-        return element instanceof PostElement || element instanceof CrosspostElement;
-    }
+    private static boolean isShown(Object post, ContentType shownType) {
+        List<Object> elements = new ArrayList<>();
+        addElements(post, elements);
 
-    private static boolean shouldKeepPost(Object post, ContentType target) {
-        ContentType[] firstMedia = new ContentType[1];
-        if (scanElement(post, 0, firstMedia)) {
-            return true;
-        }
-        ContentType type = firstMedia[0] != null ? firstMedia[0] : ContentType.TEXT;
-        return type == target;
-    }
-
-    private static boolean scanElement(@Nullable Object element, int depth, ContentType[] firstMedia) {
-        if (element == null || depth > MAX_DEPTH) return false;
-        if (element instanceof ClassicPostElement) return true;
-
-        if (firstMedia[0] == null) {
-            if (element instanceof VideoElement) {
-                firstMedia[0] = ContentType.VIDEOS;
-            } else if (element instanceof ImageElement) {
-                firstMedia[0] = ContentType.IMAGES;
-            } else if (element instanceof LinkElement) {
-                firstMedia[0] = ContentType.LINKS;
+        ContentType postType = ContentType.TEXT;
+        for (Object element : elements) {
+            if (element instanceof ClassicPostElement) {
+                return true;
             }
-        }
-
-        if (element instanceof CrosspostElement crosspost) {
-            return scanElement(crosspost.patch_getPost(), depth + 1, firstMedia);
-        }
-
-        if (element instanceof PostElement post) {
-            List<?> children = post.patch_getChildren();
-            if (children != null) {
-                for (Object child : children) {
-                    if (scanElement(child, depth + 1, firstMedia)) {
-                        return true;
-                    }
+            if (postType == ContentType.TEXT) {
+                if (element instanceof VideoElement) {
+                    postType = ContentType.VIDEOS;
+                } else if (element instanceof ImageElement) {
+                    postType = ContentType.IMAGES;
+                } else if (element instanceof LinkElement) {
+                    postType = ContentType.LINKS;
                 }
             }
         }
 
-        return false;
+        return postType == shownType;
+    }
+
+    /**
+     * Adds the element and all elements it holds, in the order they are shown.
+     */
+    private static void addElements(@Nullable Object element, List<Object> elements) {
+        if (element == null) return;
+
+        elements.add(element);
+
+        if (element instanceof CrosspostElement crosspost) {
+            addElements(crosspost.patch_getPost(), elements);
+        } else if (element instanceof PostElement post) {
+            List<?> children = post.patch_getChildren();
+            if (children != null) {
+                for (Object child : children) {
+                    addElements(child, elements);
+                }
+            }
+        }
     }
 }
