@@ -11,6 +11,15 @@ import static org.junit.Assert.assertTrue;
 
 public class AudioVideoQueueReplacementTest {
     @Test
+    public void decoratedTitlesMatchTheCompleteSongAndRecognizeMvLabels() {
+        assertTrue(EnableAudioVideoSwitchPatch.containsSongTitle("Blue Moon", "Artist — Blue Moon [Official MV]"));
+        assertFalse(EnableAudioVideoSwitchPatch.containsSongTitle("Blue Moon", "Moon"));
+        assertFalse(EnableAudioVideoSwitchPatch.containsSongTitle("Blue Moon", "Blue Moonlight"));
+        assertTrue(EnableAudioVideoSwitchPatch.hasMvLabel("Blue Moon [ＯＦＦＩＣＩＡＬ ＭＶ]"));
+        assertFalse(EnableAudioVideoSwitchPatch.hasMvLabel("Blue Moon remix mvp"));
+    }
+
+    @Test
     public void nativeReplacementRequiresTheSameQueueOrder() {
         Object current = new Object(), next = new Object(), previous = new Object(), target = new Object();
         Object[] before = {previous, current, next};

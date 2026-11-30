@@ -43,8 +43,8 @@ import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -58,8 +58,10 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.jam.QueueCommand;
+import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.music.shared.VideoInformation;
@@ -140,10 +142,9 @@ public final class EnableAudioVideoSwitchPatch {
     static final String AUDIO_TYPE = "MUSIC_VIDEO_TYPE_ATV";
     static final String VIDEO_TYPE = "MUSIC_VIDEO_TYPE_OMV";
 
-    /** Title score of a title that contains the other title. */
-    private static final double FULL_MATCH_SCORE = 1.0d;
-    /** Lower scores are usually a different song, so no switch is made. */
-    private static final double MIN_MATCH_SCORE = FULL_MATCH_SCORE;
+    private static final int MAX_VERSIONS = 8;
+    private static final Pattern MV_LABEL = Pattern.compile(
+            "(?<![a-z0-9])(?:official\\s+(?:music\\s+)?video|m\\s*/?\\s*v)(?![a-z0-9])");
 
     /** Words of other recordings of a song, such as a live version. Both titles must have the same ones. */
     private static final Set<String> VERSION_WORDS = Set.of(
@@ -453,7 +454,7 @@ public final class EnableAudioVideoSwitchPatch {
                     if (source == null || !isAudio(source.type) || !current.ok()) return;
                     for (Track linked : source.counterparts) {
                         if (VIDEO_TYPE.equals(linked.type) && suitableVersion(source, linked, true)
-                                && score(source.title, linked.title) >= MIN_MATCH_SCORE
+                                && containsSongTitle(source.title, linked.title)
                                 && (source.artist.isEmpty() || linked.artist.isEmpty()
                                     || normalize(source.artist).equals(normalize(linked.artist)))) {
                             applyVersion(access, id, linked.videoId, true, new WeakReference<>(mode), current);
@@ -872,7 +873,7 @@ public final class EnableAudioVideoSwitchPatch {
                     boolean hasMv = versions.stream().anyMatch(candidate -> VIDEO_TYPE.equals(candidate.type)
                             && (track.counterparts.stream().anyMatch(link -> link.videoId.equals(candidate.videoId))
                                 || !track.artist.isEmpty() && normalize(track.artist).equals(normalize(candidate.artist))
-                                    && score(track.title, candidate.title) >= MIN_MATCH_SCORE));
+                                    && containsSongTitle(track.title, candidate.title)));
                     searchedTracks.put(videoId, new SearchedTrack(
                             new Track(track.videoId, track.type, track.title, track.artist, List.of(), track.duration),
                             versions, hasMv));
@@ -1055,7 +1056,7 @@ public final class EnableAudioVideoSwitchPatch {
             for (Track track : current.counterparts) {
                 if (suitableVersion(current, track, toVideo)) ranked.put(track.videoId, track);
             }
-            if (current.title.isBlank()) return ranked.values().stream().limit(8).toList();
+            if (current.title.isBlank()) return ranked.values().stream().limit(MAX_VERSIONS).toList();
         }
 
         JSONObject response;
@@ -1065,18 +1066,26 @@ public final class EnableAudioVideoSwitchPatch {
         } catch (Exception ex) {
             if (ranked.isEmpty()) throw ex;
             Logger.printInfo(() -> "audio/video search failed; retaining linked versions", ex);
-            return ranked.values().stream().limit(8).toList();
+            return ranked.values().stream().limit(MAX_VERSIONS).toList();
         }
         Map<String, Track> items = new LinkedHashMap<>();
         collectItems(response, "", null, items);
-        items.values().stream().filter(track -> suitableVersion(current, track, toVideo)
-                && (!keywords.isEmpty() || score(current.title, track.title) >= MIN_MATCH_SCORE))
-                .sorted(java.util.Comparator.comparingDouble((Track track) ->
-                        score(current.title, track.title) + (VIDEO_TYPE.equals(track.type) ? 0.25 : 0)
-                                + (!current.artist.isEmpty() && normalize(current.artist).equals(normalize(track.artist)) ? 0.25 : 0)
-                                + (normalize(track.title).matches(".*\\bmv\\b.*") ? 0.05 : 0)).reversed())
-                .limit(8).forEach(track -> ranked.putIfAbsent(track.videoId, track));
-        return ranked.values().stream().limit(8).toList();
+        String expectedTitle = current.title.isBlank() ? keywords : current.title;
+        items.values().stream().filter(track -> !ranked.containsKey(track.videoId)
+                        && suitableVersion(current, track, toVideo)
+                        && containsSongTitle(expectedTitle, track.title)
+                        && (current.artist.isBlank() || track.artist.isBlank()
+                            || containsSongTitle(current.artist, track.artist)
+                            || containsSongTitle(current.artist, track.title)))
+                .sorted(java.util.Comparator.comparingInt((Track track) -> {
+                    int score = VIDEO_TYPE.equals(track.type) ? 2 : 0;
+                    if (toVideo && hasMvLabel(track.title)) score += 4;
+                    if (!current.artist.isEmpty() && normalize(current.artist).equals(normalize(track.artist))) score += 8;
+                    return score;
+                }).reversed())
+                .limit(Math.max(0, MAX_VERSIONS - ranked.size()))
+                .forEach(track -> ranked.put(track.videoId, track));
+        return ranked.values().stream().limit(MAX_VERSIONS).toList();
     }
 
     private static boolean suitableVersion(Track source, Track target, boolean toVideo) {
@@ -1118,22 +1127,24 @@ public final class EnableAudioVideoSwitchPatch {
         return words;
     }
 
-    private static double score(String expected, String actual) {
-        String left = normalize(expected);
-        String right = normalize(actual);
-        if (left.isEmpty() || right.isEmpty()) return 0.0d;
-        if (left.contains(right) || right.contains(left)) return FULL_MATCH_SCORE;
-        Set<String> a = new LinkedHashSet<>(Arrays.asList(left.split(" ")));
-        Set<String> b = new LinkedHashSet<>(Arrays.asList(right.split(" ")));
-        int common = 0;
-        for (String token : a) {
-            if (b.contains(token)) common++;
+    static boolean containsSongTitle(String source, String candidate) {
+        String title = normalize(source);
+        String actual = normalize(candidate);
+        if (title.isEmpty() || actual.isEmpty()) return false;
+        if (title.codePoints().anyMatch(point -> Character.UnicodeScript.of(point) == Character.UnicodeScript.HAN)) {
+            String expected = CharactersConverter.toSimplified(title).replace(" ", "");
+            return CharactersConverter.toSimplified(actual).replace(" ", "").contains(expected);
         }
-        return (double) common / Math.min(a.size(), b.size());
+        return (" " + actual + " ").contains(" " + title + " ");
+    }
+
+    static boolean hasMvLabel(String title) {
+        return MV_LABEL.matcher(Normalizer.normalize(title, Normalizer.Form.NFKC)
+                .toLowerCase(Locale.ROOT)).find();
     }
 
     static String normalize(String value) {
-        String text = stripDecorations(value).toLowerCase(Locale.ROOT);
+        String text = stripDecorations(Normalizer.normalize(value, Normalizer.Form.NFKC)).toLowerCase(Locale.ROOT);
         // Keep letters of every script.
         text = text.replaceAll("[^\\p{L}\\p{N} ]+", " ");
         return text.replaceAll("\\s+", " ").trim();
