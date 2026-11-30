@@ -816,6 +816,11 @@ public final class FeedVideoCardsPatch {
     /** Depth of the views of a card that are searched for the thumbnail. */
     private static final int MAX_THUMBNAIL_SEARCH_DEPTH = 4;
 
+    /** Views of the compact videos: the thumbnail, its duration and the text below the channel. */
+    private static final int COMPACT_THUMBNAIL_ID = ResourceUtils.getIdIdentifier("thumbnail_layout");
+    private static final int COMPACT_DURATION_ID = ResourceUtils.getIdIdentifier("duration");
+    private static final int COMPACT_DETAILS_ID = ResourceUtils.getIdIdentifier("details");
+
     /**
      * @return The bottom of the thumbnail of a card, relative to the root host.
      *         Vertical videos show a taller thumbnail, so the height is not always 16:9.
@@ -1781,12 +1786,11 @@ public final class FeedVideoCardsPatch {
             return;
         }
         try {
-            final int thumbnailId = ResourceUtils.getIdIdentifier("thumbnail_layout");
             View thumbnail = null;
             ViewParent parent = titleView.getParent();
             for (int depth = 0; depth < MAX_THUMBNAIL_SEARCH_DEPTH && thumbnail == null
                     && parent instanceof ViewGroup group; depth++) {
-                thumbnail = group.findViewById(thumbnailId);
+                thumbnail = group.findViewById(COMPACT_THUMBNAIL_ID);
                 parent = group.getParent();
             }
             if (!(thumbnail instanceof ViewGroup)) {
@@ -1809,7 +1813,7 @@ public final class FeedVideoCardsPatch {
             return;
         }
         Rect duration = null;
-        View durationView = thumbnail.findViewById(ResourceUtils.getIdIdentifier("duration"));
+        View durationView = thumbnail.findViewById(COMPACT_DURATION_ID);
         if (durationView != null && durationView.getVisibility() == View.VISIBLE && durationView.getWidth() > 0) {
             duration = new Rect(0, 0, durationView.getWidth(), durationView.getHeight());
             ((ViewGroup) thumbnail).offsetDescendantRectToMyCoords(durationView, duration);
@@ -1825,7 +1829,7 @@ public final class FeedVideoCardsPatch {
         // The view count is the text below the channel, in the row of the thumbnail.
         TextView details = null;
         if (thumbnail.getParent() instanceof View row
-                && row.findViewById(ResourceUtils.getIdIdentifier("details")) instanceof TextView text) {
+                && row.findViewById(COMPACT_DETAILS_ID) instanceof TextView text) {
             details = text;
         }
         FeedViewCountPatch.onCompactVideoLaidOut(thumbnail, videoId, details, thumbnailFrame);

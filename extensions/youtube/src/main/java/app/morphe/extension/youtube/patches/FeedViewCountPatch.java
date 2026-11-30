@@ -881,14 +881,15 @@ public final class FeedViewCountPatch {
                     if (parsed == null) {
                         continue;
                     }
+                    String subtitle = SPACES_PATTERN.matcher(text).replaceAll("");
                     if (isListRow(node)) {
                         synchronized (listRowSubtitles) {
-                            listRowSubtitles.put(SPACES_PATTERN.matcher(text).replaceAll(""), Boolean.TRUE);
+                            listRowSubtitles.put(subtitle, Boolean.TRUE);
                         }
                     }
                     // The cards show the text from the view count on in the row below the channel.
                     synchronized (subtitleViewCounts) {
-                        subtitleViewCounts.put(SPACES_PATTERN.matcher(text).replaceAll(""), part);
+                        subtitleViewCounts.put(subtitle, part);
                         subtitleViewCounts.put(SPACES_PATTERN.matcher(text.substring(segment.start))
                                 .replaceAll(""), part);
                     }
@@ -1585,24 +1586,27 @@ public final class FeedViewCountPatch {
         if (!ENABLED) {
             return;
         }
-        ViewCountBadge badge = badges.get(thumbnail);
         String viewCount = null;
-        if (videoId != null && details != null) {
+        if (details != null) {
             CharSequence text = details.getText();
-            ParsedViewCount parsed = Utils.isEmpty(text) || text.length() > MAX_SEGMENT_LENGTH
-                    ? null
-                    : parseViewCount(text.toString().trim(), Locale.getDefault());
-            if (parsed != null && (parsed.words.isEmpty() || isViewWords(parsed.words))) {
-                viewCount = parsed.count;
-                details.setText("");
-                details.setVisibility(View.GONE);
-            } else if (Utils.isEmpty(text)) {
-                if (badge != null && videoId.equals(badge.videoId)) {
+            if (Utils.isEmpty(text)) {
+                ViewCountBadge badge = badges.get(thumbnail);
+                if (videoId != null && badge != null && videoId.equals(badge.videoId)) {
                     // The text was removed when the badge was shown.
                     viewCount = badge.viewCount;
                 }
             } else {
-                details.setVisibility(View.VISIBLE);
+                ParsedViewCount parsed = videoId == null || text.length() > MAX_SEGMENT_LENGTH
+                        ? null
+                        : parseViewCount(text.toString().trim(), Locale.getDefault());
+                if (parsed != null && (parsed.words.isEmpty() || isViewWords(parsed.words))) {
+                    viewCount = parsed.count;
+                    details.setText("");
+                    details.setVisibility(View.GONE);
+                } else {
+                    // The row is reused, and its text was hidden for a video before.
+                    details.setVisibility(View.VISIBLE);
+                }
             }
         }
         bindRowBadge(thumbnail, videoId, viewCount, frame);
