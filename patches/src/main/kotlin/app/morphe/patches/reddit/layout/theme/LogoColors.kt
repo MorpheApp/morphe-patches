@@ -7,89 +7,73 @@
 
 package app.morphe.patches.reddit.layout.theme
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.resourceFile
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val RESOURCE_PREFIX = "morphe_theme_"
+/**
+ * Prefix of the accent copies of the logos. The extension looks them up by this name.
+ */
+private const val ACCENT_LOGO_PREFIX = "morphe_theme_"
 
-private val LOGO_NAMES = listOf(
-    "icon_global_search_snoo",
-    "icon_brand_full_color",
-    "icon_snoo_logo"
+/**
+ * Orange of the logo body and of its outline.
+ */
+private val LOGO_COLORS = mapOf(
+    "ff4500" to "system_accent1_500",
+    "ff6101" to "system_accent1_300"
 )
 
-private val EYE_STOP_REPLACEMENTS = listOf(
-    "#ffff6600" to "@android:color/system_accent1_300",
-    "#ffff4500" to "@android:color/system_accent1_400",
-    "#fffc4301" to "@android:color/system_accent1_500",
-    "#fff43f07" to "@android:color/system_accent1_500",
-    "#ffe53812" to "@android:color/system_accent1_600",
-    "#ffd4301f" to "@android:color/system_accent1_700"
+/**
+ * Stops of the radial gradients of the eyes.
+ */
+private val EYE_COLORS = mapOf(
+    "ff6600" to "system_accent1_300",
+    "ff4500" to "system_accent1_400",
+    "fc4301" to "system_accent1_500",
+    "f43f07" to "system_accent1_500",
+    "e53812" to "system_accent1_600",
+    "d4301f" to "system_accent1_700"
 )
 
-private val EYE_GRADIENT_PARTS = listOf(
-    "__3" to "eye_l",
-    "__4" to "eye_r"
+/**
+ * Gradients aapt extracted from the logos, by the suffix of their generated name.
+ */
+private val EYE_GRADIENTS = mapOf(
+    "__3" to "_eye_l",
+    "__4" to "_eye_r"
 )
 
-private val LOGO_FINGERPRINTS = listOf(
-    SearchSnooLogoFingerprint,
-    BrandFullColorLogoFingerprint,
-    SnooLogoFingerprint
-)
+/**
+ * Adds a copy of each logo whose orange is replaced with the wallpaper accent color.
+ */
+internal fun addAccentLogos(names: List<String>) {
+    names.forEach { name ->
+        val accentName = ACCENT_LOGO_PREFIX + name
 
-internal fun generateAccentLogos() {
-    LOGO_NAMES.forEach { name ->
-        val mainReplacements = listOf(
-            "#ff4500" to "@android:color/system_accent1_500",
-            "#ff6101" to "@android:color/system_accent1_300",
-            "@drawable/\$${name}__3" to "@drawable/$RESOURCE_PREFIX${name}_eye_l",
-            "@drawable/\$${name}__4" to "@drawable/$RESOURCE_PREFIX${name}_eye_r"
-        )
-        val mainContent = readResourceText("res/drawable/$name.xml")
-            .replaceAllCaseInsensitive(mainReplacements)
-        writeResourceText("res/drawable/$RESOURCE_PREFIX$name.xml", mainContent)
-
-        EYE_GRADIENT_PARTS.forEach { (sourceSuffix, targetSuffix) ->
-            val eyeContent = readResourceText("res/drawable/\$${name}$sourceSuffix.xml")
-                .replaceAllCaseInsensitive(EYE_STOP_REPLACEMENTS)
-            writeResourceText("res/drawable/$RESOURCE_PREFIX${name}_$targetSuffix.xml", eyeContent)
+        var logo = readDrawable(name).replaceColors(LOGO_COLORS)
+        EYE_GRADIENTS.forEach { (gradientSuffix, eyeSuffix) ->
+            val gradient = "\$$name$gradientSuffix"
+            writeDrawable(accentName + eyeSuffix, readDrawable(gradient).replaceColors(EYE_COLORS))
+            logo = logo.replace("@drawable/$gradient\"", "@drawable/$accentName$eyeSuffix\"")
         }
+        writeDrawable(accentName, logo)
     }
 }
 
-internal fun hookLogoCallSites() {
-    LOGO_FINGERPRINTS.forEach { fingerprint ->
-        hookLogoCallSite(fingerprint)
-    }
-}
-
-private fun hookLogoCallSite(fingerprint: Fingerprint) {
-    val match = fingerprint.instructionMatches.first()
-    val register = match.getInstruction<OneRegisterInstruction>().registerA
-    fingerprint.method.addInstructions(
-        match.index + 1,
-        """
-            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getLogoResource(I)I
-            move-result v$register
-        """
-    )
-}
-
-private fun readResourceText(path: String): String {
-    val file = resourceFile(path)
-    if (!file.exists()) throw PatchException("Missing resource: $path")
+private fun readDrawable(name: String): String {
+    val file = resourceFile("res/drawable/$name.xml")
+    if (!file.exists()) throw PatchException("Could not find drawable $name")
     return file.readText()
 }
 
-private fun writeResourceText(path: String, content: String) {
-    val file = resourceFile(path, false)
-    file.parentFile?.mkdirs()
-    file.writeText(content)
+private fun writeDrawable(name: String, text: String) {
+    resourceFile("res/drawable/$name.xml", false).writeText(text)
 }
 
-private fun String.replaceAllCaseInsensitive(replacements: List<Pair<String, String>>): String =
-    replacements.fold(this) { acc, (from, to) -> acc.replace(from, to, ignoreCase = true) }
+/**
+ * Replaces opaque colors, written with or without their alpha.
+ */
+private fun String.replaceColors(colors: Map<String, String>): String =
+    colors.entries.fold(this) { text, (rgb, systemColor) ->
+        text.replace(Regex("#(ff)?$rgb\"", RegexOption.IGNORE_CASE), "@android:color/$systemColor\"")
+    }

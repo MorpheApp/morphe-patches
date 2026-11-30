@@ -7,17 +7,22 @@
 
 package app.morphe.patches.reddit.layout.theme
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.util.registersUsed
 
+/**
+ * Prefix of the styles. The extension looks them up by this name, the theme and the preset.
+ */
 private const val LEGACY_STYLE_PREFIX = "MorpheThemeLegacy"
 
-private data class LegacyPreset(
-    val suffix: String,
+/**
+ * A Material You preset, with the system palette and shades of its dark and light backgrounds,
+ * the same as the Compose screens use.
+ */
+private class LegacyPreset(
+    val name: String,
     val palette: String,
-    val darkBgShade: Int,
-    val lightBgShade: Int
+    val darkShade: Int,
+    val lightShade: Int
 )
 
 private val LEGACY_PRESETS = listOf(
@@ -27,8 +32,11 @@ private val LEGACY_PRESETS = listOf(
     LegacyPreset("Tertiary", "system_accent3", 800, 200)
 )
 
-// Shade offsets relative to the preset's dark and light background shades.
-private val LEGACY_BACKGROUND_ATTRS = listOf(
+/**
+ * Background attributes, with the offset of their shade from the background shade
+ * in the dark and the light theme.
+ */
+private val BACKGROUND_ATTRIBUTES = listOf(
     Triple("rdt_ds_color_canvas", 0, 0),
     Triple("rdt_ds_color_tone8", 0, 0),
     Triple("rdt_ds_color_tone7", -100, 0),
@@ -37,7 +45,10 @@ private val LEGACY_BACKGROUND_ATTRS = listOf(
     Triple("rdt_ds_color_tone4", -200, 200)
 )
 
-private val LEGACY_TEXT_ACCENT_ATTRS = listOf(
+/**
+ * Text and accent attributes, with their Material 3 system color in the light and the dark theme.
+ */
+private val TEXT_ATTRIBUTES = listOf(
     Triple("rdt_ds_color_tone3", "system_on_surface_variant_light", "system_on_surface_variant_dark"),
     Triple("rdt_ds_color_tone2", "system_on_surface_variant_light", "system_on_surface_variant_dark"),
     Triple("rdt_ds_color_tone1", "system_on_surface_light", "system_on_surface_dark"),
@@ -46,67 +57,45 @@ private val LEGACY_TEXT_ACCENT_ATTRS = listOf(
     Triple("rdt_ds_color_secondary", "system_primary_light", "system_primary_dark")
 )
 
-internal fun generateLegacyThemes() {
-    val emptyStyles = LEGACY_PRESETS.flatMap { preset ->
-        listOf(
-            "${LEGACY_STYLE_PREFIX}Light${preset.suffix}" to emptyList<Pair<String, String>>(),
-            "${LEGACY_STYLE_PREFIX}Dark${preset.suffix}" to emptyList()
-        )
-    }
-    appendLegacyStyles("res/values/styles.xml", emptyStyles)
+/**
+ * Adds a style for each Material You preset and theme, that the extension applies on top of
+ * the XML theme of an activity. The Material 3 system colors need Android 14,
+ * so the styles are empty on older versions.
+ */
+internal fun addLegacyThemeStyles() {
+    fun styleName(preset: LegacyPreset, dark: Boolean) =
+        LEGACY_STYLE_PREFIX + (if (dark) "Dark" else "Light") + preset.name
 
-    val lightSharedItems = LEGACY_TEXT_ACCENT_ATTRS.map { (attr, light, _) -> attr to light }
-    val darkSharedItems = LEGACY_TEXT_ACCENT_ATTRS.map { (attr, _, dark) -> attr to dark }
-    val v34Styles = LEGACY_PRESETS.flatMap { preset ->
-        val lightBgItems = LEGACY_BACKGROUND_ATTRS.map { (attr, _, lightOffset) ->
-            attr to "${preset.palette}_${preset.lightBgShade + lightOffset}"
-        }
-        val darkBgItems = LEGACY_BACKGROUND_ATTRS.map { (attr, darkOffset, _) ->
-            attr to "${preset.palette}_${preset.darkBgShade + darkOffset}"
-        }
-        listOf(
-            "${LEGACY_STYLE_PREFIX}Light${preset.suffix}" to (lightBgItems + lightSharedItems),
-            "${LEGACY_STYLE_PREFIX}Dark${preset.suffix}" to (darkBgItems + darkSharedItems)
-        )
-    }
-    appendLegacyStyles("res/values-v34/styles.xml", v34Styles)
-}
-
-private fun appendLegacyStyles(
-    path: String,
-    styles: List<Pair<String, List<Pair<String, String>>>>
-) {
-    resourceXml(path, copy = false).use { doc ->
-        styles.forEach { (name, items) ->
-            doc.root.appendChild("style") {
-                setAttribute("name", name)
-                items.forEach { (attr, color) ->
-                    appendChild("item") {
-                        setAttribute("name", attr)
-                        text = "@android:color/$color"
-                    }
+    resourceXml("res/values/styles.xml", copy = false).use { styles ->
+        LEGACY_PRESETS.forEach { preset ->
+            listOf(false, true).forEach { dark ->
+                styles.root.appendChild("style") {
+                    setAttribute("name", styleName(preset, dark))
                 }
             }
         }
     }
-}
 
-internal fun hookLegacyTheme() {
-    ThemeDelegateOnCreateFingerprint.let {
-        val setThemeMatch = it.instructionMatches.last()
-        val registers = setThemeMatch.instruction.registersUsed
-        val contextRegister = registers[0]
-        val themeIdRegister = registers[1]
-        val invoke = if (maxOf(contextRegister, themeIdRegister) > 15 && themeIdRegister == contextRegister + 1) {
-            "invoke-static/range { v$contextRegister .. v$themeIdRegister }"
-        } else {
-            "invoke-static { v$contextRegister, v$themeIdRegister }"
+    resourceXml("res/values-v34/styles.xml", copy = false).use { styles ->
+        LEGACY_PRESETS.forEach { preset ->
+            listOf(false, true).forEach { dark ->
+                val shade = if (dark) preset.darkShade else preset.lightShade
+                val colors = BACKGROUND_ATTRIBUTES.map { (attribute, darkOffset, lightOffset) ->
+                    attribute to "${preset.palette}_${shade + if (dark) darkOffset else lightOffset}"
+                } + TEXT_ATTRIBUTES.map { (attribute, light, darkColor) ->
+                    attribute to if (dark) darkColor else light
+                }
+
+                styles.root.appendChild("style") {
+                    setAttribute("name", styleName(preset, dark))
+                    colors.forEach { (attribute, color) ->
+                        appendChild("item") {
+                            setAttribute("name", attribute)
+                            text = "@android:color/$color"
+                        }
+                    }
+                }
+            }
         }
-
-        // Insert after setTheme so branches jumping to the following label skip this call.
-        it.method.addInstructions(
-            setThemeMatch.index + 1,
-            "$invoke, $EXTENSION_CLASS->onThemeSet(Landroid/content/Context;I)V"
-        )
     }
 }

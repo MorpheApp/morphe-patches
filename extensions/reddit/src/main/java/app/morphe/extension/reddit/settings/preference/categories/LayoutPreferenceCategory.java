@@ -561,7 +561,8 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.THEME_LIGHT_COLOR
             ));
-            if (ThemePatch.isLogoSupported() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // The accent color of the logo is a Material You color.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 group.addPreference(new BooleanSettingPreference(
                         context,
                         Settings.THEME_LOGO

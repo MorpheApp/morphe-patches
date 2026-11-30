@@ -221,44 +221,25 @@ internal object SheetIndicatorConstructorFingerprint : Fingerprint(
 )
 
 /**
- * Extension stub flipped to true on Reddit versions that have the recolorable logo drawables.
+ * Loads a Reddit logo drawable.
  */
-internal object IsLogoSupportedFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "isLogoSupported",
-    returnType = "Z",
-    parameters = listOf()
-)
-
-/**
- * Search bar Snoo logo drawable lookup.
- */
-internal object SearchSnooLogoFingerprint : Fingerprint(
+internal sealed class LogoFingerprint(val drawableName: String) : Fingerprint(
     filters = listOf(
-        resourceLiteral(ResourceType.DRAWABLE, "icon_global_search_snoo")
+        resourceLiteral(ResourceType.DRAWABLE, drawableName)
     )
 )
 
-/**
- * Full-color Reddit brand logo drawable lookup.
- */
-internal object BrandFullColorLogoFingerprint : Fingerprint(
-    filters = listOf(
-        resourceLiteral(ResourceType.DRAWABLE, "icon_brand_full_color")
-    )
-)
+internal object BrandFullColorLogoFingerprint : LogoFingerprint("icon_brand_full_color")
+
+internal object SnooLogoFingerprint : LogoFingerprint("icon_snoo_logo")
 
 /**
- * Snoo logo drawable lookup.
+ * Snoo of the search bar.
  */
-internal object SnooLogoFingerprint : Fingerprint(
-    filters = listOf(
-        resourceLiteral(ResourceType.DRAWABLE, "icon_snoo_logo")
-    )
-)
+internal object SearchSnooLogoFingerprint : LogoFingerprint("icon_global_search_snoo")
 
 /**
- * Legacy activity theme setup where Reddit applies its XML theme before views are created.
+ * Sets the XML theme of an activity before its views are created.
  */
 internal object ThemeDelegateOnCreateFingerprint : Fingerprint(
     name = "onCreate",
