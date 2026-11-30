@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.patches;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -52,5 +54,35 @@ public final class ShowViewCountPatch {
         }
 
         return original;
+    }
+
+    private static boolean isHidden() {
+        return Settings.VIEW_COUNT.get() == ViewCount.HIDE;
+    }
+
+    /**
+     * Injection point.
+     */
+    @Nullable
+    public static Object hidePostStats(@Nullable Object postStats) {
+        try {
+            return isHidden() ? null : postStats;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hidePostStats failure", ex);
+            return postStats;
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    @Nullable
+    public static Integer hideCommentStats(@Nullable Integer viewCount) {
+        try {
+            return isHidden() ? null : viewCount;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideCommentStats failure", ex);
+            return viewCount;
+        }
     }
 }
