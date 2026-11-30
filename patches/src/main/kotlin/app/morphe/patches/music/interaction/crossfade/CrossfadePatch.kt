@@ -8,31 +8,24 @@
 
 package app.morphe.patches.music.interaction.crossfade
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.literal
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playservice.is_9_32_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -40,17 +33,10 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Field
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
-import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/CrossfadePatch;"
@@ -73,33 +59,38 @@ private const val MEDIALIB_PLAYER_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$MedialibPlayerAccess;"
 private const val VIDEO_TOGGLE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$VideoToggleAccess;"
+private const val PLAYBACK_MODE_STATE_INTERFACE =
+    $$"Lapp/morphe/extension/music/patches/CrossfadePatch$PlaybackModeStateAccess;"
+private const val STATE_BROADCAST_INTERFACE =
+    $$"Lapp/morphe/extension/music/patches/CrossfadePatch$StateBroadcastAccess;"
 private const val DELEGATE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$DelegateAccess;"
 
-/**
- * Adds a method that other added methods call. Methods that extension code calls
- * are added with addPatchInterface.
- */
-private fun MutableClass.addBridge(
-    name: String,
-    parameters: List<String>,
-    returnType: String,
-    registers: Int,
-    smali: String
-) {
-    methods.add(
-        ImmutableMethod(
-            type,
-            name,
-            parameters.map { ImmutableMethodParameter(it, null, null) },
-            returnType,
-            AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-            null,
-            null,
-            MutableMethodImplementation(registers),
-        ).toMutable().apply { addInstructions(0, smali) }
-    )
+// 9.28+ keeps many fields private, and the added methods read them from other
+// classes, which throws IllegalAccessError at runtime (#2106).
+private fun makeFieldPublic(fieldRef: FieldReference) {
+    val field = mutableClassDefBy(fieldRef.definingClass).fields.first {
+        it.name == fieldRef.name && it.type == fieldRef.type
+    }
+    val hiddenFlags = AccessFlags.PRIVATE.value or AccessFlags.PROTECTED.value
+    field.setAccessFlags((field.accessFlags and hiddenFlags.inv()) or AccessFlags.PUBLIC.value)
 }
+
+/**
+ * Returns early when the extension method returns true.
+ */
+private fun MutableMethod.addReturnEarlyHook(registers: String, extensionMethod: String) =
+    addInstructions(
+        0,
+        """
+            invoke-static { $registers }, $EXTENSION_CLASS->$extensionMethod
+            move-result v0
+            if-eqz v0, :continue
+            return-void
+            :continue
+            nop
+        """
+    )
 
 val crossfadePatch = patch(
     name = "Crossfade",
@@ -114,44 +105,6 @@ val crossfadePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        val log = Logger.getLogger(this::class.java.name)
-
-        fun allMethodsInHierarchy(
-            startType: String,
-        ): List<Method> {
-            val result = mutableListOf<Method>()
-            var current: String? = startType
-            while (current != null && current != "Ljava/lang/Object;") {
-                val classDef = try { classDefBy(current) } catch (_: Exception) { break }
-                result.addAll(classDef.methods)
-                current = classDef.superclass
-            }
-            return result
-        }
-
-        fun allFieldsInHierarchy(
-            startType: String,
-        ): List<Field> {
-            val result = mutableListOf<Field>()
-            var current: String? = startType
-            while (current != null && current != "Ljava/lang/Object;") {
-                val classDef = try { classDefBy(current) } catch (_: Exception) { break }
-                result.addAll(classDef.fields)
-                current = classDef.superclass
-            }
-            return result
-        }
-
-        // 9.28+ keeps many fields private, and the bridges below read them from other
-        // classes, which throws IllegalAccessError at runtime (#2106).
-        fun makeFieldPublic(fieldRef: FieldReference) {
-            val field = mutableClassDefBy(fieldRef.definingClass).fields.first {
-                it.name == fieldRef.name && it.type == fieldRef.type
-            }
-            val hiddenFlags = AccessFlags.PRIVATE.value or AccessFlags.PROTECTED.value
-            field.setAccessFlags((field.accessFlags and hiddenFlags.inv()) or AccessFlags.PUBLIC.value)
-        }
-
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_music_crossfade_screen",
@@ -184,54 +137,28 @@ val crossfadePatch = patch(
             )
         )
 
-        StopVideoFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->onBeforeStopVideo(Ljava/lang/Object;I)Z
-                move-result v0
-                if-eqz v0, :allow_stop
-                return-void
-                :allow_stop
-                nop
-            """
+        // region Hooks
+
+        StopVideoFingerprint.method.addReturnEarlyHook(
+            "p0, p1",
+            "onBeforeStopVideo(Ljava/lang/Object;I)Z"
         )
 
         // Runs before the dismissal's stopVideo(5), so that stop is let through instead of
-        // starting a crossfade (#1671). Optional: the STATE_IDLE poll also recovers, only slower.
-        runCatching {
-            HandleDismissWatchEventFingerprint.method.addInstruction(
-                0,
-                "invoke-static { }, $EXTENSION_CLASS->onQueueDismissed()V"
-            )
-        }.onFailure {
-            log.warning(
-                "DismissWatchEvent handler not found, dismiss handling falls back to " +
-                        "poll-STATE_IDLE recovery (#1671): ${it.message}",
-            )
-        }
-
-        PlayNextInQueueFingerprint.method.addInstructions(
+        // starting a crossfade (#1671).
+        HandleDismissWatchEventFingerprint.method.addInstruction(
             0,
-            """
-                invoke-static { p0 }, $EXTENSION_CLASS->onBeforePlayNext(Ljava/lang/Object;)Z
-                move-result v0
-                if-eqz v0, :allow_next
-                return-void
-                :allow_next
-                nop
-            """
+            "invoke-static { }, $EXTENSION_CLASS->onQueueDismissed()V"
         )
 
-        AudioVideoToggleFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p0 }, $EXTENSION_CLASS->shouldBlockVideoToggle(Ljava/lang/Object;)Z
-                move-result v0
-                if-eqz v0, :allow_toggle
-                return-void
-                :allow_toggle
-                nop
-            """
+        PlayNextInQueueFingerprint.method.addReturnEarlyHook(
+            "p0",
+            "onBeforePlayNext(Ljava/lang/Object;)Z"
+        )
+
+        AudioVideoToggleFingerprint.method.addReturnEarlyHook(
+            "p0",
+            "shouldBlockVideoToggle(Ljava/lang/Object;)Z"
         )
 
         PauseVideoFingerprint.method.addInstruction(
@@ -239,7 +166,7 @@ val crossfadePatch = patch(
             "invoke-static {}, $EXTENSION_CLASS->onPauseVideo()V"
         )
 
-        PlayVideoFingerprint.method.addInstructions(
+        PlayVideoFingerprint.method.addInstruction(
             0,
             "invoke-static { p0 }, $EXTENSION_CLASS->onPlayVideo(Ljava/lang/Object;)V"
         )
@@ -252,38 +179,18 @@ val crossfadePatch = patch(
                     "onBeforeLoadVideo(Ljava/lang/Object;Ljava/lang/Object;)V"
         )
 
-        // Optional: without it repeat-one is not detected and the queue advances as usual.
-        runCatching {
-            LoopStateAdapterFingerprint.method.addInstruction(
-                0,
-                " invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->" +
-                        "onLoopStateChanged(Ljava/lang/Object;)V"
-            )
-        }.onFailure {
-            log.warning("Loop-state adapter not found, repeat-one is not crossfaded: ${it.message}")
-        }
+        // Detects repeat-one.
+        LoopStateAdapterFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onLoopStateChanged(Ljava/lang/Object;)V"
+        )
 
         // The end of song sleep timer waits for the track to end naturally, which a crossfade
-        // never lets happen (#2017). Optional: without it the timer keeps being skipped.
-        runCatching {
-            val sleepTimerStateType = SleepTimerStateFingerprint.classDef.type
-            // The UI also has a (state)V method, the timer manager is the class with the getter too.
-            Fingerprint(
-                isStatic = false,
-                returnType = "V",
-                parameters = listOf(sleepTimerStateType),
-                custom = { _, classDef ->
-                    classDef.methods.any {
-                        it.parameterTypes.isEmpty() && it.returnType == sleepTimerStateType
-                    }
-                }
-            ).method.addInstruction(
-                0,
-                "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onSleepTimerStateChanged(Ljava/lang/Object;)V"
-            )
-        }.onFailure {
-            log.warning("Sleep timer state setter not found, end of song timer is not detected (#2017): ${it.message}")
-        }
+        // never lets happen (#2017).
+        SleepTimerStateSetterFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onSleepTimerStateChanged(Ljava/lang/Object;)V"
+        )
 
         CloseAudioEffectSessionFingerprint.let {
             val sendBroadcastMatch = it.instructionMatches.last()
@@ -295,777 +202,323 @@ val crossfadePatch = patch(
             )
         }
 
-        val musicActivityClass = MusicActivityOnCreateFingerprint.classDef
-        musicActivityClass.methods.first { it.name == "onStop" && it.parameterTypes.isEmpty() }
-            .addInstruction(
-                0,
-                "invoke-static {}, $EXTENSION_CLASS->onActivityStop()V"
-            )
-        musicActivityClass.methods.first { it.name == "onStart" && it.parameterTypes.isEmpty() }
-            .addInstruction(
-                0,
-                "invoke-static {}, $EXTENSION_CLASS->onActivityStart()V"
-            )
         // The process can outlive the activity through the foreground service,
         // so static player references must not leak into the next activity.
-        musicActivityClass.methods.first { it.name == "onDestroy" && it.parameterTypes.isEmpty() }
-            .addInstruction(
-                0,
-                "invoke-static {}, $EXTENSION_CLASS->onActivityDestroy()V"
-            )
+        mapOf(
+            MusicActivityOnStopFingerprint to "onActivityStop",
+            MusicActivityOnStartFingerprint to "onActivityStart",
+            MusicActivityOnDestroyFingerprint to "onActivityDestroy",
+        ).forEach { (fingerprint, extensionMethod) ->
+            fingerprint.method.addInstruction(0, "invoke-static {}, $EXTENSION_CLASS->$extensionMethod()V")
+        }
+
+        // endregion
+
+        // region Player coordinator, session and player factory
 
         val coordinatorClass = PlayNextInQueueFingerprint.classDef
-        val coordinatorType = coordinatorClass.type
-        val medialibPlayerClass = StopVideoFingerprint.classDef
-        val videoToggleClass = AudioVideoToggleFingerprint.classDef
-
-        val playerInterfaceType = classDefBy(EXO_PLAYER_TYPE).interfaces.first()
-
-        val exoPlayerField = coordinatorClass.fields.singleOrNull {
-            it.type == EXO_PLAYER_TYPE
-        } ?: error("ExoPlayer field of type $EXO_PLAYER_TYPE not found on ${coordinatorClass.type}")
-
-        val playNextMethod = PlayNextInQueueFingerprint.method
-        val sessionFieldRef = playNextMethod.implementation!!.instructions
-            .filterIsInstance<ReferenceInstruction>()
-            .first { it.opcode == Opcode.IGET_OBJECT }
-            .getReference<FieldReference>()!!
-        val sessionClass = mutableClassDefBy(sessionFieldRef.type)
-
-        val factoryFieldRef = sessionClass.fields.singleOrNull { field ->
-            try {
-                mutableClassDefBy(field.type).methods.any { method ->
-                    method.returnType == EXO_PLAYER_TYPE && method.parameterTypes.size == 3
-                }
-            } catch (_: Exception) {
-                false
-            }
-        } ?: error(
-            "ExoPlayer factory field not found on ${sessionClass.type} - " +
-                    "no field whose type declares a ($EXO_PLAYER_TYPE, 3-param) factory method",
-        )
-        val factoryClass = mutableClassDefBy(factoryFieldRef.type)
-        val factoryMethod = Fingerprint(
-            definingClass = factoryClass.type,
-            returnType = EXO_PLAYER_TYPE,
-            custom = { method, _ ->
-                method.parameterTypes.size == 3 &&
-                        method.parameterTypes[2].toString() == "I"
-            }
-        ).method
         val exoPlayerImplClass = ExoPlayerImplFingerprint.classDef
-        val exoImplMethods = allMethodsInHierarchy(exoPlayerImplClass.type)
+        val factoryMethod = PlayerFactoryFingerprint.method
+        val factoryClass = PlayerFactoryFingerprint.classDef
 
-        fun isInHierarchyOf(type: String, startType: String): Boolean {
-            var current: String? = startType
-            while (current != null && current != "Ljava/lang/Object;") {
-                if (current == type) return true
-                current = try { classDefBy(current).superclass } catch (_: Exception) { null }
-            }
-            return false
-        }
+        val sessionClass = mutableClassDefBy(coordinatorSessionField.type)
+        val sessionFactoryField = sessionClass.fields.single { it.type == factoryClass.type }
 
         val loadControlType = factoryMethod.parameterTypes[1].toString()
-        val loadControlField = coordinatorClass.fields.singleOrNull {
-            it.type == loadControlType
-        } ?: coordinatorClass.fields.firstOrNull { field ->
-            field.type.startsWith("L") && try {
-                loadControlType in classDefBy(field.type).interfaces
-            } catch (_: Exception) { false }
-        } ?: error("LoadControl field (type $loadControlType or implementor) not found on ${coordinatorClass.type}")
-
-        // Shared state and shared callback are the other coordinator fields the factory reads.
-        val factoryBodyCoordinatorFields = factoryMethod.implementation!!.instructions
-            .asSequence()
-            .filterIsInstance<ReferenceInstruction>()
-            .filter { it.opcode == Opcode.IGET_OBJECT }
-            .map { it.reference }
-            .filterIsInstance<FieldReference>()
-            .filter { it.definingClass == coordinatorType }
-            .toList()
-
-        val knownFieldTypes = setOf(
-            sessionFieldRef.type, exoPlayerField.type, loadControlField.type,
-        )
-
-        val sharedStateFieldRef = factoryBodyCoordinatorFields.first {
-            it.type !in knownFieldTypes
-        }
-        val sharedStateInterfaceClass = classDefBy(sharedStateFieldRef.type)
-
-        val sharedStateClass = if (AccessFlags.INTERFACE.isSet(sharedStateInterfaceClass.accessFlags)) {
-            Fingerprint(
-                name = "<init>",
-                interfaces = listOf(sharedStateFieldRef.type),
-                custom = { _, classDef ->
-                    !AccessFlags.INTERFACE.isSet(classDef.accessFlags)
-                            && !AccessFlags.ABSTRACT.isSet(classDef.accessFlags)
-                }
-            ).classDef
-        } else {
-            mutableClassDefBy(sharedStateFieldRef.type)
-        }
-
-        val sharedCallbackFieldRef = factoryBodyCoordinatorFields.first {
-            it.type !in knownFieldTypes && it.type != sharedStateFieldRef.type
-        }
-        val sharedCallbackInterfaceClass = classDefBy(sharedCallbackFieldRef.type)
-        val sharedCallbackClass = if (
-            AccessFlags.INTERFACE.isSet(sharedCallbackInterfaceClass.accessFlags)
-            || AccessFlags.ABSTRACT.isSet(sharedCallbackInterfaceClass.accessFlags)
-        ) {
-            Fingerprint(
-                name = "<init>",
-                custom = { _, classDef ->
-                    !AccessFlags.INTERFACE.isSet(classDef.accessFlags)
-                            && !AccessFlags.ABSTRACT.isSet(classDef.accessFlags)
-                            && (sharedCallbackFieldRef.type in classDef.interfaces
-                            || classDef.superclass == sharedCallbackFieldRef.type)
-                }
-            ).classDef
-        } else {
-            mutableClassDefBy(sharedCallbackFieldRef.type)
-        }
+        val sharedStateClass = mutableClassDefBy(sharedStateClassType)
+        val analyticsCollectorType = coordinatorAnalyticsCollectorField.type
+        val analyticsCollectorClass = mutableClassDefBy(analyticsCollectorClassType)
 
         // The ExoPlayer constructor refuses to attach while this TrackSelector listener is set,
         // so it is cleared before a second player is created.
-        var guardField: Field? = null
-        var guardAbstractType: String? = null
-        var current: String? = sharedStateClass.superclass
-        while (current != null && current != "Ljava/lang/Object;") {
-            val cls = try { classDefBy(current) } catch (_: Exception) { null } ?: break
-            if (AccessFlags.ABSTRACT.isSet(cls.accessFlags)) {
-                val instanceField = cls.fields.firstOrNull {
-                    !AccessFlags.STATIC.isSet(it.accessFlags)
-                }
-                if (instanceField != null) {
-                    guardField = instanceField
-                    guardAbstractType = current
-                    break
-                }
-            }
-            current = cls.superclass
+        val guardClass = classHierarchy(sharedStateClass.type).drop(1).first { classDef ->
+            AccessFlags.ABSTRACT.isSet(classDef.accessFlags) && classDef.fields.any { !it.isStatic() }
         }
-        if (guardField == null) {
-            log.warning(
-                "9.x guard field not found in ${sharedStateClass.type} superclass chain, " +
-                        "second player creation may fail. Fields searched from superclass of ${sharedStateClass.type}",
-            )
-        }
+        val guardField = guardClass.fields.first { !it.isStatic() }
 
-        val videoSurfaceClass = Fingerprint(
-            name = "<init>",
-            custom = { _, classDef ->
+        // The class that holds the video surface and its player.
+        val videoSurfaceField = coordinatorClass.fields.first { field ->
+            field.type != coordinatorSessionField.type
+                    && field.type != coordinatorExoPlayerField.type
+                    && field.type != coordinatorLoadControlField.type
+                    && field.type != coordinatorSharedStateField.type
+                    && field.type != analyticsCollectorType
+                    && classDefByOrNull(field.type)?.let { classDef ->
                 !AccessFlags.INTERFACE.isSet(classDef.accessFlags)
-                        && classDef.fields.any {
-                    it.type == EXO_PLAYER_TYPE
-                }
-                        && coordinatorClass.fields.map { it.type }.any { it == classDef.type }
-                        && classDef.type !in knownFieldTypes
-                        && classDef.type != sharedStateFieldRef.type
-                        && classDef.type != sharedCallbackFieldRef.type
-            }
-        ).classDef
-        val videoSurfaceField = coordinatorClass.fields.first { it.type == videoSurfaceClass.type }
-        val videoSurfaceExoField = videoSurfaceClass.fields.first {
-            it.type == EXO_PLAYER_TYPE
+                        && classDef.fields.any { it.type == EXO_PLAYER_TYPE }
+            } == true
         }
+        val videoSurfaceClass = mutableClassDefBy(videoSurfaceField.type)
+        val videoSurfaceExoPlayerField = videoSurfaceClass.fields.first { it.type == EXO_PLAYER_TYPE }
 
-        // ExoPlayer's ListenerSet. 9.28+ merges it with unrelated classes and types the set field
-        // as AbstractCollection, so only its (CopyOnWriteArraySet, Looper, Thread, ...) constructor is stable.
-        val copyOnWriteSetType = "Ljava/util/concurrent/CopyOnWriteArraySet;"
-        val listenerWrapperField = exoPlayerImplClass.fields.firstOrNull { field ->
-            !AccessFlags.STATIC.isSet(field.accessFlags) && field.type.startsWith("L") && try {
-                classDefBy(field.type).methods.any { method ->
-                    val params = method.parameterTypes.map { it.toString() }
-                    method.name == "<init>"
-                            && params.firstOrNull() == copyOnWriteSetType
-                            && "Landroid/os/Looper;" in params
-                            && "Ljava/lang/Thread;" in params
-                }
-            } catch (_: Exception) { false }
-        } ?: error("ListenerSet field not found on ${exoPlayerImplClass.type}")
-        val listenerWrapperClass = classDefBy(listenerWrapperField.type)
+        // endregion
 
-        fun Method.callsCopyOnWriteSet(name: String) = implementation?.instructions?.any { insn ->
-            insn is ReferenceInstruction
-                    && insn.reference.toString().startsWith("$copyOnWriteSetType->$name(")
-        } == true
+        // region ExoPlayer listeners
 
-        fun Method.isObjectVoidMethod() = returnType == "V"
-                && parameterTypes.size == 1
-                && parameterTypes[0].toString() == "Ljava/lang/Object;"
+        val listenerSetType = ListenerSetConstructorFingerprint.originalClassDef.type
+        val listenerSetField = exoPlayerImplClass.fields.first { !it.isStatic() && it.type == listenerSetType }
 
-        val cauAddMethod = listenerWrapperClass.methods.first { method ->
-            method.isObjectVoidMethod()
-                    && method.callsCopyOnWriteSet("add")
-                    && method.implementation!!.instructions.any { it.opcode == Opcode.NEW_INSTANCE }
-        }
-        val cauAddInstructions = cauAddMethod.implementation!!.instructions.toList()
-        val holderIndex = cauAddInstructions.indexOfFirst { it.opcode == Opcode.NEW_INSTANCE }
-        // The last wrapper field read before the holder is allocated, the earlier one is the lock.
-        val listenerSetInWrapper = cauAddInstructions.subList(0, holderIndex)
+        // The last field read before the listener holder is allocated, the earlier one is the lock.
+        val listenerSetInWrapper = ListenerSetAddFingerprint.method.instructions
+            .take(ListenerSetAddFingerprint.instructionMatches.first().index)
             .filter { it.opcode == Opcode.IGET_OBJECT }
-            .map { (it as ReferenceInstruction).reference as FieldReference }
-            .last { it.definingClass == listenerWrapperClass.type }
-        val cauRemoveMethod = listenerWrapperClass.methods.first { method ->
-            method.isObjectVoidMethod() && method.callsCopyOnWriteSet("remove")
+            .map { (it as ReferenceInstruction).getReference<FieldReference>()!! }
+            .last { it.definingClass == listenerSetType }
+
+        // Each player dispatches events to its own AnalyticsCollector, so the MediaSession
+        // listener has to be registered on the new player's collector, or the session stays PAUSED.
+        val exoPlayerAnalyticsField = exoPlayerImplClass.fields.first { field ->
+            !field.isStatic() && field.type == analyticsCollectorType
+        }
+        val analyticsAddListenerMethod = AnalyticsCollectorAddListenerFingerprint.method
+        val analyticsListenerType = analyticsAddListenerMethod.parameterTypes.first().toString()
+        val coordinatorAnalyticsListenerField = coordinatorClass.fields.first { field ->
+            !field.isStatic()
+                    && field.type != coordinatorExoPlayerField.type
+                    && field.type != analyticsCollectorType
+                    && classDefByOrNull(field.type)?.interfaces?.contains(analyticsListenerType) == true
         }
 
-        // Each player dispatches events to its own AnalyticsCollector (cwh), so the MediaSession
-        // listener has to be registered on the new player's cwh, or the session stays PAUSED.
-        var exoPlayerCwhField9x: Field? = null
-        var cwhListenerType: String? = null
-        var cwhAddListenerMethod: Method? = null
-        var coordinatorCwhListenerField9x: Field? = null
-        var eventDispatchField9x: Field? = null
-        val forwardingPlayerField9x = coordinatorClass.fields.firstOrNull {
-            it.name == sharedCallbackFieldRef.name && it.type == sharedCallbackFieldRef.type
-        }.also { f ->
-            if (f == null) log.warning(
-                "AnalyticsCollector field not found on coordinator, MediaSession listener fix skipped"
-            ) else log.fine { "Coordinator AnalyticsCollector field = $f" }
+        // The audio offload listener of the coordinator, which moves to the new player on a swap.
+        val audioOffloadListenerType = AudioOffloadListenerAddFingerprint.method.parameterTypes.first().toString()
+        val coordinatorAudioOffloadListenerField = coordinatorClass.fields.first { field ->
+            !field.isStatic() && field.type == audioOffloadListenerType
         }
 
-        val lctrType = forwardingPlayerField9x?.type
-        if (lctrType != null) {
-            exoPlayerCwhField9x = exoPlayerImplClass.fields.firstOrNull { f ->
-                !AccessFlags.STATIC.isSet(f.accessFlags) && f.type == lctrType
-            }.also { f ->
-                if (f == null) log.warning("AnalyticsCollector field not found on ExoPlayer, MediaSession listener fix skipped")
-                else log.fine { "ExoPlayer AnalyticsCollector field = $f" }
-            }
+        // endregion
 
-            // cwh.addListener, recognized by forwarding to ListenerSet.add instead of by name.
-            cwhAddListenerMethod = sharedCallbackClass.methods.firstOrNull { m ->
-                m.returnType == "V"
-                        && m.parameterTypes.size == 1
-                        && m.parameterTypes[0].toString() != "Ljava/lang/Object;"
-                        && m.implementation?.instructions?.any { insn ->
-                    insn is ReferenceInstruction
-                            && (insn.reference as? MethodReference)?.let {
-                        it.definingClass == listenerWrapperClass.type && it.name == cauAddMethod.name
+        // region AnalyticsCollector fields
+
+        // The player field of the AnalyticsCollector. The ExoPlayer constructor throws unless it
+        // is null, so it is cleared around player creation and restored afterward.
+        val analyticsFields = classHierarchy(analyticsCollectorClass.type).flatMap { it.fields }.toList()
+        val analyticsPlayerField = analyticsFields.first { field ->
+            field.type.startsWith("L") && field.type != OBJECT_TYPE &&
+                    classDefByOrNull(field.type)?.let { classDef ->
+                        AccessFlags.INTERFACE.isSet(classDef.accessFlags)
+                                && classDef.methods.none { it.name == "<clinit>" }
                     } == true
-                } == true
-            }
-            cwhListenerType = cwhAddListenerMethod?.parameterTypes?.first()?.toString()
-            log.fine { "AnalyticsCollector listener type = $cwhListenerType via $cwhAddListenerMethod" }
-
-            if (cwhListenerType != null) {
-                coordinatorCwhListenerField9x = coordinatorClass.fields.firstOrNull { f ->
-                    !AccessFlags.STATIC.isSet(f.accessFlags)
-                            && f.type != exoPlayerField.type
-                            && f.type != lctrType
-                            && try { cwhListenerType in classDefBy(f.type).interfaces } catch (_: Exception) { false }
-                }.also { f ->
-                    if (f == null) log.warning("Coordinator MediaSession listener field not found, MediaSession listener fix skipped")
-                    else log.fine { "Coordinator MediaSession listener field = $f" }
-                }
-            }
-
-            // cwh is removed from the outgoing player's ListenerSet before release, so the
-            // release's isPlayingChanged(false) does not reach the MediaSession.
-            eventDispatchField9x = listenerWrapperField
-            log.fine { "ExoPlayer ListenerSet field = $eventDispatchField9x" }
         }
 
-        val setVolumeName = Fingerprint(
-            definingClass = playerInterfaceType,
-            returnType = "V",
-            parameters = listOf("F"),
-        ).method.name
-        val setPlayWhenReadyName = Fingerprint(
-            definingClass = playerInterfaceType,
-            returnType = "V",
-            parameters = listOf("Z"),
-        ).method.name
-        val setVideoSurfaceName = Fingerprint(
-            definingClass = playerInterfaceType,
-            returnType = "V",
-            parameters = listOf("Landroid/view/Surface;"),
-        ).method.name
-        val releaseName = Fingerprint(
-            definingClass = EXO_PLAYER_TYPE,
-            returnType = "V",
-            parameters = emptyList(),
-            custom = { method, _ ->
-                !AccessFlags.CONSTRUCTOR.isSet(method.accessFlags)
-            }
-        ).method.name
-        // PlaybackInfo. The interface check rules out the internal player, which has similar fields.
-        val exoImplFields = allFieldsInHierarchy(exoPlayerImplClass.type)
-        val playbackInfoClass = Fingerprint(
-            name = "<init>",
-            custom = { _, classDef ->
-                classDef.interfaces.isEmpty()
-                        && classDef.fields.count { it.type == "I" } >= 3
-                        && classDef.fields.count { it.type == "J" } >= 1
-                        && exoImplFields.map { it.type }
-                    .any { it == classDef.type }
-            }
-        ).classDef
-        val playbackStateFieldName = playbackInfoClass.fields.first { it.type == "I" }.name
-        // The getters below can be declared on a superclass of the impl, hence no definingClass.
-        val getPlaybackStateName = Fingerprint(
-            returnType = "I",
-            parameters = emptyList(),
-            filters = listOf(
-                fieldAccess(
-                    opcode = Opcode.IGET_OBJECT,
-                    type = playbackInfoClass.type
-                ),
-                fieldAccess(
-                    opcode = Opcode.IGET,
-                    name = playbackStateFieldName
-                )
-            ),
-            custom = { _, classDef ->
-                isInHierarchyOf(classDef.type, startType = exoPlayerImplClass.type)
-            }
-        ).method.name
-
-        val getDurationName = Fingerprint(
-            returnType = "J",
-            parameters = emptyList(),
-            filters = listOf(
-                // C.TIME_UNSET
-                literal(-9223372036854775807L)
-            ),
-            custom = { _, classDef ->
-                isInHierarchyOf(classDef.type, startType = exoPlayerImplClass.type)
-            }
-        ).method.name
-
-        val getCurrentPositionName = Fingerprint(
-            returnType = "J",
-            parameters = emptyList(),
-            custom = { method, classDef ->
-                isInHierarchyOf(classDef.type, startType = exoPlayerImplClass.type)
-                        && method.name != getDurationName
-                        && method.implementation?.instructions?.any { insn ->
-                    insn is ReferenceInstruction
-                            && (insn.opcode == Opcode.INVOKE_DIRECT || insn.opcode == Opcode.INVOKE_VIRTUAL)
-                            && insn.reference.toString().let { ref ->
-                        ref.contains("(${playbackInfoClass.type})") && ref.endsWith("J")
-                    }
-                } ?: false
-            }
-        ).method.name
-
-        // The player field of cwh. The ExoPlayer constructor throws unless it is null,
-        // so it is cleared around player creation and restored afterward.
-        val allCallbackFields = allFieldsInHierarchy(sharedCallbackClass.type)
-        val cqbField = allCallbackFields.firstOrNull { field ->
-            if (!field.type.startsWith("L") || field.type == "Ljava/lang/Object;") return@firstOrNull false
-            try {
-                val fieldClass = classDefBy(field.type)
-                AccessFlags.INTERFACE.isSet(fieldClass.accessFlags)
-                        && fieldClass.methods.none { it.name == "<clinit>" }
-            } catch (_: Exception) { false }
-        } ?: error("cqbField (interface-typed field for dlk) not found in ${sharedCallbackClass.type} hierarchy. " +
-                "Fields: ${allCallbackFields.map { "${it.definingClass}->${it.name}:${it.type}" }}")
-
-        // The Clock of cwh, which a release also clears and has to be restored.
-        val dltCallbackTypeOnShared = allCallbackFields.firstOrNull { field ->
-            field != cqbField
+        // The Clock of the AnalyticsCollector, which a release also clears and has to be restored.
+        val analyticsClockField = analyticsFields.first { field ->
+            field != analyticsPlayerField
                     && field.type.startsWith("L")
-                    && field.type != "Ljava/lang/Object;"
+                    && field.type != OBJECT_TYPE
                     && field.type != "Ljava/util/List;"
-                    && field.type != sessionFieldRef.type
-                    && try {
-                val cls = classDefBy(field.type)
-                AccessFlags.ABSTRACT.isSet(cls.accessFlags)
-                        || AccessFlags.INTERFACE.isSet(cls.accessFlags)
-            } catch (_: Exception) { false }
-        } ?: error("dltCallbackType not found in ${sharedCallbackClass.type} hierarchy. " +
-                "Fields: ${allCallbackFields.map { "${it.definingClass}->${it.name}:${it.type}" }}")
+                    && field.type != coordinatorSessionField.type
+                    && isInterfaceOrAbstract(field.type)
+        }
+        val exoPlayerClockField = exoPlayerImplClass.fields.first { it.type == analyticsClockField.type }
 
-        val dltFieldOnExo = exoPlayerImplClass.fields.firstOrNull { it.type == dltCallbackTypeOnShared.type }
-            ?: error("DLT field of type ${dltCallbackTypeOnShared.type} not found on ${exoPlayerImplClass.type}")
+        // endregion
+
+        // region Shared state timeline
 
         // The shared state's timeline field, saved and restored around player creation.
         // Its type is the non-Looper parameter of a (X, Looper) method, and 9.x without one
         // falls back to the first non-library instance field.
-        val sharedStateMethodPool = buildList {
-            addAll(allMethodsInHierarchy(sharedStateClass.type))
-            if (sharedStateFieldRef.type != sharedStateClass.type) {
-                try { addAll(classDefBy(sharedStateFieldRef.type).methods) } catch (_: Exception) {}
+        val sharedStateHierarchy = classHierarchy(sharedStateClass.type).toList()
+        val sharedStateMethods = buildList {
+            sharedStateHierarchy.forEach { addAll(it.methods) }
+            if (coordinatorSharedStateField.type != sharedStateClass.type) {
+                classDefByOrNull(coordinatorSharedStateField.type)?.let { addAll(it.methods) }
             }
-            for (iface in sharedStateClass.interfaces) {
-                try { addAll(classDefBy(iface).methods) } catch (_: Exception) {}
-            }
-            var sup = sharedStateClass.superclass
-            while (sup != null && sup != "Ljava/lang/Object;") {
-                try {
-                    val supClass = classDefBy(sup)
-                    for (iface in supClass.interfaces) {
-                        try { addAll(classDefBy(iface).methods) } catch (_: Exception) {}
-                    }
-                    sup = supClass.superclass
-                } catch (_: Exception) { break }
+            sharedStateHierarchy.flatMap { it.interfaces }.forEach { type ->
+                classDefByOrNull(type)?.let { addAll(it.methods) }
             }
         }
-        val standardTypes = setOf(
-            "Ljava/lang/Object;", "Ljava/lang/String;",
+        val libraryTypes = setOf(
+            OBJECT_TYPE, "Ljava/lang/String;",
             "Ljava/util/List;", "Ljava/util/Map;", "Ljava/util/Set;",
             "Ljava/util/ArrayList;", "Ljava/util/HashMap;",
             "Landroid/util/SparseArray;", "Landroid/os/Handler;",
-            "Landroid/os/Looper;", "Ljava/util/concurrent/CopyOnWriteArraySet;",
+            "Landroid/os/Looper;", COPY_ON_WRITE_SET_TYPE,
         )
-        val bxkType = sharedStateMethodPool.firstNotNullOfOrNull { method ->
-            if (method.parameterTypes.size != 2) return@firstNotNullOfOrNull null
+        val timelineType = sharedStateMethods.firstNotNullOfOrNull { method ->
             val types = method.parameterTypes.map { it.toString() }
             when {
+                types.size != 2 -> null
                 types[1] == "Landroid/os/Looper;" -> types[0]
                 types[0] == "Landroid/os/Looper;" -> types[1]
                 else -> null
             }
-        } ?: sharedStateClass.fields.firstOrNull { field ->
-            field.type.startsWith("L")
-                    && field.type !in standardTypes
-                    && !AccessFlags.STATIC.isSet(field.accessFlags)
-        }?.type ?: error(
-            "bxk type not found on ${sharedStateClass.type}, " +
-                    "fields: ${sharedStateClass.fields.map { "${it.name}:${it.type}" }}"
-        )
-        val timelineField = sharedStateClass.fields.firstOrNull { it.type == bxkType }
-            ?: error("Timeline field of type $bxkType not found on ${sharedStateClass.type}")
+        } ?: sharedStateClass.fields.first { field ->
+            field.type.startsWith("L") && field.type !in libraryTypes && !field.isStatic()
+        }.type
+        val timelineField = sharedStateClass.fields.first { it.type == timelineType }
 
-        val playerChainField = medialibPlayerClass.fields.first {
-            !AccessFlags.STATIC.isSet(it.accessFlags)
-                    && it.type.startsWith("L") && it.type != "Ljava/lang/Object;"
-        }
-
-        val playNextInQueueMethod = medialibPlayerClass.methods.first { method ->
-            method.returnType == "V" && method.parameterTypes.isEmpty()
-                    && method.implementation?.instructions?.any { insn ->
-                insn is ReferenceInstruction
-                        && insn.opcode == Opcode.CONST_STRING
-                        && insn.reference.toString().contains("playNextInQueue")
-            } == true
-        }
-
-        // Every decorator in the player chain needs DelegateAccess, or the runtime walk to the
-        // coordinator stops at the first one without it (9.23+ has several decorators).
-        val playerChainInterfaceType = playerChainField.type
-        val delegateClasses = mutableListOf<Pair<MutableClass, Field>>()
-        classDefForEach { classDef ->
-            if (classDef.type != playerChainInterfaceType &&
-                !AccessFlags.INTERFACE.isSet(classDef.accessFlags) &&
-                playerChainInterfaceType in classDef.interfaces &&
-                classDef.fields.any { it.type == playerChainInterfaceType }
-            ) {
-                val field = classDef.fields.first { it.type == playerChainInterfaceType }
-                delegateClasses.add(mutableClassDefBy(classDef.type) to field)
-            }
-        }
-        if (delegateClasses.isEmpty()) {
-            error(
-                "No delegate chain class implementing $playerChainInterfaceType " +
-                        "with a self-typed field was found"
-            )
-        }
-
-        log.fine {
-            """
-                CrossfadePatch discovery:
-                coordinator    = ${coordinatorClass.type}
-                exoPlayerImpl  = ${exoPlayerImplClass.type}
-                session        = ${sessionClass.type}
-                factory        = ${factoryClass.type}
-                sharedState    = ${sharedStateClass.type} (field type: ${sharedStateFieldRef.type})
-                sharedCallback = ${sharedCallbackClass.type} (field type: ${sharedCallbackFieldRef.type})
-                videoSurface   = ${videoSurfaceClass.type}
-                medialibPlayer = ${medialibPlayerClass.type}
-                videoToggle    = ${videoToggleClass.type}
-                delegateChain  = ${delegateClasses.joinToString { "${it.first.type}(${it.second})" }}
-                timelineField  = $timelineField (bxk type: $bxkType)
-                cqbField       = $cqbField (definingClass: ${cqbField.definingClass})
-                dltOnShared    = $dltCallbackTypeOnShared
-                dltOnExo       = $dltFieldOnExo
-                listenerWrap   = $listenerWrapperField -> $listenerSetInWrapper
-                playerChain    = $playerChainField
-                guardField     = ${guardField?.let { "$guardAbstractType->${it.name}:${it.type}" } ?: "n/a"}
-            """
-        }
+        // endregion
 
         // These fields are accessed from other classes or through a subclass.
-        listOfNotNull(
+        listOf(
             guardField,
-            sharedStateFieldRef,
+            coordinatorSharedStateField,
             listenerSetInWrapper,
-            exoPlayerCwhField9x,
-            cqbField,
-            dltCallbackTypeOnShared,
+            exoPlayerAnalyticsField,
+            analyticsPlayerField,
+            analyticsClockField,
         ).forEach(::makeFieldPublic)
 
-        coordinatorClass.addPatchInterface(COORDINATOR_INTERFACE, "patch_getExoPlayer", exoPlayerField)
-        coordinatorClass.addPatchInterface(COORDINATOR_INTERFACE, "patch_setExoPlayer", exoPlayerField)
-        coordinatorClass.addPatchInterface(COORDINATOR_INTERFACE, "patch_getSession", sessionFieldRef)
-        coordinatorClass.addPatchInterface(
-            COORDINATOR_INTERFACE,
-            "patch_getLoadControl",
-            loadControlField
-        )
-        coordinatorClass.addPatchInterface(
-            COORDINATOR_INTERFACE,
-            "patch_getSharedState",
-            sharedStateFieldRef
-        )
-        coordinatorClass.addPatchInterface(
-            COORDINATOR_INTERFACE,
-            "patch_getSharedCallback",
-            sharedCallbackFieldRef
-        )
-        coordinatorClass.addPatchInterface(
-            COORDINATOR_INTERFACE,
-            "patch_getVideoSurface",
-            videoSurfaceField
-        )
-        val playerVolumeField = PlayerVolumeFingerprint.instructionMatches.last()
-            .getInstruction<ReferenceInstruction>().getReference<FieldReference>()!!
-        coordinatorClass.addPatchInterface(
-            COORDINATOR_INTERFACE,
-            "patch_getVolume",
-            "iget v0, p0, $playerVolumeField\nreturn v0"
-        )
+        // region Coordinator interface
 
-        // A coordinator setter that also moves its listeners to the new player is preferred
-        // over a raw field write. None of the supported 9.x versions has one.
-        val exoFieldName = exoPlayerField.name
-        val exoCompatibleTypes = setOf(EXO_PLAYER_TYPE, playerInterfaceType, "Ljava/lang/Object;", exoPlayerField.type)
-        val coordinatorPlayerTransitionMethod = coordinatorClass.methods.firstOrNull { method ->
-            val instructions = method.implementation?.instructions
-            !AccessFlags.CONSTRUCTOR.isSet(method.accessFlags)
-                    && !AccessFlags.STATIC.isSet(method.accessFlags)
-                    && method.parameterTypes.size == 1
-                    && method.parameterTypes.first().toString() in exoCompatibleTypes
-                    && instructions != null
-                    && instructions.any { insn ->
-                insn.opcode == Opcode.IPUT_OBJECT
-                        && ((insn as ReferenceInstruction).reference as FieldReference).let {
-                    it.name == exoFieldName && it.definingClass == coordinatorType
+        coordinatorClass.apply {
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_getExoPlayer", coordinatorExoPlayerField)
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_setExoPlayer", coordinatorExoPlayerField)
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_getSession", coordinatorSessionField)
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_getLoadControl", coordinatorLoadControlField)
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_getSharedState", coordinatorSharedStateField)
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_getSharedCallback", coordinatorAnalyticsCollectorField)
+            addPatchInterface(COORDINATOR_INTERFACE, "patch_getVideoSurface", videoSurfaceField)
+            addPatchInterface(
+                COORDINATOR_INTERFACE,
+                "patch_getVolume",
+                PlayerVolumeFingerprint.instructionMatches.last().fieldReference
+            )
+
+            // Registers the coordinator's MediaSession listener on the new player's
+            // AnalyticsCollector. 9.32 and newer have no AnalyticsCollector interface.
+            val addListenerOpcode =
+                if (AccessFlags.INTERFACE.isSet(classDefBy(analyticsCollectorType).accessFlags)) {
+                    "invoke-interface"
+                } else {
+                    "invoke-virtual"
                 }
-            }
-                    && instructions.any { it.opcode == Opcode.INVOKE_VIRTUAL || it.opcode == Opcode.INVOKE_INTERFACE }
-        }
-        val transitionParamType = coordinatorPlayerTransitionMethod?.parameterTypes?.first()?.toString()
-            ?: exoPlayerField.type
-
-        log.fine {
-            if (coordinatorPlayerTransitionMethod != null)
-                "Coordinator player-transition method found: $coordinatorPlayerTransitionMethod"
-            else
-                "Coordinator player-transition method NOT found, patch_setPlayerWithBindings uses raw iput-object fallback"
-        }
-
-        coordinatorClass.addPatchInterface(
-            COORDINATOR_INTERFACE,
-            "patch_setPlayerWithBindings",
-            if (coordinatorPlayerTransitionMethod != null) {
-                """
-                    check-cast p1, $transitionParamType
-                    invoke-virtual { p0, p1 }, $coordinatorPlayerTransitionMethod
-                    return-void
-                """
-            } else if (forwardingPlayerField9x != null && exoPlayerCwhField9x != null && coordinatorCwhListenerField9x != null && cwhAddListenerMethod != null) {
-                // Registers the MediaSession listener on the new player's cwh, see above.
-                val lctrType = forwardingPlayerField9x.type
-                // 9.28+ has no Lctr interface, cwh is a plain class there.
-                val invokeOpcode = if (AccessFlags.INTERFACE.isSet(classDefBy(lctrType).accessFlags))
-                    "invoke-interface" else "invoke-virtual"
+            addPatchInterface(
+                COORDINATOR_INTERFACE,
+                "patch_setPlayerWithBindings",
                 """
                     check-cast p1, ${exoPlayerImplClass.type}
-                    iget-object v0, p1, $exoPlayerCwhField9x
-                    iget-object v1, p0, $coordinatorCwhListenerField9x
-                    $invokeOpcode { v0, v1 }, $lctrType->${cwhAddListenerMethod.name}($cwhListenerType)V
-                    iput-object p1, p0, $exoPlayerField
+                    iget-object v0, p1, $exoPlayerAnalyticsField
+                    iget-object v1, p0, $coordinatorAnalyticsListenerField
+                    $addListenerOpcode { v0, v1 }, $analyticsCollectorType->${analyticsAddListenerMethod.name}($analyticsListenerType)V
+                    iput-object p1, p0, $coordinatorExoPlayerField
                     return-void
                 """
-            } else {
-                """
-                    check-cast p1, $transitionParamType
-                    iput-object p1, p0, $exoPlayerField
-                    return-void
-                """
-            }
-        )
+            )
 
-        fun addExoBridge(bridgeName: String, targetName: String, returnType: String, paramType: String? = null) {
-            val parameters = listOfNotNull(paramType)
-            val target = exoImplMethods.firstOrNull { method ->
-                method.name == targetName && method.returnType == returnType
-                        && method.parameterTypes.map { it.toString() } == parameters
-            } ?: error("Bridge target $targetName($parameters)$returnType not found in ${exoPlayerImplClass.type} hierarchy")
-            exoPlayerImplClass.addPatchInterface(EXO_PLAYER_INTERFACE, bridgeName, target)
-        }
-
-        addExoBridge("patch_getPlaybackState", getPlaybackStateName, "I")
-        addExoBridge("patch_getCurrentPosition", getCurrentPositionName, "J")
-        addExoBridge("patch_getDuration", getDurationName, "J")
-        addExoBridge("patch_setVolume", setVolumeName, "V", "F")
-        addExoBridge("patch_setPlayWhenReady", setPlayWhenReadyName, "V", "Z")
-        addExoBridge("patch_release", releaseName, "V")
-        addExoBridge("patch_setVideoSurface", setVideoSurfaceName, "V", "Landroid/view/Surface;")
-
-        // The audio offload listener set. The coordinator's listener lives here and
-        // has to move to the new player on a swap.
-        val directListenerSetField = exoImplFields.firstOrNull {
-            it.type == copyOnWriteSetType
-        }.also { f ->
-            if (f == null) log.warning("Audio offload listener set not found on ${exoPlayerImplClass.type}")
-            else log.fine { "Audio offload listener set = $f" }
-        }
-
-        // Typed by the method that adds to that set. Matching cau.add's Object parameter
-        // instead picks the coordinator's lock object.
-        val directListenerType = directListenerSetField?.let { setField ->
-            exoImplMethods.firstOrNull { method ->
-                method.returnType == "V"
-                        && method.parameterTypes.size == 1
-                        && method.callsCopyOnWriteSet("add")
-                        && method.implementation!!.instructions.any { insn ->
-                    insn.opcode == Opcode.IGET_OBJECT
-                            && (insn as ReferenceInstruction).reference.toString() == setField.toString()
-                }
-            }?.parameterTypes?.first()?.toString()
-        }
-        val coordinatorListenerField = directListenerType?.let { listenerType ->
-            coordinatorClass.fields.firstOrNull { field ->
-                !AccessFlags.STATIC.isSet(field.accessFlags) && field.type == listenerType
-            }
-        }.also { f ->
-            if (f == null) log.warning("9.x: coordinator listener field (type $directListenerType) not found on ${coordinatorClass.type}")
-            else log.fine { "9.x: coordinator listener field = $f" }
-        }
-
-        exoPlayerImplClass.addPatchInterface(
-            EXO_PLAYER_INTERFACE,
-            "patch_getListenerSet",
-            """
-                iget-object v0, p0, $listenerWrapperField
-                iget-object v0, v0, $listenerSetInWrapper
-                return-object v0
-            """
-        )
-        exoPlayerImplClass.addPatchInterface(
-            EXO_PLAYER_INTERFACE,
-            "patch_setDltCallback",
-            dltFieldOnExo
-        )
-
-        if (coordinatorListenerField != null) {
-            coordinatorClass.addPatchInterface(
+            addPatchInterface(
                 COORDINATOR_INTERFACE,
                 "patch_getCoordinatorListener",
-                coordinatorListenerField
+                coordinatorAudioOffloadListenerField
             )
         }
 
-        if (directListenerSetField != null) {
-            for ((bridgeName, setMethod) in listOf("patch_addDirectListener" to "add", "patch_removeDirectListener" to "remove")) {
-                exoPlayerImplClass.addPatchInterface(
+        // endregion
+
+        // region ExoPlayer interface
+
+        val exoPlayerImplMethods = classHierarchy(exoPlayerImplClass.type).flatMap { it.methods }.toList()
+
+        // The interface methods are found by name in the impl hierarchy.
+        fun addExoPlayerBridge(bridgeName: String, target: MethodReference) {
+            val implementation = exoPlayerImplMethods.first { method ->
+                method.name == target.name && method.returnType == target.returnType
+                        && method.parameterTypes.map { it.toString() } == target.parameterTypes.map { it.toString() }
+            }
+            exoPlayerImplClass.addPatchInterface(EXO_PLAYER_INTERFACE, bridgeName, implementation)
+        }
+
+        addExoPlayerBridge("patch_getPlaybackState", ExoPlayerGetPlaybackStateFingerprint.originalMethod)
+        addExoPlayerBridge("patch_getCurrentPosition", ExoPlayerGetCurrentPositionFingerprint.originalMethod)
+        addExoPlayerBridge("patch_getDuration", ExoPlayerGetDurationFingerprint.originalMethod)
+        addExoPlayerBridge("patch_setVolume", PlayerSetVolumeFingerprint.originalMethod)
+        addExoPlayerBridge("patch_setPlayWhenReady", PlayerSetPlayWhenReadyFingerprint.originalMethod)
+        addExoPlayerBridge("patch_release", ExoPlayerReleaseFingerprint.originalMethod)
+        addExoPlayerBridge("patch_setVideoSurface", PlayerSetVideoSurfaceFingerprint.originalMethod)
+
+        exoPlayerImplClass.apply {
+            addPatchInterface(
+                EXO_PLAYER_INTERFACE,
+                "patch_getListenerSet",
+                """
+                    iget-object v0, p0, $listenerSetField
+                    iget-object v0, v0, $listenerSetInWrapper
+                    return-object v0
+                """
+            )
+            addPatchInterface(EXO_PLAYER_INTERFACE, "patch_setDltCallback", exoPlayerClockField)
+
+            for ((bridgeName, setMethod) in listOf(
+                "patch_addDirectListener" to "add",
+                "patch_removeDirectListener" to "remove"
+            )) {
+                addPatchInterface(
                     EXO_PLAYER_INTERFACE,
                     bridgeName,
                     """
-                        iget-object v0, p0, $directListenerSetField
-                        invoke-virtual { v0, p1 }, $copyOnWriteSetType->$setMethod(Ljava/lang/Object;)Z
+                        iget-object v0, p0, $audioOffloadListenerSetField
+                        invoke-virtual { v0, p1 }, $COPY_ON_WRITE_SET_TYPE->$setMethod(Ljava/lang/Object;)Z
                         return-void
                     """
                 )
             }
-        }
 
-        if (eventDispatchField9x != null && exoPlayerCwhField9x != null) {
-            exoPlayerImplClass.addPatchInterface(
+            // The AnalyticsCollector is removed from the outgoing player's ListenerSet before
+            // release, so the release's isPlayingChanged(false) does not reach the MediaSession.
+            addPatchInterface(
                 EXO_PLAYER_INTERFACE,
                 "patch_detachCwhFromEventDispatch",
                 """
-                    iget-object v0, p0, $eventDispatchField9x
-                    iget-object v1, p0, $exoPlayerCwhField9x
-                    invoke-virtual { v0, v1 }, $cauRemoveMethod
+                    iget-object v0, p0, $listenerSetField
+                    iget-object v1, p0, $exoPlayerAnalyticsField
+                    invoke-virtual { v0, v1 }, ${ListenerSetRemoveFingerprint.originalMethod}
                     return-void
                 """
             )
-            log.fine { "9.x: patch_detachCwhFromEventDispatch removes $exoPlayerCwhField9x from $eventDispatchField9x via $cauRemoveMethod" }
         }
 
-        // Releasing a player also releases its cwh listener set, which the incoming player shares,
-        // and the MediaSession would stop getting events. Skipped while releasing an outgoing player.
-        if (eventDispatchField9x != null && forwardingPlayerField9x != null) {
-            val cwhLctrType = forwardingPlayerField9x.type
-            try {
-                val releaseMethod = exoPlayerImplClass.methods.first {
-                    it.name == releaseName && it.returnType == "V" && it.parameterTypes.isEmpty()
-                }
-                val releaseInstructions = releaseMethod.instructions.toList()
-                // Up to 9.26 release calls cwh.U()V (found by the call, not by the name "U").
-                val cwhReleaseRef = releaseInstructions.firstNotNullOfOrNull { insn ->
-                    ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.takeIf {
-                        it.definingClass == cwhLctrType && it.returnType == "V" && it.parameterTypes.isEmpty()
-                    }
-                }
-                if (cwhReleaseRef != null) {
-                    sharedCallbackClass.methods.first {
-                        it.name == cwhReleaseRef.name && it.returnType == "V" && it.parameterTypes.isEmpty()
-                    }.addInstructions(
-                        0,
-                        """
-                            sget-boolean v0, $EXTENSION_CLASS->suppressCwhU:Z
-                            if-eqz v0, :no_suppress
-                            return-void
-                            :no_suppress
-                            nop
-                        """
-                    )
-                    log.fine { "Injected suppressCwhU into $cwhLctrType->${cwhReleaseRef.name}()V" }
-                } else {
-                    // 9.28+ inlines cwh.U() into release, so the posted Runnable is swapped instead.
-                    val cwhHandlerIndex = releaseInstructions.indexOfFirst { insn ->
-                        insn.opcode == Opcode.IGET_OBJECT
-                                && ((insn as ReferenceInstruction).reference as FieldReference).definingClass == cwhLctrType
-                    }
-                    if (cwhHandlerIndex < 0) error("cwh handler read not found in $releaseMethod")
-                    val postIndex = releaseInstructions.withIndex().first { (index, insn) ->
-                        index > cwhHandlerIndex
-                                && (insn.opcode == Opcode.INVOKE_INTERFACE || insn.opcode == Opcode.INVOKE_VIRTUAL)
-                                && ((insn as ReferenceInstruction).reference as MethodReference).let {
-                            it.returnType == "V" && it.parameterTypes.map { type -> type.toString() } ==
-                                    listOf("Ljava/lang/Runnable;")
-                        }
-                    }.index
-                    val runnableRegister = releaseMethod.getInstruction<FiveRegisterInstruction>(postIndex).registerD
-                    releaseMethod.addInstructions(
-                        postIndex,
-                        """
-                            invoke-static/range { v$runnableRegister .. v$runnableRegister }, $EXTENSION_CLASS->filterAnalyticsRelease(Ljava/lang/Runnable;)Ljava/lang/Runnable;
-                            move-result-object v$runnableRegister
-                        """
-                    )
-                    log.fine { "9.x: filtered inlined cwh release Runnable in $releaseMethod at $postIndex" }
-                }
-            } catch (e: Exception) {
-                log.warning("9.x: suppressCwhU injection failed: ${e.message}")
+        // Releasing a player also releases its AnalyticsCollector listener set, which the incoming
+        // player shares, and the MediaSession would stop getting events. Skipped while releasing
+        // an outgoing player.
+        if (is_9_32_or_greater) {
+            // The collector release is inlined and posted to its handler as a Runnable.
+            ExoPlayerReleasePostsAnalyticsFingerprint.let {
+                val postMatch = it.instructionMatches.last()
+                val runnableRegister = postMatch.instruction.registersUsed[1]
+                it.method.addInstructions(
+                    postMatch.index,
+                    """
+                        invoke-static/range { v$runnableRegister .. v$runnableRegister }, $EXTENSION_CLASS->filterAnalyticsRelease(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+                        move-result-object v$runnableRegister
+                    """
+                )
             }
+        } else {
+            // The call is made on the AnalyticsCollector interface, so the implementation is
+            // looked up by name.
+            val analyticsReleaseName =
+                ExoPlayerReleaseCallsAnalyticsFingerprint.instructionMatches.first().methodReference.name
+            analyticsCollectorClass.methods.first {
+                it.name == analyticsReleaseName && it.returnType == "V" && it.parameterTypes.isEmpty()
+            }.addInstructions(
+                0,
+                """
+                    sget-boolean v0, $EXTENSION_CLASS->suppressCwhU:Z
+                    if-eqz v0, :continue
+                    return-void
+                    :continue
+                    nop
+                """
+            )
         }
 
-        sessionClass.addPatchInterface(SESSION_INTERFACE, "patch_getFactory", factoryFieldRef)
+        // endregion
 
-        val guardClearSmali = if (guardField != null) {
-            """
-                iget-object v0, p1, $sharedStateFieldRef
-                check-cast v0, $guardAbstractType
-                const/4 v1, 0x0
-                iput-object v1, v0, $guardField
-            """
-        } else ""
+        // region Session, factory, shared state, AnalyticsCollector and video surface interfaces
+
+        sessionClass.addPatchInterface(SESSION_INTERFACE, "patch_getFactory", sessionFactoryField)
+
         factoryClass.addPatchInterface(
             FACTORY_INTERFACE,
             "patch_createPlayer",
             """
-                check-cast p1, $coordinatorType
+                check-cast p1, ${coordinatorClass.type}
                 check-cast p2, $loadControlType
-                $guardClearSmali
+                iget-object v0, p1, $coordinatorSharedStateField
+                check-cast v0, ${guardClass.type}
+                const/4 v1, 0x0
+                iput-object v1, v0, $guardField
                 invoke-virtual { p0, p1, p2, p3 }, $factoryMethod
                 move-result-object v0
                 return-object v0
@@ -1075,67 +528,53 @@ val crossfadePatch = patch(
         sharedStateClass.addPatchInterface(SHARED_STATE_INTERFACE, "patch_getTimeline", timelineField)
         sharedStateClass.addPatchInterface(SHARED_STATE_INTERFACE, "patch_setTimeline", timelineField)
 
-        sharedCallbackClass.addPatchInterface(SHARED_CALLBACK_INTERFACE, "patch_getCqb", cqbField)
-        sharedCallbackClass.addPatchInterface(SHARED_CALLBACK_INTERFACE, "patch_setCqb", cqbField)
-        sharedCallbackClass.addPatchInterface(
-            SHARED_CALLBACK_INTERFACE,
-            "patch_getDlt",
-            dltCallbackTypeOnShared
-        )
-        sharedCallbackClass.addPatchInterface(
-            SHARED_CALLBACK_INTERFACE,
-            "patch_setDlt",
-            dltCallbackTypeOnShared
-        )
+        analyticsCollectorClass.apply {
+            addPatchInterface(SHARED_CALLBACK_INTERFACE, "patch_getCqb", analyticsPlayerField)
+            addPatchInterface(SHARED_CALLBACK_INTERFACE, "patch_setCqb", analyticsPlayerField)
+            addPatchInterface(SHARED_CALLBACK_INTERFACE, "patch_getDlt", analyticsClockField)
+            addPatchInterface(SHARED_CALLBACK_INTERFACE, "patch_setDlt", analyticsClockField)
+        }
 
         videoSurfaceClass.addPatchInterface(
             VIDEO_SURFACE_INTERFACE,
             "patch_setPlayerReference",
-            videoSurfaceExoField
+            videoSurfaceExoPlayerField
         )
 
-        medialibPlayerClass.addPatchInterface(
-            MEDIALIB_PLAYER_INTERFACE,
-            "patch_getPlayerChain",
-            playerChainField
-        )
-        medialibPlayerClass.addPatchInterface(
-            MEDIALIB_PLAYER_INTERFACE,
-            "patch_playNextInQueue",
-            playNextInQueueMethod
-        )
-        // Repeat-one reloads the cached descriptor instead of advancing the queue.
-        val loadVideoMethod = LoadVideoFingerprint.method
-        medialibPlayerClass.addPatchInterface(
-            MEDIALIB_PLAYER_INTERFACE,
-            "patch_loadVideoWith",
-            loadVideoMethod
-        )
+        // endregion
 
-        // 9.28+ merges the audio/video state provider with unrelated classes, so it is found
-        // by its enum getter and static mode checks instead of by field position.
-        fun ClassDef.getStateMethodOrNull() = methods.firstOrNull { method ->
-            !AccessFlags.STATIC.isSet(method.accessFlags)
-                    && method.parameterTypes.isEmpty()
-                    && method.returnType.startsWith("L")
-                    && try {
-                AccessFlags.ENUM.isSet(classDefBy(method.returnType).accessFlags)
-                        && methods.any { check ->
-                    AccessFlags.STATIC.isSet(check.accessFlags)
-                            && check.returnType == "Z"
-                            && check.parameterTypes.map { it.toString() } == listOf(method.returnType)
-                }
-            } catch (_: Exception) { false }
+        // region Medialib player interface
+
+        StopVideoFingerprint.classDef.apply {
+            addPatchInterface(MEDIALIB_PLAYER_INTERFACE, "patch_getPlayerChain", playerChainField)
+            addPatchInterface(
+                MEDIALIB_PLAYER_INTERFACE,
+                "patch_playNextInQueue",
+                MedialibPlayNextInQueueFingerprint.method
+            )
+            // Repeat-one reloads the cached descriptor instead of advancing the queue.
+            addPatchInterface(MEDIALIB_PLAYER_INTERFACE, "patch_loadVideoWith", LoadVideoFingerprint.method)
         }
 
-        val stateProviderField = videoToggleClass.fields.first { field ->
-            field.type.startsWith("L") && try {
-                classDefBy(field.type).getStateMethodOrNull() != null
-            } catch (_: Exception) { false }
+        // Every decorator in the player chain needs DelegateAccess, or the runtime walk to the
+        // coordinator stops at the first one without it (9.23+ has several decorators).
+        val playerChainType = playerChainField.type
+        PlayerChainDelegateFingerprint.matchAll().map { it.classDef.type }.distinct().forEach { type ->
+            val delegateClass = mutableClassDefBy(type)
+            delegateClass.addPatchInterface(
+                DELEGATE_INTERFACE,
+                "patch_getDelegate",
+                delegateClass.fields.first { it.type == playerChainType }
+            )
         }
-        val stateProviderClass = mutableClassDefBy(stateProviderField.type)
 
-        val getStateMethod = stateProviderClass.getStateMethodOrNull()!!
+        // endregion
+
+        // region Audio/video mode
+
+        val videoToggleClass = AudioVideoToggleFingerprint.classDef
+        val stateProviderClass = mutableClassDefBy(playbackModeStateProviderField.type)
+        val getStateMethod = stateProviderClass.findPlaybackModeStateGetter()!!
         val stateType = getStateMethod.returnType
         // The audio check compares 3 states and the video check 2, so the longer one is audio.
         val isAudioModeMethod = stateProviderClass.methods.filter { method ->
@@ -1148,7 +587,7 @@ val crossfadePatch = patch(
             VIDEO_TOGGLE_INTERFACE,
             "patch_isAudioMode",
             """
-                iget-object v0, p0, $stateProviderField
+                iget-object v0, p0, $playbackModeStateProviderField
                 invoke-virtual { v0 }, $getStateMethod
                 move-result-object v0
                 invoke-static { v0 }, $isAudioModeMethod
@@ -1157,125 +596,69 @@ val crossfadePatch = patch(
             """
         )
 
-        val setStateMethodFingerprint = Fingerprint(
-            definingClass = stateProviderClass.type,
-            isStatic = false,
-            returnType = "V",
-            parameters = listOf(stateType),
-            filters = listOf(
-                opcode((Opcode.IGET_OBJECT))
-            ),
-            custom = { method, _ ->
-                !AccessFlags.CONSTRUCTOR.isSet(method.accessFlags)
-            }
-        )
-        val setStateMethod = setStateMethodFingerprint.method
-
         // ATV_PREFERRED (audio) is the first constant and OMV_PREFERRED (video) the second.
-        val stateEnumStaticFields = classDefBy(stateType).fields.filter { field ->
+        val (audioPreferredField, videoPreferredField) = classDefBy(stateType).fields.filter { field ->
             field.type == stateType
                     && AccessFlags.STATIC.isSet(field.accessFlags)
                     && AccessFlags.FINAL.isSet(field.accessFlags)
         }
-        val atvPreferredField = stateEnumStaticFields[0]
-        val omvPreferredField = stateEnumStaticFields[1]
 
         // setState notifies a subscriber that fires stopVideo(5) and breaks loading on repeated
         // video to audio crossfades, so the broadcast's internal setter is used to skip notifying.
-        val chxpFieldRef = setStateMethodFingerprint.instructionMatches.first()
-            .getInstruction<ReferenceInstruction>().getReference<FieldReference>()!!
-
-        val broadcastMethodRef = setStateMethod.instructions
-            .filterIsInstance<ReferenceInstruction>()
-            .first {
-                it.opcode == Opcode.INVOKE_VIRTUAL
-                        || it.opcode == Opcode.INVOKE_INTERFACE
-            }
-            .reference as MethodReference
-        // 9.28+ types the chxp field as Object and casts it before the call.
-        val chxpType = broadcastMethodRef.definingClass
-
-        val broadcastMethodFingerprint = Fingerprint(
-            definingClass = chxpType,
-            name = broadcastMethodRef.name,
-            returnType = "V",
-            parameters = listOf("Ljava/lang/Object;"),
-            filters = listOf(
-                methodCall(
-                    opcodes = listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_INTERFACE),
-                    returnType = "V",
-                    parameters = listOf("Ljava/lang/Object;"),
-                )
-            )
+        val stateBroadcastField = SetPlaybackModeStateFingerprint.instructionMatches.first().fieldReference
+        StateBroadcastFingerprint.classDef.addPatchInterface(
+            STATE_BROADCAST_INTERFACE,
+            "patch_silentSet",
+            StateBroadcastFingerprint.instructionMatches.first().methodReference
         )
-
-        val silentSetMethodRef = broadcastMethodFingerprint.instructionMatches.first()
-            .getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!
-
-        log.fine {
+        // 9.28+ types the broadcast field as Object.
+        stateProviderClass.addPatchInterface(
+            PLAYBACK_MODE_STATE_INTERFACE,
+            "patch_silentSetState",
             """
-                Silent mode discovery:
-                chxpField       = $chxpFieldRef
-                chxpType        = $chxpType
-                broadcastMethod = ${broadcastMethodRef.definingClass}->${broadcastMethodRef.name}
-                silentSetMethod = $silentSetMethodRef
-                omvPreferred    = $omvPreferredField
-            """
-        }
-
-        mutableClassDefBy(chxpType).addBridge(
-            "patch_silentSet", listOf("Ljava/lang/Object;"), "V", 3,
-            """
-                invoke-virtual { p0, p1 }, $silentSetMethodRef
+                iget-object v0, p0, $stateBroadcastField
+                check-cast v0, $STATE_BROADCAST_INTERFACE
+                invoke-interface { v0, p1 }, $STATE_BROADCAST_INTERFACE->patch_silentSet(Ljava/lang/Object;)V
                 return-void
             """
         )
 
-        stateProviderClass.addBridge(
-            "patch_silentSetState", listOf("Ljava/lang/Object;"), "V", 3,
-            """
-                iget-object v0, p0, $chxpFieldRef
-                check-cast v0, $chxpType
-                invoke-virtual { v0, p1 }, $chxpType->patch_silentSet(Ljava/lang/Object;)V
-                return-void
-            """
-        )
-
-        fun addSetStateBridge(bridgeName: String, stateField: Field, setter: String) {
+        fun addSetStateBridge(bridgeName: String, stateField: Field, invokeSetter: String) {
             videoToggleClass.addPatchInterface(
                 VIDEO_TOGGLE_INTERFACE,
                 bridgeName,
                 """
-                    iget-object v0, p0, $stateProviderField
+                    iget-object v0, p0, $playbackModeStateProviderField
                     sget-object v1, $stateField
-                    invoke-virtual { v0, v1 }, $setter
+                    $invokeSetter
                     return-void
                 """
             )
         }
 
-        val silentSetOnProvider = "${stateProviderClass.type}->patch_silentSetState(Ljava/lang/Object;)V"
-        addSetStateBridge("patch_forceAudioModeSilent", atvPreferredField, silentSetOnProvider)
-        addSetStateBridge("patch_restoreVideoModeSilent", omvPreferredField, silentSetOnProvider)
+        val invokeSilentSet = "invoke-interface { v0, v1 }, " +
+                "$PLAYBACK_MODE_STATE_INTERFACE->patch_silentSetState(Ljava/lang/Object;)V"
+        addSetStateBridge("patch_forceAudioModeSilent", audioPreferredField, invokeSilentSet)
+        addSetStateBridge("patch_restoreVideoModeSilent", videoPreferredField, invokeSilentSet)
         // Broadcasting variant, so subscribers left stale by silent changes resync. Otherwise, the
         // next video toggle is skipped as a no-op and shows a black screen.
-        addSetStateBridge("patch_restoreVideoMode", omvPreferredField, setStateMethod.toString())
+        addSetStateBridge(
+            "patch_restoreVideoMode",
+            videoPreferredField,
+            "invoke-virtual { v0, v1 }, ${SetPlaybackModeStateFingerprint.method}"
+        )
 
         // The toggle hook only runs when the user taps the toggle, so without this the
         // toggle instance is never captured for tracks started from the feed.
         videoToggleClass.methods
-            .filter { AccessFlags.CONSTRUCTOR.isSet(it.accessFlags) && it.name == "<init>" }
-            .maxByOrNull { it.implementation?.instructions?.size ?: 0 }
-            ?.addInstructions(
+            .filter { it.name == "<init>" }
+            .maxBy { it.implementation?.instructions?.count() ?: 0 }
+            .addInstruction(
                 // After the super constructor call.
                 1,
-                """
-                    invoke-static { p0 }, $EXTENSION_CLASS->onNbaCreated(Ljava/lang/Object;)V
-                """,
-            ) ?: error("nba <init> not found in ${videoToggleClass.type}")
+                "invoke-static { p0 }, $EXTENSION_CLASS->onNbaCreated(Ljava/lang/Object;)V",
+            )
 
-        for ((delegateClass, delegateField) in delegateClasses) {
-            delegateClass.addPatchInterface(DELEGATE_INTERFACE, "patch_getDelegate", delegateField)
-        }
+        // endregion
     }
 }

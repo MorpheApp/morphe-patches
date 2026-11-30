@@ -173,6 +173,26 @@ public class CrossfadePatch {
         void patch_restoreVideoMode();
     }
 
+    /**
+     * Only called by the methods the patch adds to the audio/video mode state provider.
+     */
+    public interface PlaybackModeStateAccess {
+        /**
+         * Sets the state without notifying subscribers.
+         */
+        void patch_silentSetState(Object state);
+    }
+
+    /**
+     * Only called by {@link PlaybackModeStateAccess#patch_silentSetState(Object)}.
+     */
+    public interface StateBroadcastAccess {
+        /**
+         * Sets the broadcast value without notifying subscribers.
+         */
+        void patch_silentSet(Object state);
+    }
+
     public interface DelegateAccess {
         Object patch_getDelegate();
     }
@@ -525,7 +545,8 @@ public class CrossfadePatch {
         try {
             PlayerCoordinatorAccess coordinator = getCoordinatorFromAtad(atadInstance);
             if (coordinator == null) {
-                logError(() -> "Could not find coordinator from atad");
+                // getCoordinatorFromAtad already logged why.
+                logDebug(() -> "stopVideo(5): skip, no coordinator for the current track");
                 return false;
             }
 
@@ -684,7 +705,8 @@ public class CrossfadePatch {
             if (coordinator == null) {
                 coordinator = getCoordinatorFromAtad(atadInstance);
                 if (coordinator == null) {
-                    logError(() -> "Chained skip: coordinator null, aborting");
+                    // getCoordinatorFromAtad already logged why.
+                    logDebug(() -> "Chained skip: no coordinator for the current track, aborting");
                     abortCrossfadeNow();
                     return;
                 }
@@ -1715,8 +1737,10 @@ public class CrossfadePatch {
                 return coordinator;
             }
             if (log) {
+                // Streams that ExoPlayer cannot play fall back to the Android framework
+                // MediaPlayer, which has no coordinator. Crossfade is skipped for that track (#5540).
                 Object chainFinal = chain;
-                logError(() -> "Innermost class is not a PlayerCoordinatorAccess: "
+                logInfo(() -> "Innermost class is not a PlayerCoordinatorAccess, skipping crossfade: "
                         + chainFinal.getClass().getName());
             }
             return null;
