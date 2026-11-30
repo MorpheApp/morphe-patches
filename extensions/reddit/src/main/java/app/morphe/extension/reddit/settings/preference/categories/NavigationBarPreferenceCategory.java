@@ -191,6 +191,18 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     Settings.GLASS_NAVIGATION_BAR_TOP_TABS
             ));
+            searchAndTabs.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS
+            ));
+            searchAndTabs.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT
+            ));
+            searchAndTabs.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH
+            ));
         }
     }
 

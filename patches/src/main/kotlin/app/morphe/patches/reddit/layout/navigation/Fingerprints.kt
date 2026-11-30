@@ -257,3 +257,61 @@ internal object SubredditHeaderStateToStringFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Icon composable of the Search bar at the top of Home.
+ */
+internal object SearchIconFingerprint : Fingerprint(
+    filters = listOf(
+        string("main_top_app_bar_search"),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            type = COMPOSABLE_LAMBDA_TYPE,
+            location = MatchAfterWithin(4)
+        )
+    )
+)
+
+/**
+ * Constructor of a modern navigation tab UI model.
+ */
+internal class TabModelConstructorFingerprint(tabModelType: String) :
+    Fingerprint(
+        definingClass = tabModelType,
+        name = "<init>",
+        parameters = listOf(
+            "Lcom/reddit/launch/bottomnav/BottomNavTab;",
+            "I",
+            "I",
+            COMPOSABLE_LAMBDA_TYPE,
+            "Ljava/lang/Integer;",
+            "Ljava/lang/Integer;"
+        )
+    )
+
+/**
+ * Invoke method of the click handler a navigation bar tab runs when tapped.
+ */
+internal class BottomNavTabClickInvokeFingerprint(clickType: String) :
+    Fingerprint(
+        definingClass = clickType,
+        name = "invoke",
+        parameters = listOf(),
+        returnType = "Ljava/lang/Object;",
+        filters = listOf(
+            fieldAccess(
+                opcode = Opcode.SGET_OBJECT,
+                definingClass = "Lkotlin/Unit;"
+            )
+        )
+    )
+
+/**
+ * Extension method patched to return true when Search-tab creation is supported.
+ */
+internal object IsSearchTabSupportedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch;",
+    name = "isSearchTabSupported",
+    returnType = "Z",
+    parameters = listOf()
+)

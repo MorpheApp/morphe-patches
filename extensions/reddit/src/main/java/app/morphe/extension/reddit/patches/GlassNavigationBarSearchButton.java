@@ -213,6 +213,11 @@ final class GlassNavigationBarSearchButton extends View {
         }
     }
 
+    @Nullable
+    static Function0<?> getSearchAction() {
+        return searchAction;
+    }
+
     /**
      * @param size         Diameter of the button.
      * @param endMargin    Space between the button and the end of the screen.
@@ -273,7 +278,7 @@ final class GlassNavigationBarSearchButton extends View {
             return;
         }
 
-        final boolean show = GlassNavigationBarPatch.isSearchButtonActive()
+        final boolean show = GlassNavigationBarPatch.isSearchButtonShown()
                 && searchAction != null
                 && buttonSize > 0
                 && isBottomNavAttached

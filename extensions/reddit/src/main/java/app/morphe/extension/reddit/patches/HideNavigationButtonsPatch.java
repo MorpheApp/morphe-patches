@@ -22,7 +22,9 @@ import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import kotlin.jvm.functions.Function0;
 
 @SuppressWarnings("unused")
 public final class HideNavigationButtonsPatch {
@@ -62,9 +64,18 @@ public final class HideNavigationButtonsPatch {
         Object[] patch_getTabModels();
     }
 
+    /**
+     * Interface to create a Search navigation tab model.
+     */
+    public interface SearchTabFactoryInterface {
+        // Method is added during patching.
+        Object patch_newSearchTab(int labelResId, int clickResId);
+    }
+
     public static final String TAB_HOME = "Home";
     public static final String TAB_POST = "Post";
     public static final String TAB_PROFILE = "Profile";
+    public static final String TAB_SEARCH = "Search";
 
     /**
      * Prefix of a tab name in the setting that marks the tab as removed.
@@ -88,6 +99,10 @@ public final class HideNavigationButtonsPatch {
     private static volatile Object profileTabModel;
     @Nullable
     private static volatile Object profileIcon;
+    @Nullable
+    private static volatile Object searchTabModel;
+    @Nullable
+    private static Boolean searchTabInBar;
 
     static {
         for (NavigationButtonLegacy button : NavigationButtonLegacy.values()) {
@@ -101,6 +116,41 @@ public final class HideNavigationButtonsPatch {
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false;  // Modified during patching.
+    }
+
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isSearchTabSupported() {
+        return false; // Modified during patching.
+    }
+
+    public static boolean isSearchTabInBar() {
+        Boolean cached = searchTabInBar;
+        if (cached != null) {
+            return cached;
+        }
+        boolean result = isSearchTabSupported()
+                && GlassNavigationBarPatch.isSearchButtonEnabled()
+                && Boolean.FALSE.equals(parseSetting().get(TAB_SEARCH));
+        searchTabInBar = result;
+        return result;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean onTabClick(@Nullable Object model) {
+        try {
+            if (model != null && model == searchTabModel) {
+                Function0<?> action = GlassNavigationBarSearchButton.getSearchAction();
+                if (action != null) {
+                    action.invoke();
+                }
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onTabClick failure", ex);
+        }
+        return false;
     }
 
     public static boolean isReorderSupported() {
@@ -313,6 +363,17 @@ public final class HideNavigationButtonsPatch {
                 result.add(model);
             }
 
+            if (isSearchTabSupported()
+                    && GlassNavigationBarPatch.isSearchButtonEnabled()
+                    && !listed.contains(TAB_SEARCH)
+                    && !result.isEmpty()
+                    && result.get(0) instanceof SearchTabFactoryInterface factory) {
+                Object searchModel = getOrCreateSearchTabModel(factory);
+                if (searchModel != null && added.add(TAB_SEARCH)) {
+                    result.add(searchModel);
+                }
+            }
+
             synchronized (extraTabs) {
                 extraTabs.clear();
                 extraTabs.addAll(added);
@@ -325,7 +386,27 @@ public final class HideNavigationButtonsPatch {
     }
 
     @Nullable
+    private static Object getOrCreateSearchTabModel(SearchTabFactoryInterface factory) {
+        Object existing = searchTabModel;
+        if (existing != null) {
+            return existing;
+        }
+        final int labelResId = ResourceUtils.getIdentifier(ResourceType.STRING, "action_search");
+        final int clickResId = ResourceUtils.getIdentifier(ResourceType.STRING, "click_label_search_reddit");
+        if (labelResId == 0 || clickResId == 0) {
+            return null;
+        }
+        Object created = factory.patch_newSearchTab(labelResId, clickResId);
+        searchTabModel = created;
+        return created;
+    }
+
+    @Nullable
     private static String getTabName(@Nullable Object item) {
+        // MyCommunities is unused by Reddit's bar, so it carries the injected Search model.
+        if (item != null && item == searchTabModel) {
+            return TAB_SEARCH;
+        }
         if (item instanceof NavigationTabInterface tabItem) {
             Enum<?> tabEnum = tabItem.patch_getTab();
             if (tabEnum != null) {
@@ -354,9 +435,8 @@ public final class HideNavigationButtonsPatch {
             List<Object> unmappedItems = new ArrayList<>();
             for (Object item : tabs) {
                 if (item instanceof NavigationTabInterface tabItem) {
-                    Enum<?> tabEnum = tabItem.patch_getTab();
-                    if (tabEnum != null) {
-                        String name = tabEnum.name();
+                    String name = getTabName(item);
+                    if (name != null) {
                         // The icon getter is only added with the profile button.
                         if (TAB_PROFILE.equals(name) && NavigationProfileButtonPatch.isPatchIncluded()) {
                             profileTabModel = item;
