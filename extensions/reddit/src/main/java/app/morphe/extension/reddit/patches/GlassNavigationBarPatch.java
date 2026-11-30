@@ -94,11 +94,23 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * Navigation bar button or tab item with a label.
+     * Label item of a bottom bar button, or a tab item of the bottom bar.
      */
     public interface BarLabel {
         // Method is added during patching.
         String patch_getLabel();
+    }
+
+    /**
+     * Compose ColumnMeasurePolicy.
+     */
+    public interface ColumnPolicy {
+        // Method is added during patching.
+
+        /**
+         * @return RowMeasurePolicy with the same arrangement that centers the content vertically.
+         */
+        Object patch_newRowPolicy();
     }
 
     /**
@@ -336,14 +348,18 @@ public final class GlassNavigationBarPatch {
 
     @Nullable
     private static Object barButtonShape;
+    /**
+     * Label of the selected bottom bar button, used by label beside icon.
+     */
     @Nullable
-    private static MutableState selectedLabel;
+    private static MutableState selectedBarLabel;
     @Nullable
-    private static String lastSelectedLabel;
+    private static Object barButtonRowPolicy;
+    /**
+     * Width of each bottom bar button in the current measure pass, or null to keep the widths.
+     */
     @Nullable
-    private static Object rowPolicy;
-    @Nullable
-    private static int[] itemWidths;
+    private static int[] barItemWidths;
 
     private static int navBarInteractionModeResId = -1;
 
@@ -369,15 +385,6 @@ public final class GlassNavigationBarPatch {
     @SuppressWarnings("SameReturnValue")
     public static boolean isLabelBesideIconSupported() {
         return false; // Modified during patching.
-    }
-
-    /**
-     * @return Row measure policy for a selected bottom navigation bar button.
-     */
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    static Object newRowPolicy() {
-        return null; // Modified during patching.
     }
 
     /**
@@ -540,11 +547,25 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
+     * @param label    Label item of the bottom bar button.
      * @param selected If the bottom bar button is selected.
      * @return If the bottom bar button shows its label, when labels are shown.
      */
-    public static boolean showBarButtonLabel(boolean selected) {
-        return selected || !SELECTED_LABEL_ONLY;
+    public static boolean showBarButtonLabel(BarLabel label, boolean selected) {
+        if (!selected) {
+            return !SELECTED_LABEL_ONLY;
+        }
+
+        if (isLabelBesideIconActive()) {
+            try {
+                // The bar reads this while measuring, so it measures again when the selection changes.
+                getSelectedBarLabel().patch_setValue(label.patch_getLabel());
+            } catch (Exception ex) {
+                Logger.printException(() -> "showBarButtonLabel failure", ex);
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -594,46 +615,19 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
-     * @param item     Bottom navigation bar button label item.
-     * @param selected If the bottom navigation bar button is selected.
+     * @param columnPolicy Measure policy of a bottom bar button.
+     * @param selected     If the bottom bar button is selected.
      */
-    public static void onBarButton(@Nullable Object item, boolean selected) {
-        if (!selected || !isLabelBesideIconActive()) {
-            return;
-        }
-
-        try {
-            if (item instanceof BarLabel barLabel) {
-                final String label = barLabel.patch_getLabel();
-                if (label != null && !label.equals(lastSelectedLabel)) {
-                    final MutableState state = getSelectedLabelState();
-                    if (state != null) {
-                        lastSelectedLabel = label;
-                        state.patch_setValue(label);
-                    }
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onBarButton failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     *
-     * @param columnPolicy Default column measure policy of a bottom navigation bar button.
-     * @param selected     If the bottom navigation bar button is selected.
-     */
-    public static Object getBarButtonPolicy(Object columnPolicy, boolean selected) {
+    public static Object getBarButtonPolicy(ColumnPolicy columnPolicy, boolean selected) {
         if (!selected || !isLabelBesideIconActive()) {
             return columnPolicy;
         }
 
         try {
-            final Object policy = getRowPolicy();
-            if (policy != null) {
-                return policy;
+            if (barButtonRowPolicy == null) {
+                barButtonRowPolicy = columnPolicy.patch_newRowPolicy();
             }
+            return barButtonRowPolicy;
         } catch (Exception ex) {
             Logger.printException(() -> "getBarButtonPolicy failure", ex);
         }
@@ -644,7 +638,7 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
-     * @param spacer Modifier of the spacer between a bottom navigation bar button's icon and label.
+     * @param spacer Modifier of the space between the icon and the label of a bottom bar button.
      */
     @Nullable
     public static Object getBarLabelSpacer(@Nullable Modifier spacer) {
@@ -664,47 +658,31 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
-     * @param widths Width of each bottom navigation bar button, in pixels.
-     * @param total  Total width of the bottom navigation bar row, in pixels.
-     * @param items  Tab items in the bottom navigation bar.
+     * @param widths Width of each bottom bar button, in pixels.
+     * @param total  Width of the bottom bar, in pixels.
+     * @param items  Tab items of the bottom bar.
      */
-    public static void setBarItemWidths(@Nullable int[] widths, int total, @Nullable List<?> items) {
-        itemWidths = null;
+    public static void setBarItemWidths(int[] widths, int total, List<?> items) {
+        barItemWidths = null;
 
         if (!isLabelBesideIconActive()) {
             return;
         }
 
         try {
-            final MutableState state = getSelectedLabelState();
-            if (state == null || widths == null || items == null
-                    || widths.length < 2 || widths.length != items.size()) {
-                return;
-            }
+            final Object selectedLabel = getSelectedBarLabel().patch_getValue();
+            final int count = items.size();
 
-            // Always read the state while active so Compose re-measures when the selected tab changes.
-            final Object targetLabel = state.patch_getValue();
-            if (targetLabel == null) {
-                return;
-            }
-
-            final int count = widths.length;
-            int selectedIndex = -1;
             for (int i = 0; i < count; i++) {
-                if (items.get(i) instanceof BarLabel barLabel
-                        && targetLabel.equals(barLabel.patch_getLabel())) {
-                    selectedIndex = i;
-                    break;
+                if (((BarLabel) items.get(i)).patch_getLabel().equals(selectedLabel)) {
+                    // The selected button gets two shares of the width.
+                    final int width = total / (count + 1);
+                    Arrays.fill(widths, width);
+                    widths[i] = total - width * (count - 1);
+                    barItemWidths = widths;
+                    return;
                 }
             }
-            if (selectedIndex < 0) {
-                return;
-            }
-
-            final int unit = total / (count + 1);
-            Arrays.fill(widths, unit);
-            widths[selectedIndex] = total - unit * (count - 1);
-            itemWidths = widths;
         } catch (Exception ex) {
             Logger.printException(() -> "setBarItemWidths failure", ex);
         }
@@ -713,23 +691,12 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
-     * @param original Width computed by the row before per-button overrides, in pixels.
-     * @param measured Buttons already measured in the current layout pass.
+     * @param original Width of the bottom bar button, in pixels.
+     * @param measured Bottom bar buttons that are already measured.
      */
-    public static int getBarItemWidth(int original, @Nullable List<?> measured) {
-        try {
-            final int[] widths = itemWidths;
-            if (widths != null && measured != null) {
-                final int index = measured.size();
-                if (index < widths.length) {
-                    return widths[index];
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "getBarItemWidth failure", ex);
-        }
-
-        return original;
+    public static int getBarItemWidth(int original, List<?> measured) {
+        final int[] widths = barItemWidths;
+        return widths == null ? original : widths[measured.size()];
     }
 
     /**
@@ -904,20 +871,11 @@ public final class GlassNavigationBarPatch {
         return LABEL_BESIDE_ICON && isBarPillActive();
     }
 
-    @Nullable
-    private static MutableState getSelectedLabelState() {
-        if (selectedLabel == null) {
-            selectedLabel = (MutableState) ComposeUtils.newMutableState(null);
+    private static MutableState getSelectedBarLabel() {
+        if (selectedBarLabel == null) {
+            selectedBarLabel = (MutableState) ComposeUtils.newMutableState(null);
         }
-        return selectedLabel;
-    }
-
-    @Nullable
-    private static Object getRowPolicy() {
-        if (rowPolicy == null) {
-            rowPolicy = newRowPolicy();
-        }
-        return rowPolicy;
+        return selectedBarLabel;
     }
 
     static float getTopBarButtonGlassHeightPx() {
