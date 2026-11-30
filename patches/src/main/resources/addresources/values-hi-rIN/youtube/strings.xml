@@ -1230,6 +1230,7 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_shorts_player_screen_title">Shorts खिलाड़ी</string>
   <string name="morphe_shorts_player_screen_summary">Shorts प्लेयर में कौन‑कौन से घटक दिखाई दें, चुनें</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">डबल टैप से लाइक को अक्षम करें</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">क्षैतिज स्वाइपिंग अक्षम करें</string>
   <string name="morphe_hide_shorts_ai_button_title">AI बटन छुपाएं</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">शॉर्ट्स \'ऑटो-डब्ब्ड\' लेबल छुपाएं</string>
   <string name="morphe_hide_shorts_effect_button_title">इफेक्ट बटन छिपाएं</string>
@@ -1436,6 +1437,15 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts ऑटोप्ले बंद कर दिया गया</string>
   <string name="morphe_skip_live_shorts_title">लाइव शॉर्ट्स छोड़ें</string>
   <string name="morphe_skip_live_shorts_summary">शॉर्ट्स फ़ीड में आने वाले लाइव स्ट्रीम को छोड़ता है</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">स्क्रीन साफ़ करें बटन दिखाएं</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts प्लेयर के मेनू बटन के नीचे एक बटन दिखाता है जो Short के ऊपर की सभी चीज़ों को छिपा देता है, ठीक वैसे ही जैसे मेनू में स्क्रीन साफ़ करें विकल्प करता है</string>
+  <string name="morphe_shorts_clear_screen_button_label">साफ़ करें</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">एक्शन बटन लेबल छिपाएं</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts एक्शन बटन के लेबल छिपे हुए हैं, लाइक और कमेंट की संख्या दिखाई गई है</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts एक्शन बटन के लेबल दिखाई दे रहे हैं</string>
+  <string name="morphe_shorts_download_action_button_title">डाउनलोड बटन दिखाएं</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts प्लेयर के मेनू बटन के नीचे एक डाउनलोड बटन दिखाता है</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">फ़ीड में प्लेबैक</string>
   <string name="morphe_playback_in_feeds_entry_always_on">हमेशा चालू</string>
@@ -2057,6 +2067,16 @@ AV1 के साथ वीडियो प्लेबैक में झट�
   <string name="morphe_ghost_play_auto_shorts_summary">Ghost मोड में ऑटोमैटिक रूप से Shorts देखता है ताकि वे आपके होम फ़ीड को प्रभावित न करें</string>
   <string name="morphe_ghost_play_auto_search_title">सर्च से वीडियो का ऑटो-घोस्ट</string>
   <string name="morphe_ghost_play_auto_search_summary">सर्च रिज़ल्ट से खोले गए वीडियो को ऑटोमैटिक रूप से Ghost मोड में देखता है</string>
+  <string name="morphe_ghost_play_external_links_title">अन्य ऐप्स से खोले गए वीडियो</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">सामान्य रूप से खोलें</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">हर बार पूछें</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">हमेशा घोस्ट मोड में खोलें</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">घोस्ट मोड में खोलें</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">वॉच हिस्ट्री या सुझावों को प्रभावित नहीं करता है</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">हमेशा की तरह आपकी वॉच हिस्ट्री में सहेजा गया</string>
+  <string name="morphe_ghost_play_external_links_remember">मेरी पसंद याद रखें</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">सहेजा गया। आप इसे घोस्ट मोड सेटिंग्स में बदल सकते हैं</string>
+  <string name="morphe_ghost_play_external_links_no_details">वीडियो विवरण लोड नहीं किया जा सका</string>
   <string name="morphe_ghost_play_manage_channels_title">ऑटो-घोस्ट चैनल</string>
   <string name="morphe_ghost_play_manage_channels_summary">उन चैनलों को खोजें, जोड़ें, जांचें और मैनेज करें जो हमेशा Ghost मोड में चलते हैं</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d चैनल कॉन्फ़िगर किए गए हैं — सर्च करने, जांचने या हटाने के लिए टैप करें</string>

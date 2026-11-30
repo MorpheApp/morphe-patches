@@ -1228,6 +1228,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">Shorts 播放器</string>
   <string name="morphe_shorts_player_screen_summary">選擇要在 Shorts 播放器中顯示哪些元件</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">停用兩下讚</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">停用水平滑動</string>
   <string name="morphe_hide_shorts_ai_button_title">隱藏人工智慧按鈕</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隱藏「自動配音」標籤</string>
   <string name="morphe_hide_shorts_effect_button_title">隱藏「特效」按鈕</string>
@@ -1434,6 +1435,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">已關閉自動播放 Shorts</string>
   <string name="morphe_skip_live_shorts_title">跳過直播 Short</string>
   <string name="morphe_skip_live_shorts_summary">跳過出現在 Shorts 資訊流中的直播</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">顯示清除螢幕按鈕</string>
+  <string name="morphe_shorts_clear_screen_button_summary">在 Shorts 播放器的選單按鈕下方顯示一個按鈕，用於隱藏 Short 上的所有內容，與選單中的「清除螢幕」功能相同</string>
+  <string name="morphe_shorts_clear_screen_button_label">清除</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">隱藏操作按鈕標籤</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">隱藏 Shorts 操作按鈕標籤，顯示按讚和評論數</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">顯示 Shorts 操作按鈕標籤</string>
+  <string name="morphe_shorts_download_action_button_title">顯示下載按鈕</string>
+  <string name="morphe_shorts_download_action_button_summary">在 Shorts 播放器的選單按鈕下方顯示下載按鈕</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">動態消息中的播放</string>
   <string name="morphe_playback_in_feeds_entry_always_on">持續開啟</string>
@@ -2054,6 +2064,16 @@ AV1 影片播放可能會卡頓或丟格"</string>
   <string name="morphe_ghost_play_auto_shorts_summary">以幽靈模式自動觀看 Shorts，使其不會影響您的首頁饋送</string>
   <string name="morphe_ghost_play_auto_search_title">搜尋影片自動幽靈化</string>
   <string name="morphe_ghost_play_auto_search_summary">以幽靈模式自動觀看從搜尋結果開啟的影片</string>
+  <string name="morphe_ghost_play_external_links_title">從其他應用程式開啟的影片</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">正常開啟</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">每次都詢問</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">始終在幽靈模式下開啟</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">在幽靈模式下開啟</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">不會影響觀看紀錄或推薦</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">像往常一樣儲存至您的觀看紀錄</string>
+  <string name="morphe_ghost_play_external_links_remember">記住我的選擇</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">已儲存。您可以在幽靈模式設定中變更此項</string>
+  <string name="morphe_ghost_play_external_links_no_details">無法載入影片詳細資訊</string>
   <string name="morphe_ghost_play_manage_channels_title">頻道自動幽靈化</string>
   <string name="morphe_ghost_play_manage_channels_summary">搜尋、新增、檢查並管理始終以幽靈模式播放的頻道</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">已設定 %d 個頻道 — 點擊以搜尋、檢查或移除</string>

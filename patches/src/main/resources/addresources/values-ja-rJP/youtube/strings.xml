@@ -1231,6 +1231,7 @@ APIキーは決して共有しないでください。アクセス権を持つ�
   <string name="morphe_shorts_player_screen_title">ショート プレーヤー</string>
   <string name="morphe_shorts_player_screen_summary">ショート プレーヤーに表示するコンポーネントを設定します</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ダブルタップによる高評価を無効化</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">横方向のスワイプを無効化</string>
   <string name="morphe_hide_shorts_ai_button_title">AI ボタンを非表示</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">「オートダビング」ラベルを非表示</string>
   <string name="morphe_hide_shorts_effect_button_title">効果ボタンを非表示</string>
@@ -1437,6 +1438,15 @@ Automotive レイアウト
   <string name="morphe_shorts_autoplay_flyout_toast_off">ショートの自動再生をオフにしました</string>
   <string name="morphe_skip_live_shorts_title">ショートライブをスキップ</string>
   <string name="morphe_skip_live_shorts_summary">ショートのフィードに表示されるライブ配信をスキップします</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">「画面をクリア」ボタンを表示</string>
+  <string name="morphe_shorts_clear_screen_button_summary">ショートプレーヤーのメニューボタンの下に、ショート上のすべてを非表示にするボタンを表示します。これはメニューの「画面をクリア」と同じ機能です</string>
+  <string name="morphe_shorts_clear_screen_button_label">解除</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">ボタンをアイコンのみで表示</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">ショートのアクションボタンのラベルが非表示になり、高評価数とコメント数が表示されます</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">ショートのアクションボタンのラベルが表示されます</string>
+  <string name="morphe_shorts_download_action_button_title">ダウンロードボタンを表示</string>
+  <string name="morphe_shorts_download_action_button_summary">ショートプレーヤーのメニューボタンの下にダウンロードボタンを表示します</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">フィードで再生</string>
   <string name="morphe_playback_in_feeds_entry_always_on">常に有効</string>
@@ -2043,7 +2053,7 @@ AV1 を用いた動画再生では、カクつきやフレームの欠落が発�
   <string name="morphe_ghost_play_enabled_title">ゴースト モードを有効にする</string>
   <string name="morphe_ghost_play_enabled_summary">視聴履歴やおすすめに影響を与えることなく、選択した動画、ショート、検索、チャンネル、またはセッション全体を視聴できます</string>
   <string name="morphe_ghost_play_mode_active_title">ゴースト モードがアクティブです</string>
-  <string name="morphe_ghost_play_mode_active_summary">オンにすると、フィード、関連動画、または検索から通常通りに開くすべての動画が、3点リーダーメニューを使用せずにゴーストモードで再生され、検索内容は検索履歴に保存されなくなります</string>
+  <string name="morphe_ghost_play_mode_active_summary">有効にすると、フィードや関連動画、検索から通常通り開いたすべての動画が、3 点メニューを使わずにゴーストモードで再生され、検索履歴に保存されなくなります。</string>
   <string name="morphe_ghost_play_persist_mode_title">再起動後もゴーストモードを保持する</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTubeを閉じて再度開いた後でも、ゴーストモードをONのままにします</string>
   <string name="morphe_ghost_play_toolbar_button_title">トップバーにゴーストモードの切り替えボタンを表示</string>
@@ -2058,6 +2068,16 @@ AV1 を用いた動画再生では、カクつきやフレームの欠落が発�
   <string name="morphe_ghost_play_auto_shorts_summary">ゴーストモードでショートを自動的に視聴し、ホームフィードに影響を与えないようにします</string>
   <string name="morphe_ghost_play_auto_search_title">検索結果からのビデオを自動ゴースト化</string>
   <string name="morphe_ghost_play_auto_search_summary">検索結果から開いたビデオを自動的にゴーストモードで視聴します</string>
+  <string name="morphe_ghost_play_external_links_title">他のアプリから開かれた動画</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">通常通りに開く</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">毎回確認する</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">常にゴーストモードで開く</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">ゴーストモードで開く</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">再生履歴やおすすめには影響しません</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">通常通り再生履歴に保存されます</string>
+  <string name="morphe_ghost_play_external_links_remember">選択内容を記憶する</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">保存しました。ゴーストモードの設定から変更できます</string>
+  <string name="morphe_ghost_play_external_links_no_details">動画の詳細を読み込めませんでした</string>
   <string name="morphe_ghost_play_manage_channels_title">チャンネルを自動ゴースト化</string>
   <string name="morphe_ghost_play_manage_channels_summary">常にゴーストモードで再生するチャンネルを検索、追加、確認、管理します</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d 個のチャンネルが設定されています。タップして検索、確認、または削除してください</string>

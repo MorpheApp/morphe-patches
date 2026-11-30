@@ -1230,6 +1230,7 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Orokorra → Tresna-barra →
   <string name="morphe_shorts_player_screen_title">Shorts erreproduktorea</string>
   <string name="morphe_shorts_player_screen_summary">Aukeratu zein osagai agertzen diren Shorts erreproduktorean</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desaktibatu bi-sakatzea gustuko izateko</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Desaktibatu irraspen horizontala</string>
   <string name="morphe_hide_shorts_ai_button_title">Ezkutatu AI botoia</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ezkutatu \'Automatikoki doblatua\' etiketa</string>
   <string name="morphe_hide_shorts_effect_button_title">Ezkutatu Efektu botoia</string>
@@ -1436,6 +1437,15 @@ Automobilen diseinua
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts automatikoen erreprodukzioa desaktibatuta</string>
   <string name="morphe_skip_live_shorts_title">Saltatu Shorts zuzenekoak</string>
   <string name="morphe_skip_live_shorts_summary">Shorts feed-ean agertzen diren zuzeneko emisioak saltatzen ditu</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Erakutsi pantaila garbitzeko botoia</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shortsatzailearen menu-botoiaren underneath botoi bat erakutsi, Short-aren gainean dagoen guztia ezagutzeko, menuetako Pantaila garbitu botoiaren moduan</string>
+  <string name="morphe_shorts_clear_screen_button_label">Garbitu</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ezkutatu ekintza-botoien etiketak</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts ekintza-botoien etiketak ezkututa daude, gustukoen eta komentarioen kopuruak erakutsiko dira</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts ekintza-botoien etiketak erakutsiko dira</string>
+  <string name="morphe_shorts_download_action_button_title">Erakutsi deskarga-botoia</string>
+  <string name="morphe_shorts_download_action_button_summary">Deskarga botoi bat erakusten du Shorts erreproduzigailuaren menu botoiaren azpian</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Erreprodukzioa feed-etan</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Beti aktibatuta</string>
@@ -2057,6 +2067,16 @@ Grabaketa automatikoa aukerakoa da. Inkognito moduan edo kontua aldatzean geldit
   <string name="morphe_ghost_play_auto_shorts_summary">Shorts automatikoki Ghost moduan ikusten ditu, zure home feed-ean eragin ez duten</string>
   <string name="morphe_ghost_play_auto_search_title">Bilaketako bideoak Ghost moduan automatikoki</string>
   <string name="morphe_ghost_play_auto_search_summary">Bilaketa emaitzetatik irekitako bideoak automatikoki Ghost moduan ikusten ditu</string>
+  <string name="morphe_ghost_play_external_links_title">Beste aplikazioetatik irekitako bideoak</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Ireki normalan</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Galdetu beti</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Beti ireki Ghost moduan</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ireki Ghost moduan</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Ez du eragin ikusiHiztegian edo gomendapenetan</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Zure ikusi-historiari gorde zaio ohiko moduan</string>
+  <string name="morphe_ghost_play_external_links_remember">Gogoratu nire aukera</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Gorde da. Ghost moduko konfigurazioetan alda duka zoaz</string>
+  <string name="morphe_ghost_play_external_links_no_details">Bideoaren xehetasunak ezin dira kargatu</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalak Ghost moduan automatikoki</string>
   <string name="morphe_ghost_play_manage_channels_summary">Ghost moduan beti erreproduzitzen diren kanalak bilatu, gehitu, ikasi eta kudeatu</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanal konfiguratuta — sakatu bilatzeko, ikasteko edo ezabatzeko</string>

@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">Οθόνη αναπαραγωγής Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στον προβολέα Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Απενεργοποιήστε το διπλό άγγιγμα για like</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Απενεργοποίηση οριζόντιας σύρσης</string>
   <string name="morphe_hide_shorts_ai_button_title">Απόκρυψη κουμπιού AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Απόκρυψη ετικέτας \'Αυτόματη μεταγλώττιση\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Κουμπί «Εφέ»</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Η αυτόματη αναπαραγωγή Shorts απενεργοποιήθηκε</string>
   <string name="morphe_skip_live_shorts_title">Παράλειψη ζωντανών Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Παραλείπει τις ζωντανές μεταδόσεις που εμφανίζονται στην ενότητα Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Εμφάνιση κουμπιού «Καθαρισμός οθόνης»</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Εμφανίζει ένα κουμπί κάτω από το κουμπί μενού του προγράμματος αναπαραγωγής Shorts που κρύβει τα πάντα πάνω από το Short, όπως ακριβώς η λειτουργία «Καθαρισμός οθόνης» στο μενού</string>
+  <string name="morphe_shorts_clear_screen_button_label">Καθαρισμός</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Απόκρυψη ονομάτων κουμπιών ενεργειών</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Τα ονόματα των κουμπιών ενεργειών των Shorts είναι κρυμμένα, ενώ εμφανίζονται οι liczμητές like και σχολίων</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Τα ονόματα των κουμπιών ενεργειών των Shorts εμφανίζονται</string>
+  <string name="morphe_shorts_download_action_button_title">Εμφάνιση κουμπιού λήψης</string>
+  <string name="morphe_shorts_download_action_button_summary">Εμφανίζει ένα κουμπί λήψης κάτω από το κουμπί μενού του προγράμματος αναπαραγωγής Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Αναπαραγωγή στις ροές</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Πάντα ενεργό</string>
@@ -2057,6 +2067,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">Παρακολουθεί αυτόματα τα Shorts σε λειτουργία Ghost ώστε να μην επηρεάζουν το feed της αρχικής σελίδας σας</string>
   <string name="morphe_ghost_play_auto_search_title">Αυτόματο Ghost για βίντεο από την Αναζήτηση</string>
   <string name="morphe_ghost_play_auto_search_summary">Παρακολουθεί αυτόματα σε λειτουργία Ghost τα βίντεο που ανοίγουν από τα αποτελέσματα αναζήτησης</string>
+  <string name="morphe_ghost_play_external_links_title">Βίντεο που ανοίγουν από άλλες εφαρμογές</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Άνοιγμα κανονικά</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Ερώτηση κάθε φορά</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Πάντα άνοιγμα σε λειτουργία Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Άνοιγμα σε λειτουργία Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Δεν επηρεάζει το ιστορικό προβολής ή τις προτάσεις</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Αποθηκεύεται στο ιστορικό προβολής σας όπως συνήθως</string>
+  <string name="morphe_ghost_play_external_links_remember">Θυμήσου την επιλογή μου</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Αποθηκεύτηκε. Μπορείτε να το αλλάξετε στις ρυθμίσεις της λειτουργίας Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Δεν ήταν δυνατή η φόρτωση των λεπτομερειών του βίντεο</string>
   <string name="morphe_ghost_play_manage_channels_title">Αυτόματο Ghost για κανάλια</string>
   <string name="morphe_ghost_play_manage_channels_summary">Αναζητήστε, προσθέστε, ελέγξτε και διαχειριστείτε κανάλια που αναπαράγονται πάντα σε λειτουργία Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d κανάλια ρυθμισμένα — πατήστε για αναζήτηση, έλεγχο ή αφαίρεση</string>

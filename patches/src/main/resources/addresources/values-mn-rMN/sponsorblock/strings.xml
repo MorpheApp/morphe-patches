@@ -147,6 +147,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_no_segments">Санал өгөх хэсэг байхгүй байна</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s-аас %2$s хүртэл</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">Оноо: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">Түгжигдсэн</string>
   <string name="morphe_sb_new_segment_choose_category">Хэсгийн ангиллыг сонгоно уу</string>
   <string name="morphe_sb_new_segment_disabled_category">Тохиргоонд ангилал идэвхгүй байна. Илгээхийн тулд ангиллыг идэвхжүүлнэ үү</string>
   <string name="morphe_sb_new_segment_title">SponsorBlock-ийн шинэ хэсэг</string>

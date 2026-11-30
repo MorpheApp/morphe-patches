@@ -1230,6 +1230,7 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta Yleiset �
   <string name="morphe_shorts_player_screen_title">Shorts-soitin</string>
   <string name="morphe_shorts_player_screen_summary">Valitse Shorts-soittimen näkyvät osat</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Poista kaksoisnapautus tykkäämiseksi käytöstä</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Poista vaakasuuntainen pyyhkäisy käytöstä</string>
   <string name="morphe_hide_shorts_ai_button_title">Piilota AI-painike</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Piilota \"Automaattisesti jälkiäänitetty\" -merkintä</string>
   <string name="morphe_hide_shorts_effect_button_title">Piilota Tehoste-painike</string>
@@ -1436,6 +1437,15 @@ Auton asettelu
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shortsien automaattinen toisto otettu pois käytöstä</string>
   <string name="morphe_skip_live_shorts_title">Ohita live-Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Ohittaa Shorts-syötteessä näkyvät lähetykset</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Näytä Tyhjennä näyttö -painike</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Näyttää Shorts-soittimen valikkopainikkeen alapuolella painikkeen, joka piilottaa kaiken Shortsin päältä, samalla tavalla kuin valikon Tyhjennä näyttö -toiminto</string>
+  <string name="morphe_shorts_clear_screen_button_label">Tyhjennä</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Piilota toimintopainikkeiden tunnisteet</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts-toimintopainikkeiden tunnisteet on piilotettu, tykkäysten ja kommenttien määrät näytetään</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts-toimintopainikkeiden tunnisteet näytetään</string>
+  <string name="morphe_shorts_download_action_button_title">Näytä latauspainike</string>
+  <string name="morphe_shorts_download_action_button_summary">Näyttää latauspainikkeen Shorts-soittimen valikkopainikkeen alapuolella</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Toisto syötteissä</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Aina päällä</string>
@@ -2057,6 +2067,16 @@ Automaattinen tallennus on valinnaista. Se pysähtyy Incognito-tilassa tai tilin
   <string name="morphe_ghost_play_auto_shorts_summary">Katsoo Shorts-videoita automaattisesti Ghost-tilassa, jotta ne eivät vaikuta kotisyötteeseesi</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost-videot hausta</string>
   <string name="morphe_ghost_play_auto_search_summary">Katsoo haun tuloksista avattuja videoita automaattisesti Ghost-tilassa</string>
+  <string name="morphe_ghost_play_external_links_title">Muista sovelluksista avatut videot</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Avaa normaalisti</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Kysy joka kerta</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Avaa aina Ghost-tilassa</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Avaa Ghost-tilassa</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Ei vaikuta katseluhistoriaan tai suosituksiin</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Tallennetaan katseluhistoriaasi kuten tavallisestikin</string>
+  <string name="morphe_ghost_play_external_links_remember">Muista valintani</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Tallennettu. Voit muuttaa tämän Ghost-tilan asetuksista</string>
+  <string name="morphe_ghost_play_external_links_no_details">Videon tietoja ei voitu ladata</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost-kanavat</string>
   <string name="morphe_ghost_play_manage_channels_summary">Etsi, lisää, tarkastele ja hallinnoi kanavia, jotka toistetaan aina Ghost-tilassa</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d konfiguroitua kanavaa – napauta hakeaksesi, tarkastellaksesi tai poistaaksesi</string>

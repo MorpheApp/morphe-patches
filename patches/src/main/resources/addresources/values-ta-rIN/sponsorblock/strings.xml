@@ -26,6 +26,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_sponsorblock_connection_failure_status">SponsorBlock தற்காலிகமாக கிடைக்கவில்லை (நிலை %s)</string>
   <string name="morphe_sb_vote_failed_unknown_error">பகுதிக்கு வாக்களிக்க முடியவில்லை (நிலை: %1$s %2$s)</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">மதிப்பெண்: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">பூட்டப்பட்டது</string>
   <string name="morphe_sb_new_segment_disabled_category">அமைப்புகளில் வகை முடக்கப்பட்ட உள்ளது. சமர்ப்பிக்க வகையை இயக்கவும்</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
 </resources>

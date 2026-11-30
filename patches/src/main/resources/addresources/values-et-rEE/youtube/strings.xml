@@ -587,7 +587,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_restore_old_cast_behavior_title">Taasta Casti vana käitumine</string>
   <string name="morphe_restore_old_cast_behavior_summary">Casti sessioon jääb aktiivseks ka siis, kui valitakse teine video või suletakse pleier, et videod mängiksid TV-s edasi</string>
   <string name="morphe_cast_ad_free_cast_menu_title">Kuva voimisseadmed ilma reklaamideta voimismenuus</string>
-  <string name="morphe_cast_ad_free_cast_menu_summary">Loetleb selle võrgus olevaid voimisseadmeid voimismenuus teise korralt kui \"(ilma reklaamideta)\". Ühe valimine esitab video ilma reklaamideta läbi selle telefoni</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Loetleb selle võrgus olevaid voimisseadmeid voimismenuus teise korral kui \"(ilma reklaamideta)\". Ühe valimine esitab video ilma reklaamideta läbi selle telefoni</string>
   <string name="morphe_cast_ad_free_codecs_title">Video koodekid</string>
   <string name="morphe_cast_ad_free_codecs_summary">Uuemad koodekid pakuvad paremat kvaliteeti ja kõrgemaid lahutusi, kuid vanemad voimisseadmed ei prugu neid toetada</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (kõik seadmed, kuni 1080p)</string>
@@ -595,12 +595,12 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 ja AV1</string>
   <string name="morphe_cast_ad_free_quality_title">Videokvaliteet</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast-seadmele saadetakse kõrgeim kvaliteet. Kui võrk on aeglane, esitatakse madalamad kvaliteed</string>
-  <string name="morphe_cast_ad_free_preparing">Valmistatakse videot jaoks %s</string>
+  <string name="morphe_cast_ad_free_preparing">Valmistatakse videot %s jaoks</string>
   <string name="morphe_cast_ad_free_casting">Castitakse seadmele %s</string>
   <string name="morphe_cast_ad_free_play">Esita</string>
   <string name="morphe_cast_ad_free_pause">Peata</string>
   <string name="morphe_cast_ad_free_stop">Lõpeta castimine</string>
-  <string name="morphe_cast_ad_free_no_streams">Seda videot ei saa castida ilma reklaamita. Otseüsteadmed ei ole toetatud</string>
+  <string name="morphe_cast_ad_free_no_streams">Seda videot ei saa castida ilma reklaamita. Otseüsted ei ole toetatud</string>
   <string name="morphe_cast_ad_free_failed">Ei õnnistunud castida seadmele %s</string>
   <string name="morphe_cast_ad_free_notification_channel">Castimine ilma reklaamideta</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
@@ -1230,6 +1230,7 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Üldine → Tööriistar
   <string name="morphe_shorts_player_screen_title">Shorts pleier</string>
   <string name="morphe_shorts_player_screen_summary">Valige, millised komponendid Shortsi pleieris kuvatakse</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Keela kahekordselt puudutades meeldimise märgistamine</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Keela horisontaalne pühimine</string>
   <string name="morphe_hide_shorts_ai_button_title">Peida AI nupp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Peida märget \"Automaatselt dubleeritud\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Peida efekti nupp</string>
@@ -1436,6 +1437,15 @@ Auto paigutus
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts\'i automaatne esitus on välja lülitatud</string>
   <string name="morphe_skip_live_shorts_title">Jäta Shorts\'i vahele</string>
   <string name="morphe_skip_live_shorts_summary">Jätab mööda otseülekanned, mis ilmunevad Shorts\'i voos</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Näita ekraani puhastamise nuppu</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Näitab Shorts pleieri menüünupu all nuppu, mis peidab kõik Shorts videole superimposed elemendid, samamoodi nagu menüüpunkt \"Puhasta ekraan\"</string>
+  <string name="morphe_shorts_clear_screen_button_label">Tühjenda</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Peida tegevusnuppude sildid</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts tegevusnuppude sildid on peidetud, kuvatakse meeldiste ja kommentaaride arv</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts tegevusnuppude sildid on nähtavad</string>
+  <string name="morphe_shorts_download_action_button_title">Kuva allalaadimisnupp</string>
+  <string name="morphe_shorts_download_action_button_summary">Kuvab allalaadimisnupukese Shorts-pleieri menüünupu all</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Taastoomine feedides</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alati sisse</string>
@@ -1458,12 +1468,12 @@ Auto paigutus
   <string name="morphe_feed_card_layout_entry_1">Klassikaline</string>
   <string name="morphe_feed_card_layout_entry_2">Kaardid</string>
   <string name="morphe_feed_card_layout_entry_3">Kaardid meeldimis-, kommentaar- ja salvestamisnupudega</string>
-  <string name="morphe_feed_card_layout_entry_4">Kaardid avatariga särakortsiga</string>
-  <string name="morphe_feed_card_layout_entry_5">Kaardid meeldiva, kommentaari ja salvestamise nupudega ning avatariga särakortsiga</string>
+  <string name="morphe_feed_card_layout_entry_4">Kaardid avatariga säraga</string>
+  <string name="morphe_feed_card_layout_entry_5">Kaardid meeldiva nupuga, kommentaari ja salvestamise nupudega ning avatari säraga</string>
   <string name="morphe_feed_card_layout_comments">Kommentaarid</string>
   <!-- layout.miniplayer.miniplayerPatch -->
   <string name="morphe_miniplayer_restore_session_title">Jätka vaatamist käivitamisel</string>
-  <string name="morphe_miniplayer_restore_session_summary">Salvestab selle seadme esituse ja järjekorra ning avab selle paused\'is, kui YouTube käivitatakse</string>
+  <string name="morphe_miniplayer_restore_session_summary">Salvestab selle seadme esituse ja järjekorra ning avab selle pausitud, kui YouTube käivitatakse</string>
   <string name="morphe_miniplayer_disable_resuming_title">Keela minipleieri jätkamine</string>
   <string name="morphe_miniplayer_disable_resuming_summary">Lülitab välja \'Jätka vaatamist\' minipleier, mis on YouTube Premium funktsioon ja ilmub rakenduse käivitamisel</string>
   <string name="morphe_miniplayer_screen_summary">Kohandage minimeeritud videopleieri välimust ja käitumist</string>
@@ -2057,6 +2067,16 @@ Automaatne salvestamine on valikuline. See peatub inkognito režiimis või konto
   <string name="morphe_ghost_play_auto_shorts_summary">Vaatab Shorts-videoid automaatselt Ghost-režiimis, et need ei mõjutaks teie avale voogu</string>
   <string name="morphe_ghost_play_auto_search_title">Otsingutulemuste videode automaatne Ghost-režiim</string>
   <string name="morphe_ghost_play_auto_search_summary">Vaatab otsingutulemustes avatud videoid automaatselt Ghost-režiimis</string>
+  <string name="morphe_ghost_play_external_links_title">Teistest rakendustest avatud videod</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Ava tavaliselt</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Küsi iga kord</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Ava alati Ghost-režiimis</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ava Ghost-režiimis</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Ei mõjuta vaatamisajalugu ega soovitusi</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Salvestatud vaatamishississe nagu tavaliselt</string>
+  <string name="morphe_ghost_play_external_links_remember">Male minu valik</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Salvestatud. Seda saad muuta Ghost-režiimi seadetest</string>
+  <string name="morphe_ghost_play_external_links_no_details">Video üksikasju ei õnnistunud laadida</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalite automaatne Ghost-režiim</string>
   <string name="morphe_ghost_play_manage_channels_summary">Otsige, lisage, kontrollige ja hallake kanaleid, mis mängivad alati Ghost-režiimis</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanalit konfigureeritud — puuduta, et otsida, kontrollida või eemaldada</string>

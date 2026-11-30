@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">پخش‌کنندهٔ Shorts</string>
   <string name="morphe_shorts_player_screen_summary">انتخاب کنید کدام مؤلفه‌ها در پخش‌کنندهٔ Shorts نمایش داده شوند</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">غیرفعال‌کردن دو ضربه برای پسندیدن</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">غیرفعال‌کردن کشیدن افقی</string>
   <string name="morphe_hide_shorts_ai_button_title">پنهان‌کردن دکمهٔ هوش مصنوعی</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">پنهان‌کردن برچسب «دوبلهٔ خودکار»</string>
   <string name="morphe_hide_shorts_effect_button_title">پنهان‌کردن دکمهٔ افکت</string>
@@ -1435,6 +1436,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">پخش خودکار Shorts غیرفعال شد</string>
   <string name="morphe_skip_live_shorts_title">رد کردن Shorts زنده</string>
   <string name="morphe_skip_live_shorts_summary">پخش زنده‌هایی را که در فید Shorts ظاهر می‌شوند رد می‌کند</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">نمایش دکمهٔ پاک‌سازی صفحه</string>
+  <string name="morphe_shorts_clear_screen_button_summary">دکمه‌ای را در زیر دکمهٔ منوی پخش‌کننده Shorts نمایش می‌دهد که تمام موارد روی Short را پنهان می‌کند، مشابه گزینه «پاک‌سازی صفحه» در منو</string>
+  <string name="morphe_shorts_clear_screen_button_label">پاک‌کردن</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">پنهان‌کردن برچسب‌های دکمه‌های عملیاتی</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">برچسب‌های دکمه‌های عملیاتی Shorts پنهان شده‌اند و تعداد لایک‌ها و نظرات نمایش داده می‌شود</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">برچسب‌های دکمه‌های عملیاتی Shorts نمایش داده می‌شوند</string>
+  <string name="morphe_shorts_download_action_button_title">نمایش دکمهٔ دانلود</string>
+  <string name="morphe_shorts_download_action_button_summary">یک دکمهٔ دانلود را در زیر دکمهٔ منوی پخش‌کننده Shorts نمایش می‌دهد</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">پخش در خوراک‌ها</string>
   <string name="morphe_playback_in_feeds_entry_always_on">همیشه روشن</string>
@@ -2056,6 +2066,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">Shorts را به‌طور خودکار در حالت Ghost تماشا می‌کند تا بر فید خانه شما تأثیر نگذارند</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost خودکار ویدیوهای جست‌وجو</string>
   <string name="morphe_ghost_play_auto_search_summary">ویدیوهایی که از نتایج جست‌وجو باز می‌شوند را به‌طور خودکار در حالت Ghost تماشا می‌کند</string>
+  <string name="morphe_ghost_play_external_links_title">ویدیوهای باز شده از سایر برنامه‌ها</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">باز کردن به صورت عادی</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">هربار پرسیده شود</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">همیشه در حالت Ghost باز شود</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">باز کردن در حالت Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">تأثیری بر تاریخچه تماشا یا پیشنهادات ندارد</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">مانند همیشه در تاریخچه تماشای شما ذخیره می‌شود</string>
+  <string name="morphe_ghost_play_external_links_remember">انتخاب من را به خاطر بسپار</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">ذخیره شد. می‌توانید این مورد را در تنظیمات حالت Ghost تغییر دهید</string>
+  <string name="morphe_ghost_play_external_links_no_details">جزئیات ویدیو بارگذاری نشد</string>
   <string name="morphe_ghost_play_manage_channels_title">Ghost خودکار کانال‌ها</string>
   <string name="morphe_ghost_play_manage_channels_summary">جست‌وجو، افزودن، بررسی و مدیریت کانال‌هایی که همیشه در حالت Ghost پخش می‌شوند</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d کانال پیکربندی شده است — برای جست‌وجو، بررسی یا حذف ضربه کنید</string>

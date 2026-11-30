@@ -1230,6 +1230,7 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_shorts_player_screen_title">Shorts প্লেয়াৰ</string>
   <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়াৰত কোনবোৰ উপাদান দেখা যাব সেইটো বাছনি কৰক</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">লাইক কৰিবলৈ ডবল-ট্যাপ নিষ্ক্ৰিয় কৰক</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">অনুভূমিক সোয়াইপিং নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_hide_shorts_ai_button_title">AI বুটামটো লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'অটো-ডাবড\' লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_effect_button_title">ইফেক্ট বুটামটো লুকুৱাওক</string>
@@ -1436,6 +1437,15 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts Autoplay অফ কৰা হৈছে</string>
   <string name="morphe_skip_live_shorts_title">লাইভ Shorts স্কিপ কৰক</string>
   <string name="morphe_skip_live_shorts_summary">Shorts ফিডত দেখা দিয়া লাইভ ষ্ট্ৰিমসমূহ স্কিপ কৰে</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">স্ক্ৰীন পৰিষ্কাৰ কৰা বুটামটো দেখুৱাওক</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts প্লেয়াৰৰ মেনু বুটামটোৰ তলত এটা বুটাম দেখুৱায় যিয়ে Short-ৰ ওপৰত থকা সকলোবোৰ লুকুৱাই দিয়ে, মেনুৰ Clear screen ৰ দৰেই</string>
+  <string name="morphe_shorts_clear_screen_button_label">পৰিষ্কাৰ কৰক</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">একশ্যন বুটামৰ লেবেলবোৰ লুকুৱাওক</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts একশ্যন বুটামৰ লেবেলবোৰ লুকুৱাই ৰখা হৈছে, লাইক আৰু কমেণ্টৰ সংখ্যা দেখুওৱা হৈছে</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts একশ্যন বুটামৰ লেবেলবোৰ দেখুওৱা হৈছে</string>
+  <string name="morphe_shorts_download_action_button_title">ডাউনলোড বুটামটো দেখুৱাওক</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts প্লেয়াৰৰ মেনু বুটামটোৰ তলত এটা ডাউনলোড বুটাম দেখুৱায়</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">ফীডত প্লেবেকে</string>
   <string name="morphe_playback_in_feeds_entry_always_on">সদায় অন</string>
@@ -2057,6 +2067,16 @@ AV1 ৰ সৈতে ভিডিঅ' প্লেবেকত বাধা আ�
   <string name="morphe_ghost_play_auto_shorts_summary">স্বয়ংক্ৰিয়ভাৱে Ghost মোডত Shorts চাই থাকে যাতে সেইবোৰে আপোনাৰ হোম ফিডত প্ৰভাৱ নেপেলায়</string>
   <string name="morphe_ghost_play_auto_search_title">চাৰ্চৰ পৰা ভিডিঅ\'সমূহ Auto-ghost কৰক</string>
   <string name="morphe_ghost_play_auto_search_summary">Ghost mode-ত সন্ধানৰ ফলাফলৰ পৰা খোলা ভিডিঅ’সমূহ স্বয়ংক্ৰিয়ভাৱে চলেকৈ দেখে</string>
+  <string name="morphe_ghost_play_external_links_title">অন্যান্য এপৰ পৰা খোলা ভিডিঅ\'সমূহ</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">স্বাভাৱিকভাৱে খোলক</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">প্ৰতিবাৰো সোধক</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">সদায় Ghost মোডত খোলক</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ghost মোডত খোলক</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">ই পটি পৰীক্ষিত ইতিহাস বা পৰামৰ্শৰ ওপৰত প্ৰভাৱ নেপেলায়</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">সদায়ে দৰেই আপোনাৰ পটি পৰীক্ষিত ইতিহাসত সংৰক্ষিত হ\'ব</string>
+  <string name="morphe_ghost_play_external_links_remember">মোৰ পছন্দটো মনত ৰাখক</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">সংৰক্ষিত কৰা হৈছে। আপুনি ইয়াক Ghost মোডৰ ছেটিংছত সলনি কৰিব পাৰে</string>
+  <string name="morphe_ghost_play_external_links_no_details">ভিডিঅ’ৰ সবিশেষ তথ্য লোড কৰিব পৰা নগ’ল</string>
   <string name="morphe_ghost_play_manage_channels_title">অটো-ঘোষ্ট চেনেলসমূহ</string>
   <string name="morphe_ghost_play_manage_channels_summary">যিবোৰ চেনেল সদায় Ghost mode-ত চলে, সেইবোৰ সন্ধান কৰক, যোগ কৰক, পৰীক্ষা কৰক আৰু ব্যৱস্থাপনা কৰক</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d টা চেনেল কনফিগাৰ কৰা হৈছে — সন্ধান কৰিবলৈ, পৰীক্ষা কৰিবলৈ বা আঁতৰাবলৈ ট্যাপ কৰক</string>
