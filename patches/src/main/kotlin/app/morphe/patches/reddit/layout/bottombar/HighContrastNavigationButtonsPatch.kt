@@ -13,6 +13,8 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.reddit.misc.settings.settingsPatch
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -24,23 +26,26 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val highContrastNavigationButtonsPatch = patch(
     name = "High-contrast navigation buttons",
-    description = "Adds an option to show the unselected buttons of the navigation bar in black or white instead of grey."
+    description = "Adds an option to show the unselected buttons of the navigation bar and the top tabs in black or white instead of grey."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch)
+    dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
         /**
          * Replaces the color moved by the move-result-wide instruction at [moveResultIndex].
          */
-        fun MutableMethod.hookUnselectedColor(moveResultIndex: Int) {
+        fun MutableMethod.hookUnselectedColor(
+            moveResultIndex: Int,
+            extensionMethod: String = "getUnselectedButtonColor"
+        ) {
             val register = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
 
             addInstructions(
                 moveResultIndex + 1,
                 """
-                    invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->getUnselectedButtonColor(J)J
+                    invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->$extensionMethod(J)J
                     move-result-wide v$register
                 """
             )
@@ -64,6 +69,13 @@ val highContrastNavigationButtonsPatch = patch(
                         hookUnselectedColor(index + 1)
                     }
                 }
+            }
+        }
+
+        // Top tabs were only verified from 2026.40.0.
+        if (is_2026_40_0_or_greater) {
+            TopTabContentColorFingerprint.let {
+                it.method.hookUnselectedColor(it.instructionMatches[5].index, "getUnselectedTabColor")
             }
         }
 

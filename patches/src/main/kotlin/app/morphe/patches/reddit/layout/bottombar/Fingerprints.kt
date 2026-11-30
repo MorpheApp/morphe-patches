@@ -68,3 +68,40 @@ internal class BottomNavButtonLabelFingerprint(labelClass: String) : Fingerprint
     parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
     filters = listOf(*buttonColorFilters)
 )
+
+/**
+ * Design-system tab used by every top tab row. Chooses the disabled, selected and then
+ * the unselected content color.
+ */
+internal object TopTabContentColorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(
+        "Landroidx/compose/runtime/internal/a;",
+        "Lkotlin/jvm/functions/Function0;",
+        "L",
+        "Z",
+        "Z",
+        "Lcom/reddit/ui/compose/ds/TabSize;",
+        "Lkotlin/jvm/functions/Function2;",
+        "Lkotlin/jvm/functions/Function2;",
+        "L",
+        "Ljava/lang/String;",
+        "L",
+        "L",
+        "I",
+        "I"
+    ),
+    filters = listOf(
+        // Disabled color.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J"),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        // Selected color.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J", location = MatchAfterWithin(6)),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        // Unselected color.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J", location = MatchAfterWithin(6)),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        methodCall(definingClass = "Lcom/reddit/ui/compose/ds/TabSize;", returnType = "F")
+    )
+)
