@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.5.0-dev.6](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;278 patches total
+> **[v2.5.0-dev.7](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;278 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;63 patches</summary>
 <br>
@@ -319,7 +319,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide sidebar components](#hide-sidebar-components) | Adds options to hide the sidebar components. |  |
 | [Hide suspension banner](#hide-suspension-banner) | Adds an option to hide the banner shown while your account is suspended or banned. |  |
 | [High quality avatars](#high-quality-avatars) | Adds an option to show user avatars in full resolution instead of the low resolution version. |  |
-| [High-contrast navigation buttons](#high-contrast-navigation-buttons) | Adds an option to show the unselected buttons of the navigation bar in black or white instead of grey. |  |
+| [High-contrast navigation buttons](#high-contrast-navigation-buttons) | Adds an option to show the unselected buttons of the navigation bar and the top tabs in black or white instead of grey. |  |
 | [Home feed tabs](#home-feed-tabs) | Adds options to show the For You, Following and Popular tabs on the home feed, and to switch them by swiping or only by tapping. This patch works with Reddit 2026.43.0 and newer. |  |
 | [Immersive mode](#immersive-mode) | Adds an option to hide the system status bar throughout Reddit. |  |
 | [Keep feed position](#keep-feed-position) | Adds an option to keep the feed at the same position after closing a post, image or video, instead of moving the opened post to the top of the screen. |  |
@@ -336,7 +336,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Remember collapsed comments](#remember-collapsed-comments) | Adds an option to keep comments you collapsed collapsed when reopening a post. |  |
 | [Remove subreddit dialog](#remove-subreddit-dialog) | Adds options to remove the NSFW community warning and notifications suggestion dialogs by dismissing them automatically. |  |
 | [Repost button downloads](#repost-button-downloads) | Adds an option to turn the Repost button below posts into a Download button. This patch works with Reddit 2026.44.0 and newer. |  |
-| [Sanitize sharing links](#sanitize-sharing-links) | Adds an option to sanitize sharing links by removing tracking query parameters. |  |
+| [Sanitize sharing links](#sanitize-sharing-links) | Adds options to remove tracking query parameters from shared links and to share them with an embed-friendly domain. |  |
 | [Search hidden profiles](#search-hidden-profiles) | Adds an option to make the profile search find the posts of profiles that hide their posts or comments. |  |
 | [See-through status bar](#see-through-status-bar) | Adds an option to let the home feed scroll up under the status bar and fade into it. This patch works with Reddit 2026.43.0 and newer. |  |
 | [Settings in sidebar](#settings-in-sidebar) | Adds an option to show the Morphe settings at the top of the sidebar. |  |

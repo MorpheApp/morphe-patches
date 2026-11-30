@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.5.0-dev.6",
+  "version": "2.5.0-dev.7",
   "patches": [
     {
       "name": "A-B loop",
@@ -11512,7 +11512,7 @@
     },
     {
       "name": "High-contrast navigation buttons",
-      "description": "Adds an option to show the unselected buttons of the navigation bar in black or white instead of grey.",
+      "description": "Adds an option to show the unselected buttons of the navigation bar and the top tabs in black or white instead of grey.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17119,7 +17119,7 @@
     },
     {
       "name": "Sanitize sharing links",
-      "description": "Adds an option to sanitize sharing links by removing tracking query parameters.",
+      "description": "Adds options to remove tracking query parameters from shared links and to share them with an embed-friendly domain.",
       "default": true,
       "category": null,
       "compatiblePackages": [

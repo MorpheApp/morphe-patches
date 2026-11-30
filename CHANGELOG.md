@@ -1,3 +1,16 @@
+## [2.5.0-dev.7](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.6...v2.5.0-dev.7) (2026-11-30)
+
+### ✨ New Features
+
+* **Reddit - Customize navigation bar:** Add option to show only the selected button's label ([#5597](https://github.com/MorpheApp/morphe-patches/issues/5597)) ([5911bac](https://github.com/MorpheApp/morphe-patches/commit/5911baccee1bbc7808a19993647e19ad8155a13e))
+* **Reddit - High-contrast navigation buttons:** Also apply to the top tabs ([#5599](https://github.com/MorpheApp/morphe-patches/issues/5599)) ([6e5baef](https://github.com/MorpheApp/morphe-patches/commit/6e5baef24de78de28c92a104db171cebe214f34a))
+* **Reddit - Sanitize sharing links:** Add share link domain option ([#5598](https://github.com/MorpheApp/morphe-patches/issues/5598)) ([95efb26](https://github.com/MorpheApp/morphe-patches/commit/95efb26b1c9341acd88762b50c85000594fc039c))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Hide navigation buttons:** App crashes on startup with 2026.40.0 and lower ([89535ba](https://github.com/MorpheApp/morphe-patches/commit/89535bae7b60b169a8ee663b91ed3f1d4ad53a43))
+* **YouTube - Hide layout components:** "Hide floating microphone button" does not work with some server experiments ([63d7e8f](https://github.com/MorpheApp/morphe-patches/commit/63d7e8fed089fc1d73f724f203761ba26e94fc4b))
+
 ## [2.5.0-dev.6](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.5...v2.5.0-dev.6) (2026-11-30)
 
 ### ✨ New Features
