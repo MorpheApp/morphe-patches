@@ -65,6 +65,7 @@ import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -73,7 +74,9 @@ import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreferenc
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
+import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -91,6 +94,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 DisableScreenshotPopupPatch.isPatchIncluded() ||
                 CopyTextPatch.isPatchIncluded() ||
                 CustomFontPatch.isPatchIncluded() ||
+                ThemePatch.isPatchIncluded() ||
                 ForceSystemFontPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -516,6 +520,19 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addAppPreferences(Context context, PreferenceGroup group) {
+        if (ThemePatch.isPatchIncluded()) {
+            group.addPreference(new ThemePresetPreference(context, true));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.THEME_DARK_COLOR
+            ));
+            group.addPreference(new ThemePresetPreference(context, false));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.THEME_LIGHT_COLOR
+            ));
+        }
+
         if (CopyTextPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
