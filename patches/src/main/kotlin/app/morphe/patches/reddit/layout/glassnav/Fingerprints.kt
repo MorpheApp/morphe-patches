@@ -588,3 +588,147 @@ internal object NestedListTrackerFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Measures the buttons of the bottom navigation bar.
+ */
+internal object BottomNavRowMeasureFingerprint : Fingerprint(
+    definingClass = { BottomNavRowHeightFingerprint.originalClassDef.type },
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            definingClass = "Ljava/util/List;",
+            name = "size"
+        ),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        opcode(Opcode.DIV_INT, MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            name = "getLayoutDirection",
+            returnType = "Landroidx/compose/ui/unit/LayoutDirection;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("I", "[I", "[I", "Z"),
+            returnType = "V",
+            location = MatchAfterWithin(10)
+        ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;"),
+        string("width and height must be >= 0"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("I", "I", "I", "I"),
+            returnType = "J",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("J"),
+            returnType = "L",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            definingClass = "Ljava/util/ArrayList;",
+            name = "add",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Layout of a bottom bar button. Its content is a column with the space above the label.
+ */
+internal object BottomNavButtonColumnFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        string("bottom_nav_button"),
+        // columnMeasurePolicy
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "L", "L", "I"),
+            returnType = "L"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        // Space above the label.
+        literal(2f),
+        // Modifier.height
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
+)
+
+/**
+ * Label item of a bottom bar or side rail button.
+ */
+internal object BarLabelConstructorFingerprint : Fingerprint(
+    definingClass = { SideNavRailContentFingerprint.instructionMatches.last().methodReference.definingClass },
+    name = "<init>",
+    parameters = listOf("Ljava/lang/String;", "Z"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/String;"),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z")
+    )
+)
+
+/**
+ * Compose ColumnMeasurePolicy, with its arrangement field.
+ */
+internal object ColumnMeasurePolicyToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("ColumnMeasurePolicy(verticalArrangement="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5))
+    )
+)
+
+private object RowMeasurePolicyToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("RowMeasurePolicy(horizontalArrangement=")
+    )
+)
+
+/**
+ * Compose RowMeasurePolicy(horizontalArrangement, verticalAlignment).
+ */
+internal object RowMeasurePolicyConstructorFingerprint : Fingerprint(
+    classFingerprint = RowMeasurePolicyToStringFingerprint,
+    name = "<init>",
+    parameters = listOf("L", "L")
+)
+
+private object VerticalAlignmentToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("Vertical(bias=", comparison = StringComparisonType.STARTS_WITH)
+    )
+)
+
+/**
+ * Compose BiasAlignment.Vertical(bias).
+ */
+internal object VerticalAlignmentConstructorFingerprint : Fingerprint(
+    classFingerprint = VerticalAlignmentToStringFingerprint,
+    name = "<init>",
+    parameters = listOf("F")
+)
+
+internal object IsLabelBesideIconSupportedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/GlassNavigationBarPatch;",
+    name = "isLabelBesideIconSupported",
+    returnType = "Z",
+    parameters = listOf()
+)
