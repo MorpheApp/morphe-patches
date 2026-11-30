@@ -7,27 +7,22 @@
 
 package app.morphe.extension.reddit.patches;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.Logger;
 
 @SuppressWarnings("unused")
 public final class FinerTextSizePatch {
 
-    private static final List<Float> TEXT_SIZE_STEPS = buildTextSizeSteps();
-
-    private static List<Float> buildTextSizeSteps() {
-        List<Float> steps = new ArrayList<>(16);
-        for (int percent = 85; percent <= 150; percent += 5) {
-            steps.add(percent / 100f);
-        }
-        steps.add(180 / 100f);
-        steps.add(200 / 100f);
-        return Collections.unmodifiableList(steps);
-    }
+    /**
+     * Text scale steps of the Increase text size slider: 85% to 150% in 5% steps, then 180% and 200%.
+     */
+    private static final List<Float> TEXT_SIZE_STEPS = Collections.unmodifiableList(Arrays.asList(
+            0.85f, 0.9f, 0.95f, 1.0f, 1.05f, 1.1f, 1.15f, 1.2f,
+            1.25f, 1.3f, 1.35f, 1.4f, 1.45f, 1.5f, 1.8f, 2.0f
+    ));
 
     /**
      * @return If this patch was included during patching.
@@ -41,13 +36,8 @@ public final class FinerTextSizePatch {
      * Injection point.
      */
     public static List<?> getTextSizeSteps(List<?> original) {
-        try {
-            return isPatchIncluded() && Settings.FINER_TEXT_SIZE.get()
-                    ? TEXT_SIZE_STEPS
-                    : original;
-        } catch (Exception ex) {
-            Logger.printException(() -> "getTextSizeSteps failure", ex);
-            return original;
-        }
+        return Settings.FINER_TEXT_SIZE.get()
+                ? TEXT_SIZE_STEPS
+                : original;
     }
 }
