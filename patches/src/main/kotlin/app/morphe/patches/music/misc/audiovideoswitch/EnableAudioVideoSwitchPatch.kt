@@ -18,6 +18,7 @@ import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.video.information.VideoEndFingerprint
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.music.video.playerresponse.Hook
 import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
@@ -69,7 +70,9 @@ val enableAudioVideoSwitchPatch = patch(
         addSetMetadataWithSessionHook("$playback->metadata(${mediaSession}Landroid/media/MediaMetadata;)V")
         addSetPlaybackStateWithSessionHook("$playback->playback(${mediaSession}Landroid/media/session/PlaybackState;)V")
 
-        // Platform transport commands invalidate a pending seek/state correction.
+        // The in-app scrubber can bypass the platform MediaSession callback.
+        VideoEndFingerprint.method.addInstruction(0, "invoke-static/range {p3 .. p3}, $playback->nativeSeek(Ljava/lang/Object;)V")
+        // Distinguish a newer position from a newer play/pause preference.
         val transportCommands = mapOf(
             "onPlay" to emptyList(), "onPause" to emptyList(), "onSeekTo" to listOf("J"),
             "onSkipToPrevious" to emptyList(), "onSkipToQueueItem" to listOf("J"),
@@ -81,7 +84,8 @@ val enableAudioVideoSwitchPatch = patch(
                 }
         }?.methods?.forEach { command ->
             if (transportCommands[command.name] == command.parameterTypes && command.returnType == "V") {
-                command.getMutableMethod().addInstruction(0, "invoke-static {}, $playback->transportChanged()V")
+                val hook = if (command.name == "onPlay" || command.name == "onPause") "playStateChanged" else "transportChanged"
+                command.getMutableMethod().addInstruction(0, "invoke-static {}, $playback->$hook()V")
             }
         }
 

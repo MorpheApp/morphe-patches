@@ -562,6 +562,74 @@ private data class MusicTypeAccess(
     val fromInt: MethodReference,
 )
 
+/**
+ * Resolve the native playback flag via the named field in OrganicPlaybackContextModel.
+ * The factory copies several response flags into booleans. Trace the constructor slot
+ * and the two writes of that slot so a neighbouring flag cannot be used by accident.
+ */
+private fun offlinePlaybackGetter(model: String): MethodReference? {
+    val diagnostic = Fingerprint(
+        name = "toString",
+        filters = listOf(
+            string("OrganicPlaybackContextModel{contentCpn="),
+            string(", isOfflinePlayback="),
+            opcode(Opcode.INVOKE_VIRTUAL, location = MatchAfterImmediately()),
+            opcode(Opcode.IGET_BOOLEAN, location = MatchAfterImmediately()),
+        ),
+    ).matchAllOrNull()?.singleOrNull() ?: return null
+    val owner = diagnostic.originalClassDef
+    val field = diagnostic.originalMethod.code()[diagnostic.instructionMatches.last().index]
+        .reference<FieldReference>() ?: return null
+    if (field.definingClass != owner.type || field.type != "Z") return null
+    val constructor = owner.methods.singleOrNull { method ->
+        method.name == "<init>" && method.parameterTypes == listOf("Ljava/lang/String;", "Z", "Z", "Z", "Z")
+    } ?: return null
+    val implementation = constructor.implementation ?: return null
+    val receiver = implementation.registerCount - constructor.parameterTypes.size - 1
+    val store = constructor.code().filter { it.opcode == Opcode.IPUT_BOOLEAN && it.reference<FieldReference>() == field }
+        .singleOrNull() as? TwoRegisterInstruction ?: return null
+    val slot = store.registerA - receiver
+    if (store.registerB != receiver || slot !in 2..5) return null
+
+    return Fingerprint(
+        isStatic = true,
+        parameters = listOf("Ljava/lang/String;", model, "Z"),
+        filters = listOf(methodCall(opcode = Opcode.INVOKE_DIRECT_RANGE, definingClass = owner.type, name = "<init>")),
+    ).matchAllOrNull().orEmpty().mapNotNull { match ->
+        val factory = match.originalMethod
+        val code = factory.code()
+        val invoke = match.instructionMatches.single().index
+        val call = code[invoke] as? RegisterRangeInstruction ?: return@mapNotNull null
+        if (call.registerCount != 6 || code[invoke].reference<MethodReference>() != constructor) return@mapNotNull null
+        val register = call.startRegister + slot
+        val response = (factory.implementation?.registerCount ?: return@mapNotNull null) - 2
+        val addresses = IntArray(code.size + 1)
+        for (i in code.indices) addresses[i + 1] = addresses[i] + code[i].codeUnits
+        fun branch(from: Int, to: Int) =
+            (code[from] as? OffsetInstruction)?.codeOffset == addresses[to] - addresses[from]
+        (0..invoke - 7).mapNotNull getter@ { index ->
+            val getter = code[index].reference<MethodReference>() ?: return@getter null
+            val getterCall = code[index] as? FiveRegisterInstruction ?: return@getter null
+            val result = code[index + 1] as? OneRegisterInstruction ?: return@getter null
+            val test = code[index + 2] as? OneRegisterInstruction ?: return@getter null
+            val yes = code[index + 3] as? TwoRegisterInstruction ?: return@getter null
+            val no = code[index + 5] as? TwoRegisterInstruction ?: return@getter null
+            val nullTest = code.getOrNull(index - 1) as? OneRegisterInstruction ?: return@getter null
+            if (code[index].opcode != Opcode.INVOKE_INTERFACE || getter.definingClass != model ||
+                getter.returnType != "Z" || getter.parameterTypes.isNotEmpty() ||
+                getterCall.registerCount != 1 || getterCall.registerC != response ||
+                code[index - 1].opcode != Opcode.IF_EQZ || nullTest.registerA != response || !branch(index - 1, index + 5) ||
+                code[index + 1].opcode != Opcode.MOVE_RESULT || result.registerA != test.registerA ||
+                code[index + 2].opcode != Opcode.IF_EQZ || !branch(index + 2, index + 5) ||
+                code[index + 3].opcode != Opcode.MOVE || yes.registerA != register ||
+                code[index + 4].opcode != Opcode.GOTO || !branch(index + 4, index + 6) ||
+                code[index + 5].opcode != Opcode.MOVE || no.registerA != register || yes.registerB == no.registerB
+            ) return@getter null
+            getter
+        }.singleOrNull()
+    }.distinct().singleOrNull()
+}
+
 private fun installPlaybackTypeHook(extension: String) {
     val videoInformation = videoInformationMethodRef.get()!!
     val model = videoInformation.parameterTypes.single().toString()
@@ -602,14 +670,22 @@ private fun installPlaybackTypeHook(extension: String) {
     }.distinct().filter { it.details.definingClass == it.response.returnType && it.value.definingClass == it.details.type }
     val (response, details, value, fromInt) = matches.singleOrNull()
         ?: error("Missing or ambiguous audio/video music type")
+    val offlineGetter = offlinePlaybackGetter(model)
+    val reportOffline = if (offlineGetter == null) "" else """
+        invoke-interface {p1}, $offlineGetter
+        move-result v2
+        add-int/lit8 v2, v2, 0x1
+    """
     val owner = mutableClassDefBy(videoInformation.definingClass)
     // ART merges the incoming register types at :report. v1 only holds null or Enum.name().
     owner.addBridge(
-        TRACK_INFO, listOf(model, "Ljava/lang/String;"), "V", 5,
+        TRACK_INFO, listOf(model, "Ljava/lang/String;"), "V", 6,
         accessFlags = AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
         body = """
             const/4 v1, 0x0
+            const/4 v2, 0x0
             if-eqz p1, :report
+            $reportOffline
             invoke-interface {p1}, $response
             move-result-object v0
             if-eqz v0, :report
@@ -622,7 +698,7 @@ private fun installPlaybackTypeHook(extension: String) {
             invoke-virtual {v0}, Ljava/lang/Enum;->name()Ljava/lang/String;
             move-result-object v1
             :report
-            invoke-static {p2, v1}, $extension->setCurrentTrack(Ljava/lang/String;Ljava/lang/String;)V
+            invoke-static {p2, v1, v2}, $extension->setCurrentTrack(Ljava/lang/String;Ljava/lang/String;I)V
             return-void
         """,
     )

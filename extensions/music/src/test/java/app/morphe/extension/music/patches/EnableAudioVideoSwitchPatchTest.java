@@ -57,7 +57,7 @@ public class EnableAudioVideoSwitchPatchTest {
     @Test
     public void eligibleTrackKeepsNativeLinkedClickAndDisabledSettingKeepsStock() {
         VideoInformation.setVideoId(AUDIO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 0);
         assertTrue(EnableAudioVideoSwitchPatch.canHandlePillClick());
         assertFalse(EnableAudioVideoSwitchPatch.handlePillClick(null, true, true, true));
         assertTrue(EnableAudioVideoSwitchPatch.handlePillClick(null, true, true, true));
@@ -70,7 +70,7 @@ public class EnableAudioVideoSwitchPatchTest {
     @Test
     public void eligiblePillRemovesStockDimmingAndRestoresNativeAlphaWhenDisabled() {
         VideoInformation.setVideoId(AUDIO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 0);
         TestPill pill = new TestPill();
         EnableAudioVideoSwitchPatch.applyPillAlpha(pill, 0.4f);
         assertEquals(1.0f, pill.alpha, 0.0f);
@@ -83,12 +83,12 @@ public class EnableAudioVideoSwitchPatchTest {
     @Test
     public void modelChangeAndPlayerRecreationDiscardOldMusicEligibility() {
         VideoInformation.setVideoId(VIDEO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE, 0);
         assertTrue(EnableAudioVideoSwitchPatch.canHandlePillClick());
 
         VideoInformation.setVideoId(AUDIO_ID);
         assertFalse(EnableAudioVideoSwitchPatch.canHandlePillClick());
-        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 0);
         assertTrue(EnableAudioVideoSwitchPatch.canHandlePillClick());
 
         EnableAudioVideoSwitchPatch.resetCurrentTrack();
@@ -101,7 +101,7 @@ public class EnableAudioVideoSwitchPatchTest {
         for (String type : new String[] {
                 "MUSIC_VIDEO_TYPE_PODCAST_EPISODE", "MUSIC_VIDEO_TYPE_LIVE_STREAM", null
         }) {
-            EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, type);
+            EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, type, 0);
             assertFalse(EnableAudioVideoSwitchPatch.canHandlePillClick());
             assertFalse(EnableAudioVideoSwitchPatch.handlePillClick(null, false, false, true));
         }
@@ -111,14 +111,14 @@ public class EnableAudioVideoSwitchPatchTest {
     public void tintUsesNativeSelectedAndUnselectedPaletteForMusicOnly() {
         TestPill pill = new TestPill();
         VideoInformation.setVideoId(AUDIO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.OFFICIAL_MUSIC_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.OFFICIAL_MUSIC_TYPE, 0);
         assertTrue(EnableAudioVideoSwitchPatch.renderPillAvailable(pill, false));
 
         VideoInformation.setVideoId(VIDEO_ID);
         assertFalse(EnableAudioVideoSwitchPatch.renderPillAvailable(pill, false));
         assertTrue(EnableAudioVideoSwitchPatch.renderPillAvailable(pill, true));
 
-        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.USER_MUSIC_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.USER_MUSIC_TYPE, 0);
         assertTrue(EnableAudioVideoSwitchPatch.renderPillAvailable(pill, false));
         BooleanSetting.privateSetValue(Settings.ENABLE_AUDIO_VIDEO_SWITCH, false);
         assertFalse(EnableAudioVideoSwitchPatch.renderPillAvailable(pill, false));
@@ -147,10 +147,10 @@ public class EnableAudioVideoSwitchPatchTest {
     @Test
     public void autoSongVersionProtectsNativeManualVideoUntilTrackChanges() {
         VideoInformation.setVideoId(AUDIO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 0);
         assertFalse(EnableAudioVideoSwitchPatch.handlePillClick(null, true, true, true));
         VideoInformation.setVideoId(VIDEO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE, 0);
         assertTrue(AutoSongVersionPatch.protectsManualChoice(VIDEO_ID));
         VideoInformation.setVideoId(AUDIO_ID);
         assertFalse(AutoSongVersionPatch.protectsManualChoice(VIDEO_ID));
@@ -224,7 +224,7 @@ public class EnableAudioVideoSwitchPatchTest {
 
         EnableAudioVideoSwitchPatch.capture(queue);
         VideoInformation.setVideoId(AUDIO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 0);
         try {
             assertTrue(EnableAudioVideoSwitchPatch.handlePillClick(null, true, false, true));
             assertTrue(workerEntered.await(5, TimeUnit.SECONDS));
@@ -234,7 +234,7 @@ public class EnableAudioVideoSwitchPatchTest {
             assertEquals(1, queueChecks.get());
         } finally {
             VideoInformation.setVideoId(VIDEO_ID);
-            EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE);
+            EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE, 0);
             releaseWorker.countDown();
         }
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
@@ -297,7 +297,7 @@ public class EnableAudioVideoSwitchPatchTest {
     @Test
     public void headphonesOnAnExistingVideoRevealThePictureDirectly() {
         VideoInformation.setVideoId(VIDEO_ID);
-        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(VIDEO_ID, EnableAudioVideoSwitchPatch.VIDEO_TYPE, 0);
         AtomicBoolean nativePlayback = new AtomicBoolean();
         var dispatcher = new EnableAudioVideoSwitchPatch.NativeClickAccess() {
             @Override public boolean patch_atvCanSwitchNatively() { return true; }
@@ -424,6 +424,60 @@ public class EnableAudioVideoSwitchPatchTest {
                 BooleanSetting.privateSetValue(Settings.CROSSFADE_ENABLED, false);
             }
         }
+    }
+
+    @Test
+    public void onlyBlocksSavedCopyWhenNativeSourceIsUnknownOrOffline() {
+        VideoInformation.setVideoId(AUDIO_ID);
+        for (boolean crossfade : new boolean[]{false, true}) {
+            BooleanSetting.privateSetValue(Settings.CROSSFADE_ENABLED, crossfade);
+            try {
+                TestQueue original = new TestQueue(Runnable::run);
+                EnableAudioVideoSwitchPatch.capture(original);
+                EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 1);
+                var stream = EnableAudioVideoSwitchPatch.resolveSource(original, AUDIO_ID, original.item,
+                        () -> true, () -> true, () -> { throw new AssertionError("never query downloads for online"); }, 0, 0);
+                assertEquals(null, stream.failure());
+                assertEquals(EnableAudioVideoSwitchPatch.PlaybackSource.ONLINE, stream.playbackSource());
+
+                TestQueue sameIdNewOccurrence = new TestQueue(Runnable::run);
+                EnableAudioVideoSwitchPatch.capture(sameIdNewOccurrence);
+                var unknown = EnableAudioVideoSwitchPatch.resolveSource(sameIdNewOccurrence, AUDIO_ID, sameIdNewOccurrence.item,
+                        () -> true, () -> true, () -> true, 0, 0);
+                assertEquals(EnableAudioVideoSwitchPatch.PlaybackSource.UNKNOWN, unknown.playbackSource());
+                assertEquals(EnableAudioVideoSwitchPatch.SourceFailure.SOURCE_OFFLINE_BLOCKED, unknown.failure());
+
+                EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 2);
+                var offline = EnableAudioVideoSwitchPatch.resolveSource(sameIdNewOccurrence, AUDIO_ID, sameIdNewOccurrence.item,
+                        () -> true, () -> true, () -> false, 0, 0);
+                assertEquals(EnableAudioVideoSwitchPatch.PlaybackSource.OFFLINE, offline.playbackSource());
+                assertEquals(EnableAudioVideoSwitchPatch.SourceFailure.SOURCE_OFFLINE_BLOCKED, offline.failure());
+            } finally {
+                BooleanSetting.privateSetValue(Settings.CROSSFADE_ENABLED, false);
+            }
+        }
+    }
+
+    @Test
+    public void waitsForSelectedCounterpartToBecomeReadyAndCancelsOutsideItsContext() {
+        var wait = AudioVideoSwitchPlayback.LoadDecision.WAIT;
+        var ready = AudioVideoSwitchPlayback.LoadDecision.READY;
+        var cancel = AudioVideoSwitchPlayback.LoadDecision.CANCEL;
+        assertEquals(wait, AudioVideoSwitchPlayback.loadDecision(true, false, false, false));
+        assertEquals(wait, AudioVideoSwitchPlayback.loadDecision(true, false, true, false)); // buffering
+        assertEquals(wait, AudioVideoSwitchPlayback.loadDecision(true, false, false, true)); // stale publication
+        assertEquals(ready, AudioVideoSwitchPlayback.loadDecision(true, false, true, true));
+        assertEquals(cancel, AudioVideoSwitchPlayback.loadDecision(false, false, true, true));
+        assertEquals(cancel, AudioVideoSwitchPlayback.loadDecision(true, true, true, false));
+        assertEquals(cancel, AudioVideoSwitchPlayback.loadDecision(true, true, true, true));
+    }
+
+    @Test
+    public void manualScrubSupersedesRestoreAndAutomaticSeekDoesNot() {
+        assertTrue(AudioVideoSwitchPlayback.isUserSeek("SEEK_SOURCE_SLIDE_ON_SCRUBBER_BAR"));
+        assertTrue(AudioVideoSwitchPlayback.isUserSeek("SEEK_SOURCE_DOUBLE_TAP_TO_SKIP_CHAPTER"));
+        assertFalse(AudioVideoSwitchPlayback.isUserSeek("SEEK_SOURCE_UNKNOWN"));
+        assertFalse(AudioVideoSwitchPlayback.isUserSeek("SEEK_SOURCE_SABR_INGESTION_WALL_TIME_SEEK"));
     }
 
     @Test

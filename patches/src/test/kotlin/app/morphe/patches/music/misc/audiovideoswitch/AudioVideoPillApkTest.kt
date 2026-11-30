@@ -93,8 +93,12 @@ class AudioVideoPillApkTest {
         }
         val invoke = report.instruction as FiveRegisterInstruction
         val expected = "Ljava/lang/String;"
-        assertEquals(listOf(expected, expected), ((report.instruction as ReferenceInstruction).reference as MethodReference).parameterTypes)
+        assertEquals(listOf(expected, expected, "I"), ((report.instruction as ReferenceInstruction).reference as MethodReference).parameterTypes)
         assertEquals(expected, report.getPreInstructionRegisterType(invoke.registerC).type?.type, "video ID")
         assertEquals(expected, report.getPreInstructionRegisterType(invoke.registerD).type?.type, "type name after all branches merge")
+        val nativeOfflineFlag = bridge.implementation!!.instructions.mapNotNull {
+            (it as? ReferenceInstruction)?.reference as? MethodReference
+        }.single { it.definingClass == bridge.parameterTypes.first() && it.returnType == "Z" }
+        assertTrue(nativeOfflineFlag.parameterTypes.isEmpty(), "native active-playback flag, independent of saved copies")
     }
 }

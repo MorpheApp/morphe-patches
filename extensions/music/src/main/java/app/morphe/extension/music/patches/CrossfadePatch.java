@@ -2106,7 +2106,7 @@ public class CrossfadePatch {
                 + " class=" + nba.getClass().getSimpleName());
     }
 
-    private record SmartSwitch(String source, @Nullable String target, long until) {}
+    record SmartSwitch(String source, @Nullable String target, long until) {}
     @Nullable private static volatile SmartSwitch smartSwitch;
     @Nullable private static volatile String smartVideo;
 
@@ -2134,6 +2134,10 @@ public class CrossfadePatch {
 
     static boolean smartSwitchCast() {
         return isAudioRoutedToCast();
+    }
+
+    static long smartSwitchReadyBudgetMs() {
+        return READY_TIMEOUT_MS;
     }
 
     static long smartSwitchWaitBudgetMs() {
@@ -2180,19 +2184,29 @@ public class CrossfadePatch {
     }
 
     static void startSmartSwitch(String source, @Nullable String target) {
-        SmartSwitch attempt = new SmartSwitch(source, target, SystemClock.uptimeMillis() + 8_000);
+        startSmartSwitch(source, target, 8_000);
+    }
+
+    static SmartSwitch startSmartSwitch(String source, @Nullable String target, long waitMs) {
+        SmartSwitch attempt = new SmartSwitch(source, target, SystemClock.uptimeMillis() + waitMs);
         smartSwitch = attempt;
         mainHandler.post(CrossfadePatch::stopAutoAdvanceMonitor);
         mainHandler.postDelayed(() -> {
-            if (smartSwitch == attempt) finishSmartSwitch(attempt.source(), attempt.target(), false);
-        }, 8_000);
+            finishSmartSwitch(attempt, false);
+        }, waitMs);
+        return attempt;
     }
 
     static void finishSmartSwitch(String source, @Nullable String target, boolean videoConfirmed) {
         SmartSwitch attempt = smartSwitch;
         if (attempt == null || !source.equals(attempt.source())
                 || !java.util.Objects.equals(target, attempt.target())) return;
-        if (videoConfirmed) smartVideo = target;
+        finishSmartSwitch(attempt, videoConfirmed);
+    }
+
+    static void finishSmartSwitch(SmartSwitch attempt, boolean videoConfirmed) {
+        if (smartSwitch != attempt) return;
+        if (videoConfirmed) smartVideo = attempt.target();
         smartSwitch = null;
         if (!smartSwitchSuspended()) mainHandler.post(CrossfadePatch::resumeSmartSwitchMonitor);
     }

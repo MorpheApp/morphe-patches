@@ -151,7 +151,8 @@ public final class AutoSongVersionPatch {
     /** One queue edit at a time. Don't hold this during network requests. */
     private static final Object queueEditLock = new Object();
 
-    @Nullable private static volatile String manualTarget;
+    private record ManualTarget(String id, long operation) {}
+    @Nullable private static volatile ManualTarget manualTarget;
     @Nullable private static volatile String chosenVideo;
 
     private static volatile WeakReference<Object> listenedLane = new WeakReference<>(null);
@@ -179,7 +180,8 @@ public final class AutoSongVersionPatch {
     }
 
     static boolean protectsManualChoice(String id) {
-        return id.equals(manualTarget) || id.equals(chosenVideo)
+        ManualTarget pending = manualTarget;
+        return pending != null && id.equals(pending.id()) || id.equals(chosenVideo)
                 || EnableAudioVideoSwitchPatch.protectsManualSource(id)
                 || EnableAudioVideoSwitchPatch.protectsNativeChoice(id);
     }
@@ -189,17 +191,38 @@ public final class AutoSongVersionPatch {
                                   EnableAudioVideoSwitchPatch.ManualPlayback playback) {
         synchronized (queueEditLock) {
             if (!stillCurrent.ok()) return false;
-            manualTarget = target;
+            manualTarget = new ManualTarget(target, playback.operation());
+            boolean scheduled = false;
             try {
-                boolean switched = switchInQueue(context, access, source, target, sourceItem, stillCurrent, playback);
-                if ((playback.toVideo() || playback.version()) && target.equals(VideoInformation.getVideoId())) {
-                    chosenVideo = target;
-                }
-                if (switched) songVersions.remove(source);
-                return switched;
+                scheduled = switchInQueue(context, access, source, target, sourceItem, stillCurrent, playback);
+                return scheduled;
             } finally {
-                manualTarget = null;
+                if (!scheduled) releaseManualTarget(playback.operation());
             }
+        }
+    }
+
+    interface QueueCommit {
+        boolean commit() throws Exception;
+    }
+
+    static boolean finishManualQueue(String source, String target, EnableAudioVideoSwitchPatch.ManualPlayback playback,
+                                     QueueCommit commit) throws Exception {
+        synchronized (queueEditLock) {
+            ManualTarget pending = manualTarget;
+            if (pending == null || pending.operation() != playback.operation()) return false;
+            if ((playback.toVideo() || playback.version()) && target.equals(VideoInformation.getVideoId())) {
+                chosenVideo = target;
+            }
+            boolean switched = commit.commit();
+            if (switched) songVersions.remove(source);
+            return switched;
+        }
+    }
+
+    static void releaseManualTarget(long operation) {
+        synchronized (queueEditLock) {
+            if (manualTarget != null && manualTarget.operation() == operation) manualTarget = null;
         }
     }
 
