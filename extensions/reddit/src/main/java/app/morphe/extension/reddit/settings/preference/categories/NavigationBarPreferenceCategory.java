@@ -31,7 +31,6 @@ import app.morphe.extension.reddit.settings.preference.NavigationBarTabsPreferen
 import app.morphe.extension.reddit.settings.preference.NavigationProfileButtonPreference;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -65,43 +64,12 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             addGlassPreferences(context);
         }
 
-        if (HighContrastNavigationButtonsPatch.isPatchIncluded()
-                || HideNavigationButtonsPatch.isPatchIncluded()) {
-            addSection(context, "morphe_glass_navigation_bar_category_buttons", buttons -> {
-                if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
-                    buttons.addPreference(new BooleanSettingPreference(
-                            context,
-                            Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
-                    ));
-                }
-
-                if (HideNavigationButtonsPatch.isPatchIncluded()) {
-                    buttons.addPreference(new NavigationBarTabsPreference(context));
-                    if (NavigationProfileButtonPatch.isPatchIncluded()) {
-                        buttons.addPreference(new NavigationProfileButtonPreference(context));
-                    }
-                    if (SubredditCreateButtonPatch.isPatchIncluded()) {
-                        buttons.addPreference(new BooleanSettingPreference(
-                                context,
-                                Settings.SUBREDDIT_CREATE_BUTTON
-                        ));
-                    }
-                }
-            });
-        }
-
-        if (DisableBottomBarAutoHidePatch.isPatchIncluded()) {
-            addSection(context, "morphe_navigation_bar_category_behavior", behavior ->
-                    behavior.addPreference(new BooleanSettingPreference(
-                            context,
-                            Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE
-                    )));
-        }
-
+        addSection(context, "morphe_glass_navigation_bar_category_buttons",
+                group -> addButtonsPreferences(context, group));
+        addSection(context, "morphe_navigation_bar_category_behavior",
+                group -> addBehaviorPreferences(context, group));
         addSection(context, "morphe_screen_sidebar_title",
                 group -> addSidebarPreferences(context, group));
-
-        Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
     }
 
     private void addGlassPreferences(Context context) {
@@ -217,6 +185,37 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                         Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH
                 ));
             });
+        }
+    }
+
+    private void addButtonsPreferences(Context context, PreferenceGroup group) {
+        if (HighContrastNavigationButtonsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
+            ));
+        }
+
+        if (HideNavigationButtonsPatch.isPatchIncluded()) {
+            group.addPreference(new NavigationBarTabsPreference(context));
+            if (NavigationProfileButtonPatch.isPatchIncluded()) {
+                group.addPreference(new NavigationProfileButtonPreference(context));
+            }
+            if (SubredditCreateButtonPatch.isPatchIncluded()) {
+                group.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.SUBREDDIT_CREATE_BUTTON
+                ));
+            }
+        }
+    }
+
+    private void addBehaviorPreferences(Context context, PreferenceGroup group) {
+        if (DisableBottomBarAutoHidePatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE
+            ));
         }
     }
 

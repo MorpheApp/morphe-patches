@@ -1,16 +1,20 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5632
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.reddit.settings.preference.categories;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
+import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.EnableDebuggingPatch;
 import app.morphe.extension.reddit.patches.OpenLinksDirectlyPatch;
 import app.morphe.extension.reddit.patches.OpenLinksExternallyPatch;
 import app.morphe.extension.reddit.patches.OpenSystemShareSheetPatch;
@@ -18,41 +22,58 @@ import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch;
 import app.morphe.extension.reddit.patches.SearchHiddenProfilesPatch;
 import app.morphe.extension.reddit.patches.SharePostContentPatch;
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
+import app.morphe.extension.reddit.settings.preference.FeatureFlagsManagerPreference;
+import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.StringSettingPreference;
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.settings.preference.ExportLogToClipboardPreference;
+import app.morphe.extension.shared.settings.preference.ImportExportPreference;
+import app.morphe.extension.shared.settings.preference.SortedListPreference;
+import app.morphe.extension.shared.settings.preference.URLLinkPreference;
 
 @SuppressWarnings("deprecation")
-public class LinksSharingPreferenceCategory extends ConditionalPreferenceCategory {
-    public LinksSharingPreferenceCategory(Context context, PreferenceScreen screen) {
-        super(context, screen, "morphe_links_sharing_screen",
-                "morphe_links_sharing_screen_title", "morphe_links_sharing_screen_summary");
+public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCategory {
+    public MiscellaneousPreferenceCategory(Context context, PreferenceScreen screen) {
+        super(context, screen, "morphe_miscellaneous_screen",
+                "morphe_misc_screen_title", "morphe_misc_screen_summary");
     }
 
     @Override
     public boolean getSettingsStatus() {
-        return OpenLinksDirectlyPatch.isPatchIncluded() ||
-                OpenLinksExternallyPatch.isPatchIncluded() ||
-                OpenSystemShareSheetPatch.isPatchIncluded() ||
-                SanitizeSharingLinksPatch.isPatchIncluded() ||
-                SharePostContentPatch.isPatchIncluded() ||
-                PrivateBrowsingModePatch.isPatchIncluded() ||
-                SearchHiddenProfilesPatch.isPatchIncluded();
+        return true;
     }
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_links_sharing_section_links_title",
-                group -> addLinksPreferences(context, group));
-        addSection(context, "morphe_links_sharing_section_sharing_title",
-                group -> addSharingPreferences(context, group));
-        addSection(context, "morphe_links_sharing_section_privacy_title",
-                group -> addPrivacyPreferences(context, group));
+        addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
+        Preference clearNewIndicator = new ClearNewSettingsIndicatorPreference(context);
+        clearNewIndicator.setTitle(str("morphe_settings_new_indicator_clear_title"));
+        clearNewIndicator.setSummary(str("morphe_settings_new_indicator_clear_summary"));
+        addPreference(clearNewIndicator);
 
-        Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
+        ImportExportPreference importPref = new ImportExportPreference(context);
+        importPref.setTitle(str("morphe_pref_import_export_title"));
+        importPref.setSummary(str("morphe_pref_import_export_summary"));
+        addPreference(importPref);
+
+        addPreference(new SortedListPreference(context, BaseSettings.MORPHE_LANGUAGE));
+        addPreference(new CustomDialogListPreference(context, SharedSettings.PATCHES_UPDATE_NOTICE));
+
+        addSection(context, "morphe_misc_section_links_title",
+                group -> addLinksPreferences(context, group));
+        addSection(context, "morphe_misc_section_sharing_title",
+                group -> addSharingPreferences(context, group));
+        addSection(context, "morphe_misc_section_privacy_title",
+                group -> addPrivacyPreferences(context, group));
+        addSection(context, "morphe_debug_screen_title",
+                group -> addDebuggingPreferences(context, group));
     }
 
     private void addLinksPreferences(Context context, PreferenceGroup group) {
@@ -69,16 +90,16 @@ public class LinksSharingPreferenceCategory extends ConditionalPreferenceCategor
                     Settings.OPEN_LINKS_EXTERNALLY
             ));
         }
+    }
 
+    private void addSharingPreferences(Context context, PreferenceGroup group) {
         if (OpenSystemShareSheetPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     SharedSettings.OPEN_SYSTEM_SHARE_SHEET
             ));
         }
-    }
 
-    private void addSharingPreferences(Context context, PreferenceGroup group) {
         if (SanitizeSharingLinksPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
@@ -115,6 +136,27 @@ public class LinksSharingPreferenceCategory extends ConditionalPreferenceCategor
                     context,
                     Settings.SEARCH_HIDDEN_PROFILES
             ));
+        }
+
+        // Include original privacy policy link that was changed to open Morphe settings.
+        if (RedditActivityHook.isPrivacyPolicyReplaced()) {
+            URLLinkPreference preference = new URLLinkPreference(context);
+            preference.setTitle(str("reddit_privacy_policy"));
+            preference.externalURL = ResourceUtils.getString("privacy_policy_uri");
+            group.addPreference(preference);
+        }
+    }
+
+    private void addDebuggingPreferences(Context context, PreferenceGroup group) {
+        group.addPreference(new CustomDialogListPreference(context, BaseSettings.DEBUG_LEVEL));
+
+        if (EnableDebuggingPatch.isPatchIncluded()) {
+            Preference exportLogs = new ExportLogToClipboardPreference(context);
+            exportLogs.setTitle(str("morphe_debug_export_logs_title"));
+            exportLogs.setSummary(str("morphe_debug_export_logs_summary"));
+            group.addPreference(exportLogs);
+
+            group.addPreference(new FeatureFlagsManagerPreference(context));
         }
     }
 }

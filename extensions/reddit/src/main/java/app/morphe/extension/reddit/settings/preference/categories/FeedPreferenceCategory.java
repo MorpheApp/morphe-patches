@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5632
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,11 +12,13 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AlwaysShowHidePatch;
+import app.morphe.extension.reddit.patches.ContentTypeFilterPatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisableRefreshOnBackPatch;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch;
 import app.morphe.extension.reddit.patches.FeedMediaMaxHeightPatch;
+import app.morphe.extension.reddit.patches.FlairFiltersPatch;
 import app.morphe.extension.reddit.patches.FullWidthFeedMediaPatch;
 import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
 import app.morphe.extension.reddit.patches.HideAskButtonPatch;
@@ -29,20 +31,23 @@ import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
+import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
+import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
+import app.morphe.extension.reddit.settings.preference.KeywordFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
-public class HomeFeedPreferenceCategory extends ConditionalPreferenceCategory {
-    public HomeFeedPreferenceCategory(Context context, PreferenceScreen screen) {
-        super(context, screen, "morphe_home_feed_screen",
-                "morphe_home_feed_screen_title", "morphe_home_feed_screen_summary");
+public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
+    public FeedPreferenceCategory(Context context, PreferenceScreen screen) {
+        super(context, screen, "morphe_feed_screen",
+                "morphe_feed_screen_title", "morphe_feed_screen_summary");
     }
 
     @Override
@@ -65,6 +70,9 @@ public class HomeFeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HideTrendingShelvesPatch.isPatchIncluded() ||
                 HideVideosForYouShelfPatch.isPatchIncluded() ||
                 HideCommunityHighlightsPatch.isPatchIncluded() ||
+                ContentTypeFilterPatch.isPatchIncluded() ||
+                FlairFiltersPatch.isPatchIncluded() ||
+                KeywordFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
@@ -72,18 +80,18 @@ public class HomeFeedPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_home_feed_section_tabs_title",
+        addSection(context, "morphe_feed_section_tabs_title",
                 group -> addTabsPreferences(context, group));
-        addSection(context, "morphe_home_feed_section_refresh_title",
+        addSection(context, "morphe_feed_section_refresh_title",
                 group -> addRefreshPreferences(context, group));
-        addSection(context, "morphe_home_feed_section_display_title",
+        addSection(context, "morphe_feed_section_display_title",
                 group -> addDisplayPreferences(context, group));
-        addSection(context, "morphe_home_feed_section_shelves_title",
+        addSection(context, "morphe_feed_section_shelves_title",
                 group -> addShelvesPreferences(context, group));
-        addSection(context, "morphe_home_feed_section_search_title",
+        addSection(context, "morphe_screen_filters_title",
+                group -> addFiltersPreferences(context, group));
+        addSection(context, "morphe_feed_section_search_title",
                 group -> addSearchPreferences(context, group));
-
-        Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
     }
 
     private void addTabsPreferences(Context context, PreferenceGroup group) {
@@ -237,6 +245,28 @@ public class HomeFeedPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.HIDE_COMMUNITY_HIGHLIGHTS
             ));
+        }
+    }
+
+    private void addFiltersPreferences(Context context, PreferenceGroup group) {
+        if (ContentTypeFilterPatch.isPatchIncluded()) {
+            group.addPreference(new CustomDialogListPreference(
+                    context,
+                    Settings.CONTENT_TYPE_FILTER
+            ));
+        }
+
+        if (FlairFiltersPatch.isPatchIncluded()) {
+            group.addPreference(new FlairFiltersPreference(context));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.FLAIR_FILTERS_REMEMBER_SEEN
+            ));
+            group.addPreference(new SeenFlairsPreference(context));
+        }
+
+        if (KeywordFiltersPatch.isPatchIncluded()) {
+            group.addPreference(new KeywordFiltersPreference(context));
         }
     }
 

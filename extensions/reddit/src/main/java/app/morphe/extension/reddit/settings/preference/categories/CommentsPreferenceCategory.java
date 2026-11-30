@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5632
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -18,7 +18,6 @@ import app.morphe.extension.reddit.patches.HideCommentFlairsAndBadgesPatch;
 import app.morphe.extension.reddit.patches.RememberCollapsedCommentsPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -93,7 +92,5 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.REMEMBER_COLLAPSED_COMMENTS
             ));
         }
-
-        Utils.setPreferenceTitlesToMultiLine(this);
     }
 }

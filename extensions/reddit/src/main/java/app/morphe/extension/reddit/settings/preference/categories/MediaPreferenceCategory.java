@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5632
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -27,7 +27,6 @@ import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.DownloadLocationPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.shared.ResourceUtils;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
@@ -59,8 +58,6 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                 group -> addVideoPreferences(context, group));
         addSection(context, "morphe_media_section_downloads_title",
                 group -> addDownloadsPreferences(context, group));
-
-        Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
     }
 
     private void addMediaViewerPreferences(Context context, PreferenceGroup group) {

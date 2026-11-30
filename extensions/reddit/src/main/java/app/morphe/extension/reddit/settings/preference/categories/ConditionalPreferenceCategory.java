@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import java.util.function.Consumer;
 
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
 public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
@@ -55,6 +56,7 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
                 screen.addPreference(this);
             }
             addPreferences(context);
+            Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
         }
     }
 

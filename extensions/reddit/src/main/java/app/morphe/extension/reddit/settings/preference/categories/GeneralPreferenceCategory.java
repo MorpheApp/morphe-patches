@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5632
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -29,14 +29,13 @@ import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 
 @SuppressWarnings("deprecation")
-public class AppearancePreferenceCategory extends ConditionalPreferenceCategory {
-    public AppearancePreferenceCategory(Context context, PreferenceScreen screen) {
-        super(context, screen, "morphe_appearance_screen",
-                "morphe_appearance_screen_title", "morphe_appearance_screen_summary");
+public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
+    public GeneralPreferenceCategory(Context context, PreferenceScreen screen) {
+        super(context, screen, "morphe_general_screen",
+                "morphe_general_title", "morphe_general_screen_summary");
     }
 
     @Override
@@ -56,14 +55,12 @@ public class AppearancePreferenceCategory extends ConditionalPreferenceCategory 
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_appearance_section_theme_fonts_title",
+        addSection(context, "morphe_general_section_theme_fonts_title",
                 group -> addThemeAndFontsPreferences(context, group));
-        addSection(context, "morphe_appearance_section_screen_title",
+        addSection(context, "morphe_general_section_screen_title",
                 group -> addScreenPreferences(context, group));
-        addSection(context, "morphe_appearance_section_popups_banners_title",
+        addSection(context, "morphe_general_section_popups_banners_title",
                 group -> addPopupsAndBannersPreferences(context, group));
-
-        Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
     }
 
     private void addThemeAndFontsPreferences(Context context, PreferenceGroup group) {
