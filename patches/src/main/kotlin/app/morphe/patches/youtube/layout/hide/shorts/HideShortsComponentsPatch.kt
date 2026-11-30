@@ -10,20 +10,23 @@
 
 package app.morphe.patches.youtube.layout.hide.shorts
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.returnLate
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -48,9 +51,12 @@ import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 internal val hideShortsAppShortcutOption = booleanOption(
     key = "hideShortsAppShortcut",
@@ -170,7 +176,6 @@ private val hideShortsComponentsResourcePatch = patch {
 }
 
 private const val EXTENSION_FILTER = "Lapp/morphe/extension/youtube/patches/components/ShortsFilter;"
-private const val EXTENSION_REGISTRY_CLASS = "Lcom/google/protobuf/ExtensionRegistryLite;"
 
 val hideShortsComponentsPatch = patch(
     name = "Hide Shorts components",
@@ -178,6 +183,7 @@ val hideShortsComponentsPatch = patch(
 ) {
     dependsOn(
         engagementPanelHookPatch,
+        fixProtoLibraryPatch,
         hideShortsComponentsResourcePatch,
         layoutReloadObserverPatch,
         lithoFilterPatch,
@@ -381,49 +387,44 @@ val hideShortsComponentsPatch = patch(
                 else ReelSequenceResponseLegacyFingerprint
 
             reelSequenceResponseFingerprint.method.apply {
-                val responseClass = parameterTypes.first().toString()
-                val responseClassDef = classDefBy(responseClass)
-                // GeneratedMessageLite, whose method names are not obfuscated.
-                val messageClass = responseClassDef.superclass!!
-                val responseDefaultInstanceField = responseClassDef.fields.first {
-                    AccessFlags.STATIC.isSet(it.accessFlags) && it.type == responseClass
+                val responseType = parameterTypes.first().toString()
+
+                val disableHorizontalSwipingMethod = ImmutableMethod(
+                    definingClass,
+                    "patch_disableHorizontalSwiping",
+                    listOf(ImmutableMethodParameter(responseType, null, null)),
+                    responseType,
+                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(4),
+                ).toMutable().apply {
+                    // The registry is needed to parse the endpoint extensions of the commands.
+                    addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static { p0 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)[B
+                            move-result-object v0
+                            if-eqz v0, :keep_response
+                            sget-object v1, ${protoDefaultInstance(responseType)}
+                            invoke-static { }, $GET_GENERATED_REGISTRY
+                            move-result-object v2
+                            invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                            move-result-object v0
+                            check-cast v0, $responseType
+                            return-object v0
+                            :keep_response
+                            return-object p0
+                        """
+                    )
                 }
-
-                fun extensionMethod(name: String) = Fingerprint(definingClass = EXTENSION_FILTER, name = name).method
-
-                extensionMethod("parseMessage").addInstructions(
-                    0,
-                    """
-                        check-cast p0, $messageClass
-                        check-cast p2, $EXTENSION_REGISTRY_CLASS
-                        invoke-static { p0, p1, p2 }, $messageClass->parseFrom($messageClass[B$EXTENSION_REGISTRY_CLASS)$messageClass
-                        move-result-object p0
-                        return-object p0
-                    """
-                )
-                // The registry the app parses its own messages with.
-                extensionMethod("extensionRegistry").addInstructions(
-                    0,
-                    """
-                        invoke-static { }, $EXTENSION_REGISTRY_CLASS->getGeneratedRegistry()$EXTENSION_REGISTRY_CLASS
-                        move-result-object v0
-                        return-object v0
-                    """
-                )
-                extensionMethod("sequenceResponseDefaultInstance").addInstructions(
-                    0,
-                    """
-                        sget-object v0, $responseDefaultInstanceField
-                        return-object v0
-                    """
-                )
+                reelSequenceResponseFingerprint.classDef.methods.add(disableHorizontalSwipingMethod)
 
                 addInstructions(
                     0,
                     """
-                        invoke-static { p1 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)Ljava/lang/Object;
+                        invoke-static/range { p1 .. p1 }, $disableHorizontalSwipingMethod
                         move-result-object p1
-                        check-cast p1, $responseClass
                     """
                 )
             }

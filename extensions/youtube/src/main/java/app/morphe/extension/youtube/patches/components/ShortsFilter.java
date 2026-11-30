@@ -907,17 +907,18 @@ public final class ShortsFilter extends Filter {
      * Removes the params of the horizontal carousels, so these Shorts are regular Shorts.
      *
      * @param response ReelWatchSequenceResponse the Shorts player is about to add the Shorts of.
-     * @return The response without the params, or the original response.
+     * @return The response without the params, or null to keep the original response.
      */
-    public static Object disableHorizontalSwiping(@Nullable MessageLite response) {
+    @Nullable
+    public static byte[] disableHorizontalSwiping(@Nullable MessageLite response) {
         try {
             if (response == null || !Settings.DISABLE_SHORTS_HORIZONTAL_SWIPING.get()) {
-                return response;
+                return null;
             }
 
             List<ProtoNode> message = ProtoNode.parse(response.toByteArray());
             if (message == null) {
-                return response;
+                return null;
             }
 
             boolean modified = false;
@@ -935,14 +936,14 @@ public final class ShortsFilter extends Filter {
             }
 
             if (!modified) {
-                return response;
+                return null;
             }
 
             Logger.printDebug(() -> "Removing horizontal carousels from Shorts sequence response");
-            return parseMessage(sequenceResponseDefaultInstance(), ProtoNode.write(message), extensionRegistry());
+            return ProtoNode.write(message);
         } catch (Exception ex) {
             Logger.printException(() -> "disableHorizontalSwiping failure", ex);
-            return response;
+            return null;
         }
     }
 
@@ -971,31 +972,6 @@ public final class ShortsFilter extends Filter {
             field.setPayload(payload);
         }
         return ProtoNode.write(fields);
-    }
-
-    /**
-     * Filled in by the patch.
-     *
-     * @param defaultInstance Default instance of the protobuf message type to parse.
-     * @param extensionRegistry Registry of the extensions of the app, such as the endpoints of the commands,
-     *                          which are otherwise parsed as unknown fields.
-     */
-    private static Object parseMessage(Object defaultInstance, byte[] message, Object extensionRegistry) {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * Filled in by the patch.
-     */
-    private static Object extensionRegistry() {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * Filled in by the patch.
-     */
-    private static Object sequenceResponseDefaultInstance() {
-        throw new UnsupportedOperationException();
     }
 
     /**
