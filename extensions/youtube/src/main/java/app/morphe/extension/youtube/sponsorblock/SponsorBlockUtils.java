@@ -447,7 +447,7 @@ public class SponsorBlockUtils {
 
         spannableBuilder.append('\n');
         final int scoreStart = spannableBuilder.length();
-        spannableBuilder.append(str("morphe_sb_vote_segment_score",
+        spannableBuilder.append(str("morphe_sb_vote_segment_votes",
                 statsNumberFormatter.format(votes)));
         if (isLocked) {
             spannableBuilder.append(" · ").append(str("morphe_sb_vote_segment_locked"));
