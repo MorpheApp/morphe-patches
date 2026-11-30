@@ -30,14 +30,8 @@ import app.morphe.extension.shared.requests.Requester;
 public final class AiSListSubmitRequest {
 
     /**
-     * The Android client player response has no microformat, so the web client is used
-     * because it is the only one returning the owner profile url with the channel handle.
-     */
-    private static final String PLAYER_URL = "https://www.youtube.com/youtubei/v1/player"
-            + "?prettyPrint=false&fields=microformat.playerMicroformatRenderer.ownerProfileUrl";
-    /**
-     * The web client player response is unplayable without a token, and YouTube can leave out
-     * its microformat, so the channel page metadata is used when the player has no owner url.
+     * The channel page of the web client is the only response with the channel handle that
+     * YouTube always sends. The owner url of the web client player response is left out at times.
      */
     private static final String BROWSE_URL = "https://www.youtube.com/youtubei/v1/browse"
             + "?prettyPrint=false&fields=metadata.channelMetadataRenderer.vanityChannelUrl";
@@ -59,12 +53,11 @@ public final class AiSListSubmitRequest {
     private AiSListSubmitRequest() {
     }
 
-    private static JSONObject createWebBody() throws JSONException {
+    private static String createBrowseBody(String channelId) throws JSONException {
         JSONObject client = new JSONObject();
         client.put("clientName", "WEB");
         client.put("clientVersion", WEB_CLIENT_VERSION);
-        // An empty language makes the player leave out the microformat,
-        // and an empty country makes the browse request fail.
+        // The request fails with an empty language or country, but not without them.
         Locale locale = Locale.getDefault();
         String language = locale.getLanguage();
         if (!language.isEmpty()) {
@@ -80,7 +73,25 @@ public final class AiSListSubmitRequest {
 
         JSONObject body = new JSONObject();
         body.put("context", context);
-        return body;
+        body.put("browseId", channelId);
+
+        return body.toString();
+    }
+
+    @Nullable
+    private static String fetchChannelId(String videoId) {
+        ChannelIdRequest request = ChannelIdRequest.fetchRequestIfNeeded(videoId);
+        Pair<String, String> channelInfo = request.getChannelInfo();
+        if (channelInfo == null && request.getFuture().isCancelled()) {
+            // Closing the menu cancels its pending request, which can be the same request.
+            channelInfo = ChannelIdRequest.fetchRequestIfNeeded(videoId).getChannelInfo();
+        }
+
+        if (channelInfo == null || channelInfo.second.isEmpty()) {
+            Logger.printDebug(() -> "No channel id for video: " + videoId);
+            return null;
+        }
+        return channelInfo.second;
     }
 
     /**
@@ -90,73 +101,39 @@ public final class AiSListSubmitRequest {
     public static String fetchChannelHandle(String videoId) {
         Utils.verifyOffMainThread();
 
-        try {
-            JSONObject playerBody = createWebBody();
-            playerBody.put("contentCheckOk", true);
-            playerBody.put("racyCheckOk", true);
-            playerBody.put("videoId", videoId);
-
-            String profileUrl = fetchWebUrl(PLAYER_URL, playerBody,
-                    "microformat", "playerMicroformatRenderer", "ownerProfileUrl");
-
-            if (profileUrl == null) {
-                Pair<String, String> channelInfo = ChannelIdRequest
-                        .fetchRequestIfNeeded(videoId).getChannelInfo();
-                if (channelInfo == null || channelInfo.second.isEmpty()) {
-                    return null;
-                }
-
-                JSONObject browseBody = createWebBody();
-                browseBody.put("browseId", channelInfo.second);
-
-                profileUrl = fetchWebUrl(BROWSE_URL, browseBody,
-                        "metadata", "channelMetadataRenderer", "vanityChannelUrl");
-                if (profileUrl == null) {
-                    return null;
-                }
-            }
-
-            final int handleIndex = profileUrl.indexOf('@');
-            if (handleIndex < 0) {
-                final String url = profileUrl;
-                Logger.printDebug(() -> "Channel url has no handle: " + url);
-                return null;
-            }
-            String handle = Uri.decode(profileUrl.substring(handleIndex));
-
-            return isValidHandle(handle) ? handle : null;
-        } catch (JSONException ex) {
-            Logger.printException(() -> "fetchChannelHandle failure", ex);
+        String channelId = fetchChannelId(videoId);
+        if (channelId == null) {
             return null;
         }
-    }
 
-    /**
-     * @return The url at {@code response[objectKey][rendererKey][urlKey]} of a web client request,
-     *         or null if the request fails or the response has no such url.
-     */
-    @Nullable
-    private static String fetchWebUrl(String url, JSONObject body,
-                                      String objectKey, String rendererKey, String urlKey) {
         HttpURLConnection connection = null;
         try {
-            connection = openPostConnection(url);
+            connection = openPostConnection(BROWSE_URL);
             connection.setRequestProperty("X-YouTube-Client-Name", WEB_CLIENT_NAME_ID);
             connection.setRequestProperty("X-YouTube-Client-Version", WEB_CLIENT_VERSION);
-            writeBody(connection, body.toString());
+            writeBody(connection, createBrowseBody(channelId));
 
             final int responseCode = connection.getResponseCode();
             if (responseCode != HttpURLConnection.HTTP_OK) {
-                Logger.printDebug(() -> urlKey + " request failed with code: " + responseCode);
+                Logger.printDebug(() -> "Channel handle request failed with code: " + responseCode);
                 return null;
             }
 
-            return Requester.parseJSONObject(connection)
-                    .getJSONObject(objectKey)
-                    .getJSONObject(rendererKey)
-                    .getString(urlKey);
+            JSONObject json = Requester.parseJSONObject(connection);
+            String channelUrl = json.getJSONObject("metadata")
+                    .getJSONObject("channelMetadataRenderer")
+                    .getString("vanityChannelUrl");
+
+            final int handleIndex = channelUrl.indexOf('@');
+            if (handleIndex < 0) {
+                Logger.printDebug(() -> "Channel url has no handle: " + channelUrl);
+                return null;
+            }
+            String handle = Uri.decode(channelUrl.substring(handleIndex));
+
+            return isValidHandle(handle) ? handle : null;
         } catch (Exception ex) {
-            Logger.printInfo(() -> urlKey + " request failed", ex);
+            Logger.printInfo(() -> "fetchChannelHandle failed for channel: " + channelId, ex);
             return null;
         } finally {
             if (connection != null) connection.disconnect();
