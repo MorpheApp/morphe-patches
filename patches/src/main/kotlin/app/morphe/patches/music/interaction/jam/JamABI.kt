@@ -414,8 +414,26 @@ private fun resolveDisplay(
     )
 }
 
-internal fun resolveQueueTextMetadata(itemType: String): Triple<ClassDef, Method, Method> {
+private fun resolveItem(
+    manager: ClassDef,
+    remove: Method,
+    command: ProtoAbi,
+): QueueItemAbi {
+    val itemType = remove.parameters().singleOrNull().requireValue("Jam queue item type")
     val itemClasses = concreteImplementationsOf(itemType)
+    require(itemClasses.isNotEmpty()) {
+        "Unable to resolve concrete Jam queue item implementations"
+    }
+    val itemTypes = interfaceClosure(itemType)
+    val persistentId =
+        queuePersistentIdFingerprint(itemTypes)
+            .matchAll().singleOrNull { match ->
+                queueItemEndpointFingerprint(match.originalClassDef.type, command.type)
+                    .matchAllOrNull() != null
+            }
+            ?.originalMethod ?: error("Missing or ambiguous Jam queue persistent ID")
+    val videoId = resolveQueueVideoId(itemType)
+
     val sharedInterfaces =
         itemClasses
             .map { interfaceClosure(it.type) }
@@ -442,30 +460,6 @@ internal fun resolveQueueTextMetadata(itemType: String): Triple<ClassDef, Method
     } ?: error("Missing or ambiguous â€“ Jam queue title metadata accessor")
     val artist = (textMethods - title).singleOrNull()
         ?: error("Missing or ambiguous â€“ Jam queue artist metadata accessor")
-    return Triple(metadata, title, artist)
-}
-
-private fun resolveItem(
-    manager: ClassDef,
-    remove: Method,
-    command: ProtoAbi,
-): QueueItemAbi {
-    val itemType = remove.parameters().singleOrNull().requireValue("Jam queue item type")
-    val itemClasses = concreteImplementationsOf(itemType)
-    require(itemClasses.isNotEmpty()) {
-        "Unable to resolve concrete Jam queue item implementations"
-    }
-    val itemTypes = interfaceClosure(itemType)
-    val persistentId =
-        queuePersistentIdFingerprint(itemTypes)
-            .matchAll().singleOrNull { match ->
-                queueItemEndpointFingerprint(match.originalClassDef.type, command.type)
-                    .matchAllOrNull() != null
-            }
-            ?.originalMethod ?: error("Missing or ambiguous Jam queue persistent ID")
-    val videoId = resolveQueueVideoId(itemType)
-
-    val (metadata, title, artist) = resolveQueueTextMetadata(itemType)
     val artworkCandidates =
         queueArtworkAccessorFingerprint(metadata.type).matchAll().flatMap { match ->
             val method = match.originalMethod

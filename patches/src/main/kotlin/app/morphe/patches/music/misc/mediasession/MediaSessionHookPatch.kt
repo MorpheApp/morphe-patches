@@ -48,11 +48,6 @@ internal fun addSetPlaybackStateHook(extensionMethod: String) {
     setPlaybackStateHooks += Hook(extensionMethod)
 }
 
-/** Calls an extension method with the native session and its new playback state. */
-internal fun addSetPlaybackStateWithSessionHook(extensionMethod: String) {
-    setPlaybackStateHooks += Hook(extensionMethod, passSession = true)
-}
-
 internal val mediaSessionHookPatch = patch(
     description = "Hooks the metadata and the playback state that YouTube Music gives to its media session."
 ) {

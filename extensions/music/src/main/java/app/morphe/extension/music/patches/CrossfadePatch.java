@@ -31,8 +31,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 
-import androidx.annotation.Nullable;
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,7 +40,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
+import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
@@ -164,36 +162,6 @@ public class CrossfadePatch {
         Object patch_getPlayerChain();
         void patch_playNextInQueue();
         void patch_loadVideoWith(Object descriptor);
-    }
-
-    public interface VideoToggleAccess {
-        boolean patch_isAudioMode();
-        void patch_forceAudioModeSilent();
-        void patch_restoreVideoModeSilent();
-        /**
-         * Notifies subscribers, so ones left stale by the silent variants resync.
-         */
-        void patch_restoreVideoMode();
-    }
-
-    /**
-     * Only called by the methods the patch adds to the audio/video mode state provider.
-     */
-    public interface PlaybackModeStateAccess {
-        /**
-         * Sets the state without notifying subscribers.
-         */
-        void patch_silentSetState(Object state);
-    }
-
-    /**
-     * Only called by {@link PlaybackModeStateAccess#patch_silentSetState(Object)}.
-     */
-    public interface StateBroadcastAccess {
-        /**
-         * Sets the broadcast value without notifying subscribers.
-         */
-        void patch_silentSet(Object state);
     }
 
     public interface DelegateAccess {
@@ -345,9 +313,8 @@ public class CrossfadePatch {
     /**
      * Changing the setting or the spoofed client restarts the app, so it is read once.
      */
-    private static boolean crossfadeEnabled() {
-        return Settings.CROSSFADE_ENABLED.isAvailable() && Settings.CROSSFADE_ENABLED.get();
-    }
+    private static final boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get()
+            && Settings.CROSSFADE_ENABLED.isAvailable();
 
     /**
      * The internal second stopVideo(5) arrives about 1 ms after the first, a real double skip 200 ms+.
@@ -468,7 +435,7 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static boolean onBeforeStopVideo(Object atadInstance, int reason) {
-        if (!crossfadeEnabled() || smartSwitchSuspended()) return false;
+        if (!CROSSFADE_ENABLED) return false;
 
         // A crossfade here would create a player that never loads and keep the old track
         // playing (#1671). The window expires by time to cover every stop of the dismissal.
@@ -534,7 +501,7 @@ public class CrossfadePatch {
             return false;
         }
 
-        if (isCrossfadePaused || smartSwitchSuspended() || getCrossfadeDurationMs() <= 0) {
+        if (isCrossfadePaused || getCrossfadeDurationMs() <= 0) {
             logDebug(() -> "stopVideo(5): skip [paused=" + isCrossfadePaused
                     + " inVideo=" + isCurrentlyInVideoMode() + "]");
             return false;
@@ -617,7 +584,6 @@ public class CrossfadePatch {
                 autoAdvanceCrossfadeActive = false;
                 queueAdvancedByMonitor = false;
                 outgoingFadePreStarted = false;
-                EnableAudioVideoSwitchPatch.signalPlaybackChange();
                 logDebug(() -> "9.x: manual skip aborted volume-fade, proceeding with normal crossfade");
             }
 
@@ -699,7 +665,7 @@ public class CrossfadePatch {
             return;
         }
 
-        if (isCrossfadePaused || smartSwitchSuspended() || getCrossfadeDurationMs() <= 0) {
+        if (isCrossfadePaused || getCrossfadeDurationMs() <= 0) {
             logDebug(() -> "Chained skip: crossfade now paused, aborting crossfade");
             abortCrossfadeNow();
             return;
@@ -893,7 +859,7 @@ public class CrossfadePatch {
      * internally so the next track loads onto the new player.
      */
     public static boolean onBeforePlayNext(Object coordinatorInstance) {
-        if (!crossfadeEnabled() || smartSwitchSuspended()) return false;
+        if (!CROSSFADE_ENABLED) return false;
 
         if (!crossfadeInProgress && isAudioRoutedToCast()) {
             logDebug(() -> "playNext: skip, audio routed to cast/mirror (#1549)");
@@ -916,7 +882,7 @@ public class CrossfadePatch {
                 + " autoAdvance=" + autoAdvanceCrossfadeActive + "]");
         tryAttachLongPressHandler();
 
-        if (isCrossfadePaused || smartSwitchSuspended() || getCrossfadeDurationMs() <= 0) {
+        if (isCrossfadePaused || getCrossfadeDurationMs() <= 0) {
             return false;
         }
         if (crossfadeInProgress) {
@@ -1067,7 +1033,7 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onPauseVideo() {
-        if (!crossfadeEnabled()) return;
+        if (!CROSSFADE_ENABLED) return;
 
         playerIsPlaying = false;
         long now = System.currentTimeMillis();
@@ -1089,7 +1055,7 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onPlayVideo(Object atadInstance) {
-        if (!crossfadeEnabled()) return;
+        if (!CROSSFADE_ENABLED) return;
 
         playerIsPlaying = true;
         long now = System.currentTimeMillis();
@@ -1105,7 +1071,7 @@ public class CrossfadePatch {
                 + " nbaAlive=" + (lastNbaRef != null && lastNbaRef.get() != null) + "]");
 
         // The toggle hook only catches manual toggles, not music videos that start in video mode.
-        if (!isCrossfadePaused && !smartSwitchSuspended() && isCurrentlyInVideoMode()) {
+        if (!isCrossfadePaused && isCurrentlyInVideoMode()) {
             logDebug(() -> "onPlayVideo: coercing video -> audio (crossfade active)");
             forceAudioModeIfNeeded();
         }
@@ -1248,7 +1214,7 @@ public class CrossfadePatch {
      * Injection point.
      */
     public static void onQueueDismissed() {
-        if (!crossfadeEnabled()) return;
+        if (!CROSSFADE_ENABLED) return;
         dismissWindowUntilMs = SystemClock.uptimeMillis() + DISMISS_WINDOW_MS;
         logInfo(() -> "onQueueDismissed, crossfade suppressed for the dismiss stop " + dumpState());
         if (crossfadeInProgress) {
@@ -1272,7 +1238,6 @@ public class CrossfadePatch {
                         + " fade-out already in flight (pre-started at swap time)");
                 pendingOutPlayer = null;
                 outgoingFadePreStarted = false;
-                EnableAudioVideoSwitchPatch.signalPlaybackChange();
             } else {
                 // Otherwise the outgoing track can end before its volume reaches zero.
                 long fadeOutDuration = fadeDuration;
@@ -1340,7 +1305,7 @@ public class CrossfadePatch {
 
     private static void startAutoAdvanceMonitor() {
         stopAutoAdvanceMonitor();
-        if (!crossfadeEnabled() || smartSwitchSuspended() || !Settings.CROSSFADE_ON_AUTO_ADVANCE.get()) {
+        if (!CROSSFADE_ENABLED || !Settings.CROSSFADE_ON_AUTO_ADVANCE.get()) {
             return;
         }
         if (autoAdvanceCrossfadeActive) {
@@ -1352,7 +1317,6 @@ public class CrossfadePatch {
             @Override
             public void run() {
                 if (isCrossfadePaused
-                        || smartSwitchSuspended()
                         || !Settings.CROSSFADE_ON_AUTO_ADVANCE.get()
                         || crossfadeInProgress
                         || autoAdvanceCrossfadeActive) {
@@ -1610,7 +1574,6 @@ public class CrossfadePatch {
             Utils.getContext().sendBroadcast(intent);
         }
         heldAudioEffectSessionCloses.clear();
-        EnableAudioVideoSwitchPatch.signalPlaybackChange();
     }
 
     private static void animateCrossfade(final ExoPlayerAccess inPlayer, final long durationOverrideMs) {
@@ -2130,168 +2093,34 @@ public class CrossfadePatch {
                 + " class=" + nba.getClass().getSimpleName());
     }
 
-    record SmartSwitch(String source, @Nullable String target, long until) {}
-    @Nullable private static volatile SmartSwitch smartSwitch;
-    @Nullable private static volatile String smartVideo;
-
-    static boolean smartSwitchSuspended() {
-        if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
-        SmartSwitch pending = smartSwitch;
-        return pending != null && SystemClock.uptimeMillis() < pending.until()
-                || smartVideo != null && smartVideo.equals(VideoInformation.getVideoId());
-    }
-
-    // A transition already owns two players and may have advanced the queue. Let it finish
-    // rather than snapping to a different player or resuming a paused session.
-    static boolean isTransferInProgress() {
-        return crossfadeInProgress || autoAdvanceCrossfadeActive || outgoingFadePreStarted;
-    }
-
-    enum SwitchGate { READY, WAIT, CAST }
-
-    static SwitchGate smartSwitchGate() {
-        // Query the comparatively expensive route first. A single transfer sample distinguishes
-        // deferral from refusal; checking the two independently can misclassify a transition.
-        if (smartSwitchCast()) return SwitchGate.CAST;
-        return isTransferInProgress() ? SwitchGate.WAIT : SwitchGate.READY;
-    }
-
-    static boolean smartSwitchCast() {
-        return isAudioRoutedToCast();
-    }
-
-    static long smartSwitchReadyBudgetMs() {
-        return READY_TIMEOUT_MS;
-    }
-
-    static long smartSwitchWaitBudgetMs() {
-        return (long) READY_TIMEOUT_MS + getCrossfadeDurationMs();
-    }
-
-    // Set the load mode without broadcasting a mode change to the still-playing source.
-    static boolean prepareSmartVideoLoad(VideoToggleAccess toggle) {
-        if (!toggle.patch_isAudioMode()) return false;
-        toggle.patch_restoreVideoModeSilent();
-        audioModeWasForced = false;
-        return true;
-    }
-
-    static void observeNativeSmartSwitch(VideoToggleAccess toggle, String source, boolean toVideo, boolean pictureOnly) {
-        if (toVideo) {
-            startSmartSwitch(source, null);
-            // The stock same-item branch also updates the playback pipeline. The older
-            // forced-mode shortcut publishes only the UI state and suppresses that branch.
-            if (pictureOnly) audioModeWasForced = false;
-        }
-        WeakReference<VideoToggleAccess> observer = new WeakReference<>(toggle);
-        SmartSwitch attempt = smartSwitch;
-        mainHandler.postDelayed(() -> {
-            VideoToggleAccess current = observer.get();
-            if (current == null) return;
-            try {
-                String playing = VideoInformation.getVideoId();
-                if (toVideo && attempt != null && smartSwitch == attempt && source.equals(playing)
-                        && !current.patch_isAudioMode()) {
-                    smartVideo = playing;
-                    finishSmartSwitch(source, null, false);
-                } else if (!toVideo && current.patch_isAudioMode()) {
-                    if (attempt != null && attempt == smartSwitch) finishSmartSwitch(attempt.source(), attempt.target(), false);
-                    if (source.equals(smartVideo)) {
-                        smartVideo = null;
-                        resumeSmartSwitchMonitor();
-                    }
-                }
-            } catch (RuntimeException e) {
-                logDebug(() -> "native smart transfer not observed: " + e.getClass().getSimpleName());
-            }
-        }, 600);
-    }
-
-    static void startSmartSwitch(String source, @Nullable String target) {
-        startSmartSwitch(source, target, 8_000);
-    }
-
-    static SmartSwitch startSmartSwitch(String source, @Nullable String target, long waitMs) {
-        SmartSwitch attempt = new SmartSwitch(source, target, SystemClock.uptimeMillis() + waitMs);
-        smartSwitch = attempt;
-        mainHandler.post(CrossfadePatch::stopAutoAdvanceMonitor);
-        mainHandler.postDelayed(() -> {
-            finishSmartSwitch(attempt, false);
-        }, waitMs);
-        return attempt;
-    }
-
-    static void finishSmartSwitch(String source, @Nullable String target, boolean videoConfirmed) {
-        SmartSwitch attempt = smartSwitch;
-        if (attempt == null || !source.equals(attempt.source())
-                || !java.util.Objects.equals(target, attempt.target())) return;
-        finishSmartSwitch(attempt, videoConfirmed);
-    }
-
-    static void finishSmartSwitch(SmartSwitch attempt, boolean videoConfirmed) {
-        if (smartSwitch != attempt) return;
-        if (videoConfirmed) smartVideo = attempt.target();
-        smartSwitch = null;
-        if (!smartSwitchSuspended()) mainHandler.post(CrossfadePatch::resumeSmartSwitchMonitor);
-    }
-
-    static void onSmartHeadphones(String id) {
-        if (!id.equals(VideoInformation.getVideoId())) return;
-        smartVideo = null;
-        inVideoMode = false;
-        resumeSmartSwitchMonitor();
-    }
-
-    static void onSmartTrack(String id, boolean audio) {
-        String previous = smartVideo;
-        if (previous != null) {
-            smartVideo = audio ? null : id;
-            if (audio) mainHandler.post(CrossfadePatch::resumeSmartSwitchMonitor);
-        }
-        SmartSwitch attempt = smartSwitch;
-        if (attempt != null && attempt.target() == null && !audio
-                && SystemClock.uptimeMillis() < attempt.until()) {
-            smartVideo = id;
-            finishSmartSwitch(attempt.source(), null, false);
-        }
-    }
-
-    private static void resumeSmartSwitchMonitor() {
-        if (playerIsPlaying && !crossfadeInProgress) startAutoAdvanceMonitor();
+    /**
+     * Crossfade plays in audio mode only, unless the user paused it.
+     */
+    static boolean isCrossfadeActive() {
+        return CROSSFADE_ENABLED && !isCrossfadePaused;
     }
 
     /**
      * Injection point.
      */
     public static boolean shouldBlockVideoToggle(Object nba) {
-        if (!crossfadeEnabled()) return false;
+        if (!CROSSFADE_ENABLED) return false;
         lastNbaRef = new WeakReference<>(nba);
         tryAttachLongPressHandler();
         try {
-            VideoToggleAccess toggle = (VideoToggleAccess) nba;
+            AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
             boolean isAudioMode = toggle.patch_isAudioMode();
 
             logDebug(() -> "videoToggle: isAudioMode=" + isAudioMode
                     + " paused=" + isCrossfadePaused
                     + " inVideoMode(before)=" + inVideoMode);
 
-            if (smartSwitchSuspended()) {
-                if (isAudioMode && audioModeWasForced) {
-                    // The prior fade used a silent toggle. Subscribers need its paired broadcast.
-                    toggle.patch_restoreVideoMode();
-                    audioModeWasForced = false;
-                    inVideoMode = true;
-                    return true;
-                }
-                return false;
-            }
-
             // Silent audio switches left subscribers out of sync, so the native toggle to
             // video can be a no-op for them and has to be replaced by a broadcast.
             if (isCrossfadePaused) {
                 if (isAudioMode) {
                     try {
-                        ((VideoToggleAccess) nba).patch_restoreVideoMode();
+                        ((AudioVideoModeAccess) nba).patch_restoreVideoMode();
                         inVideoMode = true;
                         audioModeWasForced = false;
                         manualToggleSuppressionUntil = System.currentTimeMillis() + 500;
@@ -2331,7 +2160,7 @@ public class CrossfadePatch {
             Object chain = player.patch_getPlayerChain();
             int depth = 0;
             while (chain != null) {
-                if (chain instanceof VideoToggleAccess) {
+                if (chain instanceof AudioVideoModeAccess) {
                     final int depthFinal = depth;
                     final Object chainFinal = chain;
                     logDebug(() -> "findNbaInChain: found nba @" + System.identityHashCode(chainFinal)
@@ -2364,7 +2193,7 @@ public class CrossfadePatch {
             return;
         }
         try {
-            VideoToggleAccess toggle = (VideoToggleAccess) nba;
+            AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
             if (!toggle.patch_isAudioMode()) {
                 toggle.patch_forceAudioModeSilent();
                 inVideoMode = false;
@@ -2380,7 +2209,7 @@ public class CrossfadePatch {
         Object nba = lastNbaRef.get();
         if (nba == null) return;
         try {
-            ((VideoToggleAccess) nba).patch_restoreVideoModeSilent();
+            ((AudioVideoModeAccess) nba).patch_restoreVideoModeSilent();
             inVideoMode = true;
             logDebug(() -> "Silently restored video mode preference (ready for next crossfade)");
         } catch (Exception e) {
@@ -2395,7 +2224,7 @@ public class CrossfadePatch {
         }
         if (nba != null) {
             try {
-                VideoToggleAccess toggle = (VideoToggleAccess) nba;
+                AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
                 boolean isAudio = toggle.patch_isAudioMode();
                 inVideoMode = !isAudio;
                 return !isAudio;
@@ -2428,7 +2257,7 @@ public class CrossfadePatch {
     private static volatile boolean pendingLongPressAttach = false;
 
     private static void tryAttachLongPressHandler() {
-        if (!crossfadeEnabled() || !Settings.CROSSFADE_SESSION_CONTROL.get()) return;
+        if (!CROSSFADE_ENABLED || !Settings.CROSSFADE_SESSION_CONTROL.get()) return;
         if (pendingLongPressAttach) return;
         pendingLongPressAttach = true;
 

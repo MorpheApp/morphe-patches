@@ -421,7 +421,7 @@ public class SpoofVideoStreamsPatch {
                 if (path == null || !path.startsWith(INNERTUBE_PATH)) {
                     return;
                 }
-                StreamingDataRequest.setAppHeaders(requestHeaders, uri);
+                StreamingDataRequest.setAppHeaders(requestHeaders);
 
                 // The app can also send a player request for the same video,
                 // so these start a fetch only if there is none that can still be used.

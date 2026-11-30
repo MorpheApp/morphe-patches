@@ -10,6 +10,7 @@ package app.morphe.patches.music.interaction.crossfade
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
@@ -26,6 +27,8 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
+import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -57,12 +60,6 @@ private const val VIDEO_SURFACE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$VideoSurfaceAccess;"
 private const val MEDIALIB_PLAYER_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$MedialibPlayerAccess;"
-private const val VIDEO_TOGGLE_INTERFACE =
-    $$"Lapp/morphe/extension/music/patches/CrossfadePatch$VideoToggleAccess;"
-private const val PLAYBACK_MODE_STATE_INTERFACE =
-    $$"Lapp/morphe/extension/music/patches/CrossfadePatch$PlaybackModeStateAccess;"
-private const val STATE_BROADCAST_INTERFACE =
-    $$"Lapp/morphe/extension/music/patches/CrossfadePatch$StateBroadcastAccess;"
 private const val DELEGATE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$DelegateAccess;"
 
@@ -80,7 +77,7 @@ private fun makeFieldPublic(fieldRef: FieldReference) {
  * Returns early when the extension method returns true.
  */
 private fun MutableMethod.addReturnEarlyHook(registers: String, extensionMethod: String) =
-    addInstructions(
+    addInstructionsWithLabels(
         0,
         """
             invoke-static { $registers }, $EXTENSION_CLASS->$extensionMethod
@@ -99,7 +96,8 @@ val crossfadePatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
-        versionCheckPatch
+        versionCheckPatch,
+        audioVideoModePatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -491,7 +489,7 @@ val crossfadePatch = patch(
                 ExoPlayerReleaseCallsAnalyticsFingerprint.instructionMatches.first().methodReference.name
             analyticsCollectorClass.methods.first {
                 it.name == analyticsReleaseName && it.returnType == "V" && it.parameterTypes.isEmpty()
-            }.addInstructions(
+            }.addInstructionsWithLabels(
                 0,
                 """
                     sget-boolean v0, $EXTENSION_CLASS->suppressCwhU:Z
@@ -573,80 +571,6 @@ val crossfadePatch = patch(
         // region Audio/video mode
 
         val videoToggleClass = AudioVideoToggleFingerprint.classDef
-        val stateProviderClass = mutableClassDefBy(playbackModeStateProviderField.type)
-        val getStateMethod = stateProviderClass.findPlaybackModeStateGetter()!!
-        val stateType = getStateMethod.returnType
-        // The audio check compares 3 states and the video check 2, so the longer one is audio.
-        val isAudioModeMethod = stateProviderClass.methods.filter { method ->
-            AccessFlags.STATIC.isSet(method.accessFlags)
-                    && method.returnType == "Z"
-                    && method.parameterTypes.map { it.toString() } == listOf(stateType)
-        }.maxBy { it.implementation?.instructions?.count() ?: 0 }
-
-        videoToggleClass.addPatchInterface(
-            VIDEO_TOGGLE_INTERFACE,
-            "patch_isAudioMode",
-            """
-                iget-object v0, p0, $playbackModeStateProviderField
-                invoke-virtual { v0 }, $getStateMethod
-                move-result-object v0
-                invoke-static { v0 }, $isAudioModeMethod
-                move-result v0
-                return v0
-            """
-        )
-
-        // ATV_PREFERRED (audio) is the first constant and OMV_PREFERRED (video) the second.
-        val (audioPreferredField, videoPreferredField) = classDefBy(stateType).fields.filter { field ->
-            field.type == stateType
-                    && AccessFlags.STATIC.isSet(field.accessFlags)
-                    && AccessFlags.FINAL.isSet(field.accessFlags)
-        }
-
-        // setState notifies a subscriber that fires stopVideo(5) and breaks loading on repeated
-        // video to audio crossfades, so the broadcast's internal setter is used to skip notifying.
-        val stateBroadcastField = SetPlaybackModeStateFingerprint.instructionMatches.first().fieldReference
-        StateBroadcastFingerprint.classDef.addPatchInterface(
-            STATE_BROADCAST_INTERFACE,
-            "patch_silentSet",
-            StateBroadcastFingerprint.instructionMatches.first().methodReference
-        )
-        // 9.28+ types the broadcast field as Object.
-        stateProviderClass.addPatchInterface(
-            PLAYBACK_MODE_STATE_INTERFACE,
-            "patch_silentSetState",
-            """
-                iget-object v0, p0, $stateBroadcastField
-                check-cast v0, $STATE_BROADCAST_INTERFACE
-                invoke-interface { v0, p1 }, $STATE_BROADCAST_INTERFACE->patch_silentSet(Ljava/lang/Object;)V
-                return-void
-            """
-        )
-
-        fun addSetStateBridge(bridgeName: String, stateField: Field, invokeSetter: String) {
-            videoToggleClass.addPatchInterface(
-                VIDEO_TOGGLE_INTERFACE,
-                bridgeName,
-                """
-                    iget-object v0, p0, $playbackModeStateProviderField
-                    sget-object v1, $stateField
-                    $invokeSetter
-                    return-void
-                """
-            )
-        }
-
-        val invokeSilentSet = "invoke-interface { v0, v1 }, " +
-                "$PLAYBACK_MODE_STATE_INTERFACE->patch_silentSetState(Ljava/lang/Object;)V"
-        addSetStateBridge("patch_forceAudioModeSilent", audioPreferredField, invokeSilentSet)
-        addSetStateBridge("patch_restoreVideoModeSilent", videoPreferredField, invokeSilentSet)
-        // Broadcasting variant, so subscribers left stale by silent changes resync. Otherwise, the
-        // next video toggle is skipped as a no-op and shows a black screen.
-        addSetStateBridge(
-            "patch_restoreVideoMode",
-            videoPreferredField,
-            "invoke-virtual { v0, v1 }, ${SetPlaybackModeStateFingerprint.method}"
-        )
 
         // The toggle hook only runs when the user taps the toggle, so without this the
         // toggle instance is never captured for tracks started from the feed.
