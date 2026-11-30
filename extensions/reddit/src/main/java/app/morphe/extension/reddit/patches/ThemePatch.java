@@ -89,13 +89,50 @@ public final class ThemePatch {
 
     /**
      * Prefix of the accent color copies of the Reddit logos, added during patching.
+     * Followed by the accent palette number.
      */
-    private static final String ACCENT_LOGO_PREFIX = "morphe_theme_";
+    private static final String ACCENT_LOGO_PREFIX = "morphe_theme_accent";
 
     /**
      * Original logo drawable ids to their accent color copies.
      */
     private static final Map<Integer, Integer> accentLogos = new HashMap<>();
+
+    /**
+     * Stock blue accent ramp of the Compose palette, light to dark.
+     */
+    private static final int[] ACCENT_RAMP = {
+            0xFFF7F8FD, 0xFFEEF0FB, 0xFFE6E9FB, 0xFFDCE2FB,
+            0xFFB8C5FC, 0xFF90A9FD, 0xFF648EFC, 0xFF1870F4,
+            0xFF115BCA, 0xFF0A449B, 0xFF0A2F6C, 0xFF0A1A3F,
+            0xFF07102B
+    };
+
+    /**
+     * Stock brand orange colors.
+     */
+    private static final int[] BRAND_ORANGE = {
+            0xFFD93900, 0xFFFF4500, 0xFFAE2C00, 0xFF842100,
+            0xFFFF895D, 0xFFFF8864
+    };
+
+    /**
+     * Lightness of each step of the ramp built from a custom accent color.
+     */
+    private static final double[] CUSTOM_ACCENT_LIGHTNESS = {
+            100, 99, 95, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0
+    };
+    /**
+     * Distance in lightness from white and black where a custom accent ramp starts losing its color.
+     */
+    private static final double CUSTOM_ACCENT_CHROMA_FADE = 40.0;
+
+    private static final double BRAND_DARK_L = 80.0;
+    private static final double BRAND_LIGHT_L = 40.0;
+    private static final double PRIMARY_DARK_THRESHOLD_L = 25.0;
+    private static final double PRIMARY_LIGHT_THRESHOLD_L = 85.0;
+    private static final double PRIMARY_DARK_TARGET_L = 40.0;
+    private static final double PRIMARY_LIGHT_TARGET_L = 80.0;
 
     public enum ThemeBackground {
         APP_DEFAULT(0xFFFFFFFF, 0xFF0E1113),
@@ -142,14 +179,12 @@ public final class ThemePatch {
         }
 
         @ColorInt
-        public int getColor(Context context, boolean darkTheme) {
+        public int getColor(Context context, boolean darkTheme, StringSetting customColorSetting) {
             if (!isAvailable(darkTheme)) {
-                return APP_DEFAULT.getColor(context, darkTheme);
+                return APP_DEFAULT.getColor(context, darkTheme, customColorSetting);
             }
             if (this == CUSTOM) {
-                return parseCustomColor(darkTheme
-                        ? Settings.THEME_DARK_COLOR
-                        : Settings.THEME_LIGHT_COLOR);
+                return parseCustomColor(customColorSetting);
             }
             if (materialYou && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 return getMaterialYouColor(context, darkTheme);
@@ -192,16 +227,87 @@ public final class ThemePatch {
         }
     }
 
+    public enum ThemeAccent {
+        APP_DEFAULT(0xFF1870F4, null, 1),
+        MATERIAL_YOU_PRIMARY(android.R.color.system_accent1_500, new int[]{
+                        android.R.color.system_accent1_0, android.R.color.system_accent1_10, android.R.color.system_accent1_50,
+                        android.R.color.system_accent1_100, android.R.color.system_accent1_200, android.R.color.system_accent1_300,
+                        android.R.color.system_accent1_400, android.R.color.system_accent1_500, android.R.color.system_accent1_600,
+                        android.R.color.system_accent1_700, android.R.color.system_accent1_800, android.R.color.system_accent1_900,
+                        android.R.color.system_accent1_1000
+                }, 1),
+        MATERIAL_YOU_SECONDARY(android.R.color.system_accent2_500, new int[]{
+                        android.R.color.system_accent2_0, android.R.color.system_accent2_10, android.R.color.system_accent2_50,
+                        android.R.color.system_accent2_100, android.R.color.system_accent2_200, android.R.color.system_accent2_300,
+                        android.R.color.system_accent2_400, android.R.color.system_accent2_500, android.R.color.system_accent2_600,
+                        android.R.color.system_accent2_700, android.R.color.system_accent2_800, android.R.color.system_accent2_900,
+                        android.R.color.system_accent2_1000
+                }, 2),
+        MATERIAL_YOU_TERTIARY(android.R.color.system_accent3_500, new int[]{
+                        android.R.color.system_accent3_0, android.R.color.system_accent3_10, android.R.color.system_accent3_50,
+                        android.R.color.system_accent3_100, android.R.color.system_accent3_200, android.R.color.system_accent3_300,
+                        android.R.color.system_accent3_400, android.R.color.system_accent3_500, android.R.color.system_accent3_600,
+                        android.R.color.system_accent3_700, android.R.color.system_accent3_800, android.R.color.system_accent3_900,
+                        android.R.color.system_accent3_1000
+                }, 3),
+        /** Uses the color of {@link Settings#THEME_ACCENT_COLOR}. */
+        CUSTOM(0, null, 1);
+
+        /**
+         * A color, or a system color resource for Material You.
+         */
+        private final int color;
+        /**
+         * System color resources of the Material You palette, light to dark.
+         */
+        @Nullable
+        private final int[] systemPalette;
+        /**
+         * Number of the generated Reddit logo set.
+         */
+        private final int logoPalette;
+
+        ThemeAccent(int color, @Nullable int[] systemPalette, int logoPalette) {
+            this.color = color;
+            this.systemPalette = systemPalette;
+            this.logoPalette = logoPalette;
+        }
+
+        /**
+         * Material You colors need Android 12.
+         */
+        public boolean isAvailable() {
+            return systemPalette == null || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+        }
+
+        @ColorInt
+        public int getColor(Context context) {
+            if (!isAvailable()) {
+                return APP_DEFAULT.color;
+            }
+            if (this == CUSTOM) {
+                return parseCustomColor(Settings.THEME_ACCENT_COLOR);
+            }
+            return systemPalette != null ? context.getColor(color) : color;
+        }
+    }
+
     public static final class CustomColorAvailability implements Setting.Availability {
-        private final EnumSetting<ThemeBackground> preset;
+        private final EnumSetting<?> preset;
+        private final Enum<?> custom;
 
         public CustomColorAvailability(EnumSetting<ThemeBackground> preset) {
+            this(preset, ThemeBackground.CUSTOM);
+        }
+
+        public CustomColorAvailability(EnumSetting<?> preset, Enum<?> custom) {
             this.preset = preset;
+            this.custom = custom;
         }
 
         @Override
         public boolean isAvailable() {
-            return preset.get() == ThemeBackground.CUSTOM;
+            return preset.get() == custom;
         }
 
         @Override
@@ -249,9 +355,27 @@ public final class ThemePatch {
     private static volatile Palette lightPalette;
     @Nullable
     private static volatile Palette darkPalette;
+    @Nullable
+    private static volatile Integer lightSecondaryColor;
+    @Nullable
+    private static volatile Integer darkSecondaryColor;
+    /**
+     * Lab colors of the accent ramp, light to dark. Null if the app default accent is used.
+     */
+    @Nullable
+    private static volatile double[][] accentLab;
+    private static volatile boolean isDarkTheme;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * @return If the app version supports Material You accents.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isAccentSupported() {
         return false; // Modified during patching.
     }
 
@@ -261,20 +385,59 @@ public final class ThemePatch {
      */
     public static void initialize() {
         try {
-            lightPalette = readPalette(Settings.THEME_LIGHT, false);
-            darkPalette = readPalette(Settings.THEME_DARK, true);
+            Integer light = readColor(Settings.THEME_LIGHT, Settings.THEME_LIGHT_COLOR, false);
+            lightPalette = light == null ? null : new Palette(light, false);
+            Integer dark = readColor(Settings.THEME_DARK, Settings.THEME_DARK_COLOR, true);
+            darkPalette = dark == null ? null : new Palette(dark, true);
+            lightSecondaryColor = readColor(Settings.THEME_LIGHT_SECONDARY,
+                    Settings.THEME_LIGHT_SECONDARY_COLOR, false);
+            darkSecondaryColor = readColor(Settings.THEME_DARK_SECONDARY,
+                    Settings.THEME_DARK_SECONDARY_COLOR, true);
+            accentLab = readAccentLab();
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
     }
 
+    /**
+     * @return The chosen color, or null if the app default is used.
+     */
     @Nullable
-    private static Palette readPalette(EnumSetting<ThemeBackground> setting, boolean dark) {
+    private static Integer readColor(EnumSetting<ThemeBackground> setting,
+                                     StringSetting customColorSetting,
+                                     boolean dark) {
         ThemeBackground background = setting.get();
         if (background == ThemeBackground.APP_DEFAULT || !background.isAvailable(dark)) {
             return null;
         }
-        return new Palette(background.getColor(Utils.getContext(), dark), dark);
+        return background.getColor(Utils.getContext(), dark, customColorSetting);
+    }
+
+    @Nullable
+    private static double[][] readAccentLab() {
+        ThemeAccent accent = Settings.THEME_ACCENT.get();
+        if (!isAccentSupported() || accent == ThemeAccent.APP_DEFAULT || !accent.isAvailable()) {
+            return null;
+        }
+
+        if (accent.systemPalette == null) {
+            // Spread the custom color into a ramp, fading to gray towards white and black.
+            double[] base = toLab(parseCustomColor(Settings.THEME_ACCENT_COLOR));
+            double[][] ramp = new double[CUSTOM_ACCENT_LIGHTNESS.length][];
+            for (int i = 0; i < ramp.length; i++) {
+                final double l = CUSTOM_ACCENT_LIGHTNESS[i];
+                final double chroma = Math.min(1, Math.min(l, 100 - l) / CUSTOM_ACCENT_CHROMA_FADE);
+                ramp[i] = new double[]{l, base[1] * chroma, base[2] * chroma};
+            }
+            return ramp;
+        }
+
+        Context context = Utils.getContext();
+        double[][] ramp = new double[accent.systemPalette.length][];
+        for (int i = 0; i < ramp.length; i++) {
+            ramp[i] = toLab(context.getColor(accent.systemPalette[i]));
+        }
+        return ramp;
     }
 
     @ColorInt
@@ -389,11 +552,19 @@ public final class ThemePatch {
 
     @ColorInt
     private static int tintBackground(@ColorInt int original, boolean dark, float tint) {
-        Palette palette = getPalette(dark);
-        if (palette == null) return original;
-
+        final Integer secondary = dark ? darkSecondaryColor : lightSecondaryColor;
         final int foreground = dark ? Color.WHITE : Color.BLACK;
-        final int tinted = ColorUtils.blendARGB(palette.background(), foreground, tint);
+        final int blended;
+        if (secondary != null) {
+            final float baseTint = dark ? DARK_SECONDARY_TINT : LIGHT_SECONDARY_TINT;
+            blended = ColorUtils.blendARGB(secondary, foreground, Math.max(0f, tint - baseTint));
+        } else {
+            Palette palette = getPalette(dark);
+            if (palette == null) return original;
+            blended = ColorUtils.blendARGB(palette.background(), foreground, tint);
+        }
+        // blendARGB truncates float alpha; calculateContrast rejects non-opaque backgrounds.
+        final int tinted = ColorUtils.setAlphaComponent(blended, 255);
         // Keep the stock fill if the icons and text on it would be hard to read.
         return ColorUtils.calculateContrast(foreground, tinted) >= MIN_TEXT_CONTRAST ? tinted : original;
     }
@@ -532,7 +703,8 @@ public final class ThemePatch {
                 Integer accentLogo = accentLogos.get(original);
                 if (accentLogo == null) {
                     String name = Utils.getContext().getResources().getResourceEntryName(original);
-                    accentLogo = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, ACCENT_LOGO_PREFIX + name);
+                    accentLogo = ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
+                            ACCENT_LOGO_PREFIX + Settings.THEME_ACCENT.get().logoPalette + "_" + name);
                     accentLogos.put(original, accentLogo);
                 }
                 return accentLogo;
@@ -544,19 +716,86 @@ public final class ThemePatch {
     }
 
     /**
+     * Injection point.
+     * Replaces the Color(long) call of every Compose palette constant.
+     */
+    public static long color(long argb) {
+        final int color = (int) argb;
+        try {
+            double[][] ramp = accentLab;
+            if (ramp != null && contains(ACCENT_RAMP, color)) {
+                return toComposeColor(getAccentColor(color, toLab(color)[0], ramp));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "color failure", ex);
+        }
+
+        return toComposeColor(color);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static long brandColor(long original) {
+        try {
+            double[][] ramp = accentLab;
+            if (ramp == null || !isSrgb(original)) {
+                return original;
+            }
+
+            final int color = toColor(original);
+            if (contains(BRAND_ORANGE, color)) {
+                return toComposeColor(getAccentColor(color,
+                        isDarkTheme ? BRAND_DARK_L : BRAND_LIGHT_L, ramp));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "brandColor failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     * Black and white filled buttons get a dark or light accent color.
+     */
+    public static long primaryColor(long original) {
+        try {
+            double[][] ramp = accentLab;
+            if (ramp == null || !isSrgb(original)) {
+                return original;
+            }
+
+            final int color = toColor(original);
+            final double l = toLab(color)[0];
+            if (l < PRIMARY_DARK_THRESHOLD_L) {
+                return toComposeColor(getAccentColor(color, PRIMARY_DARK_TARGET_L, ramp));
+            }
+            if (l > PRIMARY_LIGHT_THRESHOLD_L) {
+                return toComposeColor(getAccentColor(color, PRIMARY_LIGHT_TARGET_L, ramp));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "primaryColor failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
      * Injection point. Called after an activity sets its XML theme, which older screens use.
-     * The 'Material You' presets apply their colors on top of it.
+     * The 'Material You' presets apply their colors on top of it, and the accent colors use the dark state.
      */
     public static void setLegacyThemeColors(Context context) {
         try {
             // The styles use the Material 3 system colors of Android 14.
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                return;
+            String lightStyle = null;
+            String darkStyle = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                lightStyle = Settings.THEME_LIGHT.get().getLegacyStyleName();
+                darkStyle = Settings.THEME_DARK.get().getLegacyStyleName();
             }
-
-            String lightStyle = Settings.THEME_LIGHT.get().getLegacyStyleName();
-            String darkStyle = Settings.THEME_DARK.get().getLegacyStyleName();
-            if (lightStyle == null && darkStyle == null) {
+            // The accent colors need to know if the theme is dark.
+            if (lightStyle == null && darkStyle == null && accentLab == null) {
                 return;
             }
 
@@ -571,6 +810,7 @@ public final class ThemePatch {
             final boolean dark = isDark(canvas.resourceId != 0
                     ? context.getColor(canvas.resourceId)
                     : canvas.data);
+            isDarkTheme = dark;
             String style = dark ? darkStyle : lightStyle;
             if (style != null) {
                 theme.applyStyle(ResourceUtils.getIdentifier(ResourceType.STYLE,
@@ -583,6 +823,61 @@ public final class ThemePatch {
 
     private static boolean isDark(@ColorInt int color) {
         return ColorUtils.calculateLuminance(color) < DARK_LUMINANCE;
+    }
+
+    private static boolean contains(int[] colors, @ColorInt int color) {
+        for (final int value : colors) {
+            if (value == color) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return The accent ramp color with the given lightness, keeping the alpha of the original.
+     */
+    @ColorInt
+    private static int getAccentColor(@ColorInt int original, double lightness, double[][] ramp) {
+        double[] lab = interpolateLab(lightness, ramp);
+        return ColorUtils.setAlphaComponent(ColorUtils.LABToColor(lab[0], lab[1], lab[2]),
+                Color.alpha(original));
+    }
+
+    /**
+     * @param ramp Lab colors from light to dark.
+     */
+    private static double[] interpolateLab(double lightness, double[][] ramp) {
+        for (int i = 0; i < ramp.length - 1; i++) {
+            double[] light = ramp[i];
+            double[] dark = ramp[i + 1];
+            if (lightness >= dark[0]) {
+                final double span = light[0] - dark[0];
+                if (lightness >= light[0] || span <= 0) {
+                    return light;
+                }
+                final double fraction = (light[0] - lightness) / span;
+                return new double[]{
+                        lightness,
+                        light[1] + fraction * (dark[1] - light[1]),
+                        light[2] + fraction * (dark[2] - light[2])
+                };
+            }
+        }
+        return ramp[ramp.length - 1];
+    }
+
+    private static double[] toLab(@ColorInt int color) {
+        double[] lab = new double[3];
+        ColorUtils.colorToLAB(color, lab);
+        return lab;
+    }
+
+    /**
+     * Compose keeps the lower 32 bits empty for sRGB colors and uses them for other color spaces.
+     */
+    private static boolean isSrgb(long composeColor) {
+        return (int) composeColor == 0;
     }
 
     @ColorInt
