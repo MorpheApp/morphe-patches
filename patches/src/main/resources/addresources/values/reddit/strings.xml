@@ -150,7 +150,14 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_repost_button_download_summary">The Repost button below posts downloads the image, video or gallery item in one tap. Repost is still in the Share menu</string>
 
     <string name="morphe_screen_filters_title">Filters</string>
-    <string name="morphe_filters_screen_summary">Hide feed posts by flair or keyword</string>
+    <string name="morphe_filters_screen_summary">Hide feed posts by post type, flair or keyword</string>
+    <string name="morphe_content_type_filter_title">Content-type filter</string>
+    <string name="morphe_content_type_filter_summary">Show only one type of post in the Home and Popular feeds. Pages with no matching post keep one post, so the feed keeps loading. Posts in the Classic view are always shown. GIFs count as videos. Pull to refresh to apply</string>
+    <string name="morphe_content_type_filter_entry_all">All posts</string>
+    <string name="morphe_content_type_filter_entry_videos">Videos</string>
+    <string name="morphe_content_type_filter_entry_images">Images</string>
+    <string name="morphe_content_type_filter_entry_text">Text</string>
+    <string name="morphe_content_type_filter_entry_links">Links</string>
     <string name="morphe_flair_filters_title">Flair filters</string>
     <string name="morphe_flair_filters_summary">Hide feed posts with a flair of a community. Matching ignores case</string>
     <string name="morphe_flair_filters_empty">No flair filters</string>

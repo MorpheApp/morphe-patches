@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+    <string-array name="morphe_content_type_filter_entries">
+        <item>@string/morphe_content_type_filter_entry_all</item>
+        <item>@string/morphe_content_type_filter_entry_videos</item>
+        <item>@string/morphe_content_type_filter_entry_images</item>
+        <item>@string/morphe_content_type_filter_entry_text</item>
+        <item>@string/morphe_content_type_filter_entry_links</item>
+    </string-array>
+    <string-array name="morphe_content_type_filter_entry_values" translatable="false">
+        <item>ALL</item>
+        <item>VIDEOS</item>
+        <item>IMAGES</item>
+        <item>TEXT</item>
+        <item>LINKS</item>
+    </string-array>
+
     <!-- layout.autoscroll.feedAutoScrollPatch -->
     <string-array name="morphe_feed_auto_scroll_speed_entries">
         <item>@string/morphe_feed_auto_scroll_speed_entry_slow</item>
