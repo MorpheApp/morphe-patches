@@ -158,3 +158,37 @@ internal object TimelineMarkerConstructorFingerprint : Fingerprint(
     name = "<init>",
     parameters = listOf("J", "J", "I", "Ljava/lang/CharSequence;", "L")
 )
+
+/**
+ * Updates the chapter title next to the video time. Also sets the command to run when the
+ * chapter title is tapped, which only the chapter lists of the app have.
+ */
+internal object ChapterTitleUpdateFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = { "V" },
+    parameters = { listOf(TimelineMarkersArrayFingerprint.originalMethod.parameterTypes.first()) },
+    filters = listOf(
+        opcode(Opcode.INSTANCE_OF),
+        methodCall(smali = "Lj\$/util/Optional;->empty()Lj\$/util/Optional;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = MatchAfterWithin(3)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        methodCall(smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z")
+    )
+)
+
+/**
+ * Creates the controller of the chapter title next to the video time, from the player controls view.
+ */
+internal object ChapterTitleControllerFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;"),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "time_bar_chapter_title"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, name = "findViewById", location = MatchAfterWithin(3)),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = { ChapterTitleUpdateFingerprint.originalClassDef.type }
+        )
+    )
+)

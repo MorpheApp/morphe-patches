@@ -12,9 +12,12 @@ package app.morphe.patches.youtube.layout.sponsorblock
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
@@ -54,6 +57,7 @@ import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val SB_PREFERENCES_PACKAGE = "app.morphe.extension.youtube.sponsorblock.preferences"
 private const val YOUTUBE_PREFERENCES_PACKAGE = "app.morphe.extension.youtube.settings.preference"
@@ -454,6 +458,51 @@ val sponsorBlockPatch = patch(
                 "patch_setMarkersVisible",
                 SetTimelineMarkersVisibleFingerprint.method
             )
+        }
+
+        // Show the chapter title of SponsorBlock chapters as a button, as the app does for chapters
+        // that have a chapter list. The app runs the command of the chapter list when the chapter
+        // title is tapped. SponsorBlock chapters get the empty command, and the extension shows
+        // the chapters itself before the app gets the tap.
+        ChapterTitleUpdateFingerprint.let {
+            it.method.apply {
+                val markerListRegister = getInstruction<TwoRegisterInstruction>(
+                    it.instructionMatches.first().index
+                ).registerB
+                val moveResultIndex = it.instructionMatches[2].index
+                val commandRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+                val freeRegister = findFreeRegister(moveResultIndex + 1, markerListRegister, commandRegister)
+
+                val commandType = it.instructionMatches[4].fieldReference!!.type
+                val emptyCommandField = classDefBy(commandType).staticFields.first { field ->
+                    field.type == commandType
+                }
+
+                addInstructionsWithLabels(
+                    moveResultIndex + 1,
+                    """
+                        invoke-static { v$markerListRegister }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->showChapterTitleAsButton(Ljava/lang/Object;)Z
+                        move-result v$freeRegister
+                        if-eqz v$freeRegister, :not_sponsorblock
+                        sget-object v$commandRegister, $emptyCommandField
+                        invoke-static { v$commandRegister }, Lj${'$'}/util/Optional;->of(Ljava/lang/Object;)Lj${'$'}/util/Optional;
+                        move-result-object v$commandRegister
+                        :not_sponsorblock
+                        nop
+                    """
+                )
+            }
+        }
+
+        ChapterTitleControllerFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[1].index
+                val register = getInstruction<FiveRegisterInstruction>(index).registerC
+                addInstruction(
+                    index,
+                    "invoke-static { v$register }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setChapterTitleViews(Landroid/view/View;)V"
+                )
+            }
         }
 
         // FIXME: Skip buttons do not show in new player controls layout.

@@ -7,6 +7,11 @@
 
 package app.morphe.extension.youtube.sponsorblock;
 
+import android.annotation.SuppressLint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -15,14 +20,16 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeSet;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.youtube.patches.ChaptersHookPatch.TimelineMarker;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.sponsorblock.ui.SponsorBlockChaptersSheet;
+import app.morphe.extension.youtube.sponsorblock.ui.SponsorBlockChaptersSheet.ListedChapter;
 
 /**
  * Shows SponsorBlock chapters in the seekbar.
@@ -36,6 +43,9 @@ import app.morphe.extension.youtube.settings.Settings;
  * stored list of original chapters.
  * <p>
  * Hiding the SponsorBlock key makes the previously visible chapters key visible again.
+ * <p>
+ * The chapter title next to the video time opens a list of the chapters when tapped, if the app
+ * has a list of the chapters. For SponsorBlock chapters this class shows a list of the chapters.
  */
 @SuppressWarnings("unused")
 public final class SponsorBlockChapters {
@@ -125,10 +135,57 @@ public final class SponsorBlockChapters {
 
     /**
      * Marker lists created by this class, so they are not taken as original chapters
-     * when this class stores them.
+     * when this class stores them, and the chapters of each list to show when the chapter title is tapped.
      */
-    private static final Set<Object> createdMarkerLists =
-            Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
+    private static final Map<Object, List<ListedChapter>> createdMarkerLists =
+            Collections.synchronizedMap(new IdentityHashMap<>());
+
+    /**
+     * Chapters of the chapter title next to the video time, if the chapter title shows chapters
+     * created by this class.
+     */
+    @Nullable
+    private static volatile List<ListedChapter> chapterTitleChapters;
+
+    /**
+     * Names of the views of the chapter title that the app opens the chapter list with when tapped.
+     * Newer app versions put the chapter title in a container, which then gets the taps.
+     */
+    private static final String[] CHAPTER_TITLE_VIEW_NAMES = {
+            "time_bar_chapter_title_container",
+            "time_bar_chapter_title"
+    };
+
+    @SuppressLint("ClickableViewAccessibility")
+    private static final View.OnTouchListener chapterTitleTouchListener = (view, event) -> {
+        List<ListedChapter> chapters = chapterTitleChapters;
+        if (chapters == null) {
+            // Chapters of the app, which runs its own command when the chapter title is tapped.
+            return false;
+        }
+
+        try {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN -> {
+                    view.drawableHotspotChanged(event.getX(), event.getY());
+                    view.setPressed(true);
+                }
+                case MotionEvent.ACTION_UP -> {
+                    view.setPressed(false);
+                    if (event.getX() >= 0 && event.getX() <= view.getWidth()
+                            && event.getY() >= 0 && event.getY() <= view.getHeight()) {
+                        SponsorBlockChaptersSheet.show(view.getContext(), chapters);
+                    }
+                }
+                case MotionEvent.ACTION_CANCEL -> view.setPressed(false);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "chapterTitleTouchListener failure", ex);
+        }
+
+        // The app gets no part of the tap, so it does not run the empty command of the chapter title.
+        return true;
+    };
 
     /**
      * Injection point.
@@ -167,7 +224,7 @@ public final class SponsorBlockChapters {
                 return markerList;
             }
 
-            if (createdMarkerLists.contains(markerList)) {
+            if (createdMarkerLists.containsKey(markerList)) {
                 // Stored by this class.
                 return markerList;
             }
@@ -191,6 +248,38 @@ public final class SponsorBlockChapters {
         }
 
         return markerList;
+    }
+
+    /**
+     * Injection point.
+     * Called when the chapter title next to the video time is updated.
+     *
+     * @param markerList The marker list of the chapter title, or null if there are no chapters.
+     * @return If the chapter title should be shown as a button, as the app does for chapters
+     *         that it has a chapter list of.
+     */
+    public static boolean showChapterTitleAsButton(@Nullable Object markerList) {
+        List<ListedChapter> chapters = markerList == null ? null : createdMarkerLists.get(markerList);
+        chapterTitleChapters = chapters;
+        return chapters != null;
+    }
+
+    /**
+     * Injection point.
+     * Called when the player controls are created.
+     */
+    public static void setChapterTitleViews(View controlsView) {
+        try {
+            for (String name : CHAPTER_TITLE_VIEW_NAMES) {
+                final int id = ResourceUtils.getIdIdentifier(name);
+                View view = id == 0 ? null : controlsView.findViewById(id);
+                if (view != null) {
+                    view.setOnTouchListener(chapterTitleTouchListener);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setChapterTitleViews failure", ex);
+        }
     }
 
     /**
@@ -333,8 +422,20 @@ public final class SponsorBlockChapters {
             }
         }
 
-        Object markerList = store.patch_createMarkerList(createChapterMarkers(store, chapters));
-        createdMarkerLists.add(markerList);
+        List<ChapterPart> parts = splitIntoParts(chapters);
+        List<Object> markers = new ArrayList<>(parts.size());
+        List<ListedChapter> listedChapters = new ArrayList<>(parts.size());
+        for (int i = 0, size = parts.size(); i < size; i++) {
+            ChapterPart part = parts.get(i);
+            CharSequence title = part.chapter == null ? UNTITLED_CHAPTER_TITLE : part.chapter.title;
+            markers.add(store.patch_createChapterMarker(part.start, part.end, i, title));
+            if (part.chapter != null && TextUtils.getTrimmedLength(title) > 0) {
+                listedChapters.add(new ListedChapter(part.start, part.end, title, part.chapter.isSponsorBlock));
+            }
+        }
+
+        Object markerList = store.patch_createMarkerList(markers);
+        createdMarkerLists.put(markerList, listedChapters);
         return markerList;
     }
 
@@ -345,7 +446,7 @@ public final class SponsorBlockChapters {
      * contains it, otherwise the shortest original chapter, and parts that are in no chapter
      * become untitled chapters.
      */
-    private static List<Object> createChapterMarkers(TimelineMarkerStore store, List<Chapter> chapters) {
+    private static List<ChapterPart> splitIntoParts(List<Chapter> chapters) {
         final long videoLength = VideoInformation.getVideoLength();
 
         TreeSet<Long> boundaries = new TreeSet<>();
@@ -397,13 +498,7 @@ public final class SponsorBlockChapters {
             }
         }
 
-        List<Object> markers = new ArrayList<>(joinedParts.size());
-        for (int i = 0, size = joinedParts.size(); i < size; i++) {
-            ChapterPart part = joinedParts.get(i);
-            CharSequence title = part.chapter == null ? UNTITLED_CHAPTER_TITLE : part.chapter.title;
-            markers.add(store.patch_createChapterMarker(part.start, part.end, i, title));
-        }
-        return markers;
+        return joinedParts;
     }
 
     @Nullable
