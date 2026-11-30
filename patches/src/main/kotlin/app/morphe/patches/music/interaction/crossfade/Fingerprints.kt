@@ -134,7 +134,6 @@ internal object SleepTimerStateFingerprint : Fingerprint(
  * The sleep timer manager's state getter, which falls back to the inactive state.
  */
 private object SleepTimerStateGetterFingerprint : Fingerprint(
-    classFingerprint = null,
     isStatic = false,
     returnType = { SleepTimerStateFingerprint.originalClassDef.type },
     parameters = { listOf() },
@@ -222,7 +221,6 @@ internal val playerChainField: Field
  * A decorator in the player chain, which wraps another player of the chain.
  */
 internal object PlayerChainDelegateFingerprint : Fingerprint(
-    classFingerprint = null,
     interfaces = { listOf(playerChainField.type) },
     name = "<init>",
     custom = { _, classDef ->
@@ -234,7 +232,6 @@ internal object PlayerChainDelegateFingerprint : Fingerprint(
  * Creates an ExoPlayer from the player coordinator, its LoadControl and an index.
  */
 internal object PlayerFactoryFingerprint : Fingerprint(
-    classFingerprint = null,
     returnType = { EXO_PLAYER_TYPE },
     parameters = { listOf(PlayNextInQueueFingerprint.originalClassDef.type, "L", "I") }
 )
@@ -282,7 +279,6 @@ internal val coordinatorAnalyticsCollectorField: FieldReference
     get() = factoryCoordinatorFields.first { it.type != coordinatorSharedStateField.type }
 
 private object SharedStateImplementationFingerprint : Fingerprint(
-    classFingerprint = null,
     interfaces = { listOf(coordinatorSharedStateField.type) },
     name = "<init>",
     custom = { _, classDef -> classDef.isConcrete() }
@@ -301,7 +297,6 @@ internal val sharedStateClassType: String
     }
 
 private object AnalyticsCollectorImplementationFingerprint : Fingerprint(
-    classFingerprint = null,
     interfaces = { listOf(coordinatorAnalyticsCollectorField.type) },
     name = "<init>",
     custom = { _, classDef -> classDef.isConcrete() }
@@ -309,7 +304,7 @@ private object AnalyticsCollectorImplementationFingerprint : Fingerprint(
 
 /**
  * The class of the coordinator's AnalyticsCollector. 9.30 and older type the field with the
- * AnalyticsCollector interface, and 9.46 and newer with the class.
+ * AnalyticsCollector interface, and 9.32 and newer with the class.
  */
 internal val analyticsCollectorClassType: String
     get() = coordinatorAnalyticsCollectorField.type.let { type ->
@@ -435,17 +430,8 @@ internal object ExoPlayerReleaseFingerprint : Fingerprint(
     }
 )
 
-internal object ExoPlayerImplReleaseFingerprint : Fingerprint(
-    classFingerprint = ExoPlayerImplFingerprint,
-    returnType = "V",
-    parameters = listOf(),
-    custom = { method, _ ->
-        method.name == ExoPlayerReleaseFingerprint.originalMethod.name
-    }
-)
-
 /**
- * Older app versions release the AnalyticsCollector by calling its release method.
+ * 9.30 and older release the AnalyticsCollector by calling its release method.
  */
 internal object ExoPlayerReleaseCallsAnalyticsFingerprint : Fingerprint(
     classFingerprint = ExoPlayerImplFingerprint,
@@ -464,7 +450,7 @@ internal object ExoPlayerReleaseCallsAnalyticsFingerprint : Fingerprint(
 )
 
 /**
- * Newer app versions inline the AnalyticsCollector release and post it to its handler as a Runnable.
+ * 9.32 and newer inline the AnalyticsCollector release and post it to its handler as a Runnable.
  */
 internal object ExoPlayerReleasePostsAnalyticsFingerprint : Fingerprint(
     classFingerprint = ExoPlayerImplFingerprint,

@@ -705,7 +705,8 @@ public class CrossfadePatch {
             if (coordinator == null) {
                 coordinator = getCoordinatorFromAtad(atadInstance);
                 if (coordinator == null) {
-                    logError(() -> "Chained skip: coordinator null, aborting");
+                    // getCoordinatorFromAtad already logged why.
+                    logDebug(() -> "Chained skip: no coordinator for the current track, aborting");
                     abortCrossfadeNow();
                     return;
                 }

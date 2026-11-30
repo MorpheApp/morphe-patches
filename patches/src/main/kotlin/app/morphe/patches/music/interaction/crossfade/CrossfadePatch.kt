@@ -21,6 +21,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playservice.is_9_32_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -376,7 +377,7 @@ val crossfadePatch = patch(
             )
 
             // Registers the coordinator's MediaSession listener on the new player's
-            // AnalyticsCollector. 9.46 and newer have no AnalyticsCollector interface.
+            // AnalyticsCollector. 9.32 and newer have no AnalyticsCollector interface.
             val addListenerOpcode =
                 if (AccessFlags.INTERFACE.isSet(classDefBy(analyticsCollectorType).accessFlags)) {
                     "invoke-interface"
@@ -470,19 +471,22 @@ val crossfadePatch = patch(
         // Releasing a player also releases its AnalyticsCollector listener set, which the incoming
         // player shares, and the MediaSession would stop getting events. Skipped while releasing
         // an outgoing player.
-        //
-        // 9.30 and older call the collector's release method, and 9.46 and newer inline it. The
-        // app version in between that changed this is not known, so the release method is checked.
-        val releaseCallsAnalytics = ExoPlayerImplReleaseFingerprint.originalMethod.implementation!!
-            .instructions.any { instruction ->
-                (instruction as? ReferenceInstruction)?.reference.let { reference ->
-                    reference is MethodReference
-                            && reference.definingClass == analyticsCollectorType
-                            && reference.returnType == "V"
-                            && reference.parameterTypes.isEmpty()
-                }
+        if (is_9_32_or_greater) {
+            // The collector release is inlined and posted to its handler as a Runnable.
+            ExoPlayerReleasePostsAnalyticsFingerprint.let {
+                val postMatch = it.instructionMatches.last()
+                val runnableRegister = postMatch.instruction.registersUsed[1]
+                it.method.addInstructions(
+                    postMatch.index,
+                    """
+                        invoke-static/range { v$runnableRegister .. v$runnableRegister }, $EXTENSION_CLASS->filterAnalyticsRelease(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+                        move-result-object v$runnableRegister
+                    """
+                )
             }
-        if (releaseCallsAnalytics) {
+        } else {
+            // The call is made on the AnalyticsCollector interface, so the implementation is
+            // looked up by name.
             val analyticsReleaseName =
                 ExoPlayerReleaseCallsAnalyticsFingerprint.instructionMatches.first().methodReference.name
             analyticsCollectorClass.methods.first {
@@ -497,18 +501,6 @@ val crossfadePatch = patch(
                     nop
                 """
             )
-        } else {
-            ExoPlayerReleasePostsAnalyticsFingerprint.let {
-                val postMatch = it.instructionMatches.last()
-                val runnableRegister = postMatch.instruction.registersUsed[1]
-                it.method.addInstructions(
-                    postMatch.index,
-                    """
-                        invoke-static/range { v$runnableRegister .. v$runnableRegister }, $EXTENSION_CLASS->filterAnalyticsRelease(Ljava/lang/Runnable;)Ljava/lang/Runnable;
-                        move-result-object v$runnableRegister
-                    """
-                )
-            }
         }
 
         // endregion
