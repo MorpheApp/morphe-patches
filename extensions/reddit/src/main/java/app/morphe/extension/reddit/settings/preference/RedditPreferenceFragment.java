@@ -26,13 +26,15 @@ import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.reddit.settings.preference.categories.AdsPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.FiltersPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.LayoutPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.MiscellaneousPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.AboutPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.AdsAndFiltersPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.AppearancePreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.CommentsPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.HomeFeedPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.LinksSharingPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.MediaPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.NavigationBarPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.PostButtonsPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.SidebarPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.PostsPreferenceCategory;
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
@@ -64,13 +66,15 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         setPreferenceScreen(preferenceScreen);
 
         // Custom categories reference app specific Settings class.
-        new AdsPreferenceCategory(context, preferenceScreen);
-        new FiltersPreferenceCategory(context, preferenceScreen);
+        new AdsAndFiltersPreferenceCategory(context, preferenceScreen);
+        new HomeFeedPreferenceCategory(context, preferenceScreen);
+        new PostsPreferenceCategory(context, preferenceScreen);
+        new CommentsPreferenceCategory(context, preferenceScreen);
+        new MediaPreferenceCategory(context, preferenceScreen);
         new NavigationBarPreferenceCategory(context, preferenceScreen);
-        new SidebarPreferenceCategory(context, preferenceScreen);
-        new PostButtonsPreferenceCategory(context, preferenceScreen);
-        new LayoutPreferenceCategory(context, preferenceScreen);
-        new MiscellaneousPreferenceCategory(context, preferenceScreen);
+        new AppearancePreferenceCategory(context, preferenceScreen);
+        new LinksSharingPreferenceCategory(context, preferenceScreen);
+        new AboutPreferenceCategory(context, preferenceScreen);
 
         if (RedditSettingsStyle.isModernStyle()) {
             addSubPageToolbars(preferenceScreen);

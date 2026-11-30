@@ -25,11 +25,45 @@ App data from a newer version does not work with an older versions and the app m
 To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install the older version."</string>
     <string name="morphe_app_downgrade_dialog_open_app_info">Open app info</string>
 
-    <string name="morphe_ads_screen_summary">Feed and comment ads</string>
+    <string name="morphe_ads_and_filters_screen_title">Ads &amp; filters</string>
+    <string name="morphe_ads_and_filters_screen_summary">Ads, flair and keyword filters</string>
+    <string name="morphe_home_feed_screen_title">Feeds &amp; search</string>
+    <string name="morphe_home_feed_screen_summary">Home tabs, refresh, display, shelves and search</string>
+    <string name="morphe_home_feed_section_tabs_title">Home tabs</string>
+    <string name="morphe_home_feed_section_refresh_title">Refresh and scrolling</string>
+    <string name="morphe_home_feed_section_display_title">Display</string>
+    <string name="morphe_home_feed_section_shelves_title">Shelves and highlights</string>
+    <string name="morphe_home_feed_section_search_title">Search</string>
+    <string name="morphe_posts_screen_title">Posts</string>
+    <string name="morphe_posts_screen_summary">Buttons, gestures and reading</string>
+    <string name="morphe_posts_section_buttons_title">Buttons</string>
+    <string name="morphe_posts_section_gestures_title">Gestures</string>
+    <string name="morphe_posts_section_reading_title">Reading</string>
+    <string name="morphe_posts_section_post_page_title">Post page</string>
+    <string name="morphe_comments_screen_title">Comments</string>
+    <string name="morphe_comments_screen_summary">Bots, flairs, collapsing and indent lines</string>
+    <string name="morphe_media_screen_title">Media &amp; downloads</string>
+    <string name="morphe_media_screen_summary">Media viewer, video and downloads</string>
+    <string name="morphe_media_section_video_title">Video</string>
+    <string name="morphe_media_section_downloads_title">Downloads</string>
+    <string name="morphe_navigation_screen_title">Navigation</string>
+    <string name="morphe_navigation_screen_summary">Navigation bar, top bar and sidebar</string>
+    <string name="morphe_appearance_screen_title">Appearance</string>
+    <string name="morphe_appearance_screen_summary">Theme, fonts, screen and popups</string>
+    <string name="morphe_appearance_section_theme_fonts_title">Theme and fonts</string>
+    <string name="morphe_appearance_section_screen_title">Screen</string>
+    <string name="morphe_appearance_section_popups_banners_title">Popups and banners</string>
+    <string name="morphe_links_sharing_screen_title">Links, sharing and privacy</string>
+    <string name="morphe_links_sharing_screen_summary">Links, share links and private browsing</string>
+    <string name="morphe_links_sharing_section_links_title">Links</string>
+    <string name="morphe_links_sharing_section_sharing_title">Sharing</string>
+    <string name="morphe_links_sharing_section_privacy_title">Privacy</string>
+    <string name="morphe_about_and_backup_screen_title">About &amp; backup</string>
+    <string name="morphe_about_and_backup_screen_summary">About, import/export, language and debugging</string>
+
     <string name="morphe_hide_post_ads_title">Hide feed ads</string>
     <string name="morphe_hide_comment_ads_title">Hide comment ads</string>
 
-    <string name="morphe_navigation_bar_screen_summary">Bar style, buttons, search and tabs</string>
     <string name="morphe_navigation_bar_style_screen_title">Bar style</string>
     <string name="morphe_navigation_bar_category_behavior">Behavior</string>
     <string name="morphe_disable_bottom_bar_auto_hide_title">Keep bar visible while scrolling</string>
@@ -120,7 +154,6 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_subreddit_create_button_description">Create post in r/%s</string>
 
     <string name="morphe_screen_sidebar_title">Sidebar</string>
-    <string name="morphe_sidebar_screen_summary">Shelves and buttons in the sidebar</string>
     <string name="morphe_settings_in_sidebar_title">Show Morphe settings</string>
     <string name="morphe_settings_in_sidebar_summary">Shows the Morphe settings at the top of the sidebar</string>
     <string name="morphe_hide_popular_shelf_title">Hide Popular shelf</string>
@@ -133,7 +166,6 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_hide_resources_shelf_title">Hide Resources shelf</string>
     <string name="morphe_hide_about_shelf_title">Hide About shelf</string>
 
-    <string name="morphe_post_buttons_screen_summary">Buttons and counts on posts</string>
     <string name="morphe_hide_post_award_button_title">Hide Award button</string>
     <string name="morphe_hide_post_award_button_summary">Hides the Award button on posts and comments</string>
     <string name="morphe_hide_post_join_button_title">Hide Join button</string>
@@ -150,7 +182,6 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_repost_button_download_summary">The Repost button below posts downloads the image, video or gallery item in one tap. Repost is still in the Share menu</string>
 
     <string name="morphe_screen_filters_title">Filters</string>
-    <string name="morphe_filters_screen_summary">Hide feed posts by post type, flair or keyword</string>
     <string name="morphe_content_type_filter_title">Content-type filter</string>
     <string name="morphe_content_type_filter_summary">Show only one type of post in the Home and Popular feeds. Pages with no matching post keep one post, so the feed keeps loading. Posts in the Classic view are always shown. GIFs count as videos. Pull to refresh to apply</string>
     <string name="morphe_content_type_filter_entry_all">All posts</string>
@@ -175,14 +206,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_keyword_filters_invalid">Invalid regular expression: %s</string>
     <string name="morphe_filters_saved">Refresh the feed to apply the changes</string>
 
-    <string name="morphe_screen_layout_title">Layout</string>
-    <string name="morphe_layout_screen_summary">Feed, posts, comments, media and app</string>
-    <string name="morphe_layout_home_feed_title">Home feed</string>
-    <string name="morphe_layout_shelves_title">Shelves and sections</string>
-    <string name="morphe_layout_posts_title">Posts</string>
-    <string name="morphe_layout_comments_title">Comments</string>
     <string name="morphe_layout_media_viewer_title">Media viewer</string>
-    <string name="morphe_layout_app_title">App</string>
     <string name="morphe_copy_text_title">Copy text</string>
     <string name="morphe_copy_text_summary">Allows selecting and copying text in posts and comments</string>
     <string name="morphe_custom_font_title">Custom font</string>
@@ -317,7 +341,6 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_tablet_grid_feed_summary_on">Feeds are shown as a grid on tablets. Phones are unchanged</string>
     <string name="morphe_tablet_grid_feed_summary_off">Feeds are shown as a list</string>
 
-    <string name="morphe_miscellaneous_screen_summary">About, language, links, sharing and debugging</string>
     <string name="morphe_about_summary">Patch version and official links</string>
     <string name="morphe_share_link_domain_title">Share link domain</string>
     <string name="morphe_share_link_domain_summary">Domain used for shared links. Embed-friendly domains show a preview in chat apps such as Discord, and short share links are replaced by the full link</string>
