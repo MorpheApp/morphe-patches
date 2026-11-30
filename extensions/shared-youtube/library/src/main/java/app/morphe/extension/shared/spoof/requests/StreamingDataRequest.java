@@ -144,18 +144,29 @@ public class StreamingDataRequest {
             WebsiteSession.warmUp(clientOrder[0]);
         }
 
+        String appAuthorization = lastAppHeaders.get(AUTHORIZATION_HEADER);
         for (ClientType client : clientOrder) {
             if (skipClient(client)) {
                 continue;
             }
-            // Without an access token, the client is skipped.
-            // A connection error is not shown here, because the network may not be ready yet
-            // when the app starts, and the fetch of a video gets the token again.
-            if (client.supportsOAuth2 && client.requireLogin
-                    && !Utils.isNotEmpty(OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false))) {
-                continue;
+            // The visitor id is fetched with the Authorization header that the player request is sent with.
+            String authorization = null;
+            if (client.canLogin) {
+                if (Utils.isNotEmpty(appAuthorization)) {
+                    authorization = appAuthorization;
+                } else if (client.requireLogin) {
+                    continue;
+                }
+            } else if (client.supportsOAuth2 && client.requireLogin) {
+                // Without an access token, the client is skipped.
+                // A connection error is not shown here, because the network may not be ready yet
+                // when the app starts, and the fetch of a video gets the token again.
+                authorization = OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false);
+                if (!Utils.isNotEmpty(authorization)) {
+                    continue;
+                }
             }
-            VisitorIdRequester.getVisitorId(client);
+            VisitorIdRequester.getVisitorId(client, authorization);
         }
     }
 
@@ -550,10 +561,6 @@ public class StreamingDataRequest {
     }
 
     /**
-     * @return If the client comes after a web client in the order of this fetch,
-     *         so the streams are of the client used because the web client could not play the video.
-     */
-    /**
      * @return If the fetch is done, and its streams are of a client used because the web client
      *         could not play the video.
      */
@@ -663,6 +670,8 @@ public class StreamingDataRequest {
             connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
 
             signedInOnThread.set(false);
+            // Authorization header of the request, or null if the request is signed out.
+            String requestAuthorization = null;
 
             // The web sign in is used, and the request is made to the website host, as the website makes it:
             // MWEB, WEB.
@@ -691,6 +700,7 @@ public class StreamingDataRequest {
             // If the Bearer token is compatible and the user is logged in, the header is set:
             // ANDROID_CREATOR, ANDROID_MUSIC_REEL, ANDROID_MUSIC_NO_SDK, TV_SABR, TV_SIMPLY.
             else if (clientType.canLogin && authHeadersIncludes) {
+                requestAuthorization = authorization;
                 connection.setRequestProperty(AUTHORIZATION_HEADER, authorization);
                 signedInOnThread.set(true);
                 Logger.printDebug(() -> "Set auth header: " + clientType + ", videoId: " + videoId);
@@ -700,6 +710,7 @@ public class StreamingDataRequest {
             else if (clientType.supportsOAuth2 && clientType.requireLogin) {
                 String oauth2Authorization = OAuth2Requester.getAndUpdateAccessTokenIfNeeded(true);
                 if (Utils.isNotEmpty(oauth2Authorization)) {
+                    requestAuthorization = oauth2Authorization;
                     signedInOnThread.set(true);
                     connection.setRequestProperty(AUTHORIZATION_HEADER, oauth2Authorization);
                     Logger.printDebug(() -> "Set oauth2 auth header: " + clientType + ", videoId: " + videoId);
@@ -723,7 +734,7 @@ public class StreamingDataRequest {
             // Using the same visitorId across multiple clients increases the bot score.
             // To prevent this, each client uses a different visitorId.
             // See: https://github.com/MorpheApp/morphe-patches/issues/2283.
-            String visitorId = VisitorIdRequester.getVisitorId(clientType);
+            String visitorId = VisitorIdRequester.getVisitorId(clientType, requestAuthorization);
             // A signed in web client uses the visitor of its website session.
             if (webSignInHeaders != null) {
                 String sessionVisitorData = webSignIn.getVisitorData();
@@ -825,10 +836,12 @@ public class StreamingDataRequest {
 
             if (clientType.usePlayerEndpoint) {
                 playerResponse = PlayerResponse.parseFrom(inputStream);
-                VisitorIdRequester.updateVisitorIdIfNeed(clientType, playerResponse.getResponseContext().getVisitorData());
+                VisitorIdRequester.updateVisitorIdIfNeed(clientType, Boolean.TRUE.equals(signedInOnThread.get()),
+                        playerResponse.getResponseContext().getVisitorData());
             } else {
                 ReelItemWatchResponse reelItemWatchResponse = ReelItemWatchResponse.parseFrom(inputStream);
-                VisitorIdRequester.updateVisitorIdIfNeed(clientType, reelItemWatchResponse.getResponseContext().getVisitorData());
+                VisitorIdRequester.updateVisitorIdIfNeed(clientType, Boolean.TRUE.equals(signedInOnThread.get()),
+                        reelItemWatchResponse.getResponseContext().getVisitorData());
                 playerResponse = reelItemWatchResponse.getPlayerResponse();
             }
             PlayabilityStatus playabilityStatus = playerResponse.getPlayabilityStatus();
@@ -861,11 +874,13 @@ public class StreamingDataRequest {
                 return null;
             }
 
-            // In YouTube 20.21.37, manifestless live streams cannot be played using the SABR protocol, or there are playback issues.
-            // Until code to assemble the manifestUrl is implemented or code to override the exoPlayerConfig is ready,
-            // TV SABR clients in live streams will be temporarily fallbacked to TV DASH clients.
+            // The manifestless live streams of the TV SABR clients play at the live edge, but a seek in the DVR window
+            // (back from the live edge, or back to it) often fails: the app player cannot parse the media at the
+            // new position (fmt.unparseable, a null pointer in its fMP4 extractor) and the playback stops with an error.
+            // The player config is not the cause, the seek also fails with the whole player config of the app.
+            // These clients are fetched again with TV DASH for live streams and premieres.
             //
-            // TODO: Override other playerConfigs such as exoPlayerConfig.
+            // TODO: Find what the app player is missing to parse the SABR media of a seek in a live stream.
             if ((clientType == ClientType.TV_SABR || clientType == ClientType.TV_SABR_WII_U)
                     && Utils.containsAny(streamingData.getServerAbrStreamingUrl(), "yt_live_broadcast", "yt_premiere_broadcast")) {
                 Logger.printDebug(() -> "Live stream detected, fallback to TV dash");
@@ -882,7 +897,7 @@ public class StreamingDataRequest {
                     if ("yes".equals(Uri.parse(format.getUrl()).getQueryParameter("pcm2"))) {
                         Logger.printDebug(() -> "Visitor id is in the attestation A/B test: " + clientType
                                 + ", videoId: " + videoId);
-                        VisitorIdRequester.discardVisitorId(clientType);
+                        VisitorIdRequester.discardVisitorId(clientType, Boolean.TRUE.equals(signedInOnThread.get()));
                         newVisitorIdOnThread.set(true);
                         return null;
                     }
@@ -950,7 +965,7 @@ public class StreamingDataRequest {
             }
 
             return new StreamData(streamingDataBuffer, playerConfigBuffer, hasAndroidMedia, clientType,
-                    signedInOnThread.get());
+                    Boolean.TRUE.equals(signedInOnThread.get()));
         } catch (IOException | IllegalArgumentException ex) {
             // IllegalArgumentException: a response that is not valid base64.
             Logger.printException(() -> "Failed to write player response for video stream", ex);

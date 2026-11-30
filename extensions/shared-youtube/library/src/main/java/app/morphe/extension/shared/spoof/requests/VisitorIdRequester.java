@@ -20,12 +20,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
-import app.morphe.extension.shared.oauth2.requests.OAuth2Requester;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
@@ -50,14 +49,34 @@ public final class VisitorIdRequester {
             "?prettyPrint=false&fields=responseContext.visitorData";
 
 
+    /**
+     * Suffix of the key of the visitor id that a client which can be signed in uses for its signed out requests,
+     * such as in the incognito mode of the app.
+     */
+    private static final String SIGNED_OUT_KEY_SUFFIX = "_SIGNED_OUT";
+
     // To prevent bot scores from increasing, a different visitorId must be used for each client.
     // Generally, the expiration date of a visitorId is quite long (over 2 years).
     @GuardedBy("itself")
-    private static final Map<ClientType, VisitorData> cache = new HashMap<>(
+    private static final Map<String, VisitorData> cache = new HashMap<>(
             2 * ClientType.values().length);
 
     static {
         loadVisitorIds();
+    }
+
+    /**
+     * The server asks a signed out request that has the visitor id of the signed in requests
+     * to sign in to confirm it is not a bot, so a client that can be signed in has another visitor id
+     * for its signed out requests.
+     *
+     * @param signedIn If the requests of the client are signed in to an account.
+     */
+    private static String getCacheKey(ClientType clientType, boolean signedIn) {
+        if (signedIn || !(clientType.canLogin || clientType.supportsOAuth2)) {
+            return clientType.name();
+        }
+        return clientType.name() + SIGNED_OUT_KEY_SUFFIX;
     }
 
     private static void loadVisitorIds() {
@@ -69,19 +88,22 @@ public final class VisitorIdRequester {
             JSONObject json = new JSONObject(clientIds);
             synchronized (cache) {
                 for (ClientType clientType : ClientType.values()) {
-                    JSONObject visitorJson = json.optJSONObject(clientType.name());
-                    if (visitorJson != null) {
+                    for (String key : List.of(getCacheKey(clientType, true), getCacheKey(clientType, false))) {
+                        JSONObject visitorJson = json.optJSONObject(key);
+                        if (visitorJson == null || cache.containsKey(key)) {
+                            continue;
+                        }
                         VisitorData visitor = new VisitorData(
                                 visitorJson.getString("visitorId"),
                                 visitorJson.getLong("fetchedTime")
                         );
                         final boolean isNotExpired = visitor.isNotExpired();
                         if (isNotExpired) {
-                            cache.put(clientType, visitor);
+                            cache.put(key, visitor);
                         }
                         // Don't log visitor id and use UTC timezone to not leak device timezone.
                         Logger.printDebug(() -> (isNotExpired ? "Loaded visitorId" : "Ignoring expired")
-                                + " clientType: " + clientType
+                                + " key: " + key
                                 + " fetchedTime: " + visitor.getFetchedTimeFormatted());
                     }
                 }
@@ -92,23 +114,26 @@ public final class VisitorIdRequester {
         }
     }
 
-    private static void saveVisitorId(ClientType clientType, String visitorId, boolean updatedByPlayer) {
-        Logger.printDebug(() -> "Save visitorId for clientType: " + clientType + " updated by player: " + updatedByPlayer);
+    private static void saveVisitorId(String key, String visitorId, boolean updatedByPlayer) {
+        Logger.printDebug(() -> "Save visitorId for key: " + key + " updated by player: " + updatedByPlayer);
 
         synchronized (cache) {
-            cache.put(clientType, new VisitorData(visitorId, System.currentTimeMillis()));
+            cache.put(key, new VisitorData(visitorId, System.currentTimeMillis()));
             saveCache();
         }
     }
 
     /**
      * Removes the visitor id of a client, so a new one is fetched for its next request.
+     *
+     * @param signedIn If the request of the client was signed in to an account.
      */
-    public static void discardVisitorId(ClientType clientType) {
-        Logger.printDebug(() -> "Discard visitorId for clientType: " + clientType);
+    public static void discardVisitorId(ClientType clientType, boolean signedIn) {
+        String key = getCacheKey(clientType, signedIn);
+        Logger.printDebug(() -> "Discard visitorId for key: " + key);
 
         synchronized (cache) {
-            cache.remove(clientType);
+            cache.remove(key);
             saveCache();
         }
     }
@@ -117,12 +142,12 @@ public final class VisitorIdRequester {
     private static void saveCache() {
         JSONObject json = new JSONObject();
         try {
-            for (Map.Entry<ClientType, VisitorData> entry : cache.entrySet()) {
+            for (Map.Entry<String, VisitorData> entry : cache.entrySet()) {
                 VisitorData visitor = entry.getValue();
                 JSONObject data = new JSONObject()
                         .put("visitorId", visitor.visitorId)
                         .put("fetchedTime", visitor.fetchedTime);
-                json.put(entry.getKey().name(), data);
+                json.put(entry.getKey(), data);
             }
             SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_CLIENT_IDS.save(json.toString());
         } catch (JSONException ex) {
@@ -130,11 +155,16 @@ public final class VisitorIdRequester {
         }
     }
 
+    /**
+     * @param authorization The Authorization header the requests of the client are sent with,
+     *                      or null if they are signed out. A visitor id that is not saved yet is fetched with it.
+     */
     @Nullable
-    public static String getVisitorId(ClientType clientType) {
+    public static String getVisitorId(ClientType clientType, @Nullable String authorization) {
+        String key = getCacheKey(clientType, Utils.isNotEmpty(authorization));
         VisitorData cachedData;
         synchronized (cache) {
-            cachedData = cache.get(clientType);
+            cachedData = cache.get(key);
         }
         if (cachedData != null && cachedData.isNotExpired()) {
             return cachedData.visitorId;
@@ -144,20 +174,21 @@ public final class VisitorIdRequester {
             return null;
         }
 
-        String fetchedVisitorId = send(clientType);
+        String fetchedVisitorId = send(clientType, authorization);
         if (Utils.isNotEmpty(fetchedVisitorId)) {
-            saveVisitorId(clientType, fetchedVisitorId, false);
+            saveVisitorId(key, fetchedVisitorId, false);
         }
         return fetchedVisitorId;
     }
 
     /**
+     * @param signedIn  If the request of the client was signed in to an account.
      * @param visitorId The visitor id included in the response from the '/player' or '/reel/reel_item_watch' endpoint.
      */
-    public static void updateVisitorIdIfNeed(ClientType clientType, @Nullable String visitorId) {
+    public static void updateVisitorIdIfNeed(ClientType clientType, boolean signedIn, @Nullable String visitorId) {
         // If it is not null, it means a new visitor id has been issued.
         if (Utils.isNotEmpty(visitorId)) {
-            saveVisitorId(clientType, visitorId, true);
+            saveVisitorId(getCacheKey(clientType, signedIn), visitorId, true);
         }
     }
 
@@ -196,7 +227,7 @@ public final class VisitorIdRequester {
     }
 
     @Nullable
-    private static String send(ClientType clientType) {
+    private static String send(ClientType clientType, @Nullable String authorization) {
         final long start = System.currentTimeMillis();
         try {
             Utils.verifyOffMainThread();
@@ -211,18 +242,8 @@ public final class VisitorIdRequester {
             connection.setRequestMethod("POST");
             connection.setRequestProperty("Accept-Language", "en-GB, en;q=0.9");
             connection.setRequestProperty("Content-Type", "application/json");
-            if (clientType.canLogin) {
-                if (!AuthUtils.isNotLoggedIn()) {
-                    String authorization = AuthUtils.getAuthorization();
-                    if (Utils.isNotEmpty(authorization)) {
-                        connection.setRequestProperty("Authorization", authorization);
-                    }
-                }
-            } else if (clientType.supportsOAuth2) {
-                String oauth2Authorization = OAuth2Requester.getAndUpdateAccessTokenIfNeeded(true);
-                if (!AuthUtils.isNotLoggedIn() && Utils.isNotEmpty(oauth2Authorization)) {
-                    connection.setRequestProperty("Authorization", oauth2Authorization);
-                }
+            if (Utils.isNotEmpty(authorization)) {
+                connection.setRequestProperty("Authorization", authorization);
             }
             connection.setRequestProperty("User-Agent", clientType.getUserAgent());
             connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(clientType.id));

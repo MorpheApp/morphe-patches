@@ -32,7 +32,8 @@ public final class PoTokenManager {
             return poTokenResult;
         }
 
-        String visitorId = VisitorIdRequester.getVisitorId(clientType);
+        // The web clients are signed in with the cookies of the website, and not with an Authorization header.
+        String visitorId = VisitorIdRequester.getVisitorId(clientType, null);
 
         try {
             PoTokenGenerator poTokenGenerator = new PoTokenGenerator();
