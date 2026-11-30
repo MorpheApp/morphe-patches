@@ -60,11 +60,6 @@ internal object PlayerVolumeFingerprint : Fingerprint(
     )
 )
 
-internal object AudioVideoToggleFingerprint : Fingerprint(
-    returnType = "V",
-    strings = listOf("Failed to update user last selected audio")
-)
-
 internal object PauseVideoFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf(
@@ -527,69 +522,6 @@ internal object ExoPlayerGetCurrentPositionFingerprint : Fingerprint(
     custom = { method, classDef ->
         method.name != ExoPlayerGetDurationFingerprint.originalMethod.name
                 && isInExoPlayerImplHierarchy(classDef)
-    }
-)
-
-// endregion
-
-// region Audio/video mode
-
-/**
- * 9.28+ merges the audio/video state provider with unrelated classes, so it is found
- * by its enum getter and static mode checks instead of by field position.
- */
-internal fun ClassDef.findPlaybackModeStateGetter() = methods.firstOrNull { method ->
-    !AccessFlags.STATIC.isSet(method.accessFlags)
-            && method.parameterTypes.isEmpty()
-            && method.returnType.startsWith("L")
-            && classDefByOrNull(method.returnType)?.let { AccessFlags.ENUM.isSet(it.accessFlags) } == true
-            && methods.any { check ->
-        AccessFlags.STATIC.isSet(check.accessFlags)
-                && check.returnType == "Z"
-                && check.parameterTypes.map { it.toString() } == listOf(method.returnType)
-    }
-}
-
-internal val playbackModeStateProviderField: Field
-    get() = AudioVideoToggleFingerprint.originalClassDef.fields.first { field ->
-        field.type.startsWith("L") && classDefByOrNull(field.type)?.findPlaybackModeStateGetter() != null
-    }
-
-/**
- * Sets the audio/video mode state and broadcasts it.
- */
-internal object SetPlaybackModeStateFingerprint : Fingerprint(
-    definingClass = { playbackModeStateProviderField.type },
-    isStatic = false,
-    returnType = { "V" },
-    parameters = {
-        listOf(classDefBy(playbackModeStateProviderField.type).findPlaybackModeStateGetter()!!.returnType)
-    },
-    filters = listOf(
-        opcode(Opcode.IGET_OBJECT),
-        methodCall(opcodes = listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_INTERFACE))
-    ),
-    custom = { method, _ ->
-        !AccessFlags.CONSTRUCTOR.isSet(method.accessFlags)
-    }
-)
-
-/**
- * The state broadcast, which calls an internal setter that does not notify subscribers.
- */
-internal object StateBroadcastFingerprint : Fingerprint(
-    definingClass = { SetPlaybackModeStateFingerprint.instructionMatches.last().methodReference.definingClass },
-    returnType = { "V" },
-    parameters = { listOf(OBJECT_TYPE) },
-    filters = listOf(
-        methodCall(
-            opcodes = listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_INTERFACE),
-            returnType = "V",
-            parameters = listOf(OBJECT_TYPE),
-        )
-    ),
-    custom = { method, _ ->
-        method.name == SetPlaybackModeStateFingerprint.instructionMatches.last().methodReference.name
     }
 )
 

@@ -7,7 +7,8 @@
 
 package app.morphe.extension.music.patches;
 
-import android.annotation.SuppressLint;
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -15,9 +16,6 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.SystemClock;
 import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
@@ -27,13 +25,14 @@ import org.json.JSONObject;
 import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -43,6 +42,7 @@ import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.music.patches.jam.QueueCommand;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -65,33 +65,44 @@ public final class EnableAudioVideoSwitchPatch {
         boolean patch_atvLocal();
     }
 
-    private static final class Item {
-        final String videoId;
-        String type;
-        String title;
-
-        Item(String videoId, String type, String title) {
-            this.videoId = videoId;
-            this.type = type;
-            this.title = title;
-        }
+    /**
+     * Added during patching to the audio/video switch dispatcher.
+     */
+    public interface SwitchAccess {
+        /**
+         * If the user may switch (YouTube Music Premium). Otherwise, the app shows a paywall.
+         */
+        boolean patch_canSwitchNatively();
     }
 
     interface Condition {
         boolean ok();
     }
 
-    private static final String OEMBED_URL = "https://www.youtube.com/oembed?format=json&url="
-            + "https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D";
+    /**
+     * A track of the up next panel or of search results.
+     *
+     * @param counterparts Other versions the app links to the track.
+     */
+    private record Track(String videoId, String type, String title, String artist, List<Track> counterparts) {
+    }
+
     static final String INNERTUBE_URL = "https://music.youtube.com/youtubei/v1/";
     /**
      * Public InnerTube API key of the YouTube Music Android app (ANDROID_MUSIC client).
      * It is not a secret and is the same for every user.
      */
-    static final String INNERTUBE_KEY_QUERY ="?key=AIzaSyAOghZGza2MQSZkY_zfZ370N-PUdXEo8AI";
+    static final String INNERTUBE_KEY_QUERY = "?key=AIzaSyAOghZGza2MQSZkY_zfZ370N-PUdXEo8AI";
     static final String SEARCH_URL = INNERTUBE_URL + "search" + INNERTUBE_KEY_QUERY;
+    private static final String NEXT_URL = INNERTUBE_URL + "next" + INNERTUBE_KEY_QUERY;
+
+    private static final String ANDROID_CLIENT_NAME = "ANDROID_MUSIC";
+    private static final String ANDROID_CLIENT_VERSION = "7.27.52";
+    /** The up next panel links the versions of a track for this client. */
+    private static final String WEB_CLIENT_NAME = "WEB_REMIX";
+    private static final String WEB_CLIENT_VERSION = "1.20260914.01.00";
     private static final String USER_AGENT =
-            "com.google.android.apps.youtube.music/7.27.52 (Linux; U; Android 14)";
+            "com.google.android.apps.youtube.music/" + ANDROID_CLIENT_VERSION + " (Linux; U; Android 14)";
 
     static final String AUDIO_TYPE = "MUSIC_VIDEO_TYPE_ATV";
     static final String VIDEO_TYPE = "MUSIC_VIDEO_TYPE_OMV";
@@ -100,6 +111,18 @@ public final class EnableAudioVideoSwitchPatch {
     private static final double FULL_MATCH_SCORE = 1.0d;
     /** Lower scores are usually a different song, so no switch is made. */
     private static final double MIN_MATCH_SCORE = FULL_MATCH_SCORE;
+
+    /** Words of other recordings of a song, such as a live version. Both titles must have the same ones. */
+    private static final Set<String> VERSION_WORDS = Set.of(
+            "acoustic", "cover", "demo", "extended", "instrumental", "karaoke", "live",
+            "nightcore", "remix", "slowed", "sped"
+    );
+
+    /** Positions closer to the start are not restored. */
+    private static final long MIN_POSITION_TO_RESTORE_MILLISECONDS = 3_000;
+    private static final long SEEK_RETRY_MILLISECONDS = 500;
+    private static final long MAX_WAIT_FOR_SEEK_MILLISECONDS = 5_000;
+    private static final long MAX_WAIT_FOR_OTHER_VERSION_MILLISECONDS = 3_000;
 
     private static volatile boolean busy;
 
@@ -124,59 +147,54 @@ public final class EnableAudioVideoSwitchPatch {
         Logger.printDebug(() -> "audio/video switch: captured queue " + access.hashCode());
     }
 
-    public static void installAudioVideoSwitchInterceptor(View pill) {
+    /**
+     * Injection point. The user tapped the song/video switch.
+     *
+     * @return If the switch is handled here, instead of the app showing its paywall.
+     */
+    public static boolean onSwitchClicked(Object dispatcher) {
         try {
-            if (pill == null || !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return;
-            Context context = pill.getContext();
-            pill.post(() -> attachInterceptor(pill, pill, context));
-        } catch (Exception ex) {
-            Logger.printException(() -> "installAudioVideoSwitchInterceptor failed", ex);
-        }
-    }
-
-    @SuppressLint("ClickableViewAccessibility")
-    private static void attachInterceptor(View pill, View view, Context context) {
-        try {
-            if (view == null) return;
-            final boolean[] claimed = {false};
-            view.setOnTouchListener((target, event) -> {
-                if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) {
-                    claimed[0] = false;
-                    return false;
-                }
-                switch (event.getActionMasked()) {
-                    case MotionEvent.ACTION_DOWN:
-                        claimed[0] = isLeftHalf(pill, event);
-                        break;
-                    case MotionEvent.ACTION_CANCEL:
-                        claimed[0] = false;
-                        break;
-                    default:
-                        break;
-                }
-                if (!claimed[0]) return false;
-                if (event.getActionMasked() == MotionEvent.ACTION_UP) openCounterpart(context);
-                return true;
-            });
-            if (view instanceof ViewGroup group) {
-                for (int i = 0, childCount = group.getChildCount(); i < childCount; i++) {
-                    attachInterceptor(pill, group.getChildAt(i), context);
-                }
+            if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
+            // A version switched to here can have no link to the original in the app,
+            // so the app would only change the mode instead of returning to the original.
+            if (((SwitchAccess) dispatcher).patch_canSwitchNatively()
+                    && !switchedVersions.containsKey(VideoInformation.getVideoId())) {
+                return false;
             }
+            return switchVersion((AudioVideoModeAccess) dispatcher);
         } catch (Exception ex) {
-            Logger.printException(() -> "attachInterceptor failed", ex);
+            Logger.printException(() -> "onSwitchClicked failure", ex);
+            return false;
         }
     }
 
-    private static boolean isLeftHalf(View pill, MotionEvent event) {
-        int[] location = new int[2];
-        pill.getLocationOnScreen(location);
-        return event.getRawX() - location[0] < pill.getWidth() / 2f;
+    /**
+     * Injection point. The user tapped the song/video switch of a track the app has no other version for.
+     *
+     * @return If the switch is handled here, instead of the app showing that there is no other version.
+     */
+    public static boolean onSwitchUnavailable(Object dispatcher) {
+        try {
+            if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
+            return switchVersion((AudioVideoModeAccess) dispatcher);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSwitchUnavailable failure", ex);
+            return false;
+        }
     }
 
-    private static void openCounterpart(Context context) {
-        if (busy) return;
+    private static boolean switchVersion(AudioVideoModeAccess mode) {
+        // Crossfade plays songs only, and its own switch hook tells why video is not available.
+        if (Settings.CROSSFADE_ENABLED.isAvailable() && CrossfadePatch.isCrossfadeActive()) {
+            return false;
+        }
+        if (busy) return true;
         busy = true;
+
+        final boolean toVideo = mode.patch_isAudioMode();
+        final long position = VideoInformation.getVideoTime();
+        final Context context = Utils.getContext();
+        final WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
 
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -186,24 +204,81 @@ public final class EnableAudioVideoSwitchPatch {
                     Logger.printDebug(() -> "audio/video switch: no current video");
                     return;
                 }
-                String known = switchedVersions.get(currentId);
-                String targetId = known != null ? known : resolveCounterpart(currentId);
-                if (!VideoInformation.isVideoId(targetId) || targetId.equals(currentId)) {
-                    Logger.printDebug(
-                            () -> "audio/video switch: no counterpart for " + currentId);
+
+                Track current = loadTrack(currentId);
+                Logger.printDebug(() -> "audio/video switch: " + currentId + " toVideo: " + toVideo
+                        + " position: " + position + (current == null ? " not in up next"
+                        : " type: " + current.type + " linked versions: " + current.counterparts.size()));
+                if (current != null && !current.type.isEmpty() && isAudio(current.type) != toVideo) {
+                    // Already the wanted version, such as a music video played as a song.
+                    Logger.printDebug(() -> "audio/video switch: changing the mode of " + currentId);
+                    Utils.runOnMainThread(() -> setMode(modeRef, toVideo));
                     return;
                 }
+
+                String known = switchedVersions.get(currentId);
+                String targetId = known != null ? known : findOtherVersion(current, toVideo);
+                if (!VideoInformation.isVideoId(targetId) || targetId.equals(currentId)) {
+                    Logger.printDebug(() -> "audio/video switch: no other version of " + currentId);
+                    Utils.runOnMainThread(() -> Utils.showToastShort(str(toVideo
+                            ? "morphe_music_audio_video_switch_no_video"
+                            : "morphe_music_audio_video_switch_no_audio")));
+                    return;
+                }
+
                 rememberSwitch(currentId, targetId);
                 AutoSongVersionPatch.keepChosenVersion(targetId, currentId);
                 if (!switchInQueue(context, access, currentId, targetId)) {
                     openWatch(context, targetId);
+                    return;
+                }
+
+                if (await(() -> targetId.equals(VideoInformation.getVideoId()),
+                        MAX_WAIT_FOR_OTHER_VERSION_MILLISECONDS)) {
+                    final long switchTime = SystemClock.uptimeMillis();
+                    Utils.runOnMainThread(() -> {
+                        setMode(modeRef, toVideo);
+                        restorePosition(targetId, position, switchTime);
+                    });
                 }
             } catch (Exception ex) {
-                Logger.printException(() -> "openCounterpart failure", ex);
+                Logger.printException(() -> "switchVersion failure", ex);
             } finally {
                 busy = false;
             }
         });
+        return true;
+    }
+
+    private static boolean isAudio(String type) {
+        return AUDIO_TYPE.equals(type);
+    }
+
+    private static void setMode(WeakReference<AudioVideoModeAccess> modeRef, boolean video) {
+        AudioVideoModeAccess mode = modeRef.get();
+        if (mode == null || mode.patch_isAudioMode() != video) return;
+        if (video) {
+            mode.patch_restoreVideoMode();
+        } else {
+            mode.patch_setAudioMode();
+        }
+    }
+
+    /**
+     * The other version starts at the beginning, so it seeks once its playback time is known.
+     */
+    private static void restorePosition(String videoId, long position, long switchTime) {
+        if (position < MIN_POSITION_TO_RESTORE_MILLISECONDS
+                || !videoId.equals(VideoInformation.getVideoId())
+                || SystemClock.uptimeMillis() - switchTime > MAX_WAIT_FOR_SEEK_MILLISECONDS) {
+            return;
+        }
+        // Until the new time is reported, the time is still the one of the previous version.
+        if (VideoInformation.getVideoTime() < position && VideoInformation.seekTo(position)) {
+            return;
+        }
+        Utils.runOnMainThreadDelayed(() -> restorePosition(videoId, position, switchTime),
+                SEEK_RETRY_MILLISECONDS);
     }
 
     @Nullable
@@ -417,37 +492,93 @@ public final class EnableAudioVideoSwitchPatch {
         });
     }
 
+    // region Finding the other version
+
+    /**
+     * The track as shown in the up next panel, with the other versions the app links to it.
+     */
     @Nullable
-    private static String resolveCounterpart(String currentId) throws Exception {
-        JSONObject metadata = requestJson(OEMBED_URL + currentId, null);
+    private static Track loadTrack(String videoId) throws Exception {
+        JSONObject response = requestJson(NEXT_URL, WEB_CLIENT_NAME, WEB_CLIENT_VERSION,
+                new JSONObject().put("videoId", videoId).put("isAudioOnly", true));
 
-        String title = metadata.optString("title", "");
-        String author = metadata.optString("author_name", "");
-        if (title.trim().isEmpty()) return null;
+        List<JSONObject> wrappers = new ArrayList<>();
+        collect(response, "playlistPanelVideoWrapperRenderer", wrappers);
+        for (JSONObject wrapper : wrappers) {
+            List<JSONObject> versions = new ArrayList<>();
+            versions.add(child(wrapper, "primaryRenderer", "playlistPanelVideoRenderer"));
+            JSONArray counterparts = wrapper.optJSONArray("counterpart");
+            for (int i = 0; counterparts != null && i < counterparts.length(); i++) {
+                versions.add(child(counterparts.optJSONObject(i), "counterpartRenderer", "playlistPanelVideoRenderer"));
+            }
 
-        JSONObject response = requestJson(SEARCH_URL, buildQuery(title, author));
+            Track track = null;
+            List<Track> others = new ArrayList<>();
+            for (JSONObject row : versions) {
+                if (row == null) continue;
+                Track version = panelTrack(row, List.of());
+                if (videoId.equals(version.videoId)) track = version;
+                else others.add(version);
+            }
+            if (track != null) return panelTrack(rowOf(versions, videoId), others);
+        }
 
-        Map<String, Item> items = new LinkedHashMap<>();
+        List<JSONObject> rows = new ArrayList<>();
+        collect(response, "playlistPanelVideoRenderer", rows);
+        JSONObject row = rowOf(rows, videoId);
+        return row == null ? null : panelTrack(row, List.of());
+    }
+
+    @Nullable
+    private static JSONObject rowOf(List<JSONObject> rows, String videoId) {
+        for (JSONObject row : rows) {
+            if (row != null && videoId.equals(row.optString("videoId"))) return row;
+        }
+        return null;
+    }
+
+    private static Track panelTrack(JSONObject row, List<Track> counterparts) {
+        JSONObject endpoint = child(row, "navigationEndpoint", "watchEndpoint");
+        JSONObject byline = row.optJSONObject("longBylineText");
+        JSONArray runs = byline == null ? null : byline.optJSONArray("runs");
+        JSONObject firstRun = runs == null ? null : runs.optJSONObject(0);
+        return new Track(
+                row.optString("videoId"),
+                endpoint == null ? "" : musicVideoType(endpoint),
+                flatten(row.opt("title"), 0),
+                firstRun == null ? "" : firstRun.optString("text"),
+                counterparts
+        );
+    }
+
+    /**
+     * The version the app links to the track, otherwise a search result with the same title.
+     */
+    @Nullable
+    private static String findOtherVersion(@Nullable Track current, boolean toVideo) throws Exception {
+        if (current == null || current.title.trim().isEmpty()) return null;
+
+        for (Track version : current.counterparts) {
+            if (VideoInformation.isVideoId(version.videoId) && !version.type.isEmpty()
+                    && isAudio(version.type) != toVideo) {
+                Logger.printDebug(() -> "audio/video switch: linked version " + version.videoId);
+                return version.videoId;
+            }
+        }
+
+        JSONObject response = requestJson(SEARCH_URL, ANDROID_CLIENT_NAME, ANDROID_CLIENT_VERSION,
+                new JSONObject().put("query", buildQuery(current.title, current.artist)));
+        Map<String, Track> items = new LinkedHashMap<>();
         collectItems(response, "", items);
 
-        String currentType = null;
-        for (Item item : items.values()) {
-            if (!currentId.equals(item.videoId) || item.type.isEmpty()) continue;
-            currentType = item.type;
-            break;
-        }
-        if (!AUDIO_TYPE.equals(currentType) && !VIDEO_TYPE.equals(currentType)) {
-            if (author.trim().endsWith("- Topic")) currentType = AUDIO_TYPE;
-        }
-        if (!AUDIO_TYPE.equals(currentType) && !VIDEO_TYPE.equals(currentType)) return null;
-
-        String wantedType = AUDIO_TYPE.equals(currentType) ? VIDEO_TYPE : AUDIO_TYPE;
-        String resolvedType = currentType;
-        Item best = null;
+        Track best = null;
         double bestScore = -1.0d;
-        for (Item item : items.values()) {
-            if (!wantedType.equals(item.type) || currentId.equals(item.videoId)) continue;
-            double itemScore = score(title, item.title);
+        for (Track item : items.values()) {
+            if (current.videoId.equals(item.videoId) || item.type.isEmpty()
+                    || isAudio(item.type) == toVideo || !sameVersion(current.title, item.title)) {
+                continue;
+            }
+            double itemScore = score(current.title, item.title);
             if (itemScore > bestScore) {
                 bestScore = itemScore;
                 best = item;
@@ -455,14 +586,14 @@ public final class EnableAudioVideoSwitchPatch {
         }
         String resolved = best == null || bestScore < MIN_MATCH_SCORE ? null : best.videoId;
         final double resolvedScore = bestScore;
-        Logger.printDebug(() -> "audio/video switch: " + currentId + " (" + resolvedType
-                + ") -> " + resolved + " score: " + resolvedScore);
+        Logger.printDebug(() -> "audio/video switch: " + current.videoId + " -> " + resolved
+                + " score: " + resolvedScore);
         return resolved;
     }
 
-    private static String buildQuery(String title, String author) {
+    private static String buildQuery(String title, String artist) {
         StringBuilder query = new StringBuilder(stripDecorations(title).trim());
-        String channel = stripDecorations(author)
+        String channel = stripDecorations(artist)
                 .replaceFirst("(?i)\\s*-\\s*Topic\\s*$", "")
                 .replaceFirst("(?i)\\s*VEVO\\s*$", "")
                 .trim();
@@ -478,18 +609,28 @@ public final class EnableAudioVideoSwitchPatch {
         return value.replaceAll("\\s*[(\\[].*?[)\\]]", " ");
     }
 
+    /**
+     * A live, remix or other version is a different recording than the original.
+     */
+    private static boolean sameVersion(String expected, String actual) {
+        return versionWords(expected).equals(versionWords(actual));
+    }
+
+    private static Set<String> versionWords(String title) {
+        Set<String> words = new LinkedHashSet<>();
+        for (String word : title.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+")) {
+            if (VERSION_WORDS.contains(word)) words.add(word);
+        }
+        return words;
+    }
+
     private static double score(String expected, String actual) {
         String left = normalize(expected);
         String right = normalize(actual);
         if (left.isEmpty() || right.isEmpty()) return 0.0d;
-        return normalizeScore(left, right);
-    }
-
-    private static double normalizeScore(String left, String right) {
         if (left.contains(right) || right.contains(left)) return FULL_MATCH_SCORE;
         Set<String> a = new LinkedHashSet<>(Arrays.asList(left.split(" ")));
         Set<String> b = new LinkedHashSet<>(Arrays.asList(right.split(" ")));
-        if (a.isEmpty() || b.isEmpty()) return 0.0d;
         int common = 0;
         for (String token : a) {
             if (b.contains(token)) common++;
@@ -504,7 +645,34 @@ public final class EnableAudioVideoSwitchPatch {
         return text.replaceAll("\\s+", " ").trim();
     }
 
-    private static void collectItems(Object node, String nearestTitle, Map<String, Item> out) {
+    @Nullable
+    private static JSONObject child(@Nullable JSONObject object, String... names) {
+        for (String name : names) {
+            if (object == null) return null;
+            object = object.optJSONObject(name);
+        }
+        return object;
+    }
+
+    private static void collect(Object node, String key, List<JSONObject> out) {
+        if (node instanceof JSONObject object) {
+            JSONObject match = object.optJSONObject(key);
+            if (match != null) {
+                out.add(match);
+                return;
+            }
+            Iterator<String> keys = object.keys();
+            while (keys.hasNext()) {
+                collect(object.opt(keys.next()), key, out);
+            }
+        } else if (node instanceof JSONArray array) {
+            for (int i = 0; i < array.length(); i++) {
+                collect(array.opt(i), key, out);
+            }
+        }
+    }
+
+    private static void collectItems(Object node, String nearestTitle, Map<String, Track> out) {
         if (node instanceof JSONObject object) {
             String ownTitle = directTitle(object);
             if (!ownTitle.isEmpty()) nearestTitle = ownTitle;
@@ -526,18 +694,20 @@ public final class EnableAudioVideoSwitchPatch {
         }
     }
 
-    private static void addEndpoint(JSONObject endpoint, String nearestTitle, Map<String, Item> out) {
+    private static void addEndpoint(JSONObject endpoint, String nearestTitle, Map<String, Track> out) {
         String videoId = endpoint.optString("videoId", "");
         if (!VideoInformation.isVideoId(videoId)) return;
         String type = musicVideoType(endpoint);
 
-        Item existing = out.get(videoId);
+        Track existing = out.get(videoId);
         if (existing == null) {
-            out.put(videoId, new Item(videoId, type, nearestTitle));
-            return;
+            out.put(videoId, new Track(videoId, type, nearestTitle, "", List.of()));
+        } else if (existing.type.isEmpty() || existing.title.isEmpty()) {
+            out.put(videoId, new Track(videoId,
+                    existing.type.isEmpty() ? type : existing.type,
+                    existing.title.isEmpty() ? nearestTitle : existing.title,
+                    "", List.of()));
         }
-        if (existing.type.isEmpty()) existing.type = type;
-        if (existing.title.isEmpty()) existing.title = nearestTitle;
     }
 
     static String musicVideoType(JSONObject endpoint) {
@@ -582,33 +752,27 @@ public final class EnableAudioVideoSwitchPatch {
         return "";
     }
 
-    private static JSONObject requestJson(String url, String searchQuery) throws Exception {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+    private static JSONObject requestJson(String url, String clientName, String clientVersion,
+                                          JSONObject payload) throws Exception {
+        HttpURLConnection connection = Requester.openConnection(url);
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(15_000);
+        connection.setRequestProperty("User-Agent", USER_AGENT);
 
-        if (searchQuery == null) {
-            connection.setRequestMethod("GET");
-            connection.setRequestProperty("User-Agent", "Mozilla/5.0");
-        } else {
-            connection.setRequestProperty("User-Agent", USER_AGENT);
-            byte[] body = new JSONObject()
-                    .put("query", searchQuery)
-                    .put("context", new JSONObject()
-                            .put("client", new JSONObject()
-                                    .put("clientName", "ANDROID_MUSIC")
-                                    .put("clientVersion", "7.27.52")
-                                    .put("androidSdkVersion", 34)
-                                    .put("hl", "en")
-                                    .put("gl", "US")))
-                    .toString()
-                    .getBytes(StandardCharsets.UTF_8);
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(body);
-            }
+        JSONObject client = new JSONObject()
+                .put("clientName", clientName)
+                .put("clientVersion", clientVersion)
+                .put("hl", "en")
+                .put("gl", "US");
+        if (ANDROID_CLIENT_NAME.equals(clientName)) client.put("androidSdkVersion", 34);
+        byte[] body = payload.put("context", new JSONObject().put("client", client))
+                .toString()
+                .getBytes(StandardCharsets.UTF_8);
+        connection.setRequestMethod("POST");
+        connection.setDoOutput(true);
+        connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+        try (OutputStream output = connection.getOutputStream()) {
+            output.write(body);
         }
 
         final int status = connection.getResponseCode();
@@ -617,4 +781,6 @@ public final class EnableAudioVideoSwitchPatch {
         }
         return new JSONObject(Requester.parseErrorString(connection));
     }
+
+    // endregion
 }

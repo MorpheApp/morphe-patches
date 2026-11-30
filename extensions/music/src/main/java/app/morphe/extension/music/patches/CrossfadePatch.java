@@ -40,6 +40,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
@@ -161,36 +162,6 @@ public class CrossfadePatch {
         Object patch_getPlayerChain();
         void patch_playNextInQueue();
         void patch_loadVideoWith(Object descriptor);
-    }
-
-    public interface VideoToggleAccess {
-        boolean patch_isAudioMode();
-        void patch_forceAudioModeSilent();
-        void patch_restoreVideoModeSilent();
-        /**
-         * Notifies subscribers, so ones left stale by the silent variants resync.
-         */
-        void patch_restoreVideoMode();
-    }
-
-    /**
-     * Only called by the methods the patch adds to the audio/video mode state provider.
-     */
-    public interface PlaybackModeStateAccess {
-        /**
-         * Sets the state without notifying subscribers.
-         */
-        void patch_silentSetState(Object state);
-    }
-
-    /**
-     * Only called by {@link PlaybackModeStateAccess#patch_silentSetState(Object)}.
-     */
-    public interface StateBroadcastAccess {
-        /**
-         * Sets the broadcast value without notifying subscribers.
-         */
-        void patch_silentSet(Object state);
     }
 
     public interface DelegateAccess {
@@ -2123,6 +2094,13 @@ public class CrossfadePatch {
     }
 
     /**
+     * Crossfade plays in audio mode only, unless the user paused it.
+     */
+    static boolean isCrossfadeActive() {
+        return CROSSFADE_ENABLED && !isCrossfadePaused;
+    }
+
+    /**
      * Injection point.
      */
     public static boolean shouldBlockVideoToggle(Object nba) {
@@ -2130,7 +2108,7 @@ public class CrossfadePatch {
         lastNbaRef = new WeakReference<>(nba);
         tryAttachLongPressHandler();
         try {
-            VideoToggleAccess toggle = (VideoToggleAccess) nba;
+            AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
             boolean isAudioMode = toggle.patch_isAudioMode();
 
             logDebug(() -> "videoToggle: isAudioMode=" + isAudioMode
@@ -2142,7 +2120,7 @@ public class CrossfadePatch {
             if (isCrossfadePaused) {
                 if (isAudioMode) {
                     try {
-                        ((VideoToggleAccess) nba).patch_restoreVideoMode();
+                        ((AudioVideoModeAccess) nba).patch_restoreVideoMode();
                         inVideoMode = true;
                         audioModeWasForced = false;
                         manualToggleSuppressionUntil = System.currentTimeMillis() + 500;
@@ -2182,7 +2160,7 @@ public class CrossfadePatch {
             Object chain = player.patch_getPlayerChain();
             int depth = 0;
             while (chain != null) {
-                if (chain instanceof VideoToggleAccess) {
+                if (chain instanceof AudioVideoModeAccess) {
                     final int depthFinal = depth;
                     final Object chainFinal = chain;
                     logDebug(() -> "findNbaInChain: found nba @" + System.identityHashCode(chainFinal)
@@ -2215,7 +2193,7 @@ public class CrossfadePatch {
             return;
         }
         try {
-            VideoToggleAccess toggle = (VideoToggleAccess) nba;
+            AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
             if (!toggle.patch_isAudioMode()) {
                 toggle.patch_forceAudioModeSilent();
                 inVideoMode = false;
@@ -2231,7 +2209,7 @@ public class CrossfadePatch {
         Object nba = lastNbaRef.get();
         if (nba == null) return;
         try {
-            ((VideoToggleAccess) nba).patch_restoreVideoModeSilent();
+            ((AudioVideoModeAccess) nba).patch_restoreVideoModeSilent();
             inVideoMode = true;
             logDebug(() -> "Silently restored video mode preference (ready for next crossfade)");
         } catch (Exception e) {
@@ -2246,7 +2224,7 @@ public class CrossfadePatch {
         }
         if (nba != null) {
             try {
-                VideoToggleAccess toggle = (VideoToggleAccess) nba;
+                AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
                 boolean isAudio = toggle.patch_isAudioMode();
                 inVideoMode = !isAudio;
                 return !isAudio;
