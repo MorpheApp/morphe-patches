@@ -152,11 +152,10 @@ val hideNavigationButtonsPatch = patch(
                 val tabModelFields = instanceFields.filter { field -> field.type == tabModelType }
 
                 // Returns every pre-built tab UI model, including the ones the app doesn't show.
-                addMethod(
-                    name = "patch_getTabModels",
-                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                    returnType = "[Ljava/lang/Object;",
-                    smali = buildString {
+                addPatchInterface(
+                    EXTENSION_NAVIGATION_TAB_FACTORY_INTERFACE,
+                    "patch_getTabModels",
+                    buildString {
                         appendLine("const/16 v0, ${tabModelFields.size}")
                         appendLine("new-array v0, v0, [Ljava/lang/Object;")
                         tabModelFields.forEachIndexed { index, field ->
@@ -167,8 +166,6 @@ val hideNavigationButtonsPatch = patch(
                         appendLine("return-object v0")
                     }
                 )
-
-                interfaces.add(EXTENSION_NAVIGATION_TAB_FACTORY_INTERFACE)
             }
 
             BottomNavTabFactoryListFingerprint.let {
@@ -208,11 +205,10 @@ val hideNavigationButtonsPatch = patch(
 
             BottomNavScreenListBuilderFingerprint.classDef.apply {
                 // Opens a tab as if its navigation bar button was tapped.
-                addMethod(
-                    name = "patch_openTab",
-                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
-                    smali = """
+                addPatchInterface(
+                    EXTENSION_NAVIGATION_SCREEN_INTERFACE,
+                    "patch_openTab",
+                    """
                         new-instance v0, $clickType
                         check-cast p1, ${clickConstructor.parameterTypes[1]}
                         check-cast p2, ${clickConstructor.parameterTypes[2]}
@@ -221,8 +217,6 @@ val hideNavigationButtonsPatch = patch(
                         return-void
                     """
                 )
-
-                interfaces.add(EXTENSION_NAVIGATION_SCREEN_INTERFACE)
             }
 
             ProfileTabAvatarIconFingerprint.let {
@@ -239,12 +233,10 @@ val hideNavigationButtonsPatch = patch(
 
                 mutableClassDefBy(sessionModeField.definingClass).apply {
                     // Builds the avatar icon the You tab shows while signed in, in its unselected state.
-                    addMethod(
-                        name = "patch_createAvatarIcon",
-                        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                        returnType = "Ljava/lang/Object;",
-                        parameters = listOf("Ljava/lang/Object;"),
-                        smali = """
+                    addPatchInterface(
+                        EXTENSION_AVATAR_ICON_FACTORY_INTERFACE,
+                        "patch_createAvatarIcon",
+                        """
                             iget-object v0, p0, $sessionModeField
                             invoke-static { v0 }, $signedInMethod
                             move-result v0
@@ -263,8 +255,6 @@ val hideNavigationButtonsPatch = patch(
                             return-object v0
                         """
                     )
-
-                    interfaces.add(EXTENSION_AVATAR_ICON_FACTORY_INTERFACE)
 
                     methods.filter { method -> method.name == "<init>" }.forEach { constructor ->
                         constructor.addInstructions(
