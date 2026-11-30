@@ -13,6 +13,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
@@ -25,6 +27,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -246,67 +249,6 @@ val hideNavigationButtonsPatch = patch(
                 interfaces.add(EXTENSION_NAVIGATION_SCREEN_INTERFACE)
             }
 
-            // Home has two top bar variants with the same search icon.
-            SearchIconFingerprint.matchAll().firstOrNull()?.let { searchIconMatch ->
-                val searchIconField = searchIconMatch.instructionMatches.last().fieldReference
-                val tabModelCtor = TabModelConstructorFingerprint(tabModelType).method
-                val tabModelField = mutableClassDefBy(clickType).instanceFields.first { field ->
-                    field.type == tabModelType
-                }
-                val clickInvokeMatch = BottomNavTabClickInvokeFingerprint(clickType)
-                val unitField = clickInvokeMatch.instructionMatches.first().fieldReference
-
-                mutableClassDefBy(tabModelType).apply {
-                    ImmutableMethod(
-                        type,
-                        "patch_newSearchTab",
-                        listOf(
-                            ImmutableMethodParameter("I", null, null),
-                            ImmutableMethodParameter("I", null, null)
-                        ),
-                        "Ljava/lang/Object;",
-                        AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(10)
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                new-instance v0, $tabModelType
-                                sget-object v1, Lcom/reddit/launch/bottomnav/BottomNavTab;->MyCommunities:Lcom/reddit/launch/bottomnav/BottomNavTab;
-                                move v2, p1
-                                move v3, p2
-                                sget-object v4, $searchIconField
-                                const/4 v5, 0x0
-                                const/4 v6, 0x0
-                                invoke-direct/range { v0 .. v6 }, $tabModelCtor
-                                return-object v0
-                            """
-                        )
-                    }.also(methods::add)
-
-                    interfaces.add(EXTENSION_SEARCH_TAB_FACTORY_INTERFACE)
-                }
-
-                clickInvokeMatch.method.addInstructionsWithLabels(
-                    0,
-                    """
-                        move-object/from16 v0, p0
-                        iget-object v0, v0, $clickType->${tabModelField.name}:$tabModelType
-                        invoke-static { v0 }, $EXTENSION_CLASS->onTabClick(Ljava/lang/Object;)Z
-                        move-result v0
-                        if-eqz v0, :run
-                        sget-object v0, $unitField
-                        return-object v0
-                        :run
-                        nop
-                    """
-                )
-
-                IsSearchTabSupportedFingerprint.method.returnEarly(true)
-            }
-
             ProfileTabAvatarIconFingerprint.let {
                 val sessionModeField = it.instructionMatches[1].fieldReference
                 val signedInMethod = it.instructionMatches[2].methodReference
@@ -454,6 +396,71 @@ val hideNavigationButtonsPatch = patch(
             }
 
             setExtensionIsPatchIncluded(EXTENSION_PROFILE_BUTTON_CLASS)
+        }
+
+        // endregion
+
+        // region Search tab
+
+        // Same versions as the glass Search button, which provides the search action.
+        if (is_2026_47_0_or_greater) {
+            val searchIconField = SearchIconFingerprint.matchAll(1..2).first()
+                .instructionMatches.last().fieldReference
+            val tabModelConstructor = BottomNavTabUiModelConstructorFingerprint.method
+
+            // Creates a tab UI model for Search. MyCommunities is a tab the app never shows,
+            // so the injected model can use it.
+            mutableClassDefBy(tabModelType).apply {
+                ImmutableMethod(
+                    type,
+                    "patch_newSearchTab",
+                    emptyList(),
+                    "Ljava/lang/Object;",
+                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(8)
+                ).toMutable().apply {
+                    addInstructions(
+                        0,
+                        """
+                            new-instance v0, $tabModelType
+                            sget-object v1, Lcom/reddit/launch/bottomnav/BottomNavTab;->MyCommunities:Lcom/reddit/launch/bottomnav/BottomNavTab;
+                            const v2, ${resourceId(ResourceType.STRING, "action_search")}
+                            const v3, ${resourceId(ResourceType.STRING, "click_label_search_reddit")}
+                            sget-object v4, $searchIconField
+                            const/4 v5, 0x0
+                            const/4 v6, 0x0
+                            invoke-direct/range { v0 .. v6 }, $tabModelConstructor
+                            return-object v0
+                        """
+                    )
+                }.also(methods::add)
+
+                interfaces.add(EXTENSION_SEARCH_TAB_FACTORY_INTERFACE)
+            }
+
+            BottomNavTabClickInvokeFingerprint.let {
+                val tabModelField = it.instructionMatches.first().fieldReference
+                val unitField = it.instructionMatches.last().fieldReference
+
+                it.method.addInstructionsWithLabels(
+                    0,
+                    """
+                        move-object/from16 v0, p0
+                        iget-object v0, v0, $tabModelField
+                        invoke-static { v0 }, $EXTENSION_CLASS->onTabClick(Ljava/lang/Object;)Z
+                        move-result v0
+                        if-eqz v0, :original
+                        sget-object v0, $unitField
+                        return-object v0
+                        :original
+                        nop
+                    """
+                )
+            }
+
+            IsSearchTabSupportedFingerprint.method.returnEarly(true)
         }
 
         // endregion

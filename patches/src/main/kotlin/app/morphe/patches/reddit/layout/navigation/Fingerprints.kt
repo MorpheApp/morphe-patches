@@ -259,7 +259,8 @@ internal object SubredditHeaderStateToStringFingerprint : Fingerprint(
 )
 
 /**
- * Icon composable of the Search bar at the top of Home.
+ * Search button of the Home top bar. Home has two top bar variants that both match,
+ * and both use the same search icon.
  */
 internal object SearchIconFingerprint : Fingerprint(
     filters = listOf(
@@ -267,44 +268,52 @@ internal object SearchIconFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.SGET_OBJECT,
             type = COMPOSABLE_LAMBDA_TYPE,
-            location = MatchAfterWithin(4)
+            location = MatchAfterWithin(8)
         )
     )
 )
 
 /**
- * Constructor of a modern navigation tab UI model.
+ * Constructor of the navigation tab UI model with all fields.
  */
-internal class TabModelConstructorFingerprint(tabModelType: String) :
-    Fingerprint(
-        definingClass = tabModelType,
-        name = "<init>",
-        parameters = listOf(
-            "Lcom/reddit/launch/bottomnav/BottomNavTab;",
-            "I",
-            "I",
-            COMPOSABLE_LAMBDA_TYPE,
-            "Ljava/lang/Integer;",
-            "Ljava/lang/Integer;"
-        )
+internal object BottomNavTabUiModelConstructorFingerprint : Fingerprint(
+    classFingerprint = BottomNavTabUiModelToStringFingerprint,
+    name = "<init>",
+    parameters = listOf(
+        "Lcom/reddit/launch/bottomnav/BottomNavTab;",
+        "I",
+        "I",
+        COMPOSABLE_LAMBDA_TYPE,
+        "Ljava/lang/Integer;",
+        "Ljava/lang/Integer;"
     )
+)
 
 /**
  * Invoke method of the click handler a navigation bar tab runs when tapped.
  */
-internal class BottomNavTabClickInvokeFingerprint(clickType: String) :
-    Fingerprint(
-        definingClass = clickType,
-        name = "invoke",
-        parameters = listOf(),
-        returnType = "Ljava/lang/Object;",
-        filters = listOf(
-            fieldAccess(
-                opcode = Opcode.SGET_OBJECT,
-                definingClass = "Lkotlin/Unit;"
-            )
+internal object BottomNavTabClickInvokeFingerprint : Fingerprint(
+    classFingerprint = BottomNavTabClickFingerprint,
+    name = "invoke",
+    parameters = listOf(),
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        // Tab UI model of the clicked tab.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lcom/reddit/launch/bottomnav/BottomNavTab;",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = "Lkotlin/Unit;"
         )
     )
+)
 
 /**
  * Extension method patched to return true when Search-tab creation is supported.

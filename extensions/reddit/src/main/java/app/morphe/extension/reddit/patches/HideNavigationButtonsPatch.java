@@ -22,9 +22,7 @@ import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
-import kotlin.jvm.functions.Function0;
 
 @SuppressWarnings("unused")
 public final class HideNavigationButtonsPatch {
@@ -65,11 +63,11 @@ public final class HideNavigationButtonsPatch {
     }
 
     /**
-     * Interface to create a Search navigation tab model.
+     * Interface to create a Search tab UI model, added to the modern tab UI model class.
      */
     public interface SearchTabFactoryInterface {
-        // Method is added during patching.
-        Object patch_newSearchTab(int labelResId, int clickResId);
+        // Methods are added during patching.
+        Object patch_newSearchTab();
     }
 
     public static final String TAB_HOME = "Home";
@@ -101,8 +99,6 @@ public final class HideNavigationButtonsPatch {
     private static volatile Object profileIcon;
     @Nullable
     private static volatile Object searchTabModel;
-    @Nullable
-    private static Boolean searchTabInBar;
 
     static {
         for (NavigationButtonLegacy button : NavigationButtonLegacy.values()) {
@@ -118,38 +114,38 @@ public final class HideNavigationButtonsPatch {
         return false;  // Modified during patching.
     }
 
+    /**
+     * @return If the app version supports the Search tab.
+     */
     @SuppressWarnings("SameReturnValue")
     public static boolean isSearchTabSupported() {
         return false; // Modified during patching.
     }
 
-    public static boolean isSearchTabInBar() {
-        Boolean cached = searchTabInBar;
-        if (cached != null) {
-            return cached;
-        }
-        boolean result = isSearchTabSupported()
-                && GlassNavigationBarPatch.isSearchButtonEnabled()
-                && Boolean.FALSE.equals(parseSetting().get(TAB_SEARCH));
-        searchTabInBar = result;
-        return result;
+    /**
+     * @return If the Search tab is added to the navigation bar.
+     *         The tab is only offered while the glass Search button is enabled.
+     */
+    public static boolean isSearchTabAdded() {
+        return isSearchTabSupported() && Boolean.FALSE.equals(parseSetting().get(TAB_SEARCH));
     }
 
     /**
      * Injection point.
+     *
+     * @param tabModel Tab UI model of the tapped navigation bar tab.
+     * @return If the tap was handled and the app must not open a tab.
      */
-    public static boolean onTabClick(@Nullable Object model) {
+    public static boolean onTabClick(@Nullable Object tabModel) {
         try {
-            if (model != null && model == searchTabModel) {
-                Function0<?> action = GlassNavigationBarSearchButton.getSearchAction();
-                if (action != null) {
-                    action.invoke();
-                }
+            if (tabModel != null && tabModel == searchTabModel) {
+                GlassNavigationBarSearchButton.openSearch();
                 return true;
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onTabClick failure", ex);
         }
+
         return false;
     }
 
@@ -363,15 +359,14 @@ public final class HideNavigationButtonsPatch {
                 result.add(model);
             }
 
+            // Any tab UI model can create the Search tab model.
             if (isSearchTabSupported()
                     && GlassNavigationBarPatch.isSearchButtonEnabled()
                     && !listed.contains(TAB_SEARCH)
-                    && !result.isEmpty()
-                    && result.get(0) instanceof SearchTabFactoryInterface factory) {
-                Object searchModel = getOrCreateSearchTabModel(factory);
-                if (searchModel != null && added.add(TAB_SEARCH)) {
-                    result.add(searchModel);
-                }
+                    && models.length > 0
+                    && models[0] instanceof SearchTabFactoryInterface factory) {
+                result.add(getSearchTabModel(factory));
+                added.add(TAB_SEARCH);
             }
 
             synchronized (extraTabs) {
@@ -385,25 +380,18 @@ public final class HideNavigationButtonsPatch {
         }
     }
 
-    @Nullable
-    private static Object getOrCreateSearchTabModel(SearchTabFactoryInterface factory) {
-        Object existing = searchTabModel;
-        if (existing != null) {
-            return existing;
+    private static Object getSearchTabModel(SearchTabFactoryInterface factory) {
+        Object model = searchTabModel;
+        if (model == null) {
+            model = factory.patch_newSearchTab();
+            searchTabModel = model;
         }
-        final int labelResId = ResourceUtils.getIdentifier(ResourceType.STRING, "action_search");
-        final int clickResId = ResourceUtils.getIdentifier(ResourceType.STRING, "click_label_search_reddit");
-        if (labelResId == 0 || clickResId == 0) {
-            return null;
-        }
-        Object created = factory.patch_newSearchTab(labelResId, clickResId);
-        searchTabModel = created;
-        return created;
+        return model;
     }
 
     @Nullable
     private static String getTabName(@Nullable Object item) {
-        // MyCommunities is unused by Reddit's bar, so it carries the injected Search model.
+        // The Search tab model uses the MyCommunities tab, which the app never shows.
         if (item != null && item == searchTabModel) {
             return TAB_SEARCH;
         }

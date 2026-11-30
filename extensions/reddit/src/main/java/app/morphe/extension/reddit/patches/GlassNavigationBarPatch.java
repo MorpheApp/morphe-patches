@@ -289,6 +289,8 @@ public final class GlassNavigationBarPatch {
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+    private static final boolean SEARCH_TAB_ADDED = SEARCH_BUTTON_ENABLED
+            && HideNavigationButtonsPatch.isSearchTabAdded();
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
@@ -715,8 +717,11 @@ public final class GlassNavigationBarPatch {
         return SEARCH_BUTTON_ENABLED;
     }
 
+    /**
+     * @return If the round search button is shown, which it is not while Search is a navigation bar tab.
+     */
     static boolean isSearchButtonShown() {
-        return isSearchButtonActive() && !HideNavigationButtonsPatch.isSearchTabInBar();
+        return isSearchButtonActive() && !SEARCH_TAB_ADDED;
     }
 
     private static boolean isBarPillActive() {
