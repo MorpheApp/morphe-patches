@@ -13,10 +13,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
@@ -36,12 +38,15 @@ import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
@@ -53,6 +58,8 @@ private const val TOP_TABS_EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/GlassNavigationBarTopTabs;"
 private const val NEUTRAL_COLORS_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/GlassNavigationBarPatch$NeutralColors;"
+private const val BAR_LABEL_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/GlassNavigationBarPatch$BarLabel;"
 private const val TOP_TABS_LIST_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/GlassNavigationBarTopTabs$ListState;"
 
@@ -666,6 +673,149 @@ val glassNavigationBarPatch = patch(
                     move-object/from16 p0, v0
                 """
             )
+        }
+
+        if (is_2026_47_0_or_greater) {
+            IsLabelBesideIconSupportedFingerprint.method.returnEarly(true)
+
+            val labelField = BarLabelConstructorFingerprint.instructionMatches[0].fieldReference
+            mutableClassDefBy(labelType).addPatchInterface(
+                BAR_LABEL_INTERFACE,
+                "patch_getLabel",
+                labelField
+            )
+
+            BottomNavRowMeasureFingerprint.let {
+                val tabLabelField = it.instructionMatches[6].fieldReference
+                if (tabLabelField.definingClass != labelType) {
+                    mutableClassDefBy(tabLabelField.definingClass).addPatchInterface(
+                        BAR_LABEL_INTERFACE,
+                        "patch_getLabel",
+                        tabLabelField
+                    )
+                }
+
+                it.method.apply {
+                    // Hook B first (higher index) so the layoutDirection match index stays valid.
+                    val constraintsMatch = it.instructionMatches[8]
+                    val widthRegister = constraintsMatch.instruction.registersUsed[0]
+                    val measuredRegister = it.instructionMatches[10].instruction.registersUsed[0]
+
+                    if (maxOf(widthRegister, measuredRegister) > 15) {
+                        throw PatchException("Register above v15: v$widthRegister, v$measuredRegister")
+                    }
+
+                    addInstructionsAtControlFlowLabel(
+                        constraintsMatch.index,
+                        """
+                            invoke-static { v$widthRegister, v$measuredRegister }, $EXTENSION_CLASS->getBarItemWidth(ILjava/util/List;)I
+                            move-result v$widthRegister
+                        """
+                    )
+
+                    val layoutDirectionMatch = it.instructionMatches[4]
+                    val itemsRegister = it.instructionMatches[0].instruction.registersUsed[0]
+                    val positionsMatch = it.instructionMatches[5]
+                    val totalRegister = positionsMatch.instruction.registersUsed[0]
+                    val widthsRegister = positionsMatch.instruction.registersUsed[1]
+
+                    if (maxOf(widthsRegister, totalRegister, itemsRegister) > 15) {
+                        throw PatchException(
+                            "Register above v15: v$widthsRegister, v$totalRegister, v$itemsRegister"
+                        )
+                    }
+
+                    // The item list is not rebuilt on tab change; reading the state here
+                    // subscribes the measure pass to the selected tab written by onBarButton.
+                    addInstruction(
+                        layoutDirectionMatch.index + 1,
+                        "invoke-static { v$widthsRegister, v$totalRegister, v$itemsRegister }, " +
+                            "$EXTENSION_CLASS->setBarItemWidths([IILjava/util/List;)V"
+                    )
+                }
+            }
+
+            val columnButtonMatches = BottomNavButtonColumnFingerprint.matchAll()
+            val firstColumnMatch = columnButtonMatches.first().instructionMatches[1]
+            columnPolicyType = firstColumnMatch.methodReference.returnType
+            columnPolicyInterfaces = classDefBy(columnPolicyType).interfaces
+
+            val arrangementRegister = firstColumnMatch.instruction.registersUsed[0]
+            val arrangementField = columnButtonMatches.first().method.let { method ->
+                val arrangementIndex = method.indexOfFirstInstructionReversedOrThrow(firstColumnMatch.index) {
+                    opcode == Opcode.SGET_OBJECT &&
+                        (this as OneRegisterInstruction).registerA == arrangementRegister
+                }
+                method.getInstruction(arrangementIndex).getReference<FieldReference>()!!
+            }
+
+            val centerVerticallyField = CenterVerticallyFingerprint.instructionMatches[5].fieldReference
+            val rowPolicyConstructor = RowMeasurePolicyConstructorFingerprint.originalMethod
+
+            NewRowPolicyFingerprint.method.addFreeRegisters(3).first.addInstructions(
+                0,
+                """
+                    sget-object v0, $arrangementField
+                    sget-object v1, $centerVerticallyField
+                    new-instance v2, ${rowPolicyConstructor.definingClass}
+                    invoke-direct { v2, v0, v1 }, $rowPolicyConstructor
+                    return-object v2
+                """
+            )
+
+            columnButtonMatches.forEach { match ->
+                match.method.apply {
+                    // Hook highest index first so earlier match indexes stay valid.
+                    val spacerMatch = match.instructionMatches[5]
+                    val spacerRegister = spacerMatch.getInstruction<OneRegisterInstruction>().registerA
+
+                    addInstructions(
+                        spacerMatch.index + 1,
+                        """
+                            invoke-static/range { v$spacerRegister .. v$spacerRegister }, $EXTENSION_CLASS->getBarLabelSpacer($MODIFIER_INTERFACE)Ljava/lang/Object;
+                            move-result-object v$spacerRegister
+                            check-cast v$spacerRegister, $modifierType
+                        """
+                    )
+
+                    val policyCallMatch = match.instructionMatches[1]
+                    val policyResultMatch = match.instructionMatches[2]
+                    val policyRegister = policyResultMatch.getInstruction<OneRegisterInstruction>().registerA
+                    val tempRegister = policyCallMatch.instruction.registersUsed[3]
+                    val nextInstruction = getInstruction(policyResultMatch.index + 1)
+
+                    // The int arg register is immediately overwritten after the call, so it is free as a temp.
+                    val writesTemp = nextInstruction is OneRegisterInstruction &&
+                        nextInstruction.opcode.setsRegister() &&
+                        (nextInstruction.registerA == tempRegister ||
+                            (nextInstruction.opcode.setsWideRegister() &&
+                                nextInstruction.registerA + 1 == tempRegister))
+                    if (!writesTemp || maxOf(policyRegister, tempRegister) > 15) {
+                        throw PatchException(
+                            "Register above v15 or live temp: policy=v$policyRegister, temp=v$tempRegister"
+                        )
+                    }
+
+                    addInstructions(
+                        policyResultMatch.index + 1,
+                        """
+                            move/from16 v$tempRegister, p3
+                            invoke-static { v$policyRegister, v$tempRegister }, $EXTENSION_CLASS->getBarButtonPolicy(Ljava/lang/Object;Z)Ljava/lang/Object;
+                            move-result-object v$policyRegister
+                        """
+                    )
+
+                    // v0 and v1 are not live at method entry.
+                    addInstructions(
+                        0,
+                        """
+                            move-object/from16 v0, p0
+                            move/from16 v1, p3
+                            invoke-static { v0, v1 }, $EXTENSION_CLASS->onBarButton(Ljava/lang/Object;Z)V
+                        """
+                    )
+                }
+            }
         }
 
         // endregion

@@ -28,11 +28,14 @@ import androidx.annotation.Nullable;
 import com.reddit.launch.bottomnav.BottomNavScreen;
 import com.reddit.screen.ComposeBottomSheetScreen;
 
+import java.util.Arrays;
 import java.util.List;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
+import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
@@ -88,6 +91,14 @@ public final class GlassNavigationBarPatch {
          * @return Background color behind the side rail.
          */
         long patch_getRailBackground();
+    }
+
+    /**
+     * Navigation bar button or tab item with a label.
+     */
+    public interface BarLabel {
+        // Method is added during patching.
+        String patch_getLabel();
     }
 
     /**
@@ -227,6 +238,7 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_CAPSULE_INSET_DP = 20;
     private static final float BAR_PILL_INSET_DP = 6;
     private static final float BAR_PILL_ROUND_CORNER_RADIUS_DP = 100;
+    private static final float LABEL_GAP_DP = 6;
     /**
      * Black at 7% opacity.
      */
@@ -286,6 +298,9 @@ public final class GlassNavigationBarPatch {
     private static final boolean HIDE_LABELS = GLASS_ENABLED && !Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS.get();
     private static final boolean SELECTED_LABEL_ONLY = GLASS_ENABLED && !HIDE_LABELS
             && Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY.get();
+    private static final boolean LABEL_BESIDE_ICON = SELECTED_LABEL_ONLY
+            && isLabelBesideIconSupported()
+            && Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON.get();
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
@@ -321,6 +336,14 @@ public final class GlassNavigationBarPatch {
 
     @Nullable
     private static Object barButtonShape;
+    @Nullable
+    private static MutableState selectedLabel;
+    @Nullable
+    private static String lastSelectedLabel;
+    @Nullable
+    private static Object rowPolicy;
+    @Nullable
+    private static int[] itemWidths;
 
     private static int navBarInteractionModeResId = -1;
 
@@ -338,6 +361,23 @@ public final class GlassNavigationBarPatch {
     @SuppressWarnings("SameReturnValue")
     public static boolean isSearchButtonSupported() {
         return false; // Modified during patching.
+    }
+
+    /**
+     * @return If the app version supports placing the selected button's label beside its icon.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isLabelBesideIconSupported() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * @return Row measure policy for a selected bottom navigation bar button.
+     */
+    @SuppressWarnings("SameReturnValue")
+    @Nullable
+    static Object newRowPolicy() {
+        return null; // Modified during patching.
     }
 
     /**
@@ -554,6 +594,147 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
+     * @param item     Bottom navigation bar button label item.
+     * @param selected If the bottom navigation bar button is selected.
+     */
+    public static void onBarButton(@Nullable Object item, boolean selected) {
+        if (!selected || !isLabelBesideIconActive()) {
+            return;
+        }
+
+        try {
+            if (item instanceof BarLabel barLabel) {
+                final String label = barLabel.patch_getLabel();
+                if (label != null && !label.equals(lastSelectedLabel)) {
+                    final MutableState state = getSelectedLabelState();
+                    if (state != null) {
+                        lastSelectedLabel = label;
+                        state.patch_setValue(label);
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onBarButton failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param columnPolicy Default column measure policy of a bottom navigation bar button.
+     * @param selected     If the bottom navigation bar button is selected.
+     */
+    public static Object getBarButtonPolicy(Object columnPolicy, boolean selected) {
+        if (!selected || !isLabelBesideIconActive()) {
+            return columnPolicy;
+        }
+
+        try {
+            final Object policy = getRowPolicy();
+            if (policy != null) {
+                return policy;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarButtonPolicy failure", ex);
+        }
+
+        return columnPolicy;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param spacer Modifier of the spacer between a bottom navigation bar button's icon and label.
+     */
+    @Nullable
+    public static Object getBarLabelSpacer(@Nullable Modifier spacer) {
+        if (spacer == null || !isLabelBesideIconActive()) {
+            return spacer;
+        }
+
+        try {
+            return spacer.patch_padding(LABEL_GAP_DP, 0, 0, 0);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarLabelSpacer failure", ex);
+        }
+
+        return spacer;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param widths Width of each bottom navigation bar button, in pixels.
+     * @param total  Total width of the bottom navigation bar row, in pixels.
+     * @param items  Tab items in the bottom navigation bar.
+     */
+    public static void setBarItemWidths(@Nullable int[] widths, int total, @Nullable List<?> items) {
+        itemWidths = null;
+
+        if (!isLabelBesideIconActive()) {
+            return;
+        }
+
+        try {
+            final MutableState state = getSelectedLabelState();
+            if (state == null || widths == null || items == null
+                    || widths.length < 2 || widths.length != items.size()) {
+                return;
+            }
+
+            // Always read the state while active so Compose re-measures when the selected tab changes.
+            final Object targetLabel = state.patch_getValue();
+            if (targetLabel == null) {
+                return;
+            }
+
+            final int count = widths.length;
+            int selectedIndex = -1;
+            for (int i = 0; i < count; i++) {
+                if (items.get(i) instanceof BarLabel barLabel
+                        && targetLabel.equals(barLabel.patch_getLabel())) {
+                    selectedIndex = i;
+                    break;
+                }
+            }
+            if (selectedIndex < 0) {
+                return;
+            }
+
+            final int unit = total / (count + 1);
+            Arrays.fill(widths, unit);
+            widths[selectedIndex] = total - unit * (count - 1);
+            itemWidths = widths;
+        } catch (Exception ex) {
+            Logger.printException(() -> "setBarItemWidths failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param original Width computed by the row before per-button overrides, in pixels.
+     * @param measured Buttons already measured in the current layout pass.
+     */
+    public static int getBarItemWidth(int original, @Nullable List<?> measured) {
+        try {
+            final int[] widths = itemWidths;
+            if (widths != null && measured != null) {
+                final int index = measured.size();
+                if (index < widths.length) {
+                    return widths[index];
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarItemWidth failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     *
      * @param modifier Modifier of the search field at the top of Home.
      */
     public static Object getSearchFieldModifier(Modifier modifier) {
@@ -717,6 +898,26 @@ public final class GlassNavigationBarPatch {
 
     private static boolean isBarPillActive() {
         return GLASS_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+    }
+
+    private static boolean isLabelBesideIconActive() {
+        return LABEL_BESIDE_ICON && isBarPillActive();
+    }
+
+    @Nullable
+    private static MutableState getSelectedLabelState() {
+        if (selectedLabel == null) {
+            selectedLabel = (MutableState) ComposeUtils.newMutableState(null);
+        }
+        return selectedLabel;
+    }
+
+    @Nullable
+    private static Object getRowPolicy() {
+        if (rowPolicy == null) {
+            rowPolicy = newRowPolicy();
+        }
+        return rowPolicy;
     }
 
     static float getTopBarButtonGlassHeightPx() {

@@ -156,6 +156,9 @@ public final class GlassNavigationBarPresetPreference extends Preference {
     ));
 
     static {
+        if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
+            PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON);
+        }
         if (GlassNavigationBarPatch.isSearchButtonSupported()) {
             PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
         }
