@@ -420,6 +420,18 @@ public final class ProtoNode {
         }
     }
 
+    /**
+     * @return If a field of the message was modified.
+     */
+    public static boolean isModified(List<ProtoNode> message) {
+        for (ProtoNode node : message) {
+            if (node.modified) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void setModified() {
         for (ProtoNode node = this; node != null; node = node.parent) {
             node.modified = true;
