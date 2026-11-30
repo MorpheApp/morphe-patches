@@ -2,7 +2,6 @@ package app.morphe.extension.shared.settings;
 
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
-import static app.morphe.extension.shared.StringRef.sf;
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 import static app.morphe.extension.shared.settings.Setting.migrateOldSettingToNew;
 import static app.morphe.extension.shared.settings.Setting.parent;
@@ -46,8 +45,6 @@ import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
 public class SharedYouTubeSettings extends BaseSettings {
 
     public static final BooleanSetting SETTINGS_INITIALIZED = new BooleanSetting("morphe_settings_initialized", FALSE, false, false);
-
-    public static final IntegerSetting SETTINGS_NEW_INDICATOR_DAYS = new IntegerSetting("morphe_settings_new_indicator_days", 2);
 
     // Network proxy
     // There are multiple endpoint calls due to the spoof video streams patch. Place the proxy settings first.
@@ -180,8 +177,6 @@ public class SharedYouTubeSettings extends BaseSettings {
     private static final EnumSetting<SplashScreenAnimationStyle> DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE = new EnumSetting<>("morphe_splash_screen_animation_style", SplashScreenAnimationStyle.FPS_60_ONE_SECOND);
 
     static {
-        SeekBarPreference.register(new SeekBarConfig(SETTINGS_NEW_INDICATOR_DAYS,
-                0, 14, 1, "", 1, sf("morphe_settings_new_indicator_days_off"), null));
         SeekBarPreference.register(new SeekBarConfig(GLASS_MENUS_OPACITY,
                 0, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_MENUS_BLUR,

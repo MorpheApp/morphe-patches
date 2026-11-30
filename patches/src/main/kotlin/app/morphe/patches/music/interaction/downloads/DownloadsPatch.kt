@@ -33,10 +33,11 @@ import app.morphe.patches.shared.misc.downloads.EXTENSION_STREAMING_DATA_INTERFA
 import app.morphe.patches.shared.misc.downloads.exportDownloadFolderPreference
 import app.morphe.patches.shared.misc.downloads.formatStreamInterfacePatch
 import app.morphe.patches.shared.misc.downloads.hookDownloadQualities
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
+import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -73,15 +74,6 @@ private const val PLAYLIST_PAGE_FILTER =
     "Lapp/morphe/extension/music/patches/components/PlaylistPageFilter;"
 private const val EXPORT_MENU_ITEM =
     "Lapp/morphe/extension/music/patches/downloads/ExportMenuItem;"
-internal const val GET_GENERATED_REGISTRY =
-    "Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;"
-
-/**
- * @return The default instance field of a proto message, which the message is parsed with.
- */
-internal fun protoDefaultInstance(messageType: String) =
-    protoDefaultInstanceFingerprint(messageType).instructionMatches.first().fieldReference
-
 private val downloadsResourcePatch = patch {
     dependsOn(settingsPatch)
 

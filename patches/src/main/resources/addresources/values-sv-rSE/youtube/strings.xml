@@ -1230,6 +1230,7 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Allmänt 
   <string name="morphe_shorts_player_screen_title">Shorts-spelare</string>
   <string name="morphe_shorts_player_screen_summary">Välj vilka komponenter som visas i Shorts-spelaren</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Inaktivera dubbeltryck för att gilla</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Inaktivera horisontellt svepande</string>
   <string name="morphe_hide_shorts_ai_button_title">Dölj AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Dölj etiketten Automatiskt dubbad</string>
   <string name="morphe_hide_shorts_effect_button_title">Dölj effektknapp</string>
@@ -1436,6 +1437,15 @@ Billayout
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatisk uppspelning av Shorts inaktiverades</string>
   <string name="morphe_skip_live_shorts_title">Hoppa över live-Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Hoppa över live-sändningar som visas i Shorts-feeden</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Visa knappen Rensa skärmen</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Visar en knapp under menyknappen i Shorts-spelaren som döljer allt över Shorten, på samma sätt som Rensa skärmen i menyn</string>
+  <string name="morphe_shorts_clear_screen_button_label">Rensa</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Dölj etiketter för åtgärdsknappar</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etiketterna för åtgärdsknapparna i Shorts är dolda, antal gilla-markeringar och kommentarer visas</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etiketterna för åtgärdsknapparna i Shorts visas</string>
+  <string name="morphe_shorts_download_action_button_title">Visa nedladdningsknapp</string>
+  <string name="morphe_shorts_download_action_button_summary">Visar en nedladdningsknapp under menyknappen i Shorts-spelaren</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Uppspelning i flöden</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alltid på</string>
@@ -2057,6 +2067,16 @@ Automatisk inspelning är valfri. Den stoppas i inkognito-läge eller när konto
   <string name="morphe_ghost_play_auto_shorts_summary">Tittar automatiskt på Shorts i Ghost-läge så att de inte påverkar ditt hemflöde</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videor från sökning</string>
   <string name="morphe_ghost_play_auto_search_summary">Tittar automatiskt på videor som öppnas från sökresultat i Ghost-läge</string>
+  <string name="morphe_ghost_play_external_links_title">Videor som öppnas från andra appar</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Öppna normalt</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Fråga varje gång</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Öppna alltid i Ghost-läge</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Öppna i Ghost-läge</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Påverkar inte visningshistorik eller rekommendationer</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Sparas i din visningshistorik som vanligt</string>
+  <string name="morphe_ghost_play_external_links_remember">Kom ihåg mitt val</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Sparat. Du kan ändra detta i inställningarna för Ghost-läge</string>
+  <string name="morphe_ghost_play_external_links_no_details">Kunde inte ladda videodetaljerna</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanaler</string>
   <string name="morphe_ghost_play_manage_channels_summary">Sök, lägg till, granska och hantera kanaler som alltid spelas i Ghost-läge</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanaler konfigurerade — tryck för att söka, granska eller ta bort</string>

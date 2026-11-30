@@ -26,6 +26,15 @@ internal lateinit var parseByteArrayWithRegistryMethodRef: WeakReference<Mutable
 internal lateinit var immutableMethodRef : WeakReference<MethodReference>
 internal lateinit var mutableCopyMethodRef : WeakReference<MethodReference>
 
+internal const val GET_GENERATED_REGISTRY =
+    "Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;"
+
+/**
+ * @return The default instance field of a proto message, which the message is parsed with.
+ */
+internal fun protoDefaultInstance(messageType: String) =
+    protoDefaultInstanceFingerprint(messageType).instructionMatches.first().fieldReference
+
 /**
  * Some classes that exist in YouTube are not merged.
  * Instead of relocating all classes in the extension,

@@ -9,14 +9,12 @@ package app.morphe.extension.shared.settings.search;
 
 import android.app.Activity;
 import android.preference.Preference;
-import android.preference.SwitchPreference;
 import android.view.View;
 import android.widget.Toolbar;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BaseActivityHook;
-import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategoryPreference;
 
 /**
@@ -40,11 +38,6 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
     @Override
     protected void closeSettings() {
         BaseActivityHook.closeSettings(activity);
-    }
-
-    @Override
-    protected void onSwitchToggled(SwitchPreference preference) {
-        NewSettingsIndicator.markSeen(preference);
     }
 
     @Override

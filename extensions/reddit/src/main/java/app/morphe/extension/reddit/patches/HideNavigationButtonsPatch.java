@@ -417,10 +417,18 @@ public final class HideNavigationButtonsPatch {
     }
 
     /**
+     * Injection point. App versions before 2026.45.0 have no tab list params.
+     */
+    @Nullable
+    public static Iterable<?> editNavigationTabs(@Nullable Iterable<?> tabs, Object screen) {
+        return editNavigationTabs(tabs, screen, null);
+    }
+
+    /**
      * Injection point.
      */
     @Nullable
-    public static Iterable<?> editNavigationTabs(@Nullable Iterable<?> tabs, Object screen, Object params) {
+    public static Iterable<?> editNavigationTabs(@Nullable Iterable<?> tabs, Object screen, @Nullable Object params) {
         reorderSupported = true;
         if (tabs == null) {
             return null;

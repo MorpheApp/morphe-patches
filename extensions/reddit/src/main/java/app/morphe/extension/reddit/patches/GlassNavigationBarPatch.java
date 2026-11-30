@@ -284,6 +284,8 @@ public final class GlassNavigationBarPatch {
             ? SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_POSITION)
             : 0;
     private static final boolean HIDE_LABELS = GLASS_ENABLED && !Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS.get();
+    private static final boolean SELECTED_LABEL_ONLY = GLASS_ENABLED && !HIDE_LABELS
+            && Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY.get();
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
@@ -493,6 +495,16 @@ public final class GlassNavigationBarPatch {
      */
     public static boolean showLabel(boolean original) {
         return original && !HIDE_LABELS;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param selected If the bottom bar button is selected.
+     * @return If the bottom bar button shows its label, when labels are shown.
+     */
+    public static boolean showBarButtonLabel(boolean selected) {
+        return selected || !SELECTED_LABEL_ONLY;
     }
 
     /**

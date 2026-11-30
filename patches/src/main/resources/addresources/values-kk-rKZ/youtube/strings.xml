@@ -1230,6 +1230,7 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_shorts_player_screen_title">Shorts плееры</string>
   <string name="morphe_shorts_player_screen_summary">Shorts плеерінде қай компоненттер пайда болатынын таңдаңыз</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Лайк қою үшін екі рет түртуді өшіру</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Көлденең сырғытуды өшіру</string>
   <string name="morphe_hide_shorts_ai_button_title">AI батырмасын жасыру</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"Автоматты түрде дубляждалған\" белгісін жасыру</string>
   <string name="morphe_hide_shorts_effect_button_title">Эффект батырмасын жасыру</string>
@@ -1436,6 +1437,15 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts автоойнату өшірілді</string>
   <string name="morphe_skip_live_shorts_title">Тікелей Shorts бейнелерін өткізіп жіберу</string>
   <string name="morphe_skip_live_shorts_summary">Shorts лентасында пайда болатын тікелей эфирлерді өткізіп жібереді</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Экранды тазалау батырмасын көрсету</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts плеерінің мәзір батырмасының төменгі жағында Shorts-тың үстіндегі барлық нәрсені жасыратын батырманы көрсетеді, бұл мәзірдегі «Экранды тазалау» функциясымен бірдей</string>
+  <string name="morphe_shorts_clear_screen_button_label">Тазалау</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Әрекет түймелерінің таңбаларын жасыру</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts әрекет түймелерінің таңбалары жасырылған, лайк пен пікір саны көрсетіледі</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts әрекет түймелерінің таңбалары көрсетіледі</string>
+  <string name="morphe_shorts_download_action_button_title">Жүктеу түймесін көрсету</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts плеерінің мәзір түймесінің астында жүктеу түймесін көрсетеді</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Ленталарда ойнату</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Әрқашан қосу</string>
@@ -2057,6 +2067,16 @@ AV1-мен бейнеойнату кезінде секірулер болуы �
   <string name="morphe_ghost_play_auto_shorts_summary">Басты таغذіңізге әсер етпеуі үшін Shorts-ты автоматты түрде Ghost режимінде көреді</string>
   <string name="morphe_ghost_play_auto_search_title">Іздеудегі бейнелерге авто-ghost қосу</string>
   <string name="morphe_ghost_play_auto_search_summary">Іздеу нәтижелерінен ашылған бейнелерді автоматты түрде Ghost режимінде көреді</string>
+  <string name="morphe_ghost_play_external_links_title">Басқа қолданбалардан ашылған бейнелер</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Әдеттегідей ашу</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Әр жолы сұрау</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Әрқашан Ghost режимінде ашу</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ghost режимінде ашу</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Көру тарихына немесе ұсыныстарға әсер етпейді</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Әдеттегідей көру тарихыңызға сақталады</string>
+  <string name="morphe_ghost_play_external_links_remember">Таңдауымды есте сақтау</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Сақталды. Мұны Ghost режимі параметрлерінде өзгерте аласыз</string>
+  <string name="morphe_ghost_play_external_links_no_details">Бейне деректерін жүктеп болмады</string>
   <string name="morphe_ghost_play_manage_channels_title">Арналарға авто-ghost қосу</string>
   <string name="morphe_ghost_play_manage_channels_summary">Ghost режимінде әрқашан ойнатылатын арналарды іздеу, қосу, тексеру және басқару</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d арна бапталған — іздеу, тексеру немесе жою үшін түртіңіз</string>

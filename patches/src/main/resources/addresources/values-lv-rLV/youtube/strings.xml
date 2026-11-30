@@ -1230,6 +1230,7 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Vispārē
   <string name="morphe_shorts_player_screen_title">Shorts atskaņotājs</string>
   <string name="morphe_shorts_player_screen_summary">Izvēlieties, kuras komponentes parādās Shorts plejerā</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Aizliegt dubulto pieskārumu, lai patiktu</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Aizliegt horizontālu slīdīšanu</string>
   <string name="morphe_hide_shorts_ai_button_title">Slēpt AI pogu</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slēpt etiķeti \"Auto-dubbed\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Slēpt efektu pogu</string>
@@ -1436,6 +1437,15 @@ Automašīnas izkārtojums
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts automātiskā atskaņošana izslēgta</string>
   <string name="morphe_skip_live_shorts_title">Izlaist tiešraidē esošos Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Izlaiž tiešraides Shorts, kas parādās Shorts plūsmā</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Rādīt pogu \"Notīrīt ekrānu\"</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Rāda pogu zem Shorts sūtītāja izvēlnes pogas, kas paslēpj visu pāri Shorts video, līdzīgi kā funkcija \"Notīrīt ekrānu\" izvēlnē</string>
+  <string name="morphe_shorts_clear_screen_button_label">Notīrīt</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Slēpt darbības pogu etiķetes</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts darbības pogu etiķetes ir slēptas, rādīts patikumu un komentāru skaits</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Rādīt Shorts darbības pogu etiķetes</string>
+  <string name="morphe_shorts_download_action_button_title">Rādīt lejupielādes pogu</string>
+  <string name="morphe_shorts_download_action_button_summary">Rāda lejupielādes pogu zem Shorts atskaņotāja izvēlnes pogas</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Atskaņošana plūsmās</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Vienmēr ieslēgts</string>
@@ -2057,6 +2067,16 @@ Automātiskā ierakstīšana ir neobligāta. Tā tiek apturēta inkognito režī
   <string name="morphe_ghost_play_auto_shorts_summary">Automātiski skatās Shorts Ghost režīmā, lai tie neietekmētu jūsu sākuma plūdi</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video no meklēšanas</string>
   <string name="morphe_ghost_play_auto_search_summary">Automātiski skatās no meklēšanas rezultātiem atvērtos video Ghost režīmā</string>
+  <string name="morphe_ghost_play_external_links_title">No cenu citām lietotnēm atvērtie video</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Atvērt normāli</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Jautāt katru reizi</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Vienmēr atvērt Ghost režīmā</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Atvērt Ghost režīmā</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Neietekmē skatīto vēsturi vai rekomendācijas</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Tiks saglabāts jūsu skatīto vēsturē, kā parasti</string>
+  <string name="morphe_ghost_play_external_links_remember">Atcerēties manu izvēli</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Saglabāts. Jūs varat to mainīt Ghost režīma iestatījumos</string>
+  <string name="morphe_ghost_play_external_links_no_details">Neizdevās ielādēt video informāciju</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanāli</string>
   <string name="morphe_ghost_play_manage_channels_summary">Meklējiet, pievienojiet, pārbaudiet un pārvaldiet kanālus, kas vienmēr atskaņojas Ghost režīmā</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d konfigurēti kanāli — pieskarieties, lai meklētu, pārbaudītu vai nodzēstu</string>

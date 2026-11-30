@@ -1230,6 +1230,7 @@ Ukuze ufike ku-Settings, vula inkinobho ye-Settings nge-General → Toolbar → 
   <string name="morphe_shorts_player_screen_title">Umdlali we-Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Khetha ukuthi yiziphi izinto okumele zivela ku-Shorts player</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Khubaza ukuthinta kabili ukuze uthande</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Vala ukusula ngokunyakazisa ohlangothini</string>
   <string name="morphe_hide_shorts_ai_button_title">Fihla inkinobho ye-AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fihla irebhula ethi \'Ihhumushwe ngokuzenzakalelayo\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Fihla inkinobho ye-Effect</string>
@@ -1436,6 +1437,15 @@ Indlela yokuhlela yezimoto
   <string name="morphe_shorts_autoplay_flyout_toast_off">Ukudlala Shorts ngokuzenzakalelayo kuvalwe</string>
   <string name="morphe_skip_live_shorts_title">Yishiye i-live Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Iqeda ama-live streams avala ku-feed lama-Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Khombisa inkinobho yokuhlanza isikrini</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Khombisa inkinobho ngaphansi kwenkinobho yemenyu ye-Shorts player efihla konke okusema-Shorts, okufana ne-Clear screen kumenyu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Hlanza</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Fihla amagama ezinkinobho zezenzo</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Amagama ezinkinobho zezenzo ze-Shorts afihliwe, izibalo zezinto ezithandwa nemibono ziyabonakala</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Amagama ezinkinobho zezenzo ze-Shorts ayabonakala</string>
+  <string name="morphe_shorts_download_action_button_title">Khombisa inkinobho yokulanda</string>
+  <string name="morphe_shorts_download_action_button_summary">Khombisa inkinobho yokulanda ngaphansi kwe-inkinobho yemenyu ye-player ye-Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Ukudlala kuma-feed</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Kuhlale kuvuliwe</string>
@@ -2057,6 +2067,16 @@ Ukuqopha ngokuzenzakalelayo kuyinketho. Kuyama ku-incognito noma lapho i-account
   <string name="morphe_ghost_play_auto_shorts_summary">Buka i-Shorts ngokuzenzakalelayo nge-Ghost mode ukuze zingathinti i-feed yakho yasekhasini lokuqala</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost amavidiyo ase-Search</string>
   <string name="morphe_ghost_play_auto_search_summary">Buka amavidiyo avuleke ngemiphumela yokusesha ngokuzenzakalelayo nge-Ghost mode</string>
+  <string name="morphe_ghost_play_external_links_title">Amavidiyo avuliwe kusuka kwezinye izinhlelo</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Vula ngokujwayelekile</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Buza njalo</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Vula njalo nge-Ghost mode</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Vula nge-Ghost mode</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Kumnqumbi umlando wokubuka noma iziphakamiso</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Ugcinwe emlandweni wakho wokubuka njengokujwayelekile</string>
+  <string name="morphe_ghost_play_external_links_remember">Khumbula ukukhetha kwami</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Kugcinwe. Ungakushintsha lokhu kuzilungiselelo ze-Ghost mode</string>
+  <string name="morphe_ghost_play_external_links_no_details">Akukwazanga ukulodisha imininingwane yevidiyo</string>
   <string name="morphe_ghost_play_manage_channels_title">Amashaneli e-Auto-ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary">Funa, wengeze, hlola, futhi uphathe amashaneli adlala njalo nge-Ghost mode</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">Amashaneli ayi-%d ahleliwe — thinta ukuze ufune, uhlole, noma ususe</string>

@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">ເຄື່ອງຫຼິ້ນ Shorts</string>
   <string name="morphe_shorts_player_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນເຄື່ອງຫຼິ້ນ Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ປິດການໃຊ້ງານການແຕະສອງຄັ້ງເພື່ອຖືກໃຈ</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">ປິດການປັດໄປທາງຂ້າງ</string>
   <string name="morphe_hide_shorts_ai_button_title">ເຊື່ອງປຸ່ມ AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ເຊື່ອງປ້າຍກຳກັບ \'ພາກສຽງອັດຕະໂນມັດ\'</string>
   <string name="morphe_hide_shorts_effect_button_title">ເຊື່ອງປຸ່ມເອັບເຟັກ</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">ປິດການຫຼິ້ນ Shorts ອັດຕະໂນມັດແລ້ວ</string>
   <string name="morphe_skip_live_shorts_title">ຂ້າມ Shorts ສົດ</string>
   <string name="morphe_skip_live_shorts_summary">ຂ້າມການຖ່າຍທອດສົດທີ່ປາກົດໃນຟີດ Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">ສະແດງປຸ່ມລ້າງໜ້າຈໍ</string>
+  <string name="morphe_shorts_clear_screen_button_summary">ສະແດງປຸ່ມລຸ່ມປຸ່ມເມນູຂອງເຄື່ອງຫຼິ້ນ Shorts ເພື່ອເຊື່ອງທຸກຢ່າງທີ່ທັບເທິງ Shorts, ເຊິ່ງຄືກັນກັບ ລ້າງໜ້າຈໍ ໃນເມນູ</string>
+  <string name="morphe_shorts_clear_screen_button_label">ລ້າງ</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">ເຊື່ອງປ້າຍຊື່ປຸ່ມການຈັດການ</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">ປ້າຍຊື່ຂອງປຸ່ມການຈັດການ Shorts ຖືກເຊື່ອງໄວ້, ແຕ່ຈະສະແດງຈຳນວນການກົດໄລ້ ແລະ ຄຳຄິດເຫັນ</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">ສະແດງປ້າຍຊື່ຂອງປຸ່ມການຈັດການ Shorts</string>
+  <string name="morphe_shorts_download_action_button_title">ສະແດງປຸ່ມດາວໂຫລດ</string>
+  <string name="morphe_shorts_download_action_button_summary">ສະແດງປຸ່ມດາວໂຫລດຢູ່ລຸ່ມປຸ່ມເມນູຂອງເຄື່ອງຫຼິ້ນ Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">ການຫຼິ້ນໃນຟີດ</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ເປີດຕະຫຼອດ</string>
@@ -2057,6 +2067,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">ເບິ່ງ Shorts ໃນໂໝດ Ghost ໂດຍອັດຕະໂນມັດ ເພື່ອບໍ່ໃຫ້ມັນສົ່ງຜົນກະທົບຕໍ່ feed ໜ້າຫຼັກຂອງທ່ານ</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost ວິດີໂອຈາກການຄົ້ນຫາ</string>
   <string name="morphe_ghost_play_auto_search_summary">ເບິ່ງວິດີໂອທີ່ເປີດຈາກຜົນການຄົ້ນຫາໃນໂໝດ Ghost ໂດຍອັດຕະໂນມັດ</string>
+  <string name="morphe_ghost_play_external_links_title">ວິດີໂອທີ່ເປີດຈາກແອັບອື່ນ</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">ເປີດແບບປົກກະຕິ</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">ຖາມທຸກຄັ້ງ</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">ເປີດໃນໂໝດ Ghost ສະເໝີ</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">ເປີດໃນໂໝດ Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">ບໍ່ມີຜົນຕໍ່ປະຫວັດການເບິ່ງ ຫຼື ການແນະນຳ</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">ບັນທຶກລົງໃນປະຫວັດການເບິ່ງຂອງທ່ານຕາມປົກກະຕິ</string>
+  <string name="morphe_ghost_play_external_links_remember">ຈື່ຈຳການເລືອກຂອງຂ້ອຍ</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">ບັນທຶກແລ້ວ. ທ່ານສາມາດປ່ຽນແປງສິ່ງນີ້ໄດ້ໃນການຕັ້ງຄ່າໂໝດ Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">ບໍ່ສາມາດໂຫຼດລາຍລະອຽດຂອງວິດີໂອໄດ້</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost ຊ່ອງ</string>
   <string name="morphe_ghost_play_manage_channels_summary">ຄົ້ນຫາ, ເພີ່ມ, ກວດສອບ, ແລະ ຈັດການຊ່ອງທີ່ຫຼິ້ນໃນໂໝດ Ghost ສະເໝີ</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">ຕັ້ງຄ່າ %d ຊ່ອງແລ້ວ — ແຕະເພື່ອຄົ້ນຫາ, ກວດສອບ, ຫຼື ລຶບອອກ</string>

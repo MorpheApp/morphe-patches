@@ -26,7 +26,6 @@ import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
-import android.preference.SwitchPreference;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
@@ -336,12 +335,6 @@ public abstract class BaseSearchViewController {
      * Closes the settings, such as with the toolbar back button while search is not open.
      */
     protected abstract void closeSettings();
-
-    /**
-     * Called after a switch of a search result is toggled without opening the preference.
-     */
-    protected void onSwitchToggled(SwitchPreference preference) {
-    }
 
     /**
      * Binds app specific state to the color dot of a color search result.

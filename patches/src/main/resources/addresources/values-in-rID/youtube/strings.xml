@@ -404,7 +404,7 @@ Batasan:
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Durasi redup</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Berapa lama cahaya tetap redup setelah pengguliran berhenti. Dengan 0, hanya pengguliran yang meredupkan cahaya, dan cahaya akan kembali segera setelah pengguliran berhenti</string>
   <string name="morphe_hide_comments_carousel_title">Aktifkan penyaring komentar yang berputar</string>
-  <string name="morphe_hide_comments_carousel_summary">"• Masukkan kata kunci atau nama lengkap (misal, Ask, Community, Hype, Listen)
+  <string name="morphe_hide_comments_carousel_summary">"• Masukkan kata kunci atau nama lengkap (misal., Tanya, Komunitas, Hype, Dengarkan)
 • Menyembunyikan semua item akan menyembunyikan seluruh bagian komentar"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Penyaring komentar yang berputar</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Masukkan nama komentar yang berputar untuk disaring, dipisahkan dengan baris baru</string>
@@ -1230,6 +1230,7 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Umum → Bilah Alat →
   <string name="morphe_shorts_player_screen_title">Pemutar Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Pilih komponen mana yang muncul di pemutar Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Nonaktifkan ketuk dua kali untuk menyukai</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Nonaktifkan geseran horizontal</string>
   <string name="morphe_hide_shorts_ai_button_title">Sembunyikan tombol AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sembunyikan label \'Disulih suara otomatis\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Sembunyikan tombol Efek</string>
@@ -1435,6 +1436,15 @@ Tata letak Otomotif
   <string name="morphe_shorts_autoplay_flyout_toast_off">Putar otomatis Shorts dinonaktifkan</string>
   <string name="morphe_skip_live_shorts_title">Lewati Shorts langsung</string>
   <string name="morphe_skip_live_shorts_summary">Melewati siaran langsung yang muncul di umpan Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Tampilkan tombol Bersihkan layar</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Menampilkan tombol di bawah tombol menu pemutar Shorts yang menyembunyikan semua hal di atas Shorts, sama seperti Bersihkan layar di menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Bersihkan</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Sembunyikan label tombol tindakan</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Label tombol tindakan Shorts disembunyikan, jumlah suka dan komentar ditampilkan</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Label tombol tindakan Shorts ditampilkan</string>
+  <string name="morphe_shorts_download_action_button_title">Tampilkan tombol unduh</string>
+  <string name="morphe_shorts_download_action_button_summary">Menampilkan tombol download di bawah tombol menu pada pemutar Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Pemutaran di feed</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Selalu aktif</string>
@@ -2056,6 +2066,16 @@ Pencatatan otomatis bersifat opsional. Pencatatan berhenti dalam mode penyamaran
   <string name="morphe_ghost_play_auto_shorts_summary">Menonton Shorts secara otomatis dalam mode Ghost agar tidak memengaruhi feed beranda Anda</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost otomatis untuk video dari Penelusuran</string>
   <string name="morphe_ghost_play_auto_search_summary">Menonton video yang dibuka dari hasil penelusuran secara otomatis dalam mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Video yang dibuka dari aplikasi lain</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Buka secara normal</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Tanyakan setiap kali</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Selalu buka dalam mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Buka dalam mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Tidak memengaruhi riwayat tontonan atau rekomendasi</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Tersimpan ke riwayat tontonan Anda seperti biasa</string>
+  <string name="morphe_ghost_play_external_links_remember">Ingat pilihan saya</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Tersimpan. Anda dapat mengubah ini di pengaturan mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Tidak dapat memuat detail video</string>
   <string name="morphe_ghost_play_manage_channels_title">Ghost otomatis untuk saluran</string>
   <string name="morphe_ghost_play_manage_channels_summary">Cari, tambahkan, periksa, dan kelola saluran yang selalu diputar dalam mode Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d saluran dikonfigurasi — ketuk untuk mencari, memeriksa, atau menghapus</string>

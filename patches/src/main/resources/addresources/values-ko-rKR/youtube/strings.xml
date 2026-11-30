@@ -1232,6 +1232,7 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_shorts_player_screen_title">Shorts 플레이어</string>
   <string name="morphe_shorts_player_screen_summary">Shorts 플레이어에 표시할 구성 요소를 설정할 수 있습니다</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">두 번 탭하여 좋아요 표시 비활성화하기</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">수평 스와이프 비활성화</string>
   <string name="morphe_hide_shorts_ai_button_title">AI 버튼 숨기기</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">자동 더빙 라벨 숨기기</string>
   <string name="morphe_hide_shorts_effect_button_title">효과 버튼 숨기기</string>
@@ -1437,6 +1438,15 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts 자동재생 해제됨</string>
   <string name="morphe_skip_live_shorts_title">실시간 Shorts 건너뛰기</string>
   <string name="morphe_skip_live_shorts_summary">Shorts 피드에 표시되는 라이브 스트림을 건너뜁니다</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">화면 지우기 버튼 표시하기</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts 플레이어의 메뉴 버튼 아래에 메뉴의 \'화면 지우기\'와 동일하게 Short 위의 모든 항목을 숨기는 버튼을 표시합니다</string>
+  <string name="morphe_shorts_clear_screen_button_label">지우기</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">작업 버튼 라벨 숨기기</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts 작업 버튼의 라벨이 숨겨지며, 좋아요 및 댓글 수가 표시됨</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts 작업 버튼의 라벨이 표시됨</string>
+  <string name="morphe_shorts_download_action_button_title">오프라인 저장 버튼 표시</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts 플레이어 메뉴 버튼 아래에 다운로드 버튼을 표시합니다</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">피드에서 재생</string>
   <string name="morphe_playback_in_feeds_entry_always_on">항상 사용</string>
@@ -2058,6 +2068,16 @@ AV1이 사용된 동영상 재생이 끊기거나 프레임이 손실될 수 있
   <string name="morphe_ghost_play_auto_shorts_summary">Shorts를 고스트 모드로 자동 시청하여 홈 피드에 영향을 주지 않도록 합니다</string>
   <string name="morphe_ghost_play_auto_search_title">검색 결과 동영상 자동 고스트 모드</string>
   <string name="morphe_ghost_play_auto_search_summary">검색 결과에서 열린 동영상을 고스트 모드로 자동 시청합니다</string>
+  <string name="morphe_ghost_play_external_links_title">다른 앱에서 연 동영상</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">정상적으로 열기</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">매번 확인</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">항상 고스트 모드로 열기</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">고스트 모드로 열기</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">시청 기록이나 추천 동영상에 영향을 주지 않습니다</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">평소처럼 시청 기록에 저장됩니다</string>
+  <string name="morphe_ghost_play_external_links_remember">내 선택 기억하기</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">저장되었습니다. 고스트 모드 설정에서 변경할 수 있음</string>
+  <string name="morphe_ghost_play_external_links_no_details">동영상 상세 정보를 불러올 수 없음</string>
   <string name="morphe_ghost_play_manage_channels_title">채널 자동 고스트 모드</string>
   <string name="morphe_ghost_play_manage_channels_summary">항상 고스트 모드로 재생될 채널을 검색, 추가, 확인 및 관리합니다</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d개의 채널이 설정되었습니다. 탭하여 검색, 확인 또는 삭제하세요</string>

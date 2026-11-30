@@ -1230,6 +1230,7 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Obecné → Nást
   <string name="morphe_shorts_player_screen_title">Přehrávač Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Výběr prvků zobrazených v přehrávači Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zakázat dvojité klepnutí pro lajk</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Zakázat horizontální posouvání</string>
   <string name="morphe_hide_shorts_ai_button_title">Skrýt tlačítko AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skrýt označení \'Automaticky dabován\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Skrýt tlačítko efektu</string>
@@ -1436,6 +1437,15 @@ Automobilní rozvržení
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatické přehrávání Shorts vypnuto</string>
   <string name="morphe_skip_live_shorts_title">Přeskočit živé Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Přeskakuje živé streamy, které se zobrazují v feedu Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Zobrazit tlačítko Vymazat obrazovku</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Zobrazí tlačítko pod tlačítkem menu v přehrávači Shorts, které skryje vše přes Short, stejně jako funkce Vymazat obrazovku v menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Vymazat</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Skrýt štítky tlačítek akcí</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Štítky tlačítek akcí Shorts jsou skryty, zobrazují se počty Like a komentářů</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Štítky tlačítek akcí Shorts jsou zobrazeny</string>
+  <string name="morphe_shorts_download_action_button_title">Zobrazit tlačítko stahování</string>
+  <string name="morphe_shorts_download_action_button_summary">Zobrazí tlačítko stahování pod tlačítkem menu v přehrávači Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Přehrávání v kanálech</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Vždy zapnuto</string>
@@ -2057,6 +2067,16 @@ Automatické nahrávání je volitelné. Zastavuje se v anonymním režimu nebo 
   <string name="morphe_ghost_play_auto_shorts_summary">Automaticky sleduje Shorts v ghost režimu, aby neovlivňovaly váš domovský feed</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videa z vyhledávání</string>
   <string name="morphe_ghost_play_auto_search_summary">Automaticky sleduje videa otevřená z výsledků vyhledávání v ghost režimu</string>
+  <string name="morphe_ghost_play_external_links_title">Videa otevřená z jiných aplikací</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Otevřít normálně</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Ptát se pokaždé</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Vždy otevřít v Ghost režimu</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Otevřít v Ghost režimu</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Neovlivňuje historii zhlédnutí ani doporučení</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Uloženo do historie zhlédnutí jako obvykle</string>
+  <string name="morphe_ghost_play_external_links_remember">Zapamatovat si mou volbu</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Uloženo. Toto můžete změnit v nastavení Ghost režimu</string>
+  <string name="morphe_ghost_play_external_links_no_details">Nepodařilo se načíst detaily videa</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanály</string>
   <string name="morphe_ghost_play_manage_channels_summary">Hledejte, přidávejte, kontrolujte a spravujte kanály, které se vždy přehrávají v ghost režimu</string>
   <string name="morphe_ghost_play_local_history_title">Uchovat místní ghost historii</string>

@@ -40,6 +40,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
@@ -161,16 +162,6 @@ public class CrossfadePatch {
         Object patch_getPlayerChain();
         void patch_playNextInQueue();
         void patch_loadVideoWith(Object descriptor);
-    }
-
-    public interface VideoToggleAccess {
-        boolean patch_isAudioMode();
-        void patch_forceAudioModeSilent();
-        void patch_restoreVideoModeSilent();
-        /**
-         * Notifies subscribers, so ones left stale by the silent variants resync.
-         */
-        void patch_restoreVideoMode();
     }
 
     public interface DelegateAccess {
@@ -525,7 +516,8 @@ public class CrossfadePatch {
         try {
             PlayerCoordinatorAccess coordinator = getCoordinatorFromAtad(atadInstance);
             if (coordinator == null) {
-                logError(() -> "Could not find coordinator from atad");
+                // getCoordinatorFromAtad already logged why.
+                logDebug(() -> "stopVideo(5): skip, no coordinator for the current track");
                 return false;
             }
 
@@ -684,7 +676,8 @@ public class CrossfadePatch {
             if (coordinator == null) {
                 coordinator = getCoordinatorFromAtad(atadInstance);
                 if (coordinator == null) {
-                    logError(() -> "Chained skip: coordinator null, aborting");
+                    // getCoordinatorFromAtad already logged why.
+                    logDebug(() -> "Chained skip: no coordinator for the current track, aborting");
                     abortCrossfadeNow();
                     return;
                 }
@@ -1715,8 +1708,10 @@ public class CrossfadePatch {
                 return coordinator;
             }
             if (log) {
+                // Streams that ExoPlayer cannot play fall back to the Android framework
+                // MediaPlayer, which has no coordinator. Crossfade is skipped for that track (#5540).
                 Object chainFinal = chain;
-                logError(() -> "Innermost class is not a PlayerCoordinatorAccess: "
+                logInfo(() -> "Innermost class is not a PlayerCoordinatorAccess, skipping crossfade: "
                         + chainFinal.getClass().getName());
             }
             return null;
@@ -2099,6 +2094,13 @@ public class CrossfadePatch {
     }
 
     /**
+     * Crossfade plays in audio mode only, unless the user paused it.
+     */
+    static boolean isCrossfadeActive() {
+        return CROSSFADE_ENABLED && !isCrossfadePaused;
+    }
+
+    /**
      * Injection point.
      */
     public static boolean shouldBlockVideoToggle(Object nba) {
@@ -2106,7 +2108,7 @@ public class CrossfadePatch {
         lastNbaRef = new WeakReference<>(nba);
         tryAttachLongPressHandler();
         try {
-            VideoToggleAccess toggle = (VideoToggleAccess) nba;
+            AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
             boolean isAudioMode = toggle.patch_isAudioMode();
 
             logDebug(() -> "videoToggle: isAudioMode=" + isAudioMode
@@ -2118,7 +2120,7 @@ public class CrossfadePatch {
             if (isCrossfadePaused) {
                 if (isAudioMode) {
                     try {
-                        ((VideoToggleAccess) nba).patch_restoreVideoMode();
+                        ((AudioVideoModeAccess) nba).patch_restoreVideoMode();
                         inVideoMode = true;
                         audioModeWasForced = false;
                         manualToggleSuppressionUntil = System.currentTimeMillis() + 500;
@@ -2158,7 +2160,7 @@ public class CrossfadePatch {
             Object chain = player.patch_getPlayerChain();
             int depth = 0;
             while (chain != null) {
-                if (chain instanceof VideoToggleAccess) {
+                if (chain instanceof AudioVideoModeAccess) {
                     final int depthFinal = depth;
                     final Object chainFinal = chain;
                     logDebug(() -> "findNbaInChain: found nba @" + System.identityHashCode(chainFinal)
@@ -2191,7 +2193,7 @@ public class CrossfadePatch {
             return;
         }
         try {
-            VideoToggleAccess toggle = (VideoToggleAccess) nba;
+            AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
             if (!toggle.patch_isAudioMode()) {
                 toggle.patch_forceAudioModeSilent();
                 inVideoMode = false;
@@ -2207,7 +2209,7 @@ public class CrossfadePatch {
         Object nba = lastNbaRef.get();
         if (nba == null) return;
         try {
-            ((VideoToggleAccess) nba).patch_restoreVideoModeSilent();
+            ((AudioVideoModeAccess) nba).patch_restoreVideoModeSilent();
             inVideoMode = true;
             logDebug(() -> "Silently restored video mode preference (ready for next crossfade)");
         } catch (Exception e) {
@@ -2222,7 +2224,7 @@ public class CrossfadePatch {
         }
         if (nba != null) {
             try {
-                VideoToggleAccess toggle = (VideoToggleAccess) nba;
+                AudioVideoModeAccess toggle = (AudioVideoModeAccess) nba;
                 boolean isAudio = toggle.patch_isAudioMode();
                 inVideoMode = !isAudio;
                 return !isAudio;

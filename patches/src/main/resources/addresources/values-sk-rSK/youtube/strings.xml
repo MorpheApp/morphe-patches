@@ -1228,6 +1228,7 @@ Ak chcete pristúpiť k Nastaveniam, zapnite tlačidlo Nastavenia cez Všeobecn�
   <string name="morphe_shorts_player_screen_title">Prehrávač Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Vyberte si, ktoré komponenty sa zobrazia v prehrávači Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zakázať dvojité ťuknutie pre označenie páči sa mi</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Zakázať horizontálne potiahnutie</string>
   <string name="morphe_hide_shorts_ai_button_title">Skryť tlačidlo AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skryť označenie \'Automatické dabovanie\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Skryť tlačidlo \'Efekt\'</string>
@@ -1434,6 +1435,15 @@ Rozloženie pre automobil
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatické prehrávanie Shorts vypnuté</string>
   <string name="morphe_skip_live_shorts_title">Preskočiť live Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Preskakuje živé streamy, ktoré sa zobrazujú vo feede Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Zobraziť tlačidlo Vymazať obrazovku</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Zobrazí tlačidlo pod tlačidlom menu prehrávača Shorts, ktoré skryje všetko nad videom Short, rovnako ako funkcia Vymazať obrazovku v menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Vyčistiť</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Skryť označenia tlačidiel akcií</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Označenia tlačidiel akcií Shorts sú skryté, zobrazujú sa počty páči sa mi a komentárov</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Označenia tlačidiel akcií Shorts sú zobrazené</string>
+  <string name="morphe_shorts_download_action_button_title">Zobraziť tlačidlo sťahovania</string>
+  <string name="morphe_shorts_download_action_button_summary">Zobrazí tlačidlo sťahovania pod tlačidlom menu prehrávača Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Prehrávanie v feedoch</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Vždy zapnuté</string>
@@ -2055,6 +2065,16 @@ Automatické zaznamenávanie je voliteľné. Zastaví sa v režime inkognito ale
   <string name="morphe_ghost_play_auto_shorts_summary">Automaticky sleduje Shorts v režime Ghost, aby neovplyvnili váš domovský feed</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videá z vyhľadávania</string>
   <string name="morphe_ghost_play_auto_search_summary">Automaticky sleduje videá otvorené z výsledkov vyhľadávania v režime Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Videá otvorené z iných aplikácií</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Otvoriť normálne</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Pýtať sa vždy</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Vždy otvárať v Ghost režime</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Otvoriť v Ghost režime</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Neovplyvňuje históriu sledovania ani odporúčania</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Uložené do histórie sledovania ako zvyčajne</string>
+  <string name="morphe_ghost_play_external_links_remember">Zapamätať si moju voľbu</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Uložené. Túto voľbu môžete zmeniť v nastaveniach Ghost režimu</string>
+  <string name="morphe_ghost_play_external_links_no_details">Podrobnosti o videu sa nepodarilo načítať</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanály</string>
   <string name="morphe_ghost_play_manage_channels_summary">Hľadajte, pridávajte, kontrolujte a spravujte kanály, ktoré sa vždy prehrávajú v režime Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanálov nastavených — hľadaj, skontroluj alebo odstráň tapnutím</string>

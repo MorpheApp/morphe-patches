@@ -317,10 +317,9 @@ internal object SearchResultsChipBarFingerprint : Fingerprint(
 /**
  * 21.11+
  *
- * Resolves using the method found in [ShowFloatingMicrophoneButtonParentFingerprint]
+ * Resolves against each class found by [ShowFloatingMicrophoneButtonParentFingerprint].
  */
 internal object ShowFloatingMicrophoneButtonFingerprint : Fingerprint(
-    classFingerprint = ShowFloatingMicrophoneButtonParentFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Landroid/view/View;", "Lcom/google/android/libraries/quantum/fab/FloatingActionButton;", "Landroid/view/ViewStub;"),
@@ -334,7 +333,6 @@ internal object ShowFloatingMicrophoneButtonFingerprint : Fingerprint(
  * Used instead of [ShowFloatingMicrophoneButtonFingerprint] with some server layout experiments.
  */
 internal object ShowFloatingMicrophoneButtonStubFingerprint : Fingerprint(
-    classFingerprint = ShowFloatingMicrophoneButtonParentFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Landroid/view/View;", "Landroid/view/ViewStub;", "Landroid/view/ViewStub;"),
@@ -343,15 +341,15 @@ internal object ShowFloatingMicrophoneButtonStubFingerprint : Fingerprint(
 
 /**
  * 21.11+
+ *
+ * Matches more than one class. YouTube has two floating button controllers,
+ * and a server flag chooses which one the app uses.
  */
 internal object ShowFloatingMicrophoneButtonParentFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Z"),
-    strings = listOf("Current FAB View Wrapper does not support this operation. Text: "),
-    custom = { _, classDef ->
-        !classDef.interfaces.contains($$"Landroid/view/View$OnClickListener;")
-    }
+    strings = listOf("Current FAB View Wrapper does not support this operation. Text: ")
 )
 
 /**

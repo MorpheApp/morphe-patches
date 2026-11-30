@@ -21,7 +21,12 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.returnLate
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -35,6 +40,7 @@ import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -43,10 +49,14 @@ import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 internal val hideShortsAppShortcutOption = booleanOption(
     key = "hideShortsAppShortcut",
@@ -71,6 +81,13 @@ private val hideShortsComponentsResourcePatch = patch {
     execute {
         val hideShortsAppShortcut by hideShortsAppShortcutOption
         val hideShortsWidget by hideShortsWidgetOption
+
+        // 20.26 has no horizontal carousels of Shorts.
+        if (is_20_51_or_greater) {
+            PreferenceScreen.addShortsPlayerPreferences(
+                SwitchPreference("morphe_disable_shorts_horizontal_swiping")
+            )
+        }
 
         PreferenceScreen.addShortsPlayerPreferences(
 
@@ -166,6 +183,7 @@ val hideShortsComponentsPatch = patch(
 ) {
     dependsOn(
         engagementPanelHookPatch,
+        fixProtoLibraryPatch,
         hideShortsComponentsResourcePatch,
         layoutReloadObserverPatch,
         lithoFilterPatch,
@@ -351,6 +369,62 @@ val hideShortsComponentsPatch = patch(
                     """
                         invoke-static { v$register }, $EXTENSION_FILTER->allowDoubleTapToLike(Z)Z
                         move-result v$register
+                    """
+                )
+            }
+        }
+
+        // endregion
+
+        // region Disable horizontal swiping.
+
+        // Some Shorts of the Shorts sequence are the first page of a carousel of Shorts
+        // that are swiped horizontally. The params of the carousel are removed from
+        // the sequence responses, so these Shorts are regular Shorts.
+        // 20.26 handles the sequence responses differently.
+        if (is_20_51_or_greater) {
+            val reelSequenceResponseFingerprint = if (is_21_23_or_greater) ReelSequenceResponseFingerprint
+                else ReelSequenceResponseLegacyFingerprint
+
+            reelSequenceResponseFingerprint.method.apply {
+                val responseType = parameterTypes.first().toString()
+
+                val disableHorizontalSwipingMethod = ImmutableMethod(
+                    definingClass,
+                    "patch_disableHorizontalSwiping",
+                    listOf(ImmutableMethodParameter(responseType, null, null)),
+                    responseType,
+                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(4),
+                ).toMutable().apply {
+                    // The registry is needed to parse the endpoint extensions of the commands.
+                    addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static { p0 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)[B
+                            move-result-object v0
+                            if-eqz v0, :keep_response
+                            sget-object v1, ${protoDefaultInstance(responseType)}
+                            invoke-static { }, $GET_GENERATED_REGISTRY
+                            move-result-object v2
+                            invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                            move-result-object v0
+                            check-cast v0, $responseType
+                            return-object v0
+                            :keep_response
+                            return-object p0
+                        """
+                    )
+                }
+                reelSequenceResponseFingerprint.classDef.methods.add(disableHorizontalSwipingMethod)
+
+                addInstructions(
+                    0,
+                    """
+                        invoke-static/range { p1 .. p1 }, $disableHorizontalSwipingMethod
+                        move-result-object p1
                     """
                 )
             }

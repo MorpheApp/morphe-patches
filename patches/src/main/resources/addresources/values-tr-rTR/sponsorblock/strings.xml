@@ -147,6 +147,10 @@ Aynısı mevcut"</string>
   <string name="morphe_sb_vote_no_segments">Oylanılacak kısım bulunmuyor</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s - %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">Puan: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">Kilitli</string>
   <string name="morphe_sb_new_segment_choose_category">Kısım kategorisini seçin</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategori, ayarlarda devre dışı. Göndermek için etkinleştirin</string>
   <string name="morphe_sb_new_segment_title">Yeni SponsorBlock kısmı</string>

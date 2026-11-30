@@ -1230,6 +1230,7 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
   <string name="morphe_shorts_player_screen_title">Shorts lejátszó</string>
   <string name="morphe_shorts_player_screen_summary">Válassza ki, mely elemek jelenjenek meg a Shorts lejátszón</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">A dupla koppintásos lájkolás letiltása</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Vízszintes görgetés letiltása</string>
   <string name="morphe_hide_shorts_ai_button_title">AI gomb elrejtése</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Rejtsd el az „Automatikus szinkronizálás” címkét</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt gomb elrejtése</string>
@@ -1436,6 +1437,15 @@ Autós elrendezés
   <string name="morphe_shorts_autoplay_flyout_toast_off">A Shorts automatikus lejátszása kikapcsolva</string>
   <string name="morphe_skip_live_shorts_title">Élő Shorts átugrása</string>
   <string name="morphe_skip_live_shorts_summary">Átugorja a Shorts hírfolyamban megjelenő élő közvetítéseket</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Képernyő törlés gombjának megjelenítése</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Egy gombot jelenít meg a Shorts lejátszó menügombja alatt, amely mindencondensationt elrejti a Short felett, hasonlóan a menüben található Képernyő törlés funkcióhoz</string>
+  <string name="morphe_shorts_clear_screen_button_label">Törlés</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">A műveleti gombok címkéinek elrejtése</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">A Shorts műveleti gombok címkéi elrejtve vannak, a kedvelések és hozzászólások száma megjelenik</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">A Shorts műveleti gombok címkéi megjelennek</string>
+  <string name="morphe_shorts_download_action_button_title">Letöltés gomb megjelenítése</string>
+  <string name="morphe_shorts_download_action_button_summary">Letöltési gombot jelenít meg a Shorts lejátszó menügombja alatt</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lejátszás a hírfolyamokban</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Mindig bekapcsolva</string>
@@ -2057,6 +2067,16 @@ Az automatikus rögzítés opcionális. Inkognitó módban vagy a fiókváltás 
   <string name="morphe_ghost_play_auto_shorts_summary">Automatikusan nézi a Shorts videókat Ghost módban, hogy azok ne befolyásolják a kezdőoldal feedjét</string>
   <string name="morphe_ghost_play_auto_search_title">Keresésből származó videók automatikus Ghost módja</string>
   <string name="morphe_ghost_play_auto_search_summary">Automatikusan Ghost módban nézi a keresési eredményekből megnyitott videókat</string>
+  <string name="morphe_ghost_play_external_links_title">Más alkalmazásokból megnyitott videók</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Normál nyitás</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Mindig kérdezze</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Mindig Ghost módban nyissa meg</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ghost módban nyitás</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Nem befolyásolja a nézési előzményeket vagy a ajánlásokat</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">A szokásos módon mentve a nézési előzményekbe</string>
+  <string name="morphe_ghost_play_external_links_remember">Jegyezze meg a választom</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Mentve. Ezt a Ghost módsz beállításaikban módosíthatja</string>
+  <string name="morphe_ghost_play_external_links_no_details">Nem sikerült betölteni a videó részleteit</string>
   <string name="morphe_ghost_play_manage_channels_title">Csatornák automatikus Ghost módja</string>
   <string name="morphe_ghost_play_manage_channels_summary">Keresse, adjon hozzá, vizsgálja meg és kezelje azokat a csatornákat, amelyek mindig Ghost módban futnak</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d konfigurált csatorna — koppintson a kereséshez, vizsgálathoz vagy törléshez</string>

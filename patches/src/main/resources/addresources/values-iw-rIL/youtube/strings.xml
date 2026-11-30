@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">נגן Shorts</string>
   <string name="morphe_shorts_player_screen_summary">בחר אילו רכיבים יופיעו בנגן Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">השבת לייק בהקשה כפולה</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">השבתת החלקה אופקית</string>
   <string name="morphe_hide_shorts_ai_button_title">הסתר כפתור AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">הסתר את התווית \'דיבוב אוטומטי\'</string>
   <string name="morphe_hide_shorts_effect_button_title">הסתר לחצן \'אפקט\'</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">הפעלה אוטומטית של Shorts בוטלה</string>
   <string name="morphe_skip_live_shorts_title">דלג על Shorts חיים</string>
   <string name="morphe_skip_live_shorts_summary">מדלג על שידורים חיים המופיעים ב-Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">הצג לחצן ניקוי מסך</string>
+  <string name="morphe_shorts_clear_screen_button_summary">מציג לחצן מתחת ללחצן התפריט של נגן ה-Shorts המסתיר את כל מה שמופיע מעל ה-Short, בדומה לאפשרות \"ניקוי מסך\" בתפריט</string>
+  <string name="morphe_shorts_clear_screen_button_label">ניקוי</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">הסתר תוויות לחצני פעולה</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">תוויות לחצני הפעולה של Shorts מוסתרות, ספירות הלייקים והתגובות מוצגות</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">תוויות לחצני הפעולה של Shorts מוצגות</string>
+  <string name="morphe_shorts_download_action_button_title">הצג לחצן הורדה</string>
+  <string name="morphe_shorts_download_action_button_summary">מציג לחצן הורדה מתחת ללחצן התפריט של נגן ה-Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">השמעה בפידים</string>
   <string name="morphe_playback_in_feeds_entry_always_on">תמיד מופעל</string>
@@ -2057,6 +2067,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">צופה באופן אוטומטי ב-Shorts במצב Ghost כדי שלא ישפיעו על פיד הבית שלך</string>
   <string name="morphe_ghost_play_auto_search_title">מצב Ghost אוטומטי לסרטונים מהחיפוש</string>
   <string name="morphe_ghost_play_auto_search_summary">צופה באופן אוטומטי בסרטונים שנפתחו מתוצאות חיפוש במצב Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">סרטונים שנפתחו מאפליקציות אחרות</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">פתח כרגיל</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">שאל בכל פעם</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">פתח תמיד במצב רפאים</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">פתח במצב רפאים</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">אין השפעה על היסטוריית הצפייה או על ההמלצות</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">נשמר בהיסטוריית הצפייה שלך כרגיל</string>
+  <string name="morphe_ghost_play_external_links_remember">זכור את הבחירה שלי</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">נשמר. ניתן לשנות זאת בהגדרות מצב רפאים</string>
+  <string name="morphe_ghost_play_external_links_no_details">לא ניתן היה לטעון את פרטי הסרטון</string>
   <string name="morphe_ghost_play_manage_channels_title">מצב Ghost אוטומטי לערוצים</string>
   <string name="morphe_ghost_play_manage_channels_summary">חיפוש, הוספה, בדיקה וניהול של ערוצים שמופעלים תמיד במצב Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d ערוצים הוגדרו — הקישו כדי לחפש, לבדוק או להסיר</string>

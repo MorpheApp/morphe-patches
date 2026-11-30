@@ -1230,6 +1230,7 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem Opće → Traka 
   <string name="morphe_shorts_player_screen_title">Shorts plejer</string>
   <string name="morphe_shorts_player_screen_summary">Odaberite koje komponente se pojavljuju u Shorts playeru</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Onemogući dvostruki dodir za označavanje sviđanja</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Onemogući horizontalno prevlačenje</string>
   <string name="morphe_hide_shorts_ai_button_title">Sakrij AI dugme</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sakrij oznaku \"Automatski sinhronizovano\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Sakrij dugme Efekt</string>
@@ -1436,6 +1437,15 @@ Automobilski izgled
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatsko puštanje Shorts videa je isključeno</string>
   <string name="morphe_skip_live_shorts_title">Preskoči live Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Preskače live streamove koji se pojavljuju u Shorts feedu</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Prikaži dugme za brisanje ekrana</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Prikazuje dugme ispod dugmeta za meni u Shorts plejeru koje skriva sve preko Shortsa, isto kao opcija Brisanje ekrana u meniju</string>
+  <string name="morphe_shorts_clear_screen_button_label">Obriši</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Sakrij oznake akcionih dugmadi</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Oznake akcionih dugmadi za Shorts su skrivene, prikazani su brojevi lajkova i komentara</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Oznake akcionih dugmadi za Shorts su prikazane</string>
+  <string name="morphe_shorts_download_action_button_title">Prikaži dugme za preuzimanje</string>
+  <string name="morphe_shorts_download_action_button_summary">Prikazuje dugme za preuzimanje ispod dugmeta za meni u Shorts plejeru</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Reprodukcija u feedovima</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Uvijek uključeno</string>
@@ -2057,6 +2067,16 @@ Automatsko snimanje je opcionalno. Ono prestaje u inkognito modu ili kada se pro
   <string name="morphe_ghost_play_auto_shorts_summary">Automatski gleda Shorts u Ghost modu kako oni ne bi utjecali na vaš početni feed</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videozapisi iz pretrage</string>
   <string name="morphe_ghost_play_auto_search_summary">Automatski gleda videozapise otvorene iz rezultata pretrage u Ghost modu</string>
+  <string name="morphe_ghost_play_external_links_title">Videoz otvoreni iz drugih aplikacija</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Otvori normalno</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Pitaj svaki put</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Uvijek otvaraj u Ghost modu</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Otvori u Ghost modu</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Ne utiče na historiju pregleda ili preporuke</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Sačuvano u vašoj historiji pregleda kao i obično</string>
+  <string name="morphe_ghost_play_external_links_remember">Zapamti moj izbor</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Sačuvano. Ovo možete promijeniti u postavkama Ghost moda</string>
+  <string name="morphe_ghost_play_external_links_no_details">Nije bilo moguće učitati detalje videa</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanali</string>
   <string name="morphe_ghost_play_manage_channels_summary">Pretražite, dodajte, pregledajte i upravljajte kanalima koji se uvijek 재생iraju u Ghost modu</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanala konfigurisanih — dodirnite da pretražite, pregledate ili uklonite</string>

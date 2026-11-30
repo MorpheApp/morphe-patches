@@ -1,3 +1,47 @@
+## [2.5.0-dev.7](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.6...v2.5.0-dev.7) (2026-11-30)
+
+### ✨ New Features
+
+* **Reddit - Customize navigation bar:** Add option to show only the selected button's label ([#5597](https://github.com/MorpheApp/morphe-patches/issues/5597)) ([5911bac](https://github.com/MorpheApp/morphe-patches/commit/5911baccee1bbc7808a19993647e19ad8155a13e))
+* **Reddit - High-contrast navigation buttons:** Also apply to the top tabs ([#5599](https://github.com/MorpheApp/morphe-patches/issues/5599)) ([6e5baef](https://github.com/MorpheApp/morphe-patches/commit/6e5baef24de78de28c92a104db171cebe214f34a))
+* **Reddit - Sanitize sharing links:** Add share link domain option ([#5598](https://github.com/MorpheApp/morphe-patches/issues/5598)) ([95efb26](https://github.com/MorpheApp/morphe-patches/commit/95efb26b1c9341acd88762b50c85000594fc039c))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Hide navigation buttons:** App crashes on startup with 2026.40.0 and lower ([89535ba](https://github.com/MorpheApp/morphe-patches/commit/89535bae7b60b169a8ee663b91ed3f1d4ad53a43))
+* **YouTube - Hide layout components:** "Hide floating microphone button" does not work with some server experiments ([63d7e8f](https://github.com/MorpheApp/morphe-patches/commit/63d7e8fed089fc1d73f724f203761ba26e94fc4b))
+
+## [2.5.0-dev.6](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.5...v2.5.0-dev.6) (2026-11-30)
+
+### ✨ New Features
+
+* **Reddit - Customize navigation bar:** Rename and regroup the navigation bar settings ([#5585](https://github.com/MorpheApp/morphe-patches/issues/5585)) ([e8a7c7d](https://github.com/MorpheApp/morphe-patches/commit/e8a7c7d22b02eedbbd83e677307d50d671d407fa))
+* **Reddit - Full-screen reply:** Add a button to quote the comment you're replying to ([#5568](https://github.com/MorpheApp/morphe-patches/issues/5568)) ([451c691](https://github.com/MorpheApp/morphe-patches/commit/451c691c765f9776e70a235257d4ada62af61ae9))
+* **Reddit - Glass navigation bar:** Add presets ([#5574](https://github.com/MorpheApp/morphe-patches/issues/5574)) ([3b3fc64](https://github.com/MorpheApp/morphe-patches/commit/3b3fc648e9d7ae85e3c35a6f9d28bcce8a204447))
+* **Reddit - Hide navigation buttons:** Add navigation bar editor ([#5584](https://github.com/MorpheApp/morphe-patches/issues/5584)) ([841bd93](https://github.com/MorpheApp/morphe-patches/commit/841bd93f5916306e3687ebfca53e12cb2d9be65e))
+* **Reddit:** Add `Comment emoji reply` patch ([#5575](https://github.com/MorpheApp/morphe-patches/issues/5575)) ([e5e2e99](https://github.com/MorpheApp/morphe-patches/commit/e5e2e99c9c2eacb09bb9cffad24ff528d143e940))
+* **Reddit:** Add `Default video quality` patch ([#5590](https://github.com/MorpheApp/morphe-patches/issues/5590)) ([074cabb](https://github.com/MorpheApp/morphe-patches/commit/074cabbf1b47363355fc8ba9a2521cc4d3718891))
+* **Reddit:** Add `Disable trackers` patch ([#5576](https://github.com/MorpheApp/morphe-patches/issues/5576)) ([f67e550](https://github.com/MorpheApp/morphe-patches/commit/f67e55071acaf0cf792ce601046f97b06a599259))
+* **Reddit:** Add `Double-tap to upvote` patch ([#5570](https://github.com/MorpheApp/morphe-patches/issues/5570)) ([779fe2d](https://github.com/MorpheApp/morphe-patches/commit/779fe2d7b11f3600c55528cfb62e61f463306d0c))
+* **Reddit:** Add `Hide suspension banner` patch ([#5577](https://github.com/MorpheApp/morphe-patches/issues/5577)) ([2fe8469](https://github.com/MorpheApp/morphe-patches/commit/2fe84697a6b026d7003f14b0a839658f10b6a504))
+* **Reddit:** Add `Repost button downloads` patch ([#5582](https://github.com/MorpheApp/morphe-patches/issues/5582)) ([95380fb](https://github.com/MorpheApp/morphe-patches/commit/95380fbbebfda924b3149b9fd86b93235b27a9ac))
+* **Reddit:** Add `Theme` patch ([#5578](https://github.com/MorpheApp/morphe-patches/issues/5578)) ([d4d1a6d](https://github.com/MorpheApp/morphe-patches/commit/d4d1a6d8679ba3fffecbdb5a1a7485160872043c))
+* **YouTube - Ghost mode:** Ask how to open video links from other apps ([#5545](https://github.com/MorpheApp/morphe-patches/issues/5545)) ([59a70d2](https://github.com/MorpheApp/morphe-patches/commit/59a70d240c5cf3dc830be03e3b89e991e520db31))
+* **YouTube - Hide Shorts components:** Add "Disable horizontal swiping" setting ([#5588](https://github.com/MorpheApp/morphe-patches/issues/5588)) ([1d033ea](https://github.com/MorpheApp/morphe-patches/commit/1d033ea4110832e50f5f0c32c453951c613f227f))
+* **YouTube - SponsorBlock:** Show existing vote count in voting dialog ([#5566](https://github.com/MorpheApp/morphe-patches/issues/5566)) ([b9d57b4](https://github.com/MorpheApp/morphe-patches/commit/b9d57b406f4e3b6710cc94a0c4b6391bd145b81e))
+* **YouTube:** Add `Shorts action buttons` patch ([#5546](https://github.com/MorpheApp/morphe-patches/issues/5546)) ([25f9546](https://github.com/MorpheApp/morphe-patches/commit/25f9546b594b2e0086419cdd45eb6a88a90c4383))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Glass navigation bar:** Selected pill sits low and the touch ripple spills out of the glass ([#5567](https://github.com/MorpheApp/morphe-patches/issues/5567)) ([e27b6df](https://github.com/MorpheApp/morphe-patches/commit/e27b6df3b73cff798a2266aedbb6e297d1962cab))
+* **YouTube - Ambient mode:** Enhanced Ambient mode shows a black comment box with a black theme color after another panel was opened ([f148737](https://github.com/MorpheApp/morphe-patches/commit/f1487375d5629ce69c283b701fd63ae51cf55e6b))
+* **YouTube - Force original audio:** 60 fps videos drop most frames at playback speeds above 1x ([354fc22](https://github.com/MorpheApp/morphe-patches/commit/354fc225b79aa7eff6b488fb74206b158b0ffcdb))
+* **YouTube - Litho filter:** Crash after rotating the device when filtered related videos are removed in landscape ([3c47a91](https://github.com/MorpheApp/morphe-patches/commit/3c47a91864ca35d2af110c7f270e3fff608c010d)), closes [#5524](https://github.com/MorpheApp/morphe-patches/issues/5524)
+* **YouTube - Seekbar:** Smooth seekbar moves in steps after a seek ([a36214f](https://github.com/MorpheApp/morphe-patches/commit/a36214f0e78ed8e9d1733776310ef81e2c4c44da))
+* **YouTube Music - Crossfade:** Do not show an error toast when a track plays without ExoPlayer ([#5595](https://github.com/MorpheApp/morphe-patches/issues/5595)) ([ce94cf7](https://github.com/MorpheApp/morphe-patches/commit/ce94cf775035e30d339ff9959f9ae41f6905aa46))
+* **YouTube Music - Miniplayer previous and next buttons:** Do not skip tracks in other music apps ([4a8395b](https://github.com/MorpheApp/morphe-patches/commit/4a8395b56e6a57e657537226826465f57e01c955)), closes [#5561](https://github.com/MorpheApp/morphe-patches/issues/5561)
+* **YouTube:** Crashes on older Android versions when adding a video to the queue or using the web sign in ([082a747](https://github.com/MorpheApp/morphe-patches/commit/082a74709025b89cc3ae8a0185be6e65801de289)), closes [#5591](https://github.com/MorpheApp/morphe-patches/issues/5591)
+
 ## [2.5.0-dev.5](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.4...v2.5.0-dev.5) (2026-11-29)
 
 ### ✨ New Features

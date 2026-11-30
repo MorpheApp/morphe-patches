@@ -20,7 +20,7 @@ private const val EXTENSION_CLASS =
 
 val sanitizeSharingLinksPatch = patch(
     name = "Sanitize sharing links",
-    description = "Adds an option to sanitize sharing links by removing tracking query parameters."
+    description = "Adds options to remove tracking query parameters from shared links and to share them with an embed-friendly domain."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -30,6 +30,8 @@ val sanitizeSharingLinksPatch = patch(
         ShareLinkFormatterFingerprint.method.addInstructionsWithLabels(
             0,
             """
+                invoke-static { p0 }, $EXTENSION_CLASS->changeShareDomain(Ljava/lang/String;)Ljava/lang/String;
+                move-result-object p0
                 invoke-static {}, $EXTENSION_CLASS->stripQueryParameters()Z
                 move-result v0
                 if-eqz v0, :off
