@@ -20,6 +20,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.misc.extension.hooks.redditApplicationOnCreateHook
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -29,7 +30,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ThemePatch;"
+internal const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ThemePatch;"
 
 @Suppress("unused")
 val themePatch = patch(

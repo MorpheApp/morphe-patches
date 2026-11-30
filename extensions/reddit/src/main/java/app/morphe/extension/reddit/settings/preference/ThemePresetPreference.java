@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
-import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.IconListPreference;
@@ -34,13 +33,6 @@ public final class ThemePresetPreference extends IconListPreference {
     private final boolean dark;
     private final StringSetting customColorSetting;
     private final List<ThemeBackground> backgrounds = new ArrayList<>();
-
-    public ThemePresetPreference(Context context, boolean dark) {
-        this(context,
-                dark ? Settings.THEME_DARK : Settings.THEME_LIGHT,
-                dark ? Settings.THEME_DARK_COLOR : Settings.THEME_LIGHT_COLOR,
-                dark);
-    }
 
     public ThemePresetPreference(Context context,
                                  EnumSetting<ThemeBackground> setting,
