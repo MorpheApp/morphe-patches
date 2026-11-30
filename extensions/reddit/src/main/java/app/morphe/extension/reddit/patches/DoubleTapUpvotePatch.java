@@ -34,11 +34,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import kotlin.jvm.functions.Function1;
 
 /**
@@ -133,7 +133,6 @@ public final class DoubleTapUpvotePatch {
     }
 
     private static final int MAX_SCORE_BARS = 200;
-    private static final float SCORE_BARS_LOAD_FACTOR = 0.75f;
 
     /**
      * Gallery clicks are debounced by 500 ms, so they wait twice the double-tap timeout.
@@ -164,12 +163,7 @@ public final class DoubleTapUpvotePatch {
      * for the longest time are removed first.
      */
     private static final Map<String, ScoreBar> SCORE_BARS =
-            new LinkedHashMap<>(MAX_SCORE_BARS, SCORE_BARS_LOAD_FACTOR, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, ScoreBar> eldest) {
-                    return size() > MAX_SCORE_BARS;
-                }
-            };
+            Utils.createSizeRestrictedMap(MAX_SCORE_BARS, true);
 
     private static final Runnable SEND_PENDING_CLICK = DoubleTapUpvotePatch::sendPendingClick;
 

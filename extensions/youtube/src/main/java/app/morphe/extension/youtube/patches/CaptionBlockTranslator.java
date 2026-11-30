@@ -23,7 +23,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -31,6 +30,7 @@ import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
@@ -94,12 +94,7 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
 
     private final ConnectionFactory connections;
     private final Clock clock;
-    private final Map<String, String> cache = new LinkedHashMap<>(CACHE_CAPACITY, .75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, String> entry) {
-            return size() > CACHE_CAPACITY;
-        }
-    };
+    private final Map<String, String> cache = Utils.createSizeRestrictedMap(CACHE_CAPACITY, true);
     private volatile long microsoftCooldownUntil, googleCooldownUntil;
     private final Map<HttpURLConnection, BooleanSupplier> pendingConnections = new IdentityHashMap<>();
     private long googleCreditMs = GOOGLE_MAX_CREDIT_MS, googleCreditUpdated;

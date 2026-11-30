@@ -7,16 +7,16 @@ import androidx.annotation.Nullable;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
-import java.util.function.LongSupplier;
 import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Text of the caption cues of one source clock.
@@ -85,12 +85,8 @@ final class CaptionSession {
 
     private final byte[] status, attempts;
     private final long[] retryAt;
-    private final Map<Integer, String[]> ready = new LinkedHashMap<>(CACHE_CAPACITY, .75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<Integer, String[]> entry) {
-            return size() > CACHE_CAPACITY;
-        }
-    };
+    private final Map<Integer, String[]> ready
+            = Utils.createSizeRestrictedMap(CACHE_CAPACITY, true);
 
     private float playbackRate = 1;
     private boolean active = true, running, failureReported;

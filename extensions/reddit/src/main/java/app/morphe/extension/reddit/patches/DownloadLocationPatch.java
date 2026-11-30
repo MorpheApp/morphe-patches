@@ -30,9 +30,7 @@ import org.json.JSONObject;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -124,27 +122,19 @@ public final class DownloadLocationPatch {
     private record VideoPost(Source source, boolean gif) {
     }
 
-    private static <V> Map<String, V> createLruMap(int maxSize) {
-        return Collections.synchronizedMap(
-                new LinkedHashMap<>(64, 0.75f, true) {
-                    @Override
-                    protected boolean removeEldestEntry(Map.Entry<String, V> eldest) {
-                        return size() > maxSize;
-                    }
-                });
-    }
-
     /**
      * Video download url to the post it's from.
      */
-    private static final Map<String, VideoPost> videoPosts = createLruMap(MAX_VIDEO_SOURCES);
+    private static final Map<String, VideoPost> videoPosts =
+            Utils.createSizeRestrictedMap(MAX_VIDEO_SOURCES, true);
 
     /**
      * Image url, and image file name without an extension, to the id of the post it's from.
      * The file name finds the post when a preview or resized url of the image is downloaded.
      * Urls contain a / and file names can't, so the keys don't collide.
      */
-    private static final Map<String, String> imagePostIds = createLruMap(MAX_IMAGE_SOURCES);
+    private static final Map<String, String> imagePostIds =
+            Utils.createSizeRestrictedMap(MAX_IMAGE_SOURCES, true);
 
     /**
      * Set when a video download starts, and cleared when its destination is set,
