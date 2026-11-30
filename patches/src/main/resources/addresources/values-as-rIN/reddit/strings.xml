@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">স্ক্ৰলিং কৰাৰ সময়ত বাৰটো দৃশ্যমান ৰাখক</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">স্ক্ৰলিং কৰাৰ সময়ত তলৰ নেভিগেচন বাৰটো দৃশ্যমান কৰি ৰাখে</string>
   <string name="morphe_high_contrast_navigation_buttons_title">উচ্চ-কন্ট্ৰাষ্ট বুটামবোৰ</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">নেভিগেচন বাৰৰ নিৰ্বাচিত নোহোৱা বুটামসমূহ ধূসৰৰ পৰিৱৰ্তে লাইট মোডত ক\'লা আৰু ডাৰ্ক মোডত বগা ৰঙত দেখুৱায়</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">নভিগেশ্যন বাৰৰ নিৰ্বাচিত নোহোৱা বুটামবোৰ আৰু ওপৰৰ টেববোৰক ধূসৰ ৰঙৰ পৰিৱৰ্তে লাইট মোডত ক\'লা আৰু ডাৰ্ক মোডত বগা ৰঙত প্ৰদৰ্শন কৰে</string>
   <string name="morphe_glass_navigation_bar_title">কষ্টম বাৰ শৈলী</string>
   <string name="morphe_glass_navigation_bar_summary">নেভিগেচন বাৰটো ফিডৰ ওপৰত এটা ফ্লোটিং কেপচুল হিচাপে দেখুৱায়। টেবলেটত, চাইড ৰেলটোৰো একেই ৰূপ থাকে</string>
   <string name="morphe_glass_navigation_bar_preset_title">প্ৰিছেট</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">লেবেলসমূহ দেখুওৱক</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">বাটনবোৰে তেওঁলোকৰ লেবেলসমূহ দেখুৱায়</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">বাটনবোৰত কেৱল আইকনবোৰ দেখা যাব</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">নিৰ্বাচিত বুটামটোতহে পৰিচালন কৰক</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">কেৱল নিৰ্বাচিত বুটামটোৱে ইয়াৰ লেবেলটো দেখুৱাব</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">সকলো বুটামে তেওঁলোকৰ লেবেলসমূহ দেখুৱাব</string>
   <string name="morphe_glass_navigation_bar_search_button_title">সন্ধান বুটাম</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ফোনত নেভিগেশ্বন বাৰৰ কাষত সন্ধানটো এটা গোলাকাৰ বুটাম</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">সন্ধানটো হোমৰ একেবাৰে ওপৰত আছে</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">ফিডসমূহ এটা এটা তালিকা হিচাপে দেখুৱায়</string>
   <string name="morphe_miscellaneous_screen_summary">সম্পৰ্কে, ভাষা, লিংক, শ্বেৰিং আৰু ডিবাগিং</string>
   <string name="morphe_about_summary">পেচ সংস্কৰণ আৰু আধিকাৰিক লিংকসমূহ</string>
+  <string name="morphe_share_link_domain_title">শেয়াৰ লিংক ডোমেইন</string>
+  <string name="morphe_share_link_domain_summary">শেয়াৰ কৰা লিংকৰ বাবে ব্যৱহাৰ কৰা ডোমেইন। Embed-friendly ডোমেইনসমূহে Discord ৰ দৰে চেট এপত প্ৰিভিউ দেখুৱায়, আৰু চুটি শেয়াৰ লিংকসমূহ সম্পূৰ্ণ লিংকৰ দ্বাৰা প্রতিস্থাপিত হয়</string>
+  <string name="morphe_share_link_domain_entry_custom">কাষ্টম</string>
+  <string name="morphe_share_link_custom_domain_title">কাষ্টম শ্বেয়াৰ লিংক ডোমেইন</string>
+  <string name="morphe_share_link_custom_domain_summary">example.com ৰ দৰে এটা ডোমেইন</string>
   <string name="morphe_share_post_content_title">পোষ্টৰ বিষয়বস্তু শ্বেয়াৰ কৰক</string>
   <string name="morphe_share_post_content_summary">এপ শ্বৰ্টকাট আৰু শ্বেয়াৰ শ্বিটত থকা \"Share via…\" এ লিঙ্কৰ পৰিৱৰ্তে এটা পোষ্টৰ ছবি, ভিডিঅ\' বা পাঠ পঠিয়াই দিয়ে। Copy link-এ এতিয়াও লিঙ্কটো কপি কৰে</string>
   <string name="morphe_share_post_content_preparing">শ্বেয়াৰ কৰিবলৈ প্ৰস্তুত কৰা হৈছে…</string>

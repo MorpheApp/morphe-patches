@@ -34,7 +34,7 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_disable_bottom_bar_auto_hide_title">Kekalkan bar kelihatan semasa skrol</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Kekalkan bar navigasi bawah kelihatan semasa menatal</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Butang kontras tinggi</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Menunjukkan butang bar navigasi yang tidak dipilih dalam warna hitam dalam mod terang dan putih dalam mod gelap, menggantikan warna kelabu</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Menunjukkan butang bar navigasi dan tab atas yang tidak dipilih dalam warna hitam dalam mod terang dan putih dalam mod gelap, menggantikan warna kelabu</string>
   <string name="morphe_glass_navigation_bar_title">Gaya bar tersuai</string>
   <string name="morphe_glass_navigation_bar_summary">Menunjukkan bar navigasi sebagai kapsul terapung di atas feed. Pada tablet, rel sisi mempunyai rupa yang sama</string>
   <string name="morphe_glass_navigation_bar_preset_title">Pratetap</string>
@@ -77,6 +77,9 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_glass_navigation_bar_show_labels_title">Tunjukkan label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Butang menunjukkan label mereka</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Butang hanya menunjukkan ikon</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Butang terpilih sahaja</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Hanya butang yang dipilih memaparkan labelnya</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Semua butang memaparkan label masing-masing</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Butang carian</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Carian ialah butang bulat bersebelahan bar navigasi pada telefon</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Carian berada di bahagian atas Laman Utama</string>
@@ -275,6 +278,11 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_tablet_grid_feed_summary_off">Feed dipaparkan sebagai senarai</string>
   <string name="morphe_miscellaneous_screen_summary">Tentang, bahasa, pautan, perkongsian dan penyahpepijatan</string>
   <string name="morphe_about_summary">Versi tampalan dan pautan rasmi</string>
+  <string name="morphe_share_link_domain_title">Domain pautan kongsi</string>
+  <string name="morphe_share_link_domain_summary">Domain yang digunakan untuk pautan kongsi. Domain mesra benam memaparkan pratonton dalam aplikasi sembang seperti Discord, dan pautan kongsi pendek akan digantikan dengan pautan penuh</string>
+  <string name="morphe_share_link_domain_entry_custom">Tersuai</string>
+  <string name="morphe_share_link_custom_domain_title">Domain pautan kongsi tersuai</string>
+  <string name="morphe_share_link_custom_domain_summary">Domain seperti example.com</string>
   <string name="morphe_share_post_content_title">Kongsi kandungan hantaran</string>
   <string name="morphe_share_post_content_summary">Pintasan aplikasi dan \"Kongsi melalui…\" dalam helaian perkongsian menghantar imej, video atau teks hantaran dan bukannya pautannya. Salin pautan masih menyalin pautan tersebut</string>
   <string name="morphe_share_post_content_preparing">Menyediakan untuk dikongsi…</string>

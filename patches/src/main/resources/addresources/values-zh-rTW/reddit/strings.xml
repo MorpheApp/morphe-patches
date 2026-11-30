@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">捲動時保持工具列可見</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">在滾動時保持底部導覽列可見</string>
   <string name="morphe_high_contrast_navigation_buttons_title">高對比按鈕</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">將導航欄中未選中的按鈕在淺色模式下顯示為黑色，在深色模式下顯示為白色，而非灰色</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">將導覽列中未選取的按鈕和頂部索引標籤在淺色模式下顯示為黑色，在深色模式下顯示為白色，而非灰色</string>
   <string name="morphe_glass_navigation_bar_title">自訂工具列樣式</string>
   <string name="morphe_glass_navigation_bar_summary">將導覽列顯示為 feed 之上的浮動膠囊。在平板電腦上，側邊欄具有相同的外觀</string>
   <string name="morphe_glass_navigation_bar_preset_title">預設值</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">顯示標籤</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">按鈕顯示其標籤</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">按鈕僅顯示圖標</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">僅限已選取的按鈕</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">僅顯示已選取按鈕的標籤</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">所有按鈕均顯示標籤</string>
   <string name="morphe_glass_navigation_bar_search_button_title">搜尋按鈕</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">在手機上，搜尋是一個位於導航欄旁邊的圓形按鈕</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">搜尋位於首頁頂端</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">動態以清單形式顯示</string>
   <string name="morphe_miscellaneous_screen_summary">關於、語言、連結、分享和除錯</string>
   <string name="morphe_about_summary">版本資訊和官方連結</string>
+  <string name="morphe_share_link_domain_title">分享連結網域</string>
+  <string name="morphe_share_link_domain_summary">用於分享連結的網域。對嵌入友好的網域會在 Discord 等聊天應用程式中顯示預覽，而短分享連結則會被完整連結取代</string>
+  <string name="morphe_share_link_domain_entry_custom">自訂</string>
+  <string name="morphe_share_link_custom_domain_title">自訂分享連結網域</string>
+  <string name="morphe_share_link_custom_domain_summary">例如 example.com 之類的網域</string>
   <string name="morphe_share_post_content_title">分享貼文內容</string>
   <string name="morphe_share_post_content_summary">應用程式捷徑和分享選單中的 \"透過…分享\" 會傳送貼文的圖片、影片或文字，而非其連結。\"複製連結\" 仍會複製連結</string>
   <string name="morphe_share_post_content_preparing">正在準備分享……</string>

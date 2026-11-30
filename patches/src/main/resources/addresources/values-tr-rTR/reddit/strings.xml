@@ -33,7 +33,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_disable_bottom_bar_auto_hide_title">Kaydırma sırasında çubuğu görünür tut</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Kaydırma sırasında alt gezinme çubuğunun görünür kalmasını sağlar</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Yüksek kontrastlı düğmeler</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Gezinme çubuğundaki seçilmemiş düğmeleri, gri yerine açık modda siyah, karanlık modda ise beyaz olarak gösterir</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Navigasyon çubuğunun seçilmemiş düğmelerini ve üst sekmeleri, gri yerine açık modda siyah, koyu modda ise beyaz olarak gösterir</string>
   <string name="morphe_glass_navigation_bar_title">Özel çubuk stili</string>
   <string name="morphe_glass_navigation_bar_summary">Gezinme çubuğunu akış üzerinde yüzen bir kapsül olarak gösterir. Tabletlerde yan ray aynı görünüme sahiptir</string>
   <string name="morphe_glass_navigation_bar_preset_title">Önayarlar</string>
@@ -76,6 +76,9 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_glass_navigation_bar_show_labels_title">Etiketleri göster</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Düğmeler etiketlerini gösterir</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Düğmeler yalnızca simgeleri gösterir</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Sadece seçili düğme</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Sadece seçili düğme etiketini gösterir</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Tüm düğmeler etiketlerini gösterir</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Arama düğmesi</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Arama, telefonlarda navigasyon çubuğunun yanındaki yuvarlak bir düğmedir</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Arama, Ana Sayfa\'nın üst kısmındadır</string>
@@ -274,6 +277,11 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_tablet_grid_feed_summary_off">Akışlar liste şeklinde gösterilir</string>
   <string name="morphe_miscellaneous_screen_summary">Hakkında, dil, bağlantılar, paylaşım ve hata ayıklama</string>
   <string name="morphe_about_summary">Yama sürümü ve resmi bağlantılar</string>
+  <string name="morphe_share_link_domain_title">Paylaşım bağlantısı alanı</string>
+  <string name="morphe_share_link_domain_summary">Paylaşılan bağlantılar için kullanılan alan. Gömme dostu alanlar Discord gibi sohbet uygulamalarında bir önizleme gösterir ve kısa paylaşım bağlantıları tam bağlantıyla değiştirilir</string>
+  <string name="morphe_share_link_domain_entry_custom">Özel</string>
+  <string name="morphe_share_link_custom_domain_title">Özel paylaşım bağlantısı alanı</string>
+  <string name="morphe_share_link_custom_domain_summary">example.com gibi bir alan adı</string>
   <string name="morphe_share_post_content_title">Gönderi içeriğini paylaş</string>
   <string name="morphe_share_post_content_summary">Uygulama kısayolları ve paylaşım sayfasındaki \"... aracılığıyla paylaş\" seçeneği, bağlantı yerine gönderinin görselini, videosunu veya metnini gönderir. Bağlantıyı kopyala seçeneği ise hâlâ bağlantıyı kopyalar</string>
   <string name="morphe_share_post_content_preparing">Paylaşım hazırlanıyor…</string>

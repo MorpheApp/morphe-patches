@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">স্ক্রোল করার সময় বারটি দৃশ্যমান রাখুন</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">স্ক্রোল করার সময় নিচের নেভিগেশন বারটি দৃশ্যমান রাখে</string>
   <string name="morphe_high_contrast_navigation_buttons_title">উচ্চ-কন্ট্রাস্ট বোতামগুলি</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">নেভিগেশন বারের আনসিলেক্টেড বোতামগুলি ধূসরের পরিবর্তে লাইট মোডে কালো এবং ডার্ক মোডে সাদা রঙে দেখায়</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">ধূসর রঙের পরিবর্তে লাইট মোডে কালো এবং ডার্ক মোডে সাদা রঙের নেভিগেশন বারের অনির্বাচিত বোতাম এবং উপরের ট্যাবগুলো দেখায়</string>
   <string name="morphe_glass_navigation_bar_title">কাস্টম বার স্টাইল</string>
   <string name="morphe_glass_navigation_bar_summary">ফিডের ওপর একটি ফ্লোটিং ক্যাপসুল হিসেবে নেভিগেশন বার দেখায়। ট্যাবলেটে, সাইড রেইলের রূপটি একই রকম হবে</string>
   <string name="morphe_glass_navigation_bar_preset_title">প্রিসেট</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">লেবেল দেখান</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">বাটনগুলি তাদের লেবেল দেখায়</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">বাটনগুলিতে শুধুমাত্র আইকন প্রদর্শিত হবে</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">শুধুমাত্র নির্বাচিত বোতাম</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">শুধুমাত্র নির্বাচিত বোতামটি তার লেবেল দেখাবে</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">সব বোতাম তাদের লেবেল দেখাবে</string>
   <string name="morphe_glass_navigation_bar_search_button_title">অনুসন্ধান বোতাম</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ফোনে নেভিগেশন বারের পাশে অনুসন্ধান একটি গোলাকার বোতাম</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">অনুসন্ধান হোম-এর একদম উপরে থাকে</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">ফিডগুলো একটি তালিকা হিসেবে দেখানো হয়</string>
   <string name="morphe_miscellaneous_screen_summary">সম্পর্কে, ভাষা, লিঙ্ক, শেয়ারিং এবং ডিবাগিং</string>
   <string name="morphe_about_summary">সংস্করণ এবং অফিসিয়াল লিঙ্ক</string>
+  <string name="morphe_share_link_domain_title">শেয়ার লিঙ্ক ডোমেন</string>
+  <string name="morphe_share_link_domain_summary">শেয়ার করা লিঙ্কের জন্য ব্যবহৃত ডোমেন। এমবেড-ফ্রেন্ডলি ডোমেনগুলো ডিসকর্ড-এর মতো চ্যাট অ্যাপে প্রিভিউ দেখায়, এবং সংক্ষিপ্ত শেয়ার লিঙ্কগুলো পূর্ণ লিঙ্ক দ্বারা প্রতিস্থাপিত হয়</string>
+  <string name="morphe_share_link_domain_entry_custom">কাস্টম</string>
+  <string name="morphe_share_link_custom_domain_title">কাস্টম শেয়ার লিঙ্ক ডোমেইন</string>
+  <string name="morphe_share_link_custom_domain_summary">example.com-এর মতো একটি ডোমেইন</string>
   <string name="morphe_share_post_content_title">পোস্টের বিষয়বস্তু শেয়ার করুন</string>
   <string name="morphe_share_post_content_summary">অ্যাপ শর্টকাট এবং শেয়ার শিটের \"Share via…\" পোস্টের লিঙ্কের পরিবর্তে ছবি, ভিডিও বা টেক্সট পাঠায়। Copy link এখনও লিঙ্কটিই কপি করে</string>
   <string name="morphe_share_post_content_preparing">শেয়ার করার জন্য প্রস্তুত করা হচ্ছে…</string>

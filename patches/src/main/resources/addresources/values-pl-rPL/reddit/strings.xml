@@ -34,7 +34,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_disable_bottom_bar_auto_hide_title">Utrzymuj widoczność paska podczas przewijania</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Utrzymuje widoczność dolnego paska nawigacji podczas przewijania</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Przyciski o wysokim kontraście</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji oraz górne karty na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
   <string name="morphe_glass_navigation_bar_title">Własny styl paska</string>
   <string name="morphe_glass_navigation_bar_summary">Wyświetla pasek nawigacji jako pływającą kapsułę nad stroną główną. Na tabletach boczny pasek ma taki sam wygląd</string>
   <string name="morphe_glass_navigation_bar_preset_title">Predefiniowane</string>
@@ -77,6 +77,9 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaż etykiety</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Przyciski wyświetlają swoje etykiety</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Przyciski wyświetlają tylko ikony</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Tylko wybrany przycisk</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Tylko wybrany przycisk wyświetla swoją etykietę</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Wszystkie przyciski wyświetlają swoje etykiety</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Przycisk Szukaj</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Szukaj to okrągły przycisk obok paska nawigacji na telefonach</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Szukaj znajduje się u góry strony głównej</string>
@@ -275,6 +278,11 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_tablet_grid_feed_summary_off">Strony są wyświetlane jako lista</string>
   <string name="morphe_miscellaneous_screen_summary">Informacje, język, linki, udostępnianie i debugowanie</string>
   <string name="morphe_about_summary">Wersja modyfikacji i oficjalne linki</string>
+  <string name="morphe_share_link_domain_title">Domena linków udostępnianych</string>
+  <string name="morphe_share_link_domain_summary">Domena używana do udostępnianych linków. Domeny przyjazne dla osadzania wyświetlają podgląd w aplikacjach czatowych, takich jak Discord, a krótkie linki udostępniania są zastępowane pełnym linkiem</string>
+  <string name="morphe_share_link_domain_entry_custom">Własny</string>
+  <string name="morphe_share_link_custom_domain_title">Własna domena linku do udostępniania</string>
+  <string name="morphe_share_link_custom_domain_summary">Domena taka jak example.com</string>
   <string name="morphe_share_post_content_title">Udostępnij treść posta</string>
   <string name="morphe_share_post_content_summary">Skróty aplikacji i opcja \"Udostępnij przez…\" w menu udostępniania wysyłają obraz, film lub tekst posta zamiast linku do niego. Opcja \"Kopiuj link\" nadal kopiuje sam link</string>
   <string name="morphe_share_post_content_preparing">Przygotowywanie do udostępnienia…</string>

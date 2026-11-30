@@ -34,7 +34,7 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_disable_bottom_bar_auto_hide_title">Garder la barre visible pendant le défilement</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Maintient la barre de navigation inférieure visible pendant le défilement</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Boutons à contraste élevé</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Affiche les boutons non sélectionnés de la barre de navigation en noir en mode clair et en blanc en mode sombre, au lieu de les afficher en gris</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Affiche les boutons non sélectionnés de la barre de navigation et les onglets supérieurs en noir en mode clair et en blanc en mode sombre, au lieu de les afficher en gris</string>
   <string name="morphe_glass_navigation_bar_title">Style de barre personnalisé</string>
   <string name="morphe_glass_navigation_bar_summary">Affiche la barre de navigation sous forme d\'une capsule flottante au-dessus du flux. Sur les tablettes, la barre latérale adopte le même style</string>
   <string name="morphe_glass_navigation_bar_preset_title">Préréglage</string>
@@ -77,6 +77,9 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_glass_navigation_bar_show_labels_title">Afficher les libellés</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Les boutons affichent leurs libellés</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Les boutons n\'affichent que les icônes</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Bouton sélectionné uniquement</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Seul le bouton sélectionné affiche son libellé</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Tous les boutons affichent leurs libellés</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Bouton de recherche</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">La recherche est un bouton rond situé à côté de la barre de navigation sur les téléphones</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">La recherche se trouve en haut de \'Accueil\'</string>
@@ -275,6 +278,11 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_tablet_grid_feed_summary_off">Les flux sont affichés sous forme de liste</string>
   <string name="morphe_miscellaneous_screen_summary">À propos, langue, liens, partage et débogage</string>
   <string name="morphe_about_summary">Version de patch et liens officiels</string>
+  <string name="morphe_share_link_domain_title">Domaine du lien de partage</string>
+  <string name="morphe_share_link_domain_summary">Domaine utilisé pour les liens partagés. Les domaines compatibles avec l\'intégration affichent un aperçu dans les applications de chat telles que Discord, et les liens de partage courts sont remplacés par le lien complet</string>
+  <string name="morphe_share_link_domain_entry_custom">Personnalisée</string>
+  <string name="morphe_share_link_custom_domain_title">Domaine personnalisé du lien de partage</string>
+  <string name="morphe_share_link_custom_domain_summary">Un domaine tel que example.com</string>
   <string name="morphe_share_post_content_title">Partager le contenu du post</string>
   <string name="morphe_share_post_content_summary">Les raccourcis de l\'application et \'Partager via…\' du menu \'Partager\' envoient l\'image, la vidéo ou le texte d\'un post plutôt que son lien. \'Copier le lien\' continue de copier le lien</string>
   <string name="morphe_share_post_content_preparing">Préparation du partage...</string>

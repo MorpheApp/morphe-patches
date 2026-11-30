@@ -34,7 +34,7 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_disable_bottom_bar_auto_hide_title">Turēt slāni redzamu ritinot</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Skrullēšanas laikā apakšējā navigācijas josla paliek redzama</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Augsta kontrasta pogas</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Rāda navigācijas joslas neatvalktās pogas melnā krāsā gaišajā režīmā un baltā krāsā tumšajā režīmā, pelēkās krāsas vietā</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Rāda navigācijas joslas neatlasītas pogas un augšējās cilnes gaišajā režīm melnā krāsā un tumšajā režīm baltā krāsā, grey krāsas vietā</string>
   <string name="morphe_glass_navigation_bar_title">Pielagots slāņa stils</string>
   <string name="morphe_glass_navigation_bar_summary">Rāda navigācijas slāni kā peldošu kapsulu virs plūsmas. Planšetdatoros sānu panelei ir tāds pats izskats</string>
   <string name="morphe_glass_navigation_bar_preset_title">Iestatījuma shablons</string>
@@ -77,6 +77,9 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_glass_navigation_bar_show_labels_title">Rādīt etiķetes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Pogas rāda savas etiķetes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Pogāzes rāda tikai ikonas</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Tikai izvēlētā poga</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Tikai izvēlētā poga rāda savu aprakstu</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Visas pogas rāda savus aprakstus</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Meklēšanas poga</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Meklēšana ir apa poga blakus navigācijas joslai tālruņos</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Meklēšana atrodas augšā Sākuma lapā</string>
@@ -275,6 +278,11 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_tablet_grid_feed_summary_off">Plūsmi rāda kā sarakstu</string>
   <string name="morphe_miscellaneous_screen_summary">Par lietotni, valoda, saites, kopīgošana un atkļūdes meklēšana</string>
   <string name="morphe_about_summary">Patcha versija un oficiālās saites</string>
+  <string name="morphe_share_link_domain_title">Kopījamās saites domēns</string>
+  <string name="morphe_share_link_domain_summary">Kopījamajām saitēm izmantotais domēns. Ieeļošanai piemērotie domēni rāda prizksubseteq tēlu tērzēšanas lietotnēs, piemēram, Discord, bet īsās kopīšanas saites tiek aizstātas ar pilnu saiti</string>
+  <string name="morphe_share_link_domain_entry_custom">Pielāgots</string>
+  <string name="morphe_share_link_custom_domain_title">Pielāgots kopīšanas saites domēns</string>
+  <string name="morphe_share_link_custom_domain_summary">Domēns, piemēram, example.com</string>
   <string name="morphe_share_post_content_title">Dalīties ar ieraksta saturu</string>
   <string name="morphe_share_post_content_summary">Lietotnes ātradjūklas un \"Dalīties ar…\" kopīšanās izvēlnē nosūta ieraksta attēlu, video vai tekstu vietā par saiti. Kopēt saiti joprojām kopē saiti</string>
   <string name="morphe_share_post_content_preparing">Sagatavo dalīšanos…</string>

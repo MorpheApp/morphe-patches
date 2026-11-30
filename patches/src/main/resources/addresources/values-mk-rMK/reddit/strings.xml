@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Одржувај ја лентата видлива при скролање</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ја одржува долната导航 лента видлива додека скролате</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Копчиња со висок контраст</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Ги прикажува неселектираните копчиња на навигациската лента во црно во светлиот режим и во бело во темниот режим, наместо во сиво</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Ги прикажува неселектираните копчиња на навигациската лента и горните табови во црна боја во светлиот режим и во бела боја во темниот режим, наместо во сива</string>
   <string name="morphe_glass_navigation_bar_title">Персонализиран стил на лента</string>
   <string name="morphe_glass_navigation_bar_summary">Ја прикажува лентата за навигација како лебдечка капсула над фидот. Кај таблетите, страничната лента има ист изглед</string>
   <string name="morphe_glass_navigation_bar_preset_title">Претпоставка</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Прикажи ознаки</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Копчињата ги прикажуваат своите ознаки</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Копчињата покажуваат само икони</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Само за избраното копче</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Само избраното копче ја прикажува својата ознака</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Сите копчиња ги прикажуваат своите ознаки</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Копче за пребарување</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Пребарувањето е кружно копче до навигациската лента на телефоните</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пребарувањето е на врвот на Почетната</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Фидовите се прикажани како листа</string>
   <string name="morphe_miscellaneous_screen_summary">За, јазик, линкови, споделување и дебагирање</string>
   <string name="morphe_about_summary">Верзија на patch и официјални линкови</string>
+  <string name="morphe_share_link_domain_title">Домен за споделување линкови</string>
+  <string name="morphe_share_link_domain_summary">Домен што се користи за споделени линкови. Домените прилагодени за вградување прикажуваат преглед во апликации за чет како Discord, а кратките линкови за споделување се заменуваат со целосниот линк</string>
+  <string name="morphe_share_link_domain_entry_custom">По нарачка</string>
+  <string name="morphe_share_link_custom_domain_title">Домен за прилагодена врска за споделување</string>
+  <string name="morphe_share_link_custom_domain_summary">Домен како example.com</string>
   <string name="morphe_share_post_content_title">Сподели ја содржината на објавата</string>
   <string name="morphe_share_post_content_summary">Кратките патишта на апликацијата и \"Сподели преку…\" во менито за споделување ја испраќаат сликата, видеото или текстот од објавата наместо нејзината врска. Копирај врска сè уште ја копира врската</string>
   <string name="morphe_share_post_content_preparing">Подготовка за споделување…</string>

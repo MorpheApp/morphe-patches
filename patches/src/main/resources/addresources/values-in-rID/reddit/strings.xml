@@ -34,7 +34,7 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_disable_bottom_bar_auto_hide_title">Tetapkan bar tetap terlihat saat menggulir</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Menjaga bilah navigasi bawah tetap terlihat saat menggulir</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Tombol kontras tinggi</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Menampilkan tombol bilah navigasi yang tidak dipilih dalam warna hitam pada mode terang dan putih pada mode gelap, alih-alih abu-abu</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Menampilkan tombol navigasi yang tidak dipilih dan tab atas dalam warna hitam pada mode terang dan putih pada mode gelap, alih-alih abu-abu</string>
   <string name="morphe_glass_navigation_bar_title">Gaya bar kustom</string>
   <string name="morphe_glass_navigation_bar_summary">Menampilkan bilah navigasi sebagai kapsul mengambang di atas feed. Pada tablet, rel samping memiliki tampilan yang sama</string>
   <string name="morphe_glass_navigation_bar_preset_title">Prasetel</string>
@@ -77,6 +77,9 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_glass_navigation_bar_show_labels_title">Tampilkan label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Tombol menampilkan labelnya</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Tombol hanya menampilkan ikon</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Tombol yang dipilih saja</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Hanya tombol yang dipilih yang menampilkan labelnya</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Semua tombol menampilkan labelnya</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Tombol Telusuri</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Telusuri adalah tombol bulat di samping bilah navigasi pada ponsel</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Telusuri berada di bagian atas Beranda</string>
@@ -275,6 +278,11 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_tablet_grid_feed_summary_off">Feed ditampilkan sebagai daftar</string>
   <string name="morphe_miscellaneous_screen_summary">Tentang, bahasa, tautan, berbagi dan debugging</string>
   <string name="morphe_about_summary">Versi tambalan dan tautan resmi</string>
+  <string name="morphe_share_link_domain_title">Domain tautan berbagi</string>
+  <string name="morphe_share_link_domain_summary">Domain yang digunakan untuk tautan yang dibagikan. Domain yang ramah sematan menampilkan pratinjau di aplikasi chat seperti Discord, dan tautan berbagi pendek diganti dengan tautan lengkap</string>
+  <string name="morphe_share_link_domain_entry_custom">Kustom</string>
+  <string name="morphe_share_link_custom_domain_title">Domain tautan berbagi kustom</string>
+  <string name="morphe_share_link_custom_domain_summary">Domain seperti example.com</string>
   <string name="morphe_share_post_content_title">Bagikan konten postingan</string>
   <string name="morphe_share_post_content_summary">Pintasan aplikasi dan \"Bagikan via…\" di lembar berbagi akan mengirimkan gambar, video, atau teks dari postingan alih-alih tautannya. Salin tautan tetap menyalin tautan</string>
   <string name="morphe_share_post_content_preparing">Menyiapkan untuk berbagi…</string>

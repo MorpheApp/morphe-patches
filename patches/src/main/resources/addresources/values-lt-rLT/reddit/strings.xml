@@ -34,7 +34,7 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_disable_bottom_bar_auto_hide_title">Laikyti juostą matomą tekstuose scrolluojant</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Slankstant puslapiu apatinė navigacijos juosta išlieka matoma</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Didelio kontrasto mygtukai</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Rodo nenuylaunotus navigacijos juostos mygtukus juodos spalvos šviesiame režime ir baltos spalvos tamsiame režime, vietoj pilkos</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Rodo nenuylaustus navigacijos juostos mygtukus ir viršutines skirtukus juoda šviesiame režime ir balta tamsiame režime, vietoj pilkos spalvos</string>
   <string name="morphe_glass_navigation_bar_title">Custom juostos stilius</string>
   <string name="morphe_glass_navigation_bar_summary">Rodo navigacijos juostą kaip plauviančią kapsulę virš naujienų srauto. Planšetiniuose įrenginiuose šoninė juosta atrodo taip pat</string>
   <string name="morphe_glass_navigation_bar_preset_title">Iš anksto nustatyta</string>
@@ -77,6 +77,9 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_glass_navigation_bar_show_labels_title">Rodyti etiketes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Mygtukai rodo savo etiketes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Mygtukai rodo tik piktogramas</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Tik pasirinktas mygtukas</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Savo etiketę rodo tik pasirinktas mygtukas</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Visi mygtukai rodo savo etketes</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Paieškos mygtukas</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Telefonuose paieška yra apvalus mygtukas šalia navigacijos juostos</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Paieška yra viršutinėje „Pradžios“ puslapio dalyje</string>
@@ -275,6 +278,11 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_tablet_grid_feed_summary_off">Terapukiai rodomi kaip sąrašas</string>
   <string name="morphe_miscellaneous_screen_summary">Apie, kalba, nuorodos, bendrinimas ir klaidų ieškojimas</string>
   <string name="morphe_about_summary">Atnaujinimo versija ir oficialios nuorodos</string>
+  <string name="morphe_share_link_domain_title">Bendrinimo nuorodos domenas</string>
+  <string name="morphe_share_link_domain_summary">Bendrinimo nuorodoms naudojamas domenas. Įstegimo draugiški domenai rodo apžvalgą pokalbių programėse, pavyzdžiui, „Discord“, o trumpos bendrinimo nuorodos yra pakeičiamos pilna nuoroda</string>
+  <string name="morphe_share_link_domain_entry_custom">Pasirinktinis</string>
+  <string name="morphe_share_link_custom_domain_title">Specialus bendrinimo nuorodos domenas</string>
+  <string name="morphe_share_link_custom_domain_summary">Domenas, pavyzdžiui, example.com</string>
   <string name="morphe_share_post_content_title">Bendrinėti įrašo turinį</string>
   <string name="morphe_share_post_content_summary">Programėlės shortcut\'ai ir \"Bendrinti per…\" bendrinimo skiltyje siunčia įrašo nuotrauką, vaizdo įrašą arba tekstą, o ne jo nuorodą. „Kopijuoti nuorodą“ vis tiek kopijuoja nuorodą</string>
   <string name="morphe_share_post_content_preparing">Ruošiamas bendrinimas…</string>

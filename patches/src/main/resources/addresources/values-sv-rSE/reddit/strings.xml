@@ -34,7 +34,7 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_disable_bottom_bar_auto_hide_title">Håll fältet synligt vid skrollning</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Håller det nedre navigeringsfältet synligt under skrollning</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Knappar med hög kontrast</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Visar de omarkerade knapparna i navigeringsfältet i svart i ljust läge och vitt i mörkt läge, istället för grått</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Visar de omarkerade knapparna i navigeringsfältet och de översta flikarna i svart i ljust läge och vitt i mörkt läge, istället för grått</string>
   <string name="morphe_glass_navigation_bar_title">Anpassad fältstil</string>
   <string name="morphe_glass_navigation_bar_summary">Visar navigeringsfältet som en flytande kapsel över flödet. På surfplattor har sidofältet samma utseende</string>
   <string name="morphe_glass_navigation_bar_preset_title">Förinställning</string>
@@ -77,6 +77,9 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_glass_navigation_bar_show_labels_title">Visa etiketter</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Knapparna visar sina etiketter</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Knappar visar endast ikoner</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Endast vald knapp</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Endast den valda knappen visar sin etikett</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Alla knappar visar sina etiketter</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Sökknapp</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Sök är en rund knapp bredvid navigeringsfältet på telefoner</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Sök finns högst upp på Hem</string>
@@ -275,6 +278,11 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_tablet_grid_feed_summary_off">Flöden visas som en lista</string>
   <string name="morphe_miscellaneous_screen_summary">Om, språk, länkar, delning och felsökning</string>
   <string name="morphe_about_summary">Tilläggsversion och officiella länkar</string>
+  <string name="morphe_share_link_domain_title">Domän för delningslänkar</string>
+  <string name="morphe_share_link_domain_summary">Domän som används för delade länkar. Inbäddningsvänliga domäner visar en förhandsgranskning i chattappar som Discord, och korta delningslänkar ersätts av den fullständiga länken</string>
+  <string name="morphe_share_link_domain_entry_custom">Anpassat</string>
+  <string name="morphe_share_link_custom_domain_title">Anpassad domän för delningslänk</string>
+  <string name="morphe_share_link_custom_domain_summary">En domän som till exempel example.com</string>
   <string name="morphe_share_post_content_title">Dela inläggsinnehåll</string>
   <string name="morphe_share_post_content_summary">Appgenvägar och \"Dela via…\" i delningsmenyn skickar bilden, videon eller texten från ett inlägg istället för dess länk. Kopiera länk kopierar fortfarande länken</string>
   <string name="morphe_share_post_content_preparing">Förbereder delning…</string>

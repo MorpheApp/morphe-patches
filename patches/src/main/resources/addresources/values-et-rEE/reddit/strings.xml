@@ -34,7 +34,7 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hoiab riba kerkimise ajal nähtavana</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hoiab navigatsiooniriba kerkimise ajal nähtavana</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Kõrge kontrasti nupud</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Kuvab navigeerimisriba valimatud nupud heledas režiimis mustana ja tumedas režiimis valgena, mitte hallina</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Kuvatab navigatsiooni riba valimate nuppud ja ülaakuva tabid heledas režiimis mustana ja tumedas režiimis valgena, selle asemel et oleksid need hallid</string>
   <string name="morphe_glass_navigation_bar_title">Kohandatud riba stiil</string>
   <string name="morphe_glass_navigation_bar_summary">Kuvab navigatsiooniriba voogu üleujuvana kapslina. Tahvlite puhul on külgribal sama välimus</string>
   <string name="morphe_glass_navigation_bar_preset_title">Eelsetting</string>
@@ -77,6 +77,9 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_glass_navigation_bar_show_labels_title">Näita etikette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Nupud kuvavad oma etikette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Nupud kuvavad ainult ikoone</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Ainult valitud nupp</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Kuvatakse vaid valitud nupu märgis</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Kõik nupud kuvavad oma märgiseid</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Otsingunupp</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Otsing on ümar nupp telefonide navigatsiooniriba kõrval</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Otsing on Avalehe ülaosas</string>
@@ -275,6 +278,11 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_tablet_grid_feed_summary_off">Voogud on kuvatud loendina</string>
   <string name="morphe_miscellaneous_screen_summary">Teave, keel, lingid, jagamine ja veaotsing</string>
   <string name="morphe_about_summary">Paiga versioon ja ametlikud lingid</string>
+  <string name="morphe_share_link_domain_title">Jaga linki domeen</string>
+  <string name="morphe_share_link_domain_summary">Jagatud linkide jaoks kasutatav domeen. Sissemanustussõbralikud domeenid kuvavad eelvaate vestlurakides nagu Discord ning lühid jagamislinkid asendatakse täislinkidega</string>
+  <string name="morphe_share_link_domain_entry_custom">Kohandatud</string>
+  <string name="morphe_share_link_custom_domain_title">Jahilinke kohandatud domeen</string>
+  <string name="morphe_share_link_custom_domain_summary">Domeen näiteks example.com</string>
   <string name="morphe_share_post_content_title">Jaga postituse sisu</string>
   <string name="morphe_share_post_content_summary">Rakenduse otasutemikud ja jagamise menüü valik \"Jaga läbi…\" saadavad postituse pildi, video või teksti selle lingi asemel. Lingi kopeerimine kopeerib ikka veel lingi</string>
   <string name="morphe_share_post_content_preparing">Ettevalmistused jagamiseks…</string>

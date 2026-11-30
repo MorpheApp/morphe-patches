@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Залишає нижню панель навігації видимою під час прокручування</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Контрастні кнопки</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Показує невибрані кнопки панелі навігації чорним кольором у світлому режимі та білим у темному замість сірого</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Показує невибрані кнопки панелі навігації та верхні вкладки чорним кольором у світлому режимі та білим у темному замість сірого</string>
   <string name="morphe_glass_navigation_bar_title">Спеціальний стиль панелі</string>
   <string name="morphe_glass_navigation_bar_summary">Показує панель навігації як плаваючу капсулу поверх стрічки. На планшетах бічна панель має такий самий вигляд</string>
   <string name="morphe_glass_navigation_bar_preset_title">Попереднє налаштування</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показувати підписи</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Кнопки показують свої підписи</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Кнопки показують лише значки</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Лише вибрана кнопка</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Лише вибрана кнопка показує свій підпис</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Усі кнопки показують свої підписи</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Кнопка \"Пошук\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Пошук - це кругла кнопка поруч із панеллю навігації на телефонах</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пошук угорі головного екрана</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Стрічки показуються у вигляді списку</string>
   <string name="morphe_miscellaneous_screen_summary">Про застосунок, мова, посилання, поширення та налагодження</string>
   <string name="morphe_about_summary">Версія патчів та офіційні посилання</string>
+  <string name="morphe_share_link_domain_title">Домен для посилань для поширення</string>
+  <string name="morphe_share_link_domain_summary">Домен, що використовується для посилань для поширення. Домени, що підтримують вбудовування, відображають попередній перегляд у чатах, таких як Discord, а короткі посилання для поширення замінюються повним посиланням</string>
+  <string name="morphe_share_link_domain_entry_custom">Власна</string>
+  <string name="morphe_share_link_custom_domain_title">Власний домен посилання для поширення</string>
+  <string name="morphe_share_link_custom_domain_summary">Домен на кшталт example.com</string>
   <string name="morphe_share_post_content_title">Ділитися вмістом допису</string>
   <string name="morphe_share_post_content_summary">Ярлики застосунків і \"Поділитися через…\" у меню \"Поділитися\" надсилають зображення, відео або текст допису замість посилання на нього. Копіювання посилання, як і раніше, копіює посилання</string>
   <string name="morphe_share_post_content_preparing">Підготовка до надсилання…</string>

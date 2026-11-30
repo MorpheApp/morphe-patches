@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Պահպանել վահանակի տեսանելիությունը ոլորման ժամանակ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Պահպանում է ստորին նավիգացիոն վահանակի տեսանելիությունը ոլորման ժամանակ</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Բարձր կոնտրաստային կոճակներ</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Ցուցադրում է նավիգացիայի վահանակի չընտրված կոճակները սև գույնով լուսավոր ռեժիմում և սպիտակ գույնով մութ ռեժիմում՝ մոխրագույնի փոխարեն</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Ցուցադրում է կողմնորոշման վահանակի չընտրված կոճirները և վերին ներդիրները սև գույնով լուսավոր ռեժիմում և սպիտակ գույնով մութ ռեժիմում՝ մոխրագույնի փոխարեն</string>
   <string name="morphe_glass_navigation_bar_title">Վահանակի հատուկ ոճ</string>
   <string name="morphe_glass_navigation_bar_summary">Ցուցադրում է նավիգացիայի վահանակը որպես լողացող պատիճ լրացուցիչ բովանդակության (feed) վրա: Պլանշետների դեպքում կողմնային վահանակն ունի նույն տեսքը</string>
   <string name="morphe_glass_navigation_bar_preset_title">Նախադրված</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Ցուցադրել պիտակները</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Կոճirները ցուցադրում են իրենց պիտակները</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Կոճակները ցույց են տալիս միայն պատկերակները</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Միայն ընտրված կոճակը</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Միայն ընտրված կոճակն է ցուցադրում իր պիտակը</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Բոլոր կոճակները ցուցադրում են իրենց պիտակները</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Որոնման կոճակ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Որոնումը կլոր կոճակ է հեռախոսների կողմնավարիչի կողքին</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Որոնումը գտնվում է Գլխավոր էջի վերևում</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Լրահոսերը ցուցադրվում են ցուցակի տեսքով</string>
   <string name="morphe_miscellaneous_screen_summary">Մասին, լեզու, հղումներ, կիսում և 디բագինգ</string>
   <string name="morphe_about_summary">Պատչի տարբերակը և պաշտոնական հղումները</string>
+  <string name="morphe_share_link_domain_title">Կիսվելու հղման տիրույթը</string>
+  <string name="morphe_share_link_domain_summary">Կիսվելու հղումների համար օգտագործվող տիրույթը: Embed-ի համար հարմար տիրույթները ցուցադրում են նախադիտում չատ-հավելվածներում, ինչպիսին է Discord-ը, իսկ կիսվելու կարճ հղումները փոխարինվում են լիարժեք հղումով</string>
+  <string name="morphe_share_link_domain_entry_custom">Անհատական</string>
+  <string name="morphe_share_link_custom_domain_title">Կիսման հղման հատուկ դոմեն</string>
+  <string name="morphe_share_link_custom_domain_summary">Դոմեն, օրինակ՝ example.com</string>
   <string name="morphe_share_post_content_title">Կիսվել գրառման բովանդակությամբ</string>
   <string name="morphe_share_post_content_summary">Հավելվածի կտողները և կիսման էկրանի \"Կիսվել...-ի միջոցով\" տարբերակը ուղարկում են գրառման պատկերը, տեսանյութը կամ տեքստը՝ հղման փոխարեն: \"Պատճենել հղումը\" տարբերակը դեռևս պատճենում է հղումը</string>
   <string name="morphe_share_post_content_preparing">Պատրաստվում է կիսվելուն...</string>

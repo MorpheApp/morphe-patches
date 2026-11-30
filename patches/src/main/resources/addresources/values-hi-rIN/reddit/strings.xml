@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">स्क्रॉल करते समय बार को दिखाई देता रखें</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">स्क्रॉल करते समय बॉटम नेविगेशन बार को दिखाई देता रखता है</string>
   <string name="morphe_high_contrast_navigation_buttons_title">हाई-कॉन्ट्रास्ट बटन</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">नेविगेशन बार के अनसेलेक्टेड बटन, ग्रे के बजाय लाइट मोड में काले और डार्क मोड में सफेद दिखाई देते हैं</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">नेविगेशन बार के अनसेलेक्टेड बटनों और टॉप टैब को ग्रे के बजाय लाइट मोड में ब्लैक और डार्क मोड में व्हाइट में दिखाता है</string>
   <string name="morphe_glass_navigation_bar_title">कस्टम बार स्टाइल</string>
   <string name="morphe_glass_navigation_bar_summary">फीड के ऊपर नेविगेशन बार को एक फ्लोटिंग कैप्सूल के रूप में दिखाता है। टैबलेट पर, साइड रेल का लुक भी ऐसा ही होता है</string>
   <string name="morphe_glass_navigation_bar_preset_title">प्रीसेट</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">लेबल दिखाएँ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">बटन अपने लेबल दिखाते हैं</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">बटन केवल आइकन दिखाते हैं</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">केवल चयनित बटन</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">केवल चयनित बटन अपना लेबल दिखाता है</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">सभी बटन अपने लेबल दिखाते हैं</string>
   <string name="morphe_glass_navigation_bar_search_button_title">खोज बटन</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">फ़ोन पर नेविगेशन बार के पास खोज एक गोल बटन है</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">खोज होम के शीर्ष पर है</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">फ़ीड एक सूची के रूप में दिखाए जाते हैं</string>
   <string name="morphe_miscellaneous_screen_summary">के बारे में, भाषा, लिंक, शेयरिंग और डीबगिंग</string>
   <string name="morphe_about_summary">पैच वर्ज़न और ऑफ़िशियल लिंक</string>
+  <string name="morphe_share_link_domain_title">शेयर लिंक डोमेन</string>
+  <string name="morphe_share_link_domain_summary">साझा किए गए लिंक के लिए उपयोग किया जाने वाला डोमेन। एम्बेड-अनुकूल डोमेन Discord जैसे चैट ऐप्स में पूर्वावलोकन दिखाते हैं, और छोटे शेयर लिंक पूरे लिंक से बदल दिए जाते हैं</string>
+  <string name="morphe_share_link_domain_entry_custom">कस्टम</string>
+  <string name="morphe_share_link_custom_domain_title">कस्टम शेयर लिंक डोमेन</string>
+  <string name="morphe_share_link_custom_domain_summary">example.com जैसा एक डोमेन</string>
   <string name="morphe_share_post_content_title">पोस्ट कंटेंट शेयर करें</string>
   <string name="morphe_share_post_content_summary">ऐप शॉर्टकट्स और शेयर शीट में \"Share via...\" पोस्ट के लिंक के बजाय उसकी इमेज, वीडियो या टेक्स्ट भेजते हैं। Copy link अभी भी लिंक को ही कॉपी करता है</string>
   <string name="morphe_share_post_content_preparing">शेयर करने की तैयारी हो रही है...</string>

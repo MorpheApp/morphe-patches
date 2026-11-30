@@ -34,7 +34,7 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_disable_bottom_bar_auto_hide_title">Udržať lištu viditeľnú pri posúvaní</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Udržuje spodnú navigačnú lištu viditeľnú pri posúvaní</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Tlačidlá s vysokým kontrastom</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Zobrazuje nevyberané tlačidlá navigačnej lišty v svetlom režime čierne a v tmavom režime biele namiesto sivých</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Zobrazuje nevybrané tlačidlá navigačnej lišty a horné karty v čiernej farbe vo svetlom režime a v bielej farbe v tmavom režime namiesto sivej</string>
   <string name="morphe_glass_navigation_bar_title">Vlastný štýl lišty</string>
   <string name="morphe_glass_navigation_bar_summary">Zobrazuje navigačnú lištu ako plávajúcu kapsulu nad feedom. Na tabletoch má bočná lišta rovnaký vzhľad</string>
   <string name="morphe_glass_navigation_bar_preset_title">Vopred zadané</string>
@@ -77,6 +77,9 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_glass_navigation_bar_show_labels_title">Zobraziť popisky</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Tlačidlá zobrazujú svoje popisky</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Tlačidlá zobrazujú iba ikony</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Len vybrané tlačidlo</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Svoj popis zobrazuje len vybrané tlačidlo</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Všetky tlačidlá zobrazujú svoje popisy</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Tlačidlo Hľadať</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Hľadanie je okrúhle tlačidlo vedľa navigačnej lišty v telefónoch</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Hľadanie sa nachádza v hornej časti Domov</string>
@@ -275,6 +278,11 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_tablet_grid_feed_summary_off">Feedy sa zobrazujú ako zoznam</string>
   <string name="morphe_miscellaneous_screen_summary">O aplikácii, jazyk, odkazy, zdieľanie a ladenie</string>
   <string name="morphe_about_summary">Verzia patchu a oficiálne odkazy</string>
+  <string name="morphe_share_link_domain_title">Doména pre zdieľanie odkazov</string>
+  <string name="morphe_share_link_domain_summary">Doména používaná pre zdieľané odkazy. Domény vhodné pre vklady zobrazia náhľad v chatovacích aplikáciách ako Discord a krátke odkazy na zdieľanie sú nahradené úplným odkazom</string>
+  <string name="morphe_share_link_domain_entry_custom">Vlastné</string>
+  <string name="morphe_share_link_custom_domain_title">Vlastná doména pre zdieľané odkazy</string>
+  <string name="morphe_share_link_custom_domain_summary">Doména ako napríklad example.com</string>
   <string name="morphe_share_post_content_title">Zdieľať obsah príspevku</string>
   <string name="morphe_share_post_content_summary">Skratky aplikácie a možnosť \"Zdieľať prostredníctvom...\" v ponuke zdieľania posielajú obrázok, video alebo text príspevku namiesto jeho odkazu. Možnosť Kopírovať odkaz stále kopíruje odkaz</string>
   <string name="morphe_share_post_content_preparing">Príprava na zdieľanie...</string>

@@ -34,7 +34,7 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_disable_bottom_bar_auto_hide_title">Tartsa látható a sávot görgetés közben</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Görgetés közben is láthatóvá teszi az alsó navigációs sávot</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Kontrasztos gombok</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">A navigációs sáv kijelöletlen gombjai a világos módban fekete, a sötét módban pedig fehér színben jelennek meg a szürke helyett</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">A navigációs sáv nem kiválasztott gombjait és a felső füleket fekete színben jeleníti meg világos módban, és fehér színben sötét módban a szürke helyett</string>
   <string name="morphe_glass_navigation_bar_title">Egyedi sávstílus</string>
   <string name="morphe_glass_navigation_bar_summary">A navigációs sáv egy lebegő kapszulaként jelenik meg a hírfolyam felett. Tableteken az oldalsáv ugyanúgy néz ki</string>
   <string name="morphe_glass_navigation_bar_preset_title">Előbeállítás</string>
@@ -77,6 +77,9 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_glass_navigation_bar_show_labels_title">Címkék megjelenítése</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">A gombok megjelenítik a címkéiket</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">A gombok csak ikonokat mutatnak</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Csak a kijelölt gomb</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Csak a kijelölt gomb jeleníti meg a címkéjét</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Minden gomb jeleníti a címkéjét</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Kereső gomb</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">A kereső egy kerek gomb a navigációs sáv mellett telefonokon</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">A kereső a Kezdőlap tetején található</string>
@@ -275,6 +278,11 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_tablet_grid_feed_summary_off">A feedek listaként jelennek meg</string>
   <string name="morphe_miscellaneous_screen_summary">Információk, nyelv, linkek, megosztás és hibakeresés</string>
   <string name="morphe_about_summary">Módosítás verziója és hivatalos linkek</string>
+  <string name="morphe_share_link_domain_title">Megosztási link domain</string>
+  <string name="morphe_share_link_domain_summary">A megosztott linkekhez használt domain. A beágyazásbarát domainek előnézetet mutatnak olyan csevegőalkalmazásokban, mint a Discord, a rövid megosztási linkeket pedig a teljes link váltja fel</string>
+  <string name="morphe_share_link_domain_entry_custom">Egyéni</string>
+  <string name="morphe_share_link_custom_domain_title">Egyedi megosztási link domain</string>
+  <string name="morphe_share_link_custom_domain_summary">Olyan domain, mint például az example.com</string>
   <string name="morphe_share_post_content_title">Bejegyzés tartalmának megosztása</string>
   <string name="morphe_share_post_content_summary">Az alkalmazás gyorsirányítói és a megosztási lapon található \"Megosztás a következővel…\" opció a bejegyzés linkje helyett a képet, videót vagy szöveget küldi. A link másolása továbbra is a linket másolja</string>
   <string name="morphe_share_post_content_preparing">Megosztás előkészítése…</string>

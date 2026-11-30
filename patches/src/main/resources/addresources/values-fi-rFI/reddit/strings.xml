@@ -34,7 +34,7 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_disable_bottom_bar_auto_hide_title">Pidä palkki näkyvissä vieritettäessä</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Pitää alareunan navigointipalkin näkyvillä vieritettäessä</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Korkean kontrastin painikkeet</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Näyttää navigointipalkin valitsemattomat painikkeet mustina vaaleassa tilassa ja valkoisina tummassa tilassa harmaan sijasta</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Näyttää navigointipalkin valitsemattomat painikkeet ja ylävälilehdet mustina vaaleassa tilassa ja valkoisina tummassa tilassa harmaan sijasta</string>
   <string name="morphe_glass_navigation_bar_title">Mukautettu palkin tyyli</string>
   <string name="morphe_glass_navigation_bar_summary">Näyttää navigointipalkin kelluvana kapselina syötteen päällä. Tableteilla sivupalkilla on sama ulkoasu</string>
   <string name="morphe_glass_navigation_bar_preset_title">Esiasetus</string>
@@ -77,6 +77,9 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_glass_navigation_bar_show_labels_title">Näytä selitteet</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Painikkeet näyttävät selitteensä</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Painikkeet näyttävät vain kuvakkeet</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Vain valittu painike</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Vain valittu painike näyttää tekstinsä</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Kaikki painikkeet näyttävät tekstinsä</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Haku-painike</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Haku on pyöreä painike navigointipalkin vieressä puhelimissa</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Haku sijaitsee Etusivun yläosassa</string>
@@ -275,6 +278,11 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_tablet_grid_feed_summary_off">Syötteet näytetään luettelona</string>
   <string name="morphe_miscellaneous_screen_summary">Tietoja, kieli, linkit, jakaminen ja vianetsintä</string>
   <string name="morphe_about_summary">Versio ja viralliset linkit</string>
+  <string name="morphe_share_link_domain_title">Jaa-linkin verkkotunnus</string>
+  <string name="morphe_share_link_domain_summary">Jaettujen linkkien käytetty verkkotunnus. Upotukseen soveltuvat verkkotunnukset näyttävät esikatselun chat-sovelluksissa, kuten Discordissa, ja lyhyet jaa-linkit korvataan koko linkillä</string>
+  <string name="morphe_share_link_domain_entry_custom">Mukautettu</string>
+  <string name="morphe_share_link_custom_domain_title">Jakolinkin mukautettu verkkotunnus</string>
+  <string name="morphe_share_link_custom_domain_summary">Verkkotunnus, kuten example.com</string>
   <string name="morphe_share_post_content_title">Jaa julkaisun sisältö</string>
   <string name="morphe_share_post_content_summary">Sovelluksen pikanäppäimet ja jakovalikon \"Jaa kautta…\" lähettävät julkaisun kuvan, videon tai tekstin linkin sijaan. Kopioi linkki kopioi edelleen linkin</string>
   <string name="morphe_share_post_content_preparing">Valmistellaan jakoa…</string>

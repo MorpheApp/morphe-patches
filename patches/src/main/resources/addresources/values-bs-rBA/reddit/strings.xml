@@ -34,7 +34,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_disable_bottom_bar_auto_hide_title">Zadrži traku vidljivom tokom skrolovanja</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Zadržava donju navigacijsku traku vidljivom tokom skrolanja</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Dugmad sa visokim kontrastom</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Prikazuje neizabrana dugmad navigacijske trake u crnoj boji u svijetlom načinu rada i u bijeloj boji u tamnom načinu rada, umjesto u sivoj</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Prikazuje neoznačena dugmad navigacione trake i gornje kartice u crnoj boji u svijetlom načinu rada i bijeloj u tamnom načinu rada, umjesto sive</string>
   <string name="morphe_glass_navigation_bar_title">Prilagođeni stil trake</string>
   <string name="morphe_glass_navigation_bar_summary">Prikazuje navigacijsku traku kao plutajuću kapsulu iznad feed-a. Na tabletima, bočna traka ima isti izgled</string>
   <string name="morphe_glass_navigation_bar_preset_title">Predefinisanost</string>
@@ -77,6 +77,9 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_glass_navigation_bar_show_labels_title">Prikaži oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Dugmad prikazuju svoje oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Dugmad prikazuju samo ikone</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Samo odabrana dugmad</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Samo odabrano dugme prikazuje svoju oznaku</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Sva dugmad prikazuju svoje oznake</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Dugme za pretragu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Pretraga je okruglo dugme pored navigacijske trake na telefonima</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Pretraga se nalazi na vrhu Početne</string>
@@ -275,6 +278,11 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_tablet_grid_feed_summary_off">Feedovi se prikazuju kao lista</string>
   <string name="morphe_miscellaneous_screen_summary">O aplikaciji, jezik, linkovi, dijeljenje i otklanjanje grešaka</string>
   <string name="morphe_about_summary">Verzija zakrpe i službeni linkovi</string>
+  <string name="morphe_share_link_domain_title">Domena linka za dijeljenje</string>
+  <string name="morphe_share_link_domain_summary">Domena koja se koristi za dijeljene linkove. Domene prilagođene ugradnji prikazuju pregled u aplikacijama za ćaskanje kao što je Discord, a kratki linkovi za dijeljenje zamjenjuju se punim linkom</string>
+  <string name="morphe_share_link_domain_entry_custom">Prilagođeno</string>
+  <string name="morphe_share_link_custom_domain_title">Prilagođena domena linka za dijeljenje</string>
+  <string name="morphe_share_link_custom_domain_summary">Domena kao što je example.com</string>
   <string name="morphe_share_post_content_title">Podijeli sadržaj objave</string>
   <string name="morphe_share_post_content_summary">Prečace aplikacije i \"Podijeli putem…\" u meniju za dijeljenje šalju sliku, video ili tekst objave umjesto njenog linka. Kopiraj link i dalje kopira link</string>
   <string name="morphe_share_post_content_preparing">Priprema za dijeljenje…</string>

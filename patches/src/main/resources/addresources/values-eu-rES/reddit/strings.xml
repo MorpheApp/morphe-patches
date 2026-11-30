@@ -34,7 +34,7 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_disable_bottom_bar_auto_hide_title">Barra ikusgai mantendu scroll egitean</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beheko nabigazio barra ikusgai mantentzen du scroll egitean</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Kontraste altuko botoiak</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Nabigazio barraren hautatu gabeko botoiak beltzak erakusten ditu modu argian eta zuriak modu ilunean, griseen ordez</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Nabigazio-barrako botoi aukeratzezinak eta goiko fitxak beltzak erakusten ditu modu argian eta zuriak modu ilunean, griseen ordez</string>
   <string name="morphe_glass_navigation_bar_title">Barraren estilo pertsonalizatua</string>
   <string name="morphe_glass_navigation_bar_summary">Nabigazio barra feed-aren gainean kapsula flotante gisa erakusten du. Tabletetan, albozko barrarekin itxura bera du</string>
   <string name="morphe_glass_navigation_bar_preset_title">Lehenetsia</string>
@@ -77,6 +77,9 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_glass_navigation_bar_show_labels_title">Labelak erakutsi</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Botoiek haien labelak erakutsiko dituzte</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Botoiek ikonoak bakarrik erakutsi</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Hautatutako botoia soilik</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Hautatutako botoiak soilik erakutsi bere etiketa</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Botoi guztiek erakutsi beren etiketak</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Bilatu botoia</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Bilaketa telefonoetan nabigazio barraren ondoan dagoen botoi borroia da</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Bilaketa Home-ren goiko aldean dago</string>
@@ -275,6 +278,11 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_tablet_grid_feed_summary_off">Feed-ak zerrenda gisa erakusten dira</string>
   <string name="morphe_miscellaneous_screen_summary">About, hizkuntza, estekak, partekatzea eta debugginga</string>
   <string name="morphe_about_summary">Patch bertsioa eta esteka ofizialak</string>
+  <string name="morphe_share_link_domain_title">Estekak partekatzeko domeinua</string>
+  <string name="morphe_share_link_domain_summary">Partekatutako esteketan erabiltzen den domeinua. Embed-ekin kompatible domeinuek aurbizkizuna erakutsiko dute Discord bezalako txat aplikazioetan, eta partekatze-esteka motzak esteka osoak ordezkatuko ditu</string>
+  <string name="morphe_share_link_domain_entry_custom">Pertsonalizatua</string>
+  <string name="morphe_share_link_custom_domain_title">Partekatzeko esteka domeinu pertsonalizatua</string>
+  <string name="morphe_share_link_custom_domain_summary">Example.com bezalako domeinu bat</string>
   <string name="morphe_share_post_content_title">Parteitu postuaren edukia</string>
   <string name="morphe_share_post_content_summary">App-en shortcut-ak eta partekitze-paneko \"Parteitu... bidez\" aukerak postu baten irudia, bideoa edo testua bidaltzen dituzte estekaren ordez. Esteka kopiatu aukerak esteka kopiatu izaten jarraitzen du</string>
   <string name="morphe_share_post_content_preparing">Partekitzen prestatzen...</string>

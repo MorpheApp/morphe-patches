@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">แสดงแถบไว้ตลอดเวลาขณะเลื่อน</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ทำให้แถบนำทางด้านล่างมองเห็นได้ในขณะที่เลื่อน</string>
   <string name="morphe_high_contrast_navigation_buttons_title">ปุ่มที่มีคอนทราสต์สูง</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">แสดงปุ่มนำทางที่ไม่ได้ถูกเลือกเป็นสีดำในโหมดสว่าง และสีขาวในโหมดมืด แทนการใช้สีเทา</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">แสดงปุ่มที่ไม่ได้เลือกของแถบนำทางและแท็บด้านบนเป็นสีดำในโหมดสว่างและสีขาวในโหมดมืด แทนที่จะเป็นสีเทา</string>
   <string name="morphe_glass_navigation_bar_title">สไตล์แถบแบบกำหนดเอง</string>
   <string name="morphe_glass_navigation_bar_summary">แสดงแถบนำทางเป็นแคปซูลลอยอยู่เหนือฟีด สำหรับแท็บเล็ต แถบด้านข้างจะมีลักษณะแบบเดียวกัน</string>
   <string name="morphe_glass_navigation_bar_preset_title">ค่าที่ตั้งไว้ล่วงหน้า</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">แสดงป้ายกำกับ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">แสดงทั้งไอคอนและป้ายกำกับบนปุ่ม</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">แสดงเฉพาะไอคอนบนปุ่ม</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">เฉพาะปุ่มที่เลือกเท่านั้น</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">แสดงป้ายกำกับเฉพาะปุ่มที่เลือกเท่านั้น</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">แสดงทั้งไอคอนและป้ายกำกับบนปุ่มทั้งหมด</string>
   <string name="morphe_glass_navigation_bar_search_button_title">ปุ่มค้นหา</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ปุ่มค้นหาเป็นปุ่มวงกลมที่อยู่ถัดจากแถบนำทางบนโทรศัพท์</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ปุ่มค้นหาจะอยู่ที่ด้านบนของหน้าแรก</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">ฟีดจะแสดงเป็นรายการ</string>
   <string name="morphe_miscellaneous_screen_summary">เกี่ยวกับ, ภาษา, ลิงก์, การแชร์ และการแก้ไขจุดบกพร่อง</string>
   <string name="morphe_about_summary">เวอร์ชันแพตช์และลิงก์อย่างเป็นทางการ</string>
+  <string name="morphe_share_link_domain_title">โดเมนลิงก์สำหรับแชร์</string>
+  <string name="morphe_share_link_domain_summary">โดเมนที่ใช้สำหรับลิงก์ที่แชร์ โดเมนที่รองรับการฝังจะแสดงตัวอย่างในแอปแชท เช่น Discord และลิงก์แชร์แบบสั้นจะถูกแทนที่ด้วยลิงก์แบบเต็ม</string>
+  <string name="morphe_share_link_domain_entry_custom">กำหนดเอง</string>
+  <string name="morphe_share_link_custom_domain_title">โดเมนลิงก์แชร์แบบกำหนดเอง</string>
+  <string name="morphe_share_link_custom_domain_summary">โดเมน เช่น example.com</string>
   <string name="morphe_share_post_content_title">แชร์เนื้อหาโพสต์</string>
   <string name="morphe_share_post_content_summary">ปุ่มลัดของแอปและ \"แชร์ผ่าน…\" ในแผ่นแชร์จะส่งรูปภาพ วิดีโอ หรือข้อความของโพสต์แทนลิงก์ ส่วนคัดลอกลิงก์ยังคงเป็นการคัดลอกลิงก์</string>
   <string name="morphe_share_post_content_preparing">กำลังเตรียมการแชร์…</string>

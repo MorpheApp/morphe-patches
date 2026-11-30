@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Поддържане на лентата видима при скролиране</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Поддържа долната навигационна лента видима при скролване</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Бутони с висок контраст</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Показва неселектираните бутони на навигационната лента в черно при светъл режим и в бяло при тъмен режим, вместо в сиво</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Показва неселектираните бутони на навигационната лента и горните раздели в черно в светъл режим и в бяло в тъмен режим, вместо в сиво</string>
   <string name="morphe_glass_navigation_bar_title">Персонализиран стил на лентата</string>
   <string name="morphe_glass_navigation_bar_summary">Показва навигационната лента като плаваща капсула над фийда. При таблетите страничната лента има същия вид</string>
   <string name="morphe_glass_navigation_bar_preset_title">Предварително зададена настройка</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показване на етикети</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Бутоните показват своите етикети</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Бутоните показват само икони</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Само избраният бутон</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Само избраният бутон показва своя етикет</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Всички бутони показват своите етикети</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Бутон „Търсене“</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Търсенето е кръгъл бутон до навигационната лента при телефоните</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Търсенето е в горната част на Начало</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Фидовете се показват като списък</string>
   <string name="morphe_miscellaneous_screen_summary">Относно, език, връзки, споделяне и дебъгване</string>
   <string name="morphe_about_summary">Версия на поправката и официални връзки</string>
+  <string name="morphe_share_link_domain_title">Домейн за споделяне на връзки</string>
+  <string name="morphe_share_link_domain_summary">Домейн, използван за споделени връзки. Домените, подходящи за вграждане, показват предвизуализация в чат приложения като Discord, а кратките връзки за споделяне се заменят с пълната връзка</string>
+  <string name="morphe_share_link_domain_entry_custom">По избор</string>
+  <string name="morphe_share_link_custom_domain_title">Персонализиран домейн за връзка за споделяне</string>
+  <string name="morphe_share_link_custom_domain_summary">Домейн като example.com</string>
   <string name="morphe_share_post_content_title">Споделяне на съдържанието на публикацията</string>
   <string name="morphe_share_post_content_summary">Преките пътища на приложението и опцията \"Споделяне чрез...\" в панела за споделяне изпращат изображението, видеото или текста на публикацията вместо връзката към нея. Копиране на връзка все още копира връзката</string>
   <string name="morphe_share_post_content_preparing">Подготовка за споделяне...</string>

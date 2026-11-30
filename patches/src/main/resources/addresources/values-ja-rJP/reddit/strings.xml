@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">スクロール中もバーを表示し続ける</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">スクロール中もボトムナビゲーションバーを表示したままにします</string>
   <string name="morphe_high_contrast_navigation_buttons_title">ハイコントラストボタン</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">ナビゲーションバーの選択されていないボタンを、グレーではなく、ライトモードでは黒、ダークモードでは白で表示します</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">ナビゲーションバーの未選択ボタンと上部タブを、グレーではなくライトモードでは黒、ダークモードでは白で表示します</string>
   <string name="morphe_glass_navigation_bar_title">カスタムバースタイル</string>
   <string name="morphe_glass_navigation_bar_summary">ナビゲーション バーをフィード上のフローティングカプセルとして表示します。タブレットでは、サイドレールも同じ外観になります</string>
   <string name="morphe_glass_navigation_bar_preset_title">プリセット</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ラベルを表示</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ボタンにラベルが表示されます</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">ボタンにアイコンのみを表示</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">選択したボタンのみ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">選択したボタンのみラベルが表示されます</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">すべてのボタンにラベルが表示されます</string>
   <string name="morphe_glass_navigation_bar_search_button_title">検索ボタン</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">電話では、ナビゲーションバーの隣にある丸いボタンが検索です</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">検索はホームの上部にあります</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">フィードはリストとして表示されます</string>
   <string name="morphe_miscellaneous_screen_summary">概要、言語、リンク、共有、およびデバッグ</string>
   <string name="morphe_about_summary">バージョンと公式リンク</string>
+  <string name="morphe_share_link_domain_title">共有リンクのドメイン</string>
+  <string name="morphe_share_link_domain_summary">共有リンクに使用されるドメインです。埋め込みフレンドリーなドメインは、Discordなどのチャットアプリでプレビューを表示し、短い共有リンクはフルリンクに置き換えられます</string>
+  <string name="morphe_share_link_domain_entry_custom">カスタム</string>
+  <string name="morphe_share_link_custom_domain_title">カスタム共有リンクドメイン</string>
+  <string name="morphe_share_link_custom_domain_summary">example.comのようなドメイン</string>
   <string name="morphe_share_post_content_title">投稿内容を共有</string>
   <string name="morphe_share_post_content_summary">アプリのショートカットおよび共有シートの\"...で共有\"では、リンクの代わりに投稿の画像、動画、またはテキストが送信されます。「リンクをコピー」は引き続きリンクをコピーします</string>
   <string name="morphe_share_post_content_preparing">共有を準備中…</string>

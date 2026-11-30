@@ -34,7 +34,7 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_disable_bottom_bar_auto_hide_title">Giữ thanh hiển thị khi cuộn</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Giữ thanh điều hướng dưới cùng luôn hiển thị khi cuộn</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Các nút có độ tương phản cao</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Hiển thị các nút không được chọn của thanh điều hướng bằng màu đen ở chế độ sáng và màu trắng ở chế độ tối, thay vì màu xám</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Hiển thị các nút không được chọn của thanh điều hướng và các tab trên cùng bằng màu đen ở chế độ sáng và màu trắng ở chế độ tối, thay vì màu xám</string>
   <string name="morphe_glass_navigation_bar_title">Kiểu thanh tùy chỉnh</string>
   <string name="morphe_glass_navigation_bar_summary">Hiển thị thanh điều hướng dưới dạng một viên nang nổi trên bảng tin. Trên máy tính bảng, thanh bên cũng có giao diện tương tự</string>
   <string name="morphe_glass_navigation_bar_preset_title">Thiết lập sẵn</string>
@@ -77,6 +77,9 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_glass_navigation_bar_show_labels_title">Hiển thị nhãn</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Các nút hiển thị nhãn của chúng</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Các nút chỉ hiển thị biểu tượng</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Chỉ nút được chọn</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Chỉ nút được chọn mới hiển thị nhãn</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Tất cả các nút đều hiển thị nhãn</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Nút Tìm kiếm</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Tìm kiếm là một nút tròn nằm cạnh thanh điều hướng trên điện thoại</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tìm kiếm nằm ở đầu trang Chủ</string>
@@ -275,6 +278,11 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_tablet_grid_feed_summary_off">Các nguồn cấp dữ liệu được hiển thị dưới dạng danh sách</string>
   <string name="morphe_miscellaneous_screen_summary">Giới thiệu, ngôn ngữ, liên kết, chia sẻ và gỡ lỗi</string>
   <string name="morphe_about_summary">Thông tin bản vá và liên kết chính chủ</string>
+  <string name="morphe_share_link_domain_title">Tên miền chia sẻ liên kết</string>
+  <string name="morphe_share_link_domain_summary">Tên miền được sử dụng cho các liên kết được chia sẻ. Các tên miền thân thiện với nhúng sẽ hiển thị bản xem trước trong các ứng dụng chat như Discord, và các liên kết chia sẻ ngắn sẽ được thay thế bằng liên kết đầy đủ</string>
+  <string name="morphe_share_link_domain_entry_custom">Tùy chỉnh</string>
+  <string name="morphe_share_link_custom_domain_title">Tên miền liên kết chia sẻ tùy chỉnh</string>
+  <string name="morphe_share_link_custom_domain_summary">Một tên miền ví dụ như example.com</string>
   <string name="morphe_share_post_content_title">Chia sẻ nội dung bài viết</string>
   <string name="morphe_share_post_content_summary">Phím tắt ứng dụng và \"Chia sẻ qua…\" trong bảng chia sẻ sẽ gửi hình ảnh, video hoặc văn bản của bài viết thay vì liên kết. Sao chép liên kết vẫn sẽ sao chép liên kết</string>
   <string name="morphe_share_post_content_preparing">Đang chuẩn bị chia sẻ…</string>

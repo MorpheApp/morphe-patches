@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">滚动时保持工具栏可见</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">在滚动时保持底部导航栏可见</string>
   <string name="morphe_high_contrast_navigation_buttons_title">高对比度按钮</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">在浅色模式下将导航栏的未选中按钮显示为黑色，在深色模式下显示为白色，而不是灰色</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">在浅色模式下将导航栏未选中的按钮和顶部标签页显示为黑色，在深色模式下显示为白色，而非灰色</string>
   <string name="morphe_glass_navigation_bar_title">自定义工具栏样式</string>
   <string name="morphe_glass_navigation_bar_summary">将导航栏显示为 Feed 之上的浮动胶囊。在平板电脑上，侧边栏具有相同的外观</string>
   <string name="morphe_glass_navigation_bar_preset_title">预设</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">显示标签</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">按钮显示其标签</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">按钮仅显示图标</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">仅限所选按钮</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">仅显示所选按钮的标签</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">所有按钮均显示标签</string>
   <string name="morphe_glass_navigation_bar_search_button_title">搜索按钮</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">在手机上，搜索是导航栏旁边的一个圆形按钮</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">搜索位于首页顶部</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Feed 以列表形式显示</string>
   <string name="morphe_miscellaneous_screen_summary">关于、语言、链接、分享和调试</string>
   <string name="morphe_about_summary">修补版本和官方链接</string>
+  <string name="morphe_share_link_domain_title">分享链接域名</string>
+  <string name="morphe_share_link_domain_summary">用于分享链接的域名。对嵌入友好的域名会在 Discord 等聊天应用中显示预览，而短分享链接则会被完整链接替换</string>
+  <string name="morphe_share_link_domain_entry_custom">自定义</string>
+  <string name="morphe_share_link_custom_domain_title">自定义分享链接域名</string>
+  <string name="morphe_share_link_custom_domain_summary">例如 example.com 之类的域名</string>
   <string name="morphe_share_post_content_title">分享帖子内容</string>
   <string name="morphe_share_post_content_summary">应用快捷方式和分享面板中的\"通过...分享\"将发送帖子的图片、视频或文本，而非其链接。\"复制链接\"仍会复制链接</string>
   <string name="morphe_share_post_content_preparing">正在准备分享……</string>

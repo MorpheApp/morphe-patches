@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Захоўваць панэль бачнай пры пракрутцы</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Захоўвае ніжнюю панэль навігацыі бачнай пры пракрутцы</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Высокакантрастыя кнопкі</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Паказвае невыбраныя кнопкі панэлі навігацыі чорнымі ў светлым рэжыме і белымі ў цёмным рэжыме замест шэрых</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Панэль навігацыі і верхнія ўкладкі, якія не выбраны, паказваюцца чорнымі ў светлым рэжыме і белымі ў цёмным замест шэрых</string>
   <string name="morphe_glass_navigation_bar_title">Свой стыль панэлі</string>
   <string name="morphe_glass_navigation_bar_summary">Панель навігацыі паказваецца як плаваючая капсула над стужкай. На планшетах бакавая панэль мае такі ж выгляд</string>
   <string name="morphe_glass_navigation_bar_preset_title">Прэсэт</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Паказаць подпісы</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Кнопкі паказваюць свае подпісы</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Кнопкі паказваюць толькі іконкі</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Толькі выбраная кнопка</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Сваю падпіс паказвае толькі выбраная кнопка</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Усе кнопкі паказваюць свае падпісы</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Кнопка пошуку</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Пошук — гэта круглая кнопка побач з панэллю навігацыі на тэлефонах</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пошук знаходзіцца ў верхняй частцы галоўнай старонкі</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Сцяжкі паказваюцца ў выглядзе спіса</string>
   <string name="morphe_miscellaneous_screen_summary">Пра праграму, мова, спасылкі, яго share і адладка</string>
   <string name="morphe_about_summary">Версія патча і афіцыйныя спасылкі</string>
+  <string name="morphe_share_link_domain_title">Дамен для спаделіўка спасылак</string>
+  <string name="morphe_share_link_domain_summary">Дамен, які выкарыстоўваецца для спасылак, якімі дзеляцца. Дамены, прыдатныя для убудовы, паказваюць папярэдні прагляд у чатах, такіх як Discord, а кароткія спасылкі замяняюцца поўнымі</string>
+  <string name="morphe_share_link_domain_entry_custom">Карыстальніцкае</string>
+  <string name="morphe_share_link_custom_domain_title">Уласны дамен спасылкі для паспарадкавання</string>
+  <string name="morphe_share_link_custom_domain_summary">Дамен, напрыклад, example.com</string>
   <string name="morphe_share_post_content_title">Паділіцца змесцівам публікацыі</string>
   <string name="morphe_share_post_content_summary">Ярлыкі праграмы і пункт \"Паділіцца праз...\" у меню паділення адпраўляюць выяву, відэа або тэкст публікацыі замест спасылкі. \"Капіяваць спасылку\" па-ранейшаму капіюе спасылку</string>
   <string name="morphe_share_post_content_preparing">Падрыхтоўка да паділення...</string>

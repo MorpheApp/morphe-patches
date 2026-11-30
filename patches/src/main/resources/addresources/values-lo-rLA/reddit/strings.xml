@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">ໃຫ້ແຖບສະແດງຢູ່ສະເໝີໃນຂະນະທີ່ເລື່ອນ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ເຮັດໃຫ້ແຖບນຳທາງດ້ານລຸ່ມສະແດງຢູ່ຕະຫຼອດໃນຂະນະທີ່ເລື່ອນໜ້າຈໍ</string>
   <string name="morphe_high_contrast_navigation_buttons_title">ປຸ່ມທີ່ມີຄວາມແຕກຕ່າງຂອງສີສູງ</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">ສະແດງປຸ່ມທີ່ບໍ່ໄດ້ຖືກເລືອກຂອງແຖບນຳທາງເປັນສີດຳໃນໂໝດສີແຈ້ງ ແລະ ສີຂາວໃນໂໝດມືດ, ແທນທີ່ຈະເປັນສີເທົາ</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">ສະແດງປຸ່ມທີ່ບໍ່ໄດ້ເລືອກຂອງແຖບນຳທາງ ແລະ ແຖບດ້ານເທິງເປັນສີດຳໃນໂໝດແສງສະຫວ່າງ ແລະ ສີຂາວໃນໂໝດມືດ, ແທນທີ່ຈະເປັນສີເທົາ</string>
   <string name="morphe_glass_navigation_bar_title">ຮູບແບບແຖບທີ່ກຳນົດເອງ</string>
   <string name="morphe_glass_navigation_bar_summary">ສະແດງແຖບນຳທາງເປັນແບບແຄບສູນລອຍຢູ່ເທິງ feed. ສຳລັບແທັບເລັດ, ແຖບດ້ານຂ້າງຈະມີຮູບລັກສະນະດຽວກັນ</string>
   <string name="morphe_glass_navigation_bar_preset_title">ຕັ້ງຄ່າໄວ້ລ່ວງໜ້າ</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ສະແດງປ້າຍຊື່</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ປຸ່ມຕ່າງໆຈະສະແດງປ້າຍຊື່ຂອງພວກມັນ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">ປຸ່ມສະແດງສະເພາະໄອຄອນ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">ປຸ່ມທີ່ເລືອກເທົ່ານັ້ນ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">ສະແດງປ້າຍຊື່ສະເພາະປຸ່ມທີ່ເລືອກເທົ່ານັ້ນ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">ສະແດງປ້າຍຊື່ຂອງທຸກປຸ່ມ</string>
   <string name="morphe_glass_navigation_bar_search_button_title">ປຸ່ມຄົ້ນຫາ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ການຄົ້ນຫາແມ່ນປຸ່ມມົນທີ່ຢູ່ຖັດຈາກແຖບນຳທາງໃນໂທລະສັບ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ການຄົ້ນຫາແມ່ນຢູ່ທາງເທິງຂອງໜ້າຫຼັກ</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">ຟີດຈະຖືກສະແດງເປັນລາຍການ</string>
   <string name="morphe_miscellaneous_screen_summary">ກ່ຽວກັບ, ພາສາ, ລິ້ງ, ການແຊຣ໌ ແລະ ການກວດສອບຂໍ້ຜິດພາດ</string>
   <string name="morphe_about_summary">ເວີຊັນຂອງ Patch ແລະ ລິ້ງທາງການ</string>
+  <string name="morphe_share_link_domain_title">ໂດເມນລິ້ງແບ່ງປັນ</string>
+  <string name="morphe_share_link_domain_summary">ໂດເມນທີ່ໃຊ້ສຳລັບລິ້ງທີ່ແບ່ງປັນ. ໂດເມນທີ່ຮອງຮັບການຝັງຈະສະແດງຕົວຢ່າງໃນແອັບແຊັດ ເຊັ່ນ Discord, ແລະ ລິ້ງແບ່ງປັນແບບສັ້ນຈະຖືກປ່ຽນເປັນລິ້ງເຕັມ</string>
+  <string name="morphe_share_link_domain_entry_custom">ກຳນົດເອງ</string>
+  <string name="morphe_share_link_custom_domain_title">ໂດເມນລິ້ງແບ່ງປັນແບບກຳນົດເອງ</string>
+  <string name="morphe_share_link_custom_domain_summary">ໂດເມນເຊັ່ນ example.com</string>
   <string name="morphe_share_post_content_title">ແບ່ງປັນເນື້ອຫາຂອງໂພສ</string>
   <string name="morphe_share_post_content_summary">ທາງລັດຂອງແອັບ ແລະ \"ແບ່ງປັນຜ່ານ…\" ໃນໜ້າແບ່ງປັນ ຈະສົ່ງຮູບພາບ, ວິດີໂອ ຫຼື ຂໍ້ຄວາມຂອງໂພສ ແທນທີ່ລິ້ງ. ການຄັດລອກລິ້ງ ແມ່ນຍັງຄົງຄັດລອກລິ້ງຄືເກົ່າ</string>
   <string name="morphe_share_post_content_preparing">ກຳລັງກຽມການແບ່ງປັນ…</string>

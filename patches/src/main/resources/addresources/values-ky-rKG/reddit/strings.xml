@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Скроллинг учурунда барды көрүнүштө калтыруу</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Баракчаны жылдырганда төмөнкү навигациялык панелди көрүнүштө сактайт</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Жогорку контрасттуу баскычтар</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Навигациялык панелдин тандалбаган баскычтарын боз түстүн ордуна, жарык режимде кара, ал эми караңгы режимде ак түстө көрсөтөт</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Навигация панелинин тандалбаган батмактарын жана жогорудагы вкладкаларды боз түстүн ордуна, жарык режимде кара, ал эми караңгы режимде ак түстө көрсөтөт</string>
   <string name="morphe_glass_navigation_bar_title">Бардын жеке стили</string>
   <string name="morphe_glass_navigation_bar_summary">Навигациялык барды лентанын үстүндө калкыган капсула катары көрсөтөт. Планшеттерде каптал панели да ушундай көрүнүшкө ээ</string>
   <string name="morphe_glass_navigation_bar_preset_title">Пресет</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Белгилерди көрсөтүү</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Баскычтар өз белгилерин көрсөтөт</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Баскычтарда иконкалар гана көрсөтүлөт</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Тандалган баскыч гана</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Тандалган баскыч гана өзүнүн белгисин көрсөтөт</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Бардык баскычтар өзүнүн белгилерин көрсөтөт</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Издөө баскычы</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Издөө - бул телефондордо навигациялык панелдин жанындагы тегерек баскыч</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Издөө Башкы беттин жогору жагында жайгашкан</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Ленталар тизме түрүндө көрсөтүлгөн</string>
   <string name="morphe_miscellaneous_screen_summary">Тууралуу, тил, шилтемелер, бөлүшүү жана каталарды издөө</string>
   <string name="morphe_about_summary">Патчтин версиясы жана расмий шилтемелер</string>
+  <string name="morphe_share_link_domain_title">Шилтеме бөлүшүүнүн домени</string>
+  <string name="morphe_share_link_domain_summary">Бөлүшүлгөн шилтемелер үчүн колдонулган домен. Киргизүүгө ыңгайлуу домендер Discord сыяктуу чат колдонмолорунда алдын ала көрүнүштү көрсөтөт, ал эми кыскартылган шилтемелер толук шилтеме менен алмаштырылат</string>
+  <string name="morphe_share_link_domain_entry_custom">Ыңгайлаштырылган</string>
+  <string name="morphe_share_link_custom_domain_title">Бөлүшүү шилтемесинин自定义 domeni</string>
+  <string name="morphe_share_link_custom_domain_summary">Мисалы, example.com сыяктуу домен</string>
   <string name="morphe_share_post_content_title">Посттун мазмунун бөлүшүү</string>
   <string name="morphe_share_post_content_summary">Тиркеменин кыска жолдору жана бөлүшүү баракчасындагы \"... аркылуу бөлүшүү\" функциясы шилтеменин ордуна посттун сүрөтүн, видеосун же текстин жөнөтөт. Шилтемени көчүрүү функциясы дагы деле шилтемени көчүрөт</string>
   <string name="morphe_share_post_content_preparing">Бөлүшүүгө даярдалууда…</string>

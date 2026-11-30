@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">ინარჩუნეთ პანელის ხილვადობა სქროლვისას</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ინარჩუნებს ქვედა ნავიგაციის პანელის ხილვადობას სქროლვისას</string>
   <string name="morphe_high_contrast_navigation_buttons_title">მაღალი კონტრასტის ღილაკები</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">ანაცვლებს ნავიგაციის პანელის არაშერჩეული ღილაკების ნაცრისფერ ფერს შავით ღია რეჟიმში და თეთრით მუქ რეჟიმში</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">ანაჩვენებს ნავიგაციის პანელის არჩეულ ღილაკებსა და ზედა ჩანართებს შავში ღია რეჟიმში და თეთრში მუქ რეჟიმში, ნაცისფრის ნაცვლად</string>
   <string name="morphe_glass_navigation_bar_title">პანელის პერსონალიზებული სტილი</string>
   <string name="morphe_glass_navigation_bar_summary">აჩვენებს ნავიგაციის პანელს, როგორც მოტივირებულ კაფსულას ფიდის ზემოთ. პლანშეტებზე გვერდითა პანელს იგივე ვიზუალი აქვს</string>
   <string name="morphe_glass_navigation_bar_preset_title">წინასწარი პარამეტრები</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ლეიბლების ჩვენება</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ღილაკებს აჩვენებთ თავიანთი ლეიბლები</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">ღილაკებზე მხოლოდ ხატულები ჩანს</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">მხოლოდ არჩეული ღილაკი</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">მხოლოდ არჩეულ ღილაკს აქვს წარწერა</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">ყველა ღილაკს აქვს წარწერა</string>
   <string name="morphe_glass_navigation_bar_search_button_title">ძებნის ღილაკი</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ძებნა არის მრგვალი ღილაკი ნავიგაციის პანელის გვერდით ტელეფონებზე</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ძებნა არის მთავარი გვერდის ზედა ნაწილში</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">ფიდები ჩანს სიის სახით</string>
   <string name="morphe_miscellaneous_screen_summary">ინფორმაცია, ენა, ბმულები, გაზიარება და დებაგინგი</string>
   <string name="morphe_about_summary">პატჩის ვერსია და ოფიციალური ბმულები</string>
+  <string name="morphe_share_link_domain_title">ბმულის გაზიარების დომენი</string>
+  <string name="morphe_share_link_domain_summary">გაზიარებული ბმულებისთვის გამოყენებული დომენი. Embed-ისთვის მორგებული დომენები აჩვენებენ წინასწარ განხილვას ჩატის აპლიკაციებში, როგორიცაა Discord, ხოლო მოკლე ბმულები ჩანაცვლებულია სრული ბმულით</string>
+  <string name="morphe_share_link_domain_entry_custom">საკუთარი</string>
+  <string name="morphe_share_link_custom_domain_title">გაზიარების ბმულის პერსონალური დომენი</string>
+  <string name="morphe_share_link_custom_domain_summary">დომენი, როგორიცაა example.com</string>
   <string name="morphe_share_post_content_title">პოსტის შინაარსის გაზიარება</string>
   <string name="morphe_share_post_content_summary">აპლიკაციის ჩანგრევები და \"გაზიარება...\" გაზიარების პანელში ပოსტის ბმის ნაცვლად აგზავნის სურათს, ვიდეოს ან ტექსტს. \"ბმის კოპირება“ კვლავ აკოპირებს ბმულს</string>
   <string name="morphe_share_post_content_preparing">მზადდება გაზიარებისთვის…</string>

@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Задржи траку видљивом током скроловања</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Задржава доњу导航траку видљивом током скроловања</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Дугмад са високим контрастом</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Приказује неизабране дугмиће навигационе траке у црној боји у светлом режиму и у белој боји у тамном режиму, уместо у сивој</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Приказује неизабрана дугмад навигационе траке и горње картице у црној боји у светлом режиму и у белој боји у тамном режиму, уместо у сивој</string>
   <string name="morphe_glass_navigation_bar_title">Прилагођени стил траке</string>
   <string name="morphe_glass_navigation_bar_summary">Приказује导航траку као плутајућу капсулу изнад фида. На таблетима, бочна трака има исти изглед</string>
   <string name="morphe_glass_navigation_bar_preset_title">Пресет</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Прикажи ознаке</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Дугмад приказују своје ознаке</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Дугмад приказују само иконе</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Само одабрано dugme</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Само одабрано dugme приказује своју ознаку</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Сва dugmad приказују своје ознаке</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Дугме за претрагу</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Претрага је кружно дугме поред导航траге на телефонима</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Претрага се налази на врху Почетне</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Фидови се приказују као листа</string>
   <string name="morphe_miscellaneous_screen_summary">О апликацији, језик, линкови, делење и дебаговање</string>
   <string name="morphe_about_summary">Верзија пача и званични линкови</string>
+  <string name="morphe_share_link_domain_title">Домен за дељење линкова</string>
+  <string name="morphe_share_link_domain_summary">Домен који се користи за дељене линкове. Домени прилагођени за уграђивање приказују преглед у апликацијама за ћаскање као што је Discord, а кратки линкови за дељење се замењују пуним линком</string>
+  <string name="morphe_share_link_domain_entry_custom">Прилагођено</string>
+  <string name="morphe_share_link_custom_domain_title">Домен за прилагођену линк за дељење</string>
+  <string name="morphe_share_link_custom_domain_summary">Домен као што је example.com</string>
   <string name="morphe_share_post_content_title">Дели садржај објаве</string>
   <string name="morphe_share_post_content_summary">Пречице апликације и \"Дели путем…\" у менюу за делење шаљу слику, видео или текст објаве уместо њеног линка. Копирај линк и даље копира линк</string>
   <string name="morphe_share_post_content_preparing">Припрема се за делење…</string>

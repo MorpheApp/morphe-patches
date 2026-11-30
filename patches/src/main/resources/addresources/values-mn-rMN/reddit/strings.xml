@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Гүйлгэх үед мөрийг харагдахуйц байлгах</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Гүйлгэх үед доод навигацийн мөрийг харагдахуйц байлгана</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Өндөр контрасттай товчлуурууд</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Навигацийн хэсгийн сонгогдоогүй товчлууруудыг саарал өнгөөр биш, гэрэлтэй горимд хар, харанхуй горимд цагаан өнгөөр харуулна</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Навигацийн хэсгийн сонгогдоогүй товчнууд болон дээд талын табыг саарал өнгөөр биш, гэрэлт горимд хар, харанхуй горимд цагаан өнгөөр харуулна</string>
   <string name="morphe_glass_navigation_bar_title">Мөрийн тусгай загвар</string>
   <string name="morphe_glass_navigation_bar_summary">Навигацийн мөрийг фийд дээр хভাসгагч капсул хэлбэрээр харуулна. Таблет дээр хажуугийн хэсэг нь ижилхэн харагдана</string>
   <string name="morphe_glass_navigation_bar_preset_title">Урьдчилан тохируулсан</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Шовруудыг харуулах</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Товчлуурууд дээрх шоврууд харагдана</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Тусгалууд нь зөвхөн дүрсүүдийг харуулна</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Зөвхөн сонгосон товчлуур</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Зөвхөн сонгосон товчлуурын шошго харагдана</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Бүх товчлууруудын шошго харагдана</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Хайлтын товчлуур</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Утас дээр хайлт нь навигацийн мэнюийн хажууд байрлах дугуй товчлуур юм</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Хайлт нь Нүүр хуудасны дээд хэсэгт байрлана</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Фийдүүдийг жагсаалтаар харуулна</string>
   <string name="morphe_miscellaneous_screen_summary">Тусламж, хэл, холбоосууд, хуваалцах болон алдаа засах</string>
   <string name="morphe_about_summary">Засварын хувилбар болон албан ёсны холбоосууд</string>
+  <string name="morphe_share_link_domain_title">Хуваалцах холбоосын домэйн</string>
+  <string name="morphe_share_link_domain_summary">Хуваалцсан холбоосноор ашиглагдах домэйн. Embed-д тохиромжтой домэйнүүд нь Discord зэрэг чат аппликейшнүүдэд урьдчилсан харагдлыг харуулдаг бөгөөд богино хуваалцах холбоосууд нь бүтэн холбоосоор солигдоно</string>
+  <string name="morphe_share_link_domain_entry_custom">Захиалгат</string>
+  <string name="morphe_share_link_custom_domain_title">Хуваалцах холбоосын тусгай домэйн</string>
+  <string name="morphe_share_link_custom_domain_summary">Жишээ нь example.com гэх мэт домэйн</string>
   <string name="morphe_share_post_content_title">Постын агуулгыг хуваалцах</string>
   <string name="morphe_share_post_content_summary">Аппликейшны товчлолууд болон хуваалцах цэсэн дэх \"...-аар хуваалцах\" сонголтууд нь линкийн оронд постын зураг, видео эсвэл текстийг илгээнэ. \"Линк хуулах\" сонголт нь хэвээрээ линкийг хуулна</string>
   <string name="morphe_share_post_content_preparing">Хуваалгад бэлдэж байна…</string>

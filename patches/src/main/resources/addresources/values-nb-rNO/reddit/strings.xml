@@ -34,7 +34,7 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hold linjen synlig under rulling</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beholder den nederste navigasjonslinjen synlig under rulling</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Knapper med høy kontrast</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Viser ikke-valgte knapper i navigasjonsfeltet i svart i lys modus og hvitt i mørk modus, i stedet for grått</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Viser de ikke-valgte knappene i navigasjonslinjen og de øverste fanene i svart i lys modus og hvitt i mørk modus, i stedet for grått</string>
   <string name="morphe_glass_navigation_bar_title">Egendefinert linjestil</string>
   <string name="morphe_glass_navigation_bar_summary">Viser navigasjonslinjen som en flytende kapsel over feeden. På nettbrett har sidemenyen samme utseende</string>
   <string name="morphe_glass_navigation_bar_preset_title">Forhåndsinnstilling</string>
@@ -77,6 +77,9 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_glass_navigation_bar_show_labels_title">Vis etiketter</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Knappene viser etikettene sine</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Knapper viser kun ikoner</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Kun valgt knapp</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Kun den valgte knappen viser etiketten sin</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Alle knapper viser etikettene sine</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Søkeknapp</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Søk er en rund knapp ved siden av navigasjonsfeltet på telefoner</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Søk er øverst på Hjem</string>
@@ -275,6 +278,11 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_tablet_grid_feed_summary_off">Feeder vises som en liste</string>
   <string name="morphe_miscellaneous_screen_summary">Om, språk, lenker, deling og feilsøking</string>
   <string name="morphe_about_summary">Patch-versjon og offisielle lenker</string>
+  <string name="morphe_share_link_domain_title">Domene for delingslenke</string>
+  <string name="morphe_share_link_domain_summary">Domene som brukes for delte lenker. Embed-vennlige domener viser en forhåndsvisning i chat-apper som Discord, og korte delingslenker erstattes av den fullstendige lenken</string>
+  <string name="morphe_share_link_domain_entry_custom">Egendefinert</string>
+  <string name="morphe_share_link_custom_domain_title">Egendefinert domene for delingslenke</string>
+  <string name="morphe_share_link_custom_domain_summary">Et domene som for eksempel example.com</string>
   <string name="morphe_share_post_content_title">Del innhold i innlegg</string>
   <string name="morphe_share_post_content_summary">App-snarveier og \"Del via…\" i delingsmenyen sender bildet, videoen eller teksten i et innlegg i stedet for lenken. Kopier lenke kopierer fortsatt lenken</string>
   <string name="morphe_share_post_content_preparing">Forbereder deling…</string>

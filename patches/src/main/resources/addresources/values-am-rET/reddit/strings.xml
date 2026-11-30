@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">በሚንሸራተቱበት ጊዜ ባሩ እንዲታይ አድርግ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">በማሸብለል ወቅት የታችኛው የናቪጌሽን ባር እንዲታይ ያደርጋል</string>
   <string name="morphe_high_contrast_navigation_buttons_title">ከፍተኛ ኮንትራስት ያላቸው ቁልፎች</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">የናቪጌሽን ባሩ ያልተመረጡ ቁልፎች ከግራጫ ይልቅ በብርሃን ሁነት ውስጥ በጥቁር እና በጨለማ ሁነት ውስጥ በነጭ እንዲታዩ ያደርጋል</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">ያልተመረጡትን የናቪጌሽን ባር ቁልፎች እና የላይኛዎቹን ታቦች ከግራ ይልቅ በብርሃን ሞድ ውስጥ በጥቁር እና በጨለማ ሞድ ውስጥ በነጭ ያሳያል</string>
   <string name="morphe_glass_navigation_bar_title">የተበጀ የባር ስታይል</string>
   <string name="morphe_glass_navigation_bar_summary">የናቪጌሽን ባሩን በፊድ ላይ እንደ ተንሳፋፊ ካፕሱል ያሳያል። በታብሌቶች ላይ፣ የጎን ሀዲዱ ተመሳሳይ እይታ አለው</string>
   <string name="morphe_glass_navigation_bar_preset_title">ቅድመ-ቅንብ</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">መለያዎችን አሳይ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ቁልፎቹ መለያዎቻቸውን ያሳያሉ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">አዝራሮች ምልክቶችን ብቻ ያሳያሉ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">የተመረጠው ቁልፍ ብቻ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">የተመረጠው ቁልፍ ብቻ ነው ምልክቱን የሚያሳየው</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">ሁሉም ቁልፎች ምልክቶቻቸውን ያሳያሉ</string>
   <string name="morphe_glass_navigation_bar_search_button_title">የፍለጋ ቁልፍ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">በስልኮች ላይ ፍለጋ ከናቪጌሽን ባሩ አጠገብ ያለ ክብ ቁልፍ ነው</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ፍለጋ በHome አናት ላይ ይገኛል</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">ፊዶች ዝርዝር መልክ ይዘው ይታያሉ</string>
   <string name="morphe_miscellaneous_screen_summary">ስለ፣ ቋንቋ፣ ሊንኮች፣ ማጋራት እና ስህተቶችን ማረም</string>
   <string name="morphe_about_summary">የፓች ስሪት እና ይፋዊ ሊንኮች</string>
+  <string name="morphe_share_link_domain_title">የሊንክ ማጋሪያ ዶሜይን</string>
+  <string name="morphe_share_link_domain_summary">ለተጋሩ ሊንኮች ጥቅም ላይ የሚውል ዶሜይን። ለኤምቤድ ምቹ የሆኑ ዶሜኖች እንደ Discord ባሉ የቻት መተግበሪያዎች ውስጥ ቅድመ እይታን ያሳያሉ፣ እንዲሁም አጫጭር የማጋሪያ ሊንኮች በሙሉ ሊንኩ ይተካሉ</string>
+  <string name="morphe_share_link_domain_entry_custom">ብጁ</string>
+  <string name="morphe_share_link_custom_domain_title">ብጁ የሼር ሊንክ ዶሜይን</string>
+  <string name="morphe_share_link_custom_domain_summary">እንደ example.com ያለ ዶሜይን</string>
   <string name="morphe_share_post_content_title">የፖስቱን ይዘት አጋራ</string>
   <string name="morphe_share_post_content_summary">የመተግበሪያ አቋራጮች እና በshare sheet ውስጥ ያለው \"በ... አጋራ\" የፖስቱን ሊንክ ከማስቀየር ይልቅ ምስሉን፣ ቪዲዮውን ወይም ጽሁፉን ይልካል። ሊንክን ቅዳ አሁንም ሊንኩን ይቀዳዋል</string>
   <string name="morphe_share_post_content_preparing">ለማጋራት እየተዘጋጀ ነው…</string>

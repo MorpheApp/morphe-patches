@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Διατήρηση της γραμμής ορατής κατά την κύλιση</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Διατηρεί τη κάτω γραμμή πλοήγησης ορατή κατά την κύλιση</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Κουμπιά υψηλής αντίθεσης</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Εμφανίζει τα μη επιλεγμένα κουμπιά της γραμμής πλοήγησης σε μαύρο στο ανοιχτό θέμα και σε λευκό στο σκούρο θέμα, αντί για γκρι</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Εμφανίζει τα μη επιλεγμένα κουμπιά της γραμμής πλοήγησης και τις επάνω καρτέλες σε μαύρο στην ανοιχτή λειτουργία και σε λευκό στη σκούρα λειτουργία, αντί για γκρι</string>
   <string name="morphe_glass_navigation_bar_title">Προσαρμοσμένο στυλ γραμμής</string>
   <string name="morphe_glass_navigation_bar_summary">Εμφανίζει τη γραμμή πλοήγησης ως μια πλωτή κάψουλα πάνω από το feed. Σε tablet, η πλευρική ράγα έχει την ίδια εμφάνιση</string>
   <string name="morphe_glass_navigation_bar_preset_title">Προεπιλογή</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Εμφάνιση ετικετών</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Τα κουμπιά εμφανίζουν τις ετικέτες τους</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Τα κουμπιά εμφανίζουν μόνο εικονίδια</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Μόνο το επιλεγμένο κουμπί</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Μόνο το επιλεγμένο κουμπί εμφανίζει την ετικέτα του</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Όλα τα κουμπιά εμφανίζουν τις ετικέτες τους</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Κουμπί «Αναζήτηση»</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Η Αναζήτηση είναι ένα στρογγυλό κουμπί δίπλα στη γραμμή πλοήγησης στα τηλέφωνα</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Η Αναζήτηση βρίσκεται στο πάνω μέρος της Αρχικής</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Τα feeds εμφανίζονται ως λίστα</string>
   <string name="morphe_miscellaneous_screen_summary">Πληροφορίες, γλώσσα, σύνδεσμοι, κοινοποίηση και αποσφαλμάτωση</string>
   <string name="morphe_about_summary">Έκδοση τροποποιήσεων και επίσημοι σύνδεσμοι</string>
+  <string name="morphe_share_link_domain_title">Δομένα συνδέσμου κοινοποίησης</string>
+  <string name="morphe_share_link_domain_summary">Δομένα που χρησιμοποιείται για κοινοποιημένους συνδέσμους. Οι φιλικές προς την ενσωμάτωση domeniίς εμφανίζουν μια προεπισκόπηση σε εφαρμογές συνομιλίας όπως το Discord, και οι σύντομοι σύνδεσμοι κοινοποίησης αντικαθίστανται από τον πλήρη σύνδεσμο</string>
+  <string name="morphe_share_link_domain_entry_custom">Προσαρμοσμένο</string>
+  <string name="morphe_share_link_custom_domain_title">Προσαρμοσμένος τομένας συνδέσμου κοινοποίησης</string>
+  <string name="morphe_share_link_custom_domain_summary">Ένας τομέας όπως το example.com</string>
   <string name="morphe_share_post_content_title">Κοινοποίηση περιεχομένου ανάρτησης</string>
   <string name="morphe_share_post_content_summary">Οι συντομεύσεις της εφαρμογής και η επιλογή \"Κοινοποίηση μέσω…\" στο φύλλο κοινοποίησης στέλνουν την εικόνα, το βίντεο ή το κείμενο μιας ανάρτησης αντί για τον σύνδεσμό της. Η επιλογή Αντιγραφή συνδέσμου εξακολουθεί να αντιγράφει τον σύνδεσμο</string>
   <string name="morphe_share_post_content_preparing">Προετοιμασία για κοινοποίηση…</string>

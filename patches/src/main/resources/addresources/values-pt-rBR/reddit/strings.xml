@@ -34,7 +34,7 @@ Para usar uma versão mais antiga, você deve &lt;b&gt;desinstalar&lt;/b&gt; o R
   <string name="morphe_disable_bottom_bar_auto_hide_title">Manter a barra visível durante rolagem</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantém a barra de navegação inferior visível ao rolar</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Botões em alto contraste</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Exibe os botões não selecionados da barra de navegação em preto no modo claro e em branco no modo escuro, em vez de cinza</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Exibe os botões não selecionados da barra de navegação e as guias superiores em preto no modo claro e em branco no modo escuro, em vez de cinza</string>
   <string name="morphe_glass_navigation_bar_title">Estilo de barra customizado</string>
   <string name="morphe_glass_navigation_bar_summary">Mostra a barra de navegação como uma cápsula flutuante sobre o feed. Em tablets, a lateral tem o mesmo visual</string>
   <string name="morphe_glass_navigation_bar_preset_title">Predefinição</string>
@@ -77,6 +77,9 @@ Para usar uma versão mais antiga, você deve &lt;b&gt;desinstalar&lt;/b&gt; o R
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostrar rótulos</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Os botões exibem seus rótulos</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Botões mostram apenas ícones</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Apenas botão selecionado</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Apenas o botão selecionado mostra seu rótulo</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Todos os botões mostram seus rótulos</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botão Pesquisar</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Pesquisar é um botão redondo ao lado da barra de navegação em telefones</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Pesquisar fica no topo da Página Inicial</string>
@@ -275,6 +278,11 @@ Para usar uma versão mais antiga, você deve &lt;b&gt;desinstalar&lt;/b&gt; o R
   <string name="morphe_tablet_grid_feed_summary_off">Os feeds são exibidos como uma lista</string>
   <string name="morphe_miscellaneous_screen_summary">Sobre, idioma, links, compartilhamento e depuração</string>
   <string name="morphe_about_summary">Versão do patch e links oficiais</string>
+  <string name="morphe_share_link_domain_title">Domínio do link de compartilhamento</string>
+  <string name="morphe_share_link_domain_summary">Domínio usado para links compartilhados. Domínios compatíveis com incorporação exibem uma prévia em aplicativos de chat como o Discord, e links de compartilhamento curtos são substituídos pelo link completo</string>
+  <string name="morphe_share_link_domain_entry_custom">Personalizado</string>
+  <string name="morphe_share_link_custom_domain_title">Domínio personalizado do link de compartilhamento</string>
+  <string name="morphe_share_link_custom_domain_summary">Um domínio como example.com</string>
   <string name="morphe_share_post_content_title">Compartilhar conteúdo da publicação</string>
   <string name="morphe_share_post_content_summary">Atalhos do app e \"Compartilhar via…\" na folha de compartilhamento enviam a imagem, vídeo ou texto de uma publicação em vez do link. Copiar link continua copiando o link</string>
   <string name="morphe_share_post_content_preparing">Preparando para compartilhar…</string>

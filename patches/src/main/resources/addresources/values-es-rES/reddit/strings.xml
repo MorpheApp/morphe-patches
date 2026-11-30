@@ -34,7 +34,7 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_disable_bottom_bar_auto_hide_title">Mantener la barra visible al hacer scroll</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantiene la barra de navegación inferior visible al hacer scroll</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Botones de alto contraste</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Muestra los botones no seleccionados de la barra de navegación en negro en el modo claro y en blanco en el modo oscuro, en lugar de gris</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Muestra los botones no seleccionados de la barra de navegación y las pestañas superiores en negro en el modo claro y en blanco en el modo oscuro, en lugar de gris</string>
   <string name="morphe_glass_navigation_bar_title">Estilo de barra personalizado</string>
   <string name="morphe_glass_navigation_bar_summary">Muestra la barra de navegación como una cápsula flotante sobre el feed. En tabletas, el riel lateral tiene el mismo aspecto</string>
   <string name="morphe_glass_navigation_bar_preset_title">Preajuste</string>
@@ -77,6 +77,9 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostrar etiquetas</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Los botones muestran sus etiquetas</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Los botones solo muestran iconos</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Solo el botón seleccionado</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Solo el botón seleccionado muestra su etiqueta</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Todos los botones muestran sus etiquetas</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botón de Búsqueda</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Búsqueda es un botón redondo junto a la barra de navegación en los teléfonos</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Búsqueda se encuentra en la parte superior de Inicio</string>
@@ -275,6 +278,11 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_tablet_grid_feed_summary_off">Los feeds se muestran como una lista</string>
   <string name="morphe_miscellaneous_screen_summary">Acerca de, idioma, enlaces, compartir y depuración</string>
   <string name="morphe_about_summary">Versión de parches y enlaces oficiales</string>
+  <string name="morphe_share_link_domain_title">Dominio del enlace para compartir</string>
+  <string name="morphe_share_link_domain_summary">Dominio utilizado para los enlaces compartidos. Los dominios compatibles con inserciones muestran una vista previa en aplicaciones de chat como Discord, y los enlaces cortos de compartido se sustituyen por el enlace completo</string>
+  <string name="morphe_share_link_domain_entry_custom">Personalizado</string>
+  <string name="morphe_share_link_custom_domain_title">Dominio personalizado del enlace para compartir</string>
+  <string name="morphe_share_link_custom_domain_summary">Un dominio como example.com</string>
   <string name="morphe_share_post_content_title">Compartir contenido de la publicación</string>
   <string name="morphe_share_post_content_summary">Los accesos directos de la aplicación y \"Compartir mediante...\" en la hoja de compartir envían la imagen, el video o el texto de una publicación en lugar de su enlace. Copiar enlace sigue copiando el enlace</string>
   <string name="morphe_share_post_content_preparing">Preparando para compartir...</string>

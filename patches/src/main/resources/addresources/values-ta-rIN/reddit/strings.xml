@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">ஸ்க்ரோலிங் செய்யும்போது பாரைத் தெரியும்படி வைத்திருங்கள்</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ஸ்க்ரோல் செய்யும்போது கீழ் வழிசெலுத்தல் பட்டையைத் தெரியும்படி வைத்திருக்கும்</string>
   <string name="morphe_high_contrast_navigation_buttons_title">உயர்தரக் コன்ட்ராஸ்ட் பொத்தான்கள்</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">வழிசெலுத்தல் பட்டையின் தேர்ந்தெடுக்கப்படாத பொத்தான்களை, சாம்பல் நிறத்திற்குப் பதிலாக வெளிச்சப் பயன்முறையில் கருப்பு நிறத்திலும் இருண்ட பயன்முறையில் வெள்ளை நிறத்திலும் காட்டுகிறது</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">சாம்பல் நிறத்திற்குப் பதிலாக, நேவிகேஷன் பாரின் தேர்ந்தெடுக்கப்படாத பொத்தான்களையும் மற்றும் மேல் தாவல்களையும் லைட் மோடில் கருப்பு நிறத்திலும், டார்க் மோடில் வெள்ளை நிறத்திலும் காட்டுகிறது</string>
   <string name="morphe_glass_navigation_bar_title">தனிப்பயன் பார் ஸ்டைல்</string>
   <string name="morphe_glass_navigation_bar_summary">ஃபீடிற்கு மேல் மிதக்கும் கேப்சூலாக நேவிகேஷன் பாரைக் காட்டுகிறது. டேப்லெட்டுகளில், சைடு ரையில அதே தோற்றம் இருக்கும்</string>
   <string name="morphe_glass_navigation_bar_preset_title">முன்பதிவு</string>
@@ -73,6 +73,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">லேபிள்களைக் காட்டு</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">பொத்தான்கள் அவற்றின் லேபிள்களைக் காட்டும்</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">பொத்தான்கள் ஐகான்களை மட்டுமே காட்டும்</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">தேர்ந்தெடுக்கப்பட்ட பொத்தான் மட்டும்</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">தேர்ந்தெடுக்கப்பட்ட பொத்தான் மட்டுமே அதன் லேபிளைக் காண்பிக்கும்</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">அனைத்துப் பொத்தான்களும் அவற்றின் லேபிள்களைக் காண்பிக்கும்</string>
   <string name="morphe_glass_navigation_bar_search_button_title">தேடல் பொத்தான்</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ஃபோன்களில் தேடல் என்பது வழிசெலுத்தல் பட்டைக்கு அருகில் உள்ள ஒரு வட்டப் பொத்தானாகும்</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">தேடல் முகப்புப் பக்கத்தின் மேல்பகுதியில் உள்ளது</string>
@@ -238,6 +241,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_on">ஃபீட்கள் டேப்லெட்களில் கிரிட்டாகக் காட்டப்படும். போன்களில் மாற்றம் இல்லை</string>
   <string name="morphe_tablet_grid_feed_summary_off">ஃபீட்கள் ஒரு பட்டியலாகக் காட்டப்படுகின்றன</string>
   <string name="morphe_miscellaneous_screen_summary">பற்றி, மொழி, இணைப்புகள், பகிர்தல் மற்றும் பிழைத்திருத்தம்</string>
+  <string name="morphe_share_link_domain_title">பகிர்வு இணைப்பு டொமைன்</string>
+  <string name="morphe_share_link_domain_summary">பகிரப்பட்ட இணைப்புகளுக்குப் பயன்படுத்தப்படும் டொமைன். Embed-க்கு ஏற்ற டொமைன்கள் Discord போன்ற சேட் ஆப்-களில் முன்னோட்டத்தைக் காட்டும், மேலும் குறுகிய பகிர்வு இணைப்புகள் முழு இணைப்பால் மாற்றப்படும்</string>
+  <string name="morphe_share_link_domain_entry_custom">தனிப்பயனாக்கப்பட்டது</string>
+  <string name="morphe_share_link_custom_domain_title">தனிப்பயன் பகிர்வு இணைப்பு டொமைன்</string>
+  <string name="morphe_share_link_custom_domain_summary">example.com போன்ற ஒரு டொமைன்</string>
   <string name="morphe_share_post_content_title">பதிவின் உள்ளடக்கத்தைப் பகிரவும்</string>
   <string name="morphe_share_post_content_summary">செயலி குறுக்குவழிகள் மற்றும் பகிர்வுத் தாளின் \"...மூலம் பகிரவும்\" என்பவை பதிவின் இணைப்பிற்குப் பதிலாக அதன் படம், வீடியோ அல்லது உரையை அனுப்புகின்றன. இணைப்பை நகலெடுப்பது இன்னும் இணைப்பையே நகலெடுக்கும்</string>
   <string name="morphe_share_post_content_preparing">பகிர்வதற்குத் தயாராகிறது…</string>

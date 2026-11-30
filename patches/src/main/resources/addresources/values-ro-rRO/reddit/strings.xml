@@ -34,7 +34,7 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_disable_bottom_bar_auto_hide_title">Menține bara vizibilă în timpul derulării</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Menține bara de navigare inferioară vizibilă în timpul derulării</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Butoane cu contrast ridicat</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Afișează butoanele neselectate ale barei de navigare în negru în modul luminos și în alb în modul întunecat, în loc de gri</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Afișează butoanele neselectate ale barei de navigare și tab-urile superioare în negru în modul luminos și în alb în modul întunecat, în loc de gri</string>
   <string name="morphe_glass_navigation_bar_title">Stil personalizat al barei</string>
   <string name="morphe_glass_navigation_bar_summary">Afișează bara de navigare ca o capsulă plutitoare peste flux. Pe tablete, bara laterală are același aspect</string>
   <string name="morphe_glass_navigation_bar_preset_title">Prestabilire</string>
@@ -77,6 +77,9 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_glass_navigation_bar_show_labels_title">Arată etichetele</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Butoanele își afișează etichetele</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Butoanele afișează doar pictograme</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Doar butonul selectat</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Doar butonul selectat își afișează eticheta</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Toate butoanele își afișează etichetele</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Buton de căutare</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Căutarea este un buton rotund lângă bara de navigare pe telefoane</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Căutarea se află în partea superioară a paginii Home</string>
@@ -275,6 +278,11 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_tablet_grid_feed_summary_off">Feed-urile sunt afișate sub formă de listă</string>
   <string name="morphe_miscellaneous_screen_summary">Despre, limbă, linkuri, partajare și depanare</string>
   <string name="morphe_about_summary">Versiunea aplicației și link-uri oficiale</string>
+  <string name="morphe_share_link_domain_title">Domeniu link partajare</string>
+  <string name="morphe_share_link_domain_summary">Domeniul utilizat pentru linkurile partajate. Domeniile compatibile cu embed-urile afișează o previzualizare în aplicațiile de chat precum Discord, iar linkurile de partajare scurte sunt înlocuite de linkul complet</string>
+  <string name="morphe_share_link_domain_entry_custom">Personalizat</string>
+  <string name="morphe_share_link_custom_domain_title">Domeniu personalizat pentru link-ul de partajare</string>
+  <string name="morphe_share_link_custom_domain_summary">Un domeniu precum example.com</string>
   <string name="morphe_share_post_content_title">Distribuie conținutul postării</string>
   <string name="morphe_share_post_content_summary">Scurturile aplicației și opțiunea \"Trimite prin…\" din meniul de partajare trimit imaginea, videoclipul sau textul unei postări în locul linkului acesteia. Copierea linkului tot copiază linkul</string>
   <string name="morphe_share_post_content_preparing">Se pregătește partajarea…</string>

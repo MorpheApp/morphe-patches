@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">שמור על הסרגל גלוי בזמן גלילה</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">שומר על סרגל הניווט התחתון גלוי בזמן גלילה</string>
   <string name="morphe_high_contrast_navigation_buttons_title">לחצנים בניסיוניות גבוהה</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">מציג את הכפתורים שלא נבחרו של סרגל הניווט בשחור במצב בהיר ובלבן במצב כהה, במקום באפור</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">מציג את הכפתורים שלא נבחרו של סרגל הניווט ואת הלשוניות העליונות בשחור במצב בהיר ובלבן במצב כהה, במקום באפור</string>
   <string name="morphe_glass_navigation_bar_title">סגנון סרגל מותאם אישית</string>
   <string name="morphe_glass_navigation_bar_summary">מציג את סרגל הניווט כקפסולה צפה מעל הפיד. בטאבלטים, לסרגל הצד יש את אותו מראה</string>
   <string name="morphe_glass_navigation_bar_preset_title">ערך קבוע</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">הצג תוויות</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">הכפתורים מציגים את התוויות שלהם</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">הכפתורים מציגים סמלים בלבד</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">הכפתור הנבחר בלבד</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">רק הכפתור הנבחר מציג את התווית שלו</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">כל הכפתורים מציגים את התוויות שלהם</string>
   <string name="morphe_glass_navigation_bar_search_button_title">כפתור חיפוש</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">החיפוש הוא כפתור עגול לצד סרגל הניווט בטלפונים</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">החיפוש נמצא בחלק העליון של דף הבית</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">פידים מוצגים כרשימה</string>
   <string name="morphe_miscellaneous_screen_summary">אודות, שפה, קישורים, שיתוף וניפוי שגיאות</string>
   <string name="morphe_about_summary">גרסת תיקון וקישורים רשמיים</string>
+  <string name="morphe_share_link_domain_title">דומיין לשיתוף קישור</string>
+  <string name="morphe_share_link_domain_summary">הדומיין המשמש לקישורים משותפים. דומיינים תומכי השבצה מציגים תצוגה מקדימה באפליקציות צ\'אט כגון Discord, וקישורי שיתוף קצרים מוחלפים בקישור המלא</string>
+  <string name="morphe_share_link_domain_entry_custom">מותאם אישית</string>
+  <string name="morphe_share_link_custom_domain_title">דומיין מותאם אישית לקישור שיתוף</string>
+  <string name="morphe_share_link_custom_domain_summary">דומיין כגון example.com</string>
   <string name="morphe_share_post_content_title">שתף את תוכן הפוסט</string>
   <string name="morphe_share_post_content_summary">קיצורי דרך של האפליקציה ו-\"שתף באמצעות...\" בתפריט השיתוף שולחים את התמונה, הסרטון או הטקסט של הפוסט במקום את הקישור שלו. העתקת קישור עדיין מעתיקה את הקישור</string>
   <string name="morphe_share_post_content_preparing">מכין לשיתוף...</string>

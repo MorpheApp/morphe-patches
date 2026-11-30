@@ -34,7 +34,7 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_disable_bottom_bar_auto_hide_title">Houd balk zichtbaar tijdens het scrollen</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Houdt de onderste navigatiebalk zichtbaar tijdens het scrollen</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Knoppen met hoog contrast</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Toont de niet-geselecteerde knoppen van de navigatiebalk in het zwart in de lichte modus en in het wit in de donkere modus, in plaats van grijs</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Toont de niet-geselecteerde knoppen van de navigatiebalk en de bovenste tabbladen in het zwart in de lichte modus en wit in de donkere modus, in plaats van grijs</string>
   <string name="morphe_glass_navigation_bar_title">Aangepaste balkstijl</string>
   <string name="morphe_glass_navigation_bar_summary">Toont de navigatiebalk als een zwevende capsule over de feed. Op tablets heeft de zijbalk dezelfde look</string>
   <string name="morphe_glass_navigation_bar_preset_title">Preset</string>
@@ -77,6 +77,9 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_glass_navigation_bar_show_labels_title">Labels tonen</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Knoppen tonen hun labels</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Knoppen tonen alleen pictogrammen</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Alleen geselecteerde knop</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Alleen de geselecteerde knop toont het label</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Alle knoppen tonen hun labels</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Zoek-knop</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Zoeken is een ronde knop naast de navigatiebalk op telefoons</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Zoeken staat bovenaan Home</string>
@@ -275,6 +278,11 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_tablet_grid_feed_summary_off">Feeds worden als een lijst weergegeven</string>
   <string name="morphe_miscellaneous_screen_summary">Over, taal, links, delen en debuggen</string>
   <string name="morphe_about_summary">Patch versie en officiële links</string>
+  <string name="morphe_share_link_domain_title">Domein voor het delen van links</string>
+  <string name="morphe_share_link_domain_summary">Domein dat wordt gebruikt voor gedeelde links. Inbed-vriendelijke domeinen tonen een voorbeeld in chat-apps zoals Discord, en korte deel-links worden vervangen door de volledige link</string>
+  <string name="morphe_share_link_domain_entry_custom">Aangepast</string>
+  <string name="morphe_share_link_custom_domain_title">Aangepast domein voor deelink</string>
+  <string name="morphe_share_link_custom_domain_summary">Een domein zoals example.com</string>
   <string name="morphe_share_post_content_title">Postinhoud delen</string>
   <string name="morphe_share_post_content_summary">Snelkoppelingen van de app en \"Delen via…\" in het deelmenu verzenden de afbeelding, video of tekst van een post in plaats van de link. Kopieer link kopieert nog steeds de link</string>
   <string name="morphe_share_post_content_preparing">Delen voorbereiden…</string>

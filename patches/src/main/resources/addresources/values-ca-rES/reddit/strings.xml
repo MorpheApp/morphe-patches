@@ -34,7 +34,7 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_disable_bottom_bar_auto_hide_title">Mantenir la barra visible mentre es desplaça</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Manté visible la barra de navegació inferior mentre es desplaça</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Botons de contrast elevat</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Mostra els botons no seleccionats de la barra de navegació en negre en mode clar i en blanc en mode fosc, en lloc de gris</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Mostra els botons no seleccionats de la barra de navegació i les pestanyes superiors en negre en el mode clar i en blanc en el mode fosc, en lloc de gris</string>
   <string name="morphe_glass_navigation_bar_title">Estil de barra personalitzat</string>
   <string name="morphe_glass_navigation_bar_summary">Mostra la barra de navegació com una càpsula flotant sobre el feed. En les tabletes, el raïll lateral té la mateixa apariencia</string>
   <string name="morphe_glass_navigation_bar_preset_title">Preconfiguració</string>
@@ -77,6 +77,9 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostra les etiquetes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Els botons mostren les seves etiquetes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Els botons només mostren icones</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Només el botó seleccionat</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Només el botó seleccionat mostra la seva etiqueta</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Tots els botons mostren les seves etiquetes</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botó de cerca</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">La cerca és un botó rodó al costat de la barra de navegació als telèfons</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">La cerca és a la part superior d\'Inici</string>
@@ -275,6 +278,11 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_tablet_grid_feed_summary_off">Els feeds es mostren com a una llista</string>
   <string name="morphe_miscellaneous_screen_summary">Sobre, idioma, enllaços, compartició i depuració</string>
   <string name="morphe_about_summary">Versió del patch i enllaços oficials</string>
+  <string name="morphe_share_link_domain_title">Domini del enllaç per compartir</string>
+  <string name="morphe_share_link_domain_summary">Domini utilitzat per als enllaços compartits. Els dominis compatibles amb l\'incrustació mostren una previsualització a les aplicacions de xat com Discord, i els enllaços curts de compartició són substituïts per l\'enllaç complet</string>
+  <string name="morphe_share_link_domain_entry_custom">Personalitzat</string>
+  <string name="morphe_share_link_custom_domain_title">Domini personalitzat per al enllaç de compartir</string>
+  <string name="morphe_share_link_custom_domain_summary">Un domini com ara example.com</string>
   <string name="morphe_share_post_content_title">Comparte el contingut de la publicació</string>
   <string name="morphe_share_post_content_summary">Els accs ràpids de l\'aplicació i l\'opció \"Comparteix a través de...\" del full de compartició envien la imatge, el vídeo o el text d\'una publicació en lloc del seu enllaç. L\'opció de copiar l\'enllaç segueix copiant l\'enllaç</string>
   <string name="morphe_share_post_content_preparing">Preparant per compartir...</string>

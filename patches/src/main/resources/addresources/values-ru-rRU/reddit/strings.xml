@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Оставлять панель видимой при прокрутке</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Оставляет нижнюю панель навигации видимой при прокрутке</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Высококонтрастные кнопки</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Отображает невыбранные кнопки панели навигации черным цветом в светлом режиме и белым в темном вместо серого</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Отображает невыбранные кнопки панели навигации и верхние вкладки черным цветом в светлом режиме и белым в темном вместо серого</string>
   <string name="morphe_glass_navigation_bar_title">Пользовательский стиль панели</string>
   <string name="morphe_glass_navigation_bar_summary">Отображает панель навигации в виде плавающей капсулы поверх ленты. На планшетах боковая панель выглядит так же</string>
   <string name="morphe_glass_navigation_bar_preset_title">Пресет</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показывать подписи</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Кнопки отображают свои подписи</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Кнопки отображают только значки</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Только выбранная кнопка</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Подпись отображается только у выбранной кнопки</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Подписи отображаются у всех кнопок</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Кнопка поиска</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Поиск — это круглая кнопка рядом с панелью навигации на телефонах</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Поиск находится в верхней части главного экрана</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">Ленты отображаются в виде списка</string>
   <string name="morphe_miscellaneous_screen_summary">О приложении, язык, ссылки, совместное использование и отладка</string>
   <string name="morphe_about_summary">Версия и официальные ссылки</string>
+  <string name="morphe_share_link_domain_title">Домен для ссылок для общего доступа</string>
+  <string name="morphe_share_link_domain_summary">Домен, используемый для ссылок для общего доступа. Домены, поддерживающие встраивание, отображают превью в чатах, таких как Discord, а короткие ссылки заменяются полными ссылками</string>
+  <string name="morphe_share_link_domain_entry_custom">Пользовательское</string>
+  <string name="morphe_share_link_custom_domain_title">Собственный домен ссылки для общего доступа</string>
+  <string name="morphe_share_link_custom_domain_summary">Домен, например, example.com</string>
   <string name="morphe_share_post_content_title">Поделиться содержимым поста</string>
   <string name="morphe_share_post_content_summary">Ярлыки приложения и пункт \"Поделиться через…\" в меню общего доступа отправляют изображение, видео или текст поста вместо ссылки. \"Копировать ссылку\" по-прежнему копирует ссылку</string>
   <string name="morphe_share_post_content_preparing">Подготовка к отправке…</string>

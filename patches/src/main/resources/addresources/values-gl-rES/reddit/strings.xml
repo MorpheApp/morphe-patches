@@ -34,7 +34,7 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_disable_bottom_bar_auto_hide_title">Manter a barra visible ao desplazar</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantén a barra de navegación inferior visible mentres se desliza a pantalla</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Botóns de alto contraste</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Mostra os botóns non seleccionados da barra de navegación en negro no modo claro e en branco no modo escuro, en lugar de gris</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Mostra os botóns non seleccionados da barra de navegación e as pestanas superiores en negro no modo claro e en branco no modo escuro, en lugar de gris</string>
   <string name="morphe_glass_navigation_bar_title">Estilo de barra personalizado</string>
   <string name="morphe_glass_navigation_bar_summary">Mostra a barra de navegación como unha cápsula flotante sobre o feed. Nas tablets, o carril lateral ten o mesmo aspecto</string>
   <string name="morphe_glass_navigation_bar_preset_title">Predefinido</string>
@@ -77,6 +77,9 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_glass_navigation_bar_show_labels_title">Amosar etiquetas</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Os botóns amosan as súas etiquetas</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Os botóns amosan só iconas</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Só o botón seleccionado</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Só o botón seleccionado amosa a súa etiqueta</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Todos os botóns amosan as súas etiquetas</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botón de busca</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">A busca é un botón redondo xunto á barra de navegación nos teléfonos</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">A busca está na parte superior de Inicio</string>
@@ -275,6 +278,11 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_tablet_grid_feed_summary_off">Os feeds móstranse como unha lista</string>
   <string name="morphe_miscellaneous_screen_summary">Sobre, idioma, ligazóns, compartir e depuración</string>
   <string name="morphe_about_summary">Versión de parche e ligazóns oficiais</string>
+  <string name="morphe_share_link_domain_title">Dominio do enlace de compartir</string>
+  <string name="morphe_share_link_domain_summary">Dominio usado para os enlaces compartidos. Os dominios compatibles con inserción amosan unha vista previa en aplicacións de chat como Discord, e os enlaces de compartir curtos son substituídos polo enlace completo</string>
+  <string name="morphe_share_link_domain_entry_custom">Personalizado</string>
+  <string name="morphe_share_link_custom_domain_title">Dominio personalizado do enlace de compartir</string>
+  <string name="morphe_share_link_custom_domain_summary">Un dominio como example.com</string>
   <string name="morphe_share_post_content_title">Compartir contido da publicación</string>
   <string name="morphe_share_post_content_summary">Os accesos directos da aplicación e \"Compartir via...\" na folla de compartido envían a imaxe, o vídeo ou o texto dunha publicación en vez do seu enlace. Copiar enlace segue copiando o enlace</string>
   <string name="morphe_share_post_content_preparing">Preparando para compartir...</string>

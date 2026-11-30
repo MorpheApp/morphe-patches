@@ -34,7 +34,7 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_disable_bottom_bar_auto_hide_title">Ohrani vrstico vidno med pomikanjem</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ohrani spodnjo navigacijsko vrstico vidno med pomikanjem</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Gumbi z visokim kontrastom</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Neizbrani gumbi navigacijske vrstice so v svetlem načinu prikazani v črni, v temnem načinu pa v beli barvi namesto sive</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Neizbrana gumba navigacijske vrstice in zgornji zavihki se v svetlem načinu prikazujejo v črni, v temnem pa v beli barvi namesto sive</string>
   <string name="morphe_glass_navigation_bar_title">Pooblikovan slog vrstice</string>
   <string name="morphe_glass_navigation_bar_summary">Prikaže vrstico za navigacijo kot plavajočo kapsulo nad vrstico vsebin. Na tablicah ima stranska vrstica enak izgled</string>
   <string name="morphe_glass_navigation_bar_preset_title">Vnaprej nastavljeno</string>
@@ -77,6 +77,9 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaži oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Gumbi prikazujejo svoje oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Gumbi prikazujejo samo ikone</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Le izbrani gumb</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Oznako prikazuje le izbrani gumb</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Vsi gumbi prikazujejo svoje oznake</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Gumb za iskanje</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Iskanje je okrogel gumb poleg navigacijske vrstice na telefonih</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Iskanje se nahaja na vrhu Domov</string>
@@ -275,6 +278,11 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_tablet_grid_feed_summary_off">Virevi se prikazujejo kot seznam</string>
   <string name="morphe_miscellaneous_screen_summary">O aplikaciji, jezik, povezave, deljenje in odhlabjanje</string>
   <string name="morphe_about_summary">Različica popravka in uradne povezave</string>
+  <string name="morphe_share_link_domain_title">Domena za deljenje povezav</string>
+  <string name="morphe_share_link_domain_summary">Domena, ki se uporablja za deljene povezave. Domene, ki so primerne za vstavljanje, v aplikacijah za klepet, kot je Discord, prikažejo predogled, krajše povezave za deljenje pa so zamenjane s polno povezavo</string>
+  <string name="morphe_share_link_domain_entry_custom">Po meri</string>
+  <string name="morphe_share_link_custom_domain_title">Domena za prilagojeno povezavo za deljenje</string>
+  <string name="morphe_share_link_custom_domain_summary">Domena, kot je example.com</string>
   <string name="morphe_share_post_content_title">Deli vsebino objave</string>
   <string name="morphe_share_post_content_summary">Kratice aplikacije in \"Deli preko…\" v meniju za deljenje pošljejo sliko, video ali besedilo objave namesto njene povezave. Kopiraj povezavo še vedno kopira povezavo</string>
   <string name="morphe_share_post_content_preparing">Pripravljanje za deljenje…</string>

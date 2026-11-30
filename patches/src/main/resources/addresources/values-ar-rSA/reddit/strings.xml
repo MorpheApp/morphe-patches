@@ -34,7 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">إبقاء الشريط مرئيًا أثناء التمرير</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">يُبقي شريط التنقل السفلي مرئيًا أثناء التمرير</string>
   <string name="morphe_high_contrast_navigation_buttons_title">أزرار عالية التباين</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">تعرض الأزرار غير المحددة في شريط التنقل باللون الأسود في الوضع الفاتح وباللون الأبيض في الوضع الداكن، بدلاً من اللون الرمادي</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">يعرض الأزرار غير المحددة في شريط التنقل وعلامات التبويب العلوية باللون الأسود في الوضع الفاتح وباللون الأبيض في الوضع الداكن، بدلاً من اللون الرمادي</string>
   <string name="morphe_glass_navigation_bar_title">نمط شريط مخصص</string>
   <string name="morphe_glass_navigation_bar_summary">يظهر شريط التنقل ككبسولة عائمة فوق الموجز. في الأجهزة اللوحية، يكون للقضيب الجانبي المظهر نفسه</string>
   <string name="morphe_glass_navigation_bar_preset_title">إعداد مسبق</string>
@@ -77,6 +77,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">إظهار التسميات</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">تظهر الأزرار تسمياتها</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">الأزرار تعرض الأيقونات فقط</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">الزر المحدد فقط</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">يظهر التسمية للزر المحدد فقط</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">تظهر التسميات لجميع الأزرار</string>
   <string name="morphe_glass_navigation_bar_search_button_title">زر البحث</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">البحث عبارة عن زر دائري بجوار شريط التنقل في الهواتف</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">يوجد البحث في أعلى الصفحة الرئيسية</string>
@@ -275,6 +278,11 @@ Second \"item\" text"</string>
   <string name="morphe_tablet_grid_feed_summary_off">تظهر الخلاصات في شكل قائمة</string>
   <string name="morphe_miscellaneous_screen_summary">حول، واللغة، والروابط، والمشاركة، وتصحيح الأخطاء</string>
   <string name="morphe_about_summary">إصدار التعديل والروابط الرسمية</string>
+  <string name="morphe_share_link_domain_title">نطاق رابط المشاركة</string>
+  <string name="morphe_share_link_domain_summary">النطاق المستخدم للروابط المشاركة. تعرض النطاقات المتوافقة مع التضمين معاينة في تطبيقات الدردشة مثل Discord، ويتم استبدال روابط المشاركة القصيرة بالرابط الكامل</string>
+  <string name="morphe_share_link_domain_entry_custom">مخصّص</string>
+  <string name="morphe_share_link_custom_domain_title">نطاق مخصص لرابط المشاركة</string>
+  <string name="morphe_share_link_custom_domain_summary">نطاق مثل example.com</string>
   <string name="morphe_share_post_content_title">مشاركة محتوى المنشور</string>
   <string name="morphe_share_post_content_summary">تقوم اختصارات التطبيق وخيار \"المشاركة عبر...\" في ورقة المشاركة بإرسال الصورة أو الفيديو أو النص الخاص بالمنشور بدلاً من الرابط. لا يزال خيار نسخ الرابط يقوم بنسخ الرابط</string>
   <string name="morphe_share_post_content_preparing">جارٍ التحضير للمشاركة...</string>

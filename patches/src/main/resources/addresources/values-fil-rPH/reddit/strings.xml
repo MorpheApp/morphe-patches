@@ -34,7 +34,7 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_disable_bottom_bar_auto_hide_title">Panatilihing nakikita ang bar habang nag-i-scroll</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Panatilihing nakikita ang bottom navigation bar habang nag-i-scroll</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Mga button na may high-contrast</string>
-  <string name="morphe_high_contrast_navigation_buttons_summary">Ipinapakita ang mga hindi napiling button ng navigation bar sa kulay itim sa light mode at puti sa dark mode, sa halip na kulay abo</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Ipinapakita ang mga hindi napiling button ng navigation bar at ang mga top tab sa kulay itim sa light mode at puti sa dark mode, sa halip na grey</string>
   <string name="morphe_glass_navigation_bar_title">Custom na estilo ng bar</string>
   <string name="morphe_glass_navigation_bar_summary">Ipinapakita ang navigation bar bilang isang floating capsule sa ibabaw ng feed. Sa mga tablet, ang side rail ay may katulad na hitsura</string>
   <string name="morphe_glass_navigation_bar_preset_title">Preset</string>
@@ -77,6 +77,9 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_glass_navigation_bar_show_labels_title">Ipakita ang mga label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Ipinapakita ng mga button ang kanilang mga label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Mga button ay nagpapakita ng mga icon lamang</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Piniling button lamang</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Ang piniling button lamang ang magpapakita ng label nito</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Lahat ng button ay magpapakita ng kanilang mga label</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Search button</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Ang Search ay isang bilog na button sa tabi ng navigation bar sa mga phone</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Ang Search ay nasa itaas ng Home</string>
@@ -275,6 +278,11 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_tablet_grid_feed_summary_off">Ang mga feed ay ipinapakita bilang isang listahan</string>
   <string name="morphe_miscellaneous_screen_summary">Tungkol, wika, mga link, pagbabahagi at debugging</string>
   <string name="morphe_about_summary">Patch version at opisyal na links</string>
+  <string name="morphe_share_link_domain_title">Domain ng share link</string>
+  <string name="morphe_share_link_domain_summary">Domain na ginagamit para sa mga shared link. Ang mga embed-friendly domain ay nagpapakita ng preview sa mga chat app gaya ng Discord, at ang mga maikling share link ay pinapalitan ng buong link</string>
+  <string name="morphe_share_link_domain_entry_custom">Pasadya</string>
+  <string name="morphe_share_link_custom_domain_title">Custom domain ng share link</string>
+  <string name="morphe_share_link_custom_domain_summary">Isang domain gaya ng example.com</string>
   <string name="morphe_share_post_content_title">Ibahagi ang nilalaman ng post</string>
   <string name="morphe_share_post_content_summary">Ang mga shortcut ng app at \"Ibahagi sa pamamagitan ng…\" sa share sheet ay nagpapadala ng imahe, video o teksto ng isang post sa halip na ang link nito. Ang Kopyahin ang link ay kumokopya pa rin ng link</string>
   <string name="morphe_share_post_content_preparing">Naghahanda para sa pagbabahagi…</string>
