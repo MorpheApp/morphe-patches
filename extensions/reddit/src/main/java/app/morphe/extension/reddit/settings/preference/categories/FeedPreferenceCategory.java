@@ -36,6 +36,7 @@ import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
+import app.morphe.extension.reddit.patches.ShowPostTextInFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
@@ -70,6 +71,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 ShowViewCountPatch.isPatchIncluded() ||
                 HidePostHeaderElementsPatch.isPatchIncluded() ||
                 ShowFlairsInHomeFeedPatch.isPatchIncluded() ||
+                ShowPostTextInFeedPatch.isPatchIncluded() ||
                 AlwaysShowHidePatch.isPatchIncluded() ||
                 HideInteractivePostsPatch.isPatchIncluded() ||
                 HideCommunitiesShelfPatch.isPatchIncluded() ||
@@ -243,6 +245,17 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.SHOW_FLAIRS_IN_HOME_FEED
+            ));
+        }
+
+        if (ShowPostTextInFeedPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.SHOW_POST_TEXT_IN_FEED
+            ));
+            addIndentedPreference(group, new NumberSettingPreference(
+                    context,
+                    Settings.POST_TEXT_IN_FEED_MAX_LINES
             ));
         }
 
