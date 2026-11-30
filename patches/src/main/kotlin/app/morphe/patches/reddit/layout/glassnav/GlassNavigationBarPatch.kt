@@ -12,12 +12,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
@@ -36,14 +36,13 @@ import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.addInstructionsAtControlFlowLabel
-import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
@@ -589,8 +588,8 @@ val glassNavigationBarPatch = patch(
 
         // region Labels.
 
-        val labelConstructor = SideNavRailContentFingerprint.instructionMatches.last()
-        labelConstructor.getMethodCalled().addInstructions(
+        val labelConstructor = SideNavRailContentFingerprint.instructionMatches.last().getMethodCalled()
+        labelConstructor.addInstructions(
             0,
             """
                 invoke-static { p2 }, $EXTENSION_CLASS->showLabel(Z)Z
@@ -598,33 +597,75 @@ val glassNavigationBarPatch = patch(
             """
         )
 
-        // The bottom bar buttons still build a label item with show=true when labels are enabled,
-        // so gate each read of its flag by whether this button is selected.
-        val labelClass = labelConstructor.methodReference.definingClass
-        BottomNavButtonFingerprint.matchAll().forEach { match ->
-            match.method.apply {
-                findInstructionIndicesReversedOrThrow(
-                    fieldAccess(
-                        opcode = Opcode.IGET_BOOLEAN,
-                        definingClass = labelClass,
-                        type = "Z"
-                    )
-                ).forEach { index ->
-                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
-                    val doneLabel = "done_$index"
+        // Give unselected bottom bar buttons a copy of their label item that hides the label,
+        // so the button also uses the label as its content description like with labels hidden.
+        // The copy is kept in a new field, so the button keeps getting the same item.
+        val labelType = labelConstructor.definingClass
+        mutableClassDefBy(labelType).apply {
+            val textField = fields.single { it.type == "Ljava/lang/String;" }.name
+            val showField = fields.single { it.type == "Z" }.name
+            val hiddenLabelField = "patch_hiddenLabel"
 
+            fields.add(
+                ImmutableField(
+                    type,
+                    hiddenLabelField,
+                    type,
+                    AccessFlags.PRIVATE.value,
+                    null,
+                    null,
+                    null
+                ).toMutable()
+            )
+
+            methods.add(
+                ImmutableMethod(
+                    type,
+                    "patch_getBarButtonLabel",
+                    listOf(ImmutableMethodParameter("Z", null, null)),
+                    type,
+                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(5)
+                ).toMutable().apply {
                     addInstructionsWithLabels(
-                        index + 1,
+                        0,
                         """
-                            if-eqz v$register, :$doneLabel
-                            invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->showSelectedLabel(Z)Z
-                            move-result v$register
-                            :$doneLabel
-                            nop
+                            iget-boolean v0, p0, $type->$showField:Z
+                            if-eqz v0, :original
+                            invoke-static { p1 }, $EXTENSION_CLASS->showBarButtonLabel(Z)Z
+                            move-result v0
+                            if-nez v0, :original
+                            iget-object v0, p0, $type->$hiddenLabelField:$type
+                            if-nez v0, :hidden
+                            new-instance v0, $type
+                            iget-object v1, p0, $type->$textField:Ljava/lang/String;
+                            const/4 v2, 0x0
+                            invoke-direct { v0, v1, v2 }, $type-><init>(Ljava/lang/String;Z)V
+                            iput-object v0, p0, $type->$hiddenLabelField:$type
+                            :hidden
+                            return-object v0
+                            :original
+                            return-object p0
                         """
                     )
                 }
-            }
+            )
+        }
+
+        BottomNavButtonFingerprint.matchAll().forEach { match ->
+            // The label item is the first parameter and the selected state the fourth.
+            match.method.addInstructions(
+                0,
+                """
+                    move-object/from16 v0, p0
+                    move/from16 v1, p3
+                    invoke-virtual { v0, v1 }, $labelType->patch_getBarButtonLabel(Z)$labelType
+                    move-result-object v0
+                    move-object/from16 p0, v0
+                """
+            )
         }
 
         // endregion
