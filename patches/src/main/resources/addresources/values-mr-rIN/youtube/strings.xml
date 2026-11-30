@@ -1230,6 +1230,7 @@ OpenRouter.ai उघडण्यासाठी येथे टॅप करा
   <string name="morphe_shorts_player_screen_title">Shorts प्लेयर</string>
   <string name="morphe_shorts_player_screen_summary">Shorts प्लेयरमध्ये कोणते घटक दिसावेत ते निवडा</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">डबल-टॅप करून लाईक करणे अक्षम करा</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">क्षैतिज स्वाइपिंग अक्षम करा</string>
   <string name="morphe_hide_shorts_ai_button_title">कृत्रिम बुद्धिमत्तेचे बटण लपवा</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'ऑटो-डब\' लेबल लपवा</string>
   <string name="morphe_hide_shorts_effect_button_title">इफेक्ट बटण</string>
@@ -1436,6 +1437,15 @@ OpenRouter.ai उघडण्यासाठी येथे टॅप करा
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts ऑटोप्ले बंद झाले</string>
   <string name="morphe_skip_live_shorts_title">लाईव्ह Shorts वगळा</string>
   <string name="morphe_skip_live_shorts_summary">Shorts फीडमध्ये दिसणारे लाईव्ह स्ट्रीम्स वगळते</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">स्क्रीन क्लिअर करा बटण दाखवा</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts प्लेयरच्या मेनू बटणाखाली एक बटण दाखवते जे Short वरील सर्व गोष्टी लपवते, अगदी मेनूमधील \'स्क्रीन क्लिअर करा\' प्रमाणेच</string>
+  <string name="morphe_shorts_clear_screen_button_label">क्लिअर</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">ॲक्शन बटण लेबल्स लपवा</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts ॲक्शन बटणांची लेबल्स लपवली आहेत, लाईक आणि कमेंटची संख्या दर्शविली आहे</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts ॲक्शन बटणांची लेबल्स दर्शविली आहेत</string>
+  <string name="morphe_shorts_download_action_button_title">डाउनलोड बटण दाखवा</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts प्लेयरच्या मेनू बटणाखाली डाउनलोड बटण दर्शविते</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">फीडमधील प्लेबॅक</string>
   <string name="morphe_playback_in_feeds_entry_always_on">नेहमी चालू</string>
@@ -2057,6 +2067,16 @@ AV1 सह व्हिडिओ प्लेबॅक अडखळू शकत
   <string name="morphe_ghost_play_auto_shorts_summary">Ghost मोडमध्ये आपोआप Shorts पाहते जेणेकरून त्यांचा तुमच्या होम फीडवर परिणाम होणार नाही</string>
   <string name="morphe_ghost_play_auto_search_title">Search मधून व्हिडिओ Auto-ghost करा</string>
   <string name="morphe_ghost_play_auto_search_summary">शोध निकालांतून उघडलेले व्हिडिओ आपोआप Ghost मोडमध्ये पाहते</string>
+  <string name="morphe_ghost_play_external_links_title">इतर ॲप्समधून उघडलेले व्हिडिओ</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">सामान्यपणे उघडा</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">प्रत्येक वेळी विचारा</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">नेहमी घोस्ट मोडमध्ये उघडा</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">घोस्ट मोडमध्ये उघडा</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">वॉच हिस्ट्री किंवा शिफारसींवर कोणताही परिणाम होत नाही</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">नेहमीप्रमाणे तुमच्या वॉच हिस्ट्रीमध्ये सेव्ह केले जाईल</string>
+  <string name="morphe_ghost_play_external_links_remember">माझी निवड लक्षात ठेवा</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">सेव्ह केले. तुम्ही हे घोस्ट मोड सेटिंग्जमध्ये बदलू शकता</string>
+  <string name="morphe_ghost_play_external_links_no_details">व्हिडिओ तपशील लोड होऊ शकले नाहीत</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost चॅनल्स</string>
   <string name="morphe_ghost_play_manage_channels_summary">नेहमी घोस्ट मोडमध्ये प्ले होणारे चॅनेल शोधा, जोडा, तपासा आणि व्यवस्थापित करा</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d चॅनेल कॉन्फिगर केलेले आहेत — शोधण्यासाठी, तपासण्यासाठी किंवा काढून टाकण्यासाठी टॅप करा</string>

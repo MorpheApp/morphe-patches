@@ -14,23 +14,28 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
@@ -39,6 +44,21 @@ private const val EXTENSION_CLASS =
 
 private const val EXTENSION_HEADER_ITEM_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$NavigationButtonInterface;"
+
+private const val EXTENSION_NAVIGATION_TAB_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$NavigationTabInterface;"
+
+private const val EXTENSION_NAVIGATION_TAB_FACTORY_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$NavigationTabFactoryInterface;"
+
+private const val EXTENSION_NAVIGATION_SCREEN_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$NavigationScreenInterface;"
+
+private const val EXTENSION_PROFILE_BUTTON_CLASS =
+    "Lapp/morphe/extension/reddit/patches/NavigationProfileButtonPatch;"
+
+private const val EXTENSION_AVATAR_ICON_FACTORY_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/NavigationProfileButtonPatch$AvatarIconFactory;"
 
 private const val EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS =
     "Lapp/morphe/extension/reddit/patches/SubredditCreateButtonPatch;"
@@ -49,8 +69,8 @@ private const val EXTENSION_HEADER_STATE_INTERFACE =
 @Suppress("unused")
 val hideNavigationButtonsPatch = patch(
     name = "Hide navigation buttons",
-    description = "Adds options to hide buttons in the navigation bar, " +
-            "and to show a Create post button in communities when the Create button is hidden."
+    description = "Adds an editor to reorder, remove and add back buttons in the navigation bar, " +
+        "and an option to show a Create post button in communities when the Create button is removed."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -92,24 +112,281 @@ val hideNavigationButtonsPatch = patch(
 
         // region modern method
 
-        BottomNavScreenListBuilderFingerprint.let {
-            it.method.apply {
-                val enumIndex = it.instructionMatches.last().index
-                val enumRegister = getInstruction<TwoRegisterInstruction>(enumIndex).registerA
-                val freeRegister = findFreeRegister(enumIndex, enumRegister)
-                val jumpInstructionIndex = it.instructionMatches[1].index
-                val jumpInstruction = getInstruction(jumpInstructionIndex)
-
-                addInstructionsWithLabels(
-                    enumIndex + 1,
-                    """
-                        invoke-static { v$enumRegister }, $EXTENSION_CLASS->hideNavigationTab(Ljava/lang/Enum;)Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :jump
-                    """,
-                    ExternalLabel("jump", jumpInstruction)
+        val tabModelType = BottomNavScreenListBuilderFingerprint.let {
+            val tabField = it.instructionMatches.last().fieldReference
+            mutableClassDefBy(tabField.definingClass).apply {
+                addPatchInterface(EXTENSION_NAVIGATION_TAB_INTERFACE, "patch_getTab", tabField)
+                addPatchInterface(
+                    EXTENSION_NAVIGATION_TAB_INTERFACE,
+                    "patch_getLabelResId",
+                    BottomNavTabUiModelToStringFingerprint.instructionMatches[2].fieldReference
                 )
             }
+
+            // The tab list params parameter was added with 2026.45.0.
+            val editTabsCall = if (is_2026_45_0_or_greater) {
+                "invoke-static { p1, p0, p2 }, $EXTENSION_CLASS->editNavigationTabs(Ljava/lang/Iterable;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Iterable;"
+            } else {
+                "invoke-static { p1, p0 }, $EXTENSION_CLASS->editNavigationTabs(Ljava/lang/Iterable;Ljava/lang/Object;)Ljava/lang/Iterable;"
+            }
+            it.method.addInstructions(
+                0,
+                """
+                    $editTabsCall
+                    move-result-object p1
+                """
+            )
+
+            tabField.definingClass
+        }
+
+        if (is_2026_40_0_or_greater) {
+            BottomNavTabFactoryConstructorFingerprint.classDef.apply {
+                val factoryType = type
+                val tabModelFields = instanceFields.filter { field -> field.type == tabModelType }
+
+                // Returns every pre-built tab UI model, including the ones the app doesn't show.
+                ImmutableMethod(
+                    factoryType,
+                    "patch_getTabModels",
+                    emptyList(),
+                    "[Ljava/lang/Object;",
+                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(4)
+                ).toMutable().apply {
+                    addInstructions(
+                        0,
+                        buildString {
+                            appendLine("const/16 v0, ${tabModelFields.size}")
+                            appendLine("new-array v0, v0, [Ljava/lang/Object;")
+                            tabModelFields.forEachIndexed { index, field ->
+                                appendLine("iget-object v1, p0, $factoryType->${field.name}:${field.type}")
+                                appendLine("const/16 v2, $index")
+                                appendLine("aput-object v1, v0, v2")
+                            }
+                            appendLine("return-object v0")
+                        }
+                    )
+                }.also(methods::add)
+
+                interfaces.add(EXTENSION_NAVIGATION_TAB_FACTORY_INTERFACE)
+            }
+
+            BottomNavTabFactoryListFingerprint.let {
+                it.method.apply {
+                    val moveResultIndex = it.instructionMatches.first().index + 1
+                    val listRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                    addInstructions(
+                        moveResultIndex + 1,
+                        """
+                            invoke-static { v$listRegister }, $EXTENSION_CLASS->addHiddenTabModels(Ljava/util/List;)Ljava/util/List;
+                            move-result-object v$listRegister
+                        """
+                    )
+
+                    addInstructions(
+                        0,
+                        "invoke-static { p0 }, $EXTENSION_CLASS->setTabFactory(Ljava/lang/Object;)V"
+                    )
+                }
+            }
+        }
+
+        // endregion
+
+        // region Profile button in the top bar
+
+        if (is_2026_46_0_or_greater) {
+            mutableClassDefBy(tabModelType).addPatchInterface(
+                EXTENSION_NAVIGATION_TAB_INTERFACE,
+                "patch_getIcon",
+                BottomNavTabUiModelToStringFingerprint.instructionMatches.last().fieldReference
+            )
+
+            val clickConstructor = BottomNavTabClickFingerprint.method
+            val clickType = clickConstructor.definingClass
+
+            BottomNavScreenListBuilderFingerprint.classDef.apply {
+                // Opens a tab as if its navigation bar button was tapped.
+                ImmutableMethod(
+                    type,
+                    "patch_openTab",
+                    listOf(
+                        ImmutableMethodParameter("Ljava/lang/Object;", null, null),
+                        ImmutableMethodParameter("Ljava/lang/Object;", null, null)
+                    ),
+                    "V",
+                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(4)
+                ).toMutable().apply {
+                    addInstructions(
+                        0,
+                        """
+                            new-instance v0, $clickType
+                            check-cast p1, ${clickConstructor.parameterTypes[1]}
+                            check-cast p2, ${clickConstructor.parameterTypes[2]}
+                            invoke-direct { v0, p0, p1, p2 }, $clickConstructor
+                            invoke-virtual { v0 }, $clickType->invoke()Ljava/lang/Object;
+                            return-void
+                        """
+                    )
+                }.also(methods::add)
+
+                interfaces.add(EXTENSION_NAVIGATION_SCREEN_INTERFACE)
+            }
+
+            ProfileTabAvatarIconFingerprint.let {
+                val sessionModeField = it.instructionMatches[1].fieldReference
+                val signedInMethod = it.instructionMatches[2].methodReference
+                val iconCase = it.method.getInstruction<NarrowLiteralInstruction>(
+                    it.instructionMatches[3].index
+                ).narrowLiteral
+                val iconConstructor = it.instructionMatches[4].methodReference
+                val rememberKey = it.method.getInstruction<NarrowLiteralInstruction>(
+                    it.instructionMatches[5].index
+                ).narrowLiteral
+                val rememberMethod = it.instructionMatches[6].methodReference
+
+                mutableClassDefBy(sessionModeField.definingClass).apply {
+                    // Builds the avatar icon the You tab shows while signed in, in its unselected state.
+                    ImmutableMethod(
+                        type,
+                        "patch_createAvatarIcon",
+                        listOf(ImmutableMethodParameter("Ljava/lang/Object;", null, null)),
+                        "Ljava/lang/Object;",
+                        AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                        null,
+                        null,
+                        MutableMethodImplementation(5)
+                    ).toMutable().apply {
+                        addInstructionsWithLabels(
+                            0,
+                            """
+                                iget-object v0, p0, $sessionModeField
+                                invoke-static { v0 }, $signedInMethod
+                                move-result v0
+                                if-eqz v0, :signed_out
+                                new-instance v0, ${iconConstructor.definingClass}
+                                const/4 v1, 0x0
+                                const v2, $iconCase
+                                invoke-direct { v0, p0, v1, v2 }, $iconConstructor
+                                const v1, $rememberKey
+                                check-cast p1, ${rememberMethod.parameterTypes[2]}
+                                invoke-static { v1, v0, p1 }, $rememberMethod
+                                move-result-object v0
+                                return-object v0
+                                :signed_out
+                                const/4 v0, 0x0
+                                return-object v0
+                            """
+                        )
+                    }.also(methods::add)
+
+                    interfaces.add(EXTENSION_AVATAR_ICON_FACTORY_INTERFACE)
+
+                    methods.filter { method -> method.name == "<init>" }.forEach { constructor ->
+                        constructor.addInstructions(
+                            constructor.indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+                            "invoke-static { p0 }, $EXTENSION_PROFILE_BUTTON_CLASS->setAvatarIconFactory(Ljava/lang/Object;)V"
+                        )
+                    }
+                }
+            }
+
+            HomeTopBarAccountSlotFingerprint.let {
+                val loggedOutMatch = it.instructionMatches[1]
+                val plainStyleField = it.instructionMatches[2].fieldReference
+                val buttonMatch = it.instructionMatches.last()
+                val buttonMethod = buttonMatch.methodReference
+                val buttonParameters = buttonMethod.parameterTypes
+
+                // Draws an icon-only Brand style XSmall button, like the app's own top bar buttons.
+                // 0xc30, 0x6 and 0x19f4 are the Compose changed and default flags for the arguments passed here.
+                val drawProfileButtonMethod = ImmutableMethod(
+                    it.classDef.type,
+                    "patch_drawProfileButton",
+                    listOf(
+                        ImmutableMethodParameter("Ljava/lang/Object;", null, null),
+                        ImmutableMethodParameter("Ljava/lang/Object;", null, null)
+                    ),
+                    "V",
+                    AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(20)
+                ).toMutable().apply {
+                    addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static { }, $EXTENSION_PROFILE_BUTTON_CLASS->isEnabled()Z
+                            move-result v0
+                            if-eqz v0, :disabled
+                            invoke-static { }, $EXTENSION_PROFILE_BUTTON_CLASS->getClick()Lkotlin/jvm/functions/Function0;
+                            move-result-object v1
+                            move-object/from16 v2, p0
+                            check-cast v2, ${buttonParameters[1]}
+                            const/4 v3, 0x0
+                            invoke-static/range { p1 .. p1 }, $EXTENSION_PROFILE_BUTTON_CLASS->getIcon(Ljava/lang/Object;)Ljava/lang/Object;
+                            move-result-object v4
+                            check-cast v4, ${buttonParameters[3]}
+                            const/4 v5, 0x0
+                            const/4 v6, 0x0
+                            const/4 v7, 0x0
+                            const/4 v8, 0x0
+                            const/4 v9, 0x0
+                            sget-object v10, $plainStyleField
+                            invoke-static { v10 }, $EXTENSION_PROFILE_BUTTON_CLASS->getBrandStyle(Ljava/lang/Object;)Ljava/lang/Object;
+                            move-result-object v10
+                            check-cast v10, ${buttonParameters[9]}
+                            sget-object v11, Lcom/reddit/ui/compose/ds/ButtonSize;->XSmall:Lcom/reddit/ui/compose/ds/ButtonSize;
+                            const/4 v12, 0x0
+                            const/4 v13, 0x0
+                            move-object/from16 v14, p1
+                            check-cast v14, ${buttonParameters[13]}
+                            const/16 v15, 0xc30
+                            const/16 v16, 0x6
+                            const/16 v17, 0x19f4
+                            invoke-static/range { v1 .. v17 }, $buttonMethod
+                            :disabled
+                            return-void
+                        """
+                    )
+                }.also(it.classDef.methods::add)
+
+                it.method.apply {
+                    val insertIndex = loggedOutMatch.index + 2
+                    val buttonStartRegister = getInstruction<RegisterRangeInstruction>(buttonMatch.index).startRegister
+                    val modifierRegister = buttonStartRegister + 1
+                    val composerRegister = buttonStartRegister + 13
+                    val loggedOutRegister = getInstruction<OneRegisterInstruction>(loggedOutMatch.index + 1).registerA
+
+                    val registerProvider = getFreeRegisterProvider(
+                        insertIndex,
+                        2,
+                        modifierRegister,
+                        composerRegister,
+                        loggedOutRegister
+                    )
+                    val freeModifierRegister = registerProvider.getFreeRegister4Bit()
+                    val freeComposerRegister = registerProvider.getFreeRegister4Bit()
+
+                    addInstructions(
+                        insertIndex,
+                        """
+                            move-object/from16 v$freeModifierRegister, v$modifierRegister
+                            move-object/from16 v$freeComposerRegister, v$composerRegister
+                            invoke-static { v$freeModifierRegister, v$freeComposerRegister }, $drawProfileButtonMethod
+                        """
+                    )
+                }
+            }
+
+            setExtensionIsPatchIncluded(EXTENSION_PROFILE_BUTTON_CLASS)
         }
 
         // endregion

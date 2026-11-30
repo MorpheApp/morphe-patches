@@ -586,21 +586,21 @@ Ograniczenia:
   <string name="morphe_cast_screen_summary">Utrzymuj połączenie sesji przesyłania i przesyłaj bez reklam</string>
   <string name="morphe_restore_old_cast_behavior_title">Przywróć stare zachowanie przesyłania</string>
   <string name="morphe_restore_old_cast_behavior_summary">Sesja przesyłania pozostaje połączona po wybraniu innego filmu lub zamknięciu odtwarzacza, dzięki czemu filmy nadal odtwarzają się na telewizorze</string>
-  <string name="morphe_cast_ad_free_cast_menu_title">Wyświetlaj urządzenia do przesyłania bez reklam w menu przesyłania</string>
-  <string name="morphe_cast_ad_free_cast_menu_summary">Wymienia urządzenia do przesyłania w tej sieci po raz drugi w menu przesyłania jako „(bez reklam)”. Wybranie jednego z nich odtwarza wideo bez reklam za pośrednictwem tego telefonu</string>
-  <string name="morphe_cast_ad_free_codecs_title">Kodeki wideo</string>
-  <string name="morphe_cast_ad_free_codecs_summary">Nowsze kodeki zapewniają lepszą jakość i wyższe rozdzielczości, ale starsze urządzenia do przesyłania mogą ich nie obsługiwać</string>
+  <string name="morphe_cast_ad_free_cast_menu_title">Pokaż urządzenia do przesyłania bez reklam w menu przesyłania</string>
+  <string name="morphe_cast_ad_free_cast_menu_summary">Wymienia urządzenia do przesyłania w tej sieci po raz drugi w menu przesyłania z dopiskiem \"(bez reklam)\". Wybranie jednego z nich odtwarza film bez reklam za pośrednictwem tego telefonu</string>
+  <string name="morphe_cast_ad_free_codecs_title">Kodeki filmów</string>
+  <string name="morphe_cast_ad_free_codecs_summary">Nowsze kodeki zapewniają lepszą jakość i wyższe rozdzielczości, ale starsze urządzenia do przesyłania mogą ich nie odtwarzać</string>
   <string name="morphe_cast_ad_free_codecs_entry_h264">H.264 (wszystkie urządzenia, do 1080p)</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 i VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 i AV1</string>
-  <string name="morphe_cast_ad_free_quality_title">Jakość wideo</string>
-  <string name="morphe_cast_ad_free_quality_summary">Do urządzenia Cast przesyłana jest najwyższa jakość. Przy wolnym połączeniu sieciowym odtwarzane są niższe jakości</string>
-  <string name="morphe_cast_ad_free_preparing">Przygotowywanie wideo dla %s</string>
+  <string name="morphe_cast_ad_free_quality_title">Jakość filmu</string>
+  <string name="morphe_cast_ad_free_quality_summary">Najwyższa jakość wysyłana do urządzenia do przesyłania. Przy wolnym połączeniu odtwarzane są niższe jakości</string>
+  <string name="morphe_cast_ad_free_preparing">Przygotowywanie filmu dla %s</string>
   <string name="morphe_cast_ad_free_casting">Przesyłanie do %s</string>
   <string name="morphe_cast_ad_free_play">Odtwórz</string>
-  <string name="morphe_cast_ad_free_pause">Pauza</string>
+  <string name="morphe_cast_ad_free_pause">Wstrzymaj</string>
   <string name="morphe_cast_ad_free_stop">Zatrzymaj przesyłanie</string>
-  <string name="morphe_cast_ad_free_no_streams">Tego wideo nie można przesyłać bez reklam. Transmisje na żywo nie są obsługiwane</string>
+  <string name="morphe_cast_ad_free_no_streams">Tego filmu nie można przesyłać bez reklam. Transmisje na żywo nie są obsługiwane</string>
   <string name="morphe_cast_ad_free_failed">Nie udało się przesłać do %s</string>
   <string name="morphe_cast_ad_free_notification_channel">Przesyłanie bez reklam</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
@@ -1230,6 +1230,7 @@ Aby przejść do ustawień, włącz przycisk w menu: Ogólne → Pasek narzędzi
   <string name="morphe_shorts_player_screen_title">Odtwarzacz Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Zdecyduj, które elementy będą wyświetlane w odtwarzaczu Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Wyłącz polubienie podwójnym dotknięciem</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Wyłącz poziome przesuwanie</string>
   <string name="morphe_hide_shorts_ai_button_title">Ukryj przycisk AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ukryj etykietę \"Z dubbingiem automatycznym\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ukryj przycisk Efekt</string>
@@ -1435,6 +1436,15 @@ Układ samochodowy
   <string name="morphe_shorts_autoplay_flyout_toast_off">Wyłączono autoodtwarzanie Shorts</string>
   <string name="morphe_skip_live_shorts_title">Pomiń transmisje na żywo w Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Pomija transmisje na żywo pojawiające się w zakładce Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Pokaż przycisk \"Wyczyść ekran\"</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Wyświetla pod przyciskiem menu odtwarzacza Shorts przycisk ukrywający wszystkie elementy nad filmem Short, tak samo jak opcja \"Wyczyść ekran\" w menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Wyczyść</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ukryj etykiety przycisków akcji</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etykiety przycisków akcji w Shorts są ukryte, wyświetlane są liczniki polubień i komentarzy</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etykiety przycisków akcji w Shorts są wyświetlane</string>
+  <string name="morphe_shorts_download_action_button_title">Pokaż przycisk Pobierz</string>
+  <string name="morphe_shorts_download_action_button_summary">Wyświetla przycisk pobierania pod przyciskiem menu odtwarzacza Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Odtwarzanie w kanałach</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Zawsze włączone</string>
@@ -2041,7 +2051,7 @@ Odtwarzanie filmu z użyciem AV1 może powodować zacinanie się lub gubienie kl
   <string name="morphe_ghost_play_enabled_title">Włącz tryb ducha</string>
   <string name="morphe_ghost_play_enabled_summary">Pozwala oglądać wybrane filmy, Shorts, wyniki wyszukiwania, kanały lub całe sesje bez wpływu na historię oglądania i rekomendacje</string>
   <string name="morphe_ghost_play_mode_active_title">Tryb ducha aktywny</string>
-  <string name="morphe_ghost_play_mode_active_summary">Po włączeniu każdy film otwierany normalnie z list, powiązanych filmów lub wyszukiwania odtwarza się w trybie ducha bez używania menu z trzema kropkami, a wyszukiwania nie są zapisywane w historii wyszukiwania</string>
+  <string name="morphe_ghost_play_mode_active_summary">Gdy włączone, każdy film otwarty normalnie z kanałów, powiązanych filmów lub wyszukiwania odtwarza się w trybie ducha bez używania menu z trzema kropkami, a wyszukiwania nie są zapisywane w historii wyszukiwania</string>
   <string name="morphe_ghost_play_persist_mode_title">Zapamiętaj tryb ducha po ponownym uruchomieniu</string>
   <string name="morphe_ghost_play_persist_mode_summary">Utrzymuje włączony tryb ducha nawet po zamknięciu i ponownym otwarciu YouTube</string>
   <string name="morphe_ghost_play_toolbar_button_title">Pokaż przełącznik trybu ducha na górnym pasku</string>
@@ -2056,6 +2066,16 @@ Odtwarzanie filmu z użyciem AV1 może powodować zacinanie się lub gubienie kl
   <string name="morphe_ghost_play_auto_shorts_summary">Automatycznie odtwarza Shorts w trybie ducha, aby nie wpływały na stronę główną</string>
   <string name="morphe_ghost_play_auto_search_title">Automatyczny tryb ducha dla filmów z wyszukiwania</string>
   <string name="morphe_ghost_play_auto_search_summary">Automatycznie odtwarza filmy otwierane z wyników wyszukiwania w trybie ducha</string>
+  <string name="morphe_ghost_play_external_links_title">Filmy otwierane z innych aplikacji</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Otwórz normalnie</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Pytaj za każdym razem</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Zawsze otwieraj w trybie ducha</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Otwórz w trybie ducha</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Nie wpływa na historię oglądania ani rekomendacje</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Zapisywane w historii oglądania jak zwykle</string>
+  <string name="morphe_ghost_play_external_links_remember">Zapamiętaj mój wybór</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Zapisano. Możesz to zmienić w ustawieniach trybu Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Nie udało się wczytać szczegółów filmu</string>
   <string name="morphe_ghost_play_manage_channels_title">Automatyczny tryb ducha dla kanałów</string>
   <string name="morphe_ghost_play_manage_channels_summary">Wyszukuj, dodawaj, przeglądaj i zarządzaj kanałami, które zawsze odtwarzają się w trybie ducha</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">Skonfigurowane kanały: %d - dotknij, aby wyszukać, przejrzeć lub usunąć</string>

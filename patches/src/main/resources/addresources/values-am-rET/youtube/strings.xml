@@ -1230,6 +1230,7 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_shorts_player_screen_title">የShorts ማጫወቻ</string>
   <string name="morphe_shorts_player_screen_summary">በShorts ፕሌየር ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ለመውደድ የሁለት ጊዜ ንክኪን አጥፋ</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">አግድም ስዊፒንግን አጥፋ</string>
   <string name="morphe_hide_shorts_ai_button_title">የAI ቁልፍን ደብቅ</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'በራስ-ሰር የተተረጎመ\' የሚለውን ምልክት ደብቅ</string>
   <string name="morphe_hide_shorts_effect_button_title">የተፅዕኖ ቁልፍን ደብቅ</string>
@@ -1436,6 +1437,15 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">የ Shorts አውቶፕሌይ ጠፍቷል</string>
   <string name="morphe_skip_live_shorts_title">ቀጥታ Shortsን ዝለል</string>
   <string name="morphe_skip_live_shorts_summary">በ Shorts ፊድ ውስጥ የሚታዩ የቀጥታ ስርጭቶችን ይዘላል</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">ስክሪን የማጽያ ቁልፍን አሳይ</string>
+  <string name="morphe_shorts_clear_screen_button_summary">በ Shorts ተጫዋች የሜኑ ቁልፍ ስር በ Shorts ላይ ያሉትን ነገሮች ሁሉ የሚደብቅ ቁልፍን ያሳያል፤ ይህም በሜኑ ውስጥ እንዳለው ስክሪን ማጽያ ነው</string>
+  <string name="morphe_shorts_clear_screen_button_label">አጽዳ</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">የድርጊት ቁልፍ ሌብሎችን ደብቅ</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">የ Shorts የድርጊት ቁልፍ ሌብሎች ተደብቀዋል፣ የላይክ እና የኮሜንት ብዛት ይታያል</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">የ Shorts የድርጊት ቁልፍ ሌብሎች ይታያሉ</string>
+  <string name="morphe_shorts_download_action_button_title">የማውረጃ ቁልፍን አሳይ</string>
+  <string name="morphe_shorts_download_action_button_summary">ከShorts ተጫዋች የሜኑ ቁልፍ በታች የማውረጃ ቁልፍን ያሳያል</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">በፊዶች ውስጥ መልሶ ማጫወት</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ሁልጊዜ በርቷል</string>
@@ -2057,6 +2067,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">የቤት ገጽ feedዎን እንዳያዩ Shortsን በራስ-ሰር በGhost mode ይመለከታል</string>
   <string name="morphe_ghost_play_auto_search_title">ከፍለጋ የሚገኙ ቪዲዮዎችን በራስ-ሰር በGhost ሞድ አጫውት</string>
   <string name="morphe_ghost_play_auto_search_summary">ከፍለጋ ውጤቶች የተከፈቱ ቪዲዮዎችን በራስ-ሰር በGhost ሞድ ይመለከታል</string>
+  <string name="morphe_ghost_play_external_links_title">ከሌሎች መተግበሪያዎች የተከፈቱ ቪዲዮዎች</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">በተለመደው ሁኔታ ክፈት</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">ሁልጊዜ ይጠይቅ</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">ሁልጊዜ በGhost mode ክፈት</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">በGhost mode ክፈት</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">የተመለከቱትን ታሪክ ወይም ምክሮችን አይነካም</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">እንደተለመደው በናዳዎች ታሪክ ውስጥ ተቀምጧል</string>
+  <string name="morphe_ghost_play_external_links_remember">ምርጫዬን አስታውሰው</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">ተቀምጧል። ይህንን በGhost mode ቅንብሮች ውስጥ መቀየር ይችላሉ</string>
+  <string name="morphe_ghost_play_external_links_no_details">የቪዲዮው ዝርዝሮች መጫን አልቻለም</string>
   <string name="morphe_ghost_play_manage_channels_title">በራስ-ሰር ወደ Ghost የሚቀየሩ ቻናሎች</string>
   <string name="morphe_ghost_play_manage_channels_summary">ሁልጊዜ በGhost ሞድ የሚጫወቱ ቻናሎችን ይፈልጉ፣ ይጨምሩ፣ ይመርምሩ እና ያስተዳድሩ</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d ቻናሎች ተ yapıထားያል — ለመፈለግ፣ ለመመርመር ወይም ለማስወገድ ይጫኑ</string>

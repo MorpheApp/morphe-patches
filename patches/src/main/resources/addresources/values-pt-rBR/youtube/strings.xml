@@ -1230,6 +1230,7 @@ Para acessar as Configurações, ative o botão Configurações via Geral → Ba
   <string name="morphe_shorts_player_screen_title">Player dos Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Escolha quais componentes aparecem no player dos Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desativar o toque duplo para marcar como \'Gostei\'</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Desativar deslize horizontal</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botão IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ocultar rótulo \'Dublagem automática\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ocultar botão de Efeito</string>
@@ -1435,6 +1436,15 @@ Layout automotivo
   <string name="morphe_shorts_autoplay_flyout_toast_off">Reprodução automática de Shorts desativada</string>
   <string name="morphe_skip_live_shorts_title">Pular Shorts ao vivo</string>
   <string name="morphe_skip_live_shorts_summary">Ignora streams ao vivo que aparecem no feed de Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Mostrar botão de limpar tela</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Exibe um botão abaixo do botão de menu do player do Shorts que oculta tudo sobre o Short, da mesma forma que o Limpar tela no menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Limpar</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ocultar rótulos dos botões de ação</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Os rótulos dos botões de ação do Shorts ficam ocultos, e as contagens de curtidas e comentários são exibidas</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Os rótulos dos botões de ação do Shorts são exibidos</string>
+  <string name="morphe_shorts_download_action_button_title">Mostrar botão de download</string>
+  <string name="morphe_shorts_download_action_button_summary">Exibe um botão de download abaixo do botão de menu do player do Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Reprodução nos feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sempre ligado</string>
@@ -2056,6 +2066,16 @@ A gravação automática é opcional. Ela é interrompida no modo anônimo ou qu
   <string name="morphe_ghost_play_auto_shorts_summary">Assiste Shorts automaticamente no modo Ghost para que eles não afetem seu feed de início</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost de vídeos da Pesquisa</string>
   <string name="morphe_ghost_play_auto_search_summary">Assiste automaticamente vídeos abertos a partir de resultados de pesquisa no modo Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Vídeos abertos de outros aplicativos</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Abrir normalmente</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Perguntar sempre</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Sempre abrir no modo Invisível</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Abrir no modo Invisível</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Não afeta o histórico de exibição ou recomendações</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Salvo no seu histórico de exibição como de costume</string>
+  <string name="morphe_ghost_play_external_links_remember">Lembrar minha escolha</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Salvo. Você pode alterar isso nas configurações do modo Invisível</string>
+  <string name="morphe_ghost_play_external_links_no_details">Não foi possível carregar os detalhes do vídeo</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost de canais</string>
   <string name="morphe_ghost_play_manage_channels_summary">Pesquise, adicione, inspecione e gerencie canais que sempre são reproduzidos no modo Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d canais configurados — toque para pesquisar, inspecionar ou remover</string>

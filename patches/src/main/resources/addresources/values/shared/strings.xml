@@ -261,6 +261,12 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_crash_log_saved_documents">Crash log saved to user documents: %s</string>
     <string name="morphe_crash_log_saved">Crash log saved: %s</string>
 
+    <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+    <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+    <string name="morphe_video_quality_default_entry_1">Auto</string>
+    <string name="morphe_video_quality_default_wifi_title">Default video quality on Wi-Fi network</string>
+    <string name="morphe_video_quality_default_mobile_title">Default video quality on mobile network</string>
+
     <!-- Shared strings -->
     <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
     <string name="morphe_about_screen_title">About</string>

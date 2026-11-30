@@ -1230,6 +1230,7 @@ Pentru a accesa Setările, activați butonul Setări prin General → Bara de in
   <string name="morphe_shorts_player_screen_title">Player Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Alege care componente apar în playerul Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dezactivează dubla atingere pentru a aprecia</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Dezactivează glisarea orizontală</string>
   <string name="morphe_hide_shorts_ai_button_title">Ascunde butonul AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ascunde eticheta \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ascunde butonul Efect</string>
@@ -1436,6 +1437,15 @@ Aspect pentru automotive
   <string name="morphe_shorts_autoplay_flyout_toast_off">Redarea automată a Shorts a fost dezactivată</string>
   <string name="morphe_skip_live_shorts_title">Sari peste Shorts live</string>
   <string name="morphe_skip_live_shorts_summary">Ocolește fluxurile live care apar în feed-ul Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Afișează butonul Șterge ecranul</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Afișează un buton sub butonul de meniu al player-ului Shorts care ascunde tot ce se află peste Short, la fel ca opțiunea Șterge ecranul din meniu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Golește</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ascunde etichetele butoanelor de acțiune</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etichetele butoanelor de acțiune ale Shorts sunt ascunse, numărul de like-uri și comentarii este afișat</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etichetele butoanelor de acțiune ale Shorts sunt afișate</string>
+  <string name="morphe_shorts_download_action_button_title">Afișează butonul de descărcare</string>
+  <string name="morphe_shorts_download_action_button_summary">Afișează un buton de descărcare sub butonul de meniu al playerului Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Redare în fluxuri</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Mereu activat</string>
@@ -2057,6 +2067,16 @@ Această bibliotecă este stocată pe acest dispozitiv și partajată între con
   <string name="morphe_ghost_play_auto_shorts_summary">Urmărește automat Shorts în modul Ghost pentru ca acestea să nu îți afecteze feed-ul de start</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost automat pentru videoclipurile din Căutări</string>
   <string name="morphe_ghost_play_auto_search_summary">Urmărește automat în modul Ghost videoclipurile deschise din rezultatele căutării</string>
+  <string name="morphe_ghost_play_external_links_title">Videoclipuri deschise din alte aplicații</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Deschide normal</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Întreabă de fiecare dată</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Deschide întotdeauna în modul Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Deschide în modul Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Nu afectează istoricul de vizionare sau recomandările</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Salvat în istoricul de vizionare ca de obicei</string>
+  <string name="morphe_ghost_play_external_links_remember">Ține-mi minte alegerea</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Salvat. Poți schimba acest lucru în setările modului Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Nu s-au putut încărca detaliile videoclipului</string>
   <string name="morphe_ghost_play_manage_channels_title">Ghost automat pentru canale</string>
   <string name="morphe_ghost_play_manage_channels_summary">Caută, adaugă, inspectează și gestionează canalele care se redau întotdeauna în modul Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d canale configurate — apasă pentru a căuta, inspecta sau elimina</string>

@@ -32,6 +32,7 @@ import android.preference.PreferenceScreen;
 import android.preference.TwoStatePreference;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -56,6 +57,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.patches.CustomFontPatch;
 import app.morphe.extension.reddit.patches.ImmersiveModePatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -290,8 +292,11 @@ public final class RedditSettingsStyle {
         // Sync ThemeUtils so full screen pages (About) use the app background color,
         // and Morphe's CustomDialog (App Icon picker, Restart, Import/Export, etc.)
         // uses Reddit's elevated dialog surface color and custom text/button styling.
-        ThemeUtils.setThemeLightColor(currentPalette.isDark ? Palette.LIGHT.background : currentPalette.background);
-        ThemeUtils.setThemeDarkColor(currentPalette.background);
+        final int background = getBackgroundColor();
+        ThemeUtils.setThemeLightColor(currentPalette.isDark
+                ? ThemePatch.getThemeBackgroundColor(Palette.LIGHT.background, false)
+                : background);
+        ThemeUtils.setThemeDarkColor(background);
         ThemeUtils.setDialogThemeColors(
                 currentPalette.dialogSurface,
                 currentPalette.dialogTitle,
@@ -520,7 +525,7 @@ public final class RedditSettingsStyle {
      */
     public static int getBackgroundColor() {
         if (!themeColorsLoaded) return ThemeUtils.getAppBackgroundColor();
-        return currentPalette.background;
+        return ThemePatch.getThemeBackgroundColor(currentPalette.background, currentPalette.isDark);
     }
 
     /**
@@ -819,6 +824,12 @@ public final class RedditSettingsStyle {
         Drawable caret = ResourceUtils.getDrawable("icon_caret_right");
         if (caret == null) return;
         styledViews.add(widgetFrame);
+
+        if (widgetFrame instanceof LinearLayout widgetRow) {
+            // Keep the caret beside an existing widget, such as a color swatch.
+            widgetRow.setOrientation(LinearLayout.HORIZONTAL);
+            widgetRow.setGravity(Gravity.CENTER_VERTICAL);
+        }
 
         caret = caret.mutate();
         caret.setTint(secondaryColor());

@@ -788,17 +788,9 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide floating microphone
 
-        val showFloatingMicrophoneButtonFingerprints = mutableListOf(
-            if (is_21_11_or_greater) ShowFloatingMicrophoneButtonFingerprint
-            else ShowFloatingMicrophoneButtonLegacyFingerprint
-        )
-        if (is_21_25_or_greater) {
-            showFloatingMicrophoneButtonFingerprints += ShowFloatingMicrophoneButtonStubFingerprint
-        }
-
-        showFloatingMicrophoneButtonFingerprints.forEach {
-            it.method.apply {
-                val index = it.instructionMatches.last().index
+        fun Match.hideFloatingMicrophoneButton() {
+            method.apply {
+                val index = instructionMatches.last().index
                 val register = getInstruction<TwoRegisterInstruction>(index).registerA
 
                 addInstructions(
@@ -809,6 +801,22 @@ val hideLayoutComponentsPatch = patch(
                     """
                 )
             }
+        }
+
+        if (is_21_11_or_greater) {
+            // Hook every controller class, because a server flag chooses which one is used.
+            ShowFloatingMicrophoneButtonParentFingerprint.matchAll().forEach { parent ->
+                val classDef = parent.classDef
+                // matchAll, because match(classDef) keeps the first match and returns it for every class.
+                ShowFloatingMicrophoneButtonFingerprint.matchAll(classDef, 1..1)
+                    .forEach { it.hideFloatingMicrophoneButton() }
+                if (is_21_25_or_greater) {
+                    ShowFloatingMicrophoneButtonStubFingerprint.matchAll(classDef, 1..1)
+                        .forEach { it.hideFloatingMicrophoneButton() }
+                }
+            }
+        } else {
+            ShowFloatingMicrophoneButtonLegacyFingerprint.match().hideFloatingMicrophoneButton()
         }
 
         // endregion

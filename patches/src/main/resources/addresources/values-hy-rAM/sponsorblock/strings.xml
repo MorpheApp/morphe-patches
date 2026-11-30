@@ -147,6 +147,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_no_segments">Չկան հատվածներ քվեարկելու համար</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s-ից %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">Միավորներ՝ %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">Արգելափակված</string>
   <string name="morphe_sb_new_segment_choose_category">Ընտրեք հատվածի կատեգորիան</string>
   <string name="morphe_sb_new_segment_disabled_category">Կատեգորիան անջատված է կարգավորումներում: Ուղարկելու համար միացրեք կատեգորիան</string>
   <string name="morphe_sb_new_segment_title">SponsorBlock-ի նոր հատված</string>

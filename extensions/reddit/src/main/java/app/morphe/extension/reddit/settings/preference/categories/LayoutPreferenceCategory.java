@@ -23,6 +23,7 @@ import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch;
 import app.morphe.extension.reddit.patches.CommentEmojiReplyPatch;
 import app.morphe.extension.reddit.patches.CopyTextPatch;
 import app.morphe.extension.reddit.patches.CustomFontPatch;
+import app.morphe.extension.reddit.patches.DefaultVideoQualityPatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisablePostDetailSwipePatch;
@@ -65,6 +66,7 @@ import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
+import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -73,7 +75,11 @@ import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreferenc
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
+import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
@@ -91,6 +97,7 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 DisableScreenshotPopupPatch.isPatchIncluded() ||
                 CopyTextPatch.isPatchIncluded() ||
                 CustomFontPatch.isPatchIncluded() ||
+                ThemePatch.isPatchIncluded() ||
                 ForceSystemFontPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
@@ -132,7 +139,8 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
                 PostSidePanelPatch.isPatchIncluded() ||
-                VideoPlaybackSpeedPatch.isPatchIncluded();
+                VideoPlaybackSpeedPatch.isPatchIncluded() ||
+                DefaultVideoQualityPatch.isPatchIncluded();
     }
 
     @Override
@@ -513,9 +521,45 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.VIDEO_PLAYBACK_SPEED_CONTROLS
             ));
         }
+
+        if (DefaultVideoQualityPatch.isPatchIncluded()) {
+            group.addPreference(createVideoQualityPreference(
+                    context,
+                    Settings.VIDEO_QUALITY_DEFAULT_WIFI
+            ));
+            group.addPreference(createVideoQualityPreference(
+                    context,
+                    Settings.VIDEO_QUALITY_DEFAULT_MOBILE
+            ));
+        }
+    }
+
+    /**
+     * Both default video quality settings use the same quality entries.
+     */
+    private static CustomDialogListPreference createVideoQualityPreference(Context context, IntegerSetting setting) {
+        CustomDialogListPreference preference = new CustomDialogListPreference(context);
+        preference.setKey(setting.key);
+        preference.setTitle(str(setting.key + "_title"));
+        preference.setEntries(ResourceUtils.getStringArray("morphe_video_quality_default_entries"));
+        preference.setEntryValues(ResourceUtils.getStringArray("morphe_video_quality_default_entry_values"));
+        return preference;
     }
 
     private void addAppPreferences(Context context, PreferenceGroup group) {
+        if (ThemePatch.isPatchIncluded()) {
+            group.addPreference(new ThemePresetPreference(context, true));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.THEME_DARK_COLOR
+            ));
+            group.addPreference(new ThemePresetPreference(context, false));
+            addIndentedPreference(group, new ColorPickerPreference(
+                    context,
+                    Settings.THEME_LIGHT_COLOR
+            ));
+        }
+
         if (CopyTextPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,

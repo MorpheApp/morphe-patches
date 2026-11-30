@@ -1230,6 +1230,7 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de G
   <string name="morphe_shorts_player_screen_title">Reproductor de Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Tria quins components apareixen al reproductor de Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desactivar el toc doble per a M\'agrada</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Desactivar el desplaçament horitzontal</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botó d\'IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Amaga l\'etiqueta \"Doblat automàticament\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Amaga el botó d\'efectes</string>
@@ -1436,6 +1437,15 @@ Disseny d'automoció
   <string name="morphe_shorts_autoplay_flyout_toast_off">S\'ha desactivat la reproducció automàtica de Shorts</string>
   <string name="morphe_skip_live_shorts_title">Salta els Shorts en viu</string>
   <string name="morphe_skip_live_shorts_summary">Omet les transmissions en directe que apareixen al feed de Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Mostrar botó per netejar la pantalla</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Mostra un botó sota el botó del menú del reproductor de Shorts que oculta tot el que hi ha sobre el Short, igual que l\'opció Netejar la pantalla del menú</string>
+  <string name="morphe_shorts_clear_screen_button_label">Esborra</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ocultar les etiquetes dels botons d\'acció</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Les etiquetes dels botons d\'acció dels Shorts estan ocultes, es mostren els recomptes de m\'agrada i de comentaris</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Es mostren les etiquetes dels botons d\'acció dels Shorts</string>
+  <string name="morphe_shorts_download_action_button_title">Mostrar el botó de descàrrega</string>
+  <string name="morphe_shorts_download_action_button_summary">Mostra un botó de descàrrega sota el botó del menú del reproductor de Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Reproducció als feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sempre activat</string>
@@ -2057,6 +2067,16 @@ El registre automàtic és opcional. S'atura en mode incògnit o quan canvia el 
   <string name="morphe_ghost_play_auto_shorts_summary">Mira automàticament els Shorts en mode Ghost perquè no afectin el teu feed d\'inici</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost de vídeos de la cerca</string>
   <string name="morphe_ghost_play_auto_search_summary">Mira automàticament els vídeos oberts des dels resultats de la cerca en mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Vídeos oberts des d\'altres aplicacions</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Obrir normalment</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Pregunta cada vegada</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Obre sempre en mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Obre en mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">No afecta l\'historial de reproducció ni les recomanacions</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Desat a l\'historial de reproducció com de costum</string>
+  <string name="morphe_ghost_play_external_links_remember">Recorda la meva elecció</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Desat. Podeu canviar això a la configuració del mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">No s\'han pogut carregar els detalls del vídeo</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost de canals</string>
   <string name="morphe_ghost_play_manage_channels_summary">Cerca, afegeix, inspecciona i gestiona canals que sempre es reproduئين en mode Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d canals configurats — toca per cercar, inspeccionar o eliminar</string>

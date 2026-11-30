@@ -24,7 +24,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val highContrastNavigationButtonsPatch = patch(
     name = "High-contrast navigation buttons",
-    description = "Adds an option to show the unselected buttons of the navigation bar in black or white instead of grey."
+    description = "Adds an option to show the unselected buttons of the navigation bar and the top tabs in black or white instead of grey."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -34,13 +34,16 @@ val highContrastNavigationButtonsPatch = patch(
         /**
          * Replaces the color moved by the move-result-wide instruction at [moveResultIndex].
          */
-        fun MutableMethod.hookUnselectedColor(moveResultIndex: Int) {
+        fun MutableMethod.hookUnselectedColor(
+            moveResultIndex: Int,
+            extensionMethod: String = "getUnselectedButtonColor"
+        ) {
             val register = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
 
             addInstructions(
                 moveResultIndex + 1,
                 """
-                    invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->getUnselectedButtonColor(J)J
+                    invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->$extensionMethod(J)J
                     move-result-wide v$register
                 """
             )
@@ -65,6 +68,10 @@ val highContrastNavigationButtonsPatch = patch(
                     }
                 }
             }
+        }
+
+        TopTabContentColorFingerprint.let {
+            it.method.hookUnselectedColor(it.instructionMatches[5].index, "getUnselectedTabColor")
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

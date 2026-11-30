@@ -1230,6 +1230,7 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_shorts_player_screen_title">Trình phát Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Chọn những thành phần sẽ hiển thị trên trình phát Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Tắt chạm hai lần để thích</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Tắt vuốt ngang</string>
   <string name="morphe_hide_shorts_ai_button_title">Ẩn nút AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ẩn nhãn \"Bản lồng tiếng\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ẩn nút Hiệu ứng</string>
@@ -1436,6 +1437,15 @@ Giao diện ô tô
   <string name="morphe_shorts_autoplay_flyout_toast_off">Đã tắt Tự động phát Shorts</string>
   <string name="morphe_skip_live_shorts_title">Bỏ qua Shorts trực tiếp</string>
   <string name="morphe_skip_live_shorts_summary">Bỏ qua các luồng phát trực tiếp xuất hiện trong nguồn cấp dữ liệu Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Hiện nút xóa màn hình</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Hiển thị một nút bên dưới nút menu của trình phát Shorts để ẩn mọi thứ trên Shorts, tương tự như Xóa màn hình trong menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Xóa</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ẩn nhãn nút hành động</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Nhãn của các nút hành động Shorts bị ẩn, số lượt thích và bình luận được hiển thị</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Nhãn của các nút hành động Shorts được hiển thị</string>
+  <string name="morphe_shorts_download_action_button_title">Hiện nút tải xuống</string>
+  <string name="morphe_shorts_download_action_button_summary">Hiển thị nút tải xuống bên dưới nút menu của trình phát Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Phát trong trang video</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Luôn bật</string>
@@ -2057,6 +2067,16 @@ Tự động ghi là tùy chọn. Nó dừng lại khi ở chế độ ẩn danh
   <string name="morphe_ghost_play_auto_shorts_summary">Tự động xem Shorts ở chế độ Ghost để chúng không ảnh hưởng đến feed chính của bạn</string>
   <string name="morphe_ghost_play_auto_search_title">Tự động ghost video từ Tìm kiếm</string>
   <string name="morphe_ghost_play_auto_search_summary">Tự động xem các video mở từ kết quả tìm kiếm ở chế độ Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Video mở từ ứng dụng khác</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Mở bình thường</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Hỏi mỗi lần</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Luôn mở ở chế độ Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Mở ở chế độ Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Không ảnh hưởng đến lịch sử xem hoặc đề xuất</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Được lưu vào lịch sử xem như bình thường</string>
+  <string name="morphe_ghost_play_external_links_remember">Ghi nhớ lựa chọn của tôi</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Đã lưu. Bạn có thể thay đổi điều này trong cài đặt chế độ Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Không thể tải chi tiết video</string>
   <string name="morphe_ghost_play_manage_channels_title">Tự động ghost các kênh</string>
   <string name="morphe_ghost_play_manage_channels_summary">Tìm kiếm, thêm, kiểm tra và quản lý các kênh luôn phát ở chế độ Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kênh đã được cấu hình — nhấn để tìm kiếm, kiểm tra hoặc xóa</string>

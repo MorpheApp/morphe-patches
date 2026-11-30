@@ -1230,6 +1230,7 @@ Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Bendri → Įra
   <string name="morphe_shorts_player_screen_title">„Shorts“ grotuvas</string>
   <string name="morphe_shorts_player_screen_summary">Pasirinkite, kurie komponentai rodomi „Shorts“ grotuve</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Išjungti dvigubą bakstelėjimą, kad būtų pažymėta „Patinka“</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Išjungti horizontalaus braukimo</string>
   <string name="morphe_hide_shorts_ai_button_title">Slėpti AI mygtuką</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slėpti etiketę „Automatinis įgarsinimas“</string>
   <string name="morphe_hide_shorts_effect_button_title">Slėpti efekto mygtuką</string>
@@ -1436,6 +1437,15 @@ Automobilio išdėstymas
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatinis Shorts atkūrimas išjungtas</string>
   <string name="morphe_skip_live_shorts_title">Praleisti gyvus „Shorts“</string>
   <string name="morphe_skip_live_shorts_summary">Praleidžia gyvas transliacijas „Shorts“ sraute</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Rodyti ekrano išvalymo mygtuką</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Rodo mygtuką po Shorts grotuvo meniu mygtuko, kuris paslepia viską, kas yra virš Shorts vaizdinuo – taip pat kaip ir „Išvalyti ekraną“ meniu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Valyti</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Slėpti veiksmų mygtukų etiketes</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts veiksmų mygtukų etiketės yra paslėptos, rodomi patinkimų ir komentarų skaičiai</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts veiksmų mygtukų etiketės yra rodomos</string>
+  <string name="morphe_shorts_download_action_button_title">Rodyti atsisiuntimo mygtuką</string>
+  <string name="morphe_shorts_download_action_button_summary">Rodo atsisiuntimo mygtuką po Shorts spustuoklio meniu mygtuko</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Atkūrimas srautuose</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Visada</string>
@@ -2057,6 +2067,16 @@ Automatinis įrašymas neprivalomas. Jis sustabdomas slaptajame režime arba pak
   <string name="morphe_ghost_play_auto_shorts_summary">Automatiškai žiūri Shorts „Ghost“ režimu, kad jie nepovikų į jūsų pagrindinę naujienų srautą</string>
   <string name="morphe_ghost_play_auto_search_title">Automatinis „ghost“ režimas paieškos vaizdo įrašams</string>
   <string name="morphe_ghost_play_auto_search_summary">Automatiškai žiūri iš paieškos rezultatų atidarytus vaizdo įrašus „Ghost“ režimu</string>
+  <string name="morphe_ghost_play_external_links_title">Vaizdo įrašai, atidaryti iš kitų programėlių</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Atidaryti įprastai</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Klausyti kiekvieną kartą</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Visada atidaryti „Ghost“ režimu</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Atidaryti „Ghost“ režimu</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Neturi įtakos peržiūros istorijai ar rekomendacijoms</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Išsaugoma į peržiūros istoriją kaip įprastai</string>
+  <string name="morphe_ghost_play_external_links_remember">Prisiminti mano pasirinkimą</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Išsaugota. Galite tai pakeisti „Ghost“ režimo nustatymuose</string>
+  <string name="morphe_ghost_play_external_links_no_details">Nepavyko įkelti vaizdo įrašo informacijos</string>
   <string name="morphe_ghost_play_manage_channels_title">Automatinis kanalų „ghost“ režimas</string>
   <string name="morphe_ghost_play_manage_channels_summary">Ieškokite, pridėkite, peržiūrėkite ir tvarkykite kanalus, kurie visada veikia „Ghost“ režimu</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d channels configured — tap to search, inspect, or remove</string>

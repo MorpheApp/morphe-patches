@@ -108,6 +108,21 @@
         <item>ANONYMOUS_BROWSING</item>
         <item>INCOGNITO</item>
     </string-array>
+
+    <!-- misc.privacy.sanitizeSharingLinksPatch -->
+    <string-array name="morphe_share_link_domain_entries">
+        <item>@string/morphe_share_link_domain_entry_reddit</item>
+        <item>@string/morphe_share_link_domain_entry_vxreddit</item>
+        <item>@string/morphe_share_link_domain_entry_redditez</item>
+        <item>@string/morphe_share_link_domain_entry_custom</item>
+    </string-array>
+    <string-array name="morphe_share_link_domain_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>VXREDDIT</item>
+        <item>REDDITEZ</item>
+        <item>CUSTOM</item>
+    </string-array>
+
     <!-- layout.glassnav.glassNavigationBarPatch -->
     <string-array name="morphe_glass_navigation_bar_preset_entries">
         <item>@string/morphe_glass_navigation_bar_preset_entry_custom</item>
