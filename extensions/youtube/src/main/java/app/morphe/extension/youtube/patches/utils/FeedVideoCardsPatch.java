@@ -1535,8 +1535,9 @@ public final class FeedVideoCardsPatch {
                 // so they are given the root host as before.
                 List<ComponentHost> cards = new ArrayList<>();
                 List<String> cardIds = new ArrayList<>();
+                ComponentHost sideThumbnail = null;
                 if (!fullWidthCard && !hasHorizontalList(root)) {
-                    ComponentHost sideThumbnail = findSideThumbnail(root);
+                    sideThumbnail = findSideThumbnail(root);
                     if (sideThumbnail != null) {
                         cards.add(sideThumbnail);
                         cardIds.add(videoId);
@@ -1717,6 +1718,7 @@ public final class FeedVideoCardsPatch {
                             if (shortsCards.remove(previous)) {
                                 FeedViewCountPatch.onCardLaidOut(previous, null, null);
                             }
+                            FeedViewCountPatch.onRowThumbnailLaidOut(previous, null);
                         }
                     }
                 }
@@ -1746,6 +1748,9 @@ public final class FeedVideoCardsPatch {
                         FeedViewCountPatch.onCardLaidOut(card, null, null);
                     }
                     FeedEngagementCountsPatch.onCardLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId, null);
+                    if (card == sideThumbnail) {
+                        FeedViewCountPatch.onRowThumbnailLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId);
+                    }
                 }
                 final String fullWidthCardVideoId = cards.isEmpty() ? cardVideoId : null;
                 // The root host of a Short of a shelf is the card of the Short.
@@ -1768,10 +1773,11 @@ public final class FeedVideoCardsPatch {
     /**
      * Injection point.
      * Called when a compact video is bound, such as a video of the watch history, which is not drawn by Litho.
-     * The like count is drawn on its thumbnail, the same as on the thumbnails beside the texts of the Litho lists.
+     * The like count and the view count are drawn on its thumbnail, the same as on the thumbnails beside the texts
+     * of the Litho lists.
      */
     public static void onCompactVideoBound(TextView titleView, @Nullable String videoId) {
-        if (!FeedEngagementCountsPatch.ENABLED) {
+        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED) {
             return;
         }
         try {
@@ -1813,8 +1819,16 @@ public final class FeedVideoCardsPatch {
             // The duration is not found, so its position is estimated, and the badge does not overlap it.
             duration = FeedViewCountPatch.estimateDurationBadge(thumbnail, frame, null);
         }
-        FeedEngagementCountsPatch.onCardLaidOut(thumbnail, compactVideoIds.get(thumbnail),
-                new FeedViewCountPatch.ThumbnailFrame(duration, frame, false));
+        final String videoId = compactVideoIds.get(thumbnail);
+        FeedViewCountPatch.ThumbnailFrame thumbnailFrame = new FeedViewCountPatch.ThumbnailFrame(duration, frame, false);
+        FeedEngagementCountsPatch.onCardLaidOut(thumbnail, videoId, thumbnailFrame);
+        // The view count is the text below the channel, in the row of the thumbnail.
+        TextView details = null;
+        if (thumbnail.getParent() instanceof View row
+                && row.findViewById(ResourceUtils.getIdIdentifier("details")) instanceof TextView text) {
+            details = text;
+        }
+        FeedViewCountPatch.onCompactVideoLaidOut(thumbnail, videoId, details, thumbnailFrame);
     }
 
     /**

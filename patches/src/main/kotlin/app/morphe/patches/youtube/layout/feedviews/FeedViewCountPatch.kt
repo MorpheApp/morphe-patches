@@ -34,7 +34,8 @@ val feedViewCountPatch = patch(
         // Finds the video cards. The view count is drawn by the extension.
         feedVideoCardsHookPatch,
         // Its hook of the text below the title calls the extension, before its
-        // Hide view count option removes the view count.
+        // Hide view count option removes the view count. Its element hook also removes
+        // the view count of the newer cards, which the badge shows instead.
         hideLayoutComponentsPatch,
         // The view count is removed from the texts of the cards that show the badge,
         // known by the Litho path of the text.

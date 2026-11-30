@@ -1874,6 +1874,130 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
+     * Field of the metadata of the cards (lockup.eml), whose rows have the parts shown below the title,
+     * such as the channel in the first row, and the view count and the upload time in the second row.
+     */
+    private static final int CONTENT_METADATA_FIELD = 514549827;
+    private static final int METADATA_ROW_FIELD = 1;
+    private static final int METADATA_PART_FIELD = 1;
+    private static final int METADATA_PART_TEXT_FIELD = 2;
+    private static final int METADATA_PART_TEXT_CONTENT_FIELD = 1;
+    /**
+     * Icon shown before the text of a part, such as the play icon of the view count.
+     */
+    private static final int METADATA_PART_ICON_FIELD = 6;
+    private static final int METADATA_PART_ICON_NAME_FIELD = 1;
+    /**
+     * Icon of the view count of the cards, such as 'yt_outline_experimental_play_black_24'.
+     * The parts after it in its row are the upload time.
+     */
+    private static final String VIEW_COUNT_ICON = "_play_";
+
+    /**
+     * @return If the text is the text of a part of the metadata of a card (lockup.eml).
+     */
+    public static boolean isCardMetadataText(ProtoNode text) {
+        return text.pathEndsWith(CONTENT_METADATA_FIELD, METADATA_ROW_FIELD, METADATA_PART_FIELD,
+                METADATA_PART_TEXT_FIELD, METADATA_PART_TEXT_CONTENT_FIELD);
+    }
+
+    /**
+     * @return If the text is the view count of the metadata of a card, which has the play icon.
+     */
+    public static boolean isCardViewCountText(ProtoNode text) {
+        if (!isCardMetadataText(text)) {
+            return false;
+        }
+        ProtoNode attributedText = text.getParent();
+        return attributedText != null && isCardViewCountPart(attributedText.getParent());
+    }
+
+    private static boolean isCardViewCountPart(@Nullable ProtoNode part) {
+        if (part == null || part.getFieldNumber() != METADATA_PART_FIELD) {
+            return false;
+        }
+        ProtoNode icon = ProtoNode.field(part.children, METADATA_PART_ICON_FIELD);
+        ProtoNode iconName = icon == null ? null : ProtoNode.field(icon.children, METADATA_PART_ICON_NAME_FIELD);
+        return iconName != null && iconName.isText() && iconName.getText().contains(VIEW_COUNT_ICON);
+    }
+
+    /**
+     * Injection point.
+     * Removes the view count and the upload time from the metadata of the cards (lockup.eml), such as
+     * "[icon] 1.2M   3d ago", which shows each in a part of its own that is not created by
+     * {@link #modifyFeedSubtitleSpan(SpannableString, float)}. The card lays out the other parts without them.
+     * The view count is also removed if the Feed view count patch shows it on the thumbnail.
+     */
+    public static byte[] hideCardMetadataParts(byte[] bytes) {
+        try {
+            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get() || FeedViewCountPatch.ENABLED;
+            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
+            if (!hideViewCount && !hideUploadTime) {
+                return bytes;
+            }
+
+            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(VIEW_COUNT_ICON)) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            for (ProtoNode row : ProtoNode.findMessages(element, CONTENT_METADATA_FIELD, METADATA_ROW_FIELD)) {
+                List<ProtoNode> fields = row.children;
+                if (fields == null) {
+                    continue;
+                }
+
+                int viewCountIndex = -1;
+                for (int i = 0; i < fields.size(); i++) {
+                    if (isCardViewCountPart(fields.get(i))) {
+                        viewCountIndex = i;
+                        break;
+                    }
+                }
+                if (viewCountIndex < 0) {
+                    continue;
+                }
+
+                List<ProtoNode> removed = new ArrayList<>();
+                if (hideUploadTime) {
+                    for (ProtoNode field : fields.subList(viewCountIndex + 1, fields.size())) {
+                        if (field.getFieldNumber() == METADATA_PART_FIELD) {
+                            removed.add(field);
+                        }
+                    }
+                }
+                if (hideViewCount) {
+                    removed.add(fields.get(viewCountIndex));
+                }
+                for (ProtoNode part : removed) {
+                    part.remove();
+                    modified = true;
+                }
+
+                // A row without parts is still laid out as an empty line.
+                if (fields.isEmpty()) {
+                    row.remove();
+                }
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed card metadata parts");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideCardMetadataParts failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
      * Injection point.
      */
     public static SpannableString modifyFeedSubtitleSpan(SpannableString subtitle, float truncationDimension) {
