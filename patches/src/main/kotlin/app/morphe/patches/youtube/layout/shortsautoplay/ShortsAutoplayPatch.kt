@@ -112,9 +112,9 @@ val shortsAutoplayPatch = patch(
         // As of YouTube 20.09, Google has removed the code for 'Autoplay' and 'Pause' from this method.
         // Manually restore the removed 'Autoplay' code.
         // Variable names are only a rough guess of what these methods do.
-        val userActionMethodReference = ReelPlaybackLegacyFingerprint.instructionMatches[1]
+        val userActionMethodReference = ReelPlaybackFingerprint.instructionMatches[1]
             .methodReference
-        val reelSequenceControllerMethodReference = ReelPlaybackLegacyFingerprint.instructionMatches[2]
+        val reelSequenceControllerMethodReference = ReelPlaybackFingerprint.instructionMatches[2]
             .methodReference
 
         reelPlaybackRepeat.method.apply {
@@ -134,13 +134,10 @@ val shortsAutoplayPatch = patch(
             // Add a helper method to avoid finding multiple free registers.
             // If enum is autoplay then method performs autoplay and returns null,
             // otherwise returns the same enum.
-            val helperClass = definingClass
-            val helperName = "patch_handleAutoPlay"
-            val helperReturnType = "Ljava/lang/Enum;"
             val helperMethod = reelPlaybackRepeat.classDef.addMethod(
-                name = helperName,
+                name = "patch_handleAutoPlay",
                 accessFlags = listOf(AccessFlags.PRIVATE),
-                returnType = helperReturnType,
+                returnType = "Ljava/lang/Enum;",
                 parameters = listOf("Ljava/lang/Enum;"),
                 smali = """
                     invoke-static { p1 }, $EXTENSION_CLASS->isAutoPlay(Ljava/lang/Enum;)Z
@@ -162,7 +159,7 @@ val shortsAutoplayPatch = patch(
             addInstructionsWithLabels(
                 extensionReturnResultIndex + 1,
                 """
-                    invoke-direct { p0, v$enumRegister }, $helperClass->$helperName(Ljava/lang/Enum;)$helperReturnType
+                    invoke-direct { p0, v$enumRegister }, $helperMethod
                     move-result-object v$enumRegister
                     if-nez v$enumRegister, :ignore
                     return-void     # Autoplay was performed.

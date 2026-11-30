@@ -918,7 +918,6 @@ public final class VideoInformation extends BaseVideoInformation {
 
         Logger.printDebug(() -> "isLiveStream: " + nowLive);
         RememberPlaybackSpeedPatch.onLiveStreamChanged(nowLive);
-        SkipLiveShortsPatch.onLiveStreamChanged(nowLive);
     }
 
     /**
@@ -1091,10 +1090,6 @@ public final class VideoInformation extends BaseVideoInformation {
                 Utils.runOnMainThreadNowOrLater(() ->
                         setPlaybackParameters(newlyLoadedPlaybackSpeed, pitch));
             }
-
-            // Rest of the implementation added by patch.
-            // RememberPlaybackSpeedPatch.userSelectedPlaybackSpeed(newlyLoadedPlaybackSpeed);
-            // PlaybackSpeedDialogButton.videoSpeedChanged(newlyLoadedPlaybackSpeed);
         }
     }
 

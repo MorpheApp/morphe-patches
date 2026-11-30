@@ -79,12 +79,22 @@ private val hideShortsComponentsResourcePatch = patch {
         val hideShortsAppShortcut by hideShortsAppShortcutOption
         val hideShortsWidget by hideShortsWidgetOption
 
-        // 20.26 has no horizontal carousels of Shorts.
-        if (is_20_51_or_greater) {
-            PreferenceScreen.addShortsPlayerPreferences(
-                SwitchPreference("morphe_disable_shorts_horizontal_swiping")
+        PreferenceScreen.SHORTS.addPreferences(
+            PreferenceCategory(
+                titleKey = "morphe_shorts_feed_category_title",
+                preferences = buildSet {
+                    // 20.26 has no horizontal carousels of Shorts.
+                    if (is_20_51_or_greater) {
+                        add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
+                    }
+                    add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
+                    // 20.26 receives no content type, so posts cannot be found.
+                    if (is_20_51_or_greater) {
+                        add(SwitchPreference("morphe_hide_shorts_posts"))
+                    }
+                }
             )
-        }
+        )
 
         PreferenceScreen.addShortsPlayerPreferences(
 
@@ -117,7 +127,6 @@ private val hideShortsComponentsResourcePatch = patch {
                 SwitchPreference("morphe_hide_shorts_effect_button"),
                 SwitchPreference("morphe_hide_shorts_green_screen_button"),
                 SwitchPreference("morphe_hide_shorts_hashtag_button"),
-                SwitchPreference("morphe_hide_shorts_live_preview"),
                 SwitchPreference("morphe_hide_shorts_new_posts_button"),
                 SwitchPreference("morphe_hide_shorts_shop_button", titleKey = "morphe_hide_shop_button_title"),
                 SwitchPreference("morphe_hide_shorts_tagged_products"),
@@ -373,49 +382,48 @@ val hideShortsComponentsPatch = patch(
 
         // endregion
 
-        // region Disable horizontal swiping.
+        // region Filter the Shorts sequence.
 
+        // The live streams, posts and surveys are removed from the sequence responses,
+        // because hiding their components would leave empty pages.
         // Some Shorts of the Shorts sequence are the first page of a carousel of Shorts
-        // that are swiped horizontally. The params of the carousel are removed from
-        // the sequence responses, so these Shorts are regular Shorts.
-        // 20.26 handles the sequence responses differently.
-        if (is_20_51_or_greater) {
-            val reelSequenceResponseFingerprint = if (is_21_23_or_greater) ReelSequenceResponseFingerprint
-                else ReelSequenceResponseLegacyFingerprint
+        // that are swiped horizontally. The params of the carousel are removed,
+        // so these Shorts are regular Shorts.
+        val reelSequenceResponseFingerprint = if (is_21_23_or_greater) ReelSequenceResponseFingerprint
+            else ReelSequenceResponseLegacyFingerprint
 
-            reelSequenceResponseFingerprint.method.apply {
-                val responseType = parameterTypes.first().toString()
+        reelSequenceResponseFingerprint.method.apply {
+            val responseType = parameterTypes.first().toString()
 
-                // The registry is needed to parse the endpoint extensions of the commands.
-                val disableHorizontalSwipingMethod = reelSequenceResponseFingerprint.classDef.addMethod(
-                    name = "patch_disableHorizontalSwiping",
-                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-                    parameters = listOf(responseType),
-                    returnType = responseType,
-                    smali = """
-                        invoke-static { p0 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)[B
-                        move-result-object v0
-                        if-eqz v0, :keep_response
-                        sget-object v1, ${protoDefaultInstance(responseType)}
-                        invoke-static { }, $GET_GENERATED_REGISTRY
-                        move-result-object v2
-                        invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                        move-result-object v0
-                        check-cast v0, $responseType
-                        return-object v0
-                        :keep_response
-                        return-object p0
-                    """
-                )
+            // The registry is needed to parse the endpoint extensions of the commands.
+            val filterSequenceResponseMethod = reelSequenceResponseFingerprint.classDef.addMethod(
+                name = "patch_filterSequenceResponse",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                parameters = listOf(responseType),
+                returnType = responseType,
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_FILTER->filterSequenceResponse(Lcom/google/protobuf/MessageLite;)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_response
+                    sget-object v1, ${protoDefaultInstance(responseType)}
+                    invoke-static { }, $GET_GENERATED_REGISTRY
+                    move-result-object v2
+                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                    move-result-object v0
+                    check-cast v0, $responseType
+                    return-object v0
+                    :keep_response
+                    return-object p0
+                """
+            )
 
-                addInstructions(
-                    0,
-                    """
-                        invoke-static/range { p1 .. p1 }, $disableHorizontalSwipingMethod
-                        move-result-object p1
-                    """
-                )
-            }
+            addInstructions(
+                0,
+                """
+                    invoke-static/range { p1 .. p1 }, $filterSequenceResponseMethod
+                    move-result-object p1
+                """
+            )
         }
 
         // endregion
