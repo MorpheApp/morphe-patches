@@ -65,8 +65,15 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting GLASS_NAVIGATION_BAR_POSITION = new IntegerSetting("morphe_glass_navigation_bar_position", 0, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SHOW_LABELS = new BooleanSetting("morphe_glass_navigation_bar_show_labels", TRUE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY = new BooleanSetting("morphe_glass_navigation_bar_labels_selected_only", FALSE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SHOW_LABELS)));
+    public static final BooleanSetting GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON = new BooleanSetting("morphe_glass_navigation_bar_label_beside_icon", FALSE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SHOW_LABELS), parent(GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SEARCH_BUTTON = new BooleanSetting("morphe_glass_navigation_bar_search_button", FALSE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs", TRUE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
+    public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true,
+            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_height", 100, true,
+            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS), parent(GLASS_NAVIGATION_BAR_TOP_TABS_GLASS)));
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_width", 100, true,
+            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
     public static final StringSetting NAVIGATION_BAR_TABS = new StringSetting("morphe_navigation_bar_tabs", "", true);
     public static final BooleanSetting SUBREDDIT_CREATE_BUTTON = new BooleanSetting("morphe_subreddit_create_button", FALSE, true,
             new Setting.Availability() {
@@ -141,6 +148,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FEED_AUTO_SCROLL = new BooleanSetting("morphe_feed_auto_scroll", FALSE, true);
     public static final EnumSetting<ScrollSpeed> FEED_AUTO_SCROLL_SPEED = new EnumSetting<>("morphe_feed_auto_scroll_speed", ScrollSpeed.MEDIUM, parent(FEED_AUTO_SCROLL));
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
+    public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);
     public static final BooleanSetting FLIP_POST_ACTION_BAR = new BooleanSetting("morphe_flip_post_action_bar", FALSE, true);
     public static final BooleanSetting FORCE_SYSTEM_FONT = new BooleanSetting("morphe_force_system_font", FALSE, true);
     public static final BooleanSetting FULL_SCREEN_REPLY = new BooleanSetting("morphe_full_screen_reply", FALSE, true);
@@ -243,6 +251,10 @@ public class Settings extends BaseSettings {
                 50, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_POSITION,
                 0, 32, 4, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT,
+                80, 140, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
+                60, 100, 5, "%"));
 
         // region Migration
 

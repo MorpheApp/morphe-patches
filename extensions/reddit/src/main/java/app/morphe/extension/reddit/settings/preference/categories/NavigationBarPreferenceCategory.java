@@ -168,6 +168,12 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 context,
                 Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY
         ));
+        if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
+            look.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON
+            ));
+        }
 
         PreferenceGroup size = addPageCategory(context, page, modernStyle,
                 "morphe_glass_navigation_bar_category_size");
@@ -194,6 +200,18 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             searchAndTabs.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_TOP_TABS
+            ));
+            searchAndTabs.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS
+            ));
+            searchAndTabs.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT
+            ));
+            searchAndTabs.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH
             ));
         }
     }

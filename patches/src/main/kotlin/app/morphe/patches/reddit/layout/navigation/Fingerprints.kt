@@ -257,3 +257,70 @@ internal object SubredditHeaderStateToStringFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Search button of the Home top bar. Home has two top bar variants that both match,
+ * and both use the same search icon.
+ */
+internal object SearchIconFingerprint : Fingerprint(
+    filters = listOf(
+        string("main_top_app_bar_search"),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            type = COMPOSABLE_LAMBDA_TYPE,
+            location = MatchAfterWithin(8)
+        )
+    )
+)
+
+/**
+ * Constructor of the navigation tab UI model with all fields.
+ */
+internal object BottomNavTabUiModelConstructorFingerprint : Fingerprint(
+    classFingerprint = BottomNavTabUiModelToStringFingerprint,
+    name = "<init>",
+    parameters = listOf(
+        "Lcom/reddit/launch/bottomnav/BottomNavTab;",
+        "I",
+        "I",
+        COMPOSABLE_LAMBDA_TYPE,
+        "Ljava/lang/Integer;",
+        "Ljava/lang/Integer;"
+    )
+)
+
+/**
+ * Invoke method of the click handler a navigation bar tab runs when tapped.
+ */
+internal object BottomNavTabClickInvokeFingerprint : Fingerprint(
+    classFingerprint = BottomNavTabClickFingerprint,
+    name = "invoke",
+    parameters = listOf(),
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        // Tab UI model of the clicked tab.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lcom/reddit/launch/bottomnav/BottomNavTab;",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = "Lkotlin/Unit;"
+        )
+    )
+)
+
+/**
+ * Extension method patched to return true when Search-tab creation is supported.
+ */
+internal object IsSearchTabSupportedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch;",
+    name = "isSearchTabSupported",
+    returnType = "Z",
+    parameters = listOf()
+)

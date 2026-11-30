@@ -28,11 +28,14 @@ import androidx.annotation.Nullable;
 import com.reddit.launch.bottomnav.BottomNavScreen;
 import com.reddit.screen.ComposeBottomSheetScreen;
 
+import java.util.Arrays;
 import java.util.List;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
+import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
@@ -88,6 +91,26 @@ public final class GlassNavigationBarPatch {
          * @return Background color behind the side rail.
          */
         long patch_getRailBackground();
+    }
+
+    /**
+     * Label item of a bottom bar button, or a tab item of the bottom bar.
+     */
+    public interface BarLabel {
+        // Method is added during patching.
+        String patch_getLabel();
+    }
+
+    /**
+     * Compose ColumnMeasurePolicy.
+     */
+    public interface ColumnPolicy {
+        // Method is added during patching.
+
+        /**
+         * @return RowMeasurePolicy with the same arrangement that centers the content vertically.
+         */
+        Object patch_newRowPolicy();
     }
 
     /**
@@ -227,6 +250,7 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_CAPSULE_INSET_DP = 20;
     private static final float BAR_PILL_INSET_DP = 6;
     private static final float BAR_PILL_ROUND_CORNER_RADIUS_DP = 100;
+    private static final float LABEL_GAP_DP = 6;
     /**
      * Black at 7% opacity.
      */
@@ -286,9 +310,14 @@ public final class GlassNavigationBarPatch {
     private static final boolean HIDE_LABELS = GLASS_ENABLED && !Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS.get();
     private static final boolean SELECTED_LABEL_ONLY = GLASS_ENABLED && !HIDE_LABELS
             && Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY.get();
+    private static final boolean LABEL_BESIDE_ICON = SELECTED_LABEL_ONLY
+            && isLabelBesideIconSupported()
+            && Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON.get();
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+    private static final boolean SEARCH_TAB_ADDED = SEARCH_BUTTON_ENABLED
+            && HideNavigationButtonsPatch.isSearchTabAdded();
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
@@ -321,6 +350,18 @@ public final class GlassNavigationBarPatch {
 
     @Nullable
     private static Object barButtonShape;
+    /**
+     * Label of the selected bottom bar button, used by label beside icon.
+     */
+    @Nullable
+    private static MutableState selectedBarLabel;
+    @Nullable
+    private static Object barButtonRowPolicy;
+    /**
+     * Width of each bottom bar button in the current measure pass, or null to keep the widths.
+     */
+    @Nullable
+    private static int[] barItemWidths;
 
     private static int navBarInteractionModeResId = -1;
 
@@ -337,6 +378,14 @@ public final class GlassNavigationBarPatch {
      */
     @SuppressWarnings("SameReturnValue")
     public static boolean isSearchButtonSupported() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * @return If the app version supports placing the selected button's label beside its icon.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isLabelBesideIconSupported() {
         return false; // Modified during patching.
     }
 
@@ -381,10 +430,10 @@ public final class GlassNavigationBarPatch {
 
             setRailShown(false);
 
-            // The buttons sit inside the capsule, which ends before the search button when active.
+            // The buttons sit inside the capsule, which ends before the search button when shown.
             final float start = getSidePadding(getScreenWidthDp())
                     + BAR_CAPSULE_INSET_DP * WIDTH_PERCENT / 100;
-            final float end = isSearchButtonActive()
+            final float end = isSearchButtonShown()
                     ? start + BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 + SEARCH_BUTTON_GAP_DP
                     : start;
             return modifier.patch_padding(start, 0, end, 0);
@@ -500,11 +549,25 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
+     * @param label    Label item of the bottom bar button.
      * @param selected If the bottom bar button is selected.
      * @return If the bottom bar button shows its label, when labels are shown.
      */
-    public static boolean showBarButtonLabel(boolean selected) {
-        return selected || !SELECTED_LABEL_ONLY;
+    public static boolean showBarButtonLabel(BarLabel label, boolean selected) {
+        if (!selected) {
+            return !SELECTED_LABEL_ONLY;
+        }
+
+        if (isLabelBesideIconActive()) {
+            try {
+                // The bar reads this while measuring, so it measures again when the selection changes.
+                getSelectedBarLabel().patch_setValue(label.patch_getLabel());
+            } catch (Exception ex) {
+                Logger.printException(() -> "showBarButtonLabel failure", ex);
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -549,6 +612,93 @@ public final class GlassNavigationBarPatch {
      */
     public static float getBarButtonTopSpace(float original) {
         return isBarPillActive() ? 0 : original;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param columnPolicy Measure policy of a bottom bar button.
+     * @param selected     If the bottom bar button is selected.
+     */
+    public static Object getBarButtonPolicy(ColumnPolicy columnPolicy, boolean selected) {
+        if (!selected || !isLabelBesideIconActive()) {
+            return columnPolicy;
+        }
+
+        try {
+            if (barButtonRowPolicy == null) {
+                barButtonRowPolicy = columnPolicy.patch_newRowPolicy();
+            }
+            return barButtonRowPolicy;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarButtonPolicy failure", ex);
+        }
+
+        return columnPolicy;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param spacer Modifier of the space between the icon and the label of a bottom bar button.
+     */
+    @Nullable
+    public static Object getBarLabelSpacer(@Nullable Modifier spacer) {
+        if (spacer == null || !isLabelBesideIconActive()) {
+            return spacer;
+        }
+
+        try {
+            return spacer.patch_padding(LABEL_GAP_DP, 0, 0, 0);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarLabelSpacer failure", ex);
+        }
+
+        return spacer;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param widths Width of each bottom bar button, in pixels.
+     * @param total  Width of the bottom bar, in pixels.
+     * @param items  Tab items of the bottom bar.
+     */
+    public static void setBarItemWidths(int[] widths, int total, List<?> items) {
+        barItemWidths = null;
+
+        if (!isLabelBesideIconActive()) {
+            return;
+        }
+
+        try {
+            final Object selectedLabel = getSelectedBarLabel().patch_getValue();
+            final int count = items.size();
+
+            for (int i = 0; i < count; i++) {
+                if (((BarLabel) items.get(i)).patch_getLabel().equals(selectedLabel)) {
+                    // The selected button gets two shares of the width.
+                    final int width = total / (count + 1);
+                    Arrays.fill(widths, width);
+                    widths[i] = total - width * (count - 1);
+                    barItemWidths = widths;
+                    return;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setBarItemWidths failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param original Width of the bottom bar button, in pixels.
+     * @param measured Bottom bar buttons that are already measured.
+     */
+    public static int getBarItemWidth(int original, List<?> measured) {
+        final int[] widths = barItemWidths;
+        return widths == null ? original : widths[measured.size()];
     }
 
     /**
@@ -715,8 +865,26 @@ public final class GlassNavigationBarPatch {
         return SEARCH_BUTTON_ENABLED;
     }
 
+    /**
+     * @return If the round search button is shown, which it is not while Search is a navigation bar tab.
+     */
+    static boolean isSearchButtonShown() {
+        return isSearchButtonActive() && !SEARCH_TAB_ADDED;
+    }
+
     private static boolean isBarPillActive() {
         return GLASS_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+    }
+
+    private static boolean isLabelBesideIconActive() {
+        return LABEL_BESIDE_ICON && isBarPillActive();
+    }
+
+    private static MutableState getSelectedBarLabel() {
+        if (selectedBarLabel == null) {
+            selectedBarLabel = (MutableState) ComposeUtils.newMutableState(null);
+        }
+        return selectedBarLabel;
     }
 
     static float getTopBarButtonGlassHeightPx() {
@@ -730,7 +898,7 @@ public final class GlassNavigationBarPatch {
         }
     }
 
-    private static int getScreenWidthDp() {
+    static int getScreenWidthDp() {
         // Split screen windows are narrower than the display.
         Activity activity = Utils.getActivity();
         Context context = activity == null ? Utils.getContext() : activity;
@@ -796,7 +964,7 @@ public final class GlassNavigationBarPatch {
         }
 
         float capsuleWidth = width - 2 * left;
-        if (isSearchButtonActive()) {
+        if (isSearchButtonShown()) {
             // The search button is a circle as tall as the capsule, at the end of the bar.
             GlassNavigationBarSearchButton.setBounds(
                     Math.round(height),
