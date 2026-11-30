@@ -50,6 +50,7 @@ import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.UiBridge;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.VideoInformationAdapter;
 import app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -98,6 +99,11 @@ public class SegmentPlaybackController {
     private static String currentVideoId;
     @Nullable
     private static SponsorSegment[] segments;
+    /**
+     * Chapters of the current video, sorted by start time. Null if the video has no chapters.
+     */
+    @Nullable
+    private static SponsorChapter[] chapters;
 
     /**
      * Highlight segment, if one exists and the skip behavior is not set to {@link CategoryBehaviour#SHOW_IN_SEEKBAR}.
@@ -310,12 +316,63 @@ public class SegmentPlaybackController {
         return segments != null && segments.length > 0;
     }
 
+    @Nullable
+    public static SponsorChapter[] getChapters() {
+        return chapters;
+    }
+
+    public static boolean videoHasChapters() {
+        return chapters != null;
+    }
+
+    private static void setVideoChapters(List<SponsorChapter> videoChapters) {
+        if (videoChapters.isEmpty()) {
+            chapters = null;
+            return;
+        }
+
+        SponsorChapter[] sorted = videoChapters.toArray(new SponsorChapter[0]);
+        // Longer chapters first if chapters start at the same time, so outer chapters are listed first.
+        Arrays.sort(sorted, (a, b) -> a.start == b.start
+                ? Long.compare(b.length(), a.length())
+                : Long.compare(a.start, b.start));
+        chapters = sorted;
+        ui().setChapters(videoChapters);
+    }
+
+    /**
+     * Removes a chapter of the current video, such as after it was downvoted.
+     */
+    public static void removeChapter(SponsorChapter chapter) {
+        Utils.verifyOnMainThread();
+        SponsorChapter[] currentChapters = chapters;
+        if (currentChapters == null) {
+            return;
+        }
+
+        List<SponsorChapter> remaining = new ArrayList<>(currentChapters.length);
+        for (SponsorChapter currentChapter : currentChapters) {
+            if (currentChapter != chapter) {
+                remaining.add(currentChapter);
+            }
+        }
+        if (remaining.size() == currentChapters.length) {
+            // The video changed since the vote.
+            return;
+        }
+
+        Logger.printDebug(() -> "Removing chapter: " + chapter);
+        chapters = remaining.isEmpty() ? null : remaining.toArray(new SponsorChapter[0]);
+        ui().setChapters(remaining);
+    }
+
     /**
      * Clear all data.
      */
     private static void clearData() {
         currentVideoId = null;
         segments = null;
+        chapters = null;
         highlightSegment = null;
         highlightSegmentInitialShowEndTime = 0;
         timeWithoutSegments = null;
@@ -426,8 +483,9 @@ public class SegmentPlaybackController {
         Utils.verifyOffMainThread();
 
         SponsorSegment[] segments;
+        List<SponsorChapter> chapters = settings().fetchChapters() ? new ArrayList<>() : null;
         if (Utils.isNetworkConnected()) {
-            segments = SBRequester.getSegments(videoId);
+            segments = SBRequester.getSegments(videoId, chapters);
             // Keep the saved segments of downloaded videos up to date.
             if (segments.length > 0 && SponsorBlockOfflineStorage.hasSavedSegments(videoId)) {
                 SponsorBlockOfflineStorage.saveSegments(videoId, segments);
@@ -446,6 +504,9 @@ public class SegmentPlaybackController {
                 return;
             }
             setSegments(segments);
+            if (chapters != null) {
+                setVideoChapters(chapters);
+            }
 
             final long videoTime = video().getVideoTime();
             if (highlightSegment != null) {

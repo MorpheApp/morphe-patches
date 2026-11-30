@@ -13,6 +13,8 @@ import android.graphics.Rect;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.List;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
@@ -32,6 +34,7 @@ import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.UiBridge;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.VideoInformationAdapter;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockOfflineStorage;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.youtube.patches.DownloadsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -220,6 +223,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
         @Override public @NonNull IntegerSetting localTimeSavedNumberSegments(){ return Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS; }
         @Override public long autoHideSkipButtonDurationMs() { return Settings.SB_AUTO_HIDE_SKIP_BUTTON_DURATION.get().adjustedDuration; }
         @Override public long toastOnSkipDurationMs()        { return Settings.SB_TOAST_ON_SKIP_DURATION.get().adjustedDuration; }
+        @Override public boolean fetchChapters()             { return Settings.SB_CHAPTERS.get() != SponsorBlockChapters.ChaptersMode.NEVER; }
     };
 
     private static final CategorySettingsProvider YT_CATEGORY_SETTINGS = new CategorySettingsProvider() {
@@ -280,6 +284,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
         @Override public void showErrorDialog(@NonNull String message)                 { SponsorBlockUtils.showErrorDialog(message); }
         @Override public void notifyNewSegmentPreviewed()                              { SponsorBlockUtils.setNewSponsorSegmentPreviewed(); }
         @Override public void clearUnsubmittedSegmentTimes()                           { SponsorBlockUtils.clearUnsubmittedSegmentTimes(); }
+        @Override public void setChapters(@NonNull List<SponsorChapter> chapters)      { SponsorBlockChapters.setChapters(chapters); }
     };
 
     private static final ChannelWhitelistAdapter YT_CHANNEL_WHITELIST = new ChannelWhitelistAdapter() {

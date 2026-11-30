@@ -32,6 +32,13 @@ Second \"item\" text"</string>
     <string name="morphe_sb_toast_on_skip_duration_summary">Set how long the undo notification remains visible</string>
     <string name="morphe_sb_video_length_without_segments_title">Show video length without segments</string>
     <string name="morphe_sb_video_length_without_segments_summary">Subtracts all segments in total video duration shown on the seekbar</string>
+    <string name="morphe_sb_chapters_title">Show SponsorBlock chapters</string>
+    <string name="morphe_sb_chapters_entry_1">Never</string>
+    <string name="morphe_sb_chapters_entry_2">Prefer original chapters</string>
+    <string name="morphe_sb_chapters_entry_3">Prefer SponsorBlock chapters</string>
+    <string name="morphe_sb_chapters_entry_4">Combine with original chapters</string>
+    <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+    <string name="morphe_sb_chapters_sheet_title">Chapters</string>
     <string name="morphe_sb_create_segment_category_title">Creating new segments</string>
     <string name="morphe_sb_create_new_segment_title">Show \'Create new segment\' button</string>
     <string name="morphe_sb_create_new_segment_summary">Adds a button to the video player allowing you to submit new SponsorBlock segments</string>
@@ -147,9 +154,11 @@ Already exists"</string>
     <!-- A segment start and end time, such as "02:10 to 03:40". -->
     <string name="morphe_sb_vote_segment_time_to_from">%1$s to %2$s</string>
     <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-    <string name="morphe_sb_vote_segment_score">Score: %s</string>
+    <string name="morphe_sb_vote_segment_votes">Votes %s</string>
     <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
     <string name="morphe_sb_vote_segment_locked">Locked</string>
+    <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+    <string name="morphe_sb_vote_chapter_title">Chapter: %s</string>
     <string name="morphe_sb_new_segment_choose_category">Choose the segment category</string>
     <string name="morphe_sb_new_segment_disabled_category">Category is disabled in settings. Enable category to submit</string>
     <string name="morphe_sb_new_segment_title">New SponsorBlock segment</string>
