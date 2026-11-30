@@ -47,7 +47,6 @@ import com.facebook.litho.TextContent;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -90,8 +89,8 @@ import app.morphe.extension.youtube.settings.Settings;
  * label of their Comment button gets the marker instead. A post of the feed is a lockup like the
  * videos of the feed and has no Share button, so the label of its Like button gets the marker.
  * <p>
- * A download button is drawn left of the Share button of the post, or after the last button
- * of the row of the other marked buttons if there is room for it, which downloads the image
+ * A download button is drawn left of the Share button of the post, after the last button of the row
+ * of a marked Comment button, or before the menu button of a post of the feed. It downloads the image
  * the post shows, and a Download images item is added to the menu of the post, which downloads
  * all images of the post. Polls and posts with an embedded video are not used.
  */
@@ -174,6 +173,11 @@ public final class PostImageDownloadPatch {
      */
     private static final char BUTTON_LABEL_MARKER = '\u2064';
     private static final int TAG_DIGIT_ZERO = 0xE0030;
+    /**
+     * Invisible tag letter "L" (U+E004C) after the number of the post in the marker of a Like button,
+     * see {@link Placement#BEFORE_LAST_BUTTON}.
+     */
+    private static final String LIKE_BUTTON_MARKER_SUFFIX = new String(Character.toChars(0xE004C));
 
     /**
      * Field numbers of the Share and Comment buttons of a post: the button runs a command with an
@@ -242,10 +246,6 @@ public final class PostImageDownloadPatch {
     /** Root host -> the post it shows. Used only on the main thread. */
     private static final Map<ComponentHost, PostCard> cards = new WeakHashMap<>();
 
-    /** Keys of the post images of the posts of the feed, see {@link Placement#BEFORE_LAST_BUTTON}. */
-    @GuardedBy("itself")
-    private static final Map<String, Boolean> feedPostKeys = Utils.createSizeRestrictedMap(MAX_POSTS, true);
-
     /**
      * Resets a button moved by {@link PostCard#placeButton}, once Litho removes its view,
      * which can be used again for another component.
@@ -280,6 +280,12 @@ public final class PostImageDownloadPatch {
      * @param shownSize   Size of the shown image, from the options of its url.
      */
     private record PostImage(String uploadedUrl, String originalUrl, String shownUrl, int shownSize) {
+    }
+
+    /**
+     * @param rect Bounds of the button in the root host.
+     */
+    private record RowButton(View view, Rect rect) {
     }
 
     /**
@@ -429,44 +435,30 @@ public final class PostImageDownloadPatch {
             // Post texts with line breaks are not parsed as text fields.
             List<String> texts = ProtoNode.texts(root);
 
-            String identifier = null;
-            for (String text : texts) {
-                if (text.contains(".eml")) {
-                    identifier = text;
-                    break;
-                }
-            }
-            final String elementIdentifier = identifier;
+            final String elementIdentifier = findIdentifier(texts);
             if (elementIdentifier == null) {
                 return bytes;
             }
             if (!elementIdentifier.contains(POST)) {
-                if (!texts.contains(POSTS_LOCKUP)) {
+                if (texts.contains(POSTS_LOCKUP)) {
+                    // A post of the feed is a lockup, like the videos of the feed, and has no Share button.
+                    String key = registerPost(texts, elementIdentifier, isImagePost(texts, null));
+                    if (isImagePostKey(key) && !markLikeButton(root, getPostMarker(key) + LIKE_BUTTON_MARKER_SUFFIX)) {
+                        Logger.printDebug(() -> "Post lockup without a Like button: " + elementIdentifier);
+                    }
+                } else {
                     // A shelf of posts, such as the community of a channel in the feed,
                     // has an element for each post.
-                    return markNestedPosts(root, bytes);
-                }
-                // A post of the feed is a lockup, like the videos of the feed, and has no Share button.
-                // The menu of every post sends the text in its feedback.
-                String key = registerPost(texts, elementIdentifier, isImagePost(texts, null));
-                if (key == null || key.equals(NOT_IMAGE_POST)) {
-                    return bytes;
-                }
-                synchronized (feedPostKeys) {
-                    feedPostKeys.put(key, Boolean.TRUE);
-                }
-                if (markLikeButton(root, getPostMarker(key)) == MarkResult.NOT_FOUND) {
-                    Logger.printDebug(() -> "Post lockup without a Like button");
+                    markNestedPosts(root);
                 }
                 return ProtoNode.isModified(root) ? ProtoNode.write(root) : bytes;
             }
 
             if (!elementIdentifier.contains("shelf")) {
                 String key = registerPost(texts, elementIdentifier, isImagePost(texts, elementIdentifier));
-                if (key == null || key.equals(NOT_IMAGE_POST)) {
-                    return bytes;
+                if (isImagePostKey(key)) {
+                    markShareOrCommentButton(root, getPostMarker(key), elementIdentifier);
                 }
-                markShareOrCommentButton(root, getPostMarker(key), elementIdentifier);
                 return ProtoNode.isModified(root) ? ProtoNode.write(root) : bytes;
             }
 
@@ -496,6 +488,26 @@ public final class PostImageDownloadPatch {
             Logger.printException(() -> "onElementLoaded failure", ex);
         }
         return bytes;
+    }
+
+    /**
+     * @return The identifier of the element, the first text that includes ".eml", or null if none.
+     */
+    @Nullable
+    private static String findIdentifier(List<String> texts) {
+        for (String text : texts) {
+            if (text.contains(".eml")) {
+                return text;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @param key The result of {@link #registerPost}.
+     */
+    private static boolean isImagePostKey(@Nullable String key) {
+        return key != null && !key.equals(NOT_IMAGE_POST);
     }
 
     /**
@@ -587,25 +599,17 @@ public final class PostImageDownloadPatch {
     /**
      * Adds the marker to the label, if it is a text without a marker.
      *
-     * @return The result of the button, combined with the result of the other buttons.
+     * @return If the label is a text.
      */
-    private static MarkResult addMarker(@Nullable ProtoNode label, String marker, MarkResult result) {
+    private static boolean addMarker(@Nullable ProtoNode label, String marker) {
         if (label == null || !label.isText()) {
-            return result;
+            return false;
         }
-        if (label.getText().indexOf(BUTTON_LABEL_MARKER) >= 0) {
-            return result == MarkResult.MARKED ? result : MarkResult.FOUND;
+        String text = label.getText();
+        if (text.indexOf(BUTTON_LABEL_MARKER) < 0) {
+            label.setText(text + marker);
         }
-        label.setText(label.getText() + marker);
-        return MarkResult.MARKED;
-    }
-
-    private enum MarkResult {
-        /** The element has no such button. */
-        NOT_FOUND,
-        /** The button already has the marker. */
-        FOUND,
-        MARKED
+        return true;
     }
 
     /**
@@ -613,9 +617,8 @@ public final class PostImageDownloadPatch {
      * The posts of the community of a channel have a Quote button instead of the Share button.
      */
     private static void markShareOrCommentButton(List<ProtoNode> element, String marker, String identifier) {
-        if (markCommandButton(element, marker, SHARE_ENDPOINT_FIELD, null) == MarkResult.NOT_FOUND
-                && markCommandButton(element, marker, ENGAGEMENT_PANEL_FIELD, COMMENTS_PANEL_PREFIX)
-                == MarkResult.NOT_FOUND) {
+        if (!markCommandButton(element, marker, SHARE_ENDPOINT_FIELD, null)
+                && !markCommandButton(element, marker, ENGAGEMENT_PANEL_FIELD, COMMENTS_PANEL_PREFIX)) {
             Logger.printDebug(() -> "Post without a Share or Comment button: " + identifier);
         }
     }
@@ -626,10 +629,11 @@ public final class PostImageDownloadPatch {
      *
      * @param endpointField  Field number of the endpoint, such as the share endpoint.
      * @param endpointPrefix Start of a text the endpoint must include, or null for any endpoint.
+     * @return If the element has such a button.
      */
-    private static MarkResult markCommandButton(List<ProtoNode> element, String marker,
-                                                int endpointField, @Nullable String endpointPrefix) {
-        MarkResult result = MarkResult.NOT_FOUND;
+    private static boolean markCommandButton(List<ProtoNode> element, String marker,
+                                             int endpointField, @Nullable String endpointPrefix) {
+        boolean found = false;
         for (ProtoNode endpoint : ProtoNode.findMessages(element,
                 BUTTON_COMMAND_FIELD, INNERTUBE_COMMAND_FIELD, endpointField)) {
             if (endpointPrefix != null && !hasTextStartingWith(endpoint, endpointPrefix)) {
@@ -640,10 +644,11 @@ public final class PostImageDownloadPatch {
             ProtoNode button = command == null || command.getParent() == null
                     ? null
                     : command.getParent().getParent();
-            ProtoNode label = button == null ? null : ProtoNode.field(button.children, BUTTON_LABEL_FIELD);
-            result = addMarker(label, marker, result);
+            if (button != null && addMarker(ProtoNode.field(button.children, BUTTON_LABEL_FIELD), marker)) {
+                found = true;
+            }
         }
-        return result;
+        return found;
     }
 
     private static boolean hasTextStartingWith(ProtoNode message, String prefix) {
@@ -661,46 +666,41 @@ public final class PostImageDownloadPatch {
     /**
      * Adds the marker of the post to the labels of its Like button, see {@link #BUTTON_LABEL_MARKER}.
      * A post of the feed has no Share button, and the Like button is the first button of its row.
+     *
+     * @return If the element has a Like button.
      */
-    private static MarkResult markLikeButton(List<ProtoNode> element, String marker) {
-        MarkResult result = MarkResult.NOT_FOUND;
+    private static boolean markLikeButton(List<ProtoNode> element, String marker) {
+        boolean found = false;
         for (ProtoNode toggle : ProtoNode.findMessages(element, LIKE_TOGGLE_BUTTON_FIELD)) {
             // The toggle button has a button for each state: Like and Unlike.
             for (ProtoNode button : ProtoNode.findMessages(toggle.children, BUTTON_VIEW_MODEL_FIELD)) {
-                result = addMarker(ProtoNode.field(button.children, BUTTON_VIEW_MODEL_LABEL_FIELD), marker, result);
+                if (addMarker(ProtoNode.field(button.children, BUTTON_VIEW_MODEL_LABEL_FIELD), marker)) {
+                    found = true;
+                }
             }
         }
-        return result;
+        return found;
     }
 
     /**
      * Registers the posts of the elements inside the element, such as the posts of a shelf,
      * and adds the marker of each post to its button.
-     *
-     * @return The element with the markers, or the element unchanged.
      */
-    private static byte[] markNestedPosts(List<ProtoNode> root, byte[] bytes) throws IOException {
+    private static void markNestedPosts(List<ProtoNode> root) {
         for (ProtoNode element : ProtoNode.findMessages(root, NESTED_ELEMENT_FIELD, NESTED_ELEMENT_ITEM_FIELD)) {
             if (element.children == null) {
                 continue;
             }
             List<String> texts = ProtoNode.texts(element.children);
-            String identifier = null;
-            for (String text : texts) {
-                if (text.contains(".eml")) {
-                    identifier = text;
-                    break;
-                }
-            }
+            String identifier = findIdentifier(texts);
             if (identifier == null || !identifier.contains(POST)) {
                 continue;
             }
             String key = registerPost(texts, identifier, isImagePost(texts, null));
-            if (key != null && !key.equals(NOT_IMAGE_POST)) {
+            if (isImagePostKey(key)) {
                 markShareOrCommentButton(element.children, getPostMarker(key), identifier);
             }
         }
-        return ProtoNode.isModified(root) ? ProtoNode.write(root) : bytes;
     }
 
     /**
@@ -717,9 +717,18 @@ public final class PostImageDownloadPatch {
         if (markerIndex < 0) {
             return null;
         }
-        synchronized (postMarkers) {
-            return markerPostKeys.get(text.substring(markerIndex));
+        int markerEnd = text.length();
+        if (text.endsWith(LIKE_BUTTON_MARKER_SUFFIX)) {
+            markerEnd -= LIKE_BUTTON_MARKER_SUFFIX.length();
         }
+        synchronized (postMarkers) {
+            return markerPostKeys.get(text.substring(markerIndex, markerEnd));
+        }
+    }
+
+    private static boolean isLikeButton(View button) {
+        CharSequence description = button.getContentDescription();
+        return description != null && description.toString().endsWith(LIKE_BUTTON_MARKER_SUFFIX);
     }
 
     /**
@@ -988,11 +997,10 @@ public final class PostImageDownloadPatch {
     }
 
     /**
-     * Collects the bounds of the other buttons in the row of the anchor button,
-     * such as the like and comment buttons.
+     * Collects the other buttons in the row of the anchor button, such as the like and comment buttons.
      */
     private static void collectRowButtons(ComponentHost root, ViewGroup group, View anchor,
-                                          Rect anchorRect, List<View> views, List<Rect> row) {
+                                          Rect anchorRect, List<RowButton> row) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
             if (child.getVisibility() != View.VISIBLE || child == anchor) {
@@ -1003,12 +1011,11 @@ public final class PostImageDownloadPatch {
                 root.offsetDescendantRectToMyCoords(child, rect);
                 if (rect.width() < root.getWidth() / 2
                         && rect.centerY() >= anchorRect.top && rect.centerY() <= anchorRect.bottom) {
-                    views.add(child);
-                    row.add(rect);
+                    row.add(new RowButton(child, rect));
                 }
             }
             if (child instanceof ComponentHost host) {
-                collectRowButtons(root, host, anchor, anchorRect, views, row);
+                collectRowButtons(root, host, anchor, anchorRect, row);
             }
         }
     }
@@ -1050,15 +1057,10 @@ public final class PostImageDownloadPatch {
                 cards.put(root, card);
             }
             card.key = key;
-            final Placement placement;
             //noinspection ConstantConditions
-            if (isShareDescription(anchor.getContentDescription(), shareLabels)) {
-                placement = Placement.LEFT_OF_ANCHOR;
-            } else {
-                synchronized (feedPostKeys) {
-                    placement = feedPostKeys.containsKey(key) ? Placement.BEFORE_LAST_BUTTON : Placement.ROW_END;
-                }
-            }
+            final Placement placement = isShareDescription(anchor.getContentDescription(), shareLabels)
+                    ? Placement.LEFT_OF_ANCHOR
+                    : isLikeButton(anchor) ? Placement.BEFORE_LAST_BUTTON : Placement.ROW_END;
             if (!card.placeButton(root, anchor, anchorRect, placement)) {
                 card.removeButton(root);
             }
@@ -1083,13 +1085,13 @@ public final class PostImageDownloadPatch {
             resetShiftedButtons(root);
             final int size = Math.max(Dim.dp(MIN_BUTTON_DP), Math.min(Dim.dp(MAX_BUTTON_DP), anchor.height()));
 
-            List<View> views = new ArrayList<>();
-            List<Rect> row = new ArrayList<>();
-            collectRowButtons(root, root, anchorView, anchor, views, row);
+            List<RowButton> row = new ArrayList<>();
+            collectRowButtons(root, root, anchorView, anchor, row);
             int leftNeighbor = 0;
             int rowRight = anchor.right;
             Rect last = null;
-            for (Rect rect : row) {
+            for (RowButton rowButton : row) {
+                Rect rect = rowButton.rect();
                 if (rect.right <= anchor.left + Dim.dp(LEFT_NEIGHBOR_TOLERANCE_DP)) {
                     leftNeighbor = Math.max(leftNeighbor, rect.right);
                 }
@@ -1102,19 +1104,20 @@ public final class PostImageDownloadPatch {
             final boolean roomLeft = anchor.left - leftNeighbor >= size;
             final boolean roomAtRowEnd = root.getWidth() - rowRight >= size + Dim.dp(ROW_END_MARGIN_DP);
             final int left;
-            int gapEnd;
             if (placement == Placement.BEFORE_LAST_BUTTON && roomLeft && last != null) {
-                left = shiftButtons(root, anchorView, anchor, views, row, last, size) - size;
-            } else if (placement == Placement.LEFT_OF_ANCHOR ? roomLeft : roomLeft && !roomAtRowEnd) {
+                left = shiftButtons(root, anchorView, anchor, row, last, size) - size;
+            } else if (roomLeft && (placement == Placement.LEFT_OF_ANCHOR || !roomAtRowEnd)) {
                 left = anchor.left - size;
             } else if (roomAtRowEnd) {
                 left = rowRight;
-            } else if (placement == Placement.ROW_END && (gapEnd = findGapEnd(anchor, row, size)) >= 0) {
-                // A narrow card, such as a card of a shelf, has a gap between its buttons.
-                left = gapEnd - size;
             } else {
-                Logger.printDebug(() -> "No room for the download button");
-                return false;
+                // A narrow card, such as a card of a shelf, has a gap between its buttons.
+                final int gapEnd = placement == Placement.ROW_END ? findGapEnd(anchor, row, size) : -1;
+                if (gapEnd < 0) {
+                    Logger.printDebug(() -> "No room for the download button");
+                    return false;
+                }
+                left = gapEnd - size;
             }
             final int top = anchor.centerY() - size / 2;
             button.setBounds(left, top, left + size, top + size);
@@ -1131,20 +1134,24 @@ public final class PostImageDownloadPatch {
          * @return The right end of the widest gap between the buttons of the row that the button fits in,
          *         or -1 if none.
          */
-        private static int findGapEnd(Rect anchor, List<Rect> row, int size) {
-            List<Rect> buttons = new ArrayList<>(row);
+        private static int findGapEnd(Rect anchor, List<RowButton> row, int size) {
+            List<Rect> buttons = new ArrayList<>(row.size() + 1);
             buttons.add(anchor);
+            for (RowButton rowButton : row) {
+                buttons.add(rowButton.rect());
+            }
             buttons.sort(Comparator.comparingInt(rect -> rect.left));
             int gapEnd = -1;
-            int widestGap = 0;
-            int previousRight = Integer.MAX_VALUE;
-            for (Rect rect : buttons) {
+            int widestGap = size - 1;
+            int previousRight = buttons.get(0).right;
+            for (int i = 1, count = buttons.size(); i < count; i++) {
+                Rect rect = buttons.get(i);
                 final int gap = rect.left - previousRight;
-                if (gap >= size && gap > widestGap) {
+                if (gap > widestGap) {
                     widestGap = gap;
                     gapEnd = rect.left;
                 }
-                previousRight = previousRight == Integer.MAX_VALUE ? rect.right : Math.max(previousRight, rect.right);
+                previousRight = Math.max(previousRight, rect.right);
             }
             return gapEnd;
         }
@@ -1155,14 +1162,14 @@ public final class PostImageDownloadPatch {
          * @return The right end of the moved buttons, before they were moved.
          */
         private int shiftButtons(ComponentHost root, View anchorView, Rect anchor,
-                                 List<View> views, List<Rect> row, Rect last, int size) {
+                                 List<RowButton> row, Rect last, int size) {
             List<View> shifted = new ArrayList<>();
             shifted.add(anchorView);
             int right = anchor.right;
-            for (int i = 0, count = views.size(); i < count; i++) {
-                Rect rect = row.get(i);
+            for (RowButton rowButton : row) {
+                Rect rect = rowButton.rect();
                 if (rect.left >= anchor.left && rect.right <= last.left + Dim.dp(LEFT_NEIGHBOR_TOLERANCE_DP)) {
-                    shifted.add(views.get(i));
+                    shifted.add(rowButton.view());
                     right = Math.max(right, rect.right);
                 }
             }
