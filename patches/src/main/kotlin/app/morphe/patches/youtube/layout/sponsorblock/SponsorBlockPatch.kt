@@ -84,6 +84,7 @@ private val sponsorBlockResourcePatch = patch {
                 titleKey = "morphe_appearance_title",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
+                    ListPreference("morphe_sb_chapters"),
                     SwitchPreference("morphe_sb_voting_button", summary = true),
                     SwitchPreference("morphe_sb_compact_skip_button", summary = true),
                     SwitchPreference("morphe_sb_auto_hide_skip_button", summary = true),
@@ -91,7 +92,6 @@ private val sponsorBlockResourcePatch = patch {
                     SwitchPreference("morphe_sb_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
                     ListPreference(key = "morphe_sb_toast_on_skip_duration"),
                     SwitchPreference("morphe_sb_video_length_without_segments", summary = true),
-                    ListPreference("morphe_sb_chapters"),
                     SwitchPreference("morphe_sb_square_layout", summary = true)
                 )
             ),
