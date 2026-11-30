@@ -16,6 +16,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object NeutralPaletteToStringFingerprint : Fingerprint(
@@ -216,5 +217,55 @@ internal object SheetIndicatorConstructorFingerprint : Fingerprint(
             smali = "Landroid/graphics/drawable/GradientDrawable;->setColor(I)V",
             location = MatchAfterWithin(3)
         )
+    )
+)
+
+/**
+ * Extension stub flipped to true on Reddit versions that have the recolorable logo drawables.
+ */
+internal object IsLogoSupportedFingerprint : Fingerprint(
+    definingClass = EXTENSION_CLASS,
+    name = "isLogoSupported",
+    returnType = "Z",
+    parameters = listOf()
+)
+
+/**
+ * Search bar Snoo logo drawable lookup.
+ */
+internal object SearchSnooLogoFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, "icon_global_search_snoo")
+    )
+)
+
+/**
+ * Full-color Reddit brand logo drawable lookup.
+ */
+internal object BrandFullColorLogoFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, "icon_brand_full_color")
+    )
+)
+
+/**
+ * Snoo logo drawable lookup.
+ */
+internal object SnooLogoFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, "icon_snoo_logo")
+    )
+)
+
+/**
+ * Legacy activity theme setup where Reddit applies its XML theme before views are created.
+ */
+internal object ThemeDelegateOnCreateFingerprint : Fingerprint(
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        string("RedditThemeDelegate.onPreCreate"),
+        methodCall(definingClass = "Landroid/content/Context;", name = "setTheme")
     )
 )

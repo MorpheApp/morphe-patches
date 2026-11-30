@@ -7,20 +7,25 @@
 
 package app.morphe.extension.reddit.patches;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.View;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -71,6 +76,11 @@ public final class ThemePatch {
      * Minimum contrast of text on a tinted fill (WCAG AA).
      */
     private static final double MIN_TEXT_CONTRAST = 4.5;
+
+    private static final float DARK_LUMINANCE_THRESHOLD = 0.5f;
+    private static final String LEGACY_STYLE_PREFIX = "MorpheThemeLegacy";
+    private static final String LOGO_PREFIX = "morphe_theme_";
+    private static final Map<Integer, Integer> LOGO_RES_CACHE = new HashMap<>();
 
     public enum ThemeBackground {
         APP_DEFAULT(0xFFFFFFFF, 0xFF0E1113),
@@ -127,6 +137,17 @@ public final class ThemePatch {
             final int color = darkTheme ? dark : light;
             return materialYou ? context.getColor(color) : color;
         }
+
+        @Nullable
+        public String getLegacyStyleSuffix() {
+            return switch (this) {
+                case MATERIAL_YOU_NEUTRAL -> "Neutral";
+                case MATERIAL_YOU_PRIMARY -> "Primary";
+                case MATERIAL_YOU_SECONDARY -> "Secondary";
+                case MATERIAL_YOU_TERTIARY -> "Tertiary";
+                default -> null;
+            };
+        }
     }
 
     public static final class CustomColorAvailability implements Setting.Availability {
@@ -181,6 +202,14 @@ public final class ThemePatch {
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * @return If the app version supports coloring the Reddit logo.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isLogoSupported() {
         return false; // Modified during patching.
     }
 
@@ -446,6 +475,104 @@ public final class ThemePatch {
 
         // Keep the opacity of each stop of the fade.
         return toComposeColor(ColorUtils.setAlphaComponent(background, Color.alpha(toColor(original))));
+    }
+
+    /**
+     * Injection point.
+     */
+    @SuppressLint("DiscouragedApi")
+    public static int getLogoResource(int original) {
+        try {
+            if (!isPatchIncluded()
+                    || !isLogoSupported()
+                    || Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+                    || !Settings.THEME_LOGO.get()) {
+                return original;
+            }
+
+            synchronized (LOGO_RES_CACHE) {
+                Integer cached = LOGO_RES_CACHE.get(original);
+                if (cached != null) {
+                    return cached;
+                }
+
+                Context context = Utils.getContext();
+                if (context == null) {
+                    return original;
+                }
+
+                Resources res = context.getResources();
+                String entry = res.getResourceEntryName(original);
+                final int mapped = res.getIdentifier(
+                        LOGO_PREFIX + entry,
+                        "drawable",
+                        res.getResourcePackageName(original)
+                );
+                final int result = mapped != 0 ? mapped : original;
+                LOGO_RES_CACHE.put(original, result);
+                return result;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getLogoResource failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    @SuppressLint("DiscouragedApi")
+    public static void onThemeSet(@Nullable Context context, int themeId) {
+        try {
+            if (context == null
+                    || themeId == 0
+                    || !isPatchIncluded()
+                    || Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                return;
+            }
+
+            Resources res = context.getResources();
+            String pkg = res.getResourcePackageName(themeId);
+            final int attr = res.getIdentifier("rdt_ds_color_canvas", "attr", pkg);
+            if (attr == 0) {
+                return;
+            }
+
+            Resources.Theme theme = context.getTheme();
+            TypedValue tv = new TypedValue();
+            if (!theme.resolveAttribute(attr, tv, true)) {
+                return;
+            }
+
+            final int canvasColor;
+            if (tv.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                    && tv.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+                canvasColor = tv.data;
+            } else if (tv.resourceId != 0) {
+                canvasColor = res.getColor(tv.resourceId, theme);
+            } else {
+                return;
+            }
+
+            final boolean dark = Color.luminance(canvasColor) < DARK_LUMINANCE_THRESHOLD;
+            ThemeBackground preset = (dark ? Settings.THEME_DARK : Settings.THEME_LIGHT).get();
+            String suffix = preset.getLegacyStyleSuffix();
+            if (suffix == null || !preset.isAvailable(dark)) {
+                return;
+            }
+
+            final int style = res.getIdentifier(
+                    LEGACY_STYLE_PREFIX + (dark ? "Dark" : "Light") + suffix,
+                    "style",
+                    pkg
+            );
+            if (style != 0) {
+                theme.applyStyle(style, true);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onThemeSet failure", ex);
+        }
     }
 
     @ColorInt

@@ -13,9 +13,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.misc.extension.hooks.redditApplicationOnCreateHook
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -23,13 +26,13 @@ import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ThemePatch;"
+internal const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ThemePatch;"
 
 @Suppress("unused")
 val themePatch = patch(
     name = "Theme",
-    description = "Adds options to change the background color of the light and dark themes. " +
-            "This patch works with Reddit 2026.37.0 and newer."
+    description = "Adds options to change the background color of the light and dark themes " +
+            "and to color the Reddit logo with the wallpaper accent. This patch works with Reddit 2026.37.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -174,6 +177,22 @@ val themePatch = patch(
                     move-result v$register
                 """
             )
+        }
+
+        // endregion
+
+        // region Logo and older screens.
+
+        // Older versions do not have the search bar logo.
+        if (is_2026_46_0_or_greater) {
+            generateAccentLogos()
+            hookLogoCallSites()
+            IsLogoSupportedFingerprint.method.returnEarly(true)
+        }
+
+        if (is_2026_40_0_or_greater) {
+            generateLegacyThemes()
+            hookLegacyTheme()
         }
 
         // endregion
