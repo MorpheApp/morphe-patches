@@ -65,7 +65,6 @@ import app.morphe.extension.reddit.patches.SearchHiddenProfilesPatch;
 import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
-import app.morphe.extension.reddit.patches.SkipMaturePostDialogPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
@@ -126,7 +125,6 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                 DoubleTapUpvotePatch.isPatchIncluded() ||
                 KeepMediaViewerInSubredditPatch.isPatchIncluded() ||
                 RemoveSubRedditDialogPatch.isPatchIncluded() ||
-                SkipMaturePostDialogPatch.isPatchIncluded() ||
                 SearchHiddenProfilesPatch.isPatchIncluded() ||
                 HighQualityAvatarsPatch.isPatchIncluded() ||
                 ImmersiveModePatch.isPatchIncluded() ||
@@ -625,14 +623,11 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
             ));
             group.addPreference(new BooleanSettingPreference(
                     context,
-                    Settings.REMOVE_NOTIFICATION_DIALOG
+                    Settings.REMOVE_MATURE_POST_DIALOG
             ));
-        }
-
-        if (SkipMaturePostDialogPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
-                    Settings.SKIP_MATURE_POST_DIALOG
+                    Settings.REMOVE_NOTIFICATION_DIALOG
             ));
         }
 
