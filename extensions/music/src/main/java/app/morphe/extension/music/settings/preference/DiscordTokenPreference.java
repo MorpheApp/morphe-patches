@@ -17,9 +17,9 @@ import android.util.AttributeSet;
 import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
@@ -27,11 +27,15 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import app.morphe.extension.music.patches.discordrpc.DiscordRpcManager;
+import app.morphe.extension.music.patches.discordrpc.DiscordApi;
+import app.morphe.extension.music.patches.discordrpc.DiscordRpcPatch;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -42,6 +46,26 @@ public class DiscordTokenPreference extends Preference {
 
     private static final int STATUS_COLOR_ERROR = 0xFFE53935;
     private static final int STATUS_COLOR_SUCCESS = 0xFF43A047;
+
+    private static final String LOGIN_URL = "https://discord.com/login";
+    /**
+     * Discord opens the app at this path after the login.
+     */
+    private static final String LOGGED_IN_PATH = "discord.com/channels";
+
+    /**
+     * Reads the token of the logged in web app. Returns an empty string if there is none.
+     */
+    private static final String READ_TOKEN_SCRIPT = "(function(){try{"
+            + "var f=document.createElement('iframe');document.body.appendChild(f);"
+            + "var t=f.contentWindow.localStorage.getItem('token');f.remove();"
+            + "if(t)return t;"
+            + "}catch(e){}"
+            + "try{"
+            + "var m=webpackChunkdiscord_app.push([[Symbol()],{},e=>{for(let c of Object.values(e.c)){try{if(c.exports?.default?.getToken)return c.exports.default.getToken();}catch(x){}}}]);"
+            + "webpackChunkdiscord_app.pop();"
+            + "return m||'';"
+            + "}catch(e){return '';}})()";
 
     public DiscordTokenPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -80,6 +104,17 @@ public class DiscordTokenPreference extends Preference {
         return !Settings.DISCORD_RPC_TOKEN.get().isBlank();
     }
 
+    private void saveToken(String token, String toastKey) {
+        if (token.isEmpty()) {
+            Settings.DISCORD_RPC_TOKEN.resetToDefault();
+        } else {
+            Settings.DISCORD_RPC_TOKEN.save(token);
+        }
+        updateSummary();
+        DiscordRpcPatch.onTokenChanged();
+        Utils.showToastShort(str(toastKey));
+    }
+
     @Override
     protected void onClick() {
         showDialog();
@@ -96,26 +131,19 @@ public class DiscordTokenPreference extends Preference {
         instruction.setText(str("morphe_music_discord_rpc_token_dialog_instruction"));
         instruction.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         instruction.setTextColor(ThemeUtils.getAppForegroundColor());
-        LinearLayout.LayoutParams instructionParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams instructionParams = matchWidth();
         instructionParams.bottomMargin = Dim.dp12;
         content.addView(instruction, instructionParams);
 
         EditText tokenInput = ThemedInput.create(context);
         tokenInput.setHint(str("morphe_music_discord_rpc_token_dialog_hint"));
         if (loggedIn) {
-            String currentToken = Settings.DISCORD_RPC_TOKEN.get();
-            tokenInput.setText(currentToken);
-            tokenInput.setSelection(currentToken.length());
+            setText(tokenInput, Settings.DISCORD_RPC_TOKEN.get());
         }
-        content.addView(tokenInput, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+        content.addView(tokenInput, matchWidth());
 
         TextView status = new TextView(context);
         status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        status.setTextColor(ThemeUtils.getAppForegroundColor());
         status.setVisibility(View.GONE);
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
@@ -126,145 +154,106 @@ public class DiscordTokenPreference extends Preference {
                 str("morphe_settings_save"),
                 () -> {
                     String token = tokenInput.getText().toString().trim();
-                    if (token.isEmpty()) {
-                        Settings.DISCORD_RPC_TOKEN.resetToDefault();
-                        updateSummary();
-                        DiscordRpcManager.getInstance().onSettingsChanged();
-                        Utils.showToastShort(str("morphe_music_discord_rpc_token_toast_cleared"));
-                    } else {
-                        Settings.DISCORD_RPC_TOKEN.save(token);
-                        updateSummary();
-                        DiscordRpcManager.getInstance().onSettingsChanged();
-                        Utils.showToastShort(str("morphe_music_discord_rpc_token_toast_saved"));
-                    }
+                    saveToken(token, token.isEmpty()
+                            ? "morphe_music_discord_rpc_token_toast_cleared"
+                            : "morphe_music_discord_rpc_token_toast_saved");
                 },
                 null,
                 loggedIn ? str("morphe_music_scrobbling_log_out") : null,
-                loggedIn ? () -> {
-                    Settings.DISCORD_RPC_TOKEN.resetToDefault();
-                    updateSummary();
-                    DiscordRpcManager.getInstance().onSettingsChanged();
-                    Utils.showToastShort(str("morphe_music_scrobbling_logged_out_toast"));
-                } : null,
+                loggedIn ? () -> saveToken("", "morphe_music_scrobbling_logged_out_toast") : null,
                 true
         );
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
-
-        Button loginBtn = CustomDialog.createButton(context, null,
+        Button loginButton = CustomDialog.createButton(context, null,
                 str("morphe_music_discord_rpc_login_button"),
-                () -> showWebLoginDialog(context, tokenInput, status),
+                () -> showLoginDialog(context, tokenInput, status),
                 false, false);
 
-        Button verifyBtn = CustomDialog.createButton(context, null,
+        Button verifyButton = CustomDialog.createButton(context, null,
                 str("morphe_music_listenbrainz_token_dialog_verify"),
-                () -> {
-                    String token = tokenInput.getText().toString().trim();
-                    if (token.isEmpty()) {
-                        showStatus(status, str("morphe_music_discord_rpc_token_status_empty"), STATUS_COLOR_ERROR);
-                        return;
-                    }
-                    showStatus(status, str("morphe_music_discord_rpc_token_status_validating"), ThemeUtils.getAppForegroundColor());
-                    Utils.runOnBackgroundThread(() -> {
-                        try {
-                            DiscordRpcManager.TokenValidation validation = DiscordRpcManager.validateToken(token);
-                            Utils.runOnMainThread(() -> {
-                                if (validation.valid) {
-                                    showStatus(status,
-                                            str("morphe_music_discord_rpc_token_status_valid", validation.username),
-                                            STATUS_COLOR_SUCCESS);
-                                } else {
-                                    showStatus(status,
-                                            str("morphe_music_discord_rpc_token_status_invalid", validation.message),
-                                            STATUS_COLOR_ERROR);
-                                }
-                            });
-                        } catch (Exception ex) {
-                            Utils.runOnMainThread(() ->
-                                    showStatus(status,
-                                            str("morphe_music_discord_rpc_token_status_invalid", ex.getMessage()),
-                                            STATUS_COLOR_ERROR));
-                        }
-                    });
-                },
+                () -> verifyToken(tokenInput.getText().toString().trim(), status),
                 false, false);
 
         LinearLayout actionRow = new LinearLayout(context);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams actionRowParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams actionRowParams = matchWidth();
         actionRowParams.topMargin = Dim.dp12;
         LinearLayout.LayoutParams leftParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
         leftParams.rightMargin = Dim.dp4;
         LinearLayout.LayoutParams rightParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
         rightParams.leftMargin = Dim.dp4;
-        actionRow.addView(loginBtn, leftParams);
-        actionRow.addView(verifyBtn, rightParams);
+        actionRow.addView(loginButton, leftParams);
+        actionRow.addView(verifyButton, rightParams);
         content.addView(actionRow, actionRowParams);
 
-        LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
+        LinearLayout.LayoutParams statusParams = matchWidth();
         statusParams.topMargin = Dim.dp12;
         content.addView(status, statusParams);
 
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT));
+        // CustomDialog layout order: [title, buttonContainer]. Insert custom content before the buttons.
+        LinearLayout mainLayout = dialogPair.second;
+        mainLayout.addView(content, mainLayout.getChildCount() - 1, matchWidth());
 
-        dialog.show();
+        dialogPair.first.show();
     }
 
+    private static void verifyToken(String token, TextView status) {
+        if (token.isEmpty()) {
+            showStatus(status, str("morphe_music_discord_rpc_token_status_empty"), STATUS_COLOR_ERROR);
+            return;
+        }
+
+        showStatus(status, str("morphe_music_discord_rpc_token_status_validating"),
+                ThemeUtils.getAppForegroundColor());
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                String userName = DiscordApi.fetchUserName(token);
+                Utils.runOnMainThread(() -> showStatus(status,
+                        str("morphe_music_discord_rpc_token_status_valid", userName),
+                        STATUS_COLOR_SUCCESS));
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Discord token verification failed", ex);
+                Utils.runOnMainThread(() -> showStatus(status,
+                        str("morphe_music_discord_rpc_token_status_invalid", ex.getMessage()),
+                        STATUS_COLOR_ERROR));
+            }
+        });
+    }
+
+    /**
+     * Opens the Discord login page, and fills in the token of the account once logged in.
+     */
     @SuppressLint("SetJavaScriptEnabled")
-    private static void showWebLoginDialog(Context context, EditText tokenInput, TextView status) {
-        Dialog webDialog = new Dialog(context);
+    private static void showLoginDialog(Context context, EditText tokenInput, TextView status) {
+        Dialog dialog = new Dialog(context);
         WebView webView = new WebView(context);
-        WebSettings ws = webView.getSettings();
-        ws.setJavaScriptEnabled(true);
-        ws.setDomStorageEnabled(true);
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.getSettings().setDomStorageEnabled(true);
 
-        AtomicBoolean extracted = new AtomicBoolean(false);
-
-        java.util.function.Consumer<String> deliverToken = raw -> {
-            if (raw == null) return;
-            String cleaned = raw.replace("\"", "").trim();
-            if (cleaned.isEmpty() || "null".equalsIgnoreCase(cleaned) || "undefined".equalsIgnoreCase(cleaned)) {
+        AtomicBoolean found = new AtomicBoolean();
+        TokenReceiver receiver = token -> {
+            if (token == null) return;
+            String cleaned = token.replace("\"", "").trim();
+            if (cleaned.isEmpty() || cleaned.equals("null") || !found.compareAndSet(false, true)) {
                 return;
             }
-            if (extracted.compareAndSet(false, true)) {
-                Utils.runOnMainThread(() -> {
-                    tokenInput.setText(cleaned);
-                    tokenInput.setSelection(cleaned.length());
-                    showStatus(status, str("morphe_music_discord_rpc_token_extracted"), STATUS_COLOR_SUCCESS);
-                    if (webDialog.isShowing()) {
-                        webDialog.dismiss();
-                    }
-                });
-            }
+            Utils.runOnMainThread(() -> {
+                setText(tokenInput, cleaned);
+                showStatus(status, str("morphe_music_discord_rpc_token_extracted"), STATUS_COLOR_SUCCESS);
+                dialog.dismiss();
+            });
         };
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return false;
-            }
-
-            @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                if (!extracted.get() && request != null && request.getUrl() != null) {
-                    String url = request.getUrl().toString();
-                    if (url.contains("discord.com/api/")) {
-                        Map<String, String> headers = request.getRequestHeaders();
-                        if (headers != null) {
-                            String auth = headers.get("Authorization");
-                            if (auth == null) auth = headers.get("authorization");
-                            if (auth != null && !auth.isBlank() && !auth.startsWith("Basic ")) {
-                                deliverToken.accept(auth);
-                            }
-                        }
+                // Called on a background thread.
+                if (!found.get() && request.getUrl().toString().contains("discord.com/api/")) {
+                    Map<String, String> headers = request.getRequestHeaders();
+                    String authorization = headers.get("Authorization");
+                    if (authorization == null) authorization = headers.get("authorization");
+                    if (authorization != null && !authorization.startsWith("Basic ")) {
+                        receiver.receive(authorization);
                     }
                 }
                 return super.shouldInterceptRequest(view, request);
@@ -273,49 +262,45 @@ public class DiscordTokenPreference extends Preference {
             @Override
             public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
                 super.doUpdateVisitedHistory(view, url, isReload);
-                tryExtractFromJs(view, url, deliverToken, extracted);
+                readToken(view, url);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                tryExtractFromJs(view, url, deliverToken, extracted);
+                readToken(view, url);
+            }
+
+            private void readToken(WebView view, @Nullable String url) {
+                if (!found.get() && url != null && url.contains(LOGGED_IN_PATH)) {
+                    view.evaluateJavascript(READ_TOKEN_SCRIPT, receiver::receive);
+                }
             }
         });
 
-        webDialog.setOnDismissListener(d -> webView.destroy());
-        webView.loadUrl("https://discord.com/login");
-        webDialog.setContentView(webView);
-        if (webDialog.getWindow() != null) {
-            webDialog.getWindow().setLayout(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.MATCH_PARENT);
+        dialog.setOnDismissListener(d -> webView.destroy());
+        dialog.setContentView(webView);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT);
         }
-        webDialog.show();
+        webView.loadUrl(LOGIN_URL);
+        dialog.show();
     }
 
-    private static void tryExtractFromJs(
-            WebView view,
-            String url,
-            java.util.function.Consumer<String> deliverToken,
-            AtomicBoolean extracted
-    ) {
-        if (extracted.get() || url == null || !url.contains("discord.com/channels")) {
-            return;
-        }
-        view.evaluateJavascript(
-                "(function(){try{" +
-                        "var f=document.createElement('iframe');document.body.appendChild(f);" +
-                        "var t=f.contentWindow.localStorage.getItem('token');f.remove();" +
-                        "if(t)return t;" +
-                        "}catch(e){}" +
-                        "try{" +
-                        "var m=webpackChunkdiscord_app.push([[Symbol()],{},e=>{for(let c of Object.values(e.c)){try{if(c.exports?.default?.getToken)return c.exports.default.getToken();}catch(x){}}}]);" +
-                        "webpackChunkdiscord_app.pop();" +
-                        "return m||'';" +
-                        "}catch(e){return '';}})()",
-                deliverToken::accept
-        );
+    private interface TokenReceiver {
+        void receive(@Nullable String token);
+    }
+
+    private static LinearLayout.LayoutParams matchWidth() {
+        return new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+    }
+
+    private static void setText(EditText input, String text) {
+        input.setText(text);
+        input.setSelection(text.length());
     }
 
     private static void showStatus(TextView status, CharSequence text, int color) {

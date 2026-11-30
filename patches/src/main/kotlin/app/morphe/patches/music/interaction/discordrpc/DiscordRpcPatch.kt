@@ -29,7 +29,7 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/discord
 @Suppress("unused")
 val discordRpcPatch = patch(
     name = "Discord Rich Presence",
-    description = "Adds Discord Rich Presence support to display currently playing tracks on Discord."
+    description = "Adds an option to show the playing track on your Discord profile."
 ) {
     dependsOn(
         sharedExtensionPatch,

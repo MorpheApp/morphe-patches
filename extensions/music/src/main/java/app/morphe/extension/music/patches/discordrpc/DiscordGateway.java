@@ -7,332 +7,318 @@
 
 package app.morphe.extension.music.patches.discordrpc;
 
+import androidx.annotation.Nullable;
+
+import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 
 /**
- * Discord Gateway v10 WebSocket client, modeled after Metrolist's DiscordGateway
- * and DiscordReconnectStrategy.
+ * Connection to the Discord gateway (API v10, JSON encoding) as the user of the token.
+ * <p>
+ * All methods must be called on the executor, and all socket events are handled there too.
  */
-public final class DiscordGateway {
-    private static final String DEFAULT_GATEWAY_URL = "wss://gateway.discord.gg/?v=10&encoding=json";
-    private static final long DEFAULT_HEARTBEAT_MS = 41250L;
+final class DiscordGateway {
 
-    private static final int OP_DISPATCH = 0;
-    private static final int OP_HEARTBEAT = 1;
-    private static final int OP_IDENTIFY = 2;
-    private static final int OP_RESUME = 6;
-    private static final int OP_RECONNECT = 7;
-    private static final int OP_INVALID_SESSION = 9;
-    private static final int OP_HELLO = 10;
-    private static final int OP_HEARTBEAT_ACK = 11;
-
-    public interface Callback {
+    interface Listener {
+        /**
+         * The session is ready for presence updates, after a new session or a resumed one.
+         */
         void onReady();
-        void onFatalAuthError(int code);
-        void onDisconnected();
     }
 
-    public interface TokenProvider {
-        String getToken();
-        boolean isConnectionAllowed();
+    private static final String GATEWAY_URL = "wss://gateway.discord.gg";
+    private static final String GATEWAY_QUERY = "/?v=10&encoding=json";
+
+    private static final int OPCODE_DISPATCH = 0;
+    private static final int OPCODE_HEARTBEAT = 1;
+    private static final int OPCODE_IDENTIFY = 2;
+    private static final int OPCODE_RESUME = 6;
+    private static final int OPCODE_RECONNECT = 7;
+    private static final int OPCODE_INVALID_SESSION = 9;
+    private static final int OPCODE_HELLO = 10;
+    private static final int OPCODE_HEARTBEAT_ACK = 11;
+
+    /**
+     * Any close code other than 1000 and 1001 keeps the session, so it can be resumed.
+     */
+    private static final int CLOSE_KEEP_SESSION = 4000;
+    private static final int CLOSE_AUTHENTICATION_FAILED = 4004;
+    private static final int CLOSE_INVALID_SEQUENCE = 4007;
+    private static final int CLOSE_SESSION_TIMED_OUT = 4009;
+    private static final int CLOSE_FATAL_FIRST = 4010;
+    private static final int CLOSE_FATAL_LAST = 4014;
+
+    private static final long RECONNECT_MIN_DELAY_MS = 1_000;
+    private static final long RECONNECT_MAX_DELAY_MS = 60_000;
+    private static final int RECONNECT_MAX_DOUBLINGS = 6;
+    private static final long INVALID_SESSION_DELAY_MS = 2_000;
+
+    private final ScheduledExecutorService executor;
+    private final Listener listener;
+
+    /**
+     * Current connection, open or still connecting.
+     */
+    @Nullable
+    private DiscordWebSocket socket;
+    private boolean ready;
+    @Nullable
+    private String token;
+
+    @Nullable
+    private String sessionId;
+    @Nullable
+    private String resumeUrl;
+    private int sequence;
+
+    @Nullable
+    private ScheduledFuture<?> heartbeat;
+    private boolean heartbeatAcknowledged;
+    @Nullable
+    private ScheduledFuture<?> reconnect;
+    private int failedConnects;
+    /**
+     * Discord refused the token, so connecting again can not succeed until the token changes.
+     */
+    private boolean refused;
+
+    DiscordGateway(ScheduledExecutorService executor, Listener listener) {
+        this.executor = executor;
+        this.listener = listener;
     }
 
-    private final String appId;
-    private final TokenProvider tokenProvider;
-    private final Callback callback;
-
-    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    private final AtomicLong generation = new AtomicLong(0L);
-
-    private volatile DiscordWebSocket socket;
-    private volatile Thread connectionThread;
-    private volatile ScheduledFuture<?> heartbeatFuture;
-    private volatile ScheduledFuture<?> reconnectFuture;
-
-    private volatile String gatewayUrl = DEFAULT_GATEWAY_URL;
-    private volatile String sessionId;
-    private volatile int currentSeq;
-    private volatile long lastAckAtMs;
-    private volatile boolean ready;
-    private volatile int reconnectAttempt;
-
-    public DiscordGateway(String appId, TokenProvider tokenProvider, Callback callback) {
-        this.appId = appId;
-        this.tokenProvider = tokenProvider;
-        this.callback = callback;
+    boolean isReady() {
+        return ready;
     }
 
-    public boolean isReady() {
-        DiscordWebSocket ws = this.socket;
-        return ready && ws != null && ws.isOpen();
-    }
-
-    public synchronized void connect() {
-        if (!tokenProvider.isConnectionAllowed()) return;
-        if (socket != null && socket.isOpen()) return;
-
-        long gen = generation.incrementAndGet();
-        cancelFutures();
-        ready = false;
-
-        final String url = gatewayUrl;
-        final boolean shouldResume = sessionId != null && currentSeq > 0;
-
-        connectionThread = new Thread(() -> runConnection(gen, url, shouldResume), "Morphe-DiscordGW");
-        connectionThread.setDaemon(true);
-        connectionThread.start();
-    }
-
-    public synchronized void disconnect(String finalPresenceFrame) {
-        generation.incrementAndGet();
-        cancelFutures();
-        ready = false;
-        DiscordWebSocket ws = this.socket;
-        this.socket = null;
-        if (ws != null) {
-            if (finalPresenceFrame != null && ws.isOpen()) {
-                ws.sendText(finalPresenceFrame);
-            }
-            ws.close(1000, "disconnect");
+    /**
+     * Connects if not already connected, connecting or waiting to reconnect.
+     */
+    void connect(String token) {
+        if (!token.equals(this.token)) {
+            disconnect();
+            this.token = token;
         }
-    }
+        if (refused || socket != null || reconnect != null) return;
 
-    public synchronized void resetSession() {
-        sessionId = null;
-        currentSeq = 0;
-        reconnectAttempt = 0;
-        gatewayUrl = DEFAULT_GATEWAY_URL;
-    }
-
-    public boolean sendFrame(String json) {
-        DiscordWebSocket ws = this.socket;
-        if (ws == null || !ws.isOpen() || !tokenProvider.isConnectionAllowed()) {
-            return false;
-        }
-        return ws.sendText(json);
-    }
-
-    private void runConnection(long gen, String url, boolean resumeSession) {
-        DiscordWebSocket ws = new DiscordWebSocket(url, DiscordSuperProperties.USER_AGENT, new DiscordWebSocket.Listener() {
+        boolean resume = sessionId != null && resumeUrl != null;
+        String url = (resume ? resumeUrl : GATEWAY_URL) + GATEWAY_QUERY;
+        DiscordWebSocket newSocket = new DiscordWebSocket(url, DiscordApi.USER_AGENT, new DiscordWebSocket.Listener() {
             @Override
-            public void onOpen() {
-                if (generation.get() != gen) return;
-                lastAckAtMs = System.currentTimeMillis();
-                Logger.printDebug(() -> "DiscordGateway connected to " + url);
+            public void onOpen(DiscordWebSocket source) {
+                Logger.printDebug(() -> "Discord gateway connected");
             }
 
             @Override
-            public void onTextMessage(String text) {
-                if (generation.get() != gen) return;
-                handleFrame(text, gen, resumeSession);
+            public void onMessage(DiscordWebSocket source, String text) {
+                executor.execute(() -> {
+                    if (source == socket) handleMessage(text);
+                });
             }
 
             @Override
-            public void onClose(int code, String reason) {
-                handleClose(code, gen);
-            }
-
-            @Override
-            public void onError(Throwable error) {
-                Logger.printDebug(() -> "DiscordGateway error: " + error.getMessage());
+            public void onClose(DiscordWebSocket source, int code) {
+                executor.execute(() -> {
+                    if (source == socket) handleConnectionLost(code);
+                });
             }
         });
-
-        this.socket = ws;
-        ws.connectAndListen();
+        socket = newSocket;
+        newSocket.start();
     }
 
-    private void handleFrame(String text, long gen, boolean resumeSession) {
-        try {
-            JSONObject root = new JSONObject(text);
-            int op = root.optInt("op", -1);
-            String t = root.isNull("t") ? null : root.optString("t", null);
-            int s = root.optInt("s", 0);
-            if (s > 0) currentSeq = s;
+    /**
+     * Ends the connection and the session, which removes the presence of the session.
+     */
+    void disconnect() {
+        cancelReconnect();
+        sessionId = null;
+        resumeUrl = null;
+        sequence = 0;
+        failedConnects = 0;
+        refused = false;
+        closeSocket(DiscordWebSocket.CLOSE_NORMAL);
+    }
 
-            switch (op) {
-                case OP_HELLO: {
-                    JSONObject d = root.optJSONObject("d");
-                    long interval = d != null ? d.optLong("heartbeat_interval", DEFAULT_HEARTBEAT_MS) : DEFAULT_HEARTBEAT_MS;
-                    startHeartbeat(interval, gen);
-                    String token = tokenProvider.getToken();
-                    if (token == null || token.isBlank()) {
-                        disconnect(null);
-                        return;
-                    }
-                    if (resumeSession && sessionId != null && currentSeq > 0) {
-                        sendResume(token, sessionId, currentSeq);
+    /**
+     * @return If the payload was sent. False if the session is not ready.
+     */
+    boolean send(String payload) {
+        DiscordWebSocket current = socket;
+        return ready && current != null && current.send(payload);
+    }
+
+    private void handleMessage(String text) {
+        try {
+            JSONObject message = new JSONObject(text);
+            if (!message.isNull("s")) {
+                sequence = message.getInt("s");
+            }
+
+            switch (message.getInt("op")) {
+                case OPCODE_HELLO:
+                    startHeartbeat(message.getJSONObject("d").getLong("heartbeat_interval"));
+                    if (sessionId != null) {
+                        sendResume();
                     } else {
-                        sendIdentify(token);
+                        sendIdentify();
                     }
                     break;
-                }
-                case OP_HEARTBEAT_ACK:
-                    lastAckAtMs = System.currentTimeMillis();
+                case OPCODE_HEARTBEAT_ACK:
+                    heartbeatAcknowledged = true;
                     break;
-                case OP_HEARTBEAT:
+                case OPCODE_HEARTBEAT:
                     sendHeartbeat();
                     break;
-                case OP_DISPATCH:
-                    if ("READY".equals(t)) {
-                        JSONObject d = root.optJSONObject("d");
-                        if (d != null) {
-                            sessionId = d.optString("session_id", sessionId);
-                            String resumeUrl = d.optString("resume_gateway_url", "");
-                            if (!resumeUrl.isBlank()) {
-                                gatewayUrl = resumeUrl + (resumeUrl.contains("?") ? "&" : "?") + "v=10&encoding=json";
-                            }
-                        }
-                        reconnectAttempt = 0;
-                        ready = true;
-                        callback.onReady();
-                    } else if ("RESUMED".equals(t)) {
-                        reconnectAttempt = 0;
-                        ready = true;
-                        callback.onReady();
-                    }
+                case OPCODE_DISPATCH:
+                    onDispatch(message.optString("t"), message.optJSONObject("d"));
                     break;
-                case OP_INVALID_SESSION: {
-                    boolean resumable = root.optBoolean("d", false);
-                    Logger.printDebug(() -> "DiscordGateway INVALID_SESSION resumable=" + resumable);
-                    if (!resumable) {
-                        resetSession();
-                    }
-                    closeCurrentForReconnect(4000, "invalid session");
+                case OPCODE_RECONNECT:
+                    Logger.printDebug(() -> "Discord gateway asked to reconnect");
+                    reconnectNow();
                     break;
-                }
-                case OP_RECONNECT:
-                    Logger.printDebug(() -> "DiscordGateway RECONNECT requested");
-                    closeCurrentForReconnect(4000, "reconnect");
+                case OPCODE_INVALID_SESSION:
+                    Logger.printDebug(() -> "Discord gateway session is invalid");
+                    if (!message.optBoolean("d")) {
+                        sessionId = null;
+                        resumeUrl = null;
+                    }
+                    closeSocket(CLOSE_KEEP_SESSION);
+                    scheduleReconnect(INVALID_SESSION_DELAY_MS);
                     break;
                 default:
                     break;
             }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "DiscordGateway handleFrame error: " + ex.getMessage());
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not handle Discord gateway message", ex);
         }
     }
 
-    private void sendIdentify(String token) {
-        try {
-            JSONObject d = new JSONObject();
-            d.put("token", token);
-            d.put("intents", 0);
-            d.put("properties", DiscordSuperProperties.buildIdentifyProperties(appId));
-            d.put("compress", false);
-
-            JSONObject root = new JSONObject();
-            root.put("op", OP_IDENTIFY);
-            root.put("d", d);
-            sendFrame(root.toString());
-        } catch (Exception ex) {
-            Logger.printException(() -> "DiscordGateway sendIdentify failed", ex);
-        }
-    }
-
-    private void sendResume(String token, String sid, int seq) {
-        try {
-            JSONObject d = new JSONObject();
-            d.put("token", token);
-            d.put("session_id", sid);
-            d.put("seq", seq);
-
-            JSONObject root = new JSONObject();
-            root.put("op", OP_RESUME);
-            root.put("d", d);
-            sendFrame(root.toString());
-        } catch (Exception ex) {
-            Logger.printException(() -> "DiscordGateway sendResume failed", ex);
-        }
-    }
-
-    private void sendHeartbeat() {
-        try {
-            JSONObject root = new JSONObject();
-            root.put("op", OP_HEARTBEAT);
-            root.put("d", currentSeq > 0 ? currentSeq : JSONObject.NULL);
-            sendFrame(root.toString());
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "DiscordGateway sendHeartbeat failed: " + ex.getMessage());
-        }
-    }
-
-    private void startHeartbeat(long intervalMs, long gen) {
-        cancelHeartbeat();
-        long jitteredMs = Math.max(5000L, (long) (intervalMs * 0.9));
-        lastAckAtMs = System.currentTimeMillis();
-        heartbeatFuture = scheduler.scheduleAtFixedRate(() -> {
-            if (generation.get() != gen) return;
-            DiscordWebSocket ws = this.socket;
-            if (ws == null || !ws.isOpen()) return;
-            if (System.currentTimeMillis() - lastAckAtMs > intervalMs + 15000L) {
-                Logger.printDebug(() -> "DiscordGateway heartbeat timeout");
-                closeCurrentForReconnect(4000, "heartbeat timeout");
-                return;
-            }
-            sendHeartbeat();
-        }, jitteredMs, jitteredMs, TimeUnit.MILLISECONDS);
-    }
-
-    private void closeCurrentForReconnect(int code, String reason) {
-        DiscordWebSocket ws = this.socket;
-        if (ws != null) {
-            ws.close(code, reason);
-        }
-    }
-
-    private synchronized void handleClose(int code, long gen) {
-        if (generation.get() != gen) return;
-        cancelHeartbeat();
-        ready = false;
-        this.socket = null;
-        callback.onDisconnected();
-
-        if (!tokenProvider.isConnectionAllowed()) return;
-
-        // Fatal close codes per Discord API & Metrolist's DiscordReconnectStrategy.
-        if (code == 4004 || (code >= 4010 && code <= 4014)) {
-            resetSession();
-            callback.onFatalAuthError(code);
+    private void onDispatch(String type, @Nullable JSONObject data) {
+        if ("READY".equals(type) && data != null) {
+            sessionId = data.optString("session_id", null);
+            resumeUrl = data.optString("resume_gateway_url", null);
+        } else if (!"RESUMED".equals(type)) {
             return;
         }
 
-        if (code != 4000) {
-            // Re-identify on non-resumable close codes.
+        Logger.printDebug(() -> "Discord gateway session " + type);
+        ready = true;
+        failedConnects = 0;
+        listener.onReady();
+    }
+
+    private void handleConnectionLost(int code) {
+        Logger.printDebug(() -> "Discord gateway closed with code " + code);
+        socket = null;
+        ready = false;
+        cancelHeartbeat();
+
+        if (code == CLOSE_AUTHENTICATION_FAILED
+                || (code >= CLOSE_FATAL_FIRST && code <= CLOSE_FATAL_LAST)) {
+            Logger.printInfo(() -> "Discord gateway refused the connection with code " + code);
             sessionId = null;
-            currentSeq = 0;
+            resumeUrl = null;
+            refused = true;
+            return;
+        }
+        if (code == CLOSE_INVALID_SEQUENCE || code == CLOSE_SESSION_TIMED_OUT) {
+            sessionId = null;
+            resumeUrl = null;
         }
 
-        reconnectAttempt = Math.min(7, reconnectAttempt + 1);
-        long delayMs = (code == 4008)
-                ? 60_000L
-                : Math.min(64_000L, 1_000L * (1L << (reconnectAttempt - 1)));
+        int doublings = Math.min(failedConnects++, RECONNECT_MAX_DOUBLINGS);
+        scheduleReconnect(Math.min(RECONNECT_MIN_DELAY_MS << doublings, RECONNECT_MAX_DELAY_MS));
+    }
 
-        reconnectFuture = scheduler.schedule(() -> {
-            if (generation.get() == gen && tokenProvider.isConnectionAllowed()) {
-                connect();
-            }
+    private void reconnectNow() {
+        closeSocket(CLOSE_KEEP_SESSION);
+        scheduleReconnect(0);
+    }
+
+    private void scheduleReconnect(long delayMs) {
+        cancelReconnect();
+        reconnect = executor.schedule(() -> {
+            reconnect = null;
+            String currentToken = token;
+            if (currentToken != null) connect(currentToken);
         }, delayMs, TimeUnit.MILLISECONDS);
     }
 
-    private void cancelHeartbeat() {
-        ScheduledFuture<?> hf = this.heartbeatFuture;
-        this.heartbeatFuture = null;
-        if (hf != null) hf.cancel(false);
+    private void startHeartbeat(long intervalMs) {
+        cancelHeartbeat();
+        heartbeatAcknowledged = true;
+        // The first heartbeat is sent at a random point of the first interval, as the gateway asks.
+        long firstDelayMs = (long) (intervalMs * ThreadLocalRandom.current().nextDouble());
+        heartbeat = executor.scheduleAtFixedRate(() -> {
+            if (!heartbeatAcknowledged) {
+                // No answer to the last heartbeat, so the connection is dead.
+                Logger.printDebug(() -> "Discord gateway heartbeat was not acknowledged");
+                reconnectNow();
+                return;
+            }
+            heartbeatAcknowledged = false;
+            sendHeartbeat();
+        }, firstDelayMs, intervalMs, TimeUnit.MILLISECONDS);
     }
 
-    private void cancelFutures() {
+    private void sendHeartbeat() {
+        sendOpcode(OPCODE_HEARTBEAT, sequence > 0 ? sequence : JSONObject.NULL);
+    }
+
+    private void sendIdentify() throws JSONException {
+        sendOpcode(OPCODE_IDENTIFY, new JSONObject()
+                .put("token", token)
+                .put("intents", 0)
+                .put("properties", DiscordApi.identifyProperties())
+                .put("compress", false));
+    }
+
+    private void sendResume() throws JSONException {
+        sendOpcode(OPCODE_RESUME, new JSONObject()
+                .put("token", token)
+                .put("session_id", sessionId)
+                .put("seq", sequence));
+    }
+
+    private void sendOpcode(int opcode, Object data) {
+        DiscordWebSocket current = socket;
+        if (current == null) return;
+        try {
+            current.send(new JSONObject().put("op", opcode).put("d", data).toString());
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not create Discord gateway payload", ex);
+        }
+    }
+
+    private void closeSocket(int code) {
+        ready = false;
         cancelHeartbeat();
-        ScheduledFuture<?> rf = this.reconnectFuture;
-        this.reconnectFuture = null;
-        if (rf != null) rf.cancel(false);
+        DiscordWebSocket current = socket;
+        socket = null;
+        if (current != null) {
+            current.close(code);
+        }
+    }
+
+    private void cancelHeartbeat() {
+        if (heartbeat != null) {
+            heartbeat.cancel(false);
+            heartbeat = null;
+        }
+    }
+
+    private void cancelReconnect() {
+        if (reconnect != null) {
+            reconnect.cancel(false);
+            reconnect = null;
+        }
     }
 }

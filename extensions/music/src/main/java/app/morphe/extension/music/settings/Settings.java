@@ -423,7 +423,8 @@ public class Settings extends SharedYouTubeSettings {
 
     // Discord Rich Presence
     public static final BooleanSetting DISCORD_RPC_ENABLED = new BooleanSetting("morphe_music_discord_rpc_enabled", FALSE, true);
-    public static final StringSetting DISCORD_RPC_TOKEN = new StringSetting("morphe_music_discord_rpc_token", "", false, parent(DISCORD_RPC_ENABLED));
+    // The token gives full access to the account, so it is not exported.
+    public static final StringSetting DISCORD_RPC_TOKEN = new StringSetting("morphe_music_discord_rpc_token", "", false, false, null, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_music_discord_rpc_show_timestamps", TRUE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_music_discord_rpc_show_album", FALSE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_SHOW_BUTTONS = new BooleanSetting("morphe_music_discord_rpc_show_buttons", TRUE, false, parent(DISCORD_RPC_ENABLED));
@@ -431,7 +432,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISCORD_RPC_METADATA_CLEANUP = new BooleanSetting("morphe_music_discord_rpc_metadata_cleanup", TRUE, false, parent(DISCORD_RPC_ENABLED));
     public static final StringSetting DISCORD_RPC_DETAILS_TEMPLATE = new StringSetting("morphe_music_discord_rpc_details_template", "{song.name}", false, parent(DISCORD_RPC_ENABLED));
     public static final StringSetting DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_music_discord_rpc_state_template", "{artist.name}", false, parent(DISCORD_RPC_ENABLED));
-    public static final StringSetting DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_music_discord_rpc_button_label", "Listen on YouTube Music", false, parentsAll(parent(DISCORD_RPC_ENABLED), parent(DISCORD_RPC_SHOW_BUTTONS)));
+    public static final StringSetting DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_music_discord_rpc_button_label", "Listen on YouTube Music", false, parentsAll(DISCORD_RPC_ENABLED, DISCORD_RPC_SHOW_BUTTONS));
+    // Random ids that a Discord client keeps across launches.
     public static final StringSetting DISCORD_RPC_VENDOR_ID = new StringSetting("morphe_music_discord_rpc_vendor_id", "", false, false);
     public static final StringSetting DISCORD_RPC_CLIENT_UUID = new StringSetting("morphe_music_discord_rpc_client_uuid", "", false, false);
 

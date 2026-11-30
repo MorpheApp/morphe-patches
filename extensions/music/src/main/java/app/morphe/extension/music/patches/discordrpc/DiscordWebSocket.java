@@ -7,7 +7,7 @@
 
 package app.morphe.extension.music.patches.discordrpc;
 
-import android.util.Base64;
+import androidx.annotation.Nullable;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
@@ -20,332 +20,328 @@ import java.net.Socket;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.util.Base64;
 import java.util.Locale;
 
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLPeerUnverifiedException;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 
 import app.morphe.extension.shared.Logger;
 
 /**
- * Minimal RFC 6455 WebSocket client over TLS/TCP with zero external dependencies.
+ * Minimal RFC 6455 WebSocket client for text messages over TLS.
+ * Android has no WebSocket client of its own, and the app has none that can be used.
+ * <p>
+ * Each connection reads on its own thread. Listener callbacks run on that thread.
  */
-public final class DiscordWebSocket {
-    private static final String WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
-    private static final int OP_CONTINUATION = 0x0;
-    private static final int OP_TEXT = 0x1;
-    private static final int OP_CLOSE = 0x8;
-    private static final int OP_PING = 0x9;
-    private static final int OP_PONG = 0xA;
+final class DiscordWebSocket {
 
-    public interface Listener {
-        void onOpen();
-        void onTextMessage(String text);
-        void onClose(int code, String reason);
-        void onError(Throwable error);
+    interface Listener {
+        void onOpen(DiscordWebSocket socket);
+
+        void onMessage(DiscordWebSocket socket, String text);
+
+        /**
+         * Called once when the connection ends for any reason, including a failed connect,
+         * but not after {@link #close(int)}.
+         *
+         * @param code Close code of the server, or {@link #CLOSE_ABNORMAL} if there was none.
+         */
+        void onClose(DiscordWebSocket socket, int code);
     }
+
+    static final int CLOSE_NORMAL = 1000;
+    static final int CLOSE_ABNORMAL = 1006;
+
+    private static final String ACCEPT_KEY_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
+    private static final int TLS_PORT = 443;
+    private static final int CONNECT_TIMEOUT_MS = 15_000;
+    private static final int MAX_MESSAGE_BYTES = 16 * 1024 * 1024;
+
+    private static final int OPCODE_CONTINUATION = 0x0;
+    private static final int OPCODE_TEXT = 0x1;
+    private static final int OPCODE_CLOSE = 0x8;
+    private static final int OPCODE_PING = 0x9;
+    private static final int OPCODE_PONG = 0xA;
+
+    private static final int FIN_BIT = 0x80;
+    private static final int MASK_BIT = 0x80;
+    private static final int OPCODE_BITS = 0x0F;
+    private static final int LENGTH_BITS = 0x7F;
+    private static final int LENGTH_16_BIT = 126;
+    private static final int LENGTH_64_BIT = 127;
+    private static final int MAX_7_BIT_LENGTH = 125;
+    private static final int MAX_16_BIT_LENGTH = 0xFFFF;
+
+    private static final SecureRandom random = new SecureRandom();
 
     private final URI uri;
     private final String userAgent;
     private final Listener listener;
-    private final SecureRandom random = new SecureRandom();
     private final Object writeLock = new Object();
 
+    @Nullable
     private volatile Socket socket;
-    private volatile OutputStream out;
-    private volatile boolean open;
+    @Nullable
+    private volatile OutputStream output;
     private volatile boolean closedByClient;
 
-    public DiscordWebSocket(String url, String userAgent, Listener listener) {
+    DiscordWebSocket(String url, String userAgent, Listener listener) {
         this.uri = URI.create(url);
         this.userAgent = userAgent;
         this.listener = listener;
     }
 
-    public boolean isOpen() {
-        return open && !closedByClient;
+    /**
+     * Connects and reads on a new thread.
+     */
+    void start() {
+        Thread thread = new Thread(this::run, "Morphe Discord gateway");
+        thread.setDaemon(true);
+        thread.start();
     }
 
-    public void connectAndListen() {
+    /**
+     * @return If the text was written. Safe to call from any thread.
+     */
+    boolean send(String text) {
+        return writeFrame(OPCODE_TEXT, text.getBytes(StandardCharsets.UTF_8));
+    }
+
+    /**
+     * Sends a close frame and closes the connection. The listener is not called afterwards.
+     * Safe to call from any thread.
+     */
+    void close(int code) {
+        if (closedByClient) return;
+        closedByClient = true;
+        writeFrame(OPCODE_CLOSE, new byte[]{(byte) (code >> 8), (byte) code});
+        closeSocket();
+    }
+
+    private void run() {
+        int closeCode = CLOSE_ABNORMAL;
         try {
-            String host = uri.getHost();
-            boolean tls = "wss".equalsIgnoreCase(uri.getScheme());
-            int port = uri.getPort() != -1 ? uri.getPort() : (tls ? 443 : 80);
-            String path = (uri.getRawPath() == null || uri.getRawPath().isEmpty()) ? "/" : uri.getRawPath();
-            if (uri.getRawQuery() != null) {
-                path += "?" + uri.getRawQuery();
-            }
-
-            Socket rawSocket;
-            if (tls) {
-                SSLSocket sslSocket = (SSLSocket) SSLSocketFactory.getDefault().createSocket();
-                sslSocket.connect(new InetSocketAddress(host, port), 15000);
-                sslSocket.startHandshake();
-                rawSocket = sslSocket;
-            } else {
-                rawSocket = new Socket();
-                rawSocket.connect(new InetSocketAddress(host, port), 15000);
-            }
-            rawSocket.setSoTimeout(0);
-            this.socket = rawSocket;
-
-            InputStream in = new BufferedInputStream(rawSocket.getInputStream());
-            OutputStream os = rawSocket.getOutputStream();
-            this.out = os;
-
-            byte[] keyBytes = new byte[16];
-            random.nextBytes(keyBytes);
-            String secKey = Base64.encodeToString(keyBytes, Base64.NO_WRAP);
-
-            StringBuilder req = new StringBuilder();
-            req.append("GET ").append(path).append(" HTTP/1.1\r\n");
-            req.append("Host: ").append(host).append("\r\n");
-            req.append("Upgrade: websocket\r\n");
-            req.append("Connection: Upgrade\r\n");
-            req.append("Sec-WebSocket-Key: ").append(secKey).append("\r\n");
-            req.append("Sec-WebSocket-Version: 13\r\n");
-            if (userAgent != null && !userAgent.isEmpty()) {
-                req.append("User-Agent: ").append(userAgent).append("\r\n");
-            }
-            req.append("\r\n");
-
-            os.write(req.toString().getBytes(StandardCharsets.US_ASCII));
-            os.flush();
-
-            String statusLine = readHttpLine(in);
-            if (statusLine == null || !statusLine.contains("101")) {
-                throw new IOException("WebSocket handshake failed: " + statusLine);
-            }
-
-            String acceptHeader = null;
-            String line;
-            while ((line = readHttpLine(in)) != null && !line.isEmpty()) {
-                int colon = line.indexOf(':');
-                if (colon > 0) {
-                    String name = line.substring(0, colon).trim().toLowerCase(Locale.ROOT);
-                    if ("sec-websocket-accept".equals(name)) {
-                        acceptHeader = line.substring(colon + 1).trim();
-                    }
-                }
-            }
-
-            String expectedAccept = computeAccept(secKey);
-            if (!expectedAccept.equals(acceptHeader)) {
-                throw new IOException("Invalid Sec-WebSocket-Accept header");
-            }
-
-            open = true;
-            listener.onOpen();
-            readLoop(in);
-        } catch (Throwable t) {
+            InputStream input = connect();
+            if (closedByClient) return;
+            listener.onOpen(this);
+            closeCode = readMessages(input);
+        } catch (Exception ex) {
             if (!closedByClient) {
-                listener.onError(t);
+                Logger.printDebug(() -> "Discord gateway connection failed", ex);
             }
-            notifyCloseOnce(4000, t.getMessage());
         } finally {
-            closeQuietly();
+            closeSocket();
+            if (!closedByClient) {
+                listener.onClose(this, closeCode);
+            }
         }
     }
 
-    private void readLoop(InputStream in) throws IOException {
-        ByteArrayOutputStream fragmentedBuffer = new ByteArrayOutputStream();
-        int fragmentedOpcode = -1;
+    private InputStream connect() throws IOException, NoSuchAlgorithmException {
+        String host = uri.getHost();
+        int port = uri.getPort() == -1 ? TLS_PORT : uri.getPort();
+
+        Socket plain = new Socket();
+        socket = plain;
+        plain.connect(new InetSocketAddress(host, port), CONNECT_TIMEOUT_MS);
+        // Layering on a connected socket with the host name sends the name for SNI.
+        SSLSocket tls = (SSLSocket) ((SSLSocketFactory) SSLSocketFactory.getDefault())
+                .createSocket(plain, host, port, true);
+        socket = tls;
+        tls.setSoTimeout(CONNECT_TIMEOUT_MS);
+        tls.startHandshake();
+        // Plain SSL sockets check the certificate chain but not the host name.
+        if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, tls.getSession())) {
+            throw new SSLPeerUnverifiedException("Certificate does not match " + host);
+        }
+
+        InputStream input = new BufferedInputStream(tls.getInputStream());
+        OutputStream out = tls.getOutputStream();
+
+        byte[] keyBytes = new byte[16];
+        random.nextBytes(keyBytes);
+        String key = Base64.getEncoder().encodeToString(keyBytes);
+
+        String path = uri.getRawPath() == null || uri.getRawPath().isEmpty() ? "/" : uri.getRawPath();
+        if (uri.getRawQuery() != null) {
+            path += "?" + uri.getRawQuery();
+        }
+        String request = "GET " + path + " HTTP/1.1\r\n"
+                + "Host: " + host + "\r\n"
+                + "Upgrade: websocket\r\n"
+                + "Connection: Upgrade\r\n"
+                + "Sec-WebSocket-Key: " + key + "\r\n"
+                + "Sec-WebSocket-Version: 13\r\n"
+                + "User-Agent: " + userAgent + "\r\n"
+                + "\r\n";
+        out.write(request.getBytes(StandardCharsets.US_ASCII));
+        out.flush();
+
+        String statusLine = readHeaderLine(input);
+        if (!statusLine.startsWith("HTTP/1.1 101")) {
+            throw new IOException("Unexpected handshake response: " + statusLine);
+        }
+
+        String accept = null;
+        String line;
+        while (!(line = readHeaderLine(input)).isEmpty()) {
+            int colon = line.indexOf(':');
+            if (colon > 0 && line.substring(0, colon).trim().toLowerCase(Locale.ROOT)
+                    .equals("sec-websocket-accept")) {
+                accept = line.substring(colon + 1).trim();
+            }
+        }
+
+        byte[] digest = MessageDigest.getInstance("SHA-1").digest(
+                (key + ACCEPT_KEY_GUID).getBytes(StandardCharsets.US_ASCII));
+        if (!Base64.getEncoder().encodeToString(digest).equals(accept)) {
+            throw new IOException("Invalid Sec-WebSocket-Accept: " + accept);
+        }
+
+        // Discord heartbeats detect a dead connection, so reads may block without a limit.
+        tls.setSoTimeout(0);
+        output = out;
+        return input;
+    }
+
+    /**
+     * @return Close code of the server.
+     */
+    private int readMessages(InputStream input) throws IOException {
+        ByteArrayOutputStream fragments = new ByteArrayOutputStream();
 
         while (!closedByClient) {
-            int b1 = in.read();
-            if (b1 < 0) {
-                notifyCloseOnce(1006, "EOF");
-                return;
-            }
-            int b2 = in.read();
-            if (b2 < 0) {
-                notifyCloseOnce(1006, "EOF");
-                return;
-            }
+            int first = readByte(input);
+            int second = readByte(input);
+            boolean fin = (first & FIN_BIT) != 0;
+            int opcode = first & OPCODE_BITS;
 
-            boolean fin = (b1 & 0x80) != 0;
-            int opcode = b1 & 0x0F;
-            boolean masked = (b2 & 0x80) != 0;
-            long payloadLen = b2 & 0x7F;
-
-            if (payloadLen == 126) {
-                payloadLen = ((in.read() & 0xFFL) << 8) | (in.read() & 0xFFL);
-            } else if (payloadLen == 127) {
-                payloadLen = 0;
+            long length = second & LENGTH_BITS;
+            if (length == LENGTH_16_BIT) {
+                length = (readByte(input) << 8) | readByte(input);
+            } else if (length == LENGTH_64_BIT) {
+                length = 0;
                 for (int i = 0; i < 8; i++) {
-                    int b = in.read();
-                    if (b < 0) throw new EOFException("Unexpected EOF in 64-bit length");
-                    payloadLen = (payloadLen << 8) | (b & 0xFFL);
+                    length = (length << 8) | readByte(input);
                 }
             }
-
-            if (payloadLen > 16 * 1024 * 1024) {
-                throw new IOException("WebSocket frame too large: " + payloadLen);
+            if (length < 0 || fragments.size() + length > MAX_MESSAGE_BYTES) {
+                throw new IOException("Message too large: " + length);
             }
 
-            byte[] maskKey = null;
-            if (masked) {
-                maskKey = readExact(in, 4);
-            }
-
-            byte[] payload = readExact(in, (int) payloadLen);
-            if (masked && maskKey != null) {
+            byte[] mask = (second & MASK_BIT) != 0 ? readFully(input, 4) : null;
+            byte[] payload = readFully(input, (int) length);
+            if (mask != null) {
                 for (int i = 0; i < payload.length; i++) {
-                    payload[i] ^= maskKey[i % 4];
+                    payload[i] ^= mask[i % 4];
                 }
             }
 
             switch (opcode) {
-                case OP_TEXT:
+                case OPCODE_TEXT:
+                case OPCODE_CONTINUATION:
+                    fragments.write(payload);
                     if (fin) {
-                        listener.onTextMessage(new String(payload, StandardCharsets.UTF_8));
-                    } else {
-                        fragmentedOpcode = OP_TEXT;
-                        fragmentedBuffer.reset();
-                        fragmentedBuffer.write(payload);
+                        String text = fragments.toString(StandardCharsets.UTF_8.name());
+                        fragments.reset();
+                        listener.onMessage(this, text);
                     }
                     break;
-                case OP_CONTINUATION:
-                    if (fragmentedOpcode == OP_TEXT) {
-                        fragmentedBuffer.write(payload);
-                        if (fin) {
-                            String msg = fragmentedBuffer.toString(StandardCharsets.UTF_8.name());
-                            fragmentedOpcode = -1;
-                            fragmentedBuffer.reset();
-                            listener.onTextMessage(msg);
-                        }
-                    }
+                case OPCODE_PING:
+                    writeFrame(OPCODE_PONG, payload);
                     break;
-                case OP_PING:
-                    sendFrame(OP_PONG, payload);
-                    break;
-                case OP_PONG:
-                    break;
-                case OP_CLOSE:
-                    int closeCode = 1000;
-                    String closeReason = "";
-                    if (payload.length >= 2) {
-                        closeCode = ((payload[0] & 0xFF) << 8) | (payload[1] & 0xFF);
-                        if (payload.length > 2) {
-                            closeReason = new String(payload, 2, payload.length - 2, StandardCharsets.UTF_8);
-                        }
-                    }
-                    notifyCloseOnce(closeCode, closeReason);
-                    return;
+                case OPCODE_CLOSE:
+                    return payload.length >= 2
+                            ? ((payload[0] & 0xFF) << 8) | (payload[1] & 0xFF)
+                            : CLOSE_NORMAL;
                 default:
+                    // Pong, or binary which Discord does not send with JSON encoding.
                     break;
             }
         }
+
+        return CLOSE_NORMAL;
     }
 
-    public boolean sendText(String text) {
-        if (!isOpen()) return false;
-        return sendFrame(OP_TEXT, text.getBytes(StandardCharsets.UTF_8));
-    }
+    private boolean writeFrame(int opcode, byte[] payload) {
+        OutputStream out = output;
+        if (out == null) return false;
 
-    public void close(int code, String reason) {
-        if (closedByClient) return;
-        closedByClient = true;
-        try {
-            byte[] reasonBytes = reason != null ? reason.getBytes(StandardCharsets.UTF_8) : new byte[0];
-            byte[] payload = new byte[2 + reasonBytes.length];
-            payload[0] = (byte) ((code >> 8) & 0xFF);
-            payload[1] = (byte) (code & 0xFF);
-            System.arraycopy(reasonBytes, 0, payload, 2, reasonBytes.length);
-            sendFrame(OP_CLOSE, payload);
-        } catch (Throwable ignored) {
+        int length = payload.length;
+        ByteArrayOutputStream frame = new ByteArrayOutputStream(length + 14);
+        frame.write(FIN_BIT | opcode);
+        // Client frames must be masked.
+        if (length <= MAX_7_BIT_LENGTH) {
+            frame.write(MASK_BIT | length);
+        } else if (length <= MAX_16_BIT_LENGTH) {
+            frame.write(MASK_BIT | LENGTH_16_BIT);
+            frame.write(length >> 8);
+            frame.write(length);
+        } else {
+            frame.write(MASK_BIT | LENGTH_64_BIT);
+            for (int shift = 56; shift >= 0; shift -= 8) {
+                frame.write((int) ((long) length >> shift));
+            }
         }
-        closeQuietly();
-    }
 
-    private boolean sendFrame(int opcode, byte[] payload) {
-        OutputStream os = this.out;
-        if (os == null) return false;
+        byte[] mask = new byte[4];
+        random.nextBytes(mask);
+        frame.write(mask, 0, mask.length);
+        for (int i = 0; i < length; i++) {
+            frame.write(payload[i] ^ mask[i % 4]);
+        }
+
         synchronized (writeLock) {
             try {
-                ByteArrayOutputStream frame = new ByteArrayOutputStream(payload.length + 14);
-                frame.write(0x80 | (opcode & 0x0F));
-
-                int len = payload.length;
-                if (len <= 125) {
-                    frame.write(0x80 | len);
-                } else if (len <= 65535) {
-                    frame.write(0x80 | 126);
-                    frame.write((len >> 8) & 0xFF);
-                    frame.write(len & 0xFF);
-                } else {
-                    frame.write(0x80 | 127);
-                    for (int i = 7; i >= 0; i--) {
-                        frame.write((int) (((long) len >> (i * 8)) & 0xFF));
-                    }
-                }
-
-                byte[] mask = new byte[4];
-                random.nextBytes(mask);
-                frame.write(mask);
-
-                byte[] masked = new byte[len];
-                for (int i = 0; i < len; i++) {
-                    masked[i] = (byte) (payload[i] ^ mask[i % 4]);
-                }
-                frame.write(masked);
-
-                os.write(frame.toByteArray());
-                os.flush();
+                out.write(frame.toByteArray());
+                out.flush();
                 return true;
             } catch (IOException ex) {
-                Logger.printDebug(() -> "DiscordWebSocket sendFrame failed: " + ex.getMessage());
+                Logger.printDebug(() -> "Discord gateway write failed", ex);
                 return false;
             }
         }
     }
 
-    private void notifyCloseOnce(int code, String reason) {
-        if (open) {
-            open = false;
-            listener.onClose(code, reason != null ? reason : "");
+    private void closeSocket() {
+        output = null;
+        Socket current = socket;
+        if (current == null) return;
+        try {
+            current.close();
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Discord gateway socket close failed", ex);
         }
     }
 
-    private void closeQuietly() {
-        open = false;
-        Socket s = this.socket;
-        this.socket = null;
-        this.out = null;
-        if (s != null) {
-            try {
-                s.close();
-            } catch (IOException ignored) {
-            }
-        }
+    private static int readByte(InputStream input) throws IOException {
+        int value = input.read();
+        if (value < 0) throw new EOFException();
+        return value;
     }
 
-    private static String readHttpLine(InputStream in) throws IOException {
-        ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        int b;
-        while ((b = in.read()) != -1) {
-            if (b == '\n') break;
-            if (b != '\r') buf.write(b);
-        }
-        if (b == -1 && buf.size() == 0) return null;
-        return buf.toString(StandardCharsets.US_ASCII.name());
-    }
-
-    private static byte[] readExact(InputStream in, int length) throws IOException {
+    private static byte[] readFully(InputStream input, int length) throws IOException {
         byte[] data = new byte[length];
         int offset = 0;
         while (offset < length) {
-            int read = in.read(data, offset, length - offset);
-            if (read < 0) throw new EOFException("Unexpected EOF reading WebSocket frame");
+            int read = input.read(data, offset, length - offset);
+            if (read < 0) throw new EOFException();
             offset += read;
         }
         return data;
     }
 
-    private static String computeAccept(String key) throws Exception {
-        MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
-        byte[] digest = sha1.digest((key + WS_GUID).getBytes(StandardCharsets.US_ASCII));
-        return Base64.encodeToString(digest, Base64.NO_WRAP);
+    private static String readHeaderLine(InputStream input) throws IOException {
+        ByteArrayOutputStream line = new ByteArrayOutputStream();
+        int value;
+        while ((value = readByte(input)) != '\n') {
+            if (value != '\r') line.write(value);
+        }
+        return line.toString(StandardCharsets.US_ASCII.name());
     }
 }

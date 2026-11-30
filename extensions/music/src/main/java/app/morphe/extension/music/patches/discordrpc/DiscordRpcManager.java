@@ -9,420 +9,313 @@ package app.morphe.extension.music.patches.discordrpc;
 
 import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
+import android.os.SystemClock;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
+import androidx.annotation.Nullable;
 
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
+import org.json.JSONException;
+
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.TrackMetadataCleanup;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Coordinates YouTube Music playback state with Discord Rich Presence,
- * modeled after Metrolist's DiscordRpcManager and DiscordPresenceSender.
+ * Shows the playing track as the Discord presence.
+ * <p>
+ * Playback changes arrive on the main thread. The presence is sent from a single
+ * executor thread, which also runs the gateway.
  */
-public final class DiscordRpcManager {
-    private static final long MIN_UPDATE_INTERVAL_MS = 5000L;
-    private static DiscordRpcManager instance;
+final class DiscordRpcManager {
 
-    public static final class TokenValidation {
-        public boolean valid;
-        public String username;
-        public String message;
-    }
+    static final class Track {
+        final String title;
+        final String artist;
+        final String album;
+        final String videoId;
+        final long durationMs;
 
-    public static synchronized DiscordRpcManager getInstance() {
-        if (instance == null) {
-            instance = new DiscordRpcManager();
+        Track(String title, String artist, String album, String videoId, long durationMs) {
+            this.title = title;
+            this.artist = artist;
+            this.album = album;
+            this.videoId = videoId;
+            this.durationMs = durationMs;
         }
-        return instance;
+
+        @Override
+        public boolean equals(Object other) {
+            if (!(other instanceof Track track)) return false;
+            return durationMs == track.durationMs
+                    && title.equals(track.title)
+                    && artist.equals(track.artist)
+                    && album.equals(track.album)
+                    && videoId.equals(track.videoId);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(title, artist, album, videoId, durationMs);
+        }
     }
+
+    /**
+     * What the presence shows. Written on the main thread, read on the executor.
+     */
+    private static final class State {
+        @Nullable
+        final Track track;
+        final boolean playing;
+        final long startTimeMs;
+
+        State(@Nullable Track track, boolean playing, long startTimeMs) {
+            this.track = track;
+            this.playing = playing;
+            this.startTimeMs = startTimeMs;
+        }
+    }
+
+    /**
+     * Discord allows 5 presence updates per 20 seconds.
+     */
+    private static final long MIN_UPDATE_INTERVAL_MS = 5_000;
+    /**
+     * A playback position that differs more than this from the expected one is a seek.
+     */
+    private static final long SEEK_TOLERANCE_MS = 2_000;
+    private static final int MAX_CACHED_ARTWORK = 64;
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
-    private final DiscordGateway gateway;
+    private final DiscordGateway gateway = new DiscordGateway(executor, this::onGatewayReady);
 
-    private volatile MediaMetadata currentMetadata;
-    private volatile String currentTitle;
-    private volatile String currentArtist;
-    private volatile String currentAlbum;
-    private volatile String currentSongId;
-    private volatile String currentArtworkUrl;
-    private volatile long currentDurationMs;
-    private volatile long currentPositionMs;
-    private volatile boolean isPlaying;
+    // Main thread.
+    @Nullable
+    private MediaMetadata currentMetadata;
+    @Nullable
+    private Track track;
+    private boolean playing;
+    private long startTimeMs;
+    /**
+     * If the presence is shown or about to be. False after {@link #disconnect()}.
+     */
+    private boolean active;
 
-    private final Map<String, String> squareThumbCache = new ConcurrentHashMap<>();
+    private volatile State state = new State(null, false, 0);
 
-    private volatile long lastSentAtMs;
-    private volatile ScheduledFuture<?> pendingSendFuture;
+    // Executor.
+    @Nullable
+    private ScheduledFuture<?> pendingUpdate;
+    private long lastUpdateAtMs;
+    @Nullable
+    private String lastPayload;
+    private final Map<String, String> artworkAssets = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
+            return size() > MAX_CACHED_ARTWORK;
+        }
+    };
+    @Nullable
+    private String artworkLookupVideoId;
+    @Nullable
+    private String failedArtworkVideoId;
 
-    private DiscordRpcManager() {
-        this.gateway = new DiscordGateway(
-                DiscordPresenceBuilder.DISCORD_APP_ID,
-                new DiscordGateway.TokenProvider() {
-                    @Override
-                    public String getToken() {
-                        return Settings.DISCORD_RPC_TOKEN.get().trim();
-                    }
-
-                    @Override
-                    public boolean isConnectionAllowed() {
-                        return isEnabledAndConfigured();
-                    }
-                },
-                new DiscordGateway.Callback() {
-                    @Override
-                    public void onReady() {
-                        Logger.printDebug(() -> "DiscordRpcManager: gateway ready, pushing presence");
-                        schedulePresenceSync(true);
-                    }
-
-                    @Override
-                    public void onFatalAuthError(int code) {
-                        Logger.printDebug(() -> "DiscordRpcManager: fatal auth close code " + code);
-                    }
-
-                    @Override
-                    public void onDisconnected() {
-                        Logger.printDebug(() -> "DiscordRpcManager: gateway disconnected");
-                    }
-                }
-        );
-
+    DiscordRpcManager() {
         VideoInformation.addVideoIdListener(videoId -> Utils.runOnMainThread(() -> {
-            if (!Objects.equals(videoId, currentSongId) && !videoId.isEmpty()) {
-                currentSongId = videoId;
-                if (isEnabledAndConfigured()) {
-                    schedulePresenceSync(false);
-                }
+            MediaMetadata metadata = currentMetadata;
+            if (active && metadata != null) {
+                onSetMetadata(metadata);
             }
         }));
     }
 
-    public static boolean isEnabledAndConfigured() {
-        return Settings.DISCORD_RPC_ENABLED.get() && !Settings.DISCORD_RPC_TOKEN.get().isBlank();
-    }
-
-    public static TokenValidation validateToken(String rawToken) throws Exception {
-        Utils.verifyOffMainThread();
-        TokenValidation result = new TokenValidation();
-        if (rawToken == null || rawToken.isBlank()) {
-            result.valid = false;
-            result.message = "Token is empty";
-            return result;
-        }
-        String token = rawToken.trim();
-        HttpURLConnection conn = Requester.openConnection("https://discord.com/api/v10/users/@me");
-        conn.setRequestMethod("GET");
-        conn.setConnectTimeout(10000);
-        conn.setReadTimeout(10000);
-        conn.setRequestProperty("Authorization", token);
-        conn.setRequestProperty("User-Agent", DiscordSuperProperties.USER_AGENT);
-
-        int code = conn.getResponseCode();
-        if (code == Requester.HTTP_STATUS_CODE_SUCCESS) {
-            String body = Requester.parseString(conn);
-            JSONObject json = new JSONObject(body);
-            String username = json.optString("global_name", "");
-            if (username.isBlank()) {
-                username = json.optString("username", "Discord User");
-            }
-            result.valid = true;
-            result.username = username;
-            return result;
-        }
-
-        result.valid = false;
-        result.message = "HTTP " + code;
-        return result;
-    }
-
-    public void onSetMetadata(MediaMetadata metadata) {
-        if (metadata == null) return;
+    void onSetMetadata(MediaMetadata metadata) {
+        Utils.verifyOnMainThread();
         currentMetadata = metadata;
 
         String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
         String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        // The app also sets metadata without an artist while a track plays. That is not a new track.
+        if (title == null || artist == null) return;
         String album = metadata.getString(MediaMetadata.METADATA_KEY_ALBUM);
-        String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
-        long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        if (album == null) album = "";
 
         if (Settings.DISCORD_RPC_METADATA_CLEANUP.get()) {
-            title = cleanTitle(title);
-            artist = cleanArtist(artist);
-            album = cleanAlbum(album);
+            title = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeTitleClutter(title));
+            artist = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeArtistClutter(artist));
+            album = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeAlbumClutter(album));
         }
+        if (title.isBlank() || artist.isBlank()) return;
 
-        if (title == null || title.isBlank() || artist == null || artist.isBlank()) {
-            return;
-        }
+        // The metadata has no media id. The video id listener reads the metadata again
+        // if the video id of the track arrives after it.
+        final String videoId = VideoInformation.getVideoId();
+        if (videoId.isEmpty()) return;
 
-        String videoId = VideoInformation.getVideoId();
-        if (mediaId != null && !mediaId.isBlank()) {
-            videoId = mediaId;
-        }
+        long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
         if (durationMs <= 0) {
             durationMs = VideoInformation.getVideoLength();
         }
 
-        String artworkUrl = extractArtworkUrl(metadata);
-
-        boolean changed = !Objects.equals(title, currentTitle)
-                || !Objects.equals(artist, currentArtist)
-                || !Objects.equals(album, currentAlbum)
-                || !Objects.equals(videoId, currentSongId)
-                || !Objects.equals(artworkUrl, currentArtworkUrl)
-                || durationMs != currentDurationMs;
-
-        currentTitle = title;
-        currentArtist = artist;
-        currentAlbum = album;
-        currentSongId = videoId;
-        currentArtworkUrl = artworkUrl;
-        currentDurationMs = durationMs;
-
-        if (changed && isEnabledAndConfigured()) {
-            gateway.connect();
-            schedulePresenceSync(false);
+        Track newTrack = new Track(title, artist, album, videoId, durationMs);
+        if (!newTrack.equals(track)) {
+            track = newTrack;
+            publish();
         }
     }
 
-    public void onSetPlaybackState(PlaybackState state) {
-        if (state == null) return;
-        int pbState = state.getState();
-        boolean playingNow = pbState == PlaybackState.STATE_PLAYING
-                || pbState == PlaybackState.STATE_BUFFERING;
-        long pos = Math.max(0L, state.getPosition());
+    void onSetPlaybackState(PlaybackState playbackState) {
+        Utils.verifyOnMainThread();
+        final int stateCode = playbackState.getState();
+        // Buffering happens both while playing and while paused, so it keeps the last state.
+        final boolean nowPlaying = stateCode == PlaybackState.STATE_BUFFERING
+                ? playing
+                : stateCode == PlaybackState.STATE_PLAYING;
 
-        boolean stateChanged = playingNow != isPlaying || Math.abs(pos - currentPositionMs) > 3000L;
-        isPlaying = playingNow;
-        currentPositionMs = pos;
-
-        if (!isEnabledAndConfigured()) {
-            gateway.disconnect(DiscordPresenceBuilder.buildClearPresence());
-            return;
+        long positionMs = playbackState.getPosition();
+        final long positionUpdatedAt = playbackState.getLastPositionUpdateTime();
+        if (stateCode == PlaybackState.STATE_PLAYING && positionUpdatedAt > 0) {
+            positionMs += (long) ((SystemClock.elapsedRealtime() - positionUpdatedAt)
+                    * playbackState.getPlaybackSpeed());
         }
+        final long newStartTimeMs = System.currentTimeMillis() - Math.max(0, positionMs);
 
-        if (stateChanged) {
-            gateway.connect();
-            schedulePresenceSync(false);
-        }
-    }
-
-    public void onSettingsChanged() {
-        if (!isEnabledAndConfigured()) {
-            cancelPendingSend();
-            executor.execute(() -> gateway.disconnect(DiscordPresenceBuilder.buildClearPresence()));
-        } else {
-            executor.execute(() -> {
-                gateway.resetSession();
-                gateway.disconnect(null);
-                gateway.connect();
-                schedulePresenceSync(true);
-            });
+        if (nowPlaying != playing || (nowPlaying
+                && Math.abs(newStartTimeMs - startTimeMs) > SEEK_TOLERANCE_MS)) {
+            playing = nowPlaying;
+            startTimeMs = newStartTimeMs;
+            publish();
         }
     }
 
-    private synchronized void schedulePresenceSync(boolean immediate) {
-        cancelPendingSend();
-        long now = System.currentTimeMillis();
-        long elapsed = now - lastSentAtMs;
-        long delay = immediate || elapsed >= MIN_UPDATE_INTERVAL_MS
-                ? 0L
-                : (MIN_UPDATE_INTERVAL_MS - elapsed);
-
-        pendingSendFuture = executor.schedule(this::sendPresenceNow, delay, TimeUnit.MILLISECONDS);
+    /**
+     * Shows the current state again, such as after the token changed.
+     */
+    void refresh() {
+        Utils.verifyOnMainThread();
+        publish();
     }
 
-    private void sendPresenceNow() {
-        if (!isEnabledAndConfigured()) {
-            gateway.disconnect(DiscordPresenceBuilder.buildClearPresence());
-            return;
-        }
+    /**
+     * Removes the presence and closes the connection.
+     * Any later playback change connects again.
+     */
+    void disconnect() {
+        Utils.verifyOnMainThread();
+        if (!active) return;
+        active = false;
+        executor.execute(() -> {
+            cancelPendingUpdate();
+            lastPayload = null;
+            gateway.disconnect();
+        });
+    }
 
-        if (!gateway.isReady()) {
-            gateway.connect();
-            return;
-        }
+    private void publish() {
+        active = true;
+        state = new State(track, playing, startTimeMs);
+        executor.execute(this::requestUpdate);
+    }
 
-        if (!isPlaying && Settings.DISCORD_RPC_HIDE_WHEN_PAUSED.get()) {
-            if (gateway.sendFrame(DiscordPresenceBuilder.buildClearPresence())) {
-                lastSentAtMs = System.currentTimeMillis();
-            }
-            return;
-        }
+    // region Executor
 
-        String title = currentTitle;
-        String artist = currentArtist;
-        if (title == null || title.isBlank() || artist == null || artist.isBlank()) {
-            return;
-        }
+    private void onGatewayReady() {
+        // A new session starts without a presence and with its own rate limit.
+        cancelPendingUpdate();
+        lastPayload = null;
+        lastUpdateAtMs = 0;
+        requestUpdate();
+    }
 
-        String songId = currentSongId;
-        String largeImage = null;
-        String thumbUrl = currentArtworkUrl;
-        if (thumbUrl == null && songId != null && !songId.isBlank()) {
-            thumbUrl = resolveSquareThumbUrl(songId);
-        }
-        if (thumbUrl != null && !thumbUrl.isBlank()) {
-            largeImage = DiscordExternalAssets.peekCache(thumbUrl);
-            if (largeImage == null) {
-                largeImage = DiscordExternalAssets.resolve(
-                        thumbUrl,
-                        DiscordPresenceBuilder.DISCORD_APP_ID,
-                        Settings.DISCORD_RPC_TOKEN.get().trim()
-                );
-            }
-        }
+    /**
+     * Updates the presence once the rate limit allows it. The update uses the state at that time.
+     */
+    private void requestUpdate() {
+        if (pendingUpdate != null) return;
+        final long delayMs = Math.max(0,
+                lastUpdateAtMs + MIN_UPDATE_INTERVAL_MS - System.currentTimeMillis());
+        pendingUpdate = executor.schedule(this::update, delayMs, TimeUnit.MILLISECONDS);
+    }
 
-        Long startMs = null;
-        Long endMs = null;
-        if (isPlaying && Settings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
-            long now = System.currentTimeMillis();
-            long pos = Math.max(0L, currentPositionMs);
-            startMs = now - pos;
-            if (currentDurationMs > 0 && currentDurationMs >= pos) {
-                endMs = startMs + currentDurationMs;
-            }
-        }
-
-        String frame = DiscordPresenceBuilder.buildListeningPresence(
-                title,
-                artist,
-                currentAlbum,
-                songId,
-                largeImage,
-                startMs,
-                endMs,
-                Settings.DISCORD_RPC_DETAILS_TEMPLATE.get(),
-                Settings.DISCORD_RPC_STATE_TEMPLATE.get(),
-                Settings.DISCORD_RPC_SHOW_ALBUM.get(),
-                Settings.DISCORD_RPC_SHOW_BUTTONS.get(),
-                Settings.DISCORD_RPC_BUTTON_LABEL.get()
-        );
-
-        if (gateway.sendFrame(frame)) {
-            lastSentAtMs = System.currentTimeMillis();
-            Logger.printDebug(() -> "DiscordRpcManager: sent presence for " + title);
+    private void cancelPendingUpdate() {
+        if (pendingUpdate != null) {
+            pendingUpdate.cancel(false);
+            pendingUpdate = null;
         }
     }
 
-    private static String extractArtworkUrl(MediaMetadata metadata) {
-        for (String key : new String[]{
-                MediaMetadata.METADATA_KEY_ALBUM_ART_URI,
-                MediaMetadata.METADATA_KEY_ART_URI,
-                MediaMetadata.METADATA_KEY_DISPLAY_ICON_URI
-        }) {
-            String uri = metadata.getString(key);
-            if (uri != null && uri.startsWith("http")) {
-                return uri;
-            }
-        }
-        return null;
-    }
-
-    private String resolveSquareThumbUrl(String songId) {
-        String cached = squareThumbCache.get(songId);
-        if (cached != null) return cached;
-
-        String resolved = null;
+    private void update() {
+        pendingUpdate = null;
         try {
-            HttpURLConnection conn = Requester.openConnection("https://music.youtube.com/youtubei/v1/player?prettyPrint=false");
-            conn.setRequestMethod("POST");
-            conn.setDoOutput(true);
-            conn.setConnectTimeout(8000);
-            conn.setReadTimeout(8000);
-            conn.setRequestProperty("Content-Type", "application/json");
-            conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+            final String token = Settings.DISCORD_RPC_TOKEN.get().trim();
+            if (token.isEmpty()) return;
+            gateway.connect(token);
+            // Once connected, the gateway calls onGatewayReady which updates again.
+            if (!gateway.isReady()) return;
 
-            JSONObject client = new JSONObject();
-            client.put("clientName", "WEB_REMIX");
-            client.put("clientVersion", "1.20240101.01.00");
-            JSONObject context = new JSONObject();
-            context.put("client", client);
-            JSONObject body = new JSONObject();
-            body.put("videoId", songId);
-            body.put("context", context);
-
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(body.toString().getBytes(StandardCharsets.UTF_8));
-            }
-
-            if (conn.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                JSONObject root = new JSONObject(Requester.parseString(conn));
-                JSONObject videoDetails = root.optJSONObject("videoDetails");
-                if (videoDetails != null) {
-                    JSONObject thumbObj = videoDetails.optJSONObject("thumbnail");
-                    JSONArray thumbs = thumbObj != null ? thumbObj.optJSONArray("thumbnails") : null;
-                    if (thumbs != null && thumbs.length() > 0) {
-                        int bestSquareWidth = -1;
-                        String bestSquareUrl = null;
-                        String lastUrl = null;
-                        for (int i = 0; i < thumbs.length(); i++) {
-                            JSONObject t = thumbs.optJSONObject(i);
-                            if (t == null) continue;
-                            String u = t.optString("url", "");
-                            if (u.isBlank()) continue;
-                            lastUrl = u;
-                            int w = t.optInt("width", 0);
-                            int h = t.optInt("height", 0);
-                            if (w > 0 && w == h && w > bestSquareWidth) {
-                                bestSquareWidth = w;
-                                bestSquareUrl = u;
-                            }
-                        }
-                        resolved = bestSquareUrl != null ? bestSquareUrl : lastUrl;
-                    }
+            State current = state;
+            Track currentTrack = current.track;
+            final String payload;
+            if (currentTrack == null || (!current.playing && Settings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
+                payload = DiscordPresence.clear();
+            } else {
+                String asset = artworkAssets.get(currentTrack.videoId);
+                if (asset == null && !currentTrack.videoId.equals(failedArtworkVideoId)) {
+                    // Updates again when the artwork is found.
+                    lookUpArtwork(currentTrack, token);
+                    return;
                 }
+                payload = DiscordPresence.listening(currentTrack, current.playing,
+                        current.startTimeMs, asset);
             }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "resolveSquareThumbUrl failed for " + songId + ": " + ex.getMessage());
+
+            if (payload.equals(lastPayload)) return;
+            if (gateway.send(payload)) {
+                lastPayload = payload;
+                lastUpdateAtMs = System.currentTimeMillis();
+                Logger.printDebug(() -> "Discord presence updated");
+            }
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not create Discord presence", ex);
         }
-
-        if (resolved == null || resolved.isBlank()) {
-            resolved = "https://i.ytimg.com/vi/" + songId + "/maxresdefault.jpg";
-        }
-        squareThumbCache.put(songId, resolved);
-        return resolved;
     }
 
-    private void cancelPendingSend() {
-        ScheduledFuture<?> f = pendingSendFuture;
-        pendingSendFuture = null;
-        if (f != null) f.cancel(false);
+    private void lookUpArtwork(Track track, String token) {
+        // Only one lookup at a time. The update after it looks up the artwork of the newest track.
+        if (artworkLookupVideoId != null) return;
+        final String videoId = track.videoId;
+        artworkLookupVideoId = videoId;
+
+        Utils.runOnBackgroundThread(() -> {
+            String asset = null;
+            try {
+                // The media session has the artwork only as a bitmap.
+                asset = DiscordApi.fetchExternalAsset(token, TrackArtwork.getThumbnailUrl(videoId));
+            } catch (Exception ex) {
+                Logger.printException(() -> "Could not look up the artwork", ex);
+            }
+
+            final String result = asset;
+            executor.execute(() -> {
+                artworkLookupVideoId = null;
+                if (result != null) {
+                    artworkAssets.put(videoId, result);
+                } else {
+                    // Shown without an image, instead of looking it up again with every update.
+                    failedArtworkVideoId = videoId;
+                }
+                requestUpdate();
+            });
+        });
     }
 
-    private static String cleanTitle(String title) {
-        if (title == null) return null;
-        String clean = title;
-        clean = clean.replaceAll("(?i)\\s*[（(\\[](official\\s+)?(video|audio|music\\s+video|lyric\\s+video|visualizer)[）)\\]]", "");
-        clean = clean.replaceAll("(?i)\\s*[（(\\[](\\d{4}\\s+)?remaster(ed)?(\\s+\\d{4})?[）)\\]]", "");
-        clean = clean.replaceAll("(?i)\\s*[（(\\[]live(\\s+at\\s+.*|\\s+\\d{4})?[）)\\]]", "");
-        clean = clean.replaceAll("(?i)\\s*[（(\\[](mono|stereo|hq|hd)[）)\\]]", "");
-        return clean.replaceAll("\\s+", " ").trim();
-    }
-
-    private static String cleanArtist(String artist) {
-        if (artist == null) return null;
-        return artist.replaceAll("(?i)\\s*-\\s*topic$", "").replaceAll("\\s+", " ").trim();
-    }
-
-    private static String cleanAlbum(String album) {
-        if (album == null) return null;
-        return album.replaceAll("(?i)\\s*[（(\\[](\\d{4}\\s+)?remaster(ed)?(\\s+\\d{4})?[）)\\]]", "")
-                .replaceAll("\\s+", " ").trim();
-    }
+    // endregion
 }
