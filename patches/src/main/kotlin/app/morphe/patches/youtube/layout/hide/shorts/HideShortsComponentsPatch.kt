@@ -20,8 +20,8 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.returnLate
 import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -51,12 +51,9 @@ import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 internal val hideShortsAppShortcutOption = booleanOption(
     key = "hideShortsAppShortcut",
@@ -389,36 +386,27 @@ val hideShortsComponentsPatch = patch(
             reelSequenceResponseFingerprint.method.apply {
                 val responseType = parameterTypes.first().toString()
 
-                val disableHorizontalSwipingMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_disableHorizontalSwiping",
-                    listOf(ImmutableMethodParameter(responseType, null, null)),
-                    responseType,
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(4),
-                ).toMutable().apply {
-                    // The registry is needed to parse the endpoint extensions of the commands.
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { p0 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)[B
-                            move-result-object v0
-                            if-eqz v0, :keep_response
-                            sget-object v1, ${protoDefaultInstance(responseType)}
-                            invoke-static { }, $GET_GENERATED_REGISTRY
-                            move-result-object v2
-                            invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                            move-result-object v0
-                            check-cast v0, $responseType
-                            return-object v0
-                            :keep_response
-                            return-object p0
-                        """
-                    )
-                }
-                reelSequenceResponseFingerprint.classDef.methods.add(disableHorizontalSwipingMethod)
+                // The registry is needed to parse the endpoint extensions of the commands.
+                val disableHorizontalSwipingMethod = reelSequenceResponseFingerprint.classDef.addMethod(
+                    name = "patch_disableHorizontalSwiping",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                    parameters = listOf(responseType),
+                    returnType = responseType,
+                    smali = """
+                        invoke-static { p0 }, $EXTENSION_FILTER->disableHorizontalSwiping(Lcom/google/protobuf/MessageLite;)[B
+                        move-result-object v0
+                        if-eqz v0, :keep_response
+                        sget-object v1, ${protoDefaultInstance(responseType)}
+                        invoke-static { }, $GET_GENERATED_REGISTRY
+                        move-result-object v2
+                        invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                        move-result-object v0
+                        check-cast v0, $responseType
+                        return-object v0
+                        :keep_response
+                        return-object p0
+                    """
+                )
 
                 addInstructions(
                     0,

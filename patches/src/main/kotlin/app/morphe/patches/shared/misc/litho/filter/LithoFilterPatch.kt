@@ -28,13 +28,12 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.misc.litho.context.ConversionContextToStringFingerprint
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.context.conversionContextClassDef
@@ -44,12 +43,10 @@ import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 import java.lang.ref.WeakReference
 
@@ -68,24 +65,14 @@ private const val EXTENSION_LIST_SECTION_INTERFACE =
 
 private const val COMMAND_EVENT_DATA_DECORATORS_PROPERTY = ", globalCommandEventDataDecoratorsInternal="
 
-// Registers used in extension helperMethod.
-private const val REGISTER_FILTER_CLASS = 0
-private const val REGISTER_FILTER_COUNT = 1
-private const val REGISTER_FILTER_ARRAY = 2
+// Added to the extension class in finalize, when all filters are known.
+private const val FILTER_ARRAY_METHOD_NAME = "patch_getFilterArray"
 
-private lateinit var helperMethodRef : WeakReference<MutableMethod>
-private var addLithoFilterCount = 0
+private lateinit var filterArrayClassRef: WeakReference<MutableClass>
+private val lithoFilterClasses = mutableListOf<String>()
 
 fun addLithoFilter(classDescriptor: String) {
-    helperMethodRef.get()!!.addInstructions(
-        0,
-        """
-            new-instance v$REGISTER_FILTER_CLASS, $classDescriptor
-            invoke-direct { v$REGISTER_FILTER_CLASS }, $classDescriptor-><init>()V
-            const/16 v$REGISTER_FILTER_COUNT, ${addLithoFilterCount++}
-            aput-object v$REGISTER_FILTER_CLASS, v$REGISTER_FILTER_ARRAY, v$REGISTER_FILTER_COUNT
-        """
-    )
+    lithoFilterClasses += classDescriptor
 }
 
 /**
@@ -142,25 +129,13 @@ internal fun sharedLithoFilterPatch(
         // Remove dummy filter from extenion static field
         // and add the filters included during patching.
         LithoFilterFingerprint.let {
-            it.method.apply {
-                // Add a helper method to avoid finding multiple free registers.
-                // This fixes an issue with extension compiled with Android Gradle Plugin 8.3.0+.
-                val helperClass = definingClass
-                val helperName = "patch_getFilterArray"
-                val helperReturnType = EXTENSION_FILTER
-                val helperMethod = ImmutableMethod(
-                    helperClass,
-                    helperName,
-                    listOf(),
-                    helperReturnType,
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(3),
-                ).toMutable()
-                it.classDef.methods.add(helperMethod)
-                helperMethodRef = WeakReference(helperMethod)
+            // The filters are added by other patches, so the array is built by a helper method
+            // that is added in finalize. A helper method also avoids finding multiple free registers.
+            // This fixes an issue with extension compiled with Android Gradle Plugin 8.3.0+.
+            lithoFilterClasses.clear()
+            filterArrayClassRef = WeakReference(it.classDef)
 
+            it.method.apply {
                 val insertIndex = it.instructionMatches.first().index
                 val insertRegister =
                     getInstruction<OneRegisterInstruction>(insertIndex).registerA
@@ -168,7 +143,7 @@ internal fun sharedLithoFilterPatch(
                 addInstructions(
                     insertIndex,
                     """
-                        invoke-static {}, $EXTENSION_CLASS->$helperName()$EXTENSION_FILTER
+                        invoke-static {}, $EXTENSION_CLASS->$FILTER_ARRAY_METHOD_NAME()$EXTENSION_FILTER
                         move-result-object v$insertRegister
                     """
                 )
@@ -810,19 +785,21 @@ internal fun sharedLithoFilterPatch(
     }
 
     finalize {
-        helperMethodRef.get()!!.apply {
-            addInstruction(
-                implementation!!.instructions.size,
-                "return-object v$REGISTER_FILTER_ARRAY"
-            )
-
-            addInstructions(
-                0,
-                """
-                    const/16 v$REGISTER_FILTER_COUNT, $addLithoFilterCount
-                    new-array v$REGISTER_FILTER_ARRAY, v$REGISTER_FILTER_COUNT, $EXTENSION_FILTER
-                """
-            )
-        }
+        filterArrayClassRef.get()!!.addMethod(
+            name = FILTER_ARRAY_METHOD_NAME,
+            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+            returnType = EXTENSION_FILTER,
+            smali = buildString {
+                appendLine("const/16 v0, ${lithoFilterClasses.size}")
+                appendLine("new-array v0, v0, $EXTENSION_FILTER")
+                lithoFilterClasses.forEachIndexed { index, filterClass ->
+                    appendLine("new-instance v1, $filterClass")
+                    appendLine("invoke-direct { v1 }, $filterClass-><init>()V")
+                    appendLine("const/16 v2, $index")
+                    appendLine("aput-object v1, v0, v2")
+                }
+                appendLine("return-object v0")
+            }
+        )
     }
 }

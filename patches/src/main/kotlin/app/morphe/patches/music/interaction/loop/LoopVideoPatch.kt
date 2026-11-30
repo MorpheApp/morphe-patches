@@ -10,7 +10,7 @@ package app.morphe.patches.music.interaction.loop
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -21,12 +21,8 @@ import app.morphe.patches.music.video.information.musicVideoTimeHook
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/LoopVideoPatch;"
@@ -77,27 +73,16 @@ val loopVideoPatch = patch(
             // The time bar does not override onTouchEvent, so add one that also passes
             // touches to the extension.
             it.classDef.apply {
-                methods.add(
-                    ImmutableMethod(
-                        type,
-                        "onTouchEvent",
-                        listOf(ImmutableMethodParameter("Landroid/view/MotionEvent;", null, null)),
-                        "Z",
-                        AccessFlags.PUBLIC.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(3),
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                invoke-static { p0, p1 }, $EXTENSION_CLASS->onTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V
-                                invoke-super { p0, p1 }, $superclass->onTouchEvent(Landroid/view/MotionEvent;)Z
-                                move-result v0
-                                return v0
-                            """
-                        )
-                    }
+                addMethod(
+                    name = "onTouchEvent",
+                    returnType = "Z",
+                    parameters = listOf("Landroid/view/MotionEvent;"),
+                    smali = """
+                        invoke-static { p0, p1 }, $EXTENSION_CLASS->onTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V
+                        invoke-super { p0, p1 }, $superclass->onTouchEvent(Landroid/view/MotionEvent;)Z
+                        move-result v0
+                        return v0
+                    """
                 )
             }
         }

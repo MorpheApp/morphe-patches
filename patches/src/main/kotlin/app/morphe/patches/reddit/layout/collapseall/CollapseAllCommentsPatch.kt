@@ -8,22 +8,18 @@
 package app.morphe.patches.reddit.layout.collapseall
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -88,19 +84,12 @@ private fun addCollapseAllButton() {
         val drawCall = match.instructionMatches[1]
         val drawButton = drawCall.getMethodCalled()
         val drawButtonMethod = drawButtonMethods.getOrPut(drawButton) {
-            val (registers, smali) = getDrawButtonSmali(drawButton, startGroup, endGroup)
-            ImmutableMethod(
-                buttonClass.type,
-                "patch_drawCollapseAllButton",
-                drawButton.parameterTypes.map { ImmutableMethodParameter(it.toString(), null, null) },
-                "V",
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(registers)
-            ).toMutable().apply {
-                addInstructionsWithLabels(0, smali)
-            }.also(buttonClass.methods::add)
+            buttonClass.addMethod(
+                name = "patch_drawCollapseAllButton",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                parameters = drawButton.parameterTypes.map { it.toString() },
+                smali = getDrawButtonSmali(drawButton, startGroup, endGroup)
+            )
         }
 
         match.method.apply {
@@ -122,14 +111,12 @@ private fun addCollapseAllButton() {
  * The parameters of [drawButton] are: action, icon, ..., composer, changed flags, optional default flags.
  * The button is drawn with the same arguments as the comment button, except for its own action and
  * icon, no label, and no changed flags (Compose then compares all arguments).
- *
- * @return The number of registers and the smali.
  */
 private fun getDrawButtonSmali(
     drawButton: MethodReference,
     startGroup: MethodReference,
     endGroup: MethodReference
-): Pair<Int, String> {
+): String {
     val actionConstructor = ActionBarActionConstructorFingerprint.method
     val onClickField = ActionBarActionConstructorFingerprint.instructionMatches.first().getFieldAccessed()
     val labelType = actionConstructor.parameterTypes[1].toString()
@@ -142,9 +129,6 @@ private fun getDrawButtonSmali(
     val changedIndex = composerIndex + 1
 
     // v0: composer, v1: scratch, v2 and up: arguments of the draw call.
-    // The action constructor call needs v2 to v10.
-    val localRegisters = maxOf(2 + parameterTypes.size, 11)
-
     val arguments = parameterTypes.withIndex().drop(2).joinToString("\n") { (index, type) ->
         val register = "v${2 + index}"
         when {
@@ -154,7 +138,7 @@ private fun getDrawButtonSmali(
         }
     }
 
-    return localRegisters + parameterTypes.size to """
+    return """
         move-object/from16 v0, p$composerIndex
         check-cast v0, ${startGroup.definingClass}
         const v1, $BUTTON_GROUP_KEY

@@ -19,12 +19,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneMutable
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.downloads.EXTENSION_FORMAT_STREAM_INTERFACE
 import app.morphe.patches.shared.misc.downloads.EXTENSION_STREAMING_DATA_INTERFACE
@@ -63,13 +63,10 @@ import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private val downloadsResourcePatch = patch {
     dependsOn(
@@ -297,48 +294,39 @@ val downloadsPatch = patch(
                 playerResponseType
             ).method
 
-            val helperMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_replaceDeclinedOfflinePlayerResponse",
-                listOf(ImmutableMethodParameter(playerResponseModelType, null, null)),
-                playerResponseModelType,
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(4),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        if-eqz p0, :keep_player_response
-                        invoke-interface { p0 }, $playerResponseModelType->${playerResponseGetter.name}()$playerResponseType
-                        move-result-object v0
-                        # The storyboards are the seekbar thumbnails of the saved video.
-                        const/4 v1, 0x1
-                        invoke-static { v0, v1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDeclinedOfflinePlayerResponse(Ljava/lang/Object;Z)[B
-                        move-result-object v0
-                        if-eqz v0, :keep_player_response
+            val helperMethod = it.classDef.addMethod(
+                name = "patch_replaceDeclinedOfflinePlayerResponse",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                returnType = playerResponseModelType,
+                parameters = listOf(playerResponseModelType),
+                smali = """
+                    if-eqz p0, :keep_player_response
+                    invoke-interface { p0 }, $playerResponseModelType->${playerResponseGetter.name}()$playerResponseType
+                    move-result-object v0
+                    # The storyboards are the seekbar thumbnails of the saved video.
+                    const/4 v1, 0x1
+                    invoke-static { v0, v1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDeclinedOfflinePlayerResponse(Ljava/lang/Object;Z)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_player_response
 
-                        # The playback stream override would replace the streams that can be saved.
-                        const/4 v1, 0x1
-                        invoke-static { v1 }, $EXTENSION_SPOOF_CLASS->setKeepStreamsOnThread(Z)V
+                    # The playback stream override would replace the streams that can be saved.
+                    const/4 v1, 0x1
+                    invoke-static { v1 }, $EXTENSION_SPOOF_CLASS->setKeepStreamsOnThread(Z)V
 
-                        # The response time, used for the expiration of the stream urls.
-                        invoke-static { }, Ljava/lang/System;->currentTimeMillis()J
-                        move-result-wide v1
-                        invoke-static { v0, v1, v2 }, $fromBytesMethod
-                        move-result-object v0
+                    # The response time, used for the expiration of the stream urls.
+                    invoke-static { }, Ljava/lang/System;->currentTimeMillis()J
+                    move-result-wide v1
+                    invoke-static { v0, v1, v2 }, $fromBytesMethod
+                    move-result-object v0
 
-                        invoke-static { v0 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->onOfflinePlayerResponseReplaced(Ljava/lang/Object;)V
-                        if-eqz v0, :keep_player_response
-                        return-object v0
+                    invoke-static { v0 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->onOfflinePlayerResponseReplaced(Ljava/lang/Object;)V
+                    if-eqz v0, :keep_player_response
+                    return-object v0
 
-                        :keep_player_response
-                        return-object p0
-                    """
-                )
-            }
-            it.classDef.methods.add(helperMethod)
+                    :keep_player_response
+                    return-object p0
+                """
+            )
 
             // Replace the player response after it is fetched, before it is cached and returned.
             it.method.apply {
@@ -396,41 +384,32 @@ val downloadsPatch = patch(
         val offlineSettingCategoryType = offlineSettingCategoryClass.type
         val offlineSettingCategoryFromProto = OfflineSettingCategoryFromProtoFingerprint.method
 
-        val addOfflineSettingCategoryMethod = ImmutableMethod(
-            offlineSettingCategoryType,
-            "patch_addOfflineSettingCategory",
-            listOf(ImmutableMethodParameter("Ljava/util/List;", null, null)),
-            "Ljava/util/List;",
-            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-            null,
-            null,
-            MutableMethodImplementation(3),
-        ).toMutable().apply {
-            addInstructionsWithLabels(
-                0,
-                """
-                    const-class v0, $offlineSettingCategoryType
-                    invoke-static { p0, v0 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->needsOfflineSettingCategory(Ljava/util/List;Ljava/lang/Class;)Z
-                    move-result v0
-                    if-eqz v0, :keep_setting_categories
+        val addOfflineSettingCategoryMethod = offlineSettingCategoryClass.addMethod(
+            name = "patch_addOfflineSettingCategory",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+            returnType = "Ljava/util/List;",
+            parameters = listOf("Ljava/util/List;"),
+            smali = """
+                const-class v0, $offlineSettingCategoryType
+                invoke-static { p0, v0 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->needsOfflineSettingCategory(Ljava/util/List;Ljava/lang/Class;)Z
+                move-result v0
+                if-eqz v0, :keep_setting_categories
 
-                    # Category with the settings of the server all off.
-                    sget-object v0, ${protoDefaultInstance(offlineSettingCategoryFromProto.parameterTypes.first().toString())}
-                    invoke-static { v0 }, $offlineSettingCategoryFromProto
-                    move-result-object v0
+                # Category with the settings of the server all off.
+                sget-object v0, ${protoDefaultInstance(offlineSettingCategoryFromProto.parameterTypes.first().toString())}
+                invoke-static { v0 }, $offlineSettingCategoryFromProto
+                move-result-object v0
 
-                    # The original list can be immutable.
-                    new-instance v1, Ljava/util/ArrayList;
-                    invoke-direct { v1, p0 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-                    invoke-virtual { v1, v0 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-                    return-object v1
+                # The original list can be immutable.
+                new-instance v1, Ljava/util/ArrayList;
+                invoke-direct { v1, p0 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+                invoke-virtual { v1, v0 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+                return-object v1
 
-                    :keep_setting_categories
-                    return-object p0
-                """
-            )
-        }
-        offlineSettingCategoryClass.methods.add(addOfflineSettingCategoryMethod)
+                :keep_setting_categories
+                return-object p0
+            """
+        )
 
         SettingCategoriesFingerprint.let {
             val returnMatch = it.instructionMatches.last()

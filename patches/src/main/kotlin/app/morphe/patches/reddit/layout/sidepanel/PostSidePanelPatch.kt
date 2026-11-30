@@ -7,12 +7,11 @@
 
 package app.morphe.patches.reddit.layout.sidepanel
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_48_0_or_greater
@@ -21,8 +20,6 @@ import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/PostSidePanelPatch;"
@@ -43,29 +40,19 @@ val postSidePanelPatch = patch(
                 .instructionMatches.first().methodReference
 
         PostDetailPresentationFingerprint.let {
-            val createPanelPresentation = ImmutableMethod(
-                it.classDef.type,
-                "patch_createPanelPresentation",
-                listOf(),
-                it.method.returnType,
-                AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(4)
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        new-instance v0, ${dialogConstructor.definingClass}
-                        const/4 v1, 0x1 # Close when the backdrop is clicked.
-                        const/4 v2, 0x0
-                        const/16 v3, 0x1e # Default values for the other parameters.
-                        invoke-direct { v0, v1, v2, v2, v3 }, $dialogConstructor
-                        return-object v0
-                    """
-                )
-            }
-            it.classDef.methods.add(createPanelPresentation)
+            val createPanelPresentation = it.classDef.addMethod(
+                name = "patch_createPanelPresentation",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                returnType = it.method.returnType,
+                smali = """
+                    new-instance v0, ${dialogConstructor.definingClass}
+                    const/4 v1, 0x1 # Close when the backdrop is clicked.
+                    const/4 v2, 0x0
+                    const/16 v3, 0x1e # Default values for the other parameters.
+                    invoke-direct { v0, v1, v2, v2, v3 }, $dialogConstructor
+                    return-object v0
+                """
+            )
 
             // Some app versions have no free register in this method.
             it.method.cloneParameters().addInstructionsWithLabels(

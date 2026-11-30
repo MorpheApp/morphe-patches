@@ -8,11 +8,10 @@
 package app.morphe.patches.music.layout.hide.general
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
@@ -28,10 +27,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val COMMENTS_FILTER =
     "Lapp/morphe/extension/music/patches/components/CommentsFilter;"
@@ -234,113 +230,93 @@ val hideLayoutComponentsPatch = patch(
                 }
 
                 // Returns the list without the shelves that only hold suggested searches.
-                val removeShelvesMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_removeSuggestedSearchShelves",
-                    listOf(ImmutableMethodParameter(protoListType, null, null)),
-                    protoListType,
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(10),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-interface { p0 }, Ljava/util/List;->size()I
-                            move-result v0
-                            new-instance v1, Ljava/util/ArrayList;
-                            invoke-direct { v1, v0 }, Ljava/util/ArrayList;-><init>(I)V
-                            const/4 v2, 0x0
-                            const/4 v3, 0x0
+                val removeShelvesMethod = it.classDef.addMethod(
+                    name = "patch_removeSuggestedSearchShelves",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                    returnType = protoListType,
+                    parameters = listOf(protoListType),
+                    smali = """
+                        invoke-interface { p0 }, Ljava/util/List;->size()I
+                        move-result v0
+                        new-instance v1, Ljava/util/ArrayList;
+                        invoke-direct { v1, v0 }, Ljava/util/ArrayList;-><init>(I)V
+                        const/4 v2, 0x0
+                        const/4 v3, 0x0
 
-                            :next_section
-                            if-ge v3, v0, :sections_done
-                            invoke-interface { p0, v3 }, Ljava/util/List;->get(I)Ljava/lang/Object;
-                            move-result-object v4
-                            add-int/lit8 v3, v3, 0x1
-                            instance-of v5, v4, $sectionListItemType
-                            if-eqz v5, :keep_section
-                            move-object v5, v4
-                            check-cast v5, $sectionListItemType
-                            iget-object v5, v5, $sectionListItemShelfField
-                            if-eqz v5, :keep_section
-                            iget-object v5, v5, $shelfItemsField
-                            invoke-interface { v5 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
-                            move-result-object v5
-                            const/4 v6, 0x0
+                        :next_section
+                        if-ge v3, v0, :sections_done
+                        invoke-interface { p0, v3 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                        move-result-object v4
+                        add-int/lit8 v3, v3, 0x1
+                        instance-of v5, v4, $sectionListItemType
+                        if-eqz v5, :keep_section
+                        move-object v5, v4
+                        check-cast v5, $sectionListItemType
+                        iget-object v5, v5, $sectionListItemShelfField
+                        if-eqz v5, :keep_section
+                        iget-object v5, v5, $shelfItemsField
+                        invoke-interface { v5 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
+                        move-result-object v5
+                        const/4 v6, 0x0
 
-                            :next_shelf_item
-                            invoke-interface { v5 }, Ljava/util/Iterator;->hasNext()Z
-                            move-result v7
-                            if-eqz v7, :shelf_items_done
-                            invoke-interface { v5 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
-                            move-result-object v7
-                            check-cast v7, $shelfItemType
-                            iget-object v8, v7, $searchHistoryField
-                            if-nez v8, :keep_section
-                            iget-object v8, v7, $suggestedSearchField
-                            if-eqz v8, :keep_section
-                            const/4 v6, 0x1
-                            goto :next_shelf_item
+                        :next_shelf_item
+                        invoke-interface { v5 }, Ljava/util/Iterator;->hasNext()Z
+                        move-result v7
+                        if-eqz v7, :shelf_items_done
+                        invoke-interface { v5 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                        move-result-object v7
+                        check-cast v7, $shelfItemType
+                        iget-object v8, v7, $searchHistoryField
+                        if-nez v8, :keep_section
+                        iget-object v8, v7, $suggestedSearchField
+                        if-eqz v8, :keep_section
+                        const/4 v6, 0x1
+                        goto :next_shelf_item
 
-                            :shelf_items_done
-                            if-eqz v6, :keep_section
-                            const/4 v2, 0x1
-                            goto :next_section
+                        :shelf_items_done
+                        if-eqz v6, :keep_section
+                        const/4 v2, 0x1
+                        goto :next_section
 
-                            :keep_section
-                            invoke-virtual { v1, v4 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-                            goto :next_section
+                        :keep_section
+                        invoke-virtual { v1, v4 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+                        goto :next_section
 
-                            :sections_done
-                            if-eqz v2, :unchanged
-                            invoke-interface { p0, v0 }, $protoListMutableCopyMethod
-                            move-result-object v0
-                            invoke-interface { v0 }, Ljava/util/List;->clear()V
-                            invoke-interface { v0, v1 }, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
-                            return-object v0
+                        :sections_done
+                        if-eqz v2, :unchanged
+                        invoke-interface { p0, v0 }, $protoListMutableCopyMethod
+                        move-result-object v0
+                        invoke-interface { v0 }, Ljava/util/List;->clear()V
+                        invoke-interface { v0, v1 }, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+                        return-object v0
 
-                            :unchanged
-                            return-object p0
-                        """
-                    )
-                }.also { method -> it.classDef.methods.add(method) }
+                        :unchanged
+                        return-object p0
+                    """
+                )
 
                 // Removes the 'You may also like' shelf from the section list, if enabled.
-                val hideSectionMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_hideYouMayAlsoLikeSection",
-                    listOf(
-                        ImmutableMethodParameter(definingClass, null, null),
-                        ImmutableMethodParameter(sectionListType, null, null)
-                    ),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(3),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
+                val hideSectionMethod = it.classDef.addMethod(
+                    name = "patch_hideYouMayAlsoLikeSection",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                    parameters = listOf(definingClass, sectionListType),
+                    smali = """
+                        iget-object v0, p0, $recyclerViewField
+                        invoke-static { v0 }, $LAYOUT_COMPONENTS_FILTER->hideYouMayAlsoLikeSection(Landroid/view/View;)Z
+                        move-result v0
+                        if-eqz v0, :exit
+                    """ + sectionListContentsFields.joinToString("") { field ->
                         """
-                            iget-object v0, p0, $recyclerViewField
-                            invoke-static { v0 }, $LAYOUT_COMPONENTS_FILTER->hideYouMayAlsoLikeSection(Landroid/view/View;)Z
-                            move-result v0
-                            if-eqz v0, :exit
-                        """ + sectionListContentsFields.joinToString("") { field ->
-                            """
-                            iget-object v0, p1, $field
-                            invoke-static { v0 }, $removeShelvesMethod
-                            move-result-object v0
-                            iput-object v0, p1, $field
-                            """
-                        } + """
-                            :exit
-                            return-void
+                        iget-object v0, p1, $field
+                        invoke-static { v0 }, $removeShelvesMethod
+                        move-result-object v0
+                        iput-object v0, p1, $field
                         """
-                    )
-                }.also { method -> it.classDef.methods.add(method) }
+                    } + """
+                        :exit
+                        return-void
+                    """
+                )
 
                 addInstruction(
                     it.instructionMatches[0].index,

@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -80,18 +81,15 @@ internal fun installPlaylistSwipeBackground(listener: FieldReference) {
     val holder = mutableClassDefBy(update.originalClassDef.type)
     val swipeField = PlaylistRowSwipeLayoutFingerprint
         .instructionMatches.single().fieldReference
-    val bridge = holder.addBridgeMethod(
-        "patch_refreshQueueSwipeBackground",
-        emptyList(),
-        "V",
-        2,
-        """
+    val bridge = holder.addMethod(
+        name = "patch_refreshQueueSwipeBackground",
+        accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+        smali = """
             iget-object v0, p0, $listener
             iget-object v1, p0, $swipeField
             invoke-static {v0, v1}, $EXTENSION_CLASS->onSwipeBackgroundChanged($ROW_CLICK_INTERFACE$SWIPE_BACKGROUND_INTERFACE)V
             return-void
-        """,
-        AccessFlags.PRIVATE.value or AccessFlags.FINAL.value
+        """
     )
 
     // Read the receiver from the foreground load, while it is still live. The

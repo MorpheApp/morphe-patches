@@ -9,13 +9,9 @@ package app.morphe.patches.youtube.video.series
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getMutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val TRANSPORT = "${SERIES_TRACKER_EXTENSION_PREFIX}NativeHistoryTransport;"
 private const val HISTORY_TICKET =
@@ -32,21 +28,6 @@ internal fun wireNativeHistory(account: NativeAccountContract) {
     val service = contract.service
     val request = contract.request
     val mutable = mutableClassDefBy(service.type)
-    // Adds a wrapper with the name of a renamed native method.
-    fun bridge(name: String, args: List<String>, result: String, registers: Int, body: String) {
-        val method = ImmutableMethod(
-            service.type,
-            name,
-            args.map { ImmutableMethodParameter(it, null, null) },
-            result,
-            AccessFlags.PUBLIC.value,
-            null,
-            null,
-            MutableMethodImplementation(registers),
-        ).toMutable()
-        method.addInstructions(0, body.trimIndent())
-        mutable.methods.add(method)
-    }
     // Builds a History request. Authorization is also checked here,
     // so an unauthorized request is never dispatched.
     mutable.addPatchInterface(
@@ -147,12 +128,11 @@ internal fun wireNativeHistory(account: NativeAccountContract) {
         mutable.methods.remove(original)
         original.setName(alias)
         mutable.methods.add(original)
-        bridge(
-            name,
-            args,
-            result,
-            args.size + 3,
-            """
+        mutable.addMethod(
+            name = name,
+            returnType = result,
+            parameters = args,
+            smali = """
                 invoke-static {p0, p1}, $TRANSPORT->before(${HISTORY_SOURCE}Ljava/lang/Object;)$HISTORY_TICKET
                 move-result-object v0
                 invoke-virtual/range {p0 .. p${args.size}}, ${service.type}->$alias(${args.joinToString("")})$result

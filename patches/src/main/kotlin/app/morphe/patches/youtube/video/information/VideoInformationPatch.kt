@@ -19,6 +19,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -26,7 +27,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import app.morphe.patcher.util.smali.toInstructions
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableString
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
@@ -62,9 +62,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.util.MethodUtil
 import java.lang.ref.WeakReference
 
@@ -487,45 +484,28 @@ val videoInformationPatch = patch(
             }
 
             classDef.apply {
-                val helperMethod = ImmutableMethod(
-                    type,
-                    "setChannelInformation",
-                    listOf(
-                        ImmutableMethodParameter(
-                            playerResponseType,
-                            annotations,
-                            null
-                        )
-                    ),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    annotations,
-                    null,
-                    ImmutableMethodImplementation(
-                        3,
-                        """
-                            invoke-interface { p1 }, $channelIdMethodCall
-                            move-result-object v0
-                            invoke-static { v0 }, $EXTENSION_CLASS->setChannelId(Ljava/lang/String;)V
-                            
-                            invoke-interface { p1 }, $channelNameMethodCall
-                            move-result-object v0
-                            invoke-static { v0 }, $EXTENSION_CLASS->setChannelName(Ljava/lang/String;)V
+                val helperMethod = addMethod(
+                    name = "setChannelInformation",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf(playerResponseType),
+                    smali = """
+                        invoke-interface { p1 }, $channelIdMethodCall
+                        move-result-object v0
+                        invoke-static { v0 }, $EXTENSION_CLASS->setChannelId(Ljava/lang/String;)V
 
-                            $videoTitleInstructions
+                        invoke-interface { p1 }, $channelNameMethodCall
+                        move-result-object v0
+                        invoke-static { v0 }, $EXTENSION_CLASS->setChannelName(Ljava/lang/String;)V
 
-                            invoke-interface { p1 }, $videoIsLiveMethodCall
-                            move-result v0
-                            invoke-static { v0 }, $EXTENSION_CLASS->setLiveStream(Z)V
+                        $videoTitleInstructions
 
-                            return-void
-                        """.toInstructions(),
-                        null,
-                        null
-                    )
-                ).toMutable()
+                        invoke-interface { p1 }, $videoIsLiveMethodCall
+                        move-result v0
+                        invoke-static { v0 }, $EXTENSION_CLASS->setLiveStream(Z)V
 
-                methods.add(helperMethod)
+                        return-void
+                    """
+                )
 
                 matches.forEach { match ->
                     match.method.addInstruction(

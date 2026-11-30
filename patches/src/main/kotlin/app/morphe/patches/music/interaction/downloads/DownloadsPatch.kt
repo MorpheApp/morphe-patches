@@ -15,11 +15,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
@@ -55,14 +55,11 @@ import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/DownloadsPatch;"
@@ -166,35 +163,26 @@ val downloadsPatch = patch(
             val saveCall = fingerprint.instructionMatches.first()
             val offlineabilityType = saveCall.methodReference.parameterTypes[1].toString()
 
-            val unlockMethod = ImmutableMethod(
-                fingerprint.classDef.type,
-                "patch_unlockOfflineability",
-                listOf(ImmutableMethodParameter(offlineabilityType, null, null)),
-                offlineabilityType,
-                AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(4),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { p0 }, $EXTENSION_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
-                        move-result-object v0
-                        if-eqz v0, :keep_offlineability
-                        sget-object v1, ${protoDefaultInstance(offlineabilityType)}
-                        invoke-static { }, $GET_GENERATED_REGISTRY
-                        move-result-object v2
-                        invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                        move-result-object v0
-                        check-cast v0, $offlineabilityType
-                        return-object v0
-                        :keep_offlineability
-                        return-object p0
-                    """
-                )
-            }
-            fingerprint.classDef.methods.add(unlockMethod)
+            val unlockMethod = fingerprint.classDef.addMethod(
+                name = "patch_unlockOfflineability",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                returnType = offlineabilityType,
+                parameters = listOf(offlineabilityType),
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_offlineability
+                    sget-object v1, ${protoDefaultInstance(offlineabilityType)}
+                    invoke-static { }, $GET_GENERATED_REGISTRY
+                    move-result-object v2
+                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                    move-result-object v0
+                    check-cast v0, $offlineabilityType
+                    return-object v0
+                    :keep_offlineability
+                    return-object p0
+                """
+            )
 
             // The registers of the call are the instance, the id, then the offlineability.
             val offlineabilityRegister = when (val call = saveCall.instruction) {
@@ -252,45 +240,36 @@ val downloadsPatch = patch(
                 playerResponseType
             ).method
 
-            val helperMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_replaceDeclinedOfflinePlayerResponse",
-                listOf(ImmutableMethodParameter(playerResponseModelType, null, null)),
-                playerResponseModelType,
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(4),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        if-eqz p0, :keep_player_response
-                        invoke-interface { p0 }, $playerResponseModelType->${playerResponseGetter.name}()$playerResponseType
-                        move-result-object v0
-                        const/4 v1, 0x0
-                        invoke-static { v0, v1 }, $EXTENSION_CLASS->replaceDeclinedOfflinePlayerResponse(Ljava/lang/Object;Z)[B
-                        move-result-object v0
-                        if-eqz v0, :keep_player_response
+            val helperMethod = it.classDef.addMethod(
+                name = "patch_replaceDeclinedOfflinePlayerResponse",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                returnType = playerResponseModelType,
+                parameters = listOf(playerResponseModelType),
+                smali = """
+                    if-eqz p0, :keep_player_response
+                    invoke-interface { p0 }, $playerResponseModelType->${playerResponseGetter.name}()$playerResponseType
+                    move-result-object v0
+                    const/4 v1, 0x0
+                    invoke-static { v0, v1 }, $EXTENSION_CLASS->replaceDeclinedOfflinePlayerResponse(Ljava/lang/Object;Z)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_player_response
 
-                        const/4 v1, 0x1
-                        invoke-static { v1 }, $EXTENSION_SPOOF_CLASS->setKeepStreamsOnThread(Z)V
+                    const/4 v1, 0x1
+                    invoke-static { v1 }, $EXTENSION_SPOOF_CLASS->setKeepStreamsOnThread(Z)V
 
-                        invoke-static { }, Ljava/lang/System;->currentTimeMillis()J
-                        move-result-wide v1
-                        invoke-static { v0, v1, v2 }, $fromBytesMethod
-                        move-result-object v0
+                    invoke-static { }, Ljava/lang/System;->currentTimeMillis()J
+                    move-result-wide v1
+                    invoke-static { v0, v1, v2 }, $fromBytesMethod
+                    move-result-object v0
 
-                        invoke-static { v0 }, $EXTENSION_CLASS->onOfflinePlayerResponseReplaced(Ljava/lang/Object;)V
-                        if-eqz v0, :keep_player_response
-                        return-object v0
+                    invoke-static { v0 }, $EXTENSION_CLASS->onOfflinePlayerResponseReplaced(Ljava/lang/Object;)V
+                    if-eqz v0, :keep_player_response
+                    return-object v0
 
-                        :keep_player_response
-                        return-object p0
-                    """
-                )
-            }
-            it.classDef.methods.add(helperMethod)
+                    :keep_player_response
+                    return-object p0
+                """
+            )
 
             val moveResult = it.instructionMatches.last()
             val playerResponseModelRegister = moveResult.instruction.registersUsed.first()
@@ -399,41 +378,28 @@ val downloadsPatch = patch(
             val addItemMethod = it.instructionMatches.last().methodReference
             val itemsType = addItemMethod.definingClass
 
-            val addExportMenuItemMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_addExportMenuItems",
-                listOf(
-                    ImmutableMethodParameter(itemsType, null, null),
-                    ImmutableMethodParameter("Ljava/lang/Object;", null, null)
-                ),
-                "V",
-                AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(7),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { p1 }, $EXPORT_MENU_ITEM->getExportMenuItems(Ljava/lang/Object;)[[B
-                        move-result-object v0
-                        array-length v1, v0
-                        const/4 v2, 0x0
-                        sget-object v3, ${protoDefaultInstance(menuItemType)}
-                        :next_item
-                        if-ge v2, v1, :no_more_items
-                        aget-object v4, v0, v2
-                        invoke-static { v3, v4 }, ${parseByteArrayMethodRef.get()!!}
-                        move-result-object v4
-                        invoke-virtual { p0, v4 }, $addItemMethod
-                        add-int/lit8 v2, v2, 0x1
-                        goto :next_item
-                        :no_more_items
-                        return-void
-                    """
-                )
-            }
-            it.classDef.methods.add(addExportMenuItemMethod)
+            val addExportMenuItemMethod = it.classDef.addMethod(
+                name = "patch_addExportMenuItems",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                parameters = listOf(itemsType, "Ljava/lang/Object;"),
+                smali = """
+                    invoke-static { p1 }, $EXPORT_MENU_ITEM->getExportMenuItems(Ljava/lang/Object;)[[B
+                    move-result-object v0
+                    array-length v1, v0
+                    const/4 v2, 0x0
+                    sget-object v3, ${protoDefaultInstance(menuItemType)}
+                    :next_item
+                    if-ge v2, v1, :no_more_items
+                    aget-object v4, v0, v2
+                    invoke-static { v3, v4 }, ${parseByteArrayMethodRef.get()!!}
+                    move-result-object v4
+                    invoke-virtual { p0, v4 }, $addItemMethod
+                    add-int/lit8 v2, v2, 0x1
+                    goto :next_item
+                    :no_more_items
+                    return-void
+                """
+            )
 
             // The method overwrites the register of the fragment, which is needed for the menu renderer.
             it.method.cloneParameters().apply {

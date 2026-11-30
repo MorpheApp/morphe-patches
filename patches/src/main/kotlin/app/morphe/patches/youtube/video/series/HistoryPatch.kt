@@ -12,9 +12,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.layout.buttons.navigation.PivotBarRendererFingerprint
 import app.morphe.patches.youtube.layout.buttons.navigation.PivotBarRendererListFingerprint
@@ -23,14 +23,10 @@ import app.morphe.patches.youtube.layout.buttons.navigation.implementPivotBarIte
 import app.morphe.patches.youtube.misc.backgesture.YouTubeMainActivityOnBackPressedFingerprint
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val OUR_NAV = "${SERIES_TRACKER_EXTENSION_PREFIX}HistoryNavigation;"
 
@@ -107,29 +103,18 @@ internal fun wireHistory() {
             .distinctBy { it.toString() }
             .single()
 
-        fragment.methods.add(
-            ImmutableMethod(
-                fragment.type,
-                "patch_seriesTrackerHistoryView",
-                listOf(ImmutableMethodParameter("Landroid/view/View;", null, null)),
-                "Landroid/view/View;",
-                AccessFlags.PUBLIC.value,
-                null,
-                null,
-                MutableMethodImplementation(3),
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        iget-object v0, p0, $endpointField
-                        invoke-static { v0 }, $routeMethod
-                        move-result-object v0
-                        invoke-static { p1, v0 }, ${SERIES_TRACKER_EXTENSION_PREFIX}HistoryUi;->wrap(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
-                        move-result-object v0
-                        return-object v0
-                    """
-                )
-            }
+        fragment.addMethod(
+            name = "patch_seriesTrackerHistoryView",
+            returnType = "Landroid/view/View;",
+            parameters = listOf("Landroid/view/View;"),
+            smali = """
+                iget-object v0, p0, $endpointField
+                invoke-static { v0 }, $routeMethod
+                move-result-object v0
+                invoke-static { p1, v0 }, ${SERIES_TRACKER_EXTENSION_PREFIX}HistoryUi;->wrap(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+                move-result-object v0
+                return-object v0
+            """
         )
 
         // Common toolbar wrapper is the final one-View -> View call in onCreateView.

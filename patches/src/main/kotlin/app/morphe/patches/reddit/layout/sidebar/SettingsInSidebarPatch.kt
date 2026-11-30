@@ -12,13 +12,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.patches.shared.misc.bridge.addBridge
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
@@ -43,12 +44,12 @@ val settingsInSidebarPatch = patch(
             val placeholder = methods.single { it.name == "createSettingsRow" }
             methods.remove(placeholder)
 
-            addBridge(
-                placeholder.name,
-                listOf("I", "I", "J"), // Title resource id, icon resource id, unique id.
-                "Ljava/lang/Object;",
-                10,
-                """
+            addMethod(
+                name = placeholder.name,
+                accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
+                returnType = "Ljava/lang/Object;",
+                parameters = listOf("I", "I", "J"), // Title resource id, icon resource id, unique id.
+                smali = """
                     # The parameters must be in consecutive registers.
                     new-instance v0, $ctaItemType
                     const/4 v1, 0x0 # Do not show a badge.
@@ -57,8 +58,7 @@ val settingsInSidebarPatch = patch(
                     move-wide v4, p2
                     invoke-direct/range { v0 .. v5 }, $ctaItemType-><init>(ZIIJ)V
                     return-object v0
-                """,
-                placeholder.accessFlags
+                """
             )
         }
 

@@ -9,12 +9,11 @@ package app.morphe.patches.youtube.layout.hide.relatedvideos
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
@@ -26,9 +25,6 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.WatchNextResponseParserFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/HideRelatedVideosPatch;"
@@ -99,99 +95,82 @@ val hideRelatedVideosPatch = patch(
                 "${shelfRendererField.type}->a:${shelfRendererField.type}"
 
             it.method.apply {
-                val helperMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_hideRelatedVideos",
-                    listOf(
-                        ImmutableMethodParameter(
-                            resultsClass,
-                            null,
-                            null
-                        )
-                    ),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    annotations,
-                    null,
-                    MutableMethodImplementation(6),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->hideRelatedVideos()Z
-                            move-result v0
+                val helperMethod = it.classDef.addMethod(
+                    name = "patch_hideRelatedVideos",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf(resultsClass),
+                    smali = """
+                        invoke-static { }, $EXTENSION_CLASS->hideRelatedVideos()Z
+                        move-result v0
 
-                            if-eqz v0, :ignore
-                            iget-object v0, p1, $contentsField
-                            invoke-interface { v0 }, ${immutableMethodRef.get()!!}
-                            move-result v1
+                        if-eqz v0, :ignore
+                        iget-object v0, p1, $contentsField
+                        invoke-interface { v0 }, ${immutableMethodRef.get()!!}
+                        move-result v1
 
-                            # Check if ProtoList is immutable or not.
-                            if-nez v1, :ignore
-                            
-                            # If mutable, copy the ProtoList.
-                            invoke-static { v0 }, ${mutableCopyMethodRef.get()!!}
-                            move-result-object v0
-                            
-                            invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
-                            move-result-object v1
-                            
-                            :loop
-                            invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
-                            move-result v2
+                        # Check if ProtoList is immutable or not.
+                        if-nez v1, :ignore
 
-                            if-eqz v2, :exit
-                            invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
-                            move-result-object v2
-                            check-cast v2, ${itemSectionRendererField.definingClass}
+                        # If mutable, copy the ProtoList.
+                        invoke-static { v0 }, ${mutableCopyMethodRef.get()!!}
+                        move-result-object v0
 
-                            # Checks whether ItemSectionRenderer is a related item.
-                            invoke-static { v2 }, $EXTENSION_CLASS->isRelatedItems(Lcom/google/protobuf/MessageLite;)Z
-                            move-result v3
-                            if-eqz v3, :is_not_related_item
-                            
-                            # If this ItemSectionRenderer is a related item, it will be replaced with the default instance.
-                            sget-object v3, $itemSectionRendererDefaultInstance
-                            iput-object v3, v2, $itemSectionRendererField
-                            goto :loop
+                        invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
+                        move-result-object v1
 
-                            :is_not_related_item
-                            
-                            # Checks whether ShelfRenderer is a related item.
-                            invoke-static { v2 }, $EXTENSION_CLASS->isShelfRenderer(Lcom/google/protobuf/MessageLite;)Z
-                            move-result v3
-                            if-eqz v3, :is_not_shelf_renderer
-                            
-                            # If this ShelfRenderer is a related item, it will be replaced with the default instance.
-                            sget-object v3, $shelfRendererDefaultInstance
-                            iput-object v3, v2, $shelfRendererField
-                            goto :loop
+                        :loop
+                        invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
+                        move-result v2
 
-                            :is_not_shelf_renderer
+                        if-eqz v2, :exit
+                        invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                        move-result-object v2
+                        check-cast v2, ${itemSectionRendererField.definingClass}
 
-                            goto :loop
+                        # Checks whether ItemSectionRenderer is a related item.
+                        invoke-static { v2 }, $EXTENSION_CLASS->isRelatedItems(Lcom/google/protobuf/MessageLite;)Z
+                        move-result v3
+                        if-eqz v3, :is_not_related_item
 
-                            :exit
-                            invoke-static { }, $EXTENSION_CLASS->isFiltered()Z
-                            move-result v2
-                            if-eqz v2, :ignore
+                        # If this ItemSectionRenderer is a related item, it will be replaced with the default instance.
+                        sget-object v3, $itemSectionRendererDefaultInstance
+                        iput-object v3, v2, $itemSectionRendererField
+                        goto :loop
 
-                            # Replaces the overridden ProtoList if filtered.
-                            iput-object v0, p1, $contentsField
+                        :is_not_related_item
 
-                            # Replaces the continuations field with an empty ProtoList if filtered.
-                            # If the continuations field is not replaced, unnecessary spam API requests are made.
-                            invoke-static { }, $emptyProtobufListMethod
-                            move-result-object v0
-                            iput-object v0, p1, $continuationsField
+                        # Checks whether ShelfRenderer is a related item.
+                        invoke-static { v2 }, $EXTENSION_CLASS->isShelfRenderer(Lcom/google/protobuf/MessageLite;)Z
+                        move-result v3
+                        if-eqz v3, :is_not_shelf_renderer
 
-                            :ignore
-                            return-void
-                        """
-                    )
-                }
+                        # If this ShelfRenderer is a related item, it will be replaced with the default instance.
+                        sget-object v3, $shelfRendererDefaultInstance
+                        iput-object v3, v2, $shelfRendererField
+                        goto :loop
 
-                it.classDef.methods.add(helperMethod)
+                        :is_not_shelf_renderer
+
+                        goto :loop
+
+                        :exit
+                        invoke-static { }, $EXTENSION_CLASS->isFiltered()Z
+                        move-result v2
+                        if-eqz v2, :ignore
+
+                        # Replaces the overridden ProtoList if filtered.
+                        iput-object v0, p1, $contentsField
+
+                        # Replaces the continuations field with an empty ProtoList if filtered.
+                        # If the continuations field is not replaced, unnecessary spam API requests are made.
+                        invoke-static { }, $emptyProtobufListMethod
+                        move-result-object v0
+                        iput-object v0, p1, $continuationsField
+
+                        :ignore
+                        return-void
+                    """
+                )
 
                 addInstruction(
                     0,

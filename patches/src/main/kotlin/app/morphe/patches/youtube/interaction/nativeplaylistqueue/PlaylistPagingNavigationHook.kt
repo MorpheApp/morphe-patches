@@ -9,10 +9,12 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -80,12 +82,12 @@ internal fun installPlaylistPagingSequence(
     val descriptor = NativeQueueDescriptorFingerprint.method
     val commit = playlistQueueCommitFingerprint(queueType, requestType, descriptorType).method
     val availability = playlistQueueAvailabilityFingerprint(queueType, requestType).method
-    mutableClassDefBy(queueType).addBridgeMethod(
-        "patch_isPlaylistBoundary",
-        listOf(requestType),
-        "Z",
-        1,
-        """
+    mutableClassDefBy(queueType).addMethod(
+        name = "patch_isPlaylistBoundary",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "Z",
+        parameters = listOf(requestType),
+        smali = """
             iget-object v0, p1, $intent
             invoke-static {p0, v0}, $EXTENSION_CLASS->isUnloadedPlaylistBoundary(Ljava/lang/Object;Ljava/lang/Enum;)Z
             move-result v0
