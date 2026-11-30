@@ -123,7 +123,7 @@ internal object SubmittedCommentsFeedCommentStatsFingerprint : Fingerprint(
         ),
         newInstance(
             type = { CommentStatsElementToStringFingerprint.originalClassDef },
-            location = MatchAfterWithin(5)
+            location = MatchAfterWithin(10)
         )
     )
 )
