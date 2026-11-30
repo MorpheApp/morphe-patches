@@ -193,6 +193,7 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup singleItemInformationPanel;
     private final StringFilterGroup subscribedChannelsBarName;
     private static final AtomicInteger singleItemInformationPanelIndex = new AtomicInteger(-1);
+    private final StringFilterGroup shortsLabels;
     private final StringFilterGroup surveys;
     private final StringFilterGroup thumbnailOverlayBadge;
     private final ByteArrayFilterGroup thumbnailCommissionBadgeBuffer;
@@ -594,6 +595,12 @@ public final class LayoutComponentsFilter extends Filter {
                 "badge.e"
         );
 
+        // Labels such as 'New' and 'Earns commission' on the Shorts cards of the shelves and grids.
+        shortsLabels = new StringFilterGroup(
+                Settings.HIDE_VIDEO_LABELS,
+                "shorts_lockup.e"
+        );
+
         // The text and the icon of a badge are before its theme. In the search results, a list of
         // icons used by the whole video card follows, which is not the icon of the badge.
         badgeThemeBuffer = new ByteArrayFilterGroup(
@@ -684,6 +691,7 @@ public final class LayoutComponentsFilter extends Filter {
                 postDislikeButton,
                 postsShelf,
                 searchFriction,
+                shortsLabels,
                 singleItemInformationPanel,
                 subscribedChannelsBar,
                 subscribedChannelsBarName,
@@ -975,6 +983,13 @@ public final class LayoutComponentsFilter extends Filter {
                     && videoLabelsBuffer.check(buffer).isFiltered()
                     && Utils.startsWith(asciiStrings.getStrings(), "badge.e")
                     && isVideoLabelBadge(buffer);
+        }
+
+        if (matchedGroup == shortsLabels) {
+            // Only the container of the badges. Unlike the labels of the other videos, labels of
+            // Shorts such as 'New' have no icon, so all badges are hidden except 'Members only'.
+            return Utils.startsWith(asciiStrings.getStrings(), "badge.e")
+                    && !membersOnlyBadgeIconBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == videoMetadataLabels) {
