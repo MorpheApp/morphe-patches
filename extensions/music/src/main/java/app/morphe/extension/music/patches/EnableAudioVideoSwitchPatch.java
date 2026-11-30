@@ -210,7 +210,7 @@ public final class EnableAudioVideoSwitchPatch {
                          && hasWarmVersions(VideoInformation.getVideoId()))) {
                 return false;
             }
-            return switchVersion((AudioVideoModeAccess) dispatcher);
+            return switchVersion((AudioVideoModeAccess) dispatcher, false);
         } catch (Exception ex) {
             Logger.printException(() -> "onSwitchClicked failure", ex);
             return false;
@@ -225,51 +225,63 @@ public final class EnableAudioVideoSwitchPatch {
     public static boolean onSwitchUnavailable(Object dispatcher) {
         try {
             if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return false;
-            return switchVersion((AudioVideoModeAccess) dispatcher);
+            return switchVersion((AudioVideoModeAccess) dispatcher, true);
         } catch (Exception ex) {
             Logger.printException(() -> "onSwitchUnavailable failure", ex);
             return false;
         }
     }
 
-    private static boolean switchVersion(AudioVideoModeAccess mode) {
-        // Crossfade plays songs only, and its own switch hook tells why video is not available.
-        if (Settings.CROSSFADE_ENABLED.isAvailable() && CrossfadePatch.isCrossfadeActive()) {
-            return false;
-        }
+    private static boolean crossfadeBlocksSwitch() {
+        return Settings.CROSSFADE_ENABLED.isAvailable() && CrossfadePatch.isCrossfadeActive();
+    }
+
+    static boolean shouldOpenVersionPicker(boolean unavailable, boolean alreadyInRequestedMode, boolean hasCandidates) {
+        return unavailable || !alreadyInRequestedMode || hasCandidates;
+    }
+
+    private static boolean switchVersion(AudioVideoModeAccess mode, boolean unavailable) {
+        // The native toggle owns its Crossfade message. The unavailable callback only
+        // shows the stock "no version" message, so still let the user search there.
+        if (!unavailable && crossfadeBlocksSwitch()) return false;
         if (busy) return true;
-        busy = true;
 
         final boolean toVideo = mode.patch_isAudioMode();
         final WeakReference<AudioVideoModeAccess> modeRef = new WeakReference<>(mode);
+        busy = true;
         Utils.runOnBackgroundThread(() -> {
             try {
                 QueueAccess access = queue.get();
-                String id = currentQueueVideoId(access);
+                String id = VideoInformation.getVideoId();
                 if (!VideoInformation.isVideoId(id)) return;
-                Object occurrence = queueItem(access, access.patch_atvCurrentIndex());
-                if (occurrence == null) return;
-                Condition current = () -> queue.get() == access
-                        && queueItem(access, access.patch_atvCurrentIndex()) == occurrence
-                        && id.equals(VideoInformation.getVideoId()) && Settings.ENABLE_AUDIO_VIDEO_SWITCH.get();
+                Object occurrence = id.equals(currentQueueVideoId(access))
+                        ? queueItem(access, access.patch_atvCurrentIndex()) : null;
+                Condition current = () -> id.equals(VideoInformation.getVideoId())
+                        && Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
+                        && (occurrence == null || queue.get() == access
+                            && queueItem(access, access.patch_atvCurrentIndex()) == occurrence);
                 String known = switchedVersions.get(id);
-                if (VideoInformation.isVideoId(known) && !id.equals(known)) {
+                if (occurrence != null && !crossfadeBlocksSwitch()
+                        && VideoInformation.isVideoId(known) && !id.equals(known)) {
                     applyVersion(access, id, known, toVideo, modeRef, current);
                     return;
                 }
                 SearchedTrack warm = toVideo && isBackgroundSearchEnabled() ? searchedTracks.get(id) : null;
-                Track track = warm == null ? loadTrack(id) : warm.source;
-                if (track == null || !current.ok()) return;
-                boolean pictureOnly = toVideo && !track.type.isEmpty() && !isAudio(track.type);
-                List<Track> versions = warm == null && !pictureOnly ? findVersions(track, toVideo, "")
-                        : warm == null ? List.of() : warm.versions;
+                Track loaded = warm == null ? loadPickerTrack(id) : warm.source;
+                Track track = loaded == null ? new Track(id, "", "", "", List.of()) : loaded;
                 if (!current.ok()) return;
-                if (pictureOnly && versions.isEmpty() || !toVideo && isAudio(track.type)) {
+                boolean alreadyInMode = !track.type.isEmpty() && isAudio(track.type) != toVideo;
+                List<Track> versions = warm == null
+                        ? unavailable || !alreadyInMode ? searchPicker(track, toVideo, "") : List.of()
+                        : warm.versions;
+                if (!current.ok()) return;
+                if (shouldOpenVersionPicker(unavailable, alreadyInMode, !versions.isEmpty())) {
+                    Utils.runOnMainThread(() -> showVersions(occurrence == null ? null : access, track, versions,
+                            toVideo && alreadyInMode, toVideo, modeRef, current));
+                } else {
                     Utils.runOnMainThread(() -> {
                         if (current.ok()) setMode(modeRef, toVideo);
                     });
-                } else {
-                    Utils.runOnMainThread(() -> showVersions(access, track, versions, pictureOnly, toVideo, modeRef, current));
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "switchVersion failure", ex);
@@ -280,9 +292,40 @@ public final class EnableAudioVideoSwitchPatch {
         return true;
     }
 
-    private static void applyVersion(QueueAccess access, String id, String target, boolean toVideo,
+    @Nullable
+    private static Track loadPickerTrack(String id) {
+        try {
+            return loadTrack(id);
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "audio/video source metadata unavailable", ex);
+            return null;
+        }
+    }
+
+    private static List<Track> searchPicker(Track track, boolean toVideo, String keywords) {
+        try {
+            return findVersions(track, toVideo, keywords);
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "audio/video version search failed", ex);
+            return List.of();
+        }
+    }
+
+    private static boolean canApplyVersion() {
+        if (!crossfadeBlocksSwitch()) return true;
+        Utils.showToastShort(str("morphe_music_crossfade_video_mode_disabled_toast"));
+        return false;
+    }
+
+    private static void applyVersion(@Nullable QueueAccess access, String id, String target, boolean toVideo,
                                      WeakReference<AudioVideoModeAccess> mode, Condition current) {
-        if (!current.ok()) return;
+        if (!current.ok() || crossfadeBlocksSwitch()) return;
+        if (access == null) {
+            Utils.runOnMainThread(() -> {
+                if (current.ok()) Utils.showToastShort(str("morphe_music_audio_video_switch_queue_failed"));
+            });
+            return;
+        }
         long position = VideoInformation.getVideoTime();
         AutoSongVersionPatch.keepChosenVersion(target, id);
         if (!switchInQueue(Utils.getContext(), access, id, target, current)) {
@@ -303,7 +346,7 @@ public final class EnableAudioVideoSwitchPatch {
         }
     }
 
-    private static void showVersions(QueueAccess access, Track source, List<Track> versions, boolean pictureOnly,
+    private static void showVersions(@Nullable QueueAccess access, Track source, List<Track> versions, boolean pictureOnly,
                                      boolean toVideo, WeakReference<AudioVideoModeAccess> mode, Condition current) {
         Activity activity = Utils.getActivity();
         if (activity == null || activity.isFinishing() || !current.ok()) return;
@@ -326,8 +369,9 @@ public final class EnableAudioVideoSwitchPatch {
             android.widget.Button picture = new android.widget.Button(activity);
             picture.setText(str("morphe_music_audio_video_switch_current_picture"));
             picture.setOnClickListener(view -> {
+                if (!current.ok() || !canApplyVersion()) return;
                 dialog.dismiss();
-                if (current.ok()) setMode(mode, true);
+                setMode(mode, true);
             });
             rows.addView(picture);
         }
@@ -342,7 +386,7 @@ public final class EnableAudioVideoSwitchPatch {
                     .stream().filter(value -> !value.isEmpty()).toList()));
             title.setAllCaps(false);
             title.setOnClickListener(view -> {
-                if (busy || !current.ok()) return;
+                if (busy || !current.ok() || !canApplyVersion()) return;
                 dialog.dismiss();
                 busy = true;
                 Utils.runOnBackgroundThread(() -> {
@@ -368,10 +412,8 @@ public final class EnableAudioVideoSwitchPatch {
             dialog.dismiss();
             Utils.runOnBackgroundThread(() -> {
                 try {
-                    List<Track> found = findVersions(source, toVideo, keywords);
+                    List<Track> found = searchPicker(source, toVideo, keywords);
                     Utils.runOnMainThread(() -> showVersions(access, source, found, pictureOnly, toVideo, mode, current));
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "audio/video version search failed", ex);
                 } finally {
                     busy = false;
                 }

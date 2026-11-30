@@ -11,6 +11,14 @@ import static org.junit.Assert.assertTrue;
 
 public class AudioVideoQueueReplacementTest {
     @Test
+    public void unavailableClickKeepsKeywordSearchReachableWithoutCandidates() {
+        assertTrue(EnableAudioVideoSwitchPatch.shouldOpenVersionPicker(true, false, false));
+        assertTrue(EnableAudioVideoSwitchPatch.shouldOpenVersionPicker(true, true, false));
+        assertFalse(EnableAudioVideoSwitchPatch.shouldOpenVersionPicker(false, true, false));
+        assertTrue(EnableAudioVideoSwitchPatch.shouldOpenVersionPicker(false, true, true));
+    }
+
+    @Test
     public void onlyAcceptsAnInsertionAfterTheExactSourceOccurrence() {
         Object first = new Object();
         Object source = new Object();
