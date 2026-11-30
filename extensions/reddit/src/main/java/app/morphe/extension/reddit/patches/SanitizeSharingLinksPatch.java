@@ -48,8 +48,11 @@ public final class SanitizeSharingLinksPatch {
         }
     }
 
+    /**
+     * Lowercase domain with at least two labels, such as "example.com".
+     */
     private static final Pattern DOMAIN_PATTERN = Pattern.compile(
-            "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$");
+            "[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+");
 
     /**
      * @return If this patch was included during patching.
@@ -61,17 +64,16 @@ public final class SanitizeSharingLinksPatch {
 
     /**
      * Injection point.
+     *
+     * @return The link with its Reddit host replaced by the selected share link domain.
      */
-    @Nullable
-    public static String changeShareDomain(@Nullable String url) {
+    public static String changeShareDomain(String url) {
         try {
-            if (url == null) {
-                return null;
-            }
             String domain = getShareDomain();
             if (domain == null) {
                 return url;
             }
+
             Uri uri = Uri.parse(url);
             String host = uri.getHost();
             if (host != null && isRedditHost(host.toLowerCase(Locale.ROOT))) {
@@ -80,6 +82,7 @@ public final class SanitizeSharingLinksPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "changeShareDomain failure", ex);
         }
+
         return url;
     }
 
@@ -98,44 +101,39 @@ public final class SanitizeSharingLinksPatch {
         return Settings.SANITIZE_SHARING_LINKS.get() || getShareDomain() != null;
     }
 
+    /**
+     * @return The domain shared links use, or null to keep the Reddit domain.
+     */
     @Nullable
     private static String getShareDomain() {
         ShareLinkDomain selected = Settings.SHARE_LINK_DOMAIN.get();
         if (selected == ShareLinkDomain.CUSTOM) {
-            return normalize(Settings.SHARE_LINK_CUSTOM_DOMAIN.get());
+            return parseCustomDomain(Settings.SHARE_LINK_CUSTOM_DOMAIN.get());
         }
         return selected.domain;
     }
 
+    /**
+     * @param text A domain such as "example.com". A scheme and a path are allowed and ignored.
+     * @return The lowercase domain, or null if the text is not a domain or is a Reddit domain.
+     */
     @Nullable
-    private static String normalize(@Nullable String text) {
-        if (text == null) {
-            return null;
+    private static String parseCustomDomain(String text) {
+        String value = text.trim();
+        if (!value.contains("://")) {
+            value = "https://" + value;
         }
-        String s = text.trim().toLowerCase(Locale.ROOT);
-        if (s.startsWith("https://")) {
-            s = s.substring("https://".length());
-        } else if (s.startsWith("http://")) {
-            s = s.substring("http://".length());
+
+        String host = Uri.parse(value).getHost();
+        if (host != null) {
+            host = host.toLowerCase(Locale.ROOT);
+            if (DOMAIN_PATTERN.matcher(host).matches() && !isRedditHost(host)) {
+                return host;
+            }
         }
-        int cut = s.length();
-        final int slash = s.indexOf('/');
-        if (slash >= 0 && slash < cut) {
-            cut = slash;
-        }
-        final int query = s.indexOf('?');
-        if (query >= 0 && query < cut) {
-            cut = query;
-        }
-        final int hash = s.indexOf('#');
-        if (hash >= 0 && hash < cut) {
-            cut = hash;
-        }
-        s = s.substring(0, cut);
-        if (!DOMAIN_PATTERN.matcher(s).matches() || isRedditHost(s)) {
-            return null;
-        }
-        return s;
+
+        Logger.printDebug(() -> "Ignoring invalid custom share link domain: " + text);
+        return null;
     }
 
     private static boolean isRedditHost(String host) {

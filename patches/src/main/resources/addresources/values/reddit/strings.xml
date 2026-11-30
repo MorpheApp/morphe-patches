@@ -247,6 +247,14 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
 
     <string name="morphe_miscellaneous_screen_summary">About, language, links, sharing and debugging</string>
     <string name="morphe_about_summary">Patch version and official links</string>
+    <string name="morphe_share_link_domain_title">Share link domain</string>
+    <string name="morphe_share_link_domain_summary">Domain used for shared links. Embed-friendly domains show a preview in chat apps such as Discord, and short share links are replaced by the full link</string>
+    <string name="morphe_share_link_domain_entry_reddit" translatable="false">reddit.com</string>
+    <string name="morphe_share_link_domain_entry_vxreddit" translatable="false">vxreddit.com</string>
+    <string name="morphe_share_link_domain_entry_redditez" translatable="false">redditez.com</string>
+    <string name="morphe_share_link_domain_entry_custom">Custom</string>
+    <string name="morphe_share_link_custom_domain_title">Custom share link domain</string>
+    <string name="morphe_share_link_custom_domain_summary">A domain such as example.com</string>
     <string name="morphe_share_post_content_title">Share post content</string>
     <string name="morphe_share_post_content_summary">App shortcuts and \"Share via…\" in the share sheet send the image, video or text of a post instead of its link. Copy link still copies the link</string>
     <string name="morphe_share_post_content_preparing">Preparing to share…</string>
@@ -258,14 +266,6 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_private_browsing_mode_entry_default">Default</string>
     <string name="morphe_private_browsing_mode_entry_anonymous_browsing">Anonymous Browsing</string>
     <string name="morphe_private_browsing_mode_entry_incognito">Incognito</string>
-    <string name="morphe_share_link_domain_title">Share link domain</string>
-    <string name="morphe_share_link_domain_summary">Domain used for shared links. Embed-friendly domains show a preview in chat apps such as Discord, and short share links are replaced by the full link</string>
-    <string name="morphe_share_link_domain_entry_reddit">reddit.com</string>
-    <string name="morphe_share_link_domain_entry_vxreddit">vxreddit.com</string>
-    <string name="morphe_share_link_domain_entry_redditez">redditez.com</string>
-    <string name="morphe_share_link_domain_entry_custom">Custom</string>
-    <string name="morphe_share_link_custom_domain_title">Custom share link domain</string>
-    <string name="morphe_share_link_custom_domain_summary">A domain such as example.com</string>
     <string name="morphe_full_width_feed_media_title">Full width feed media</string>
     <string name="morphe_full_width_feed_media_summary">Shows images and videos edge to edge in the feed and post details, without side padding and rounded corners</string>
     <string name="morphe_media_viewer_fade_title">Media viewer fade strength</string>
