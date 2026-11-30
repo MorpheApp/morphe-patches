@@ -13,17 +13,21 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -54,6 +58,9 @@ private const val EXTENSION_NAVIGATION_TAB_FACTORY_INTERFACE =
 private const val EXTENSION_NAVIGATION_SCREEN_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$NavigationScreenInterface;"
 
+private const val EXTENSION_SEARCH_TAB_FACTORY_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$SearchTabFactoryInterface;"
+
 private const val EXTENSION_PROFILE_BUTTON_CLASS =
     "Lapp/morphe/extension/reddit/patches/NavigationProfileButtonPatch;"
 
@@ -65,6 +72,8 @@ private const val EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS =
 
 private const val EXTENSION_HEADER_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/SubredditCreateButtonPatch$HeaderState;"
+
+internal const val COMPOSABLE_LAMBDA_TYPE = "Landroidx/compose/runtime/internal/a;"
 
 @Suppress("unused")
 val hideNavigationButtonsPatch = patch(
@@ -387,6 +396,71 @@ val hideNavigationButtonsPatch = patch(
             }
 
             setExtensionIsPatchIncluded(EXTENSION_PROFILE_BUTTON_CLASS)
+        }
+
+        // endregion
+
+        // region Search tab
+
+        // Same versions as the glass Search button, which provides the search action.
+        if (is_2026_47_0_or_greater) {
+            val searchIconField = SearchIconFingerprint.matchAll(1..2).first()
+                .instructionMatches.last().fieldReference
+            val tabModelConstructor = BottomNavTabUiModelConstructorFingerprint.method
+
+            // Creates a tab UI model for Search. MyCommunities is a tab the app never shows,
+            // so the injected model can use it.
+            mutableClassDefBy(tabModelType).apply {
+                ImmutableMethod(
+                    type,
+                    "patch_newSearchTab",
+                    emptyList(),
+                    "Ljava/lang/Object;",
+                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                    null,
+                    null,
+                    MutableMethodImplementation(8)
+                ).toMutable().apply {
+                    addInstructions(
+                        0,
+                        """
+                            new-instance v0, $tabModelType
+                            sget-object v1, Lcom/reddit/launch/bottomnav/BottomNavTab;->MyCommunities:Lcom/reddit/launch/bottomnav/BottomNavTab;
+                            const v2, ${resourceId(ResourceType.STRING, "action_search")}
+                            const v3, ${resourceId(ResourceType.STRING, "click_label_search_reddit")}
+                            sget-object v4, $searchIconField
+                            const/4 v5, 0x0
+                            const/4 v6, 0x0
+                            invoke-direct/range { v0 .. v6 }, $tabModelConstructor
+                            return-object v0
+                        """
+                    )
+                }.also(methods::add)
+
+                interfaces.add(EXTENSION_SEARCH_TAB_FACTORY_INTERFACE)
+            }
+
+            BottomNavTabClickInvokeFingerprint.let {
+                val tabModelField = it.instructionMatches.first().fieldReference
+                val unitField = it.instructionMatches.last().fieldReference
+
+                it.method.addInstructionsWithLabels(
+                    0,
+                    """
+                        move-object/from16 v0, p0
+                        iget-object v0, v0, $tabModelField
+                        invoke-static { v0 }, $EXTENSION_CLASS->onTabClick(Ljava/lang/Object;)Z
+                        move-result v0
+                        if-eqz v0, :original
+                        sget-object v0, $unitField
+                        return-object v0
+                        :original
+                        nop
+                    """
+                )
+            }
+
+            IsSearchTabSupportedFingerprint.method.returnEarly(true)
         }
 
         // endregion

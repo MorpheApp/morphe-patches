@@ -419,6 +419,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             case "Inbox", "UnifiedInbox" -> str("morphe_navigation_bar_tab_inbox");
             case "Games" -> str("morphe_navigation_bar_tab_games");
             case HideNavigationButtonsPatch.TAB_PROFILE -> str("morphe_navigation_bar_tab_profile");
+            case HideNavigationButtonsPatch.TAB_SEARCH -> str("morphe_navigation_bar_tab_search");
             default -> tabName;
         };
     }

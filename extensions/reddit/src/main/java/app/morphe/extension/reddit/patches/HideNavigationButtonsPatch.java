@@ -62,9 +62,18 @@ public final class HideNavigationButtonsPatch {
         Object[] patch_getTabModels();
     }
 
+    /**
+     * Interface to create a Search tab UI model, added to the modern tab UI model class.
+     */
+    public interface SearchTabFactoryInterface {
+        // Methods are added during patching.
+        Object patch_newSearchTab();
+    }
+
     public static final String TAB_HOME = "Home";
     public static final String TAB_POST = "Post";
     public static final String TAB_PROFILE = "Profile";
+    public static final String TAB_SEARCH = "Search";
 
     /**
      * Prefix of a tab name in the setting that marks the tab as removed.
@@ -88,6 +97,8 @@ public final class HideNavigationButtonsPatch {
     private static volatile Object profileTabModel;
     @Nullable
     private static volatile Object profileIcon;
+    @Nullable
+    private static volatile Object searchTabModel;
 
     static {
         for (NavigationButtonLegacy button : NavigationButtonLegacy.values()) {
@@ -101,6 +112,41 @@ public final class HideNavigationButtonsPatch {
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false;  // Modified during patching.
+    }
+
+    /**
+     * @return If the app version supports the Search tab.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isSearchTabSupported() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * @return If the Search tab is added to the navigation bar.
+     *         The tab is only offered while the glass Search button is enabled.
+     */
+    public static boolean isSearchTabAdded() {
+        return isSearchTabSupported() && Boolean.FALSE.equals(parseSetting().get(TAB_SEARCH));
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param tabModel Tab UI model of the tapped navigation bar tab.
+     * @return If the tap was handled and the app must not open a tab.
+     */
+    public static boolean onTabClick(@Nullable Object tabModel) {
+        try {
+            if (tabModel != null && tabModel == searchTabModel) {
+                GlassNavigationBarSearchButton.openSearch();
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onTabClick failure", ex);
+        }
+
+        return false;
     }
 
     public static boolean isReorderSupported() {
@@ -313,6 +359,16 @@ public final class HideNavigationButtonsPatch {
                 result.add(model);
             }
 
+            // Any tab UI model can create the Search tab model.
+            if (isSearchTabSupported()
+                    && GlassNavigationBarPatch.isSearchButtonEnabled()
+                    && !listed.contains(TAB_SEARCH)
+                    && models.length > 0
+                    && models[0] instanceof SearchTabFactoryInterface factory) {
+                result.add(getSearchTabModel(factory));
+                added.add(TAB_SEARCH);
+            }
+
             synchronized (extraTabs) {
                 extraTabs.clear();
                 extraTabs.addAll(added);
@@ -324,8 +380,21 @@ public final class HideNavigationButtonsPatch {
         }
     }
 
+    private static Object getSearchTabModel(SearchTabFactoryInterface factory) {
+        Object model = searchTabModel;
+        if (model == null) {
+            model = factory.patch_newSearchTab();
+            searchTabModel = model;
+        }
+        return model;
+    }
+
     @Nullable
     private static String getTabName(@Nullable Object item) {
+        // The Search tab model uses the MyCommunities tab, which the app never shows.
+        if (item != null && item == searchTabModel) {
+            return TAB_SEARCH;
+        }
         if (item instanceof NavigationTabInterface tabItem) {
             Enum<?> tabEnum = tabItem.patch_getTab();
             if (tabEnum != null) {
@@ -362,9 +431,8 @@ public final class HideNavigationButtonsPatch {
             List<Object> unmappedItems = new ArrayList<>();
             for (Object item : tabs) {
                 if (item instanceof NavigationTabInterface tabItem) {
-                    Enum<?> tabEnum = tabItem.patch_getTab();
-                    if (tabEnum != null) {
-                        String name = tabEnum.name();
+                    String name = getTabName(item);
+                    if (name != null) {
                         // The icon getter is only added with the profile button.
                         if (TAB_PROFILE.equals(name) && NavigationProfileButtonPatch.isPatchIncluded()) {
                             profileTabModel = item;
