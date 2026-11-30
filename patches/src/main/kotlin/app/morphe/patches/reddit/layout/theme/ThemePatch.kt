@@ -13,9 +13,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.extension.hooks.redditApplicationOnCreateHook
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -28,7 +30,8 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/ThemeP
 @Suppress("unused")
 val themePatch = patch(
     name = "Theme",
-    description = "Adds options to change the background color of the light and dark themes. " +
+    description = "Adds options to change the background color of the light and dark themes " +
+            "and to color the Reddit logo with the wallpaper accent color. " +
             "This patch works with Reddit 2026.37.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
@@ -52,6 +55,21 @@ val themePatch = patch(
             method.addInstruction(
                 index + 1,
                 "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$descriptor"
+            )
+        }
+
+        /**
+         * Replaces the int in the register of a matched instruction with the result of an extension method.
+         */
+        fun Fingerprint.replaceIntResult(matchIndex: Int, methodName: String) {
+            val index = instructionMatches[matchIndex].index
+            val register = method.getInstruction<OneRegisterInstruction>(index).registerA
+            method.addInstructions(
+                index + 1,
+                """
+                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$methodName(I)I
+                    move-result v$register
+                """
             )
         }
 
@@ -164,17 +182,34 @@ val themePatch = patch(
                     "$EXTENSION_CLASS->setSheetBackground(Landroid/graphics/drawable/Drawable;)V"
         )
 
-        SheetIndicatorConstructorFingerprint.let {
-            val index = it.instructionMatches[1].index
-            val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
-            it.method.addInstructions(
-                index + 1,
-                """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getSheetIndicatorColor(I)I
-                    move-result v$register
-                """
+        SheetIndicatorConstructorFingerprint.replaceIntResult(1, "getSheetIndicatorColor")
+
+        // Older screens use the colors of the XML theme Reddit sets when an activity is created.
+        // Called after setTheme, so branches to the instruction after it skip the call like they skip setTheme.
+        ThemeDelegateOnCreateFingerprint.let {
+            val setThemeMatch = it.instructionMatches.last()
+            val contextRegister = setThemeMatch.instruction.registersUsed[0]
+            it.method.addInstruction(
+                setThemeMatch.index + 1,
+                "invoke-static/range { v$contextRegister .. v$contextRegister }, " +
+                        "$EXTENSION_CLASS->setLegacyThemeColors(Landroid/content/Context;)V"
             )
         }
+
+        addLegacyThemeStyles()
+
+        // endregion
+
+        // region Reddit logo.
+
+        val logoFingerprints = buildList {
+            add(BrandFullColorLogoFingerprint)
+            add(SnooLogoFingerprint)
+            // Older versions do not have the search bar logo.
+            if (is_2026_44_0_or_greater) add(SearchSnooLogoFingerprint)
+        }
+        logoFingerprints.forEach { it.replaceIntResult(0, "getLogoResource") }
+        addAccentLogos(logoFingerprints.map { it.drawableName })
 
         // endregion
 

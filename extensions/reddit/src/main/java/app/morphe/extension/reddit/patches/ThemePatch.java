@@ -9,18 +9,22 @@ package app.morphe.extension.reddit.patches;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.View;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -71,6 +75,26 @@ public final class ThemePatch {
      * Minimum contrast of text on a tinted fill (WCAG AA).
      */
     private static final double MIN_TEXT_CONTRAST = 4.5;
+
+    /**
+     * Colors darker than this are of the dark theme.
+     */
+    private static final double DARK_LUMINANCE = 0.5;
+
+    /**
+     * Prefix of the XML styles with the Material You colors of the older screens, added during patching.
+     */
+    private static final String LEGACY_STYLE_PREFIX = "MorpheThemeLegacy";
+
+    /**
+     * Prefix of the accent color copies of the Reddit logos, added during patching.
+     */
+    private static final String ACCENT_LOGO_PREFIX = "morphe_theme_";
+
+    /**
+     * Original logo drawable ids to their accent color copies.
+     */
+    private static final Map<Integer, Integer> accentLogos = new HashMap<>();
 
     public enum ThemeBackground {
         APP_DEFAULT(0xFFFFFFFF, 0xFF0E1113),
@@ -127,6 +151,20 @@ public final class ThemePatch {
             final int color = darkTheme ? dark : light;
             return materialYou ? context.getColor(color) : color;
         }
+
+        /**
+         * @return The name of the Material You preset in the legacy style names, or null if it is not one.
+         */
+        @Nullable
+        private String getLegacyStyleName() {
+            return switch (this) {
+                case MATERIAL_YOU_NEUTRAL -> "Neutral";
+                case MATERIAL_YOU_PRIMARY -> "Primary";
+                case MATERIAL_YOU_SECONDARY -> "Secondary";
+                case MATERIAL_YOU_TERTIARY -> "Tertiary";
+                default -> null;
+            };
+        }
     }
 
     public static final class CustomColorAvailability implements Setting.Availability {
@@ -158,6 +196,14 @@ public final class ThemePatch {
                     ColorUtils.blendARGB(background, dark ? Color.WHITE : Color.BLACK, CANVAS_TINT),
                     ColorUtils.blendARGB(background, Color.BLACK, CANVAS_TINT));
         }
+    }
+
+    /**
+     * Resolved on first use, which is after the app context is set.
+     */
+    private static final class LegacyThemeIds {
+        private static final int CANVAS_ATTR =
+                ResourceUtils.getIdentifier(ResourceType.ATTR, "rdt_ds_color_canvas");
     }
 
     /**
@@ -417,7 +463,7 @@ public final class ThemePatch {
      */
     @ColorInt
     private static int getLegacyBackgroundColor(@ColorInt int original, boolean canvas) {
-        Palette palette = getPalette(ColorUtils.calculateLuminance(original) < 0.5);
+        Palette palette = getPalette(isDark(original));
         if (palette == null) return original;
 
         return canvas ? palette.canvas() : palette.background();
@@ -428,7 +474,7 @@ public final class ThemePatch {
      */
     @ColorInt
     public static int getSheetIndicatorColor(@ColorInt int original) {
-        return getSecondaryBackgroundColor(original, ColorUtils.calculateLuminance(original) < 0.5);
+        return getSecondaryBackgroundColor(original, isDark(original));
     }
 
     /**
@@ -446,6 +492,72 @@ public final class ThemePatch {
 
         // Keep the opacity of each stop of the fade.
         return toComposeColor(ColorUtils.setAlphaComponent(background, Color.alpha(toColor(original))));
+    }
+
+    /**
+     * Injection point. Reddit logo drawables.
+     */
+    public static int getLogoResource(int original) {
+        try {
+            if (!Settings.THEME_LOGO.get() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+                return original;
+            }
+
+            synchronized (accentLogos) {
+                Integer accentLogo = accentLogos.get(original);
+                if (accentLogo == null) {
+                    String name = Utils.getContext().getResources().getResourceEntryName(original);
+                    accentLogo = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, ACCENT_LOGO_PREFIX + name);
+                    accentLogos.put(original, accentLogo);
+                }
+                return accentLogo;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getLogoResource failure", ex);
+            return original;
+        }
+    }
+
+    /**
+     * Injection point. Called after an activity sets its XML theme, which older screens use.
+     * The Material You presets apply their colors on top of it.
+     */
+    public static void setLegacyThemeColors(Context context) {
+        try {
+            // The styles use the Material 3 system colors of Android 14.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                return;
+            }
+
+            String lightStyle = Settings.THEME_LIGHT.get().getLegacyStyleName();
+            String darkStyle = Settings.THEME_DARK.get().getLegacyStyleName();
+            if (lightStyle == null && darkStyle == null) {
+                return;
+            }
+
+            Resources.Theme theme = context.getTheme();
+            TypedValue canvas = new TypedValue();
+            if (!theme.resolveAttribute(LegacyThemeIds.CANVAS_ATTR, canvas, true)) {
+                Logger.printDebug(() -> "Theme has no canvas color");
+                return;
+            }
+
+            // The canvas color tells if the theme Reddit set is dark.
+            final boolean dark = isDark(canvas.resourceId != 0
+                    ? context.getColor(canvas.resourceId)
+                    : canvas.data);
+            String style = dark ? darkStyle : lightStyle;
+            if (style != null) {
+                theme.applyStyle(ResourceUtils.getIdentifier(ResourceType.STYLE,
+                        LEGACY_STYLE_PREFIX + (dark ? "Dark" : "Light") + style), true);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLegacyThemeColors failure", ex);
+        }
+    }
+
+    private static boolean isDark(@ColorInt int color) {
+        return ColorUtils.calculateLuminance(color) < DARK_LUMINANCE;
     }
 
     @ColorInt

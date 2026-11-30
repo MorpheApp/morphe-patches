@@ -10,6 +10,7 @@ package app.morphe.extension.reddit.settings.preference.categories;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.os.Build;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
@@ -560,6 +561,13 @@ public class LayoutPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.THEME_LIGHT_COLOR
             ));
+            // The accent color of the logo is a Material You color.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                group.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.THEME_LOGO
+                ));
+            }
         }
 
         if (CopyTextPatch.isPatchIncluded()) {
