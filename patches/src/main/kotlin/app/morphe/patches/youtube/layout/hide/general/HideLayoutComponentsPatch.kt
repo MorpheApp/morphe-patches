@@ -21,12 +21,12 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -83,7 +83,6 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -91,8 +90,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import app.morphe.patches.shared.misc.litho.filter.EXTENSION_CLASS as LITHO_FILTER_EXTENSION_CLASS
 
 private const val LAYOUT_COMPONENTS_FILTER =
@@ -584,31 +581,19 @@ val hideLayoutComponentsPatch = patch(
         HideShowMoreButtonFingerprint.clearMatch()
         HideShowMoreButtonFingerprint.let {
             it.method.apply {
-                val helperMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_hideShowMoreButton",
-                    listOf(),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(7),
-                ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        """
-                            move-object/from16 v0, p0
-                            invoke-virtual { v0 }, $parentViewMethod
-                            move-result-object v1
-                            iget-object v2, v0, $buttonContainerField
-                            iget-object v3, v0, $textViewField
-                            invoke-static { v1, v2, v3 }, $LAYOUT_COMPONENTS_FILTER->hideShowMoreButton(Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;)V
-                            return-void
-                        """
-                    )
-                }
-
-                it.classDef.methods.add(helperMethod)
+                val helperMethod = it.classDef.addMethod(
+                    name = "patch_hideShowMoreButton",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    smali = """
+                        move-object/from16 v0, p0
+                        invoke-virtual { v0 }, $parentViewMethod
+                        move-result-object v1
+                        iget-object v2, v0, $buttonContainerField
+                        iget-object v3, v0, $textViewField
+                        invoke-static { v1, v2, v3 }, $LAYOUT_COMPONENTS_FILTER->hideShowMoreButton(Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;)V
+                        return-void
+                    """
+                )
 
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                     addInstruction(
@@ -986,84 +971,67 @@ val hideLayoutComponentsPatch = patch(
                 val typedStringField =
                     it.instructionMatches[2].fieldReference
 
-                val helperMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_setSearchSuggestions",
-                    listOf(
-                        ImmutableMethodParameter(
-                            parameterTypes.first().toString(),
-                            null,
-                            null
-                        )
-                    ),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    annotations,
-                    null,
-                    MutableMethodImplementation(7),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            move-object/from16 v0, p1
-                            iget-object v1, v0, $typedStringField
-                            
-                            # Check if the setting is enabled and if the typed string is empty.
-                            invoke-static { v1 }, $LAYOUT_COMPONENTS_FILTER->hideYouMayLikeSection(Ljava/lang/String;)Z
-                            move-result v1
-                            
-                            # If the setting is disabled or the typed string is not empty, do nothing.
-                            if-eqz v1, :ignore
+                val helperMethod = it.classDef.addMethod(
+                    name = "patch_setSearchSuggestions",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf(parameterTypes.first().toString()),
+                    smali = """
+                        move-object/from16 v0, p1
+                        iget-object v1, v0, $typedStringField
 
-                            # Get a collection of search suggestions.
-                            iget-object v1, v0, $searchSuggestionCollectionField
-                            if-eqz v1, :ignore
+                        # Check if the setting is enabled and if the typed string is empty.
+                        invoke-static { v1 }, $LAYOUT_COMPONENTS_FILTER->hideYouMayLikeSection(Ljava/lang/String;)Z
+                        move-result v1
 
-                            # Create a new list to hold filtered search suggestions.
-                            new-instance v2, Ljava/util/ArrayList;
-                            invoke-direct { v2 }, Ljava/util/ArrayList;-><init>()V
+                        # If the setting is disabled or the typed string is not empty, do nothing.
+                        if-eqz v1, :ignore
 
-                            # Iterate through the collection and check if the search suggestion is the search history.
-                            invoke-interface { v1 }, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
-                            move-result-object v3
+                        # Get a collection of search suggestions.
+                        iget-object v1, v0, $searchSuggestionCollectionField
+                        if-eqz v1, :ignore
 
-                            :loop
-                            invoke-interface { v3 }, Ljava/util/Iterator;->hasNext()Z
-                            move-result v1
-                            if-eqz v1, :exit
+                        # Create a new list to hold filtered search suggestions.
+                        new-instance v2, Ljava/util/ArrayList;
+                        invoke-direct { v2 }, Ljava/util/ArrayList;-><init>()V
 
-                            invoke-interface { v3 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
-                            move-result-object v1
+                        # Iterate through the collection and check if the search suggestion is the search history.
+                        invoke-interface { v1 }, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+                        move-result-object v3
 
-                            instance-of v4, v1, $searchSuggestionEndpointClass
-                            if-eqz v4, :add_item
+                        :loop
+                        invoke-interface { v3 }, Ljava/util/Iterator;->hasNext()Z
+                        move-result v1
+                        if-eqz v1, :exit
 
-                            check-cast v1, $searchSuggestionEndpointClass
+                        invoke-interface { v3 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                        move-result-object v1
 
-                            # Each search suggestion has a command endpoint.
-                            # If the search suggestion is the search history, the command includes the keyword '/delete'.
-                            iget-object v4, v1, $searchSuggestionEndpointField
-                            invoke-static { v1, v4 }, $LAYOUT_COMPONENTS_FILTER->isSearchHistory(Ljava/lang/Object;Ljava/lang/String;)Z
-                            move-result v4
+                        instance-of v4, v1, $searchSuggestionEndpointClass
+                        if-eqz v4, :add_item
 
-                            # If this search suggestion is not the search history, skip adding it.
-                            if-eqz v4, :loop
+                        check-cast v1, $searchSuggestionEndpointClass
 
-                            :add_item
-                            invoke-virtual { v2, v1 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-                            goto :loop
+                        # Each search suggestion has a command endpoint.
+                        # If the search suggestion is the search history, the command includes the keyword '/delete'.
+                        iget-object v4, v1, $searchSuggestionEndpointField
+                        invoke-static { v1, v4 }, $LAYOUT_COMPONENTS_FILTER->isSearchHistory(Ljava/lang/Object;Ljava/lang/String;)Z
+                        move-result v4
 
-                            # Save the updated collection to a field.
-                            :exit
-                            iput-object v2, v0, $searchSuggestionCollectionField
+                        # If this search suggestion is not the search history, skip adding it.
+                        if-eqz v4, :loop
 
-                            :ignore
-                            return-void
-                        """
-                    )
-                }
+                        :add_item
+                        invoke-virtual { v2, v1 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+                        goto :loop
 
-                it.classDef.methods.add(helperMethod)
+                        # Save the updated collection to a field.
+                        :exit
+                        iput-object v2, v0, $searchSuggestionCollectionField
+
+                        :ignore
+                        return-void
+                    """
+                )
 
                 addInstruction(
                     0,

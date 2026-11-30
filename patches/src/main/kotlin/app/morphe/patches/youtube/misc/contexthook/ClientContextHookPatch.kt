@@ -8,12 +8,11 @@
 package app.morphe.patches.youtube.misc.contexthook
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
@@ -24,11 +23,9 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.lang.ref.WeakReference
 
 private lateinit var clientFormFactorFieldRef : WeakReference<FieldReference>
@@ -146,32 +143,20 @@ val clientContextHookPatch = patch(
                 endpointRequestBodyFingerprint.let {
                     // 21.05+ clobbers p0 register.
                     it.method.cloneParameters().apply {
-                        it.classDef.methods.add(
-                            ImmutableMethod(
-                                definingClass,
-                                helperMethodName,
-                                emptyList(),
-                                "V",
-                                AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                                annotations,
-                                null,
-                                MutableMethodImplementation(5),
-                            ).toMutable().apply {
-                                addInstructionsWithLabels(
-                                    0,
-                                    """
-                                        invoke-virtual { p0 }, $messageLiteBuilderMethod
-                                        move-result-object v0
-                                        iget-object v0, v0, $messageLiteBuilderField
-                                        check-cast v0, ${clientInfoField.definingClass}
-                                        iget-object v1, v0, $clientInfoField
-                                        if-eqz v1, :ignore
-                                        ${endpoint.smaliInstructions}
-                                        :ignore
-                                        return-void
-                                    """
-                                )
-                            }
+                        it.classDef.addMethod(
+                            name = helperMethodName,
+                            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                            smali = """
+                                invoke-virtual { p0 }, $messageLiteBuilderMethod
+                                move-result-object v0
+                                iget-object v0, v0, $messageLiteBuilderField
+                                check-cast v0, ${clientInfoField.definingClass}
+                                iget-object v1, v0, $clientInfoField
+                                if-eqz v1, :ignore
+                                ${endpoint.smaliInstructions}
+                                :ignore
+                                return-void
+                            """
                         )
 
                         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->

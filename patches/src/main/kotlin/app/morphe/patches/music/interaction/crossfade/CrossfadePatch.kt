@@ -22,10 +22,10 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
@@ -40,7 +40,6 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.Method
@@ -48,8 +47,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -75,31 +72,6 @@ private const val VIDEO_TOGGLE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$VideoToggleAccess;"
 private const val DELEGATE_INTERFACE =
     $$"Lapp/morphe/extension/music/patches/CrossfadePatch$DelegateAccess;"
-
-/**
- * Adds a method that other added methods call. Methods that extension code calls
- * are added with addPatchInterface.
- */
-private fun MutableClass.addBridge(
-    name: String,
-    parameters: List<String>,
-    returnType: String,
-    registers: Int,
-    smali: String
-) {
-    methods.add(
-        ImmutableMethod(
-            type,
-            name,
-            parameters.map { ImmutableMethodParameter(it, null, null) },
-            returnType,
-            AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-            null,
-            null,
-            MutableMethodImplementation(registers),
-        ).toMutable().apply { addInstructions(0, smali) }
-    )
-}
 
 val crossfadePatch = patch(
     name = "Crossfade",
@@ -1223,17 +1195,21 @@ val crossfadePatch = patch(
             """
         }
 
-        mutableClassDefBy(chxpType).addBridge(
-            "patch_silentSet", listOf("Ljava/lang/Object;"), "V", 3,
-            """
+        mutableClassDefBy(chxpType).addMethod(
+            name = "patch_silentSet",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            parameters = listOf("Ljava/lang/Object;"),
+            smali = """
                 invoke-virtual { p0, p1 }, $silentSetMethodRef
                 return-void
             """
         )
 
-        stateProviderClass.addBridge(
-            "patch_silentSetState", listOf("Ljava/lang/Object;"), "V", 3,
-            """
+        stateProviderClass.addMethod(
+            name = "patch_silentSetState",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            parameters = listOf("Ljava/lang/Object;"),
+            smali = """
                 iget-object v0, p0, $chxpFieldRef
                 check-cast v0, $chxpType
                 invoke-virtual { v0, p1 }, $chxpType->patch_silentSet(Ljava/lang/Object;)V

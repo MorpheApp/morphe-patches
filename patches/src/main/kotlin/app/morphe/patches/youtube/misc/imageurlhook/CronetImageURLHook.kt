@@ -14,16 +14,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.lang.ref.WeakReference
 
 private lateinit var loadImageURLMethodRef : WeakReference<MutableMethod>
@@ -57,25 +54,13 @@ val cronetImageURLHookPatch = patch(
         val urlFieldName = (urlFieldInstruction.reference as FieldReference).name
         val definingClass = CRONET_URL_REQUEST_CLASS
         val addedMethodName = "getHookedUrl"
-        RequestFingerprint.classDef.methods.add(
-            ImmutableMethod(
-                definingClass,
-                addedMethodName,
-                emptyList(),
-                "Ljava/lang/String;",
-                AccessFlags.PUBLIC.value,
-                null,
-                null,
-                MutableMethodImplementation(2),
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        iget-object v0, p0, $definingClass->$urlFieldName:Ljava/lang/String;
-                        return-object v0
-                    """
-                )
-            },
+        RequestFingerprint.classDef.addMethod(
+            name = addedMethodName,
+            returnType = "Ljava/lang/String;",
+            smali = """
+                iget-object v0, p0, $definingClass->$urlFieldName:Ljava/lang/String;
+                return-object v0
+            """
         )
     }
 }

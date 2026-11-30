@@ -25,12 +25,12 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addFreeRegisters
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patches.shared.misc.bridge.addBridge
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
@@ -160,12 +160,12 @@ internal fun implementPivotBarItemBuilder(placeholder: Fingerprint) {
 
     placeholder.classDef.apply {
         methods.remove(placeholderMethod)
-        addBridge(
-            placeholderMethod.name,
-            listOf("[B"),
-            "Ljava/lang/Object;",
-            3,
-            """
+        addMethod(
+            name = placeholderMethod.name,
+            accessFlags = AccessFlags.getAccessFlagsForMethod(placeholderMethod.accessFlags).toList(),
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf("[B"),
+            smali = """
                 # The endpoints are extensions, which are lost if parsed without the registry.
                 sget-object v0, $pivotBarItemType->a:$pivotBarItemType
                 invoke-static { }, Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;
@@ -179,8 +179,7 @@ internal fun implementPivotBarItemBuilder(placeholder: Fingerprint) {
                 invoke-virtual { v0, v1 }, ${factory.returnType}->orElse(Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object v0
                 return-object v0
-            """,
-            placeholderMethod.accessFlags
+            """
         )
     }
 }
@@ -406,41 +405,42 @@ val navigationBarPatch = patch(
                 // so the room is kept wherever the padding is set.
                 // The room is added to the height when the bar is measured, also while the app
                 // animates the height of the bar to hide it.
-                addBridge(
-                    "onMeasure", listOf("I", "I"), "V", 3,
-                    """
+                addMethod(
+                    name = "onMeasure",
+                    accessFlags = listOf(AccessFlags.PROTECTED),
+                    parameters = listOf("I", "I"),
+                    smali = """
                         invoke-static { p0, p2 }, $EXTENSION_CLASS->getNavigationBarHeightMeasureSpec(Landroid/view/View;I)I
                         move-result p2
                         invoke-super { p0, p1, p2 }, $superclass->onMeasure(II)V
                         return-void
-                    """,
-                    AccessFlags.PROTECTED.value
+                    """
                 )
 
                 // The app moves the bar out of the screen by the height it gives the bar, while the
                 // player is dragged and when the bar is hidden on scroll, so the room added to the
                 // height would stay on screen. The bar is moved down by that room as well.
-                addBridge(
-                    "setTranslationY", listOf("F"), "V", 2,
-                    """
+                addMethod(
+                    name = "setTranslationY",
+                    parameters = listOf("F"),
+                    smali = """
                         invoke-static { p0, p1 }, $EXTENSION_CLASS->getNavigationBarTranslationY(Landroid/view/View;F)F
                         move-result p1
                         invoke-super { p0, p1 }, $superclass->setTranslationY(F)V
                         return-void
-                    """,
-                    AccessFlags.PUBLIC.value
+                    """
                 )
 
                 listOf("setPadding", "setPaddingRelative").forEach { name ->
-                    addBridge(
-                        name, listOf("I", "I", "I", "I"), "V", 5,
-                        """
+                    addMethod(
+                        name = name,
+                        parameters = listOf("I", "I", "I", "I"),
+                        smali = """
                             invoke-static { p0, p4 }, $EXTENSION_CLASS->getNavigationBarPadding(Landroid/view/View;I)I
                             move-result p4
                             invoke-super { p0, p1, p2, p3, p4 }, $superclass->$name(IIII)V
                             return-void
-                        """,
-                        AccessFlags.PUBLIC.value
+                        """
                     )
                 }
             }
@@ -1106,15 +1106,15 @@ val navigationBarPatch = patch(
                 if (methods.any { method -> method.name == "setEnabled" }) {
                     throw PatchException("MediaRouteButton already overrides setEnabled")
                 }
-                addBridge(
-                    "setEnabled", listOf("Z"), "V", 2,
-                    """
+                addMethod(
+                    name = "setEnabled",
+                    parameters = listOf("Z"),
+                    smali = """
                         invoke-static { p0, p1 }, $EXTENSION_CLASS->getToolbarCastButtonEnabled(Landroid/view/View;Z)Z
                         move-result p1
                         invoke-super { p0, p1 }, $superclass->setEnabled(Z)V
                         return-void
-                    """,
-                    AccessFlags.PUBLIC.value
+                    """
                 )
             }
         }

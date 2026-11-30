@@ -8,15 +8,14 @@
 package app.morphe.patches.reddit.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
@@ -30,13 +29,10 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch;"
@@ -139,30 +135,21 @@ val hideNavigationButtonsPatch = patch(
                 val tabModelFields = instanceFields.filter { field -> field.type == tabModelType }
 
                 // Returns every pre-built tab UI model, including the ones the app doesn't show.
-                ImmutableMethod(
-                    factoryType,
-                    "patch_getTabModels",
-                    emptyList(),
-                    "[Ljava/lang/Object;",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(4)
-                ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        buildString {
-                            appendLine("const/16 v0, ${tabModelFields.size}")
-                            appendLine("new-array v0, v0, [Ljava/lang/Object;")
-                            tabModelFields.forEachIndexed { index, field ->
-                                appendLine("iget-object v1, p0, $factoryType->${field.name}:${field.type}")
-                                appendLine("const/16 v2, $index")
-                                appendLine("aput-object v1, v0, v2")
-                            }
-                            appendLine("return-object v0")
+                addMethod(
+                    name = "patch_getTabModels",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    returnType = "[Ljava/lang/Object;",
+                    smali = buildString {
+                        appendLine("const/16 v0, ${tabModelFields.size}")
+                        appendLine("new-array v0, v0, [Ljava/lang/Object;")
+                        tabModelFields.forEachIndexed { index, field ->
+                            appendLine("iget-object v1, p0, $factoryType->${field.name}:${field.type}")
+                            appendLine("const/16 v2, $index")
+                            appendLine("aput-object v1, v0, v2")
                         }
-                    )
-                }.also(methods::add)
+                        appendLine("return-object v0")
+                    }
+                )
 
                 interfaces.add(EXTENSION_NAVIGATION_TAB_FACTORY_INTERFACE)
             }
@@ -204,31 +191,19 @@ val hideNavigationButtonsPatch = patch(
 
             BottomNavScreenListBuilderFingerprint.classDef.apply {
                 // Opens a tab as if its navigation bar button was tapped.
-                ImmutableMethod(
-                    type,
-                    "patch_openTab",
-                    listOf(
-                        ImmutableMethodParameter("Ljava/lang/Object;", null, null),
-                        ImmutableMethodParameter("Ljava/lang/Object;", null, null)
-                    ),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(4)
-                ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        """
-                            new-instance v0, $clickType
-                            check-cast p1, ${clickConstructor.parameterTypes[1]}
-                            check-cast p2, ${clickConstructor.parameterTypes[2]}
-                            invoke-direct { v0, p0, p1, p2 }, $clickConstructor
-                            invoke-virtual { v0 }, $clickType->invoke()Ljava/lang/Object;
-                            return-void
-                        """
-                    )
-                }.also(methods::add)
+                addMethod(
+                    name = "patch_openTab",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+                    smali = """
+                        new-instance v0, $clickType
+                        check-cast p1, ${clickConstructor.parameterTypes[1]}
+                        check-cast p2, ${clickConstructor.parameterTypes[2]}
+                        invoke-direct { v0, p0, p1, p2 }, $clickConstructor
+                        invoke-virtual { v0 }, $clickType->invoke()Ljava/lang/Object;
+                        return-void
+                    """
+                )
 
                 interfaces.add(EXTENSION_NAVIGATION_SCREEN_INTERFACE)
             }
@@ -247,38 +222,30 @@ val hideNavigationButtonsPatch = patch(
 
                 mutableClassDefBy(sessionModeField.definingClass).apply {
                     // Builds the avatar icon the You tab shows while signed in, in its unselected state.
-                    ImmutableMethod(
-                        type,
-                        "patch_createAvatarIcon",
-                        listOf(ImmutableMethodParameter("Ljava/lang/Object;", null, null)),
-                        "Ljava/lang/Object;",
-                        AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(5)
-                    ).toMutable().apply {
-                        addInstructionsWithLabels(
-                            0,
-                            """
-                                iget-object v0, p0, $sessionModeField
-                                invoke-static { v0 }, $signedInMethod
-                                move-result v0
-                                if-eqz v0, :signed_out
-                                new-instance v0, ${iconConstructor.definingClass}
-                                const/4 v1, 0x0
-                                const v2, $iconCase
-                                invoke-direct { v0, p0, v1, v2 }, $iconConstructor
-                                const v1, $rememberKey
-                                check-cast p1, ${rememberMethod.parameterTypes[2]}
-                                invoke-static { v1, v0, p1 }, $rememberMethod
-                                move-result-object v0
-                                return-object v0
-                                :signed_out
-                                const/4 v0, 0x0
-                                return-object v0
-                            """
-                        )
-                    }.also(methods::add)
+                    addMethod(
+                        name = "patch_createAvatarIcon",
+                        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                        returnType = "Ljava/lang/Object;",
+                        parameters = listOf("Ljava/lang/Object;"),
+                        smali = """
+                            iget-object v0, p0, $sessionModeField
+                            invoke-static { v0 }, $signedInMethod
+                            move-result v0
+                            if-eqz v0, :signed_out
+                            new-instance v0, ${iconConstructor.definingClass}
+                            const/4 v1, 0x0
+                            const v2, $iconCase
+                            invoke-direct { v0, p0, v1, v2 }, $iconConstructor
+                            const v1, $rememberKey
+                            check-cast p1, ${rememberMethod.parameterTypes[2]}
+                            invoke-static { v1, v0, p1 }, $rememberMethod
+                            move-result-object v0
+                            return-object v0
+                            :signed_out
+                            const/4 v0, 0x0
+                            return-object v0
+                        """
+                    )
 
                     interfaces.add(EXTENSION_AVATAR_ICON_FACTORY_INTERFACE)
 
@@ -300,56 +267,44 @@ val hideNavigationButtonsPatch = patch(
 
                 // Draws an icon-only Brand style XSmall button, like the app's own top bar buttons.
                 // 0xc30, 0x6 and 0x19f4 are the Compose changed and default flags for the arguments passed here.
-                val drawProfileButtonMethod = ImmutableMethod(
-                    it.classDef.type,
-                    "patch_drawProfileButton",
-                    listOf(
-                        ImmutableMethodParameter("Ljava/lang/Object;", null, null),
-                        ImmutableMethodParameter("Ljava/lang/Object;", null, null)
-                    ),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(20)
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_PROFILE_BUTTON_CLASS->isEnabled()Z
-                            move-result v0
-                            if-eqz v0, :disabled
-                            invoke-static { }, $EXTENSION_PROFILE_BUTTON_CLASS->getClick()Lkotlin/jvm/functions/Function0;
-                            move-result-object v1
-                            move-object/from16 v2, p0
-                            check-cast v2, ${buttonParameters[1]}
-                            const/4 v3, 0x0
-                            invoke-static/range { p1 .. p1 }, $EXTENSION_PROFILE_BUTTON_CLASS->getIcon(Ljava/lang/Object;)Ljava/lang/Object;
-                            move-result-object v4
-                            check-cast v4, ${buttonParameters[3]}
-                            const/4 v5, 0x0
-                            const/4 v6, 0x0
-                            const/4 v7, 0x0
-                            const/4 v8, 0x0
-                            const/4 v9, 0x0
-                            sget-object v10, $plainStyleField
-                            invoke-static { v10 }, $EXTENSION_PROFILE_BUTTON_CLASS->getBrandStyle(Ljava/lang/Object;)Ljava/lang/Object;
-                            move-result-object v10
-                            check-cast v10, ${buttonParameters[9]}
-                            sget-object v11, Lcom/reddit/ui/compose/ds/ButtonSize;->XSmall:Lcom/reddit/ui/compose/ds/ButtonSize;
-                            const/4 v12, 0x0
-                            const/4 v13, 0x0
-                            move-object/from16 v14, p1
-                            check-cast v14, ${buttonParameters[13]}
-                            const/16 v15, 0xc30
-                            const/16 v16, 0x6
-                            const/16 v17, 0x19f4
-                            invoke-static/range { v1 .. v17 }, $buttonMethod
-                            :disabled
-                            return-void
-                        """
-                    )
-                }.also(it.classDef.methods::add)
+                val drawProfileButtonMethod = it.classDef.addMethod(
+                    name = "patch_drawProfileButton",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+                    smali = """
+                        invoke-static { }, $EXTENSION_PROFILE_BUTTON_CLASS->isEnabled()Z
+                        move-result v0
+                        if-eqz v0, :disabled
+                        invoke-static { }, $EXTENSION_PROFILE_BUTTON_CLASS->getClick()Lkotlin/jvm/functions/Function0;
+                        move-result-object v1
+                        move-object/from16 v2, p0
+                        check-cast v2, ${buttonParameters[1]}
+                        const/4 v3, 0x0
+                        invoke-static/range { p1 .. p1 }, $EXTENSION_PROFILE_BUTTON_CLASS->getIcon(Ljava/lang/Object;)Ljava/lang/Object;
+                        move-result-object v4
+                        check-cast v4, ${buttonParameters[3]}
+                        const/4 v5, 0x0
+                        const/4 v6, 0x0
+                        const/4 v7, 0x0
+                        const/4 v8, 0x0
+                        const/4 v9, 0x0
+                        sget-object v10, $plainStyleField
+                        invoke-static { v10 }, $EXTENSION_PROFILE_BUTTON_CLASS->getBrandStyle(Ljava/lang/Object;)Ljava/lang/Object;
+                        move-result-object v10
+                        check-cast v10, ${buttonParameters[9]}
+                        sget-object v11, Lcom/reddit/ui/compose/ds/ButtonSize;->XSmall:Lcom/reddit/ui/compose/ds/ButtonSize;
+                        const/4 v12, 0x0
+                        const/4 v13, 0x0
+                        move-object/from16 v14, p1
+                        check-cast v14, ${buttonParameters[13]}
+                        const/16 v15, 0xc30
+                        const/16 v16, 0x6
+                        const/16 v17, 0x19f4
+                        invoke-static/range { v1 .. v17 }, $buttonMethod
+                        :disabled
+                        return-void
+                    """
+                )
 
                 it.method.apply {
                     val insertIndex = loggedOutMatch.index + 2
@@ -404,51 +359,37 @@ val hideNavigationButtonsPatch = patch(
                 // Draws the Create button with the same composable as the Search button.
                 // 0x1400000014 is the packed 20x20 dp size the app uses for top bar icons.
                 // 0x180000 are the changed flags the app passes for the Search button.
-                val drawCreateButtonMethod = ImmutableMethod(
-                    it.classDef.type,
-                    "patch_drawCreateButton",
-                    listOf(
-                        ImmutableMethodParameter("Ljava/lang/Object;", null, null),
-                        ImmutableMethodParameter(testTagMatch.methodReference.returnType, null, null),
-                        ImmutableMethodParameter(iconButtonMethod.parameterTypes[8].toString(), null, null),
-                        ImmutableMethodParameter("Z", null, null)
-                    ),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(14)
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->isEnabled()Z
-                            move-result v0
-                            if-eqz v0, :disabled
-                            new-instance v0, $iconType
-                            const-wide v1, 0x1400000014L
-                            invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getIcon()I
-                            move-result v3
-                            const/4 v4, 0x0
-                            invoke-direct/range { v0 .. v4 }, $iconType-><init>(JIZ)V
-                            invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getLabel()Ljava/lang/String;
-                            move-result-object v1
-                            invoke-static/range { p0 .. p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getDescription(Ljava/lang/Object;)Ljava/lang/String;
-                            move-result-object v2
-                            move-object v3, v2
-                            move/from16 v4, p3
-                            invoke-static/range { p0 .. p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getClick(Ljava/lang/Object;)Lkotlin/jvm/functions/Function0;
-                            move-result-object v5
-                            move-object/from16 v6, p1
-                            const/4 v7, 0x0
-                            move-object/from16 v8, p2
-                            const/high16 v9, 0x180000
-                            invoke-static/range { v0 .. v9 }, $iconButtonMethod
-                            :disabled
-                            return-void
-                        """
-                    )
-                }.also(it.classDef.methods::add)
+                val drawCreateButtonMethod = it.classDef.addMethod(
+                    name = "patch_drawCreateButton",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                    parameters = listOf("Ljava/lang/Object;", testTagMatch.methodReference.returnType, iconButtonMethod.parameterTypes[8].toString(), "Z"),
+                    smali = """
+                        invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->isEnabled()Z
+                        move-result v0
+                        if-eqz v0, :disabled
+                        new-instance v0, $iconType
+                        const-wide v1, 0x1400000014L
+                        invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getIcon()I
+                        move-result v3
+                        const/4 v4, 0x0
+                        invoke-direct/range { v0 .. v4 }, $iconType-><init>(JIZ)V
+                        invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getLabel()Ljava/lang/String;
+                        move-result-object v1
+                        invoke-static/range { p0 .. p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getDescription(Ljava/lang/Object;)Ljava/lang/String;
+                        move-result-object v2
+                        move-object v3, v2
+                        move/from16 v4, p3
+                        invoke-static/range { p0 .. p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getClick(Ljava/lang/Object;)Lkotlin/jvm/functions/Function0;
+                        move-result-object v5
+                        move-object/from16 v6, p1
+                        const/4 v7, 0x0
+                        move-object/from16 v8, p2
+                        const/high16 v9, 0x180000
+                        invoke-static/range { v0 .. v9 }, $iconButtonMethod
+                        :disabled
+                        return-void
+                    """
+                )
 
                 it.method.apply {
                     val insertIndex = iconButtonMatch.index + 1

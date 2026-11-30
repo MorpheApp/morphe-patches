@@ -11,9 +11,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.reddit.layout.collapseall.ActionBarActionConstructorFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
@@ -25,9 +25,6 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -115,34 +112,25 @@ private fun hookActionBar() {
     val consumeMethod = iconStyleMatches[1].methodReference
     val outlinedIcon = OutlinedDownloadIconFingerprint.instructionMatches.last().fieldReference
     val filledIcon = FilledDownloadIconFingerprint.instructionMatches.last().fieldReference
-    val getDownloadIconMethod = ImmutableMethod(
-        ActionBarButtonFingerprint.classDef.type,
-        "patch_getDownloadIcon",
-        listOf(ImmutableMethodParameter(IconStyleFingerprint.method.parameterTypes.first().toString(), null, null)),
-        outlinedIcon.type,
-        AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-        null,
-        null,
-        MutableMethodImplementation(3)
-    ).toMutable().apply {
-        addInstructionsWithLabels(
-            0,
-            """
-                check-cast p0, ${consumeMethod.definingClass}
-                sget-object v0, ${iconStyleMatches[0].fieldReference}
-                invoke-virtual { p0, v0 }, $consumeMethod
-                move-result-object v0
-                sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
-                if-ne v0, v1, :outlined
-                sget-object v0, $filledIcon
-                return-object v0
-                :outlined
-                sget-object v0, $outlinedIcon
-                return-object v0
-            """
-        )
-    }
-    ActionBarButtonFingerprint.classDef.methods.add(getDownloadIconMethod)
+    val getDownloadIconMethod = ActionBarButtonFingerprint.classDef.addMethod(
+        name = "patch_getDownloadIcon",
+        accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+        returnType = outlinedIcon.type,
+        parameters = listOf(IconStyleFingerprint.method.parameterTypes.first().toString()),
+        smali = """
+            check-cast p0, ${consumeMethod.definingClass}
+            sget-object v0, ${iconStyleMatches[0].fieldReference}
+            invoke-virtual { p0, v0 }, $consumeMethod
+            move-result-object v0
+            sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
+            if-ne v0, v1, :outlined
+            sget-object v0, $filledIcon
+            return-object v0
+            :outlined
+            sget-object v0, $outlinedIcon
+            return-object v0
+        """
+    )
 
     // Parameters: action, icon, appearance, modifier, ..., composer, flags.
     ActionBarButtonFingerprint.method.apply {

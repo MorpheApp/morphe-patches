@@ -16,12 +16,12 @@ import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
@@ -43,17 +43,14 @@ import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
-import app.morphe.patches.shared.misc.bridge.addBridge
 import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
 import app.morphe.patches.shared.misc.settings.settingsSearchResources
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 internal const val EXTENSION_CLASS =
@@ -317,28 +314,17 @@ val settingsPatch = patch(
 
         // Override finish() to show the restart dialog when closing the settings.
         WebBrowserActivityOnCreateFingerprint.classDef.let { activityClass ->
-            ImmutableMethod(
-                activityClass.type,
-                "finish",
-                emptyList(),
-                "V",
-                AccessFlags.PUBLIC.value,
-                null,
-                null,
-                MutableMethodImplementation(2)
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { p0 }, $EXTENSION_CLASS->handleFinish(Landroid/app/Activity;)Z
-                        move-result v0
-                        if-nez v0, :handled
-                        invoke-super { p0 }, ${activityClass.superclass}->finish()V
-                        :handled
-                        return-void
-                    """
-                )
-            }.let(activityClass.methods::add)
+            activityClass.addMethod(
+                name = "finish",
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_CLASS->handleFinish(Landroid/app/Activity;)Z
+                    move-result v0
+                    if-nez v0, :handled
+                    invoke-super { p0 }, ${activityClass.superclass}->finish()V
+                    :handled
+                    return-void
+                """
+            )
         }
     }
 }
@@ -481,12 +467,11 @@ private fun implementSettingIconComposable() {
         methods.remove(placeholder)
 
         // Parameters: composer, drawable resource id.
-        addBridge(
-            placeholder.name,
-            listOf("Ljava/lang/Object;", "I"),
-            "V",
-            11,
-            """
+        addMethod(
+            name = placeholder.name,
+            accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
+            parameters = listOf("Ljava/lang/Object;", "I"),
+            smali = """
                 new-instance v0, $iconDataType
                 const-wide v1, $SETTING_ICON_SIZE
                 const/4 v3, 0x0
@@ -504,8 +489,7 @@ private fun implementSettingIconComposable() {
                 const/16 v8, 0x1c
                 invoke-static/range { v0 .. v8 }, $iconComposable
                 return-void
-            """,
-            placeholder.accessFlags
+            """
         )
     }
 }

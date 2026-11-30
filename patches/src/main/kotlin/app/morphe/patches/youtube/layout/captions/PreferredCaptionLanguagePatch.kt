@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.layout.captions
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -22,6 +23,7 @@ import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.information.onCreateHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.Reference
@@ -117,10 +119,10 @@ internal val preferredCaptionLanguagePatch = patch(
 
             // All caption tracks of the video, including the tracks of other audio tracks.
             // An uploaded track of an output language can belong to another audio track.
-            it.classDef.addHelperMethod(
-                "patch_getAllCaptionTracks",
-                "Ljava/util/List;",
-                freeRegisters = 4,
+            it.classDef.addMethod(
+                name = "patch_getAllCaptionTracks",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = "Ljava/util/List;",
                 smali = """
                     new-instance v0, Ljava/util/ArrayList;
                     invoke-direct { v0 }, Ljava/util/ArrayList;-><init>()V
@@ -145,10 +147,10 @@ internal val preferredCaptionLanguagePatch = patch(
                 """
             )
 
-            it.classDef.addHelperMethod(
-                "patch_getTranslationSource",
-                captionTrackType,
-                freeRegisters = 5,
+            it.classDef.addMethod(
+                name = "patch_getTranslationSource",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = captionTrackType,
                 smali = """
                     iget-object v0, p0, $metadataField
                     iget-object v1, p0, $audioTrackField

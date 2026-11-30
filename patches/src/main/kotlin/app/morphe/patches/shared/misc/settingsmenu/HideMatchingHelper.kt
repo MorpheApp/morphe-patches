@@ -10,12 +10,9 @@ package app.morphe.patches.shared.misc.settingsmenu
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.util.toPublicAccessFlags
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 internal const val SETTINGS_MENU_FILTER_CLASS = "Lapp/morphe/extension/shared/patches/BaseSettingsMenuFilter;"
 
@@ -106,98 +103,85 @@ internal fun injectHideMatchingHelper() {
     }
 
     PreferenceGroupGetPreferenceFingerprint.classDef.apply {
-        val helper = ImmutableMethod(
-            type,
-            "patch_hideMatching",
-            listOf(
-                ImmutableMethodParameter("[Ljava/lang/String;", null, null),
-                ImmutableMethodParameter("Ljava/lang/CharSequence;", null, null)
-            ),
-            "V",
-            AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-            null,
-            null,
-            MutableMethodImplementation(12),
-        ).toMutable().apply {
-            addInstructionsWithLabels(
-                0,
-                """
-                    if-eqz p1, :done
-                    iget-object v0, p0, $listField
-                    invoke-interface { v0 }, Ljava/util/List;->size()I
-                    move-result v1
+        val helper = addMethod(
+            name = "patch_hideMatching",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            parameters = listOf("[Ljava/lang/String;", "Ljava/lang/CharSequence;"),
+            smali = """
+                if-eqz p1, :done
+                iget-object v0, p0, $listField
+                invoke-interface { v0 }, Ljava/util/List;->size()I
+                move-result v1
 
-                    if-eqz v1, :done
+                if-eqz v1, :done
 
-                    array-length v7, p1
+                array-length v7, p1
 
-                    const/4 v5, 0x0
-                    const/4 v6, 0x0
+                const/4 v5, 0x0
+                const/4 v6, 0x0
 
-                    :outer
-                    if-ge v6, v1, :after_loop
+                :outer
+                if-ge v6, v1, :after_loop
 
-                    invoke-interface { v0, v6 }, Ljava/util/List;->get(I)Ljava/lang/Object;
-                    move-result-object v2
-                    check-cast v2, $PREFERENCE_CLASS
+                invoke-interface { v0, v6 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                move-result-object v2
+                check-cast v2, $PREFERENCE_CLASS
 
-                    invoke-static { v2 }, $SETTINGS_MENU_FILTER_CLASS->markWalked(Ljava/lang/Object;)V
+                invoke-static { v2 }, $SETTINGS_MENU_FILTER_CLASS->markWalked(Ljava/lang/Object;)V
 
-                    # Pass 1: pick title for capture + recursion parent context.
-                    const/4 v8, 0x0
-                    $titlePickPass
+                # Pass 1: pick title for capture + recursion parent context.
+                const/4 v8, 0x0
+                $titlePickPass
 
-                    :title_picked
-                    if-eqz v8, :hide_pass
-                    invoke-static { p2, v8 }, $SETTINGS_MENU_FILTER_CLASS->capture(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+                :title_picked
+                if-eqz v8, :hide_pass
+                invoke-static { p2, v8 }, $SETTINGS_MENU_FILTER_CLASS->capture(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
 
-                    :hide_pass
-                    # Pass 2: hide only when needles are present.
-                    if-eqz v7, :recurse
+                :hide_pass
+                # Pass 2: hide only when needles are present.
+                if-eqz v7, :recurse
 
-                    $hideFieldChecks
+                $hideFieldChecks
 
-                    goto :recurse
+                goto :recurse
 
-                    :match
-                    # Log + hide only if this pref is currently visible; goto :recurse so nested
-                    # groups still get processed for capture and their own hide pass.
-                    iget-boolean v4, v2, $visibleField
-                    if-eqz v4, :recurse
-                    invoke-static { v3 }, $SETTINGS_MENU_FILTER_CLASS->logHidden(Ljava/lang/CharSequence;)V
-                    const/4 v4, 0x0
-                    invoke-virtual { v2, v4 }, $setVisible
-                    goto :recurse
+                :match
+                # Log + hide only if this pref is currently visible; goto :recurse so nested
+                # groups still get processed for capture and their own hide pass.
+                iget-boolean v4, v2, $visibleField
+                if-eqz v4, :recurse
+                invoke-static { v3 }, $SETTINGS_MENU_FILTER_CLASS->logHidden(Ljava/lang/CharSequence;)V
+                const/4 v4, 0x0
+                invoke-virtual { v2, v4 }, $setVisible
+                goto :recurse
 
-                    :recurse
-                    instance-of v4, v2, $PREFERENCE_GROUP_CLASS
-                    if-eqz v4, :count
-                    check-cast v2, $PREFERENCE_GROUP_CLASS
-                    invoke-virtual { v2, p1, v8 }, $HIDE_MATCHING_METHOD
+                :recurse
+                instance-of v4, v2, $PREFERENCE_GROUP_CLASS
+                if-eqz v4, :count
+                check-cast v2, $PREFERENCE_GROUP_CLASS
+                invoke-virtual { v2, p1, v8 }, $HIDE_MATCHING_METHOD
 
-                    :count
-                    # Counting + self-hide are meaningful only when we are actually hiding.
-                    if-eqz v7, :next
-                    iget-boolean v4, v2, $visibleField
-                    if-nez v4, :next
-                    add-int/lit8 v5, v5, 0x1
+                :count
+                # Counting + self-hide are meaningful only when we are actually hiding.
+                if-eqz v7, :next
+                iget-boolean v4, v2, $visibleField
+                if-nez v4, :next
+                add-int/lit8 v5, v5, 0x1
 
-                    :next
-                    add-int/lit8 v6, v6, 0x1
-                    goto :outer
+                :next
+                add-int/lit8 v6, v6, 0x1
+                goto :outer
 
-                    :after_loop
-                    if-eqz v7, :done
-                    # All direct children invisible? Hide self so an empty category header disappears.
-                    if-ne v5, v1, :done
-                    const/4 v3, 0x0
-                    invoke-virtual { p0, v3 }, $setVisible
+                :after_loop
+                if-eqz v7, :done
+                # All direct children invisible? Hide self so an empty category header disappears.
+                if-ne v5, v1, :done
+                const/4 v3, 0x0
+                invoke-virtual { p0, v3 }, $setVisible
 
-                    :done
-                    return-void
-                """
-            )
-        }
-        methods.add(helper)
+                :done
+                return-void
+            """
+        )
     }
 }

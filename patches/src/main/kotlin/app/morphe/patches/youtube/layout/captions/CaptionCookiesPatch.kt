@@ -1,10 +1,9 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -12,11 +11,8 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/CaptionCookiesPatch;"
@@ -45,50 +41,33 @@ internal val captionCookiesPatch = patch(
         TimedTextUrlFingerprint.let {
             it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
             it.method.apply {
-                val helperMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_setUrlRequestHeaders",
-                    listOf(
-                        ImmutableMethodParameter(
-                            $$"Lorg/chromium/net/UrlRequest$Builder;",
-                            null,
-                            null
-                        )
-                    ),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(4),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        $$"""
-                            invoke-static { }, $$EXTENSION_CLASS->getRequireCookies()Z
-                            move-result v0
-                            if-eqz v0, :disabled
-                            
-                            # Set Cookie.
-                            const-string v0, "Cookie"
-                            invoke-static { }, $$EXTENSION_CLASS->getCookies()Ljava/lang/String;
-                            move-result-object v1
-                            invoke-virtual { p1, v0, v1 }, Lorg/chromium/net/UrlRequest$Builder;->addHeader(Ljava/lang/String;Ljava/lang/String;)Lorg/chromium/net/UrlRequest$Builder;
+                val helperMethod = it.classDef.addMethod(
+                    name = "patch_setUrlRequestHeaders",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf($$"Lorg/chromium/net/UrlRequest$Builder;"),
+                    smali = $$"""
+                        invoke-static { }, $$EXTENSION_CLASS->getRequireCookies()Z
+                        move-result v0
+                        if-eqz v0, :disabled
 
-                            # Set User-Agent.
-                            const-string v0, "User-Agent"
-                            invoke-static { }, $$EXTENSION_CLASS->getUserAgent()Ljava/lang/String;
-                            move-result-object v1
+                        # Set Cookie.
+                        const-string v0, "Cookie"
+                        invoke-static { }, $$EXTENSION_CLASS->getCookies()Ljava/lang/String;
+                        move-result-object v1
+                        invoke-virtual { p1, v0, v1 }, Lorg/chromium/net/UrlRequest$Builder;->addHeader(Ljava/lang/String;Ljava/lang/String;)Lorg/chromium/net/UrlRequest$Builder;
 
-                            # Set Header.
-                            invoke-virtual { p1, v0, v1 }, Lorg/chromium/net/UrlRequest$Builder;->addHeader(Ljava/lang/String;Ljava/lang/String;)Lorg/chromium/net/UrlRequest$Builder;
+                        # Set User-Agent.
+                        const-string v0, "User-Agent"
+                        invoke-static { }, $$EXTENSION_CLASS->getUserAgent()Ljava/lang/String;
+                        move-result-object v1
 
-                            :disabled
-                            return-void
-                        """,
-                    )
-                }
+                        # Set Header.
+                        invoke-virtual { p1, v0, v1 }, Lorg/chromium/net/UrlRequest$Builder;->addHeader(Ljava/lang/String;Ljava/lang/String;)Lorg/chromium/net/UrlRequest$Builder;
 
-                it.classDef.methods.add(helperMethod)
+                        :disabled
+                        return-void
+                    """
+                )
 
                 val urlIndex = it.instructionMatches[0].index
                 val urlRegister =

@@ -7,21 +7,17 @@
 
 package app.morphe.patches.reddit.misc.trackers
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 /**
  * Manifest flags that turn off Firebase data collection. Existing entries are changed.
@@ -52,28 +48,18 @@ val disableTrackersPatch = patch(
             // opt out of tracking. A stopped SDK sends nothing, even when the app starts it later
             // (older versions also pass the developer key to start()).
             AppsFlyerInitFingerprint.let {
-                val stopMethod = ImmutableMethod(
-                    it.classDef.type,
-                    "patch_stopAppsFlyer",
-                    listOf(ImmutableMethodParameter("Landroid/content/Context;", null, null)),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(3)
-                ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        """
-                            invoke-static {}, $APPS_FLYER_CLASS->getInstance()$APPS_FLYER_CLASS
-                            move-result-object v0
-                            const/4 v1, 0x1
-                            invoke-virtual { v0, v1, p0 }, $APPS_FLYER_CLASS->stop(ZLandroid/content/Context;)V
-                            return-void
-                        """
-                    )
-                }
-                it.classDef.methods.add(stopMethod)
+                val stopMethod = it.classDef.addMethod(
+                    name = "patch_stopAppsFlyer",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                    parameters = listOf("Landroid/content/Context;"),
+                    smali = """
+                        invoke-static {}, $APPS_FLYER_CLASS->getInstance()$APPS_FLYER_CLASS
+                        move-result-object v0
+                        const/4 v1, 0x1
+                        invoke-virtual { v0, v1, p0 }, $APPS_FLYER_CLASS->stop(ZLandroid/content/Context;)V
+                        return-void
+                    """
+                )
 
                 // The result of init() is not used. Its parameters are the developer key,
                 // the conversion listener and the context.
