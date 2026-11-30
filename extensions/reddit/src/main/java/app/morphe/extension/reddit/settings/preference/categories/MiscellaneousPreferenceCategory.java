@@ -29,6 +29,7 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.DownloadLocationPreference;
 import app.morphe.extension.reddit.settings.preference.FeatureFlagsManagerPreference;
+import app.morphe.extension.reddit.settings.preference.StringSettingPreference;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
@@ -128,6 +129,14 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
             addPreference(new BooleanSettingPreference(
                     context,
                     Settings.SANITIZE_SHARING_LINKS
+            ));
+            addPreference(new CustomDialogListPreference(
+                    context,
+                    Settings.SHARE_LINK_DOMAIN
+            ));
+            addPreference(new StringSettingPreference(
+                    context,
+                    Settings.SHARE_LINK_CUSTOM_DOMAIN
             ));
         }
         if (SharePostContentPatch.isPatchIncluded()) {
