@@ -8,10 +8,13 @@
 package app.morphe.patches.music.misc.audiovideoswitch
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.music.layout.hide.general.AudioVideoSwitchPillContainerFingerprint
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.mediasession.addSetMetadataWithSessionHook
+import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateWithSessionHook
+import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -19,11 +22,13 @@ import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.music.video.playerresponse.Hook
 import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
 import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHookPatch
+import app.morphe.patches.shared.misc.request.buildRequestPatch
+import app.morphe.patches.shared.misc.request.hookBuildRequest
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch;"
@@ -38,6 +43,8 @@ val enableAudioVideoSwitchPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         musicVideoInformationPatch,
+        mediaSessionHookPatch,
+        buildRequestPatch,
         musicPlayerResponseMethodHookPatch,
     )
 
@@ -47,22 +54,43 @@ val enableAudioVideoSwitchPatch = patch(
         PreferenceScreen.PLAYER.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_music_enable_audio_video_switch", summary = true),
-                SwitchPreference("morphe_music_auto_song_version", summary = true)
+                SwitchPreference("morphe_music_auto_song_version", summary = true),
+                NonInteractivePreference(
+                    key = "morphe_music_smart_video_cache",
+                    summaryKey = null,
+                    tag = "app.morphe.extension.music.settings.preference.SmartVideoCachePreference",
+                    selectable = true,
+                )
             )
         )
 
-        AudioVideoSwitchPillContainerFingerprint.matchAll().forEach { match ->
-            match.method.apply {
-                val moveResultIndex = match.instructionMatches.last().index
-                val viewRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+        val playback = "Lapp/morphe/extension/music/patches/AudioVideoSwitchPlayback;"
+        val mediaSession = "Landroid/media/session/MediaSession;"
+        addSetMetadataWithSessionHook("$playback->metadata(${mediaSession}Landroid/media/MediaMetadata;)V")
+        addSetPlaybackStateWithSessionHook("$playback->playback(${mediaSession}Landroid/media/session/PlaybackState;)V")
 
-                addInstruction(
-                    moveResultIndex + 1,
-                    "invoke-static { v$viewRegister }, $EXTENSION_CLASS->" +
-                            "installAudioVideoSwitchInterceptor(Landroid/view/View;)V"
-                )
+        // Platform transport commands invalidate a pending seek/state correction.
+        val transportCommands = mapOf(
+            "onPlay" to emptyList(), "onPause" to emptyList(), "onSeekTo" to listOf("J"),
+            "onSkipToPrevious" to emptyList(), "onSkipToQueueItem" to listOf("J"),
+        )
+        classDefByOrNull { owner ->
+            owner.superclass == "Landroid/media/session/MediaSession\$Callback;" &&
+                transportCommands.all { (name, params) ->
+                    owner.methods.any { it.name == name && it.parameterTypes == params && it.returnType == "V" }
+                }
+        }?.methods?.forEach { command ->
+            if (transportCommands[command.name] == command.parameterTypes && command.returnType == "V") {
+                command.getMutableMethod().addInstruction(0, "invoke-static {}, $playback->transportChanged()V")
             }
         }
+
+        hookBuildRequest(
+            "$EXTENSION_CLASS->capturePlayerSession",
+            first = true,
+        )
+
+        installAudioVideoPillHook(EXTENSION_CLASS)
 
         installAudioVideoSwitchQueue(resolveAudioVideoQueue())
 

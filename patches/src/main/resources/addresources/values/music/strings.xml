@@ -129,6 +129,21 @@ Second \"item\" text"</string>
     <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
     <string name="morphe_music_enable_audio_video_switch_title">Enable audio/video switch</string>
     <string name="morphe_music_enable_audio_video_switch_summary">Try to switch Audio Track Version and Official Music Video</string>
+    <string name="morphe_music_audio_video_switch_no_video">No corresponding music video found.</string>
+    <string name="morphe_music_audio_video_switch_no_audio">No corresponding audio track found.</string>
+    <string name="morphe_music_audio_video_switch_unavailable">Can’t switch the current track.</string>
+    <string name="morphe_music_audio_video_switch_network_error">Check your connection and try again.</string>
+    <string name="morphe_music_audio_video_switch_verification_sign_in">YouTube asked you to sign in to verify playback.</string>
+    <string name="morphe_music_audio_video_switch_api_error">The music search service returned an error. Try again later.</string>
+    <string name="morphe_music_audio_video_switch_partial_no_match">Some search sources failed. No matching version was verified.</string>
+    <string name="morphe_music_smart_video_cache_title">Audio/Video cache</string>
+    <string name="morphe_music_smart_video_cache_stats">%1$d saved links · %2$s</string>
+    <string name="morphe_music_smart_video_cache_clear_title">Clear Audio/Video cache?</string>
+    <string name="morphe_music_smart_video_cache_clear_message">Delete the saved Audio/Video links on this device?</string>
+    <string name="morphe_music_smart_video_cache_clear_action">Clear cache</string>
+    <string name="morphe_music_smart_video_cache_error">Could not access the Audio/Video cache.</string>
+    <string name="morphe_music_audio_video_switch_timeout">The search took too long. Try again.</string>
+    <string name="morphe_music_audio_video_switch_metadata_missing">Not enough information about this track to search.</string>
     <string name="morphe_music_auto_song_version_title">Always play the song version</string>
     <string name="morphe_music_auto_song_version_summary">Replaces official music videos in the queue with the matching song. Requires the app setting \'Don\'t play music videos\' to be on. Tracks without an exact match are left unchanged</string>
 
@@ -987,4 +1002,9 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_rim_brightness_title">Rim brightness</string>
     <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
     <string name="morphe_music_tags">Tags</string>
+    <string name="morphe_music_audio_video_choice_title">Choose an Audio/Video version</string>
+    <string name="morphe_music_audio_video_choice_query">Search keywords</string>
+    <string name="morphe_music_audio_video_choice_retry">Search again</string>
+    <string name="morphe_music_audio_video_choice_artist">Artist: %1$s</string>
+    <string name="morphe_music_audio_video_choice_channel">Channel: %1$s</string>
 </resources>

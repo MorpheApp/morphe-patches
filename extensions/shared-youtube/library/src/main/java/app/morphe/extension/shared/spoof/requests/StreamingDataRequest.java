@@ -11,8 +11,10 @@
 package app.morphe.extension.shared.spoof.requests;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
 import android.net.Uri;
+import android.os.SystemClock;
 import android.util.Base64;
 
 import androidx.annotation.NonNull;
@@ -26,6 +28,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -245,7 +248,13 @@ public class StreamingDataRequest {
     /**
      * Headers of the latest InnerTube request of the app, which name the account it uses.
      */
-    private static volatile Map<String, String> lastAppHeaders = Collections.emptyMap();
+    private record AppHeaders(Map<String, String> values, @Nullable String verificationHost, long observedAt) {
+        @Override public String toString() {
+            return "Native app headers";
+        }
+    }
+    private static volatile AppHeaders lastAppHeaders = new AppHeaders(Collections.emptyMap(), null, 0);
+    private static final long MUSIC_PLAYER_HEADER_AGE_MS = 120_000;
 
     /**
      * Number of times a media response asked the player to load the player response again.
@@ -432,10 +441,63 @@ public class StreamingDataRequest {
      * a request, and so downloads can resolve tracks that were never opened.
      * Called for every InnerTube request, because a video can be loaded before any request for a video is seen.
      */
-    public static void setAppHeaders(@Nullable Map<String, String> requestHeaders) {
-        if (requestHeaders != null && !requestHeaders.isEmpty()) {
-            lastAppHeaders = requestHeaders;
+    public static void setAppHeaders(@Nullable Map<String, String> requestHeaders, Uri nativeUri) {
+        boolean hasHeaders = requestHeaders != null && !requestHeaders.isEmpty();
+        String host = nativeUri.getHost();
+        String authority = nativeUri.getEncodedAuthority();
+        String verificationHost = hasHeaders && IS_YOUTUBE_MUSIC && "https".equals(nativeUri.getScheme())
+                && host != null && host.equals(authority) && isMusicPlayerHost(host) ? host : null;
+        lastAppHeaders = new AppHeaders(hasHeaders ? requestHeaders : lastAppHeaders.values(),
+                verificationHost, verificationHost == null ? 0 : SystemClock.elapsedRealtime());
+    }
+
+    private static boolean isMusicPlayerHost(String host) {
+        return "youtubei.googleapis.com".equals(host) || "music.youtube.com".equals(host);
+    }
+
+    public enum MusicPlayerHeaders {
+        APPLIED, MISSING, EXPIRED, ORIGIN_MISMATCH, UNSAFE_TARGET, NO_BEARER, OTHER_CLIENT, CHANGED
+    }
+
+    /**
+     * Reuse the existing Spoof video streams snapshot on a same-origin native Music verification
+     * request. No other caller receives the headers or an additional copy of the session.
+     */
+    public static MusicPlayerHeaders applyNativeMusicPlayerHeaders(HttpURLConnection connection) {
+        AppHeaders snapshot = lastAppHeaders;
+        if (!IS_YOUTUBE_MUSIC || snapshot.verificationHost() == null) return MusicPlayerHeaders.MISSING;
+        long age = SystemClock.elapsedRealtime() - snapshot.observedAt();
+        if (age < 0 || age >= MUSIC_PLAYER_HEADER_AGE_MS) return MusicPlayerHeaders.EXPIRED;
+        URL url = connection.getURL();
+        if (!url.getHost().equals(snapshot.verificationHost())) return MusicPlayerHeaders.ORIGIN_MISMATCH;
+        String path = url.getPath();
+        if (!"https".equals(url.getProtocol()) || url.getPort() != -1 || url.getUserInfo() != null
+                || connection.getInstanceFollowRedirects()
+                || !"/youtubei/v1/player".equals(path) && !"/youtubei/v1/get_watch".equals(path)) {
+            return MusicPlayerHeaders.UNSAFE_TARGET;
         }
+        String auth = musicHeader(snapshot.values(), AUTHORIZATION_HEADER);
+        String client = musicHeader(snapshot.values(), "X-YouTube-Client-Name");
+        if (!auth.startsWith("Bearer ") || auth.length() <= 7) return MusicPlayerHeaders.NO_BEARER;
+        if (!client.isEmpty() && !"21".equals(client)) return MusicPlayerHeaders.OTHER_CLIENT;
+        if (snapshot != lastAppHeaders) return MusicPlayerHeaders.CHANGED;
+        connection.setRequestProperty(AUTHORIZATION_HEADER, auth);
+        String visitor = musicHeader(snapshot.values(), "X-Goog-Visitor-Id");
+        String page = musicHeader(snapshot.values(), "X-Goog-PageId");
+        if (!visitor.isEmpty()) connection.setRequestProperty("X-Goog-Visitor-Id", visitor);
+        if (!page.isEmpty()) connection.setRequestProperty("X-Goog-PageId", page);
+        return MusicPlayerHeaders.APPLIED;
+    }
+
+    private static String musicHeader(Map<String, String> headers, String name) {
+        for (Map.Entry<String, String> entry : headers.entrySet()) {
+            if (!name.equalsIgnoreCase(entry.getKey())) continue;
+            String value = entry.getValue();
+            if (value != null && value.length() <= 4096 && value.indexOf('\r') < 0 && value.indexOf('\n') < 0) {
+                return value;
+            }
+        }
+        return "";
     }
 
     public static void fetchRequest(String videoId, Map<String, String> fetchHeaders) {
@@ -490,7 +552,7 @@ public class StreamingDataRequest {
 
     private static StreamingDataRequest fetchWithLastHeaders(String videoId) {
         Logger.printDebug(() -> "Fetching streams without a player request for: " + videoId);
-        StreamingDataRequest request = new StreamingDataRequest(videoId, lastAppHeaders, false,
+        StreamingDataRequest request = new StreamingDataRequest(videoId, lastAppHeaders.values(), false,
                 clientOrderToUse, false);
         cache.put(videoId, request);
         return request;
@@ -529,7 +591,7 @@ public class StreamingDataRequest {
      */
     private boolean canReuse() {
         // The account can be changed since this fetch.
-        if (!Objects.equals(authorization, lastAppHeaders.get(AUTHORIZATION_HEADER))) {
+        if (!Objects.equals(authorization, lastAppHeaders.values().get(AUTHORIZATION_HEADER))) {
             return false;
         }
         if (playerResponseReloadCountAtFetch != playerResponseReloadCount.get()) {
@@ -600,7 +662,7 @@ public class StreamingDataRequest {
         // The video details name the saved file, so the download asks for them as well.
         // The auth hook keeps the headers even if spoofing is off, but it is not used by all apps.
         Map<String, String> headers = AuthUtils.getAuthorization().isEmpty()
-                ? lastAppHeaders
+                ? lastAppHeaders.values()
                 : AuthUtils.getRequestHeader();
         return new StreamingDataRequest(videoId, headers, true, clientOrder, true);
     }

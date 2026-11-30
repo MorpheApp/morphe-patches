@@ -25,6 +25,7 @@ import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.swi
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.videoAt;
 import static app.morphe.extension.music.patches.album.PlayAlbumSongsPatch.YOUTUBE_MUSIC_ALBUM_PREFIX;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 
@@ -123,7 +124,7 @@ public final class AutoSongVersionPatch {
     private static final int RECENT_ALBUMS_TO_SEARCH = 5;
 
     private static final long MAX_HOLD_MILLISECONDS = 1_500;
-    private static final long WAIT_FOR_CURRENT_TRACK_MILLISECONDS = 1_000;
+    static final long WAIT_FOR_CURRENT_TRACK_MILLISECONDS = 1_000;
     private static final long WAIT_FOR_INSERT_MILLISECONDS = 4_000;
     private static final long WAIT_FOR_MOVE_MILLISECONDS = 1_500;
     private static final int TRACKS_TO_LOOK_AHEAD = 15;
@@ -150,6 +151,9 @@ public final class AutoSongVersionPatch {
     /** One queue edit at a time. Don't hold this during network requests. */
     private static final Object queueEditLock = new Object();
 
+    @Nullable private static volatile String manualTarget;
+    @Nullable private static volatile String chosenVideo;
+
     private static volatile WeakReference<Object> listenedLane = new WeakReference<>(null);
 
     @Nullable
@@ -174,10 +178,29 @@ public final class AutoSongVersionPatch {
         accountPreferences = preferences;
     }
 
-    /** Keep what was picked with the toggle. Leaving it allows replacing it again. */
-    static void keepChosenVersion(String chosenVideoId, String previousVideoId) {
-        songVersions.put(chosenVideoId, NO_SONG_VERSION);
-        songVersions.remove(previousVideoId);
+    static boolean protectsManualChoice(String id) {
+        return id.equals(manualTarget) || id.equals(chosenVideo)
+                || EnableAudioVideoSwitchPatch.protectsManualSource(id)
+                || EnableAudioVideoSwitchPatch.protectsNativeChoice(id);
+    }
+
+    static boolean switchManually(Context context, QueueAccess access, String source, String target,
+                                  Object sourceItem, EnableAudioVideoSwitchPatch.Condition stillCurrent,
+                                  EnableAudioVideoSwitchPatch.ManualPlayback playback) {
+        synchronized (queueEditLock) {
+            if (!stillCurrent.ok()) return false;
+            manualTarget = target;
+            try {
+                boolean switched = switchInQueue(context, access, source, target, sourceItem, stillCurrent, playback);
+                if ((playback.toVideo() || playback.version()) && target.equals(VideoInformation.getVideoId())) {
+                    chosenVideo = target;
+                }
+                if (switched) songVersions.remove(source);
+                return switched;
+            } finally {
+                manualTarget = null;
+            }
+        }
     }
 
     /**
@@ -208,8 +231,10 @@ public final class AutoSongVersionPatch {
 
     /** Replace a music video that just started with the song. */
     private static void autoSwitchToSongVersion(String videoId) {
-        if (!shouldPlaySongVersions() || !isVideoId(videoId)) return;
+        if (chosenVideo != null && !videoId.equals(chosenVideo)) chosenVideo = null;
+        if (!shouldPlaySongVersions() || !isVideoId(videoId) || protectsManualChoice(videoId)) return;
 
+        long cacheTicket = SmartVideoCache.ticket();
         Utils.runOnBackgroundThread(() -> {
             try {
                 if (!videoId.equals(VideoInformation.getVideoId())) return;
@@ -227,8 +252,8 @@ public final class AutoSongVersionPatch {
                 listenToQueue(access);
 
                 // Also runs when a song starts, so what comes after it gets prepared here.
-                if (!switchCurrentToSong(access, videoId)) {
-                    lookAheadAndReplace(access);
+                if (!switchCurrentToSong(access, videoId, cacheTicket)) {
+                    lookAheadAndReplace(access, cacheTicket);
                 }
             } catch (Exception ex) {
                 // Not remembered, next time this track plays it's tried again.
@@ -242,7 +267,7 @@ public final class AutoSongVersionPatch {
      * Not on the main thread, runs right before the streams are fetched.
      */
     private static void holdMusicVideo(String videoId) {
-        if (!shouldPlaySongVersions() || !isVideoId(videoId)) return;
+        if (!shouldPlaySongVersions() || !isVideoId(videoId) || protectsManualChoice(videoId)) return;
         if (songVersions.containsKey(videoId)) return;
 
         QueueAccess access = capturedQueue();
@@ -276,19 +301,21 @@ public final class AutoSongVersionPatch {
     /**
      * @return If the track that is current in the queue was replaced by its song version.
      */
-    private static boolean switchCurrentToSong(QueueAccess access, String videoId) throws Exception {
-        if (!isCurrentTrack(access, videoId, 0)) return false;
+    private static boolean switchCurrentToSong(QueueAccess access, String videoId, long cacheTicket) throws Exception {
+        if (protectsManualChoice(videoId) || !isCurrentTrack(access, videoId, 0)) return false;
 
         String songId = songVersionOf(videoId);
         if (songId.isEmpty()) return false;
 
         synchronized (queueEditLock) {
-            if (!isCurrentTrack(access, videoId, 0)) return false;
+            if (protectsManualChoice(videoId) || !isCurrentTrack(access, videoId, 0)
+                    || NO_SONG_VERSION.equals(songVersions.get(videoId))) return false;
 
             // The song plays next and doesn't need its own lookup.
             songVersions.put(songId, NO_SONG_VERSION);
-            rememberSwitch(videoId, songId);
-            final boolean switched = switchInQueue(Utils.getContext(), access, videoId, songId);
+            final boolean switched = switchInQueue(Utils.getContext(), access, videoId, songId, null,
+                    () -> !protectsManualChoice(videoId), null);
+            if (switched) rememberSwitch(cacheTicket, videoId, songId);
             Logger.printDebug(() -> "song version: " + videoId + " -> " + songId + " switched: " + switched);
             return switched;
         }
@@ -304,11 +331,12 @@ public final class AutoSongVersionPatch {
      * so also prepare the queue when a track is requested.
      */
     private static void prepareQueue() {
+        long cacheTicket = SmartVideoCache.ticket();
         Utils.runOnBackgroundThread(() -> {
             QueueAccess access = capturedQueue();
             if (access == null) return;
             listenToQueue(access);
-            lookAheadAndReplace(access);
+            lookAheadAndReplace(access, cacheTicket);
         });
     }
 
@@ -339,7 +367,7 @@ public final class AutoSongVersionPatch {
             if (!shouldPlaySongVersions()) return;
 
             QueueAccess access = capturedQueue();
-            if (access != null) lookAheadAndReplace(access);
+            if (access != null) lookAheadAndReplace(access, SmartVideoCache.ticket());
         } catch (Exception ex) {
             Logger.printException(() -> "onQueueChanged failure", ex);
         }
@@ -350,23 +378,23 @@ public final class AutoSongVersionPatch {
      * changed meanwhile. Replacing a track changes the queue too but then there's nothing
      * left to replace, so it stops there.
      */
-    private static void lookAheadAndReplace(QueueAccess access) {
+    private static void lookAheadAndReplace(QueueAccess access, long cacheTicket) {
         lookAheadRequested.set(true);
         if (!lookingAhead.compareAndSet(false, true)) return;
 
         Utils.runOnBackgroundThread(() -> {
             try {
                 while (lookAheadRequested.getAndSet(false)) {
-                    if (!shouldPlaySongVersions()) continue;
+                    if (!shouldPlaySongVersions() || EnableAudioVideoSwitchPatch.manualSwitchInProgress()) continue;
                     String currentId = videoAt(access, access.patch_atvCurrentIndex());
-                    if (currentId != null) replaceUpcomingMusicVideos(access, currentId);
+                    if (currentId != null) replaceUpcomingMusicVideos(access, currentId, cacheTicket);
                 }
             } catch (Exception ex) {
                 Logger.printInfo(() -> "song version look ahead failed", ex);
             } finally {
                 lookingAhead.set(false);
                 // Requested after the last check, would be lost otherwise.
-                if (lookAheadRequested.get()) lookAheadAndReplace(access);
+                if (lookAheadRequested.get()) lookAheadAndReplace(access, cacheTicket);
             }
         });
     }
@@ -386,13 +414,13 @@ public final class AutoSongVersionPatch {
     }
 
     /** Replaces upcoming music videos so the queue shows songs, and they never start as the video. */
-    private static void replaceUpcomingMusicVideos(QueueAccess access, String currentId) throws Exception {
+    private static void replaceUpcomingMusicVideos(QueueAccess access, String currentId, long cacheTicket) throws Exception {
         final int index = access.patch_atvCurrentIndex();
 
         for (int offset = 1; offset <= TRACKS_TO_LOOK_AHEAD; offset++) {
             String videoId = videoAt(access, index + offset);
             if (videoId == null) break;
-            if (!isVideoId(videoId)) continue;
+            if (!isVideoId(videoId) || protectsManualChoice(videoId)) continue;
             try {
                 songVersionOf(videoId);
             } catch (Exception ex) {
@@ -425,7 +453,8 @@ public final class AutoSongVersionPatch {
             if (songId == null || songId.isEmpty() || failedRecently(videoId)) continue;
 
             synchronized (queueEditLock) {
-                if (!replaceTrack(access, executor, currentId, index, offset, videoId, songId)) return;
+                if (EnableAudioVideoSwitchPatch.manualSwitchInProgress() || protectsManualChoice(videoId)) return;
+                if (!replaceTrack(access, executor, currentId, index, offset, videoId, songId, cacheTicket)) return;
             }
         }
     }
@@ -437,7 +466,7 @@ public final class AutoSongVersionPatch {
      * @return If the queue still looks right and the next one can be replaced.
      */
     private static boolean replaceTrack(QueueAccess access, Executor executor, String currentId,
-                                        int index, int offset, String videoId, String songId) throws Exception {
+                                        int index, int offset, String videoId, String songId, long cacheTicket) throws Exception {
         final int songInserted = index + 1;
         final int songTarget = index + offset;
         final int videoAfterInsert = index + offset + 1;
@@ -445,7 +474,8 @@ public final class AutoSongVersionPatch {
 
         boolean[] sent = {false};
         runOnQueueExecutor(executor, () -> {
-            if (access.patch_atvCurrentIndex() != index
+            if (EnableAudioVideoSwitchPatch.manualSwitchInProgress() || protectsManualChoice(videoId)
+                    || access.patch_atvCurrentIndex() != index
                     || !currentId.equals(videoAt(access, index))
                     || !videoId.equals(videoAt(access, songTarget))) {
                 return;
@@ -456,8 +486,6 @@ public final class AutoSongVersionPatch {
         if (!sent[0]) return false;
 
         songVersions.put(songId, NO_SONG_VERSION);
-        rememberSwitch(videoId, songId);
-
         if (!await(() -> songId.equals(videoAt(access, songInserted)), WAIT_FOR_INSERT_MILLISECONDS)) {
             Logger.printDebug(() -> "song version: was not inserted: " + songId);
             lateInsert = new LateInsert(songId, currentId);
@@ -486,7 +514,25 @@ public final class AutoSongVersionPatch {
             }
         }
 
-        runOnQueueExecutor(executor, () -> removeTrackAt(access, videoAfterInsert, videoId));
+        Object[] removed = new Object[1];
+        runOnQueueExecutor(executor, () -> {
+            if (!currentId.equals(videoAt(access, access.patch_atvCurrentIndex()))
+                    || !songId.equals(videoAt(access, songTarget))) return;
+            Object[] items = access.patch_atvItems();
+            if (items != null && videoAfterInsert < items.length && items[videoAfterInsert] != null
+                    && videoId.equals(access.patch_atvVideoId(items[videoAfterInsert]))) {
+                removed[0] = items[videoAfterInsert];
+                access.patch_atvRemove(removed[0]);
+            }
+        });
+        if (removed[0] == null || !await(() -> {
+            Object[] items = access.patch_atvItems();
+            if (items == null || songTarget >= items.length || items[songTarget] == null
+                    || !songId.equals(access.patch_atvVideoId(items[songTarget]))) return false;
+            for (Object item : items) if (item == removed[0]) return false;
+            return true;
+        }, 500)) return false;
+        rememberSwitch(cacheTicket, videoId, songId);
         Logger.printDebug(() -> "song version: upcoming " + videoId + " -> " + songId);
         return true;
     }
@@ -555,7 +601,12 @@ public final class AutoSongVersionPatch {
 
         try {
             String songId = findSongVersion(videoId);
-            songVersions.put(videoId, songId);
+            // A manual selection can be committed while the lookup is in flight.
+            synchronized (songVersions) {
+                String current = songVersions.get(videoId);
+                if (current != null) return current;
+                songVersions.put(videoId, songId);
+            }
             failedTracks.remove(videoId);
             return songId;
         } catch (Exception ex) {

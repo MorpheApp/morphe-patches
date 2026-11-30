@@ -4,6 +4,9 @@ import com.android.build.api.dsl.ApplicationExtension
 
 dependencies {
     implementation(libs.annotation)
+    // The shared YouTube extension already packages Gson.
+    compileOnly(libs.gson)
+    testImplementation(libs.gson)
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.kxml2)

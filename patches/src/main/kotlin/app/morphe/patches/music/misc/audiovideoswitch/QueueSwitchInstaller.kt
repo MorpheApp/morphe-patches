@@ -10,6 +10,8 @@ package app.morphe.patches.music.misc.audiovideoswitch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.music.interaction.jam.concreteImplementationsOf
+import app.morphe.patches.music.interaction.jam.resolveQueueTextMetadata
 import app.morphe.patches.music.interaction.jam.decode
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
@@ -121,6 +123,16 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         """
     )
 
+    val textMetadata = runCatching { resolveQueueTextMetadata(queue.itemType) }.getOrNull()
+    if (textMetadata != null) {
+        val (contract, title, artist) = textMetadata
+        val metadataAccess = $$"Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch$TrackMetadata;"
+        concreteImplementationsOf(contract.type).forEach { implementation ->
+            val metadata = mutableClassDefBy(implementation.type)
+            metadata.addPatchInterface(metadataAccess, "patch_atvTitle", title)
+            metadata.addPatchInterface(metadataAccess, "patch_atvArtist", artist)
+        }
+    }
     installQueueListener(queue.storage.listenerType)
     installAudioVideoSwitchCapture(queue)
 }
