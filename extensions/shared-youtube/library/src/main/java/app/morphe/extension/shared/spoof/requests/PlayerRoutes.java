@@ -10,6 +10,8 @@
 
 package app.morphe.extension.shared.spoof.requests;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -70,7 +72,7 @@ public final class PlayerRoutes {
 
     static String createInnertubeBody(ClientType clientType,
                                       String videoId,
-                                      String visitorId) {
+                                      @Nullable String visitorId) {
         JSONObject innerTubeBody = new JSONObject();
 
         try {
@@ -158,7 +160,7 @@ public final class PlayerRoutes {
             }
 
             if (clientType.requirePoToken) {
-                String poToken = PoTokenManager.getPlayerPoToken(clientType, videoId);
+                String poToken = PoTokenManager.getPlayerPoToken(videoId, visitorId);
                 if (Utils.isNotEmpty(poToken)) {
                     JSONObject serviceIntegrityDimensions = new JSONObject();
                     serviceIntegrityDimensions.put("poToken", poToken);
