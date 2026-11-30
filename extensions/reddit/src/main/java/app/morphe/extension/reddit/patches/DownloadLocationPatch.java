@@ -105,7 +105,10 @@ public final class DownloadLocationPatch {
     private static final String TYPE_VIDEO = "video";
 
     private static final int MAX_VIDEO_SOURCES = 500;
-    private static final int MAX_IMAGE_SOURCES = 1000;
+    /**
+     * Each image is stored with its url and its file name.
+     */
+    private static final int MAX_IMAGE_SOURCES = 2000;
 
     private record Source(@Nullable String postId, @Nullable String subreddit, @Nullable String author) {
     }
@@ -137,15 +140,11 @@ public final class DownloadLocationPatch {
     private static final Map<String, VideoPost> videoPosts = createLruMap(MAX_VIDEO_SOURCES);
 
     /**
-     * Image download url to the post id it's from.
+     * Image url, and image file name without an extension, to the id of the post it's from.
+     * The file name finds the post when a preview or resized url of the image is downloaded.
+     * Urls contain a / and file names can't, so the keys don't collide.
      */
     private static final Map<String, String> imagePostIds = createLruMap(MAX_IMAGE_SOURCES);
-
-    /**
-     * Image file name (without extension) to the post id it's from,
-     * used when a preview or resized url is downloaded instead of the original url.
-     */
-    private static final Map<String, String> imageNamePostIds = createLruMap(MAX_IMAGE_SOURCES);
 
     /**
      * Set when a video download starts, and cleared when its destination is set,
@@ -209,24 +208,7 @@ public final class DownloadLocationPatch {
             PickedFolderVideos.resumePendingVideos();
 
             String postId = link.getId();
-            if (postId != null && !postId.isEmpty()) {
-                recordImageUrl(link.getUrl(), postId);
-
-                for (String galleryUrl : PostMedia.getGalleryUrls(link)) {
-                    recordImageUrl(galleryUrl, postId);
-                }
-
-                Preview preview = link.getPreview();
-                List<Image> previewImages = preview == null ? null : preview.getImages();
-                if (previewImages != null) {
-                    for (Image image : previewImages) {
-                        ImageResolution source = image.getSource();
-                        if (source != null) {
-                            recordImageUrl(source.getUrl(), postId);
-                        }
-                    }
-                }
-            }
+            recordImages(link, postId);
 
             LinkMedia media = link.getMedia();
             RedditVideo video = media == null ? null : media.getRedditVideo();
@@ -252,7 +234,10 @@ public final class DownloadLocationPatch {
                     ? TYPE_GIF
                     : TYPE_IMAGE;
             String imageName = getImageName(url);
-            String postId = getImagePostId(url, imageName);
+            String postId = imagePostIds.get(PostMedia.toDownloadUrl(url));
+            if (postId == null && imageName != null) {
+                postId = imagePostIds.get(imageName);
+            }
             Source source = new Source(postId, params.patch_getSubreddit(), params.patch_getAuthor());
             savingImage.set(new Media(source, type, imageName));
         } catch (Exception ex) {
@@ -596,25 +581,40 @@ public final class DownloadLocationPatch {
         );
     }
 
-    private static void recordImageUrl(@Nullable String url, String postId) {
-        if (url == null || url.isEmpty()) return;
+    /**
+     * Image downloads only have the url, so the images of a post are recorded when it's created.
+     */
+    private static void recordImages(Link link, @Nullable String postId) {
+        if (postId == null || postId.isEmpty()) return;
 
-        String normalized = PostMedia.toDownloadUrl(url);
-        imagePostIds.put(normalized, postId);
+        recordImage(link.getUrl(), postId);
 
-        String imageName = getImageName(normalized);
-        if (imageName != null && !imageName.isEmpty()) {
-            imageNamePostIds.put(imageName, postId);
+        for (String url : PostMedia.getGalleryUrls(link)) {
+            recordImage(url, postId);
+        }
+
+        Preview preview = link.getPreview();
+        List<Image> images = preview == null ? null : preview.getImages();
+        if (images != null) {
+            for (Image image : images) {
+                ImageResolution source = image.getSource();
+                if (source != null) {
+                    recordImage(source.getUrl(), postId);
+                }
+            }
         }
     }
 
-    @Nullable
-    private static String getImagePostId(@Nullable String url, @Nullable String imageName) {
-        if (url != null) {
-            String postId = imagePostIds.get(PostMedia.toDownloadUrl(url));
-            if (postId != null) return postId;
+    private static void recordImage(@Nullable String url, String postId) {
+        if (url == null || url.isEmpty()) return;
+
+        String downloadUrl = PostMedia.toDownloadUrl(url);
+        imagePostIds.put(downloadUrl, postId);
+
+        String imageName = getImageName(downloadUrl);
+        if (imageName != null && !imageName.isEmpty()) {
+            imagePostIds.put(imageName, postId);
         }
-        return imageName != null ? imageNamePostIds.get(imageName) : null;
     }
 
     /**
