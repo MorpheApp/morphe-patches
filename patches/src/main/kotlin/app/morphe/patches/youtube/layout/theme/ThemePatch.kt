@@ -56,6 +56,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -633,6 +634,17 @@ val themePatch = baseThemePatch(
 
         if (is_21_08_or_greater && !is_21_35_or_greater) {
             CarbonColorThemeFeatureFlagFingerprint.matchAll().forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    false
+                )
+            }
+        }
+
+        // The color the server sends for a page is neither a color resource nor a Litho color, and it replaces
+        // the color of the theme. Without it, the page shows the base background of the theme.
+        if (is_21_44_or_greater) {
+            PageServerBackgroundColorFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
                     false
