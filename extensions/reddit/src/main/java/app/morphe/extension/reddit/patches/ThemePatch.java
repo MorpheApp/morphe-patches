@@ -20,6 +20,7 @@ import android.view.View;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.graphics.ColorUtils;
 
 import java.util.HashMap;
@@ -99,10 +100,10 @@ public final class ThemePatch {
     public enum ThemeBackground {
         APP_DEFAULT(0xFFFFFFFF, 0xFF0E1113),
         PURE_BLACK(Color.WHITE, Color.BLACK),
-        MATERIAL_YOU_NEUTRAL(android.R.color.system_neutral1_100, android.R.color.system_neutral1_900, true),
-        MATERIAL_YOU_PRIMARY(android.R.color.system_accent1_200, android.R.color.system_accent1_800, true),
-        MATERIAL_YOU_SECONDARY(android.R.color.system_accent2_200, android.R.color.system_accent2_800, true),
-        MATERIAL_YOU_TERTIARY(android.R.color.system_accent3_200, android.R.color.system_accent3_800, true),
+        MATERIAL_YOU_NEUTRAL,
+        MATERIAL_YOU_PRIMARY,
+        MATERIAL_YOU_SECONDARY,
+        MATERIAL_YOU_TERTIARY,
         CATPPUCCIN(0xFFE6E9EF, 0xFF181825),
         PINK(0xFFFCCFF3, 0xFF290025),
         BLUE(0xFFD1E0FF, 0xFF001029),
@@ -114,24 +115,26 @@ public final class ThemePatch {
         CUSTOM(0, 0);
 
         /**
-         * A color, or a system color resource for Material You.
+         * Static colors, or 0 for presets whose color is resolved at runtime.
          */
         private final int light;
         private final int dark;
         private final boolean materialYou;
 
-        ThemeBackground(int light, int dark) {
-            this(light, dark, false);
+        ThemeBackground() {
+            this.light = 0;
+            this.dark = 0;
+            this.materialYou = true;
         }
 
-        ThemeBackground(int light, int dark, boolean materialYou) {
+        ThemeBackground(int light, int dark) {
             this.light = light;
             this.dark = dark;
-            this.materialYou = materialYou;
+            this.materialYou = false;
         }
 
         /**
-         * Pure black is only a dark theme color, and Material You colors need Android 12.
+         * Pure black is only a dark theme color, and 'Material You' colors need Android 12.
          */
         public boolean isAvailable(boolean darkTheme) {
             return (this != PURE_BLACK || darkTheme)
@@ -148,8 +151,30 @@ public final class ThemePatch {
                         ? Settings.THEME_DARK_COLOR
                         : Settings.THEME_LIGHT_COLOR);
             }
-            final int color = darkTheme ? dark : light;
-            return materialYou ? context.getColor(color) : color;
+            if (materialYou && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                return getMaterialYouColor(context, darkTheme);
+            }
+            return darkTheme ? dark : light;
+        }
+
+        @RequiresApi(Build.VERSION_CODES.S)
+        @ColorInt
+        private int getMaterialYouColor(Context context, boolean darkTheme) {
+            return context.getColor(switch (this) {
+                case MATERIAL_YOU_NEUTRAL -> darkTheme
+                        ? android.R.color.system_neutral1_900
+                        : android.R.color.system_neutral1_100;
+                case MATERIAL_YOU_PRIMARY -> darkTheme
+                        ? android.R.color.system_accent1_800
+                        : android.R.color.system_accent1_200;
+                case MATERIAL_YOU_SECONDARY -> darkTheme
+                        ? android.R.color.system_accent2_800
+                        : android.R.color.system_accent2_200;
+                case MATERIAL_YOU_TERTIARY -> darkTheme
+                        ? android.R.color.system_accent3_800
+                        : android.R.color.system_accent3_200;
+                default -> throw new IllegalStateException("Not a Material You preset: " + this);
+            });
         }
 
         /**
@@ -520,7 +545,7 @@ public final class ThemePatch {
 
     /**
      * Injection point. Called after an activity sets its XML theme, which older screens use.
-     * The Material You presets apply their colors on top of it.
+     * The 'Material You' presets apply their colors on top of it.
      */
     public static void setLegacyThemeColors(Context context) {
         try {
