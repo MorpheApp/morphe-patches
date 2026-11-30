@@ -60,6 +60,14 @@ public final class DefaultVideoQualityPatch {
         return false; // Modified during patching.
     }
 
+    /**
+     * @return If both networks use the automatic quality, so this patch changes nothing.
+     */
+    private static boolean isAutomaticQualityOnAllNetworks() {
+        return Settings.VIDEO_QUALITY_DEFAULT_WIFI.get() == AUTOMATIC_VIDEO_QUALITY_VALUE
+                && Settings.VIDEO_QUALITY_DEFAULT_MOBILE.get() == AUTOMATIC_VIDEO_QUALITY_VALUE;
+    }
+
     private static int getDefaultQuality() {
         IntegerSetting setting = Utils.getNetworkType() == Utils.NetworkType.MOBILE
                 ? Settings.VIDEO_QUALITY_DEFAULT_MOBILE
@@ -80,15 +88,13 @@ public final class DefaultVideoQualityPatch {
      */
     public static boolean isDataSaverVideoLimitEnabled(boolean enabled) {
         try {
-            dataSaverVideoLimitRemoved = enabled
-                    && (Settings.VIDEO_QUALITY_DEFAULT_WIFI.get() != AUTOMATIC_VIDEO_QUALITY_VALUE
-                    || Settings.VIDEO_QUALITY_DEFAULT_MOBILE.get() != AUTOMATIC_VIDEO_QUALITY_VALUE);
+            dataSaverVideoLimitRemoved = enabled && !isAutomaticQualityOnAllNetworks();
             return enabled && !dataSaverVideoLimitRemoved;
         } catch (Exception ex) {
             Logger.printException(() -> "isDataSaverVideoLimitEnabled failure", ex);
         }
 
-        return true;
+        return enabled;
     }
 
     /**
@@ -102,7 +108,8 @@ public final class DefaultVideoQualityPatch {
      */
     public static boolean isCacheAwareTrackSelectionEnabled() {
         try {
-            return getDefaultQuality() == AUTOMATIC_VIDEO_QUALITY_VALUE;
+            return isAutomaticQualityOnAllNetworks()
+                    || getDefaultQuality() == AUTOMATIC_VIDEO_QUALITY_VALUE;
         } catch (Exception ex) {
             Logger.printException(() -> "isCacheAwareTrackSelectionEnabled failure", ex);
         }
@@ -127,8 +134,7 @@ public final class DefaultVideoQualityPatch {
         final int bitrate = format.patch_getBitrate();
 
         try {
-            final int defaultQuality = getDefaultQuality();
-            if (defaultQuality == AUTOMATIC_VIDEO_QUALITY_VALUE && !dataSaverVideoLimitRemoved) {
+            if (!dataSaverVideoLimitRemoved && isAutomaticQualityOnAllNetworks()) {
                 return bitrate;
             }
 
@@ -139,7 +145,12 @@ public final class DefaultVideoQualityPatch {
                 return bitrate;
             }
 
+            final int defaultQuality = getDefaultQuality();
             if (defaultQuality == AUTOMATIC_VIDEO_QUALITY_VALUE) {
+                if (!dataSaverVideoLimitRemoved) {
+                    return bitrate;
+                }
+
                 // The video size limit of the app's Data Saver, which this patch removed.
                 return width <= DATA_SAVER_MAX_VIDEO_WIDTH && height <= DATA_SAVER_MAX_VIDEO_HEIGHT
                         ? bitrate
