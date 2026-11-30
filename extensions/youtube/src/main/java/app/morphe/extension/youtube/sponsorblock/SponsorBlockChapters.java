@@ -14,6 +14,8 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.MessageLite;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -21,6 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -148,12 +151,19 @@ public final class SponsorBlockChapters {
     private static volatile List<ListedChapter> chapterTitleChapters;
 
     /**
-     * Names of the views of the chapter title that the app opens the chapter list with when tapped.
+     * Thumbnails of the original chapter lists that have them, in the order of the markers of each list.
+     * The marker lists do not keep their thumbnails.
+     */
+    private static final Map<Object, List<?>> originalChapterThumbnails =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Views of the chapter title that the app opens the chapter list with when tapped.
      * Newer app versions put the chapter title in a container, which then gets the taps.
      */
-    private static final String[] CHAPTER_TITLE_VIEW_NAMES = {
-            "time_bar_chapter_title_container",
-            "time_bar_chapter_title"
+    private static final int[] CHAPTER_TITLE_VIEW_IDS = {
+            ResourceUtils.getIdIdentifier("time_bar_chapter_title_container"),
+            ResourceUtils.getIdIdentifier("time_bar_chapter_title")
     };
 
     @SuppressLint("ClickableViewAccessibility")
@@ -270,8 +280,7 @@ public final class SponsorBlockChapters {
      */
     public static void setChapterTitleViews(View controlsView) {
         try {
-            for (String name : CHAPTER_TITLE_VIEW_NAMES) {
-                final int id = ResourceUtils.getIdIdentifier(name);
+            for (int id : CHAPTER_TITLE_VIEW_IDS) {
                 View view = id == 0 ? null : controlsView.findViewById(id);
                 if (view != null) {
                     view.setOnTouchListener(chapterTitleTouchListener);
@@ -279,6 +288,18 @@ public final class SponsorBlockChapters {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setChapterTitleViews failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called when the app creates a list of chapters that have a chapter list.
+     *
+     * @param thumbnails Thumbnail of each chapter, in the order of the markers.
+     */
+    public static void setChapterThumbnails(Object markerList, List<?> thumbnails) {
+        if (Settings.SB_CHAPTERS.get() == ChaptersMode.COMBINE) {
+            originalChapterThumbnails.put(markerList, thumbnails);
         }
     }
 
@@ -378,12 +399,15 @@ public final class SponsorBlockChapters {
         final long end;
         final CharSequence title;
         final boolean isSponsorBlock;
+        @Nullable
+        final MessageLite thumbnail;
 
-        Chapter(long start, long end, CharSequence title, boolean isSponsorBlock) {
+        Chapter(long start, long end, CharSequence title, boolean isSponsorBlock, @Nullable MessageLite thumbnail) {
             this.start = start;
             this.end = end;
             this.title = title;
             this.isSponsorBlock = isSponsorBlock;
+            this.thumbnail = thumbnail;
         }
 
         long length() {
@@ -412,13 +436,19 @@ public final class SponsorBlockChapters {
                                            @Nullable Object originalMarkers) {
         List<Chapter> chapters = new ArrayList<>();
         for (SponsorChapter chapter : sponsorBlockChapters) {
-            chapters.add(new Chapter(chapter.start, chapter.end, chapter.title, true));
+            chapters.add(new Chapter(chapter.start, chapter.end, chapter.title, true, null));
         }
         if (originalMarkers != null) {
-            for (TimelineMarker marker : store.patch_getMarkers(originalMarkers)) {
+            List<TimelineMarker> timelineMarkers = store.patch_getMarkers(originalMarkers);
+            List<?> thumbnails = originalChapterThumbnails.get(originalMarkers);
+            for (int i = 0, size = timelineMarkers.size(); i < size; i++) {
+                TimelineMarker marker = timelineMarkers.get(i);
                 CharSequence title = marker.patch_getTitle();
+                MessageLite thumbnail = thumbnails != null && i < thumbnails.size()
+                        ? (MessageLite) thumbnails.get(i)
+                        : null;
                 chapters.add(new Chapter(marker.patch_getStartMillis(), marker.patch_getEndMillis(),
-                        title == null ? UNTITLED_CHAPTER_TITLE : title, false));
+                        title == null ? UNTITLED_CHAPTER_TITLE : title, false, thumbnail));
             }
         }
 
@@ -430,7 +460,8 @@ public final class SponsorBlockChapters {
             CharSequence title = part.chapter == null ? UNTITLED_CHAPTER_TITLE : part.chapter.title;
             markers.add(store.patch_createChapterMarker(part.start, part.end, i, title));
             if (part.chapter != null && TextUtils.getTrimmedLength(title) > 0) {
-                listedChapters.add(new ListedChapter(part.start, part.end, title, part.chapter.isSponsorBlock));
+                listedChapters.add(new ListedChapter(part.start, part.end, title,
+                        part.chapter.isSponsorBlock, part.chapter.thumbnail));
             }
         }
 

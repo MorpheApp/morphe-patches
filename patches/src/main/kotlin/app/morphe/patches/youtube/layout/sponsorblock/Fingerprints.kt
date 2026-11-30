@@ -192,3 +192,16 @@ internal object ChapterTitleControllerFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Constructor of the timeline marker list class of chapters that have a chapter list.
+ * It gets the thumbnails of the chapters, but does not keep them.
+ */
+internal object ChapterListConstructorFingerprint : Fingerprint(
+    definingClass = { ChapterTitleUpdateFingerprint.instructionMatches[4].fieldReference!!.definingClass },
+    name = "<init>",
+    parameters = listOf("Ljava/util/List;", "Ljava/util/List;", "L"),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_DIRECT, name = "<init>", parameters = listOf("Ljava/util/List;"))
+    )
+)

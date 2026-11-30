@@ -11,6 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -23,15 +25,25 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
+import com.google.protobuf.MessageLite;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.util.List;
 import java.util.Locale;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
@@ -40,6 +52,7 @@ import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
  * tapped while the seekbar shows SponsorBlock chapters. The app has its own list for its chapters.
  * <p>
  * SponsorBlock chapters have no thumbnails, so they show the SponsorBlock logo instead.
+ * Original chapters show their thumbnail, if the app has it.
  */
 public final class SponsorBlockChaptersSheet {
 
@@ -49,13 +62,23 @@ public final class SponsorBlockChaptersSheet {
      * @param start          Start of the chapter in milliseconds.
      * @param end            End of the chapter in milliseconds.
      * @param isSponsorBlock If the chapter is a SponsorBlock chapter, otherwise an original chapter.
+     * @param thumbnail      Thumbnail details message of an original chapter, or null if there is none.
      */
-    public record ListedChapter(long start, long end, CharSequence title, boolean isSponsorBlock) {
+    public record ListedChapter(long start, long end, CharSequence title, boolean isSponsorBlock,
+                                @Nullable MessageLite thumbnail) {
     }
 
     private static final int THUMBNAIL_WIDTH = Dim.dp(112);
     private static final int THUMBNAIL_HEIGHT = Dim.dp(63);
     private static final int CORNER_RADIUS = Dim.dp8;
+    private static final int THUMBNAIL_TIMEOUT_MILLISECONDS = 10_000;
+
+    /**
+     * Field numbers of the thumbnail details message and its thumbnails.
+     */
+    private static final int THUMBNAILS_FIELD = 1;
+    private static final int THUMBNAIL_URL_FIELD = 1;
+    private static final int THUMBNAIL_WIDTH_FIELD = 2;
 
     /**
      * Opacity of the time under each chapter title.
@@ -141,6 +164,10 @@ public final class SponsorBlockChaptersSheet {
             thumbnail.setScaleType(ImageView.ScaleType.FIT_CENTER);
             thumbnail.setPadding(0, Dim.dp16, 0, Dim.dp16);
             thumbnail.setColorFilter(foregroundColor);
+        } else if (chapter.thumbnail() != null) {
+            thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            thumbnail.setClipToOutline(true);
+            loadThumbnail(thumbnail, chapter.thumbnail());
         }
         LinearLayout.LayoutParams thumbnailParams = new LinearLayout.LayoutParams(THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT);
         thumbnailParams.setMarginEnd(Dim.dp12);
@@ -166,6 +193,74 @@ public final class SponsorBlockChaptersSheet {
         textLayout.addView(timeView);
 
         return row;
+    }
+
+    private static void loadThumbnail(ImageView imageView, MessageLite thumbnailDetails) {
+        Utils.runOnBackgroundThread(() -> {
+            String url = null;
+            try {
+                url = getThumbnailUrl(thumbnailDetails);
+                if (url == null) {
+                    Logger.printDebug(() -> "Chapter thumbnail has no url");
+                    return;
+                }
+
+                HttpURLConnection connection = Requester.openConnection(url);
+                connection.setConnectTimeout(THUMBNAIL_TIMEOUT_MILLISECONDS);
+                connection.setReadTimeout(THUMBNAIL_TIMEOUT_MILLISECONDS);
+                Bitmap bitmap;
+                try (InputStream input = connection.getInputStream()) {
+                    bitmap = BitmapFactory.decodeStream(input);
+                } finally {
+                    connection.disconnect();
+                }
+                if (bitmap == null) {
+                    String failedUrl = url;
+                    Logger.printDebug(() -> "Could not decode chapter thumbnail: " + failedUrl);
+                    return;
+                }
+                Utils.runOnMainThread(() -> imageView.setImageBitmap(bitmap));
+            } catch (IOException ex) {
+                String failedUrl = url;
+                Logger.printInfo(() -> "Could not load chapter thumbnail: " + failedUrl, ex);
+            } catch (Exception ex) {
+                Logger.printException(() -> "loadThumbnail failure", ex);
+            }
+        });
+    }
+
+    /**
+     * @return The url of the smallest thumbnail that is at least as wide as the thumbnail view,
+     *         otherwise of the widest thumbnail, or null if there are no thumbnails.
+     */
+    @Nullable
+    private static String getThumbnailUrl(MessageLite thumbnailDetails) {
+        List<ProtoNode> message = ProtoNode.parse(thumbnailDetails.toByteArray());
+        if (message == null) {
+            return null;
+        }
+
+        String url = null;
+        long width = 0;
+        for (ProtoNode thumbnail : message) {
+            if (thumbnail.getFieldNumber() != THUMBNAILS_FIELD) {
+                continue;
+            }
+            ProtoNode urlField = ProtoNode.field(thumbnail.children, THUMBNAIL_URL_FIELD);
+            ProtoNode widthField = ProtoNode.field(thumbnail.children, THUMBNAIL_WIDTH_FIELD);
+            if (urlField == null || !urlField.isText()) {
+                continue;
+            }
+            Long thumbnailWidth = widthField == null ? null : widthField.getVarint();
+            final long candidateWidth = thumbnailWidth == null ? 0 : thumbnailWidth;
+            if (url == null || (width < THUMBNAIL_WIDTH
+                    ? candidateWidth > width
+                    : candidateWidth >= THUMBNAIL_WIDTH && candidateWidth < width)) {
+                url = urlField.getText();
+                width = candidateWidth;
+            }
+        }
+        return url;
     }
 
     /**

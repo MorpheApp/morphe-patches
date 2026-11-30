@@ -280,11 +280,10 @@ val sponsorBlockPatch = patch(
 
         // Seekbar drawing.
 
-        // Shared fingerprint and indexes may have changed.
-        SeekbarOnDrawFingerprint.clearMatch()
         // Cannot match using original immutable class because
         // class may have been modified by other patches
         SeekbarOnDrawFingerprint.let {
+            it.clearMatch() // Shared fingerprint and indexes may have changed.
             it.method.apply {
                 // Draw the segment before the last drawCircle call. This is done before setting the
                 // thickness, because adding the thickness instruction changes the drawCircle index.
@@ -466,14 +465,15 @@ val sponsorBlockPatch = patch(
         // the chapters itself before the app gets the tap.
         ChapterTitleUpdateFingerprint.let {
             it.method.apply {
-                val markerListRegister = getInstruction<TwoRegisterInstruction>(
-                    it.instructionMatches.first().index
-                ).registerB
+                val markerListRegister = it.instructionMatches.first()
+                    .getInstruction<TwoRegisterInstruction>().registerB
                 val moveResultIndex = it.instructionMatches[2].index
                 val commandRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
-                val freeRegister = findFreeRegister(moveResultIndex + 1, markerListRegister, commandRegister)
+                val freeRegister = findFreeRegister(
+                    moveResultIndex + 1, markerListRegister, commandRegister
+                )
 
-                val commandType = it.instructionMatches[4].fieldReference!!.type
+                val commandType = it.instructionMatches[4].fieldReference.type
                 val emptyCommandField = classDefBy(commandType).staticFields.first { field ->
                     field.type == commandType
                 }
@@ -492,6 +492,14 @@ val sponsorBlockPatch = patch(
                     """
                 )
             }
+        }
+
+        // Keep the thumbnails of the original chapters, to show them in the chapter list of combined chapters.
+        ChapterListConstructorFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.first().index + 1,
+                "invoke-static { p0, p2 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setChapterThumbnails(Ljava/lang/Object;Ljava/util/List;)V"
+            )
         }
 
         ChapterTitleControllerFingerprint.let {
