@@ -459,6 +459,31 @@ public class EnableAudioVideoSwitchPatchTest {
     }
 
     @Test
+    public void activeSourceSurvivesAQueueEditOnlyForTheSameUnambiguousObject() {
+        VideoInformation.setVideoId(AUDIO_ID);
+        AtomicInteger index = new AtomicInteger(1);
+        AtomicBoolean alias = new AtomicBoolean(false);
+        Object previous = new Object();
+        TestQueue queue = new TestQueue(Runnable::run) {
+            @Override public int patch_atvCurrentIndex() { return index.get(); }
+            @Override public Object[] patch_atvItems() {
+                if (index.get() == 1) return new Object[]{previous, item};
+                return alias.get() ? new Object[]{item, item} : new Object[]{item};
+            }
+        };
+        EnableAudioVideoSwitchPatch.capture(queue);
+        EnableAudioVideoSwitchPatch.setCurrentTrack(AUDIO_ID, EnableAudioVideoSwitchPatch.AUDIO_TYPE, 1);
+        index.set(0);
+        EnableAudioVideoSwitchPatch.notifyQueueChanged();
+        var at = EnableAudioVideoSwitchPatch.QueueOccurrence.capture(queue);
+        assertEquals(EnableAudioVideoSwitchPatch.PlaybackSource.ONLINE,
+                EnableAudioVideoSwitchPatch.playbackSource(at, AUDIO_ID));
+        alias.set(true);
+        assertEquals(EnableAudioVideoSwitchPatch.PlaybackSource.UNKNOWN,
+                EnableAudioVideoSwitchPatch.playbackSource(at, AUDIO_ID));
+    }
+
+    @Test
     public void waitsForSelectedCounterpartToBecomeReadyAndCancelsOutsideItsContext() {
         var wait = AudioVideoSwitchPlayback.LoadDecision.WAIT;
         var ready = AudioVideoSwitchPlayback.LoadDecision.READY;

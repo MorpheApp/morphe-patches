@@ -305,8 +305,19 @@ public final class EnableAudioVideoSwitchPatch {
         ActivePlayback active = activePlayback;
         return active != null && active.id().equals(id) && id.equals(VideoInformation.getVideoId())
                 && at.queue() == active.queue().get() && at.lane() == active.lane().get()
-                && at.item() == active.item().get() && at.index() == active.index() && at.matches(capturedQueue())
+                && at.item() == active.item().get() && at.matches(capturedQueue())
+                && (at.index() == active.index() || uniqueQueueObject(at))
                 ? active.source() : PlaybackSource.UNKNOWN;
+    }
+
+    // Removing the preceding source moves the playing item one slot without reloading its media.
+    private static boolean uniqueQueueObject(QueueOccurrence at) {
+        Object[] items = at.queue().patch_atvItems();
+        if (items == null || at.index() < 0 || at.index() >= items.length || items[at.index()] != at.item()) return false;
+        for (int i = 0; i < items.length; i++) {
+            if (i != at.index() && items[i] == at.item()) return false;
+        }
+        return true;
     }
 
     private static boolean stillPlayableSource(QueueOccurrence at, String id, PlaybackSource initial) {
@@ -1123,8 +1134,8 @@ public final class EnableAudioVideoSwitchPatch {
         ActivePlayback active = activePlayback;
         QueueAccess access = capturedQueue();
         if (active != null && (access == null || access != active.queue().get()
-                || access.patch_atvPrimaryLane() != active.lane().get() || access.patch_atvCurrentIndex() != active.index()
-                || itemAt(access, active.index()) != active.item().get())) activePlayback = null;
+                || access.patch_atvPrimaryLane() != active.lane().get()
+                || itemAt(access, access.patch_atvCurrentIndex()) != active.item().get())) activePlayback = null;
         observeNativeHandoff();
         recheckVersionPair();
         signalPlaybackChange();
@@ -1281,13 +1292,14 @@ public final class EnableAudioVideoSwitchPatch {
                 Object source = sourceItem[0];
                 Object[] order = original[0];
                 Condition contextCurrent = () -> operationIds.get() == manual.operation()
+                        && playbackVideoRevision.get() - sourceRevision[0] <= 1
                         && Settings.ENABLE_AUDIO_VIDEO_SWITCH.get() && capturedQueue() == access
                         && access.patch_atvLocal() && !JamMirror.active()
                         && access.patch_atvPrimaryLane() == sourceLane;
                 Condition selected = () -> access.patch_atvCurrentIndex() == index + 1 && itemAt(access, index + 1) == next;
                 AtomicBoolean sawTarget = new AtomicBoolean();
                 Condition validLoad = () -> {
-                    if (!contextCurrent.ok() || playbackVideoRevision.get() - sourceRevision[0] > 1) return false;
+                    if (!contextCurrent.ok()) return false;
                     String playing = VideoInformation.getVideoId();
                     if (!currentId.equals(playing) && !targetId.equals(playing)) return false;
                     if (selected.ok()) {
