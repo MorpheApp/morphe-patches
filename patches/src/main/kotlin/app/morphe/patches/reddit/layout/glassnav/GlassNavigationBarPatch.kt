@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -35,8 +36,10 @@ import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -586,13 +589,43 @@ val glassNavigationBarPatch = patch(
 
         // region Labels.
 
-        SideNavRailContentFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
+        val labelConstructor = SideNavRailContentFingerprint.instructionMatches.last()
+        labelConstructor.getMethodCalled().addInstructions(
             0,
             """
                 invoke-static { p2 }, $EXTENSION_CLASS->showLabel(Z)Z
                 move-result p2
             """
         )
+
+        // The bottom bar buttons still build a label item with show=true when labels are enabled,
+        // so gate each read of its flag by whether this button is selected.
+        val labelClass = labelConstructor.methodReference.definingClass
+        BottomNavButtonFingerprint.matchAll().forEach { match ->
+            match.method.apply {
+                findInstructionIndicesReversedOrThrow(
+                    fieldAccess(
+                        opcode = Opcode.IGET_BOOLEAN,
+                        definingClass = labelClass,
+                        type = "Z"
+                    )
+                ).forEach { index ->
+                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
+                    val doneLabel = "done_$index"
+
+                    addInstructionsWithLabels(
+                        index + 1,
+                        """
+                            if-eqz v$register, :$doneLabel
+                            invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->showSelectedLabel(Z)Z
+                            move-result v$register
+                            :$doneLabel
+                            nop
+                        """
+                    )
+                }
+            }
+        }
 
         // endregion
 

@@ -177,6 +177,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 context,
                 Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS
         ));
+        look.addPreference(new BooleanSettingPreference(
+                context,
+                Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY
+        ));
 
         PreferenceGroup size = addPageCategory(context, page, modernStyle,
                 "morphe_glass_navigation_bar_category_size");
