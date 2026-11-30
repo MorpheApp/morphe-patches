@@ -12,16 +12,27 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.SystemClock;
+import android.text.Layout;
 import android.view.KeyEvent;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
@@ -36,6 +47,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -45,6 +57,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
@@ -85,6 +98,15 @@ public final class EnableAudioVideoSwitchPatch {
      * @param counterparts Other versions the app links to the track.
      */
     private record Track(String videoId, String type, String title, String artist, List<Track> counterparts) {
+    }
+
+    /**
+     * A track searched in the background.
+     *
+     * @param type    Music video type of the track.
+     * @param otherId The other version, or null if none was found.
+     */
+    private record SearchedTrack(String type, @Nullable String otherId) {
     }
 
     static final String INNERTUBE_URL = "https://music.youtube.com/youtubei/v1/";
@@ -138,6 +160,19 @@ public final class EnableAudioVideoSwitchPatch {
     private static final long MAX_WAIT_FOR_QUEUE_CHANGE_MILLISECONDS = 100;
 
     private static final Object queueChanged = new Object();
+
+    /** Tracks are searched once they played this long, so skipped tracks are not searched. */
+    private static final long BACKGROUND_SEARCH_DELAY_MILLISECONDS = 6_000;
+
+    /** Tracks searched in the background. */
+    private static final Map<String, SearchedTrack> searchedTracks = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(SONG_VERSIONS_TO_REMEMBER));
+
+    static {
+        if (isBackgroundSearchEnabled()) {
+            VideoInformation.addVideoIdListener(EnableAudioVideoSwitchPatch::searchInBackground);
+        }
+    }
 
     private EnableAudioVideoSwitchPatch() {
     }
@@ -205,11 +240,14 @@ public final class EnableAudioVideoSwitchPatch {
                     return;
                 }
 
-                Track current = loadTrack(currentId);
+                SearchedTrack searched = searchedTracks.get(currentId);
+                Track current = searched == null ? loadTrack(currentId) : null;
+                String type = searched != null ? searched.type : current == null ? "" : current.type;
                 Logger.printDebug(() -> "audio/video switch: " + currentId + " toVideo: " + toVideo
-                        + " position: " + position + (current == null ? " not in up next"
-                        : " type: " + current.type + " linked versions: " + current.counterparts.size()));
-                if (current != null && !current.type.isEmpty() && isAudio(current.type) != toVideo) {
+                        + " position: " + position + " type: " + type + (searched != null
+                        ? " searched in the background" : current == null ? " not in up next"
+                        : " linked versions: " + current.counterparts.size()));
+                if (!type.isEmpty() && isAudio(type) != toVideo) {
                     // Already the wanted version, such as a music video played as a song.
                     Logger.printDebug(() -> "audio/video switch: changing the mode of " + currentId);
                     Utils.runOnMainThread(() -> setMode(modeRef, toVideo));
@@ -217,7 +255,8 @@ public final class EnableAudioVideoSwitchPatch {
                 }
 
                 String known = switchedVersions.get(currentId);
-                String targetId = known != null ? known : findOtherVersion(current, toVideo);
+                String targetId = known != null ? known
+                        : searched != null ? searched.otherId : findOtherVersion(current, toVideo);
                 if (!VideoInformation.isVideoId(targetId) || targetId.equals(currentId)) {
                     Logger.printDebug(() -> "audio/video switch: no other version of " + currentId);
                     Utils.runOnMainThread(() -> Utils.showToastShort(str(toVideo
@@ -491,6 +530,150 @@ public final class EnableAudioVideoSwitchPatch {
             }
         });
     }
+
+    // region Background search
+
+    private static boolean isBackgroundSearchEnabled() {
+        return Settings.ENABLE_AUDIO_VIDEO_SWITCH.get() && Settings.AUDIO_VIDEO_BACKGROUND_SEARCH.get();
+    }
+
+    /**
+     * Searches the other version of the track, so the switch needs no search and shows if a music video exists.
+     */
+    private static void searchInBackground(String videoId) {
+        Utils.runOnMainThread(FoundVideoDot::update);
+        Utils.runOnMainThreadDelayed(() -> {
+            // A switched track returns to the version it was switched from.
+            if (!videoId.equals(VideoInformation.getVideoId()) || searchedTracks.containsKey(videoId)
+                    || switchedVersions.containsKey(videoId)) {
+                return;
+            }
+            if (Settings.AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY.get()
+                    && Utils.getNetworkType() != Utils.NetworkType.OTHER) {
+                Logger.printDebug(() -> "audio/video switch: not searching " + videoId + " on mobile data");
+                return;
+            }
+
+            Utils.runOnBackgroundThread(() -> {
+                try {
+                    Track track = loadTrack(videoId);
+                    if (track == null || track.type.isEmpty()) {
+                        Logger.printDebug(() -> "audio/video switch: " + videoId + " not in up next");
+                        return;
+                    }
+                    String otherId = findOtherVersion(track, isAudio(track.type));
+                    Logger.printDebug(() -> "audio/video switch: searched " + videoId + " -> " + otherId);
+                    searchedTracks.put(videoId, new SearchedTrack(track.type, otherId));
+                    Utils.runOnMainThread(FoundVideoDot::update);
+                } catch (IOException ex) {
+                    Logger.printInfo(() -> "audio/video switch: background search failed", ex);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "searchInBackground failure", ex);
+                }
+            });
+        }, BACKGROUND_SEARCH_DELAY_MILLISECONDS);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onSwitchViewInflated(View switchView) {
+        if (!isBackgroundSearchEnabled()) return;
+        try {
+            FoundVideoDot.add(switchView);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSwitchViewInflated failure", ex);
+        }
+    }
+
+    /**
+     * Dot on the video side of the switch, if a music video of the song was found.
+     */
+    private static final class FoundVideoDot extends Drawable {
+        private static final int DOT_COLOR = 0xFF43A047;
+        private static final float DOT_RADIUS_DIP = 2.5f;
+
+        private static final int VIDEO_ICON_ID = ResourceUtils.getIdIdentifier("video_icon");
+        private static final int VIDEO_TEXT_ID = ResourceUtils.getIdIdentifier("video_text");
+
+        /** Main thread only. */
+        private static final Set<View> views = Collections.newSetFromMap(new WeakHashMap<>());
+
+        /** Main thread only. */
+        private static boolean visible;
+
+        private final View view;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        private FoundVideoDot(View view) {
+            this.view = view;
+            paint.setColor(DOT_COLOR);
+        }
+
+        static void add(View switchView) {
+            // The icon or the label is shown, depending on the app version and a server flag.
+            for (int id : new int[]{VIDEO_ICON_ID, VIDEO_TEXT_ID}) {
+                View view = switchView.findViewById(id);
+                if (view == null) continue;
+                view.getOverlay().add(new FoundVideoDot(view));
+                views.add(view);
+            }
+        }
+
+        static void update() {
+            SearchedTrack searched = searchedTracks.get(VideoInformation.getVideoId());
+            boolean show = searched != null && isAudio(searched.type) && searched.otherId != null;
+            if (visible == show) return;
+            visible = show;
+            for (View view : views) {
+                view.invalidate();
+            }
+        }
+
+        /**
+         * The icon or the text, in the coordinates of the view.
+         */
+        private RectF contentBounds() {
+            RectF bounds = new RectF(0, 0, view.getWidth(), view.getHeight());
+            if (view instanceof ImageView image && image.getDrawable() != null) {
+                bounds.set(image.getDrawable().getBounds());
+                image.getImageMatrix().mapRect(bounds);
+                bounds.offset(image.getPaddingLeft(), image.getPaddingTop());
+            } else if (view instanceof TextView text && text.getLayout() != null) {
+                Layout layout = text.getLayout();
+                bounds.set(layout.getLineLeft(0), layout.getLineTop(0),
+                        layout.getLineRight(0), layout.getLineBottom(0));
+                bounds.offset(text.getTotalPaddingLeft(), text.getTotalPaddingTop());
+            }
+            return bounds;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            if (!visible) return;
+            RectF bounds = contentBounds();
+            float radius = DOT_RADIUS_DIP * view.getResources().getDisplayMetrics().density;
+            float x = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? bounds.left : bounds.right;
+            canvas.drawCircle(x, bounds.top, radius, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
+
+    // endregion
 
     // region Finding the other version
 

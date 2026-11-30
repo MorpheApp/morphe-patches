@@ -53,6 +53,8 @@ val enableAudioVideoSwitchPatch = patch(
         PreferenceScreen.PLAYER.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_music_enable_audio_video_switch", summary = true),
+                SwitchPreference("morphe_music_background_audio_video_search", summary = true),
+                SwitchPreference("morphe_music_background_audio_video_wifi_only", summary = true),
                 SwitchPreference("morphe_music_auto_song_version", summary = true)
             )
         )
@@ -89,6 +91,12 @@ val enableAudioVideoSwitchPatch = patch(
                 :stock
                 nop
             """
+        )
+
+        // Shows if the background search found a music video. The child views exist already.
+        AudioVideoSwitchViewOnFinishInflateFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $EXTENSION_CLASS->onSwitchViewInflated(Landroid/view/View;)V"
         )
 
         installAudioVideoSwitchQueue(resolveAudioVideoQueue())

@@ -29,3 +29,10 @@ internal object AccountPreferencesConstructorFingerprint : Fingerprint(
     name = "<init>",
     returnType = "V",
 )
+
+internal object AudioVideoSwitchViewOnFinishInflateFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/music/player/audiovideoswitcher/ui/AudioVideoSwitcherToggleView;",
+    name = "onFinishInflate",
+    returnType = "V",
+    parameters = listOf()
+)
