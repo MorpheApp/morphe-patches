@@ -24,11 +24,11 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.SharedSettings;
 
 /**
  * Shows a dot next to settings and list entries that are new to the user,
- * for the number of days set with {@link SharedYouTubeSettings#SETTINGS_NEW_INDICATOR_DAYS}
+ * for the number of days set with {@link SharedSettings#SETTINGS_NEW_INDICATOR_DAYS}
  * or until the user opens or changes the setting.
  * <p>
  * A setting is new from the first time its key is in the settings menu.
@@ -79,7 +79,7 @@ public final class NewSettingsIndicator {
 
             Map<String, Long> firstSeenTimes = updateFirstSeenTimes(currentIds);
 
-            final int days = SeekBarPreference.clampToRange(SharedYouTubeSettings.SETTINGS_NEW_INDICATOR_DAYS);
+            final int days = SeekBarPreference.clampToRange(SharedSettings.SETTINGS_NEW_INDICATOR_DAYS);
             if (days == 0 || firstSeenTimes.isEmpty()) {
                 return;
             }
@@ -156,7 +156,7 @@ public final class NewSettingsIndicator {
         }
 
         SeekBarPreference.SeekBarConfig config =
-                SeekBarPreference.configFor(SharedYouTubeSettings.SETTINGS_NEW_INDICATOR_DAYS);
+                SeekBarPreference.configFor(SharedSettings.SETTINGS_NEW_INDICATOR_DAYS);
         final long expiredBefore = now - TimeUnit.DAYS.toMillis(Objects.requireNonNull(config).max());
         for (Map.Entry<String, ?> entry : preferences.getAll().entrySet()) {
             String key = entry.getKey();

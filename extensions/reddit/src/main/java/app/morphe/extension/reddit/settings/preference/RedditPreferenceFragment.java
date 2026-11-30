@@ -36,6 +36,8 @@ import app.morphe.extension.reddit.settings.preference.categories.SidebarPrefere
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
+import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
@@ -73,6 +75,8 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         if (RedditSettingsStyle.isModernStyle()) {
             addSubPageToolbars(preferenceScreen);
         }
+
+        NewSettingsIndicator.markNewPreferences(preferenceScreen);
     }
 
     public void setSearchViewController(RedditSearchViewController controller) {
@@ -135,7 +139,7 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
             }
 
             Toolbar toolbar = RedditSettingsStyle.createToolbar(
-                    subPage.getContext(), subPage.getTitle(), dialog::dismiss);
+                    subPage.getContext(), NewIndicatorSpan.removeFrom(subPage.getTitle()), dialog::dismiss);
             RedditSettingsStyle.applyToolbarElevation(toolbar);
             rootView.addView(toolbar, 0);
 
