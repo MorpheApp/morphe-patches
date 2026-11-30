@@ -92,7 +92,7 @@ Second \"item\" text"</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s명의 사용자</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">후원자</string>
+  <string name="morphe_settings_about_supporters">후원해 주신 분들</string>
   <string name="morphe_settings_about_supporters_summary">Open Collective 후원자</string>
   <string name="morphe_settings_about_supporters_become">후원자가 되어보세요</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
@@ -245,6 +245,11 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">충돌 로그가 사용자 문서에 저장됨: %s</string>
   <string name="morphe_crash_log_saved">충돌 로그가 저장됨: %s</string>
+  <!-- Default video quality of YouTube, YouTube Music and Reddit -->
+  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
+  <string name="morphe_video_quality_default_entry_1">자동</string>
+  <string name="morphe_video_quality_default_wifi_title">Wi-Fi 이용 시 기본 동영상 화질</string>
+  <string name="morphe_video_quality_default_mobile_title">모바일 네트워크 이용 시 기본 동영상 화질</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
   <string name="morphe_about_screen_title">정보</string>

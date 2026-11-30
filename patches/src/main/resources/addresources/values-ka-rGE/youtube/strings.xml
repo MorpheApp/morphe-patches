@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">Shorts-ის პლეერი</string>
   <string name="morphe_shorts_player_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს Shorts-ის პლეერში</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">გამოთიშეთ ორჯერ დაჭერით მოწონება</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">ჰორიზონტალური სვაიპის გათიშვა</string>
   <string name="morphe_hide_shorts_ai_button_title">AI ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"ავტომატურად გახმოვანებული\" სტიკერის დამალვა</string>
   <string name="morphe_hide_shorts_effect_button_title">ეფექტის ღილაკის დამალვა</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts-ის ავტომატური დაკვრა გამორთო</string>
   <string name="morphe_skip_live_shorts_title">ცოცხალი Shorts-ების გამოტოვება</string>
   <string name="morphe_skip_live_shorts_summary">გამოტოვებს პირდაპირ ეთერებს, რომლებიც ჩნდება Shorts-ის ფიდში</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">აჩვენეთ ეკრანის გასუფთავების ღილაკი</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts-ის პლეერის მენიუს ღილაკის ქვემოთ აჩვენებს ღილაკს, რომელიც მალავს ყველაფერს Short-ის ზემოთ, ისევე როგორც „ეკრანის გასუფთავება“ მენიუში</string>
+  <string name="morphe_shorts_clear_screen_button_label">გასუფთავება</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">მოქმედების ღილაკების წარწერების დამალვა</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts-ის მოქმედების ღილაკების წარწერები დამალულია, ჩანს მოწონებებისა და კომენტარების რაოდენობა</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts-ის მოქმედების ღილაკების წარწერები ჩანს</string>
+  <string name="morphe_shorts_download_action_button_title">ჩამოტვირთვის ღილაკის ჩვენება</string>
+  <string name="morphe_shorts_download_action_button_summary">აჩვენებს ჩამოტვირთვის ღილაკს Shorts-ის პლეერის მენიუს ღილაკის ქვემოთ</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">დაკვრა ფიდებში</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ყოველთვის ჩართული</string>
@@ -2057,6 +2067,16 @@ AV1-ით ვიდეოს დაკვრა შესაძლოა იყ
   <string name="morphe_ghost_play_auto_shorts_summary">ავტომატურად უყურებს Shorts-ებს Ghost რეჟიმში, რათა მათ არ მოახდინონ გავლენა თქვენს მთავარ ფიდზე</string>
   <string name="morphe_ghost_play_auto_search_title">ស្ტელკერ-ვიდეოები ძებნიდან</string>
   <string name="morphe_ghost_play_auto_search_summary">ავტომატურად უყურებს ძებნის შედეგებიდან გახსნილ ვიდეოებს Ghost რეჟიმში</string>
+  <string name="morphe_ghost_play_external_links_title">სხვა აპლიკაციებიდან გახსნილი ვიდეოები</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">გახსენით ჩვეულებრივად</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">ყოველჯერზე მკითხავეთ</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">ყოველთვის გახსენით Ghost რეჟიმში</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">გახსენით Ghost რეჟიმში</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">არ ახდენს გავლენას ნახვის ისტორიაზე ან რეკომენდაციებზე</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">შეინახება თქვენს ნახვის ისტორიაში, როგორც ჩვეულებრივ</string>
+  <string name="morphe_ghost_play_external_links_remember">დაიმახსოვრეთ ჩემი არჩევანი</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">შეინახულა. შეგიძლიათ შეცვალოთ ეს Ghost რეჟიმის პარამეტრებში</string>
+  <string name="morphe_ghost_play_external_links_no_details">ვიდეოს დეტალების ჩატვირთვის ვერ მოხერხდა</string>
   <string name="morphe_ghost_play_manage_channels_title">ავტო-სტელკერ არხები</string>
   <string name="morphe_ghost_play_manage_channels_summary">მოძებნეთ, დაამატეთ, შეამოწმეთ და მართეთ არხები, რომლებიც ყოველთვის ირთვებიან Ghost რეჟიმში</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">კონფიგურირებულია %d არხი — დააჭირეთ მოსაძებნად, შესამოწმებლად ან წასაშლელად</string>

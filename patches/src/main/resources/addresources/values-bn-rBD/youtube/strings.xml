@@ -1230,6 +1230,7 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_shorts_player_screen_title">Shorts প্লেয়ার</string>
   <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়ারের কোন উপাদানগুলো প্রদর্শিত হবে তা নির্বাচন করুন</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ডাবল ট্যাপে লাইক করা অক্ষম করুন</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">অনুভূমিক সোয়াইপিং নিষ্ক্রিয় করুন</string>
   <string name="morphe_hide_shorts_ai_button_title">এআই বোতাম লুকান</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'অটো-ডাব\' লেবেল লুকান</string>
   <string name="morphe_hide_shorts_effect_button_title">ইফেক্ট বোতাম লুকান</string>
@@ -1436,6 +1437,15 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts অটোপ্লে বন্ধ করা হয়েছে</string>
   <string name="morphe_skip_live_shorts_title">লাইভ Shorts এড়িয়ে যান</string>
   <string name="morphe_skip_live_shorts_summary">Shorts ফিডে উপস্থিত লাইভ স্ট্রিমগুলো এড়িয়ে যায়</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">স্ক্রিন পরিষ্কার করার বোতাম দেখান</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts প্লেয়ারের মেনু বোতামের নিচে একটি বোতাম দেখায় যা Shorts-এর উপরের সবকিছু লুকিয়ে ফেলে, যা মেনুর Clear screen-এর মতোই কাজ করে</string>
+  <string name="morphe_shorts_clear_screen_button_label">মুছুন</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">অ্যাকশন বোতাম লেবেল লুকান</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts অ্যাকশন বোতামের লেবেলগুলো লুকানো হয়েছে, লাইক এবং কমেন্ট সংখ্যা দেখানো হচ্ছে</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts অ্যাকশন বোতামের লেবেলগুলো দেখানো হচ্ছে</string>
+  <string name="morphe_shorts_download_action_button_title">ডাউনলোড বোতাম দেখান</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts প্লেয়ারের মেনু বাটনের নিচে একটি ডাউনলোড বাটন দেখায়</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">ফিডে প্লেব্যাক</string>
   <string name="morphe_playback_in_feeds_entry_always_on">সবসময় চালু</string>
@@ -2057,6 +2067,16 @@ Incognito মোডে, অ্যাকাউন্ট পরিচয় উপ
   <string name="morphe_ghost_play_auto_shorts_summary">স্বয়ংক্রিয়ভাবে ঘোস্ট মোডে Shorts দেখে যাতে সেগুলো আপনার হোম ফিডের ওপর প্রভাব না ফেলে</string>
   <string name="morphe_ghost_play_auto_search_title">সার্চ থেকে আসা ভিডিওগুলো Auto-ghost করুন</string>
   <string name="morphe_ghost_play_auto_search_summary">সার্চ রেজাল্ট থেকে খোলা ভিডিওগুলো স্বয়ংক্রিয়ভাবে Ghost মোডে দেখবে</string>
+  <string name="morphe_ghost_play_external_links_title">অন্য অ্যাপ থেকে খোলা ভিডিওകൾ</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">সাধারণভাবে খুলুন</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">প্রতিবার জিজ্ঞাসা করুন</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">সবসময় Ghost মোডে খুলুন</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ghost মোডে খুলুন</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">ওয়াচ হিস্ট্রি বা রেকমেন্ডেশনের ওপর প্রভাব ফেলে না</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">সাধারণত আপনার ওয়াচ হিস্ট্রিতে সেভ করা হবে</string>
+  <string name="morphe_ghost_play_external_links_remember">আমার পছন্দ মনে রাখুন</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">সংরক্ষণ করা হয়েছে। আপনি এটি ঘোস্ট মোড সেটিংসে পরিবর্তন করতে পারেন</string>
+  <string name="morphe_ghost_play_external_links_no_details">ভিডিওর বিবরণ লোড করা সম্ভব হয়নি</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost চ্যানেলসমূহ</string>
   <string name="morphe_ghost_play_manage_channels_summary">যেসব চ্যানেল সবসময় Ghost মোডে চলে তা সার্চ করুন, যোগ করুন, পরীক্ষা করুন এবং পরিচালনা করুন</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d টি চ্যানেল কনফিগার করা হয়েছে — সার্চ করতে, পরীক্ষা করতে বা মুছতে ট্যাপ করুন</string>

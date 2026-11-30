@@ -1230,6 +1230,7 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Alge
   <string name="morphe_shorts_player_screen_title">Shorts-speler</string>
   <string name="morphe_shorts_player_screen_summary">Kies welke componenten verschijnen in de Shorts-speler</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dubbeltikken om een like te geven uitschakelen</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Horizontaal swipen uitschakelen</string>
   <string name="morphe_hide_shorts_ai_button_title">AI-knop verbergen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Verberg \'Auto-vertalen\' label</string>
   <string name="morphe_hide_shorts_effect_button_title">Verberg effectknop</string>
@@ -1436,6 +1437,15 @@ Auto-indeling
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatisch afspelen van Shorts uitgeschakeld</string>
   <string name="morphe_skip_live_shorts_title">Live-Shorts overslaan</string>
   <string name="morphe_skip_live_shorts_summary">Slaat live streams over die in de Shorts-feed verschijnen</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Toon knop Scherm wissen</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Toont een knop onder de menuknop van de Shorts-speler die alles over de Short verbergt, hetzelfde als Scherm wissen in het menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Wissen</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Actieknoppenlabels verbergen</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Labels van de Shorts-actieknoppen zijn verborgen, aantallen likes en reacties worden getoond</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Labels van de Shorts-actieknoppen worden getoond</string>
+  <string name="morphe_shorts_download_action_button_title">Downloadknop tonen</string>
+  <string name="morphe_shorts_download_action_button_summary">Toont een downloadknop onder de menuknop van de Shorts-speler</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Weergave in feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Altijd aan</string>
@@ -2057,6 +2067,16 @@ Automatische registratie is optioneel. Deze stopt in incognito-modus of bij een 
   <string name="morphe_ghost_play_auto_shorts_summary">Bekijkt Shorts automatisch in Ghost-modus, zodat ze je homefeed niet beïnvloeden</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video\'s uit Zoeken</string>
   <string name="morphe_ghost_play_auto_search_summary">Bekijkt automatisch video\'s die geopend zijn vanuit zoekresultaten in Ghost-modus</string>
+  <string name="morphe_ghost_play_external_links_title">Video\'s geopend vanuit andere apps</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Normaal openen</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Elke keer vragen</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Altijd openen in Ghost-modus</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Openen in Ghost-modus</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Heeft geen invloed op kijkgeschiedenis of aanbevelingen</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Zoals gewoonlijk opgeslagen in je kijkgeschiedenis</string>
+  <string name="morphe_ghost_play_external_links_remember">Onthoud mijn keuze</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Opgeslagen. Je kunt dit wijzigen in de Ghost-modus instellingen</string>
+  <string name="morphe_ghost_play_external_links_no_details">Kon de videogegevens niet laden</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanalen</string>
   <string name="morphe_ghost_play_manage_channels_summary">Zoek, voeg toe, inspecteer en beheer kanalen die altijd in Ghost-modus worden afgespeeld</string>
   <string name="morphe_ghost_play_local_history_title">Lokale Ghost-geschiedenis bewaren</string>

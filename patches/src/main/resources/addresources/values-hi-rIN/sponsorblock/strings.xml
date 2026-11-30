@@ -147,6 +147,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_no_segments">वोट करने के लिए कोई खंड नहीं है</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s से %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">स्कोर: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">लॉक है</string>
   <string name="morphe_sb_new_segment_choose_category">श्रेणी चुनें</string>
   <string name="morphe_sb_new_segment_disabled_category">श्रेणी सेटिंग्स में अक्षम है। सबमिट करने के लिए श्रेणी सक्षम करें</string>
   <string name="morphe_sb_new_segment_title">नया SponsorBlock खंड</string>

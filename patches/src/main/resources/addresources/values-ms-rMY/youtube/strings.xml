@@ -1230,6 +1230,7 @@ Untuk mengakses Tetapan, aktifkan butang Tetapan melalui Umum → Bar Alat → T
   <string name="morphe_shorts_player_screen_title">Pemain Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Pilih komponen yang muncul dalam pemain Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Matkan ketik dua kali untuk suka</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Nyahaktifkan leretan mendatar</string>
   <string name="morphe_hide_shorts_ai_button_title">Sorokkan butang AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sorokkan label \'Alih suara automatik\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Sorokkan butang Kesan</string>
@@ -1436,6 +1437,15 @@ Tata letak automotif
   <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts dimatikan</string>
   <string name="morphe_skip_live_shorts_title">Langkau Shorts langsung</string>
   <string name="morphe_skip_live_shorts_summary">Melangkau penstriman langsung yang muncul dalam suapan Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Tunjukkan butang kosongkan skrin</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Menunjukkan butang di bawah butang menu pemain Shorts yang menyembunyikan semua perkara di atas Short, sama seperti Kosongkan skrin dalam menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Kosongkan</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Sorokkan label butang tindakan</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Label butang tindakan Shorts disorokkan, jumlah suka dan komen dipaparkan</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Label butang tindakan Shorts dipaparkan</string>
+  <string name="morphe_shorts_download_action_button_title">Tunjukkan butang muat turun</string>
+  <string name="morphe_shorts_download_action_button_summary">Memaparkan butang muat turun di bawah butang menu pemain Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Main balik dalam suapan</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sentiasa aktif</string>
@@ -2057,6 +2067,16 @@ Rakaman automatik adalah pilihan. Ia terhenti dalam mod inkognito atau apabila a
   <string name="morphe_ghost_play_auto_shorts_summary">Menonton Shorts secara automatik dalam mod Ghost supaya ia tidak mempengaruhi suapan utama anda</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video daripada Carian</string>
   <string name="morphe_ghost_play_auto_search_summary">Menonton video yang dibuka daripada hasil carian secara automatik dalam mod Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Video yang dibuka daripada aplikasi lain</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Buka secara biasa</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Tanya setiap kali</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Sentiasa buka dalam mod Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Buka dalam mod Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Tidak menjejaskan sejarah tontonan atau syor</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Disimpan ke sejarah tontonan anda seperti biasa</string>
+  <string name="morphe_ghost_play_external_links_remember">Ingat pilihan saya</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Telah disimpan. Anda boleh mengubah ini dalam tetapan mod Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Gagal memuatkan butiran video</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost saluran</string>
   <string name="morphe_ghost_play_manage_channels_summary">Cari, tambah, periksa, dan urus saluran yang sentiasa dimainkan dalam mod Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d saluran dikonfigurasikan — ketik untuk cari, periksa, atau buang</string>

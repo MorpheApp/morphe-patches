@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">เครื่องเล่น Shorts</string>
   <string name="morphe_shorts_player_screen_summary">เลือกส่วนประกอบที่จะแสดงในเครื่องเล่น Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ปิดใช้งานการแตะสองครั้งเพื่อกดชอบ</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">ปิดใช้งานการปัดแนวนอน</string>
   <string name="morphe_hide_shorts_ai_button_title">ซ่อนปุ่ม AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ซ่อนป้าย \'มีเสียงพากย์อัตโนมัติ\'</string>
   <string name="morphe_hide_shorts_effect_button_title">ซ่อนปุ่มเอฟเฟกต์</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">ปิดเล่น Shorts อัตโนมัติแล้ว</string>
   <string name="morphe_skip_live_shorts_title">ข้าม Shorts แบบไลฟ์</string>
   <string name="morphe_skip_live_shorts_summary">ข้ามสตรีมแบบไลฟ์ที่ปรากฏในฟีด Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">แสดงปุ่มล้างหน้าจอ</string>
+  <string name="morphe_shorts_clear_screen_button_summary">แสดงปุ่มใต้ปุ่มเมนูของเครื่องเล่น Shorts เพื่อซ่อนทุกอย่างที่ทับอยู่บน Shorts ซึ่งเหมือนกับคำสั่งล้างหน้าจอในเมนู</string>
+  <string name="morphe_shorts_clear_screen_button_label">โปร่งใส</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">ซ่อนป้ายกำกับปุ่มดำเนินการ</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">ซ่อนป้ายกำกับของปุ่มดำเนินการใน Shorts โดยจะแสดงจำนวนการกดถูกใจและจำนวนความคิดเห็นแทน</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">แสดงป้ายกำกับของปุ่มดำเนินการใน Shorts</string>
+  <string name="morphe_shorts_download_action_button_title">แสดงปุ่มดาวน์โหลด</string>
+  <string name="morphe_shorts_download_action_button_summary">แสดงปุ่มดาวน์โหลดใต้ปุ่มเมนูของเครื่องเล่น Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">การเล่นในฟีด</string>
   <string name="morphe_playback_in_feeds_entry_always_on">เปิดตลอดเวลา</string>
@@ -2057,6 +2067,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">ดู Shorts ในโหมด Ghost โดยอัตโนมัติ เพื่อไม่ให้ส่งผลกระทบต่อฟีดหน้าแรกของคุณ</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost วิดีโอจากการค้นหาอัตโนมัติ</string>
   <string name="morphe_ghost_play_auto_search_summary">เล่นวิดีโอที่เปิดจากผลการค้นหาในโหมด Ghost โดยอัตโนมัติ</string>
+  <string name="morphe_ghost_play_external_links_title">วิดีโอที่เปิดจากแอปอื่น</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">เปิดแบบปกติ</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">ถามทุกครั้ง</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">เปิดในโหมด Ghost เสมอ</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">เปิดในโหมด Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">ไม่มีผลต่อประวัติการดูหรือการแนะนำ</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">บันทึกลงในประวัติการดูของคุณตามปกติ</string>
+  <string name="morphe_ghost_play_external_links_remember">จดจำตัวเลือกของฉัน</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">บันทึกแล้ว คุณสามารถเปลี่ยนสิ่งนี้ได้ในการตั้งค่าโหมด Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">ไม่สามารถโหลดรายละเอียดวิดีโอได้</string>
   <string name="morphe_ghost_play_manage_channels_title">ช่อง Ghost อัตโนมัติ</string>
   <string name="morphe_ghost_play_manage_channels_summary">ค้นหา เพิ่ม ตรวจสอบ และจัดการช่องที่จะเล่นในโหมด Ghost เสมอ</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">กำหนดค่าไว้ %d ช่อง — แตะเพื่อค้นหา ตรวจสอบ หรือลบ</string>

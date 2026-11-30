@@ -1234,6 +1234,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_shorts_player_screen_title">مشغل Shorts</string>
   <string name="morphe_shorts_player_screen_summary">اختر المكونات التي تظهر في مشغل Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">تعطيل النقر المزدوج للإعجاب في Shorts</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">تعطيل السحب الأفقي</string>
   <string name="morphe_hide_shorts_ai_button_title">إخفاء زر الذكاء الاصطناعي</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">إخفاء علامة \'مُدبلج تلقائيًا\'</string>
   <string name="morphe_hide_shorts_effect_button_title">إخفاء زر التأثير</string>
@@ -1440,6 +1441,15 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_shorts_autoplay_flyout_toast_off">تم إيقاف التشغيل التلقائي لفيديوهات Shorts</string>
   <string name="morphe_skip_live_shorts_title">تخطي بث Shorts المباشر</string>
   <string name="morphe_skip_live_shorts_summary">يتخطى البثوث المباشرة التي تظهر في خلاصة Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">عرض زر مسح الشاشة</string>
+  <string name="morphe_shorts_clear_screen_button_summary">يعرض زرًا أسفل زر القائمة في مشغل Shorts يقوم بإخفاء كل شيء فوق Short، تمامًا مثل خيار \"الشاشة النظيفة\" في القائمة</string>
+  <string name="morphe_shorts_clear_screen_button_label">مسح</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">إخفاء تسميات زر الإجراء</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">تسميات أزرار إجراءات Shorts مخفية، ويتم عرض أعداد الإعجابات والتعليقات</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">يتم عرض تسميات أزرار إجراءات Shorts</string>
+  <string name="morphe_shorts_download_action_button_title">عرض زر التنزيل</string>
+  <string name="morphe_shorts_download_action_button_summary">يظهر زر تنزيل أسفل زر القائمة في مشغل Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">التشغيل في الخلاصات</string>
   <string name="morphe_playback_in_feeds_entry_always_on">مفعّل دائمًا</string>
@@ -2046,7 +2056,7 @@ AVC (H.264)
   <string name="morphe_ghost_play_enabled_title">تمكين وضع الشبح</string>
   <string name="morphe_ghost_play_enabled_summary">يسمح بمشاهدة فيديوهات معينة، Shorts، عمليات بحث، قنوات، أو جلسات كاملة دون التأثير على سجلّ المشاهدة أو الاقتراحات</string>
   <string name="morphe_ghost_play_mode_active_title">وضع الشبح نشط</string>
-  <string name="morphe_ghost_play_mode_active_summary">عند التفعيل، يتم تشغيل كل فيديو تفتحه بشكل طبيعي من الخلاصات، أو الفيديوهات ذات الصلة، أو البحث في وضع الشبح دون استخدام قائمة النقاط الثلاث، ولا يتم حفظ عمليات البحث في سجل البحث</string>
+  <string name="morphe_ghost_play_mode_active_summary">عند التمكين، يتم تشغيل كل فيديو تفتحه بشكل طبيعي من الخلاصات، أو الفيديوهات ذات الصلة، أو البحث في وضع الشبح دون استخدام قائمة النقاط الثلاث، ولا يتم حفظ عمليات البحث في سجل البحث</string>
   <string name="morphe_ghost_play_persist_mode_title">تذكّر وضع الشبح عبر عمليات إعادة التشغيل</string>
   <string name="morphe_ghost_play_persist_mode_summary">يُبقي وضع الشبح يعمل حتى بعد إغلاق YouTube وإعادة فتحه</string>
   <string name="morphe_ghost_play_toolbar_button_title">عرض مفتاح تبديل وضع الشبح في الشريط العلوي</string>
@@ -2061,6 +2071,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">مشاهدة Shorts تلقائيًا في وضع الشبح حتى لا تؤثر على خلاصة الصفحة الرئيسية</string>
   <string name="morphe_ghost_play_auto_search_title">وضع الشبح التلقائي لفيديوهات من البحث</string>
   <string name="morphe_ghost_play_auto_search_summary">مشاهدة الفيديوهات التي تم فتحها من نتائج البحث تلقائيًا في وضع الشبح</string>
+  <string name="morphe_ghost_play_external_links_title">الفيديوهات المفتوحة من تطبيقات أخرى</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">فتح بشكل طبيعي</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">السؤال في كل مرة</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">الفتح دائمًا في وضع الشبح</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">الفتح في وضع الشبح</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">لا يؤثر على سجلّ المشاهدة أو الاقتراحات</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">تُحفظ في سجلّ المشاهدة الخاص بك كالمعتاد</string>
+  <string name="morphe_ghost_play_external_links_remember">تذكر خياري</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">تم الحفظ. يمكنك تغيير ذلك في إعدادات وضع الشبح</string>
+  <string name="morphe_ghost_play_external_links_no_details">تعذر تحميل تفاصيل الفيديو</string>
   <string name="morphe_ghost_play_manage_channels_title">وضع الشبح التلقائي للقنوات</string>
   <string name="morphe_ghost_play_manage_channels_summary">البحث عن القنوات التي تعمل دائمًا في وضع الشبح وإضافتها وفحصها وإدارتها</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">تم تكوين %d قناة — انقر للبحث، الفحص، أو الإزالة</string>

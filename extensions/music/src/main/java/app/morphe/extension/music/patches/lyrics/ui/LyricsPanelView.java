@@ -3792,6 +3792,9 @@ public final class LyricsPanelView extends FrameLayout
                 translatedLines, romanizedLines);
         MiniplayerLyrics.onSettingsChanged();
         LockScreenLyrics.onSettingsChanged();
+        if (PlayerLiveLyricsView.isLiveLyricsEnabled()) {
+            PlayerLiveLyricsView.onSettingsChanged(false);
+        }
     }
 
     private void clearActiveLineState() {

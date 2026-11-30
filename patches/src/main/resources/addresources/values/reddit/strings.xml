@@ -35,7 +35,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_disable_bottom_bar_auto_hide_title">Keep bar visible while scrolling</string>
     <string name="morphe_disable_bottom_bar_auto_hide_summary">Keeps the bottom navigation bar visible while scrolling</string>
     <string name="morphe_high_contrast_navigation_buttons_title">High-contrast buttons</string>
-    <string name="morphe_high_contrast_navigation_buttons_summary">Shows the unselected buttons of the navigation bar in black in light mode and white in dark mode, instead of grey</string>
+    <string name="morphe_high_contrast_navigation_buttons_summary">Shows the unselected buttons of the navigation bar and the top tabs in black in light mode and white in dark mode, instead of grey</string>
     <string name="morphe_glass_navigation_bar_title">Custom bar style</string>
     <string name="morphe_glass_navigation_bar_summary">Shows the navigation bar as a floating capsule over the feed. On tablets, the side rail has the same look</string>
     <string name="morphe_glass_navigation_bar_preset_title">Preset</string>
@@ -78,6 +78,9 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_glass_navigation_bar_show_labels_title">Show labels</string>
     <string name="morphe_glass_navigation_bar_show_labels_summary_on">Buttons show their labels</string>
     <string name="morphe_glass_navigation_bar_show_labels_summary_off">Buttons show icons only</string>
+    <string name="morphe_glass_navigation_bar_labels_selected_only_title">Selected button only</string>
+    <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Only the selected button shows its label</string>
+    <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">All buttons show their labels</string>
     <string name="morphe_glass_navigation_bar_search_button_title">Search button</string>
     <string name="morphe_glass_navigation_bar_search_button_summary_on">Search is a round button next to the navigation bar on phones</string>
     <string name="morphe_glass_navigation_bar_search_button_summary_off">Search is at the top of Home</string>
@@ -283,6 +286,14 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
 
     <string name="morphe_miscellaneous_screen_summary">About, language, links, sharing and debugging</string>
     <string name="morphe_about_summary">Patch version and official links</string>
+    <string name="morphe_share_link_domain_title">Share link domain</string>
+    <string name="morphe_share_link_domain_summary">Domain used for shared links. Embed-friendly domains show a preview in chat apps such as Discord, and short share links are replaced by the full link</string>
+    <string name="morphe_share_link_domain_entry_reddit" translatable="false">reddit.com</string>
+    <string name="morphe_share_link_domain_entry_vxreddit" translatable="false">vxreddit.com</string>
+    <string name="morphe_share_link_domain_entry_redditez" translatable="false">redditez.com</string>
+    <string name="morphe_share_link_domain_entry_custom">Custom</string>
+    <string name="morphe_share_link_custom_domain_title">Custom share link domain</string>
+    <string name="morphe_share_link_custom_domain_summary">A domain such as example.com</string>
     <string name="morphe_share_post_content_title">Share post content</string>
     <string name="morphe_share_post_content_summary">App shortcuts and \"Share via…\" in the share sheet send the image, video or text of a post instead of its link. Copy link still copies the link</string>
     <string name="morphe_share_post_content_preparing">Preparing to share…</string>

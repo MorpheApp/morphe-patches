@@ -1231,6 +1231,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">لێدەری Shorts</string>
   <string name="morphe_shorts_player_screen_summary">دیاری بکە کام پێکهاتەکان لە پلەیەری Shorts دەردەکەون</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ناچالاککردنی دووجار کلیککردن بۆ لایک</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">ناچالاککردنی ڕاکێشانی ئاسۆیی</string>
   <string name="morphe_hide_shorts_ai_button_title">شاردنەوەی دوگمەی AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">شاردنەوەی لەیبڵی \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_effect_button_title">شاردنەوەی دوگمەی Effect</string>
@@ -1437,6 +1438,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">لێدانی خۆکاری Shorts ناچالاککرا</string>
   <string name="morphe_skip_live_shorts_title">بە تێپەڕاندنی Shorts-ی ڕاستەوخۆ</string>
   <string name="morphe_skip_live_shorts_summary">بە تێپەڕاندنی پەخشانە ڕاستەوخۆکان کە لە فییدی Shorts دەردەکەون</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">دوگمەی پاککردنەوەی شاشە نیشان بدە</string>
+  <string name="morphe_shorts_clear_screen_button_summary">دوگمەیەک لە خوار دوگمەی مێنیو لە پلییەرى Shorts نیشان دەدات کە هەموو شتێک لەسەر Shortەکە دەشارێتەوە، ڕێک وەک پاککردنەوەی شاشە لە مێنیودا</string>
+  <string name="morphe_shorts_clear_screen_button_label">پاککردنەوە</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">ناونیشانەکانی دوگمەی کردارەکان بشارەوە</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">ناونیشانەکانی دوگمەی کرداری Shorts دەشاردرێنەوە، ژمارەی لایک و کۆمێنتەکان پیشان دەدرێن</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">ناونیشانەکانی دوگمەی کرداری Shorts پیشان دەدرێن</string>
+  <string name="morphe_shorts_download_action_button_title">پیشاندانی دوگمەی داگرتن</string>
+  <string name="morphe_shorts_download_action_button_summary">دوگمەیەک بۆ دابەزاندن لە خوار دوگمەی مینیۆی پلەیەری Shorts پیشان دەدات</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">لێدانەوە لە فیدەکاندا</string>
   <string name="morphe_playback_in_feeds_entry_always_on">هەمیشە چالاکە</string>
@@ -2058,6 +2068,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">بە شێوەیەکی ئۆتۆماتیکی Shortsـەکان لە مۆدی Ghost دەبینێت بۆ ئەوەی کاریگەرییان لەسەر فیدی سەرەکییەکەت نەبێت</string>
   <string name="morphe_ghost_play_auto_search_title">ئۆتۆ-گۆستکردنی ڤیدیۆکان لە گەڕانەوە</string>
   <string name="morphe_ghost_play_auto_search_summary">بە شێوەیەکی ئۆتۆماتیکی ئەو ڤیدیۆیانە کە لە ئەنجامەکانی گەڕانەوە دەکرێنەوە لە مۆدی Ghost دەبینێت</string>
+  <string name="morphe_ghost_play_external_links_title">ڤیدیۆکانی کراوە لە ئەپەکانی ترەوە</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">بە شێوەیەکی ئاسایی بکەرەوە</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">هەرجارێک بپرسە</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">هەمیشە لە مۆدی Ghost بکەرەوە</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">لە مۆدی Ghost بکەرەوە</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">کاریگەری لەسەر مێژووی بینین یان پێشنیارەکان نییە</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">وەک ئاسایی پاشکەوت کرا بۆ مێژووی بینینەکەت</string>
+  <string name="morphe_ghost_play_external_links_remember">بژاردەکەم بیربکەوێت</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">پاشکەوت کرا. دەتوانیت ئەمە لە ڕێکخستنەکانی شێوازی Ghost بگۆڕیت</string>
+  <string name="morphe_ghost_play_external_links_no_details">نەتوانرا وردەکارییەکانی ڤیدیۆکە باربکرێت</string>
   <string name="morphe_ghost_play_manage_channels_title">ئۆتۆ-گۆستکردنی کەناڵەکان</string>
   <string name="morphe_ghost_play_manage_channels_summary">گەڕان، زیادکردن، پشکنین و بەڕێوەبردنی ئەو کەناڵانەی کە هەمیشە لە مۆدی Ghost دەلەکەن</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d کەناڵ ڕێکخراون — کلیک بکە بۆ گەڕان، پشکنین یان لادان</string>

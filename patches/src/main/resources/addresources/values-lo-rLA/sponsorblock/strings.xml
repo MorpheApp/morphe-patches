@@ -147,6 +147,10 @@ ID ຜູ້ໃຊ້ຂອງທ່ານປຽບດັ່ງລະຫັດ�
   <string name="morphe_sb_vote_no_segments">ບໍ່ມີຊ່ວງວິດີໂອໃຫ້ລົງຄະແນນ</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s ຫາ %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">ຄະແນນ: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">ຖືກລັອກ</string>
   <string name="morphe_sb_new_segment_choose_category">ເລືອກໝວດໝູ່ຂອງຊ່ວງວິດີໂອ</string>
   <string name="morphe_sb_new_segment_disabled_category">ໝວດໝູ່ຖືກປິດໃຊ້ງານໃນການຕັ້ງຄ່າ. ກະລຸນາເປີດໃຊ້ງານໝວດໝູ່ເພື່ອສົ່ງຂໍ້ມູນ</string>
   <string name="morphe_sb_new_segment_title">ສ່ວນ SponsorBlock ໃໝ່</string>

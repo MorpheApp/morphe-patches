@@ -147,6 +147,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_no_segments">هیچ بەشێک نییە دەنگی پێبدرێت</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s بۆ %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">نمرە: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">قوفڵکراوە</string>
   <string name="morphe_sb_new_segment_choose_category">جۆری بەشەکە هەڵبژێرە</string>
   <string name="morphe_sb_new_segment_disabled_category">کاتەگۆری لە ڕێکخستنەکاندا ناچالاکە. جۆرەکە چالاک بکە بۆ پێشکەشکردن</string>
   <string name="morphe_sb_new_segment_title">بەشی نوێی SponsorBlock</string>

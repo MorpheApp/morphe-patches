@@ -1230,6 +1230,7 @@ Ji bo gihîştina Settings, bişkokeya Settings bi rêya General → Toolbar →
   <string name="morphe_shorts_player_screen_title">Lîstikera Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Hilbijêre kîjan pêkhate di lîstikvana Shorts de xuya bibin</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Hezkirina bi du-tikandinê asteng bike</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Kişandina horizontal asteng bike</string>
   <string name="morphe_hide_shorts_ai_button_title">Bişkoja AI veşêre</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Etîketa \'Auto-dubbed\' veşêre</string>
   <string name="morphe_hide_shorts_effect_button_title">Bişkoja Effect veşêre</string>
@@ -1436,6 +1437,15 @@ Layouta otomotîvê
   <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts hat girtin</string>
   <string name="morphe_skip_live_shorts_title">Shortsên zindî derbas bike</string>
   <string name="morphe_skip_live_shorts_summary">Weşanên zindî yên ku di feeda Shorts de xuya dibin derbas dike</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Bişkoja paqijkirina ekranê nîşan bide</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Li bin bişkoja menyuyê ya playerê Shorts bişkojekê nîşan dide ku hertişt li ser Short vedişêre, wekî Paqijkirina ekranê di menyuyê de</string>
+  <string name="morphe_shorts_clear_screen_button_label">Paqij bike</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Etîketên bişkojên aksiyonê veşêre</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etîketên bişkojên aksiyonê yên Shorts veşartî ne, hejmarên \'like\' û şîroveyan têne nîşandan</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etîketên bişkojên aksiyonê yên Shorts têne nîşandan</string>
+  <string name="morphe_shorts_download_action_button_title">Bişkoja download nîşan bide</string>
+  <string name="morphe_shorts_download_action_button_summary">Bişkojeke download li bin bişkoja menyuyê ya lêyera Shorts nîşan dide</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lêdana di feedan de</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Her dem</string>
@@ -2057,6 +2067,16 @@ Tomarkirina otomatîk bijarte ye. Di incognito de an dema hesab diguhere rawest�
   <string name="morphe_ghost_play_auto_shorts_summary">Bi awayegî otomatîk Shorts dinêre di moda Ghost de da ku bandora wan li ser fîda malê ya we nebe</string>
   <string name="morphe_ghost_play_auto_search_title">Vîdyoyên ji Lêgerînê bi otomatîkî bibe ghost</string>
   <string name="morphe_ghost_play_auto_search_summary">Bi awayegî otomatîk vîdyoyên ku ji encamên lêgerînê hatine vekirin di moda Ghost de dinêre</string>
+  <string name="morphe_ghost_play_external_links_title">Vîdyoyên ji aplikasyonên din vekirî</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Bi awayê asayî veke</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Her car bipirse</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Her tim di moda Ghost de veke</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Di moda Ghost de veke</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Bandorê li dîroka temaşekirinê an pêşniyaran naket</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Wek her car di dîroka temaşekirina te de hat tomar kirin</string>
+  <string name="morphe_ghost_play_external_links_remember">Bîranîna hilbijartina min bike</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Hat tomar kirin. Tu dikarî vê yekê di mîhengên moda Ghost de biguherînî</string>
+  <string name="morphe_ghost_play_external_links_no_details">Hûrguliyên vîdyoyê nehatin barkirin</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalên otomatîk-ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary">Lêgerînin, lêzêde bikin, kontrol bikin û kanalên ku her tim di moda Ghost de çal dibin birêve bikin</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanal hatin sazkirin — bitapîne da ku lêgerînin, kontrol bikin an jî jê bibe</string>

@@ -1230,6 +1230,7 @@ Om toegang tot Instellings te kry, aktiveer die Instellings-knoppie via Algemeen
   <string name="morphe_shorts_player_screen_title">Shorts-speler</string>
   <string name="morphe_shorts_player_screen_summary">Kies watter komponente in die Shorts-speler verskyn</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Deaktiveer dubbeltik om te like</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Deaktiveer horisontale vee-bewegings</string>
   <string name="morphe_hide_shorts_ai_button_title">Versteek AI knoppie</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Verberg \'Outomaties gedub\'-etiket</string>
   <string name="morphe_hide_shorts_effect_button_title">Verberg effek-knoppie</string>
@@ -1436,6 +1437,15 @@ Automotive-uitleg
   <string name="morphe_shorts_autoplay_flyout_toast_off">Outospeel Shorts is af</string>
   <string name="morphe_skip_live_shorts_title">Slaan lewende Shorts oor</string>
   <string name="morphe_skip_live_shorts_summary">Slaan regstreekse strome oor wat in die Shorts-voer voorkom</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Wys maak skerm skoon-knoppie</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Wys \'n knoppie onder die spyskaartknoppie van die Shorts-speler wat alles oor die Short versteek, net soos Maak skerm skoon in die spyskaart</string>
+  <string name="morphe_shorts_clear_screen_button_label">Wis</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Verberg aksieknoppie-etikette</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etikette van die Shorts-aksieknoppies word versteek, hou en kommentaar-tellings word gewys</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etikette van die Shorts-aksieknoppies word gewys</string>
+  <string name="morphe_shorts_download_action_button_title">Wys aflaai-knoppie</string>
+  <string name="morphe_shorts_download_action_button_summary">Wys \'n aflaaiknoppie onder die spyskaartknoppie van die Shorts-speler</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Afspeel in feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Altyd aan</string>
@@ -2057,6 +2067,16 @@ Automaties opname is opsioneel. Dit stop in incognito of wanneer die rekening ve
   <string name="morphe_ghost_play_auto_shorts_summary">Kyk outomaties Shorts in Spook-modus sodat dit nie jou tuisblad-voer beïnvloed nie</string>
   <string name="morphe_ghost_play_auto_search_title">Outo-spook video\'s vanaf Soek</string>
   <string name="morphe_ghost_play_auto_search_summary">Kyk outomaties video\'s wat vanaf soekresultate geopen word in Spook-modus</string>
+  <string name="morphe_ghost_play_external_links_title">Video\'s wat vanaf ander toepassings geopen is</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Maak normaalweg oop</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Vra elke keer</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Maak altyd oop in Spookmodus</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Maak oop in Spookmodus</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Heb geen uitwerking op kykgeskiedenis of aanbevelings nie</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Word soos gewoonlik in jou kykgeskiedenis gestoor</string>
+  <string name="morphe_ghost_play_external_links_remember">Onthou my keuse</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Gestoor. Jy kan dit in die Ghost-modus-instellings verander</string>
+  <string name="morphe_ghost_play_external_links_no_details">Kon nie die videobesonderhede laai nie</string>
   <string name="morphe_ghost_play_manage_channels_title">Outo-spook kanale</string>
   <string name="morphe_ghost_play_manage_channels_summary">Soek, voeg by, inspekteer en bestuur kanale wat altyd in Spook-modus speel</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanale gekonfigureer — tik om te soek, te inspekteer of te verwyder</string>

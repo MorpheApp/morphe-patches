@@ -24,15 +24,6 @@ Second \"item\" text"</string>
     <string name="morphe_splash_screen_style_entry_4">Monochrome</string>
     <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
 
-    <!-- misc.settings.settingsPatch -->
-    <string name="morphe_settings_new_indicator_days_title">Highlight new settings</string>
-    <string name="morphe_settings_new_indicator_days_summary">Number of days a dot is shown next to settings and options added by an update</string>
-    <string name="morphe_settings_new_indicator_days_off">Off</string>
-    <string name="morphe_settings_new_indicator_clear_title">Mark all settings as seen</string>
-    <string name="morphe_settings_new_indicator_clear_summary">Remove the dot from all new settings and options</string>
-    <string name="morphe_settings_new_indicator_clear_dialog_title">Mark all settings as seen?</string>
-    <string name="morphe_settings_new_indicator_clear_dialog_message">The dot is removed from all new settings and options. Settings added by future updates are still highlighted.</string>
-
     <!-- misc.initialization.initializationPatch -->
     <string name="morphe_restart_first_run">Restart to finish setting up</string>
 
@@ -306,14 +297,10 @@ Ask the AI for shorter code, or paste the code in parts."</string>
     <string name="morphe_replace_links_with_shortener_summary">Forces videos to use the shortened \'youtu.be\' URL format</string>
 
     <!-- video.quality.rememberVideoQualityPatch -->
-    <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
-    <string name="morphe_video_quality_default_entry_1">Auto</string>
     <string name="morphe_remember_video_quality_last_selected_title">Remember video quality</string>
     <string name="morphe_remember_video_quality_last_selected_summary">Applies your manual quality selection to all future videos</string>
     <string name="morphe_remember_video_quality_last_selected_toast_title">Quality change notifications</string>
     <string name="morphe_remember_video_quality_last_selected_toast_summary">Shows a notification when a new default quality is saved</string>
-    <string name="morphe_video_quality_default_wifi_title">Default video quality on Wi-Fi network</string>
-    <string name="morphe_video_quality_default_mobile_title">Default video quality on mobile network</string>
     <string name="morphe_remember_video_quality_toast_mobile">Changed default mobile quality to: %s</string>
     <string name="morphe_remember_video_quality_toast_wifi">Changed default Wi-Fi quality to: %s</string>
 

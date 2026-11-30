@@ -1230,6 +1230,7 @@ Pour accéder aux Paramètres, activez le bouton 'Paramètres' via 'Général' �
   <string name="morphe_shorts_player_screen_title">Lecteur Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Choisissez les composants qui apparaissent dans le lecteur Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Désactiver le double appui pour aimer</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Désactiver le balayage horizontal</string>
   <string name="morphe_hide_shorts_ai_button_title">Masquer le bouton \'IA\'</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Masquer le libellé \'Doublée automatiquement\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Masquer le bouton \'Effets\'</string>
@@ -1437,6 +1438,15 @@ Mise en page pour automobile
   <string name="morphe_shorts_autoplay_flyout_toast_off">La lecture automatique des Shorts est désactivée</string>
   <string name="morphe_skip_live_shorts_title">Ignorer les Shorts en direct</string>
   <string name="morphe_skip_live_shorts_summary">Passe les diffusions en direct qui apparaissent dans le flux Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Afficher un bouton \'Effacer l\'écran\'</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Affiche un bouton sous le bouton de menu du lecteur Shorts qui masque tout ce qui se trouve par-dessus le Short, comme l\'option \'Effacer l\'écran\' dans le menu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Effacer</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Masquer les libellés des boutons d\'action</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Les libellés des boutons d\'action des Shorts sont masqués, les nombres de j\'aime et de commentaires sont affichés</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Les libellés des boutons d\'action des Shorts sont affichés</string>
+  <string name="morphe_shorts_download_action_button_title">Afficher un bouton \'Télécharger\'</string>
+  <string name="morphe_shorts_download_action_button_summary">Affiche un bouton de téléchargement sous le bouton du menu du lecteur Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lecture dans les flux</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Toujours activé</string>
@@ -2043,7 +2053,7 @@ L'enregistrement automatique est facultatif. Il s'arrête en navigation privée 
   <string name="morphe_ghost_play_enabled_title">Activer le mode Fantôme</string>
   <string name="morphe_ghost_play_enabled_summary">Permet de regarder des vidéos, des Shorts, des recherches, des chaînes ou des sessions entières sélectionnés sans affecter l\'historique de visionnage ni les recommandations</string>
   <string name="morphe_ghost_play_mode_active_title">Mode Fantôme actif</string>
-  <string name="morphe_ghost_play_mode_active_summary">Lorsque activée, chaque vidéo que vous ouvrez normalement depuis les flux, les vidéos similaires ou la recherche est lue en mode Fantôme sans avoir à utiliser le menu à trois points, et les recherches ne sont pas enregistrées dans l\'historique de recherche</string>
+  <string name="morphe_ghost_play_mode_active_summary">Lorsque ACTIVÉE, chaque vidéo que vous ouvrez normalement depuis les flux, les vidéos similaires ou la recherche est lue en mode Fantôme sans avoir à utiliser le menu à trois points, et les recherches ne sont pas enregistrées dans l\'historique de recherche</string>
   <string name="morphe_ghost_play_persist_mode_title">Mémoriser le mode Fantôme après chaque redémarrage</string>
   <string name="morphe_ghost_play_persist_mode_summary">Maintient le mode Fantôme ACTIVÉ même après avoir fermé et rouvert YouTube</string>
   <string name="morphe_ghost_play_toolbar_button_title">Afficher un bouton \'Mode Fantôme\' dans la barre supérieure</string>
@@ -2058,6 +2068,16 @@ L'enregistrement automatique est facultatif. Il s'arrête en navigation privée 
   <string name="morphe_ghost_play_auto_shorts_summary">Regarde automatiquement les Shorts en mode Fantôme afin qu\'ils n\'affectent pas votre flux d\'accueil</string>
   <string name="morphe_ghost_play_auto_search_title">Mode Fantôme automatique pour les vidéos issues de la recherche</string>
   <string name="morphe_ghost_play_auto_search_summary">Regarde automatiquement en mode Fantôme les vidéos ouvertes depuis les résultats de recherche</string>
+  <string name="morphe_ghost_play_external_links_title">Vidéos ouvertes depuis d\'autres applications</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Ouvrir normalement</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Demander à chaque fois</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Toujours ouvrir en mode Fantôme</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ouvrir en mode Fantôme</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">N\'affecte ni l\'historique de visionnage ni les recommandations</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Enregistré dans votre historique de visionnage comme d\'habitude</string>
+  <string name="morphe_ghost_play_external_links_remember">Mémoriser mon choix</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Enregistré. Vous pouvez changer ce paramètre dans les paramètres du mode Fantôme</string>
+  <string name="morphe_ghost_play_external_links_no_details">Impossible de charger les détails de la vidéo</string>
   <string name="morphe_ghost_play_manage_channels_title">Mode Fantôme automatique pour les chaînes</string>
   <string name="morphe_ghost_play_manage_channels_summary">Rechercher, ajouter, inspecter et gérer les chaînes qui sont toujours lues en mode Fantôme</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d chaînes configurées — appuyez pour rechercher, inspecter ou supprimer</string>

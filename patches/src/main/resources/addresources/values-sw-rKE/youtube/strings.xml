@@ -1230,6 +1230,7 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia General → Toolba
   <string name="morphe_shorts_player_screen_title">Kicheza Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Chagua vipengele vinavyoonekana kwenye kichezaji cha Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zima kugusa mara mbili ili kupenda</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Zima kutelezesha kwa mlalo</string>
   <string name="morphe_hide_shorts_ai_button_title">Ficha kitufe cha AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ficha lebo ya \'Imeongezewa sauti kiotomatiki\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ficha kitufe cha Athari</string>
@@ -1436,6 +1437,15 @@ Mpangilio wa Automotive
   <string name="morphe_shorts_autoplay_flyout_toast_off">Cheza Shorts kiotomatiki kimezimwa</string>
   <string name="morphe_skip_live_shorts_title">Ruka Shorts za moja kwa moja</string>
   <string name="morphe_skip_live_shorts_summary">Inaruka mitiririko ya moja kwa moja inayoonekana kwenye feed ya Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Onyesha kitufe cha kufuta skrini</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Inaonyesha kitufe chini ya kitufe cha menyu ya kicheza cha Shorts ambacho huficha kila kitu juu ya Short, sawa na Futa skrini kwenye menyu</string>
+  <string name="morphe_shorts_clear_screen_button_label">Futa</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Ficha lebo za vitufe vya utendaji</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Lebo za vitufe vya utendaji vya Shorts zimefichewa, idadi ya vipendasho na maoni zinaonyeshwa</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Lebo za vitufe vya utendaji vya Shorts zinaonyeshwa</string>
+  <string name="morphe_shorts_download_action_button_title">Onyesha kitufe cha kupakua</string>
+  <string name="morphe_shorts_download_action_button_summary">Huonyesha kitufe cha kupakua chini ya kitufe cha menyu ya kinawiri cha Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Uchezaji katika feed</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Kila wakati</string>
@@ -2057,6 +2067,16 @@ Kurekodi kiotomatiki ni hiari. Inasimama katika hali ya siri au wakati akaunti i
   <string name="morphe_ghost_play_auto_shorts_summary">Hutazama Shorts kiotomatiki katika hali ya Ghost ili zisizoathiri feed yako ya nyumbani</string>
   <string name="morphe_ghost_play_auto_search_title">Video za Ghost kiotomatiki kutoka kwenye Utafutaji</string>
   <string name="morphe_ghost_play_auto_search_summary">Hutazama video zilizofunguliwa kutoka kwenye matokeo ya utafutaji kiotomatiki katika hali ya Ghost</string>
+  <string name="morphe_ghost_play_external_links_title">Video zilizofunguliwa kutoka programu nyingine</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Fungua kawaida</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Uliza kila mara</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Fungua kila wakati katika hali ya Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Fungua katika hali ya Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Haiathiri historia ya kutazama au mapendekezo</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Imehifadhiwa kwenye historia yako ya kutazama kama kawaida</string>
+  <string name="morphe_ghost_play_external_links_remember">Kumbuka chaguo langu</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Imehifadhiwa. Unaweza kubadilisha hii katika mipangilio ya hali ya Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Hakuweza kupakia maelezo ya video</string>
   <string name="morphe_ghost_play_manage_channels_title">Chaneli za Ghost kiotomatiki</string>
   <string name="morphe_ghost_play_manage_channels_summary">Tafuta, ongeza, kagua, na simamia chaneli zinazocheza kila wakati katika hali ya Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">Chaneli %d zimekonfiguriwa — gusa ili kutafuta, kukagua, au kuondoa</string>

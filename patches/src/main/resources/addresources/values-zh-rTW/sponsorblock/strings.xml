@@ -145,6 +145,10 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_no_segments">沒有可以投票的片段</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s 至 %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">分數：%s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">已鎖定</string>
   <string name="morphe_sb_new_segment_choose_category">選擇片段的類別</string>
   <string name="morphe_sb_new_segment_disabled_category">設定中已停用分類。啟用分類以提交。</string>
   <string name="morphe_sb_new_segment_title">新 SponsorBlock 片段</string>

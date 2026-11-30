@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">Shorts-ի նվագիչ</string>
   <string name="morphe_shorts_player_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն Shorts-ի նվագարկիչում</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Անջատել կրկնակի հպումը՝ հավանելու համար</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Անջատել հորիզոնական սլայդումը</string>
   <string name="morphe_hide_shorts_ai_button_title">Թաքցնել AI կոճակը</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Թաքցնել «Ավտոմատ թարգմանված» պիտակը</string>
   <string name="morphe_hide_shorts_effect_button_title">Թաքցնել էֆեկտի կոճակը</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts-երի ավտոմատ միացումը անջատված է</string>
   <string name="morphe_skip_live_shorts_title">Բաց թողնել ուղիղ Shorts-երը</string>
   <string name="morphe_skip_live_shorts_summary">Բաց է թողնում ուղիղ հեռարձակումները, որոնք հայտնվում են Shorts-երի հոսքում</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Ցուցադրել էկրանը մաքրելու կոճակը</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Ցուցադրում է կոճակ Shorts նվագարկիչի մենյուի կոճակի ներքևում, որը թաքցնում է Shorts-ի վրայի ամբողջը, ինչպես մենյուի «Մաքրել էկրանը» տարբերակը</string>
+  <string name="morphe_shorts_clear_screen_button_label">Մաքրել</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Թաքցնել գործողության կոճակների պիտակները</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts-ի գործողության կոճակների պիտակները թաքցված են, ցուցադրվում են հավանման և մեկնաբանությունների քանակները</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts-ի գործողության կոճակների պիտակները ցուցադրվում են</string>
+  <string name="morphe_shorts_download_action_button_title">Ցուցադրել ներբեռնման կոճակը</string>
+  <string name="morphe_shorts_download_action_button_summary">Ցուցադրում է ներբեռնման կոճակ Shorts-ի նվագարկիչի մենյու կոճակի ներքևում</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Վերարտադրումը լենտաներում</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Միշտ միացված</string>
@@ -2057,6 +2067,16 @@ AV1-ով տեսանյութի վերարտադրությունը կարող է �
   <string name="morphe_ghost_play_auto_shorts_summary">Ավտոմատ կերպով դիտում է Shorts-երը Ghost ռեժիմում, որպեսզի դրանք չազդեն ձեր գլխավոր թեյլի վրա</string>
   <string name="morphe_ghost_play_auto_search_title">Ավտո-ghost տեսանյութեր որոնումից</string>
   <string name="morphe_ghost_play_auto_search_summary">Ավտոմատ կերպով դիտում է որոնման արդյունքներից բացված տեսանյութերը Ghost ռեժիմով</string>
+  <string name="morphe_ghost_play_external_links_title">Այլ հավելվածներից բացված տեսանյութերը</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Բացել սովորականիվ</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Հարցնել ամեն անգամ</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Միշտ բացել Ghost ռեժիմով</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Բացել Ghost ռեժիմով</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Չի ազդի դիտումների պատմության կամ հանձնարարականների վրա</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Պահպանվում է դիտումների պատմության մեջ սովորականիվ</string>
+  <string name="morphe_ghost_play_external_links_remember">Հիշել իմ ընտրությունը</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Պահպանված է: Դուք կարող եք փոխել սա Ghost ռեժիմի կարգավորումներում</string>
+  <string name="morphe_ghost_play_external_links_no_details">Չհաջողվեց բեռնել տեսանյութի մանրամասները</string>
   <string name="morphe_ghost_play_manage_channels_title">Ավտո-ghost ալիքներ</string>
   <string name="morphe_ghost_play_manage_channels_summary">Որոնեք, ավելացրեք, ստուգեք և կառավարեք այն ալիքները, որոնք միշտ նվագում են Ghost ռեժիմով</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">Կոնֆիգուրացված է %d ալիք՝ հպեք որոնելու, ստուգելու կամ հեռացնելու համար</string>

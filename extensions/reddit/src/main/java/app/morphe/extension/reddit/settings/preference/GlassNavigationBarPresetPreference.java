@@ -151,7 +151,8 @@ public final class GlassNavigationBarPresetPreference extends Preference {
             Settings.GLASS_NAVIGATION_BAR_HEIGHT,
             Settings.GLASS_NAVIGATION_BAR_WIDTH,
             Settings.GLASS_NAVIGATION_BAR_POSITION,
-            Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS
+            Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS,
+            Settings.GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY
     ));
 
     static {

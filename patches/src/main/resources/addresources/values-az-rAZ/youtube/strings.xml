@@ -1436,6 +1436,15 @@ Avtomobil tərtibatı
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts avtomatik oynadılması bağlandı</string>
   <string name="morphe_skip_live_shorts_title">Canlı Shorts-ları Ötür</string>
   <string name="morphe_skip_live_shorts_summary">Shorts lentində görünən canlı yayımları ötürür</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Aydın ekran düyməsini göstər</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts oynadıcısının menyu düyməsinin altında menyudakı Aydın ekran ilə eyni olan, Short üzərindəki hər şeyi gizlədən düyməni göstərir</string>
+  <string name="morphe_shorts_clear_screen_button_label">Təmizlə</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Fəaliyyət düymə etiketlərini gizlət</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts fəaliyyət düymələrinin etiketləri gizlədilir, bəyənmə və şərh sayları göstərilir</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts fəaliyyət düymələrinin etiketləri göstərilir</string>
+  <string name="morphe_shorts_download_action_button_title">Yüklə düyməsini göstər</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts oynadıcının menyu düyməsinin altında yükləmə düyməsini göstərir</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Axınlarda oynatma</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Həmişə aktiv</string>
@@ -2057,6 +2066,16 @@ Video oynatma AV1 ilə ilişə bilər və ya kadrlar buraxıla bilər"</string>
   <string name="morphe_ghost_play_auto_shorts_summary">Əsas səhifə lentinizə təsir etməməsi üçün Shorts-ları avtomatik Kabus rejimində izlədir</string>
   <string name="morphe_ghost_play_auto_search_title">Axtarışdan videoları avtomatik kabus rejiminə sal</string>
   <string name="morphe_ghost_play_auto_search_summary">Axtarış nəticələrindən açılmış videoları avtomatik Kabus rejimində izlədir</string>
+  <string name="morphe_ghost_play_external_links_title">Digər tətbiqlərdən açılan videolar</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Adi qaydada aç</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Hər dəfə soruş</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Həmişə Kabus rejimində aç</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Kabus rejimində aç</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Baxış tarixçəsinə və ya tövsiyələrə təsir etmir</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Həmişəki kimi baxış tarixçənizdə saxlanıldı</string>
+  <string name="morphe_ghost_play_external_links_remember">Seçimimi xatırla</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Saxlanıldı. Bunu Kabus rejimi tənzimləmələrində dəyişə bilərsiniz</string>
+  <string name="morphe_ghost_play_external_links_no_details">Video təfərrüatlarını yükləmək olmadı</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalları avtomatik kabus rejiminə sal</string>
   <string name="morphe_ghost_play_manage_channels_summary">Həmişə Kabus rejimində oynadılan kanalları axtar, əlavə et, yoxla və idarə et</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d kanal tənzimlənib — axtarmaq, yoxlamaq və ya silmək üçün toxun</string>

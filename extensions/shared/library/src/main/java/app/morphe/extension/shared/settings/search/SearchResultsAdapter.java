@@ -51,6 +51,7 @@ import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragmen
 import app.morphe.extension.shared.settings.preference.ColorPickerPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
+import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.URLLinkPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ColorDot;
@@ -281,7 +282,7 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
                         switchPref.getOnPreferenceChangeListener().onPreferenceChange(switchPref, newState);
                     }
                     // Toggled without a click on the preference.
-                    searchViewController.onSwitchToggled(switchPref);
+                    NewSettingsIndicator.markSeen(switchPref);
                     notifyDataSetChanged();
                 },
                 () -> navigateAndScrollToPreference(item));

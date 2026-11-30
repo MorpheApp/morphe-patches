@@ -1230,6 +1230,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_title">Компоненты плеера Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Настройте, какие компоненты отображаются в проигрывателе Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Отключить двойное касание для отметки \"Мне нравится\"</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Отключить горизонтальное смахивание</string>
   <string name="morphe_hide_shorts_ai_button_title">Скрыть кнопку \"AI\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скрыть метку \"Автодубль\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Скрыть кнопку \"Эффект\"</string>
@@ -1436,6 +1437,15 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Автовоспроизведение Shorts выключено</string>
   <string name="morphe_skip_live_shorts_title">Пропустить прямые Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Пропускает прямые эфиры, которые появляются в ленте Shorts</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Показать кнопку очистки экрана</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Показывает кнопку под кнопкой меню в плеере Shorts, которая скрывает всё поверх Short, так же как функция «Очистить экран» в меню</string>
+  <string name="morphe_shorts_clear_screen_button_label">Очистить</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Скрыть подписи кнопок действий</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Подписи кнопок действий Shorts скрыты, отображается количество лайков и комментариев</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Подписи кнопок действий Shorts отображаются</string>
+  <string name="morphe_shorts_download_action_button_title">Показывать кнопку скачивания</string>
+  <string name="morphe_shorts_download_action_button_summary">Показывает кнопку скачивания под кнопкой меню в плеере Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Воспроизведение в ленте</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Всегда</string>
@@ -2057,6 +2067,16 @@ AVC (H.264)
   <string name="morphe_ghost_play_auto_shorts_summary">Автоматически смотрит Shorts в режиме Ghost, чтобы они не влияли на вашу ленту</string>
   <string name="morphe_ghost_play_auto_search_title">Авто-ghost для видео из поиска</string>
   <string name="morphe_ghost_play_auto_search_summary">Автоматически запускает в режиме Ghost видео, открытые из результатов поиска</string>
+  <string name="morphe_ghost_play_external_links_title">Видео, открытые из других приложений</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Открыть как обычно</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Спрашивать каждый раз</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Всегда открывать в режиме Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Открыть в режиме Ghost</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Не влияет на историю просмотров или рекомендации</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Сохраняется в историю просмотров, как обычно</string>
+  <string name="morphe_ghost_play_external_links_remember">Запомнить мой выбор</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Сохранено. Вы можете изменить это в настройках режима Ghost</string>
+  <string name="morphe_ghost_play_external_links_no_details">Не удалось загрузить сведения о видео</string>
   <string name="morphe_ghost_play_manage_channels_title">Авто-ghost для каналов</string>
   <string name="morphe_ghost_play_manage_channels_summary">Поиск, добавление, просмотр и управление каналами, которые всегда воспроизводятся в режиме Ghost</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d настроенные каналы — нажмите для поиска, проверки или удаления</string>

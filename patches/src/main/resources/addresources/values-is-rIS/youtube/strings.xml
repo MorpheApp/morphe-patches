@@ -1230,6 +1230,7 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <string name="morphe_shorts_player_screen_title">Síða Shorts-spilara</string>
   <string name="morphe_shorts_player_screen_summary">Veldu hvaða hlutar birtast í Shorts-spilaranum</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Slökkva á tvísmelli til að líka við</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Slökkva á láréttri sveiflu</string>
   <string name="morphe_hide_shorts_ai_button_title">Fela AI-hnapp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fela merkið „Sjálfvirk talsetning“</string>
   <string name="morphe_hide_shorts_effect_button_title">Fela áhrifahnappinn</string>
@@ -1436,6 +1437,15 @@ Bílaútlit
   <string name="morphe_shorts_autoplay_flyout_toast_off">Sjálfspuni Shorts afvirkjað</string>
   <string name="morphe_skip_live_shorts_title">Sleppa beinum Shorts</string>
   <string name="morphe_skip_live_shorts_summary">Sleppir beinum streymum sem birtast í Shorts-straumnum</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Sýna hnapp til að hreinsa skjá</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Sýnir hnapp neðan við valmyndahnapp Shorts-spilara sem felur allt yfir Short-myndbandinu, á sama hátt og „Hreinsa skjá“ í valmyndinni</string>
+  <string name="morphe_shorts_clear_screen_button_label">Hreinsa</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Fela merki aðgerðahnappa</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Merki aðgerðahnappa í Shorts eru falin, fjöldi líkana og athugasemda er sýnd</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Merki aðgerðahnappa í Shorts eru sýnd</string>
+  <string name="morphe_shorts_download_action_button_title">Sýna niðurhalshnapp</string>
+  <string name="morphe_shorts_download_action_button_summary">Sýnir niðurhalshnapp neðan við valmyndarhnapp Shorts-spilarans</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Spilun í straumum</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alltaf kveikt</string>
@@ -2057,6 +2067,16 @@ Sjálfvirk skráning er valfrjáls. Hún stöðvast í huliðsham eða þegar re
   <string name="morphe_ghost_play_auto_shorts_summary">Horfir sjálfkrafa á Shorts í Ghost-hammi svo þau hafi ekki áhrif á heilsýnina þína</string>
   <string name="morphe_ghost_play_auto_search_title">Sjálfvirkt Ghost-hamur fyrir myndbönd úr leit</string>
   <string name="morphe_ghost_play_auto_search_summary">Horfir sjálfkrafa á myndböndum sem opnað er úr leitarniðstöðum í Ghost-hammi</string>
+  <string name="morphe_ghost_play_external_links_title">Myndbönd opnuð úr öðrum forritum</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Opna eðlilega</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Spyrja í hvert skipti</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Opna alltaf í Ghost-ham</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Opna í Ghost-ham</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Hefur ekki áhrif á horfna sögu eða mælingar</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Vistað í horfna sögu eins og venjulega</string>
+  <string name="morphe_ghost_play_external_links_remember">Muna val mitt</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Vistað. Þú getur breytt þessu í stillingum Ghost-hamstins</string>
+  <string name="morphe_ghost_play_external_links_no_details">Tókst ekki að hlaða upplýsingum um myndbandið</string>
   <string name="morphe_ghost_play_manage_channels_title">Sjálfvirkt Ghost-hamur fyrir rásir</string>
   <string name="morphe_ghost_play_manage_channels_summary">Leita, bæta við, skoða og stýra rásum sem spila alltaf í Ghost-hammi</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d rásir stilltar — smelltu til að leita, skoða eða fjarlægja</string>

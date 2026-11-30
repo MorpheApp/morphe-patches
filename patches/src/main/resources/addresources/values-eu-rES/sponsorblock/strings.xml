@@ -147,6 +147,10 @@ Jada existitzen da"</string>
   <string name="morphe_sb_vote_no_segments">Ez dago bozkatzeko segmenturik</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s-tik %2$s-ra</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">Puntuazioa: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">Blokatuta</string>
   <string name="morphe_sb_new_segment_choose_category">Aukeratu segmentuaren kategoria</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategoria desaktibatuta dago ezarpenetan. Gaitu kategoria bidaltzeko</string>
   <string name="morphe_sb_new_segment_title">SponsorBlock segmentu berria</string>

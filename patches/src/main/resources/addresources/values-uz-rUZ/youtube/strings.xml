@@ -1228,6 +1228,7 @@ Sozlamalarga kirish uchun General → Toolbar → Show Settings button orqali So
   <string name="morphe_shorts_player_screen_title">Qisqa pleyer</string>
   <string name="morphe_shorts_player_screen_summary">Shorts pleyerida qaysi komponentlar ko\'rinishini tanlang</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Ikki marta bosib yoqtirishni o\'chirish</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Gorizontal surishni o\"chirish</string>
   <string name="morphe_hide_shorts_ai_button_title">AI tugmasini yashirish</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Auto-dubbed\' yorligʻini yashirish</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt tugmasini yashirish</string>
@@ -1434,6 +1435,15 @@ Avtomobil maketi
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts avtomatik ijrosi o\"chirildi</string>
   <string name="morphe_skip_live_shorts_title">Jonli Shorts videolarni o\'tkazib yuborish</string>
   <string name="morphe_skip_live_shorts_summary">Shorts lentasida paydo bo\'ladigan jonli efirlarni o\'tkazib yuboradi</string>
+  <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
+  <string name="morphe_shorts_clear_screen_button_title">Ekranni tozalash tugmasini ko\'rsatish</string>
+  <string name="morphe_shorts_clear_screen_button_summary">Shorts pleyerining menyu tugmasi ostida Shorts ustidagi barcha narsalarni yashiradigan tugmani ko\'rsatadi, bu menyudagi Ekranni tozalash funksiyasi bilan bir xil</string>
+  <string name="morphe_shorts_clear_screen_button_label">Tozalash</string>
+  <string name="morphe_shorts_hide_action_button_labels_title">Harakat tugmalari yorliqlarini yashirish</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts harakat tugmalari yorliqlari yashirilgan, yoqtirishlar va izohlar soni ko\'rsatiladi</string>
+  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts harakat tugmalari yorliqlari ko\'rsatiladi</string>
+  <string name="morphe_shorts_download_action_button_title">Yuklab olish tugmasini ko\'rsatish</string>
+  <string name="morphe_shorts_download_action_button_summary">Shorts pleyerining menyu tugmasi ostida yuklab olish tugmasini ko\'rsatadi</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lentada ijro etish</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Doimo yoqilgan</string>
@@ -2055,6 +2065,16 @@ Avtomatik yozib olish ixtiyoriy. U inkognito rejimida yoki akkaunt o'zgarganda t
   <string name="morphe_ghost_play_auto_shorts_summary">Shorts videolarini avtomatik ravishda Ghost rejimida ko\'radi, shuning uchun ular asosiy feed\'ga ta\'sir qilmaydi</string>
   <string name="morphe_ghost_play_auto_search_title">Qidiruvdan videolarni avtomatik Ghost rejimiga o\'tkazish</string>
   <string name="morphe_ghost_play_auto_search_summary">Qidiruv natijalaridan ochilgan videolarni avtomatik ravishda Ghost rejimida ko\'radi</string>
+  <string name="morphe_ghost_play_external_links_title">Boshqa ilovalardan ochilgan videolar</string>
+  <string name="morphe_ghost_play_external_links_entry_normal">Oddiy ochish</string>
+  <string name="morphe_ghost_play_external_links_entry_ask">Har safar so\'rash</string>
+  <string name="morphe_ghost_play_external_links_entry_ghost">Doim Ghost rejimida ochish</string>
+  <string name="morphe_ghost_play_external_links_open_ghost">Ghost rejimida ochish</string>
+  <string name="morphe_ghost_play_external_links_open_ghost_hint">Ko\'rishlar tarixiga yoki tavsiyalarga ta\'sir qilmaydi</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Odatdagidek ko\'rishlar tarixiga saqlanadi</string>
+  <string name="morphe_ghost_play_external_links_remember">Tanlovimni eslab qolish</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Saqlandi. Buni Ghost rejimi sozlamalarida o\'zgartirishingiz mumkin</string>
+  <string name="morphe_ghost_play_external_links_no_details">Video tafsilotlarini yuklab bo\'lmadi</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanallarni avtomatik Ghost rejimiga o\'tkazish</string>
   <string name="morphe_ghost_play_manage_channels_summary">Hamma vaqt Ghost rejimida ijro etiladigan kanallarni qidirish, qo\'shish, tekshirish va boshqarish</string>
   <string name="morphe_ghost_play_manage_channels_summary_count">%d ta kanal sozlangan — qidirish, tekshirish yoki o\'chirish uchun bosing</string>

@@ -145,6 +145,10 @@ Já existe"</string>
   <string name="morphe_sb_vote_no_segments">Não há segmentos para votar</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s para %2$s</string>
+  <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
+  <string name="morphe_sb_vote_segment_score">Pontuação: %s</string>
+  <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
+  <string name="morphe_sb_vote_segment_locked">Bloqueado</string>
   <string name="morphe_sb_new_segment_choose_category">Escolha a categoria do segmento</string>
   <string name="morphe_sb_new_segment_disabled_category">Categoria está desativada nas configurações. Ative a categoria para enviar</string>
   <string name="morphe_sb_new_segment_title">Novo segmento SponsorBlock</string>
