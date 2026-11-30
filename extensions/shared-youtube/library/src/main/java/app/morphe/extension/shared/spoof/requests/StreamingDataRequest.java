@@ -249,6 +249,13 @@ public class StreamingDataRequest {
     private static final ThreadLocal<Boolean> signedInOnThread = ThreadLocal.withInitial(() -> false);
 
     /**
+     * Visitor id of the last player request sent on the thread, or null if it was sent without one.
+     * The PoToken of its streams must be made for the same visitor id.
+     * A fetch runs on a single thread, and other fetches running at the same time must not see this.
+     */
+    private static final ThreadLocal<String> visitorIdOnThread = new ThreadLocal<>();
+
+    /**
      * Fetches of a visionOS client, each with another visitor id, before the next client is used.
      */
     private static final int VISITOR_ID_ATTEMPTS = 3;
@@ -670,6 +677,7 @@ public class StreamingDataRequest {
             connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
 
             signedInOnThread.set(false);
+            visitorIdOnThread.set(null);
             // Authorization header of the request, or null if the request is signed out.
             String requestAuthorization = null;
 
@@ -750,6 +758,7 @@ public class StreamingDataRequest {
                     visitorId = pageVisitorData;
                 }
             }
+            visitorIdOnThread.set(visitorId);
             if (Utils.isNotEmpty(visitorId)) {
                 connection.setRequestProperty(VISITOR_ID_HEADER, visitorId);
             } else {
@@ -819,6 +828,7 @@ public class StreamingDataRequest {
             return null;
         }
 
+        final boolean signedIn = Boolean.TRUE.equals(signedInOnThread.get());
         try (InputStream connectionStream = connection.getInputStream()) {
             InputStream inputStream = connectionStream;
             if (BASE64_ENCODING.equals(connection.getHeaderField(SAFETY_ENCODING_HEADER))) {
@@ -836,11 +846,11 @@ public class StreamingDataRequest {
 
             if (clientType.usePlayerEndpoint) {
                 playerResponse = PlayerResponse.parseFrom(inputStream);
-                VisitorIdRequester.updateVisitorIdIfNeed(clientType, Boolean.TRUE.equals(signedInOnThread.get()),
+                VisitorIdRequester.updateVisitorIdIfNeed(clientType, signedIn,
                         playerResponse.getResponseContext().getVisitorData());
             } else {
                 ReelItemWatchResponse reelItemWatchResponse = ReelItemWatchResponse.parseFrom(inputStream);
-                VisitorIdRequester.updateVisitorIdIfNeed(clientType, Boolean.TRUE.equals(signedInOnThread.get()),
+                VisitorIdRequester.updateVisitorIdIfNeed(clientType, signedIn,
                         reelItemWatchResponse.getResponseContext().getVisitorData());
                 playerResponse = reelItemWatchResponse.getPlayerResponse();
             }
@@ -897,7 +907,7 @@ public class StreamingDataRequest {
                     if ("yes".equals(Uri.parse(format.getUrl()).getQueryParameter("pcm2"))) {
                         Logger.printDebug(() -> "Visitor id is in the attestation A/B test: " + clientType
                                 + ", videoId: " + videoId);
-                        VisitorIdRequester.discardVisitorId(clientType, Boolean.TRUE.equals(signedInOnThread.get()));
+                        VisitorIdRequester.discardVisitorId(clientType, signedIn);
                         newVisitorIdOnThread.set(true);
                         return null;
                     }
@@ -906,7 +916,7 @@ public class StreamingDataRequest {
 
             if (clientType.requireJS) {
                 String poToken = clientType.requirePoToken
-                        ? PoTokenManager.getStreamingPoToken(clientType, videoId)
+                        ? PoTokenManager.getStreamingPoToken(videoId, visitorIdOnThread.get())
                         : "";
 
                 StreamingData.Builder deobfuscatedStreamingDataBuilder =
@@ -964,8 +974,7 @@ public class StreamingDataRequest {
                 playerConfigBuffer = playerConfigBuilder.build().toByteArray();
             }
 
-            return new StreamData(streamingDataBuffer, playerConfigBuffer, hasAndroidMedia, clientType,
-                    Boolean.TRUE.equals(signedInOnThread.get()));
+            return new StreamData(streamingDataBuffer, playerConfigBuffer, hasAndroidMedia, clientType, signedIn);
         } catch (IOException | IllegalArgumentException ex) {
             // IllegalArgumentException: a response that is not valid base64.
             Logger.printException(() -> "Failed to write player response for video stream", ex);

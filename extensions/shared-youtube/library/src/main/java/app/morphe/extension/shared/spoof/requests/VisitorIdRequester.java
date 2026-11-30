@@ -20,7 +20,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.HashMap;
-import java.util.List;
+import java.util.Iterator;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
@@ -87,25 +87,22 @@ public final class VisitorIdRequester {
         try {
             JSONObject json = new JSONObject(clientIds);
             synchronized (cache) {
-                for (ClientType clientType : ClientType.values()) {
-                    for (String key : List.of(getCacheKey(clientType, true), getCacheKey(clientType, false))) {
-                        JSONObject visitorJson = json.optJSONObject(key);
-                        if (visitorJson == null || cache.containsKey(key)) {
-                            continue;
-                        }
-                        VisitorData visitor = new VisitorData(
-                                visitorJson.getString("visitorId"),
-                                visitorJson.getLong("fetchedTime")
-                        );
-                        final boolean isNotExpired = visitor.isNotExpired();
-                        if (isNotExpired) {
-                            cache.put(key, visitor);
-                        }
-                        // Don't log visitor id and use UTC timezone to not leak device timezone.
-                        Logger.printDebug(() -> (isNotExpired ? "Loaded visitorId" : "Ignoring expired")
-                                + " key: " + key
-                                + " fetchedTime: " + visitor.getFetchedTimeFormatted());
+                // The visitor ids of a client that is removed are dropped once they expire.
+                for (Iterator<String> keys = json.keys(); keys.hasNext(); ) {
+                    String key = keys.next();
+                    JSONObject visitorJson = json.getJSONObject(key);
+                    VisitorData visitor = new VisitorData(
+                            visitorJson.getString("visitorId"),
+                            visitorJson.getLong("fetchedTime")
+                    );
+                    final boolean isNotExpired = visitor.isNotExpired();
+                    if (isNotExpired) {
+                        cache.put(key, visitor);
                     }
+                    // Don't log visitor id and use UTC timezone to not leak device timezone.
+                    Logger.printDebug(() -> (isNotExpired ? "Loaded visitorId" : "Ignoring expired")
+                            + " key: " + key
+                            + " fetchedTime: " + visitor.getFetchedTimeFormatted());
                 }
             }
         } catch (JSONException ex) {
