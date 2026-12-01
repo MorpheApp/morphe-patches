@@ -8,6 +8,7 @@
 package app.morphe.patches.music.interaction.discordrpc
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateHook
@@ -92,5 +93,12 @@ val discordRpcPatch = patch(
 
         addSetPlaybackStateHook("$EXTENSION_CLASS->onSetPlaybackState(Landroid/media/session/PlaybackState;)V")
         addSetMetadataHook("$EXTENSION_CLASS->onSetMetadata(Landroid/media/MediaMetadata;)V")
+
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            // Since Android 11, the Discord app and its RPC service are only visible if declared.
+            manifest.elements("queries").first().appendChild("package") {
+                setAttribute("android:name", "com.discord")
+            }
+        }
     }
 }

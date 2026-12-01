@@ -64,9 +64,15 @@ public class DiscordAccountPreference extends Preference {
     }
 
     private void updateSummary() {
-        setSummary(DiscordAuth.isLoggedIn()
-                ? str("morphe_music_discord_rpc_account_summary_logged_in", getUserName())
-                : str("morphe_music_discord_rpc_account_summary_logged_out"));
+        final String summary;
+        if (DiscordAuth.isLoggedIn()) {
+            summary = str("morphe_music_discord_rpc_account_summary_logged_in", getUserName());
+        } else if (DiscordRpcPatch.isDiscordAppInstalled()) {
+            summary = str("morphe_music_discord_rpc_account_summary_discord_app");
+        } else {
+            summary = str("morphe_music_discord_rpc_account_summary_logged_out");
+        }
+        setSummary(summary);
     }
 
     private static String getUserName() {

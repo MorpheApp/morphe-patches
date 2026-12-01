@@ -86,12 +86,20 @@ public final class DiscordRpcPatch {
         }
     }
 
+    /**
+     * @return If the Discord app is installed, which shows the presence without a login.
+     */
+    public static boolean isDiscordAppInstalled() {
+        return DiscordAppClient.isDiscordAppInstalled();
+    }
+
     private static boolean isEnabled() {
-        return Settings.DISCORD_RPC_ENABLED.get() && DiscordAuth.isLoggedIn();
+        return Settings.DISCORD_RPC_ENABLED.get()
+                && (DiscordAppClient.isDiscordAppInstalled() || DiscordAuth.isLoggedIn());
     }
 
     /**
-     * @return Null if Discord Rich Presence is off or not logged in.
+     * @return Null if Discord Rich Presence is off, or has neither the Discord app nor a login.
      */
     @Nullable
     private static DiscordRpcManager getManager() {
