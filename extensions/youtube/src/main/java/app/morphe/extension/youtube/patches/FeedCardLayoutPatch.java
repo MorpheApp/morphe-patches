@@ -368,6 +368,7 @@ public class FeedCardLayoutPatch {
     private static final int ENGAGEMENT_PANEL_VISIBILITY_FIELD = 9;
     private static final int ENGAGEMENT_PANEL_VISIBILITY_EXPANDED = 1;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_FIELD = 18;
+    private static final int ENGAGEMENT_PANEL_REPLACE_FIELD = 20;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_SURFACE_FIELD = 1;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_TAG_FIELD = 3;
     /**
@@ -2833,6 +2834,9 @@ public class FeedCardLayoutPatch {
                 // The panels of the watch page are hidden until the watch page shows them.
                 output.writeEnum(ENGAGEMENT_PANEL_VISIBILITY_FIELD, ENGAGEMENT_PANEL_VISIBILITY_EXPANDED);
                 output.writeByteArray(ENGAGEMENT_PANEL_IDENTIFIER_FIELD, identifier);
+                // The panels of all the videos have the same tag, and without this field the app keeps the panel
+                // that it already has with the tag, which shows the comments of the first video.
+                output.writeBool(ENGAGEMENT_PANEL_REPLACE_FIELD, true);
             });
             byte[] endpoint = ProtoNode.encode(output -> {
                 output.writeString(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_ID_FIELD, panelId);
