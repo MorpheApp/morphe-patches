@@ -34,9 +34,10 @@ Second \"item\" text"</string>
     <string name="morphe_ask_summarize_flyout_menu_title">Add Ask item to flyout menu</string>
     <string name="morphe_ask_summarize_flyout_menu_summary">Adds a video summarize item to the feed flyout menu</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-    <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask initially requires a signed-in account in a country where Ask is available.
+    <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask requires a signed-in account.
 
-After a video with the Ask button is opened once, the feature works with all videos even if the current country does not have Ask feature."</string>
+In the countries where Ask is not available, the summary and the suggested questions are shown, but a question cannot be typed."</string>
+    <string name="morphe_ask_summarize_loading">Summarizing the video...</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
     <string name="morphe_ask_summarize_unavailable">Ask is not available for your account or current country</string>
 
