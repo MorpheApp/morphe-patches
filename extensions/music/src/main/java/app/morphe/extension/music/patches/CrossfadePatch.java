@@ -53,6 +53,7 @@ import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -75,12 +76,23 @@ public class CrossfadePatch {
         public boolean isAvailable() {
             return SpoofVideoStreamsPatch.isPatchIncluded()
                     && Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable()
-                    && !Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get().requireSABR;
+                    && clientCanCrossfade(Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get(),
+                            !SharedYouTubeSettings.OAUTH2_REFRESH_TOKEN.get().isEmpty());
+        }
+
+        /**
+         * If the client is the one that streams, and streams without SABR. A client that needs the
+         * Android VR sign in is skipped without it, and the next client in line streams with SABR.
+         */
+        public static boolean clientCanCrossfade(ClientType client, boolean signedInToAndroidVr) {
+            if (client.requireSABR) return false;
+            return !(client.supportsOAuth2 && client.requireLogin) || signedInToAndroidVr;
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.SPOOF_VIDEO_STREAMS, Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE);
+            return List.of(Settings.SPOOF_VIDEO_STREAMS, Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE,
+                    SharedYouTubeSettings.OAUTH2_REFRESH_TOKEN);
         }
     }
 
@@ -365,7 +377,7 @@ public class CrossfadePatch {
      */
     // Not final, so unit tests can turn crossfade on. Nothing else assigns it.
     private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get()
-            && Settings.CROSSFADE_ENABLED.isAvailable();
+            && new CrossfadeAvailability().isAvailable();
 
     /**
      * The internal second stopVideo(5) arrives about 1 ms after the first, a real double skip 200 ms+.

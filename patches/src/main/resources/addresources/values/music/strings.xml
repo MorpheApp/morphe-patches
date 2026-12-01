@@ -198,8 +198,16 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_screen_title">Crossfade</string>
     <string name="morphe_music_crossfade_screen_summary">Smoothly blend tracks into each other</string>
     <string name="morphe_music_crossfade_enabled_title">Enable crossfade</string>
-    <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-    <string name="morphe_music_crossfade_enabled_summary_unavailable">To use crossfade, change the \'Spoof video streams\' \'Default client\' to \'TV Simply\' or \'visionOS\'</string>
+    <!--- "TV Simply" must be kept untranslated -->
+    <string name="morphe_music_crossfade_enabled_summary_unavailable">Turning crossfade on also sets \'Spoof video streams\' to \'TV Simply\', which crossfade needs</string>
+    <string name="morphe_music_crossfade_setup_dialog_title">Set up crossfade</string>
+    <!--- "TV Simply" must be kept untranslated -->
+    <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade plays two songs at once, which the current streaming cannot do. It needs \'Spoof video streams\' turned on with the \'TV Simply\' client.
+
+Turning crossfade on changes these settings for you. The app restarts when you leave the settings."</string>
+    <string name="morphe_music_crossfade_setup_dialog_potoken">The external PoToken provider (PotHelper) is not used while \'Spoof video streams\' is on.</string>
+    <string name="morphe_music_crossfade_setup_dialog_confirm">Turn on</string>
+    <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade needs the \'Spoof video streams\' patch. Patch the app again with it included.</string>
     <string name="morphe_music_crossfade_curve_title">Fade curve</string>
     <string name="morphe_music_crossfade_curve_entry_equal_power">Equal power</string>
     <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtle hold</string>
