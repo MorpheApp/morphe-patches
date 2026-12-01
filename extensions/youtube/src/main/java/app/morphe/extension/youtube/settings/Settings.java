@@ -824,6 +824,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<PlayerIcons.Style> SHORTS_ICON_STYLE = new EnumSetting<>("morphe_shorts_icon_style", PlayerIcons.Style.AUTO, true);
     public static final BooleanSetting DISABLE_SHORTS_DOUBLE_TAP_TO_LIKE = new BooleanSetting("morphe_disable_shorts_double_tap_to_like", FALSE);
     public static final BooleanSetting DISABLE_SHORTS_HORIZONTAL_SWIPING = new BooleanSetting("morphe_disable_shorts_horizontal_swiping", FALSE, true);
+    public static final BooleanSetting HIDE_SHORTS_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_hide_shorts_action_button_labels", FALSE, true);
     public static final BooleanSetting HIDE_SHORTS_LIVE_STREAMS = new BooleanSetting("morphe_hide_shorts_live_streams", FALSE);
     public static final BooleanSetting HIDE_SHORTS_POSTS = new BooleanSetting("morphe_hide_shorts_posts", FALSE);
     public static final BooleanSetting HIDE_SHORTS_AI_BUTTON = new BooleanSetting("morphe_hide_shorts_ai_button", FALSE);
@@ -887,7 +888,6 @@ public class Settings extends SharedYouTubeSettings {
                     return List.of(DOWNLOAD_MODE);
                 }
             });
-    public static final BooleanSetting SHORTS_HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_shorts_hide_action_button_labels", TRUE, true);
 
     // Seekbar
     public static final BooleanSetting DISABLE_PRECISE_SEEKING_GESTURE = new BooleanSetting("morphe_disable_precise_seeking_gesture", FALSE);
@@ -1160,6 +1160,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_SANITIZE_COMMENTS_CATEGORY_BAR = new BooleanSetting("morphe_sanitize_comments_category_bar", FALSE);
     private static final BooleanSetting DEPRECATED_SEARCH_COMMENTS = new BooleanSetting("morphe_search_comments", TRUE);
     private static final BooleanSetting DEPRECATED_SEEKBAR_TAPPING = new BooleanSetting("morphe_seekbar_tapping", FALSE);
+    private static final BooleanSetting DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_shorts_hide_action_button_labels", TRUE);
     private static final BooleanSetting DEPRECATED_SKIP_LIVE_SHORTS = new BooleanSetting("morphe_skip_live_shorts", FALSE);
     private static final BooleanSetting DEPRECATED_SWIPE_BRIGHTNESS = new BooleanSetting("morphe_swipe_brightness", FALSE);
     private static final BooleanSetting DEPRECATED_SWIPE_VOLUME = new BooleanSetting("morphe_swipe_volume", FALSE);
@@ -1284,6 +1285,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateOldSettingToNew(DEPRECATED_SANITIZE_COMMENTS_CATEGORY_BAR, HIDE_COMMENTS_FILTER_BAR_OPTIONS);
         migrateOldSettingToNew(DEPRECATED_SEARCH_COMMENTS, COMMENT_SEARCH);
         migrateOldSettingToNew(DEPRECATED_SEEKBAR_TAPPING, TAP_TO_SEEK);
+        migrateOldSettingToNew(DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS, HIDE_SHORTS_ACTION_BUTTON_LABELS);
         migrateOldSettingToNew(DEPRECATED_SKIP_LIVE_SHORTS, HIDE_SHORTS_LIVE_STREAMS);
 
         // Alternative thumbnails was renamed to DeArrow.

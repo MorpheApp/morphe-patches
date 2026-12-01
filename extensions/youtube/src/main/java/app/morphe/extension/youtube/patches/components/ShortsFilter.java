@@ -59,6 +59,8 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings("unused")
 public final class ShortsFilter extends Filter {
     private static final boolean HIDE_SHORTS_NAVIGATION_BAR = Settings.HIDE_SHORTS_NAVIGATION_BAR.get();
+    private static final boolean HIDE_SHORTS_ACTION_BUTTON_LABELS =
+            isPatchIncluded() && Settings.HIDE_SHORTS_ACTION_BUTTON_LABELS.get();
     /**
      * Videos of the modern home feed layout. The Shorts tab of a channel uses the same element.
      */
@@ -1208,5 +1210,41 @@ public final class ShortsFilter extends Filter {
         } catch (Exception ex) {
             Logger.printException(() -> "hideGestureHints failure", ex);
         }
+    }
+
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    public static boolean isHideShortsActionButtonLabelsEnabled() {
+        return HIDE_SHORTS_ACTION_BUTTON_LABELS;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a Litho text is created. Hides the labels of the Shorts action buttons.
+     * The like and comment counts are kept.
+     */
+    public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
+        try {
+            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text)) {
+                return text;
+            }
+            StringBuilder path = contextInterface.patch_getPathBuilder();
+            if (!Utils.contains(path, "shorts_action_bar.e") && !Utils.contains(path, "reel_action_bar.e")) {
+                return text;
+            }
+            for (int i = 0, length = text.length(); i < length; i++) {
+                if (Character.isDigit(text.charAt(i))) {
+                    return text;
+                }
+            }
+            return "";
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLithoTextLoaded failure", ex);
+        }
+        return text;
     }
 }
