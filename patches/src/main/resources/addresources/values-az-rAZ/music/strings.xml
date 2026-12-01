@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Səs/video keçidini aktivləşdir</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Səs Treki Versiyasını və Rəsmi Musiqi Videosunu dəyişdirməyə çalış</string>
+  <string name="morphe_music_audio_video_switch_no_video">Bu mahnı üçün musiqi videosu tapılmadı</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Bu musiqi videosu üçün mahnı tapılmadı</string>
   <string name="morphe_music_auto_song_version_title">Həmişə mahnı versiyasını oynat</string>
   <string name="morphe_music_auto_song_version_summary">Növbədəki rəsmi musiqi videolarını uyğun mahnı ilə əvəzləyir. Tətbiq tənzimləmələrində \'Musiqi videolarını oynatmamanın\' aktiv olmasını tələb edir. Dəqiq uyğunluğu olmayan treklər dəyişdirilmədən saxlanılır</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Analiz avtomatik şəkildə YouTube Music istifadənizi Last.fm və ya ListenBrainz profilinizlə sinxronlaşdırır
 
 Fon səsləndirmə zamanı analiz sinxronlaşdırılmasına əmin olmaq üçün YouTube Music tətbiqinin batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin etdiyinizə əmin olun"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <!-- %s is the Discord user name. -->
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_display_category_title">Görüntü</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Şərhi məlumatı təmizlə</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Mətn</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">İfaçı</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Mahnı başlığı</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">İcmanın süni intellekt kimi bildirdiyi sənətçilərin treklərini ötür</string>
@@ -769,6 +783,21 @@ Birinci sütun söz, ikincisi isə onun oxunuşudur; əlavə sütunlar və səhi
   <string name="morphe_music_lyrics_mediasession_summary">Cari sətri kilid ekranında, Android Auto-da və Bluetooth-da göstərir</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kiçik Səsləndirici Sözlərini Göstər</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Cari sətri kiçik oynadıcıda göstərir, trek altyazıya keçirilir</string>
+  <string name="morphe_music_lyrics_player_live_title">Canlı mahnı sözlərini trekin başlığının altında göstər</string>
+  <string name="morphe_music_lyrics_player_live_summary">Mahnı başlığı və sənətçinin altında sinxronlaşdırılmış təksətirli karaoke önizləməsi göstərir. Yalnız aktiv tərcümə, yalnız transkripsiya və ya ikili rejimi izləyir</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Mahnı sözlərini əldə edir</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Mahnı başlayır</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Musiqi başlayır</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Giriş</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Tezliklə başlayır</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">İnstrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">İnstrumental fasilə</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Musiqi fasiləsi</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Aralıq</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Sözlər bitdi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Sözlərin sonu</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">İnstrumental çıxış</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Bitmə</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Mahnı başlığı/ifaçı formatı</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Kiçik oynadıcı və MediaSession-da sözlərlə göstərilən trekin formatı. {t} başlıq, {a} ifaçı, {v} isə sözlər mənbəyi tərəfindən təqdim edildikdə məsələn, Akustik kimi versiyadır. İki qoşa nöqtə arasındakı mətn yalnız içindəki hər bir dəyişənin dəyəri olduqda göstərilir; sadə qoşa nöqtə üçün \\: yazın. Hər bir sətir növbə ilə göstərilir, sözlər dəyişdikcə növbətiyə keçir</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Mahnı sözləri sətir formatı</string>

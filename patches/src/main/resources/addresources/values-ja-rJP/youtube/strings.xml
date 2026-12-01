@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • ショート欄では、引き続き公開からの経過時間 / 予定時間が表示される場合がある
 • Automotive レイアウトでは動作しない"</string>
   <string name="morphe_hide_video_thumbnail_title">動画のサムネイルを非表示</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">動画ラベルを非表示</string>
-  <string name="morphe_hide_video_labels_summary">次のようなラベルを非表示にします: \'自動吹き替え\' / \'吹き替え\', \'コミッションを獲得\', \'話題\', \'ほかの人が見た動画\', \'商品(s)\', \'おすすめの動画\'</string>
+  <string name="morphe_hide_video_labels_summary">\"自動吹き替え済み\" / \"吹き替え済み\"、\"手数料を獲得\"、\"ハイプ済み\"、\"新着\"、\"こちらも視聴\"、\"商品(s)\"、\"おすすめ\"などのラベルを非表示にします</string>
   <string name="morphe_hide_view_count_title">視聴回数を非表示</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"制限事項:
@@ -409,7 +409,6 @@ AI について扱っているだけのチャンネルや、動画の一部に A
 • すべてのアイテムを非表示にすると、コメントセクション全体が非表示になります"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">横スワイプ欄のフィルタ</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">非表示にする、コメント セクションの横スワイプ欄のタイトルを改行区切りで入力してください</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI による「チャットの要約」を非表示</string>
   <string name="morphe_hide_comments_channel_guidelines_title">チャンネルのガイドラインを非表示</string>
   <string name="morphe_hide_comments_contexts_title">コメントの表示方法のヒントを非表示</string>
   <string name="morphe_hide_comments_by_members_header_title">「メンバーによるコメント」ヘッダーを非表示</string>
@@ -418,12 +417,6 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_hide_comments_create_a_short_button_title">「ショート動画を作成」ボタンを非表示</string>
   <string name="morphe_hide_comments_filter_bar_options_title">コメント欄で基本のフィルタボタン以外を非表示</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">「人気順」「新しい順」以外の、コメント欄のフィルタボタンをすべて非表示にします</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">ギフト アニメーションとギフトカードを非表示</string>
-  <string name="morphe_hide_comments_gift_button_title">ギフトボタンを非表示</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">チャット欄の投げ銭表示を無効化</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">ライブチャットの下部へスクロールボタンを非表示</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">チャット入力欄の吹き出しを非表示</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">チャット入力欄付近に吹き出し形式のポップアップで表示される、チャンネル登録者のみモードのライブ配信にチャットを送信する際の注意事項などの、チャットに関するヒントを非表示にします</string>
   <string name="morphe_hide_comments_menu_button_title">メニューボタンを非表示</string>
   <string name="morphe_hide_comments_menu_button_summary">各コメントの右端に表示される 3 点メニューボタンを非表示にします</string>
   <string name="morphe_hide_comments_none_yet_title">「まだコメントはありません」のプレビューを非表示</string>
@@ -432,14 +425,23 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_hide_comments_preview_comment_hidden">Morphe によってコメントが非表示になりました…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">コメントのプレビューカードを非表示</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">コメントボタンに表示されるスライディングカードとページインジケーターを非表示にします</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Timed Reaction を非表示</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">コメント欄やライブ配信のチャット欄で絵文字を使ってリアクションする機能 (ハート アイコン ボタン) を非表示にします</string>
-  <string name="morphe_hide_comments_top_fans_button_title">「トップファン」ボタンを非表示</string>
   <string name="morphe_hide_comments_topics_title">\"トピック\"を非表示にする</string>
   <string name="morphe_hide_comments_topics_summary">\"トピック\"フィルターバーのオプションと、動画下の\"トピック\"コメントプレビューを非表示にします</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">「コミュニティにアクセス」を非表示</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">テキスト内の検索リンクを除去</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">テキスト内の単語やフレーズに埋め込まれた虫眼鏡アイコン付きの検索リンクを取り除き、通常のテキストに戻します</string>
+  <string name="morphe_live_chat_screen_title">ライブチャット</string>
+  <string name="morphe_live_chat_screen_summary">ライブチャットに表示するコンポーネントを設定します</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI による「チャットの要約」を非表示</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">ドネーションバーを非表示</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">ギフト アニメーションとギフトカードを非表示</string>
+  <string name="morphe_hide_live_chat_gift_button_title">ギフトボタンを非表示</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">最下部までスクロールボタンを非表示</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Timed Reaction を非表示</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">ライブチャットで絵文字を使ってリアクションする機能のボタンを非表示にします</string>
+  <string name="morphe_hide_live_chat_tooltips_title">ツールチップを非表示</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">チャット入力欄付近に吹き出し形式のポップアップで表示される、チャンネル登録者のみモードのライブ配信にチャットを送信する際の注意事項などの、チャットに関するヒントを非表示にします</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">「トップファン」ボタンを非表示</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">プレーヤー オーバーレイの歯車アイコンボタンから呼び出されるメニューに表示するコンポーネントを設定します</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1222,6 +1224,7 @@ APIキーは決して共有しないでください。アクセス権を持つ�
   <string name="morphe_fullscreen_large_seekbar_title">全画面表示のシークバーを拡大</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">ショートを非表示</string>
+  <string name="morphe_shorts_feed_category_title">ショート フィード</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">ホームフィードと関連動画で非表示</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1232,6 +1235,8 @@ APIキーは決して共有しないでください。アクセス権を持つ�
   <string name="morphe_shorts_player_screen_summary">ショート プレーヤーに表示するコンポーネントを設定します</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ダブルタップによる高評価を無効化</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">横方向のスワイプを無効化</string>
+  <string name="morphe_hide_shorts_posts_title">投稿を非表示</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">アクションボタンのラベルを非表示</string>
   <string name="morphe_hide_shorts_ai_button_title">AI ボタンを非表示</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">「オートダビング」ラベルを非表示</string>
   <string name="morphe_hide_shorts_effect_button_title">効果ボタンを非表示</string>
@@ -1242,7 +1247,6 @@ APIキーは決して共有しないでください。アクセス権を持つ�
   <string name="morphe_hide_shorts_info_panel_title">情報パネルを非表示</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">高評価ボタンの噴水アニメーションを非表示</string>
-  <string name="morphe_hide_shorts_live_preview_title">ライブ プレビューを非表示</string>
   <string name="morphe_hide_shorts_location_label_title">位置情報ラベルを非表示</string>
   <string name="morphe_hide_shorts_new_posts_button_title">「新しい投稿」ボタンを非表示</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">一時停止オーバーレイのボタンを非表示</string>
@@ -1420,6 +1424,9 @@ Automotive レイアウト
   <string name="morphe_change_start_page_entry_your_clips">クリップ</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">起動時のショートの再開を無効化</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">シークレット モードでのスクロールを有効にする</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">視聴履歴を使用せずに、シークレット モードでおすすめのショートを表示します</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">ショート動画を開くプレーヤー</string>
   <string name="morphe_shorts_player_type_shorts">ショート プレーヤー</string>
@@ -1436,17 +1443,11 @@ Automotive レイアウト
   <string name="morphe_shorts_autoplay_flyout_title_off">ショートの自動再生 · オフ</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">ショートの自動再生をオンにしました</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">ショートの自動再生をオフにしました</string>
-  <string name="morphe_skip_live_shorts_title">ショートライブをスキップ</string>
-  <string name="morphe_skip_live_shorts_summary">ショートのフィードに表示されるライブ配信をスキップします</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
   <string name="morphe_shorts_clear_screen_button_title">「画面をクリア」ボタンを表示</string>
-  <string name="morphe_shorts_clear_screen_button_summary">ショートプレーヤーのメニューボタンの下に、ショート上のすべてを非表示にするボタンを表示します。これはメニューの「画面をクリア」と同じ機能です</string>
-  <string name="morphe_shorts_clear_screen_button_label">解除</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">ボタンをアイコンのみで表示</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">ショートのアクションボタンのラベルが非表示になり、高評価数とコメント数が表示されます</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">ショートのアクションボタンのラベルが表示されます</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">画面をクリア</string>
   <string name="morphe_shorts_download_action_button_title">ダウンロードボタンを表示</string>
-  <string name="morphe_shorts_download_action_button_summary">ショートプレーヤーのメニューボタンの下にダウンロードボタンを表示します</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">フィードで再生</string>
   <string name="morphe_playback_in_feeds_entry_always_on">常に有効</string>

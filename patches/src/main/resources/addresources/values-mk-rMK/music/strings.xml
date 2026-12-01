@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Овозможи прекинувач за аудио/видео</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Обидете се да ги смените аудио верзијата на траката и официјалното музичко видео</string>
+  <string name="morphe_music_audio_video_switch_no_video">Не е пронајден музички спот за оваа песна</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Не е пронајдена песна за овој музички спот</string>
   <string name="morphe_music_auto_song_version_title">Секогаш пуштај ја верзијата на песната</string>
   <string name="morphe_music_auto_song_version_summary">Ги заменува официјалните музички видеа во ретката со одговарачката песна. Потребно е поставката на апликацијата \'Не пуштај музички видеа\' да биде вклучена. Траките без точно совпаѓање остануваат непроменети</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling автоматски ја синхронизира вашата употреба на YouTube Music со вашиот Last.fm или ListenBrainz профил
 
 За да се осигурате дека scrobbling е синхронизиран за време на репродукција во позадина, проверете дали употребата на батеријата на апликацијата YouTube Music е наместена на \"Неограничена\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Прикажи ја песната што се 재생ира на твојот Discord профил</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Овозможи Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord сметка</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Најавен како %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Не сте најавени. Допрете за да се најавите</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Не е потребно, апликацијата Discord на овој уред ја прикажува нутрата. Допрете за сепак да се најавите</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Неуспешна најава во Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Неуспешна најава во Discord, не е инсталиран веб-прелистувач</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Приказ</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Прикажи временски ознаки</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Прикажи го поминатото и преостанатото време од траката</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Прикажи го името на албумот</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Прикажи го името на албумот со уметничкото дело</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Прикажи копче</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Прикажи копче што ја отвора песната во YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Скриј кога е паузирано</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Отстрани ја песната од вашиот профил додека репродукцијата е паузирана</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Исчисти метаподатоци</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Отстрани непотребни делови како \"Official Video\", \"Remastered\" и \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Име на активност</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Уметник</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Наслов на песната</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Прва линија</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Заменители: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Втора линија</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Заменители: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Наслов на копчето</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Текст на копчето што ја отвора песничката</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence ја прикажува песната што се репродуцира на вашиот Discord профил
+
+Ако апликацијата Discord е инсталирана на овој уред, таа ја прикажува песната на сметката на која е најавена. Во спротивно, најавете се со вашата Discord сметка
+
+Ако песната не се појавува, вклучете ја опцијата \"Сподели ги твоите детектирани активности со другите\" во поставките за приватност на активностите на Discord
+
+За да продолжи да работи за време на репродукција во позадина, поставете ја употребата на батеријата за YouTube Music на \"Неограничено\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Прескокни песни од изведувачи за кои заедницата пријавила дека се AI</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">Го прикажува тековниот стих на заклучениот екран, Android Auto и Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Прикажи стихови во мини-плеер</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Го прикажува тековниот ред во мини-плејорот, при што траката е преместена во поднасловот</string>
+  <string name="morphe_music_lyrics_player_live_title">Прикажи текст во живо под насловот на траката</string>
+  <string name="morphe_music_lyrics_player_live_summary">Прикажува синхронизиран караоке преглед во една линија под насловот на песната и изведувачот. Следи само активен превод, само романизација или двоен режим</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Преземање текст</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Песната започнува</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Музиката започнува</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Вовед</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Започнува наскоро</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Инструментално</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Инструментална пауза</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Музичка пауза</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Интерлудиум</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Текстот заврши</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Крај на текстот</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Инструментален аутро</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Аутро</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Формат на наслов на песна/изведувач</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Формат на траката прикажана со текстот во Miniplayer-от и MediaSession. {t} е насловот, {a} е изведувачот, а {v} е верзијата, како на пример Acoustic, кога изворот на текстот обезбедува таква. Текстот помеѓу двоеточја се прикажува само кога секоја променлива во него има вредност; напишете \\: за обично двоеточје. Секоја линија се прикажува по ред, менувајќи се кога ќе се промени текстот</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Формат на линија од текстот</string>

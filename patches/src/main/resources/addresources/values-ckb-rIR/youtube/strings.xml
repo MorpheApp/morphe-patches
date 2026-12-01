@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • ڕەفەکانی Shorts لەوانەیە هێشتا کاتی ئەپڵۆدکردن پیشان بدەن
 • لەگەڵ دیزاینی ئۆتۆمۆبیل کار ناکات"</string>
   <string name="morphe_hide_video_thumbnail_title">شاردنەوەی وێنەی بچووکی ڤیدیۆ</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">شاردنەوەی لیبێڵەکانی ڤیدیۆ</string>
-  <string name="morphe_hide_video_labels_summary">لیبێڵەکانی وەک \'Auto-dubbed\' / \'Dubbed\'، \'Earns commission\'، \'Hyped\'، \'People also watched\'، \'product(s)\' و \'You might also like\' دەشارێتەوە</string>
+  <string name="morphe_hide_video_labels_summary">ناشانی وەک \'Auto-dubbed\' / \'Dubbed\'، \'Earns commission\'، \'Hyped\'، \'New\'، \'People also watched\'، \'product(s)\' و \'You might also like\' دەشارێتەوە</string>
   <string name="morphe_hide_view_count_title">شاردنەوەی ژمارەی بینەران</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"سنووردارییەکان:
@@ -409,7 +409,6 @@ Second \"item\" text"</string>
 • شاردنەوەی هەموو بابەتەکان، بەشی کۆمێنتەکان بە تەواوی دەشارێتەوە"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">فلتەری کارۆسێلی کۆمێنتەکان</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">ناوەکانی کارۆسێڵی کۆمێنتەکان بنوسە بۆ فلتەرکردن، بە دێڕی نوێ جیاکراون</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">شاردنەوەی پوختەی چاتی AI</string>
   <string name="morphe_hide_comments_channel_guidelines_title">شاردنەوەی ڕێنماییەکانی کەناڵ</string>
   <string name="morphe_hide_comments_contexts_title">شاردنەوەی نامەکانی کۆنتێکست</string>
   <string name="morphe_hide_comments_by_members_header_title">شاردنەوەی سەرنووسەی \'کۆمێنتەکان لەلایەن ئەندامانەوە\'</string>
@@ -418,12 +417,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">شاردنەوەی دوگمەی \'دروستکردنی کورت\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">شاردنەوەی بژاردەکانی شریتی فلتەر</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">هەموو بژاردەکانی شریتی فلتەر دەشارێتەوە جگە لە \'بەرزترین\' و \'نوێترین\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">ئەنیمەیشن و کارتەکانی دیاری بشارەوە</string>
-  <string name="morphe_hide_comments_gift_button_title">دوگمەی دیاری بشارەوە</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">شاردنەوەی شریتی بەخشەرانی چاتی ڕاستەوخۆ</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">دوگمەی سکرۆڵی بۆ خوارەوەی چاتی ڕاستەوخۆ بشارەوە</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">شاردنەوەی تێبینییەکانی چاتی ڕاستەوخۆ</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">پۆپئەپەکانی تێبینی دەشارێتەوە کە لە نزیک شریتی داخڵکردنی چات دەردەکەون، وەک ئاگادارییەکەی چاتی تەنها بۆ بەشداربووان</string>
   <string name="morphe_hide_comments_menu_button_title">شاردنەوەی دوگمەی مێنیۆ</string>
   <string name="morphe_hide_comments_menu_button_summary">دوگمەی مێنیۆی ٣-خاڵی هەر کۆمێنتێک دەشارێتەوە</string>
   <string name="morphe_hide_comments_none_yet_title">شاردنی پێشنرووی \'تا ئێستا هیچ کۆمێنتێک نییە\'</string>
@@ -432,14 +425,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">کۆمێنتەکە لەلایەن Morpheـەوە شاردراوەتەوە…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">شاردنەوەی کارتەکانی پێشبینینی کۆمێنت</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">کارتە لێخوڕەکان و نیشاندەری لاپەڕەی کە لەسەر دوگمەی کۆمێنتەکان پیشان دەدرێت دەشارێتەوە</string>
-  <string name="morphe_hide_comments_timed_reactions_title">شاردنەوەی کاردانەوە کاتدارەکان</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Hides the feature that allows users to react with emojis in the comments section and live chat</string>
-  <string name="morphe_hide_comments_top_fans_button_title">شاردنەوەی دوگمەی \'فانە سەرەکییەکان\'</string>
   <string name="morphe_hide_comments_topics_title">شاردنی \'بابەتەکان\'</string>
   <string name="morphe_hide_comments_topics_summary">باری فلتەری \'بابەتەکان\' و پێشوەکشتەکانی کۆمێنت و \'بابەت\' لە خوار ڤیدیۆکەدا دەشارێتەوە</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">شاردنی بەشی \'سەردانی کۆمەڵگە بکە\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">پاککردنەوەی لینکەکانی گەڕانی دیاریکراو</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">لینکەکانی گەڕانی دیاریکراو پاک دەکاتەوە، تەنها دەقە ئەسڵییە سادەکە دەهێڵێتەوە</string>
+  <string name="morphe_live_chat_screen_title">چاتی ڕاستەوخۆ</string>
+  <string name="morphe_live_chat_screen_summary">دیاری بکە کام پێکهاتە لە چاتی ڕاستەوخۆدا دەردەکەون</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">شاردنەوەی پوختەی چاتی AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">شاردنەوەی شریتی بەخشەران</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">شاردنەوەی ئەنیمەیشن و کارتەکانی دیاری</string>
+  <string name="morphe_hide_live_chat_gift_button_title">شاردنەوەی دوگمەی دیاری</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">شاردنەوەی دوگمەی سکرۆڵکردن بۆ خوارەوە</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">شاردنەوەی کاردانەوە کاتدارەکان</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">ئەو دوگمەیە دەشارێتەوە کە ڕێگە بە بەکارهێنەران دەدات بە ئیمۆجی کاردانەوە نیشان بدەن لە چاتی ڕاستەوخۆدا</string>
+  <string name="morphe_hide_live_chat_tooltips_title">شاردنەوەی تێبینییەکانی ڕێنمایی</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">پاپ-ئەپەکانی تێبینییەکانی ڕێنمایی دەشارێتەوە کە لە نزیک شریتی داخڵکردنی چات دەردەکەون، وەک ئاگاداری چاتی تەنها بۆ بەشداربووان</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">شاردنەوەی دوگمەی \'فانە سەرەکییەکان\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">دیاری بکە کام پێکهاتەکان لە مینیۆی flyout دەردەکەون</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1222,6 +1224,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">چالاککردنی شریتی کاتی گەورە لە شاشەی تەواودا</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">شاردنەوەی Shorts</string>
+  <string name="morphe_shorts_feed_category_title">فیدى Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">بشارە لە فییدی سەرەکی &amp; ڤیدیۆکانی پەیوەندیدار</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1232,6 +1235,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">دیاری بکە کام پێکهاتەکان لە پلەیەری Shorts دەردەکەون</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ناچالاککردنی دووجار کلیککردن بۆ لایک</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ناچالاککردنی ڕاکێشانی ئاسۆیی</string>
+  <string name="morphe_hide_shorts_posts_title">پۆستەکان بشارەوە</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">ناونیشانەکانی دوگمەی کرداری Shorts بشارەوە</string>
   <string name="morphe_hide_shorts_ai_button_title">شاردنەوەی دوگمەی AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">شاردنەوەی لەیبڵی \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_effect_button_title">شاردنەوەی دوگمەی Effect</string>
@@ -1242,7 +1247,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">شاردنەوەی پانێڵی زانیاری</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">شاردنەوەی ئەنیمەیشنی فۆنتانی دوگمەی Like</string>
-  <string name="morphe_hide_shorts_live_preview_title">شاردنەوەی پێشبینینی ڕاستەوخۆ</string>
   <string name="morphe_hide_shorts_location_label_title">شاردنەوەی ناوی شوێن</string>
   <string name="morphe_hide_shorts_new_posts_button_title">شاردنەوەی دوگمەی \'پۆستە نوێکان\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">شاردنەوەی دوگمەکانی پۆشینی وەستاو</string>
@@ -1420,6 +1424,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">کلیپەکانی تۆ</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">ناچالاککردنی بەردەوامبوون لە کاتی دەستپێکردن</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">چالاککردنی سکرۆڵکردن لە شێوەی نادیار</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">پێشنیاری Shorts نیشان دەدات لە کاتی بەکارهێنانی شێوەی نادیار، بەبێ بەکارهێنانی مێژووی بینینت</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">کردنەوەی Shorts بە</string>
   <string name="morphe_shorts_player_type_shorts">پلەیەری Shorts</string>
@@ -1436,17 +1443,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">لێدانی خۆکاری Shorts · ناچالاکە</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">لێدانی خۆکاری Shorts چالاککرا</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">لێدانی خۆکاری Shorts ناچالاککرا</string>
-  <string name="morphe_skip_live_shorts_title">بە تێپەڕاندنی Shorts-ی ڕاستەوخۆ</string>
-  <string name="morphe_skip_live_shorts_summary">بە تێپەڕاندنی پەخشانە ڕاستەوخۆکان کە لە فییدی Shorts دەردەکەون</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">دوگمەی پاککردنەوەی شاشە نیشان بدە</string>
-  <string name="morphe_shorts_clear_screen_button_summary">دوگمەیەک لە خوار دوگمەی مێنیو لە پلییەرى Shorts نیشان دەدات کە هەموو شتێک لەسەر Shortەکە دەشارێتەوە، ڕێک وەک پاککردنەوەی شاشە لە مێنیودا</string>
-  <string name="morphe_shorts_clear_screen_button_label">پاککردنەوە</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">ناونیشانەکانی دوگمەی کردارەکان بشارەوە</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">ناونیشانەکانی دوگمەی کرداری Shorts دەشاردرێنەوە، ژمارەی لایک و کۆمێنتەکان پیشان دەدرێن</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">ناونیشانەکانی دوگمەی کرداری Shorts پیشان دەدرێن</string>
-  <string name="morphe_shorts_download_action_button_title">پیشاندانی دوگمەی داگرتن</string>
-  <string name="morphe_shorts_download_action_button_summary">دوگمەیەک بۆ دابەزاندن لە خوار دوگمەی مینیۆی پلەیەری Shorts پیشان دەدات</string>
+  <string name="morphe_shorts_clear_screen_button_title">دوگمەی \'پاککردنەوەی شاشە\' پیشان بدە</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">پاککردنەوەی شاشە</string>
+  <string name="morphe_shorts_download_action_button_title">دوگمەی داگرتن پیشان بدە</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">لێدانەوە لە فیدەکاندا</string>
   <string name="morphe_playback_in_feeds_entry_always_on">هەمیشە چالاکە</string>

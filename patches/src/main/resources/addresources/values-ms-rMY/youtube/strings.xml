@@ -119,9 +119,9 @@ Perubahan termasuk:
 • Laci Shorts mungkin masih menunjukkan masa muat naik
 • Tidak berfungsi dengan tataletak automotif"</string>
   <string name="morphe_hide_video_thumbnail_title">Sorokkan imej kenit video</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Sorokkan label video</string>
-  <string name="morphe_hide_video_labels_summary">Menyembunyikan label seperti \'Alih suara automatik\' / \'Dialih suara\', \'Mendapat komisen\', \'Hype\', \'Orang lain juga menonton\', \'produk(s)\' dan \'Anda mungkin juga suka\'</string>
+  <string name="morphe_hide_video_labels_summary">Menyembunyikan label seperti \'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'New\', \'People also watched\', \'product(s)\' dan \'You might also like\'</string>
   <string name="morphe_hide_view_count_title">Sorokkan jumlah tontonan</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Batasan:
@@ -408,7 +408,6 @@ Had:
 • Menyembunyikan semua item akan menyembunyikan keseluruhan bahagian komen"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Penapis carousel komen</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Masukkan nama korsel komen untuk menapis, dipisahkan oleh baris baru</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Sorokkan ringkasan sembang AI</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Sorokkan garis panduan saluran</string>
   <string name="morphe_hide_comments_contexts_title">Sorokkan mesej konteks</string>
   <string name="morphe_hide_comments_by_members_header_title">Sorokkan pengepala \'Komen oleh ahli\'</string>
@@ -417,12 +416,6 @@ Had:
   <string name="morphe_hide_comments_create_a_short_button_title">Sorokkan butang \'Buat Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Sembunyikan pilihan bar penapis</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Menyembunyikan semua pilihan bar penapis kecuali \'Utama\' dan \'Terbaharu\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Sorokkan animasi dan kad hadiah</string>
-  <string name="morphe_hide_comments_gift_button_title">Sorokkan butang Hadiah</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Sembunyikan bar penderma sembang langsung</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Sembunyikan butang skrol ke bawah sembang langsung</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Sembunyikan tip alat sembang langsung</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Menyembunyikan popup tip yang dipaparkan berhampiran bar input sembang, seperti notis sembang hanya untuk pelanggan</string>
   <string name="morphe_hide_comments_menu_button_title">Sorokkan butang Menu</string>
   <string name="morphe_hide_comments_menu_button_summary">Menyembunyikan butang menu 3-titik bagi setiap komen</string>
   <string name="morphe_hide_comments_none_yet_title">Sembunyikan pratonton \'Tiada komen lagi\'</string>
@@ -431,14 +424,23 @@ Had:
   <string name="morphe_hide_comments_preview_comment_hidden">Komen disembunyikan oleh Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sembunyikan kad pratonton komen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Menyembunyikan kad lungsur dan penunjuk halaman yang dipaparkan pada butang komen</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Sembunyikan reaksi mengikut masa</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Menyembunyikan ciri yang membolehkan pengguna bertindak balas dengan emoji dalam bahagian komen dan sembang langsung</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Sorokkan butang \'Peminat utama\'</string>
   <string name="morphe_hide_comments_topics_title">Sembunyikan \'Topik\'</string>
   <string name="morphe_hide_comments_topics_summary">Menyembunyikan pilihan bar penapis \'Topik\' dan pratonton komen \'Topik\' di bawah video</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Sembunyikan bahagian \'Kunjungi Komuniti\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Bersihkan pautan carian yang diserlahkan</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Menyahjangkit pautan carian yang disorot, meninggalkan teks biasa yang asal sahaja</string>
+  <string name="morphe_live_chat_screen_title">Sembang langsung</string>
+  <string name="morphe_live_chat_screen_summary">Pilih komponen yang muncul dalam sembang langsung</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Sorokkan ringkasan sembang AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Sorokkan bar penderma</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Sorokkan animasi dan kad hadiah</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Sorokkan butang Hadiah</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Sorokkan butang skrol ke bawah</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Sorokkan reaksi bertimasa</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Menyorokkan butang yang membolehkan pengguna bertindak balas dengan emoji dalam sembang langsung</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Sorokkan tip alat</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Menyorokkan pop-up tip alat yang dipaparkan berhampiran bar input sembang, seperti notis sembang untuk pelanggan sahaja</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Sorokkan butang \'Peminat utama\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Pilih komponen yang akan muncul pada menu flyout</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Untuk mengakses Tetapan, aktifkan butang Tetapan melalui Umum → Bar Alat → T
   <string name="morphe_fullscreen_large_seekbar_title">Dayakan seekbar besar skrin penuh</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Sembunyikan Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Suapan Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Sorokkan dalam suapan Utama &amp; video berkaitan</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Untuk mengakses Tetapan, aktifkan butang Tetapan melalui Umum → Bar Alat → T
   <string name="morphe_shorts_player_screen_summary">Pilih komponen yang muncul dalam pemain Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Matkan ketik dua kali untuk suka</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Nyahaktifkan leretan mendatar</string>
+  <string name="morphe_hide_shorts_posts_title">Sembunyikan hantaran</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Sorokkan label butang tindakan</string>
   <string name="morphe_hide_shorts_ai_button_title">Sorokkan butang AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sorokkan label \'Alih suara automatik\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Sorokkan butang Kesan</string>
@@ -1241,7 +1246,6 @@ Untuk mengakses Tetapan, aktifkan butang Tetapan melalui Umum → Bar Alat → T
   <string name="morphe_hide_shorts_info_panel_title">Sorokkan panel maklumat</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Sorokkan animasi pancutan butang Suka</string>
-  <string name="morphe_hide_shorts_live_preview_title">Sorokkan pratonton langsung</string>
   <string name="morphe_hide_shorts_location_label_title">Sorokkan label lokasi</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Sorokkan butang \'Hantaran baharu\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Sorokkan butang overlay jeda</string>
@@ -1419,6 +1423,9 @@ Tata letak automotif
   <string name="morphe_change_start_page_entry_your_clips">Klip anda</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Nyahaktifkan sambung semula semasa permulaan</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Dayakan tatalan dalam mod inkognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Menunjukkan Shorts yang disyorkan semasa dalam mod inkognito, tanpa menggunakan sejarah tontonan anda</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Buka Shorts dengan</string>
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
@@ -1435,17 +1442,11 @@ Tata letak automotif
   <string name="morphe_shorts_autoplay_flyout_title_off">Main putar automatik Shorts · Mati</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Autoplay Shorts dihidupkan</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts dimatikan</string>
-  <string name="morphe_skip_live_shorts_title">Langkau Shorts langsung</string>
-  <string name="morphe_skip_live_shorts_summary">Melangkau penstriman langsung yang muncul dalam suapan Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Tunjukkan butang kosongkan skrin</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Menunjukkan butang di bawah butang menu pemain Shorts yang menyembunyikan semua perkara di atas Short, sama seperti Kosongkan skrin dalam menu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Kosongkan</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Sorokkan label butang tindakan</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Label butang tindakan Shorts disorokkan, jumlah suka dan komen dipaparkan</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Label butang tindakan Shorts dipaparkan</string>
-  <string name="morphe_shorts_download_action_button_title">Tunjukkan butang muat turun</string>
-  <string name="morphe_shorts_download_action_button_summary">Memaparkan butang muat turun di bawah butang menu pemain Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">Tunjukkan butang \'Kosongkan Skrin\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Kosongkan Skrin</string>
+  <string name="morphe_shorts_download_action_button_title">Tunjukkan butang Muat turun</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Main balik dalam suapan</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sentiasa aktif</string>

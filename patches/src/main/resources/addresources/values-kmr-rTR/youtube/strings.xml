@@ -119,9 +119,9 @@ Guherînên ku tê de hene:
 • Refên Shorts dibe ku hîn jî dema barkirinê nîşan bidin
 • Li ser layouta otomobîlê naxebite"</string>
   <string name="morphe_hide_video_thumbnail_title">Thumbnaila vîdyoyê veşêre</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Labelên vîdyoyê veşêre</string>
-  <string name="morphe_hide_video_labels_summary">Labelên wekî \'Bi şêweya otomatîk hatî dublekirin\' / \'Hatî dublekirin\', \'Komîsyon qezenc dike\', \'Hype\' kirî, \'Mirovên din jî temaşe kirin\', \'berhem(ên)\' û \'Dibe ku tu jê hez bikî\' veşêre</string>
+  <string name="morphe_hide_video_labels_summary">Nîşanên wekî \'Bi otomatîk duble kirî\' / \'Duble kirî\', \'Komîsyona qezenc dike\', \'Hyped\', \'Nû\', \'Mirovên din jî temaşe kirin\', \'berhem(an)\' û \'Dibe ku tu jipelebikeyî\' vedişêre</string>
   <string name="morphe_hide_view_count_title">Hejmara dîtinên veşêre</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Sînorkirin:
@@ -408,7 +408,6 @@ Sînordarî:
 • Veşartina hemû bandan, tevahiya beşa şîroveyan veşartiye"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Fîltera karûsela şîroveyan</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Navên karûsela şîroveyan ku hûn bi wan fîltre bikin, bi xêzên nû ji hev cuda binivîsin</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Xelîza xebatî ya AI veşêrin</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Rêberiya kanala veşêrin</string>
   <string name="morphe_hide_comments_contexts_title">Peyamên kontekstê veşêre</string>
   <string name="morphe_hide_comments_by_members_header_title">Serlêka \'Şiroveyên endam\' veşêrin</string>
@@ -417,12 +416,6 @@ Sînordarî:
   <string name="morphe_hide_comments_create_a_short_button_title">Bişkoka \'Kurîna Short\' veşêrin</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Vebijarkên barê fîlterê veşêre</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Hemû vebijarkên barê fîlterê ji bilî \'Top\' û \'Newest\' veşêre</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Animasyona diyarî û kartên diyariyê veşêre</string>
-  <string name="morphe_hide_comments_gift_button_title">Bişkoja Gift veşêre</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Barê bexşdarên chata zindî veşêre</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Bişkoja çûyîna binê chata zindî veşêre</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Pêşniyarên çata zindî veşêre</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Pêşniyarên ku nêzîka barê nivîsînê ya çatê têne nîşandan, wekî agahdariya çata tenê abone, vedişêre.</string>
   <string name="morphe_hide_comments_menu_button_title">Butona Menu veşêre</string>
   <string name="morphe_hide_comments_menu_button_summary">Bişkoja menuya 3-xalan a her şîroveyê veşêre</string>
   <string name="morphe_hide_comments_none_yet_title">Pêşbervanya \'Hîşta tu koment nîn in\' veşêre</string>
@@ -431,14 +424,23 @@ Sînordarî:
   <string name="morphe_hide_comments_preview_comment_hidden">Şîrove ji aliyê Morphe ve hate veşartin…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Kartên şîroveyên pêşdîtinê veşêre</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Kartên xişandinê û nîşandera rûpelê ku li ser bişkoja şîroveyan tê nîşandan veşêre</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Reaksiyonên bi demê veşêre</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Taybetmendiya ku dihêle bikarhêner bi emojiyan bersivê bidin di beşa şîroveyan û chata zindî de veşêre</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Bişkoja \'Top fans\' veşêre</string>
   <string name="morphe_hide_comments_topics_title">\'Mijar\' veşire</string>
   <string name="morphe_hide_comments_topics_summary">Optiona şirîteya şirîna \'Mijar\' û pêşniviyên şîroveyên \'Mijar\' ên bin vîdyoyê veşire</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Beşa \'Serdana Civakê bike\' veşêre</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Girêdên lêgerînê yên ronahîkirî paqij bike</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Girêdên lêgerînê yên ronahîkirî paqij dike, tenê nivîsa asayî tê hiştin</string>
+  <string name="morphe_live_chat_screen_title">Chata zindî</string>
+  <string name="morphe_live_chat_screen_summary">Hilbijêre kîjan pêkhate di chata zindî de xuya bibin</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Kurteya chata AI veşêre</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Barê donatoran veşêre</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Animasyona diyarî û kartên diyariyê veşêre</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Bişkoja Gift veşêre</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Bişkoja çûyîna binê chata zindî veşêre</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Reaksiyonên demdar veşêre</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Bişka ku dihêle bikarhêner bi emojiyan bersivê bidin di chata zindî de veşêre</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Tooltipan veşêre</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Popupên tooltip ên ku li nêzî şirîta input a chatê xuya dibin, wekî agahdariya chata tenê ji bo aboneyan, veşêre</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Bişkoja \'Top fans\' veşêre</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Hilbijêre kîjan pêkhate di menuya flyoutê de xuya bibin</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Ji bo gihîştina Settings, bişkokeya Settings bi rêya General → Toolbar →
   <string name="morphe_fullscreen_large_seekbar_title">Barê lêgerînê yê mezin di tam-ekranê de çalak bike</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts veşêre</string>
+  <string name="morphe_shorts_feed_category_title">Fîda Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Di Home feed û vîdyoyên têkildar de veşêre</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Ji bo gihîştina Settings, bişkokeya Settings bi rêya General → Toolbar →
   <string name="morphe_shorts_player_screen_summary">Hilbijêre kîjan pêkhate di lîstikvana Shorts de xuya bibin</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Hezkirina bi du-tikandinê asteng bike</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Kişandina horizontal asteng bike</string>
+  <string name="morphe_hide_shorts_posts_title">Postan veşêre</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Etîketên bişkojên çalakiyê veşêre</string>
   <string name="morphe_hide_shorts_ai_button_title">Bişkoja AI veşêre</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Etîketa \'Auto-dubbed\' veşêre</string>
   <string name="morphe_hide_shorts_effect_button_title">Bişkoja Effect veşêre</string>
@@ -1241,7 +1246,6 @@ Ji bo gihîştina Settings, bişkokeya Settings bi rêya General → Toolbar →
   <string name="morphe_hide_shorts_info_panel_title">Panela agahdariyê veşêre</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Anîmasyona kaniya bişkoja Like veşêre</string>
-  <string name="morphe_hide_shorts_live_preview_title">Pêşdîtina zindî veşêre</string>
   <string name="morphe_hide_shorts_location_label_title">Etîketa cihê veşêre</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'Posteyên nû\' veşêre</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Bişkojên pêşandana sekinî veşêre</string>
@@ -1419,6 +1423,9 @@ Layouta otomotîvê
   <string name="morphe_change_start_page_entry_your_clips">Klîpên te</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Berdewamkirina destpêkê ya Shorts neçalak bike</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Scollîna di moda incognito de aktive bike</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Shortsên pêşniyarkirî di moda incognito de nîşan dide, bêyî ku dîroka temaşêkirina we bikar bîne</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts vekin bi</string>
   <string name="morphe_shorts_player_type_shorts">Lîstikvana Shorts</string>
@@ -1435,17 +1442,11 @@ Layouta otomotîvê
   <string name="morphe_shorts_autoplay_flyout_title_off">Lîstkirina otomatîk a Shorts · Girtî</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Autoplay Shorts hat vekirin</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts hat girtin</string>
-  <string name="morphe_skip_live_shorts_title">Shortsên zindî derbas bike</string>
-  <string name="morphe_skip_live_shorts_summary">Weşanên zindî yên ku di feeda Shorts de xuya dibin derbas dike</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Bişkoja paqijkirina ekranê nîşan bide</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Li bin bişkoja menyuyê ya playerê Shorts bişkojekê nîşan dide ku hertişt li ser Short vedişêre, wekî Paqijkirina ekranê di menyuyê de</string>
-  <string name="morphe_shorts_clear_screen_button_label">Paqij bike</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Etîketên bişkojên aksiyonê veşêre</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etîketên bişkojên aksiyonê yên Shorts veşartî ne, hejmarên \'like\' û şîroveyan têne nîşandan</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etîketên bişkojên aksiyonê yên Shorts têne nîşandan</string>
-  <string name="morphe_shorts_download_action_button_title">Bişkoja download nîşan bide</string>
-  <string name="morphe_shorts_download_action_button_summary">Bişkojeke download li bin bişkoja menyuyê ya lêyera Shorts nîşan dide</string>
+  <string name="morphe_shorts_clear_screen_button_title">Bişkoja \'Ekranê Paqij Bike\' nîşan bide</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Ekranê Paqij Bike</string>
+  <string name="morphe_shorts_download_action_button_title">Bişkoja Download nîşan bide</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lêdana di feedan de</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Her dem</string>

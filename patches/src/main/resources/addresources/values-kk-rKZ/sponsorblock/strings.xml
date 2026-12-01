@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Болдырмау хабарландыруының қанша уақыт бойы көрініп тұратынын орнатыңыз</string>
   <string name="morphe_sb_video_length_without_segments_title">Бейне ұзақтығын сегменттерсіз көрсету</string>
   <string name="morphe_sb_video_length_without_segments_summary">Іздеу жолағында көрсетілетін бейненің жалпы ұзақтығынан барлық сегменттерді алып тастайды</string>
+  <string name="morphe_sb_chapters_title">SponsorBlock тарауларын көрсету</string>
+  <string name="morphe_sb_chapters_entry_1">Ешқашан</string>
+  <string name="morphe_sb_chapters_entry_2">Түпнұсқа тарауларды қолдану</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock тарауларын қолдану</string>
+  <string name="morphe_sb_chapters_entry_4">Түпнұсқа тараулармен біріктіру</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Тараулар</string>
   <string name="morphe_sb_create_segment_category_title">Жаңа сегменттерді жасау</string>
   <string name="morphe_sb_create_new_segment_title">\'Жаңа сегмент жасау\' батырмасын көрсету</string>
   <string name="morphe_sb_create_new_segment_summary">Бейнеойнатушыға жаңа SponsorBlock сегменттерін жіберуге мүмкіндік беретін батырманы қосады</string>
@@ -148,9 +155,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s-ден %2$s-қа дейін</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Ұпайы: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Дауыстар %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Бұғатталған</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Тарау: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Сегмент санатын таңдаңыз</string>
   <string name="morphe_sb_new_segment_disabled_category">Баптауларда категория өшірілген. Жіберу үшін категорияны қосыңыз</string>
   <string name="morphe_sb_new_segment_title">Жаңа SponsorBlock сегменті</string>

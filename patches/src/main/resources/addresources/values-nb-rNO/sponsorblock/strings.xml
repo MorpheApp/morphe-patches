@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Angi hvor lenge angre-varselet skal være synlig</string>
   <string name="morphe_sb_video_length_without_segments_title">Vis videoens lengde uten segmenter</string>
   <string name="morphe_sb_video_length_without_segments_summary">Trekker fra alle segmenter i total videolengde vist på søkelinjen</string>
+  <string name="morphe_sb_chapters_title">Vis SponsorBlock-kapitler</string>
+  <string name="morphe_sb_chapters_entry_1">Aldri</string>
+  <string name="morphe_sb_chapters_entry_2">Foretrekk originale kapitler</string>
+  <string name="morphe_sb_chapters_entry_3">Foretrekk SponsorBlock-kapitler</string>
+  <string name="morphe_sb_chapters_entry_4">Kombiner med originale kapitler</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Kapitler</string>
   <string name="morphe_sb_create_segment_category_title">Opprette nye segmenter</string>
   <string name="morphe_sb_create_new_segment_title">Vis \"Opprett nytt segment\"-knapp</string>
   <string name="morphe_sb_create_new_segment_summary">Legger til en knapp til videospilleren som lar deg sende inn nye SponsorBlock-segmenter</string>
@@ -148,9 +155,11 @@ Eksisterer allerede"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s til %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Poengsum: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Stemmer %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Låst</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Kapittel: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Velg segmentkategori</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategori er deaktivert i innstillinger. Aktiver kategori for å sende inn</string>
   <string name="morphe_sb_new_segment_title">Nytt SponsorBlock-segment</string>

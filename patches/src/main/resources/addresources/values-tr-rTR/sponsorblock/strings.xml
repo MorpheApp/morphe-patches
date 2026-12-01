@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Bildirimin geri alma için görünür kalma süresini ayarlayın</string>
   <string name="morphe_sb_video_length_without_segments_title">Kısımlar olmadan video süresini göster</string>
   <string name="morphe_sb_video_length_without_segments_summary">Zaman çubuğunda görünen toplam video süresinden tüm segmentleri çıkarır</string>
+  <string name="morphe_sb_chapters_title">SponsorBlock bölümlerini göster</string>
+  <string name="morphe_sb_chapters_entry_1">Asla</string>
+  <string name="morphe_sb_chapters_entry_2">Orijinal bölümleri tercih et</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock bölümlerini tercih et</string>
+  <string name="morphe_sb_chapters_entry_4">Orijinal bölümlerle birleştir</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Bölümler</string>
   <string name="morphe_sb_create_segment_category_title">Yeni kısım oluşturma</string>
   <string name="morphe_sb_create_new_segment_title">\'Yeni bölüm oluştur\' düğmesini göster</string>
   <string name="morphe_sb_create_new_segment_summary">Video oynatıcıya yeni SponsorBlock bölümleri göndermenizi sağlayan bir düğme ekler</string>
@@ -148,9 +155,11 @@ Aynısı mevcut"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s - %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Puan: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Oy Sayısı: %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Kilitli</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Bölüm: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Kısım kategorisini seçin</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategori, ayarlarda devre dışı. Göndermek için etkinleştirin</string>
   <string name="morphe_sb_new_segment_title">Yeni SponsorBlock kısmı</string>

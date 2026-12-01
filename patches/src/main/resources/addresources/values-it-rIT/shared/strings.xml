@@ -31,7 +31,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importazione non riuscita: %s</string>
   <string name="morphe_settings_navigate_up">Torna su</string>
   <string name="morphe_settings_search_hint">Cerca impostazioni</string>
-  <string name="morphe_settings_screen_info_title">A proposito di</string>
+  <string name="morphe_settings_screen_info_title">A proposito</string>
   <string name="morphe_settings_search_no_results_title">Nessun risultato trovato per \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Prova con un\'altra parola chiave</string>
   <string name="morphe_settings_search_recent_searches">Ricerche recenti</string>
@@ -56,6 +56,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item">Personalizzato</string>
   <string name="morphe_settings_name_custom_item_hint">Inserisci un nome</string>
   <string name="morphe_settings_name_empty_warning">Il nome non può essere vuoto</string>
+  <string name="morphe_settings_new_indicator_days_title">Evidenzia nuove impostazioni</string>
+  <string name="morphe_settings_new_indicator_days_summary">Numero di giorni in cui viene mostrato un punto accanto alle impostazioni e alle opzioni aggiunte da un aggiornamento</string>
+  <string name="morphe_settings_new_indicator_days_off">Spento</string>
+  <string name="morphe_settings_new_indicator_clear_title">Segna tutte le impostazioni come viste</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Rimuove il punto da tutte le nuove impostazioni e opzioni</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Segnare tutte le impostazioni come viste?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Il punto viene rimosso da tutte le nuove impostazioni e opzioni. Le impostazioni aggiunte da aggiornamenti futuri rimarranno comunque evidenziate.</string>
   <string name="morphe_show_menu_icons_title">Mostra le icone delle impostazioni di Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiato: %s</string>
   <string name="morphe_language_title">Lingua di Morphe</string>
@@ -76,7 +83,7 @@ Per tradurre nuove lingue o migliorare le traduzioni esistenti, visita morphe.so
   <string name="morphe_settings_about_version">Versione</string>
   <string name="morphe_settings_about_prerelease">Anteprima</string>
   <string name="morphe_settings_about_update_available">Aggiornamento disponibile: %s</string>
-  <string name="morphe_settings_about_update_hint">Per aggiornare le modifiche, usa Morphe per applicare nuovamente le patch a questa app</string>
+  <string name="morphe_settings_about_update_hint">Per aggiornare le modifiche, usa Morphe per modificare nuovamente l\'app</string>
   <string name="morphe_settings_about_links_header">Link ufficiali</string>
   <string name="morphe_settings_about_links_website">Sito web</string>
   <string name="morphe_settings_about_links_donate">Dona</string>
@@ -84,7 +91,7 @@ Per tradurre nuove lingue o migliorare le traduzioni esistenti, visita morphe.so
   <string name="morphe_settings_about_links_dev_header_up_to_date">Aggiornato</string>
   <string name="morphe_settings_about_contributors">Collaboratori</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Per sempre</string>
+  <string name="morphe_settings_about_contributors_all_time">Tutti</string>
   <string name="morphe_settings_about_contributors_6_months">6 mesi</string>
   <string name="morphe_settings_about_contributors_3_months">3 mesi</string>
   <!-- Spoken name of the button in the header that opens the menu of periods -->

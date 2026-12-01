@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Увімкнути перемикач аудіо/відео</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Спробувати перемикати аудіоверсію треку та офіційне музичне відео</string>
+  <string name="morphe_music_audio_video_switch_no_video">Для цієї пісні не знайдено музичного відео</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Для цього музичного відео не знайдено пісні</string>
   <string name="morphe_music_auto_song_version_title">Завжди відтворювати версію пісні</string>
   <string name="morphe_music_auto_song_version_summary">Замінює офіційні музичні відео в черзі відповідною піснею. Потрібно, щоб у застосунку було ввімкнено налаштування \"Не відтворювати музичні відео\". Треки без точного збігу залишаються без змін</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling автоматично відстежує музику, яку ви відтворюєте на YouTube Music, і синхронізує її з вашим профілем на Last.fm або ListenBrainz
 
 Щоб scrobbling надійно працював у фоновому режимі, переконайтеся, що для YouTube Music у налаштуваннях використання батареї системою встановлено значення \"Без обмежень\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Показувати трек, що відтворюється, у вашому профілі Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Увімкнути Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Обліковий запис Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Увійшли як %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Не авторизовано. Натисніть, щоб увійти</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Не потрібно, застосунок Discord на цьому пристрої відображає трек. Натисніть, щоб усе одно увійти</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Не вдалося увійти в Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Не вдалося увійти в Discord, веббраузер не встановлено</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Відображення</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Показувати позначки часу</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Показувати час відтворення та час, що залишився, для треку</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Показувати назву альбому</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Показувати назву альбому разом із обкладинкою</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Показати кнопку</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Показати кнопку, що відкриває трек у YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Приховати під час паузи</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Видалити трек із вашого профілю, поки відтворення призупинено</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Очистити метадані</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Видалити зайві помітки, такі як \"Official Video\", \"Remastered\" та \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Назва дії</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Виконавець</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Назва пісні</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Перший рядок</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Заповнювачі: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Другий рядок</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Заповнювачі: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Назва кнопки</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Текст кнопки, що відкриває трек</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence відображає трек, що відтворюється, у вашому профілі Discord
+
+Якщо додаток Discord встановлено на цьому пристрої, трек відображається в обліковому записі, під яким здійснено вхід. В іншому випадку увійдіть у свій обліковий запис Discord
+
+Якщо трек не відображається, увімкніть \"Поділитися виявленими діями з іншими\" в налаштуваннях конфіденційності дій Discord
+
+Щоб функція працювала під час відтворення у фоновому режимі, встановіть використання батареї для YouTube Music на \"Не обмежено\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Пропускати треки виконавців, яких спільнота позначила як ШІ</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">Показує поточний рядок на екрані блокування, в Android Auto та через Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Показувати текст пісні в мініплеєрі</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Показує поточний рядок у мініплеєрі, а трек переноситься в підзаголовок</string>
+  <string name="morphe_music_lyrics_player_live_title">Показувати текст пісні в реальному часі під назвою треку</string>
+  <string name="morphe_music_lyrics_player_live_summary">Показує синхронізований однорядковий попередній перегляд караоке під назвою пісні та виконавцем. Відповідає лише активному перекладу, лише романізації або подвійному режиму</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Отримання тексту пісні</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Пісня починається</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Початок музики</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Інтро</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Скоро розпочнеться</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Інструментал</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Інструментальна перерва</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Музична пауза</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Інтерлюдія</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Текст пісні закінчився</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Кінець тексту пісні</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Інструментальне аутро</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Аутро</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Формат назви пісні/виконавця</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Формат треку, що показується разом із текстом пісні в мініплеєрі та MediaSession. {t} це назва, {a} виконавець, а {v} версія, наприклад Acoustic, якщо джерело тексту її надає. Текст між двома двокрапками показується лише тоді, коли кожна змінна всередині має значення; для звичайної двокрапки пишіть \\:. Кожен рядок показується по черзі, змінюючись щоразу, коли змінюється рядок тексту</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Формат рядка тексту</string>

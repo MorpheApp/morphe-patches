@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Povoliť prepínanie audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Pokúsiť sa prepnúť verziu zvukovej stopy a oficiálne hudobné video</string>
+  <string name="morphe_music_audio_video_switch_no_video">Pre túto skladbu nebol nájdený žiadny hudobný klip</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Pre tento hudobný klip nebola nájdená žiadna skladba</string>
   <string name="morphe_music_auto_song_version_title">Vždy hrať verziu skladby</string>
   <string name="morphe_music_auto_song_version_summary">Nahrádza oficiálne hudobné videá v zozname skladob zodpovedajúcou skladbou. Vyžaduje zapnuté nastavenie aplikácie „Nehrať hudobné videá“. Skladby bez presnej shody zostanú nezmenené</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automaticky synchronizuje vaše používanie YouTube Music s vaším profilom Last.fm alebo ListenBrainz.
 
 Na zabezpečenie synchronizácie scrobblingu počas prehrievania na pozadí sa uistite, že používanie aplikácie YouTube Music v batérii je nastavené na \"Nekontrolované\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Zobrazovať prehrávanú skladbu vo vašom profile na Discorde</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Povoliť Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Účet Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Prihlásený ako %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nie ste prihlásený. Pre prihlásenie klepnite</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nie je to potrebné, aplikácia Discord v tomto zariadení zobrazuje skladbu. Napriek tomu pre prihlásenie klepnite</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">K prihláseniu do Discordu nedošlo: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">K prihláseniu do Discordu nedošlo, nie je nainštalovaný žiadny webový prehliadač</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Zobrazenie</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Zobraziť časové značky</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Zobrazovať uplynutý a zostávajúci čas skladby</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Zobraziť názov albumu</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Zobraziť názov albumu spolu s obalom</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Zobraziť tlačidlo</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Zobraziť tlačidlo, ktoré otvorí skladbu v YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skryť pri pozastavení</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Odstrániť skladbu z vášho profilu počas pozastavenia prehrávania</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Vyčistiť metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Odstráňte zbytočnosti ako \"Official Video\", \"Remastered\" a \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Názov aktivity</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umelec</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Názov skladby</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Prvý riadok</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Zástupný znaky: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Druhý riadok</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Zástupný znaky: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Štítok tlačidla</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Text tlačidla, ktoré otvorí skladbu</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje prehrávanú skladbu vo vašom profile na Discorde
+
+Ak je aplikácia Discord nainštalovaná v tomto zariadení, zobrazí skladbu na účte, na ktorom je prihlásená. V opačnom prípade sa prihláste svojím účtom Discord
+
+Ak sa skladba nezobrazuje, zapnite možnosť \"Zdieľať svoje detekované aktivity s ostatnými\" v nastaveniach súkromia aktivít v Discorde
+
+Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte používanie batérie pre YouTube Music na \"Neobmedzené\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Preskakovať skladby interpretov, ktorých komunita nahlásila ako AI</string>
@@ -769,6 +813,21 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mediasession_summary">Zobrazuje aktuálny riadok na uzamknutej obrazovke, v Android Auto a cez Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Zobraziť text piesne v mini prehrávači</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Zobrazuje aktuálny riadok v mini prehrávači, so stopou presunutou do titulkov</string>
+  <string name="morphe_music_lyrics_player_live_title">Zobrazovať texty piesní v reálnom čase pod názvom skladby</string>
+  <string name="morphe_music_lyrics_player_live_summary">Zobrazuje synchronizovaný jednoradkový karaoke náhľad pod názvom skladby a umelcom. Sleduje len aktívny preklad, len romanizáciu alebo dvojitý režim</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Načítavanie textu piesne</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Skladba sa spúšťa</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Hudba začína</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Úvod</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Čoskoro začne</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentál</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentálna pauza</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Hudobná pauza</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interlúdium</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Text skončil</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Koniec textu</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentálna outro</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Záver</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Formát názvu skladby/umelca</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Formát skladby zobrazený s textom v Miniplayeri a MediaSession. {t} je názov, {a} je umelec a {v} je verzia, napríklad akustická, ak ju zdroj textu poskytuje. Text medzi dvoma dvojbodkami sa zobrazí len vtedy, keď každá premenná v ňom má hodnotu; pre obyčajnú dvojbodku napíšte \\:. Každý riadok sa zobrazuje postupne a mení sa s každou zmenou textu piesne</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formát riadku textu piesne</string>

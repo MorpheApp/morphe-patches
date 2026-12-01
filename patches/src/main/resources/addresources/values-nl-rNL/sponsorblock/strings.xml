@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Stel de duur in (in seconden) waarvoor de melding ‘Ongedaan maken’ zichtbaar blijft</string>
   <string name="morphe_sb_video_length_without_segments_title">Toon de videolengte zonder segmenten</string>
   <string name="morphe_sb_video_length_without_segments_summary">Trekt alle segmenten af van de totale videoduur die op de seekbar wordt weergegeven</string>
+  <string name="morphe_sb_chapters_title">Toon SponsorBlock-hoofdstukken</string>
+  <string name="morphe_sb_chapters_entry_1">Nooit</string>
+  <string name="morphe_sb_chapters_entry_2">Voorkeur voor originele hoofdstukken</string>
+  <string name="morphe_sb_chapters_entry_3">Voorkeur voor SponsorBlock-hoofdstukken</string>
+  <string name="morphe_sb_chapters_entry_4">Combineren met originele hoofdstukken</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Hoofdstukken</string>
   <string name="morphe_sb_create_segment_category_title">Nieuwe segmenten maken</string>
   <string name="morphe_sb_create_new_segment_title">Knop \'Nieuw segment maken\' weergeven</string>
   <string name="morphe_sb_create_new_segment_summary">Voegt een knop toe aan de videospeler waarmee je nieuwe SponsorBlock-segmenten kunt indienen</string>
@@ -148,9 +155,11 @@ Bestaat al"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s tot %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Score: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Stemmen %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Vastgezet</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Hoofdstuk: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Kies de segmentcategorie</string>
   <string name="morphe_sb_new_segment_disabled_category">Categorie is uitgeschakeld in de instellingen. Schakel de categorie in om in te dienen</string>
   <string name="morphe_sb_new_segment_title">Nieuw SponsorBlock-segment</string>

@@ -54,7 +54,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_upload_time_summary">"வரம்புகள்:
 • Shorts அடுக்குகள் இன்னும் பதிவேற்றிய நேரத்தைக் காட்டலாம்
 • வாகன வடிவமைப்புடன் வேலை செய்யாது"</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <string name="morphe_hide_video_labels_summary">\'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'New\', \'People also watched\', \'product(s)\' மற்றும் \'You might also like\' போன்ற லேபிள்களை மறைக்கிறது</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"வரம்புகள்:
 • Shorts அடுக்குகள் இன்னும் பார்வைகளின் எண்ணிக்கையைக் காட்டலாம்
@@ -171,11 +172,21 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">கருத்துக்கள் பகுதியைத் திறப்பதற்கு முன், வீடியோவிற்கு கீழே உள்ள கருத்து முன்னோட்டத்தை மறைக்கிறது</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">முன்னோட்ட கருத்து அட்டைகளை மறைக்கவும்</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">கருத்துக்கள் பொத்தானில் காட்டப்படும் ஸ்லைடிங் அட்டைகள் மற்றும் பக்கக் குறீயீட்டை மறைக்கிறது</string>
-  <string name="morphe_hide_comments_timed_reactions_title">நேர அடிப்படையிலான எதிர்வினைகளை மறைக்கவும்</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">பயனர்கள் கருத்துப் பகுதி மற்றும் நேரடி அரட்டையில் எமோஜிகள் மூலம் எதிர்வினை ஆற்றும் அம்சத்தை மறைக்கிறது</string>
   <string name="morphe_hide_comments_topics_title">\'தலைப்புகள்\'-ஐ மறைக்கவும்</string>
   <string name="morphe_hide_comments_topics_summary">\'தலைப்புகள்\' வடிகட்டி பட்டை விருப்பத்தையும், வீடியோவிற்கு கீழே உள்ள \'தலைப்பு\' கருத்து முன்னோட்டங்களையும் மறைக்கிறது</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'சமூகத்தைப் பார்வையிடவும்\' பகுதியை மறைக்கவும்</string>
+  <string name="morphe_live_chat_screen_title">லைவ் சாட்</string>
+  <string name="morphe_live_chat_screen_summary">லைவ் சாட்டில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI சாட் சுருக்கத்தை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">நன்கொடையாளர்கள் பாரை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">பரிசு அனிமேஷன் மற்றும் கார்டுகளை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_gift_button_title">பரிசு பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">கீழே ஸ்க்ரோல் செய்யும் பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">காலவரையறை வினைகளை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">நேரடி அரட்டையில் பயனர்கள் எமோஜிகள் மூலம் வினையாற்ற அனுமதிக்கும் பொத்தானை மறைக்கிறது</string>
+  <string name="morphe_hide_live_chat_tooltips_title">டூல்டிப்புகளை மறைக்கவும்</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">சந்தாதாரர்-மட்டும அரட்டை அறிவிப்பு போன்ற அரட்டை உள்ளீட்டுப் பட்டையின் அருகே காட்டப்படும் டூல்டிப் பாப்-அப்களை மறைக்கிறது</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'சிறந்த ரசிகர்கள்\' பொத்தானை மறைக்கவும்</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'Ambient mode' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -529,10 +540,13 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <!-- layout.hide.seekbar.hideSeekbarPatch -->
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
+  <string name="morphe_shorts_feed_category_title">Shorts ஃபீட்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_notifications_title">புஷ் அறிவிப்புகளில் மறைக்கவும்</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">கிடைமட்டமாக ஸ்வைப் செய்வதை முடக்கு</string>
+  <string name="morphe_hide_shorts_posts_title">பதிவுகளை மறை</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">செயல் பொத்தான் லேபிள்களை மறைக்கவும்</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <!-- layout.hide.endscreensuggestedvideo.hideEndScreenSuggestedVideoPatch -->
   <!-- layout.hide.relatedvideos.hideRelatedVideosPatch -->
@@ -609,6 +623,9 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <!-- layout.music.overrideYouTubeMusicButtonsPatch -->
   <!-- layout.startpage.changeStartPagePatch -->
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">இன்காக்னிட்டோவில் ஸ்க்ரோலிங்கை இயக்குங்கள்</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">உங்கள் வாட்ச் ஹிஸ்டரியைப் பயன்படுத்தாமல், இன்காக்னிட்டோவில் இருக்கும்போது பரிந்துரைக்கப்பட்ட Shorts-களைக் காண்பிக்கும்</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_flyout_button_title">Shorts மெனுவில் தானாகவே இயக்குதல்</string>
@@ -618,14 +635,10 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts தானியங்கி இயக்கம் இயக்கப்பட்டது</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts தானியங்கி இயக்கம் நிறுத்தப்பட்டது</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">திரையைத் தெளிக்கும் பொத்தானைக் காட்டு</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts பிளேயரின் மெனு பொத்தானுக்குக் கீழே, Short-க்கு மேல் உள்ள அனைத்தையும் மறைக்கும் பொத்தானைக் காட்டுகிறது, இது மெனுவில் உள்ள Clear screen வசதி போன்றதே</string>
-  <string name="morphe_shorts_clear_screen_button_label">தெளிக்கவும்</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">செயல் பொத்தான் லேபிள்களை மறைக்கவும்</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts செயல் பொத்தான்களின் லேபிள்கள் மறைக்கப்பட்டுள்ளன, விருப்பங்கள் மற்றும் கருத்துக்களின் எண்ணிக்கை காட்டப்படுகிறது</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts செயல் பொத்தான்களின் லேபிள்கள் காட்டப்படுகின்றன</string>
-  <string name="morphe_shorts_download_action_button_title">பதிவிறக்கு பொத்தானைக் காட்டவும்</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts பிளேயரின் மெனு பொத்தானுக்குக் கீழே பதிவிறக்கு பொத்தானைக் காட்டுகிறது</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'திரையை காட்டவும்\' பொத்தானைக் காண்பிக்கவும்</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">திரையை காட்டவும்</string>
+  <string name="morphe_shorts_download_action_button_title">பதிவிறக்கு பொத்தானைக் காண்பிக்கவும்</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_seek_buttons_title">பீட்களில் தேடல் பொத்தான்களைக் காட்டு</string>
   <string name="morphe_playback_in_feeds_seek_buttons_summary">YouTube அவற்றைக்காட்டாத போது கூட, பீட்களில் இயங்கும் வீடியோக்களில் தேடல் பொத்தான்களைக் காட்டும்</string>

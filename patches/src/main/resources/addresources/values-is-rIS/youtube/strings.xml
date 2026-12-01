@@ -119,9 +119,9 @@ Breytingar fela í sér:
 • Shorts-hillur geta enn sýnt upphleðslutíma
 • Virkar ekki með bílaútliti"</string>
   <string name="morphe_hide_video_thumbnail_title">Fela smámynd myndskeiðs</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Fela merkimiða myndskeiða</string>
-  <string name="morphe_hide_video_labels_summary">Felur merkimiða eins og \'Sjálfvirkt talsett\' / \'Talsett\', \'Fær þóknun\', \'Vinsælt\', \'Fólk horfði einnig á\', \'vöru(r)\' og \'Þér gæti einnig líkað við\'</string>
+  <string name="morphe_hide_video_labels_summary">Felar í véu merki eins og \"Sjálfvirkt dubbað\" / \"Dubbað\", \"Fær grunnlaun\", \"Hypeð\", \"Nýtt\", \"Fólk horfði einnig á\", \"vöru(ur)\" og \"Þér gæti líka líkað við\"</string>
   <string name="morphe_hide_view_count_title">Fela skoðunartölu</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Takmarkanir:
@@ -408,7 +408,6 @@ Takmarkanir:
 • Ef öllum atriðum er falið er öll athugasemdadeildin falin"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Sía fyrir athugasemdakarúsel</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Sláðu inn heiti athugasemdakarúsels til að sía eftir, aðskilin með línubilum</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Fela samantekt gervigreindarspjalls</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Fela leiðbeiningar rásar</string>
   <string name="morphe_hide_comments_contexts_title">Fela samhengisskilaboð</string>
   <string name="morphe_hide_comments_by_members_header_title">Fela hausinn \'Athugasemdir frá meðlimum\'</string>
@@ -417,12 +416,6 @@ Takmarkanir:
   <string name="morphe_hide_comments_create_a_short_button_title">Fela hnappinn \'Búa til Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Fela valkosti síustikunnar</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Felur alla valkosti síustikunnar nema \'Efst\' og \'Nýjast\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Fela gjafahreyfingu og spjöld</string>
-  <string name="morphe_hide_comments_gift_button_title">Fela gjafahnappinn</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Fela stiku yfir styrktaraðila í beinu spjalli</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Fela hnapp til að skruna niður í beinu spjalli</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Fela sprettiglugga í beinu spjalli</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Felur sprettiglugga sem birtast nálægt spjallstikunni, eins og tilkynningu um spjall eingöngu fyrir áskrifendur</string>
   <string name="morphe_hide_comments_menu_button_title">Fela valmyndarhnapp</string>
   <string name="morphe_hide_comments_menu_button_summary">Felur þriggja punkta valmyndarhnappinn á hverri athugasemd</string>
   <string name="morphe_hide_comments_none_yet_title">Fela forsýn fyrir \"Engar athugasemdir ennþá\"</string>
@@ -431,14 +424,23 @@ Takmarkanir:
   <string name="morphe_hide_comments_preview_comment_hidden">Athugasemd falin af Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Fela forskoðunarkort fyrir athugasemdir</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Felur rennandi kort og síðutölvunareinkenni sem birtast á athugasemdbuttanum</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Fela tímasettar viðbrögð</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Felur eiginleikann sem gerir notendum kleift að bregðast við með emojium í athugasemdum og beinu streymi</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Fela \'Topp aðdáendur\' hnappinn</string>
   <string name="morphe_hide_comments_topics_title">Fela \"Efni\"</string>
   <string name="morphe_hide_comments_topics_summary">Felur valmuni \"Efni\" í sía og fyrirlega af athugasmdum um \"Efni\" neðan við myndbandið</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Fela hluta \"Heimsækja samfélagið\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Hreinsa auðkenndar leitartengla</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Hreinsar auðkennda leitartengla og skilur eftir aðeins upprunalega textann</string>
+  <string name="morphe_live_chat_screen_title">Beint spjall</string>
+  <string name="morphe_live_chat_screen_summary">Veldu hvaða hlutar birtast í beinu spjalli</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Fela samantekt gervigreindarspjalls</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Fela stiku yfir styrktaraðila</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Fela gjafahreyfingu og spjöld</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Fela gjafahnappinn</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Fela hnapp til að skruna niður</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Fela tímasettar viðbrögð</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Felur hnappinn sem gerir notendum kleift að bregðast við með emojium í beinu spjalli</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Fela tólumál</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Felur sprettiglugga sem birtast nálægt spjallstikunni, eins og tilkynningu um spjall eingöngu fyrir áskrifendur</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Fela hnappinn \'Bestu aðhyarlar\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Veldu hvaða hlutar birtast í fljótandi valmyndinni</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <string name="morphe_fullscreen_large_seekbar_title">Virkja stóra leitarstiku í fullskjá</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Fela Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-straumur</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Fela á forsíðustraumi og tengdum myndskeiðum</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <string name="morphe_shorts_player_screen_summary">Veldu hvaða hlutar birtast í Shorts-spilaranum</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Slökkva á tvísmelli til að líka við</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Slökkva á láréttri sveiflu</string>
+  <string name="morphe_hide_shorts_posts_title">Fela færslur</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Fela merki aðgerðahnappa</string>
   <string name="morphe_hide_shorts_ai_button_title">Fela AI-hnapp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fela merkið „Sjálfvirk talsetning“</string>
   <string name="morphe_hide_shorts_effect_button_title">Fela áhrifahnappinn</string>
@@ -1241,7 +1246,6 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <string name="morphe_hide_shorts_info_panel_title">Fela upplýsingaspjald</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Fela gosbrunnsmyndina á Like-hnappnum</string>
-  <string name="morphe_hide_shorts_live_preview_title">Fela beina forskoðun</string>
   <string name="morphe_hide_shorts_location_label_title">Fela staðsetningamerki</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Fela „Ný færslur“ hnapp</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Fela hnappa á kyrrmynd</string>
@@ -1419,6 +1423,9 @@ Bílaútlit
   <string name="morphe_change_start_page_entry_your_clips">Klippurnar þínar</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Slökkva á endurupptöku við ræsingu</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Virkja skrollun í leyndarmóðu</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Sýnir mælaðar Shorts í leyndarmóðu án þess að nota horfna sögu þína</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Opnaðu Shorts með</string>
   <string name="morphe_shorts_player_type_shorts">Shorts spilari</string>
@@ -1435,17 +1442,11 @@ Bílaútlit
   <string name="morphe_shorts_autoplay_flyout_title_off">Sjálfvirk spilun Shorts · Afsett</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Sjálfspuni Shorts virkjað</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Sjálfspuni Shorts afvirkjað</string>
-  <string name="morphe_skip_live_shorts_title">Sleppa beinum Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Sleppir beinum streymum sem birtast í Shorts-straumnum</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Sýna hnapp til að hreinsa skjá</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Sýnir hnapp neðan við valmyndahnapp Shorts-spilara sem felur allt yfir Short-myndbandinu, á sama hátt og „Hreinsa skjá“ í valmyndinni</string>
-  <string name="morphe_shorts_clear_screen_button_label">Hreinsa</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Fela merki aðgerðahnappa</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Merki aðgerðahnappa í Shorts eru falin, fjöldi líkana og athugasemda er sýnd</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Merki aðgerðahnappa í Shorts eru sýnd</string>
-  <string name="morphe_shorts_download_action_button_title">Sýna niðurhalshnapp</string>
-  <string name="morphe_shorts_download_action_button_summary">Sýnir niðurhalshnapp neðan við valmyndarhnapp Shorts-spilarans</string>
+  <string name="morphe_shorts_clear_screen_button_title">Sýna hnappinn „Tæma skjá“</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Tæma skjá</string>
+  <string name="morphe_shorts_download_action_button_title">Sýna Niðurhal-hnappinn</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Spilun í straumum</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alltaf kveikt</string>

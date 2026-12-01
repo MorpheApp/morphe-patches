@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts талбарт байршуулалтын хугацаа харагдаж магадгүй
 • Автомашины загвартай ажиллахгүй"</string>
   <string name="morphe_hide_video_thumbnail_title">Видеоны miniature-ийг нуух</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Видео шошгонуудыг нуух</string>
-  <string name="morphe_hide_video_labels_summary">\'Автоматаар орчуулсан\' / \'Орчуулсан\', \'Шимтгэл авдаг\', \'Хэт тодотгосон\', \'Бусад хүмүүс мөн үзсэн\', \'бүтээгдэхүүн(үүд)\' болон \'Танд бас таалагдаж магадгүй\' гэх мэт шошгонуудыг нууна</string>
+  <string name="morphe_hide_video_labels_summary">\'Автоматаар давхардсан\' / \'Давхардсан\', \'Шимтгэл авна\', \'Хайп\', \'Шинэ\', \'Бусад хүмүүс мөн үзсэн\', \'бүтээгдэхүүн(үүд)\' болон \'Танд мөн таалагдаж магадгүй\' гэх мэт шовруудыг нуух болно</string>
   <string name="morphe_hide_view_count_title">Үзэлтийн тоог нуух</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Хязгаарлалт:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • Бүх зүйлийг нуувал сэтгэгдлийн хэсэг бүхэлдээ нуугдана"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Сэтгэгдлийн гүйлгээн шүүлтүүр</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Шүүх сэтгэгдлийн каруселийн нэрсийг шинэ мөрөөр тусгаарлан оруулна уу</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI чатын хураангуйг нуух</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Сувгийн удирдамжийг нуух</string>
   <string name="morphe_hide_comments_contexts_title">Контекст зурвасуудыг нуух</string>
   <string name="morphe_hide_comments_by_members_header_title">\'Гишүүдийн сэтгэгдэл\' гарчигийг нуух</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\"Богино видео үүсгэх\" товчийг нуух</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Шүүлтүүрийн мөрийн сонголтуудыг нуух</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\'Шилдэг\' болон \'Хамгийн сүүлийн\' гэсэн сонголтоос бусад бүх шүүлтүүрийн мөрийн сонголтуудыг нууна</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Бэлгийн хөдөлгөөн болон картуудыг нуух</string>
-  <string name="morphe_hide_comments_gift_button_title">Бэлгийн товчийг нуух</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Шууд чатын хандивлагчдын хэсгийг нуух</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Live чатын хамгийн доошоо гүйлгэх товчийг нуух</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Шууд чатын туслах зөвлөмжүүдийг нуух</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Чат бичих хэсгийн дэргэд гардаг бүртгэлтэй хэрэглэгчийн чатын мэдэгдэл зэрэг туслах зөвлөмжийн цонхнуудыг нууна</string>
   <string name="morphe_hide_comments_menu_button_title">Цэсний товчийг нуух</string>
   <string name="morphe_hide_comments_menu_button_summary">Сэтгэгдэл бүрийн 3 цэгийн цэсний товчийг нуух</string>
   <string name="morphe_hide_comments_none_yet_title">\'Одоогоор сэтгэгдэлгүй\' урьдчилж харуулалтыг нуух</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">Сэтгэгдлийг Morphe нуусан…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Сэтгэгдлийн урьдчилан харагдах картуудыг нуух</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Сэтгэгдлийн товчлуур дээр гарч ирэх гүйдэг карт болон хуудасны заагчийг нуух</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Цаг хугацаагаар тохируулсан хариу үйлдлүүдийг нуух</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Сэтгэгдэл болон шууд чатанд хэрэглэгчдийг эможигаар хариу үйлдэл үзүүлэх боломжтой болгодог функцийг нуух</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\'Шилдэг шүтэн бишрэгчид\' товчийг нуух</string>
   <string name="morphe_hide_comments_topics_title">\'Сэдэв\'-ийг нуух</string>
   <string name="morphe_hide_comments_topics_summary">\'Сэдэв\' шүүлтүүрийн мөрийг болон видеоны доорх \'Сэдэв\'-ийн сэтгэгдлийн урьдчилсан харагдлыг нуух</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'Хамтအнлэгт зочилно уу\' хэсгийг нуух</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Хайлтын онцгой тэмдэглэгээтэй холбоосуудыг цэвэрлэх</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Хайлтын онцгой тэмдэглэгээтэй холбоосуудыг цэвэрлэж, зөвхөн эх хувийн энгийн текстийг үлдээнэ</string>
+  <string name="morphe_live_chat_screen_title">Шууд чат</string>
+  <string name="morphe_live_chat_screen_summary">Шууд чатанд аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI чатын хураангуйг нуух</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Хандивлагчдын хэсгийг нуух</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Бэлгийн хөдөлгөөн болон картуудыг нуух</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Бэлэг товчийг нуух</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Доошоо гүйлгэх товчийг нуух</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Хугацаатай хариу үйлдлүүдийг нуух</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Шууд чаттад хэрэглэгчдийг эможигээр хариу үйлдэл үзүүлэх боломжтой болгодог товчийг нуух болно</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Зөвлөмжүүдийг нуух</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Чатны оролтын мөрний ойролцоо гарч ирэх зөвлөмжүүдийг, жишээ нь зөвхөн бүртгэлтэй хэрэглэгчийн чатны мэдэгдлийг нуух болно</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'Шилдэг шүтэн бишрэгчид\' товчийг нуух</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Хөвөгц цэсэнд аль хэсгүүд гарч ирэхийг сонгоно уу</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_fullscreen_large_seekbar_title">Дэлгэц дүүрэн том гүйлгэгчийг идэвхжүүлэх</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts-ыг нуух</string>
+  <string name="morphe_shorts_feed_category_title">Shorts feed</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Нүүр хуудасны feed &amp; холбоотой видеонуудаас нуух</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_shorts_player_screen_summary">Shorts тоглуулагчид аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгох</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Хоёр удаа товшлон лайк дарахыг идэвхгүй болгох</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Хэвтээ чиглэлд гүйлгэх функцийг идэвхгүй болгох</string>
+  <string name="morphe_hide_shorts_posts_title">Постуудыг нуух</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Үйлдэл товчны шовгог нуух</string>
   <string name="morphe_hide_shorts_ai_button_title">AI товчийг нуух</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Автоматаар орчуулсан\' шовгийг нуух</string>
   <string name="morphe_hide_shorts_effect_button_title">Эффект товчийг нуух</string>
@@ -1241,7 +1246,6 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_hide_shorts_info_panel_title">Мэдээллийн хэсгийг нуух</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Танд таалагдсан товчны урсгал хөдөлгөөнийг нуух</string>
-  <string name="morphe_hide_shorts_live_preview_title">Шууд дамжуулалтын урьдчилан харалтыг нуух</string>
   <string name="morphe_hide_shorts_location_label_title">Байршлын шовжийг нуух</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'Шинэ нийтлэл\' товчийг нуух</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Түр зогсоох үеийн давхаргуур товчнуудыг нуух</string>
@@ -1419,6 +1423,9 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_change_start_page_entry_your_clips">Таны клипүүд</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Эхлэхэд үргэлжлүүлэн тоглуулахыг идэвхгүй болгох</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Нууц горимд гүйлгэхийг идэвхжүүлэх</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Таны үзсэн түүхийг ашиглалгүйгээр, нууц горимд байх үед санал болгох Shorts-уудыг харуулна</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts-ийг дараах хэрэгслээр нээх</string>
   <string name="morphe_shorts_player_type_shorts">Shorts тоглуулагч</string>
@@ -1435,17 +1442,11 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts автоматаар тоглуулах · Унтраалттай</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts автотоглось идэвхжлээ</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts автотоглось идэвхгүй боллоо</string>
-  <string name="morphe_skip_live_shorts_title">Live Shorts-ийг алгасах</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts feed-д гарч ирэх шууд дамжуулалтыг алгасах</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Дэлгэцийг цэвэрлэх товчийг харуулах</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts тоглуулагчийн цэсний товчны доор Shorts-ын дээгүүр байгаа бүх зүйлийг нуух товчийг харуулна. Энэ нь цэсний \"Дэлгэцийг цэвэрлэх\" функцтэй адил юм</string>
-  <string name="morphe_shorts_clear_screen_button_label">Цэвэрлэх</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Үйлдэл хийх товчнуудын шовгийг нуух</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts-ын үйлдлийн товчнуудын шовгууд нуугдсан бөгөөд лайк болон сэтгэгдлийн тоо харагдана</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts-ын үйлдлийн товчнуудын шовгууд харагдана</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'Дэлгэцийг цэвэрлэх\' товчийг харуулах</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Дэлгэцийг цэвэрлэх</string>
   <string name="morphe_shorts_download_action_button_title">Татаж авах товчийг харуулах</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts тоглуулагчийн цэсэг товчны доор татаж авах товчийг харуулна</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Feed дээр тоглуулах</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Үргэлж асаалттай</string>

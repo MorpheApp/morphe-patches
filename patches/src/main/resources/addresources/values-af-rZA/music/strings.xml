@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktiveer oudio/video-skakelaar</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Probeer om tussen die oudiosnitweergawe en die amptelike musiekvideo te wissel</string>
+  <string name="morphe_music_audio_video_switch_no_video">Geen musiekvideo gevind vir hierdie liedjie nie</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Geen liedjie gevind vir hierdie musiekvideo nie</string>
   <string name="morphe_music_auto_song_version_title">Speel altyd die liedjie-weergawe</string>
   <string name="morphe_music_auto_song_version_summary">Vervang amptelike musiekvideo\'s in die touery met die ooreenstemmende liedjie. Vereis dat die app-instelling \'Moenie musiekvideo\'s speel nie\' aan is. Snystukkies sonder \'n presiese ooreenkoms bly onveranderd</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling sinkroniseer outomaties jou YouTube Music gebruik met jou Last.fm of ListenBrainz profiel
 
 Om te verseker dat scrobbling tydens agtergrondweergawe gesinkroniseer word, verseker dat YouTube Music se app-batterygebruik op \"Onbeperk\" gestel is."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Wys die snit wat speel op jou Discord-profiel</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Aktiveer Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-rekening</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Tegenaanvaar as %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nie aangemeld nie. Tik om aan te meld</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nie nodig nie, die Discord-toepassing op hierdie toestel wys die snit. Tik om tog aan te meld</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Kon nie by Discord aanmeld nie: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Kon nie by Discord aanmeld nie, geen webblaaier is geïnstalleer nie</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Vertoon</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Wys tydstempels</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Wys die verloopte en oorblywende tyd van die snit</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Wys albumnaam</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Wys knoppie</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Steek weg wanneer gepouseer</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Verwyder die snit vanaf jou profiel terwyl terugspeel gepouseer is</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Teks</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktiwiteitsnaam</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Kunstenaar</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Liedtitel</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Eerste reël</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Tweede lyn</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Knoppie-etiket</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence wys die snit wat speel op jou Discord-profiel
+
+As die Discord-toepassing op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarmee dit aangemeld is. Teken andersins in met jou Discord-rekening
+
+As die snit nie wys nie, skakel \"Share your detected activities with others\" aan in die Activity Privacy-instellings van Discord
+
+Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van YouTube Music op \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Slaan snitte van kunstenaars oor wat deur die gemeenskap as KI aangemeld is</string>
@@ -769,6 +813,21 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mediasession_summary">Wys die huidige reël op die sluitskerm, Android Auto en Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Wys lirieke in miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Wys die huidige lyn in die minispeler, met die snit na die onderskrif verskuif</string>
+  <string name="morphe_music_lyrics_player_live_title">Wys regstreekse lirieke onder snittitel</string>
+  <string name="morphe_music_lyrics_player_live_summary">Wys \'n gesinkroniseerde enkellyn-karaoke-voorskou onder die liedtitel en kunstenaar. Volg slegs aktiewe vertaling, slegs romanisasie, of dubbelmodus</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Haal lirieke op</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Lied begin</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Musiek begin</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Inleiding</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Begin binnekort</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentaal</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentale breuk</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Musiekbreuk</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Tussenspel</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Lirieke geëindig</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Einde van lirieke</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentele outro</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Slot</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Liedtitel/kunstenaar-formaat</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Formaat van die snit wat saam met die lirieke in die geminimaliseerde speler en MediaSession getoon word. {t} is die titel, {a} is die kunstenaar en {v} is die weergawe, soos Akoesties, wanneer die liriekebron een verskaf. Teks tussen twee dubbelpunte word slegs getoon wanneer elke veranderlike daarin \'n waarde het; skryf \\: vir \'n gewone dubbelpunt. Elke lyn word beurtelings getoon en beweeg aan wanneer die lirieke verander</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Lirieke-lynformaat</string>

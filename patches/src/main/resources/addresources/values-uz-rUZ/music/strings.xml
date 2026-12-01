@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Audio/video o\'zgartirgichni yoqish</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Audio trek versiyasi va rasmiy musiqa videosini almashtirishga harakat qilib ko\'ring</string>
+  <string name="morphe_music_audio_video_switch_no_video">Ushbu qo\'shiq uchun musiqa videosi topilmadi</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Ushbu musiqa videosi uchun qo\'shiq topilmadi</string>
   <string name="morphe_music_auto_song_version_title">Har doim qo\'shiq versiyasini ijro etish</string>
   <string name="morphe_music_auto_song_version_summary">Navbatdagi rasmiy musiqa videolarini mos keladigan qo\'shiq bilan almashtiradi. Ilova sozlamalaridagi \'Musiqa videolarini ijro etmaslik\' funksiyasi yoqilgan bo\'lishi kerak. To\'liq mos kelmaydigan treklar o\'zgarishsiz qoladi</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_scrobbling_about_summary">"\"Scrobbling\" sizning YouTube Music foydalanish ma'lumotlaringizni avtomatik ravishda sizning Last.fm yoki ListenBrainz profilingiz bilan sinxronlashtiradi.
 
 Foydalanish ma'lumotlari fon tartibda ham sinxronlashini ta'minlash uchun, YouTube Music ilovasining batareya sozlamalarini \"Cheklanmagan\" ga o'rnating."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Discord profilingizda ijro etilayotgan trekni ko\'rsatish</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence-ni yoqish</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord hisobi</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s sifatida kirildi</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Tizimga kirmagansiz. Kirish uchun bosing</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Kerak emas, ushbu qurilmadagi Discord ilovasi trekni ko\'rsatmoqda. Baribir kirish uchun bosing</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord\'ga kirishning imkoni bo\'lmadi: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord\'ga kirishning imkoni bo\'lmadi, veb-brauzer o\'rnatilmagan</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Ko\'rinish</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Vaqt belgilarini ko\'rsatish</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Treknig o\'tgan va qolgan vaqtini ko\'rsatish</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Albom nomini ko\'rsatish</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Albom nomini muqova bilan ko\'rsatish</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Tugmani ko\'rsatish</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Trekni YouTube Musicвda ochadigan tugmani ko´rsatish</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">To´xtatilganda yashirish</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ijro to´xtatilganda trekni profilingizdan olib tashlash</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metama´lumotlarni tozalash</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" va \"- Topic\" kabi ortiqcha yozuvlarni olib tashlash</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Matn</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Faoliyat nomi</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Ijrochi</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Qo\'shiq nomi</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Birinchi qator</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Pleysxolderlar: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Ikkinchi qator</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Joyoldiruvchilar: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Tugma yozuvi</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Trekni ochadigan tugmaning matni</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence sizning Discord profilingizda ijro etilayotgan trekni ko'rsatadi
+
+Agar ushbu qurilmada Discord ilovasi o'rnatilgan bo'lsa, u kirgan akkauntdagi trekni ko'rsatadi. Aks holda, Discord akkauntingiz bilan tizimga kiring
+
+Agar trek ko'rinmasa, Discord'ning Maxfiylik sozlamalarida \"Boshqalar bilan aniqlangan faolliklaringizni baham ko'rish\" funksiyasini yoqing
+
+Fon rejimida ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube Music'ning batareya ishlatish sozlamalarini \"Cheklovsiz\" qilib belgilang"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Hamjamiyat tomonidan AI deb xabar qilingan san\'atkorlarning treklarini tashlab o\'tish</string>
@@ -769,6 +813,21 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_mediasession_summary">Bloklash ekrani, Android Auto va Bluetooth-da joriy satrni ko\'rsatadi</string>
   <string name="morphe_music_lyrics_miniplayer_title">Miniplayer matnlarini ko\'rsatish</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Miniplayerda joriy satrni ko\'rsatadi, trek subtitle qismiga ko\'chirilgan</string>
+  <string name="morphe_music_lyrics_player_live_title">Jonlar matnini trek nomining ostida ko\'rsatish</string>
+  <string name="morphe_music_lyrics_player_live_summary">Qo\'shiq nomi va ijrochining ostida sinxronlashtirilgan bir qatorli karaoke previewni ko\'rsatadi. Faqat aktiv tarjima, faqat romanizatsiya yoki dual rejimda ishlaydi</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Matnlar yuklanmoqda</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Qo\'shiq boshlanmoqda</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Musiqa boshlanmoqda</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Kirish</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Tez orada boshlanadi</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumental tanaffus</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Musiqiy tanaffus</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interlyudiya</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Matn tugadi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Matn yakuni</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumental yakun</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Yakun</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Qo\'shiq nomi/ijrochi formati</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Miniplayer va MediaSession-da matnlar bilan ko\'rsatiladigan trek formati. {t} - bu nomi, {a} - ijrochi va {v} - versiya, masalan, Acoustic, agar matnlar manbai uni taqdim etsa. Ikki nuqta orasidagi matn faqat ichidagi barcha o\'zgaruvchilar qiymatga ega bo\'lgandagina ko\'rsatiladi; oddiy ikki nuqta uchun \\: yozing. Har bir qator navbat bilan ko\'rsatiladi va matn o\'zgarganda keyingisiga o\'tadi</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Matn qatori formati</string>

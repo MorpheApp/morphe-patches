@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Définir la durée pendant laquelle la notification d\'annulation reste visible</string>
   <string name="morphe_sb_video_length_without_segments_title">Afficher la durée de la vidéo sans les segments</string>
   <string name="morphe_sb_video_length_without_segments_summary">Soustrait tous les segments de la durée totale de la vidéo affichée sur la barre de progression</string>
+  <string name="morphe_sb_chapters_title">Afficher les chapitres de SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_1">Jamais</string>
+  <string name="morphe_sb_chapters_entry_2">Préférer les chapitres d\'origine</string>
+  <string name="morphe_sb_chapters_entry_3">Préférer les chapitres de SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">Combiner avec les chapitres d\'origine</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Chapitres</string>
   <string name="morphe_sb_create_segment_category_title">Création de nouveaux segments</string>
   <string name="morphe_sb_create_new_segment_title">Afficher un bouton \'Créer un nouveau segment\'</string>
   <string name="morphe_sb_create_new_segment_summary">Ajoute un bouton au lecteur vidéo vous permettant de soumettre de nouveaux segments SponsorBlock</string>
@@ -93,7 +100,7 @@ Votre ID utilisateur est comme un mot de passe et ne doit jamais être partagé"
   <string name="morphe_sb_segments_filler">Remplissage / Blagues</string>
   <string name="morphe_sb_segments_filler_summary">Scènes secondaires ou digressions ajoutées uniquement pour du remplissage ou de l\'humour, sans être nécessaires à la compréhension de la vidéo principale. N\'inclus pas les segments apportant un contexte utile ou des détails pertinents</string>
   <string name="morphe_sb_segments_nomusic">Musique : Segment non musicale</string>
-  <string name="morphe_sb_segments_nomusic_summary">Uniquement destiné pour les vidéos musicales. Sections de vidéos musicales sans musique, qui ne sont pas déjà couvertes par une autre catégorie</string>
+  <string name="morphe_sb_segments_nomusic_summary">Uniquement pour les clips vidéo. Sections de clips vidéo sans musique qui ne sont pas déjà couvertes par une autre catégorie</string>
   <string name="morphe_sb_skip_button_compact">Passer</string>
   <string name="morphe_sb_skip_button_compact_highlight">Point clé</string>
   <string name="morphe_sb_skip_button_sponsor">Passer le sponsor</string>
@@ -148,9 +155,11 @@ Il existe déjà"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s à %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Score: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Votes %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Verrouillé</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Chapitre : %s</string>
   <string name="morphe_sb_new_segment_choose_category">Choisissez la catégorie du segment</string>
   <string name="morphe_sb_new_segment_disabled_category">La catégorie est désactivée dans les paramètres. Activez la catégorie pour soumettre</string>
   <string name="morphe_sb_new_segment_title">Nouveau segment SponsorBlock</string>

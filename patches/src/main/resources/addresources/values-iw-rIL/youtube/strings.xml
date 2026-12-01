@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • מדפי Shorts עדיין עשויים להציג זמני העלאה
 • אינו פועל עם פריסת רכב"</string>
   <string name="morphe_hide_video_thumbnail_title">הסתר תמונה ממוזערת של סרטון</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">הסתר תוויות וידאו</string>
-  <string name="morphe_hide_video_labels_summary">מסתיר תוויות כמו \'מדובב אוטומטית\' / \'מדובב\', \'מרוויח עמלה\', \'הייפ\', \'אנשים צפו גם\', \'מוצר(ים)\' ו\'אולי תאהב גם\'</string>
+  <string name="morphe_hide_video_labels_summary">מסתיר תוויות כגון \'מכובד אוטומטית\' / \'מכובד\', \'מרוויח עמלה\', \'הייפ\', \'חדש\', \'אנשים צפו גם ב-\', \'מוצר(ים)\' ו-\'אולי תאהב גם\'</string>
   <string name="morphe_hide_view_count_title">הסתר ספירת צפיות</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"מגבלות:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • הסתרה של כל הפריטים תסתיר את חלק התגובות כולו"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">סינון קרוסלת התגובות</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">הזן את שמות קרוסלת התגובות לסנן לפי, המופרדים בשורות חדשות</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">הסתר סיכום AI של צ\'אט</string>
   <string name="morphe_hide_comments_channel_guidelines_title">הסתר הנחיות ערוץ</string>
   <string name="morphe_hide_comments_contexts_title">הסתר הודעות הקשר</string>
   <string name="morphe_hide_comments_by_members_header_title">הסתר כותרת \'תגובות של חברי מועדון\'</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">הסתר לחצן \'יצירת Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">הסתר אפשרויות של סרגל הפילטרים</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">מסתיר את כל אפשרויות סרגל הפילטרים למעט \'המומלצים ביותר\' ו\'החדשים ביותר\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">הסתר הנפשת מתנה וכרטיסים</string>
-  <string name="morphe_hide_comments_gift_button_title">הסתר כפתור מתנה</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">הסתר את סרגל תורמי הצ\'אט החי</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">הסתר את כפתור גלילה לתחתון בצ\'אט חי</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">הסתרת בועיות הסבר של הצ\'אט בשידור חי</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">מסתירה בועיות הסבר המופיעות ליד שורת קלט הצ\'אט, כגון הודעת צ\'אט למנויים בלבד</string>
   <string name="morphe_hide_comments_menu_button_title">הסתר כפתור תפריט</string>
   <string name="morphe_hide_comments_menu_button_summary">מסתיר את כפתור התפריט בעל שלוש הנקודות של כל תגובה</string>
   <string name="morphe_hide_comments_none_yet_title">הסתר תצוגה מקדימה של \'אין תגובות עדיין\'</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">התגובה הוסתרה על ידי Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">הסתר כרטיסי תצוגה מקדימה של תגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">מסתיר את הכרטיסים הנחלקים ואת מחוון הדפים המוצגים על כפתור התגובות</string>
-  <string name="morphe_hide_comments_timed_reactions_title">הסתר תגובות באמוג\'י מתוזמנות</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">מסתיר את התכונה המאפשרת למשתמשים להגיב באמצעות אימוג\'ים בסעיף התגובות ובצ\'אט החי</string>
-  <string name="morphe_hide_comments_top_fans_button_title">הסתר כפתור \'המעריצים המובילים\'</string>
   <string name="morphe_hide_comments_topics_title">הסתר \'נושאים\'</string>
   <string name="morphe_hide_comments_topics_summary">מסתיר את אפשרות סרגל הסינון \'נושאים\' ואת תצוגות המקדימה של תגובות \'נושא\' מתחת לסרטון</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">הסתר את סעיף \'ביקור בקהילה\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">ניקוי קישורים בחיפוש מודגשים</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">מנקה קישורים בחיפוש מודגשים, ומשאיר רק את הטקסט המקורי</string>
+  <string name="morphe_live_chat_screen_title">צ\'אט חי</string>
+  <string name="morphe_live_chat_screen_summary">בחר אילו רכיבים יופיעו בצ\'אט החי</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">הסתר סיכום AI של צ\'אט</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">הסתר סרגל תורמים</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">הסתר אנימציית מתנות וכרטיסים</string>
+  <string name="morphe_hide_live_chat_gift_button_title">הסתר לחצן מתנה</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">הסתר לחצן גלילה לתחתית</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">הסתר תגובות באמוג\'י מתוזמנות</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">מסתיר את הלחצן המאפשר למשתמשים להגיב באמצעות אימוג\'ים בצ\'אט החי</string>
+  <string name="morphe_hide_live_chat_tooltips_title">הסתר בועיות מידע</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">מסתיר חלוניות בועית מידע המוצגות ליד שורת קלט הצ\'אט, כגון ההודעה על צ\'אט למנויים בלבד</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">הסתר לחצן \'מעריצים מובילים\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">בחר אילו רכיבים יופיעו בתפריט הנשלף</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">הפעלת סרגל ההתקדמות הגדול במסך מלא</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">הסתר Shorts</string>
+  <string name="morphe_shorts_feed_category_title">פיד Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">הסתר בפיד הבית ובסרטונים קשורים</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">בחר אילו רכיבים יופיעו בנגן Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">השבת לייק בהקשה כפולה</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">השבתת החלקה אופקית</string>
+  <string name="morphe_hide_shorts_posts_title">הסתר פוסטים</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">הסתר תוויות לחצני פעולה</string>
   <string name="morphe_hide_shorts_ai_button_title">הסתר כפתור AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">הסתר את התווית \'דיבוב אוטומטי\'</string>
   <string name="morphe_hide_shorts_effect_button_title">הסתר לחצן \'אפקט\'</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">הסתר לוח מידע</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">הסתר הנפשת מזרקה של לחצן אהבתי</string>
-  <string name="morphe_hide_shorts_live_preview_title">הסתר תצוגה מקדימה חיה</string>
   <string name="morphe_hide_shorts_location_label_title">הסתר תווית מיקום</string>
   <string name="morphe_hide_shorts_new_posts_button_title">הסתר את הלחצן \'פוסטים חדשים\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">הסתר לחצני שכבת-על בעת השהיה</string>
@@ -1419,6 +1423,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">הקליפים שלך</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">השבת חידוש בעת הפעלה</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">אפשר גלילה במצב גלישה סמויה</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">מציג Shorts מומלצים בזמן גלישה סמויה, ללא שימוש בהיסטוריית הצפייה שלך</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">פתח Shorts עם</string>
   <string name="morphe_shorts_player_type_shorts">נגן Shorts</string>
@@ -1435,17 +1442,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">הפעלה אוטומטית של Shorts · כבוי</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">הפעלה אוטומטית של Shorts הופעלה</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">הפעלה אוטומטית של Shorts בוטלה</string>
-  <string name="morphe_skip_live_shorts_title">דלג על Shorts חיים</string>
-  <string name="morphe_skip_live_shorts_summary">מדלג על שידורים חיים המופיעים ב-Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">הצג לחצן ניקוי מסך</string>
-  <string name="morphe_shorts_clear_screen_button_summary">מציג לחצן מתחת ללחצן התפריט של נגן ה-Shorts המסתיר את כל מה שמופיע מעל ה-Short, בדומה לאפשרות \"ניקוי מסך\" בתפריט</string>
-  <string name="morphe_shorts_clear_screen_button_label">ניקוי</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">הסתר תוויות לחצני פעולה</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">תוויות לחצני הפעולה של Shorts מוסתרות, ספירות הלייקים והתגובות מוצגות</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">תוויות לחצני הפעולה של Shorts מוצגות</string>
+  <string name="morphe_shorts_clear_screen_button_title">הצג לחצן \'נקה מסך\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">נקה מסך</string>
   <string name="morphe_shorts_download_action_button_title">הצג לחצן הורדה</string>
-  <string name="morphe_shorts_download_action_button_summary">מציג לחצן הורדה מתחת ללחצן התפריט של נגן ה-Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">השמעה בפידים</string>
   <string name="morphe_playback_in_feeds_entry_always_on">תמיד מופעל</string>

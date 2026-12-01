@@ -119,9 +119,9 @@ Izmaiņas ietver:
 • Shorts plauktos joprojām var būt redzams augšupielādes laiks
 • Nedarbojas ar automobiļu izkārtojumu"</string>
   <string name="morphe_hide_video_thumbnail_title">Slēpt video miniaturu</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Slēpt video etiķetes</string>
-  <string name="morphe_hide_video_labels_summary">Slēpj tādas etiķetes kā „Autodublēts“ / „Dublēts“, „Saņem komisiju“, „Hype“, „Citi arī skatīja“, „produkts(-i)“ un „Jums var patikt arī“</string>
+  <string name="morphe_hide_video_labels_summary">Slēpj tādas etiķetes kā \'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'New\', \'People also watched\', \'product(s)\' un \'You might also like\'</string>
   <string name="morphe_hide_view_count_title">Slēpt skatījumu skaitu</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Ierobežojumi:
@@ -408,7 +408,6 @@ ierobežojumi:
 • Visu vienumu slēpšana slēpj visu komentāru sadaļu"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Komentāru karuseles filtrs</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Ievadiet komentāru karuseles nosaukumus filtrēšanai, atdalot tos ar jaunām rindām</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Slēpt AI tērzēšanas kopsavilkumu</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Slēpt kanāla noteikumus</string>
   <string name="morphe_hide_comments_contexts_title">Slēpt konteksta ziņojumus</string>
   <string name="morphe_hide_comments_by_members_header_title">Slēpt virsrakstu \"Komentāri no dalībniekiem\"</string>
@@ -417,12 +416,6 @@ ierobežojumi:
   <string name="morphe_hide_comments_create_a_short_button_title">Slēpt \"Izveidot īso video\" pogu</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Slēpt filtra joslas iespējas</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Slēpj visas filtra joslas iespējas, izņemot \"Populārākos\" un \"Jaunākos\"</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Slēpt dāvanu animāciju un kartes</string>
-  <string name="morphe_hide_comments_gift_button_title">Slēpt dāvanu pogu</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Slēpt tiešraides ziedotāju joslu</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Slēpt tiešraides čata pogu \"Ritināt līdz apakšai\"</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Slēpt tiešraides tērzēšanas paskaidrojumus</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Slēpj paskaidrojumu uznirstošos logus, kas parādās tērzēšanas ievades joslas tuvumā, piemēram, paziņojumu par tērzēšanu tikai abonentiem</string>
   <string name="morphe_hide_comments_menu_button_title">Slēpt izvēlnes pogu</string>
   <string name="morphe_hide_comments_menu_button_summary">Slēpj 3 punktu izvēlnes pogu katram komentāram</string>
   <string name="morphe_hide_comments_none_yet_title">Slēpt priekšskatījumu \"Komentāru vēl nav\"</string>
@@ -431,14 +424,23 @@ ierobežojumi:
   <string name="morphe_hide_comments_preview_comment_hidden">Komentāru slēpis Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Slēpt priekšskatījuma komentāru kartes</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Slēpj slīdošās kartes un lapas indikatoru, kas tiek rādītas uz komentāru pogas</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Slēpt laikā ierobežotās reakcijas</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Slēpj funkciju, kas ļauj lietotājiem reaģēt ar emocijzīmēm komentāru sadaļā un tiešraidē</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Slēpt pogu \"Top fans\"</string>
   <string name="morphe_hide_comments_topics_title">Slēpt \"Tēmas\"</string>
   <string name="morphe_hide_comments_topics_summary">Slēpj \"Tēmas\" filtra joslas opciju un \"Tēmas\" komentāru prizkadrus zem video</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Slēpt sadaļu \"Apmeklējiet kopienu\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Sanitizēt izceltās meklēšanas saites</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Tīrīmeklē izceltās meklēšanas saites, atstājot tikai oriģinālo vienkāršo tekstu</string>
+  <string name="morphe_live_chat_screen_title">Tiešraides tērzēšana</string>
+  <string name="morphe_live_chat_screen_summary">Izvēlieties, kuras komponentes parādās tiešraides tērzēšanā</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Slēpt AI tērzēšanas kopsavilkumu</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Slēpt ziedotāju joslu</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Slēpt dāvanu animāciju un kartes</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Slēpt pogu Dāvana</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Slēpt tiešraides čata pogu \"Ritināt līdz apakšai\"</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Slēpt laikā ierobežotās reakcijas</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Paslēpj pogu, kas ļauj lietotājiem reaģēt ar emotikoniem tiešraidē</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Paslēpt paskaidrojumus</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Paslēpj paskaidrojumu uznirstošos logus, kas parādās čata ievades joslas tuvumā, piemēram, paziņojumu par tēriem, kas pieejami tikai abonentiem</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Slēpt pogu \"Labākie fani\"</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Izvēlieties, kuras komponentes parādās izlecošajā izvēlnē</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Vispārē
   <string name="morphe_fullscreen_large_seekbar_title">Iespējot lielu meklēšanas joslu pilnekrāna režīmā</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Paslēpt Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts plūme</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Slēpt Sākuma plūsmā &amp; saistītos video</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Vispārē
   <string name="morphe_shorts_player_screen_summary">Izvēlieties, kuras komponentes parādās Shorts plejerā</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Aizliegt dubulto pieskārumu, lai patiktu</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Aizliegt horizontālu slīdīšanu</string>
+  <string name="morphe_hide_shorts_posts_title">Paslēpt ierakstus</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Slēpt darbības pogu etiķetes</string>
   <string name="morphe_hide_shorts_ai_button_title">Slēpt AI pogu</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slēpt etiķeti \"Auto-dubbed\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Slēpt efektu pogu</string>
@@ -1241,7 +1246,6 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Vispārē
   <string name="morphe_hide_shorts_info_panel_title">Slēpt info paneli</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Slēpt pogas \"Patīkt\" fontāna animāciju</string>
-  <string name="morphe_hide_shorts_live_preview_title">Slēpt tiešo priekšskatu</string>
   <string name="morphe_hide_shorts_location_label_title">Slēpt atrašanās vietas apzīmētāju</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Slēpt pogu \"New posts\"</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Slēpt pauzes pārklājuma pogas</string>
@@ -1419,6 +1423,9 @@ Automašīnas izkārtojums
   <string name="morphe_change_start_page_entry_your_clips">Jūsu klipi</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Aizliegt turpināšanu pēc palaišanas</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Iespēgt skrollēšanu incognito režīm laika posmā</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Rāda ieteiktos Shorts incognito režīm, neizmantojot jūsu skatīšanas vēsturi</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Atskaņot īsos video ar</string>
   <string name="morphe_shorts_player_type_shorts">Īso video atskaņotājs</string>
@@ -1435,17 +1442,11 @@ Automašīnas izkārtojums
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts automātiskā atskaņošana · Izslēgts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts automātiskā atskaņošana iespējota</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts automātiskā atskaņošana izslēgta</string>
-  <string name="morphe_skip_live_shorts_title">Izlaist tiešraidē esošos Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Izlaiž tiešraides Shorts, kas parādās Shorts plūsmā</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
   <string name="morphe_shorts_clear_screen_button_title">Rādīt pogu \"Notīrīt ekrānu\"</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Rāda pogu zem Shorts sūtītāja izvēlnes pogas, kas paslēpj visu pāri Shorts video, līdzīgi kā funkcija \"Notīrīt ekrānu\" izvēlnē</string>
-  <string name="morphe_shorts_clear_screen_button_label">Notīrīt</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Slēpt darbības pogu etiķetes</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts darbības pogu etiķetes ir slēptas, rādīts patikumu un komentāru skaits</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Rādīt Shorts darbības pogu etiķetes</string>
-  <string name="morphe_shorts_download_action_button_title">Rādīt lejupielādes pogu</string>
-  <string name="morphe_shorts_download_action_button_summary">Rāda lejupielādes pogu zem Shorts atskaņotāja izvēlnes pogas</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Notīrīt ekrānu</string>
+  <string name="morphe_shorts_download_action_button_title">Rādīt pogu \"Lejupielādēt\"</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Atskaņošana plūsmās</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Vienmēr ieslēgts</string>

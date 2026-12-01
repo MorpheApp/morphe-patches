@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Аудио/видео которууну күйгүзүү</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Аудио трегинин версиясын жана расмий музыкалык видеону алмаштырып көрүңүз</string>
+  <string name="morphe_music_audio_video_switch_no_video">Бул ыр үчүн музыкалык клип табылган жок</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Бул музыкалык клип үчүн ыр табылган жок</string>
   <string name="morphe_music_auto_song_version_title">Ар дайым ырдын версиясын ойнотуу</string>
   <string name="morphe_music_auto_song_version_summary">Кезектеги расмий музыкалык клиптерди тиешелүү ыр менен алмаштырат. Тиркеменин «Музыкалык клиптерди ойнотпоо» жөндөөсү күйгүзүлгөн болушу керек. Такык дал келбеген тректер өзгөрүлбөй калат</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling сиздин YouTube Music колдонууңузду Last.fm же ListenBrainz профилиңиз менен автоматтык түрдө синхрондойт
 
 Фондук ойнотуу учурунда scrobbling синхрондолгонун камсыз кылуу үчүн, YouTube Music колдонмосунун батареяны колдонуу жөндөөлөрү \"Чектөөсүз\" деп коюлганын текшериңиз"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Сиздин Discord профилиңизде ойноп жаткан тректи көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence функциясын күйгүзүү</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord аккаунту</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s катары кирди</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Кирбеген. Кирүү үчүн басыңыз</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Керек эмес, бул түзүлүштөгү Discord тиркемеси тректи көрсөтөт. Баары бир кирүү үчүн басыңыз</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord\'ко кирүү мүмкүн болгон жок: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord\'ко кирүү мүмкүн болгон жок, веб-браузер орнотулган эмес</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Убакыт белгилерин көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Тректин өткөн жана калган убактысын көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Альбомдун аталышын көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Альбомдун аталышын сүрөтү менен көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Баскычты көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Тректи YouTube Music\'те ача турган баскычты көрсөтүү</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Токтотулганда жашыруу</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Оynтуу токтотулганда тректи профилиңизден алып салыңыз</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Метамаалыматтарды тазалоо</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" жана \"- Topic\" сыяктуу керексиз маалыматтарды алып салыңыз</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Активдүүлүктүн аталышы</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Аткаруучу</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Ырдын аталышы</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Биринчи сап</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Плейсхолдерлер: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Экинчи сап</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Плейсхолдерлер: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Кнопканын аталышы</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Тректи ача турган кнопканын тексти</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence сиздин Discord профилиңизде ойноп жаткан тректи көрсөтөт
+
+Эгерде бул түзүлүшкө Discord тиркемеси орнотулган болсо, ал кирген аккаунтта тректи көрсөтөт. Болбосо, Discord аккаунтуңуз менен кириңиз
+
+Эгерде трек көрүнбөй жатса, Discord'дун Активдүүлүк купуялуулук жөндөөлөрүндө \"Share your detected activities with others\" функциясын күйгүзүңүз
+
+Фондук ойнотуу учурунда иштешин камсыз кылуу үчүн, YouTube Music'тин батареяны колдонуусун \"Чектөөсүз\" деп коюңуз"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Коомчулук тарабынан AI деп билдирилген артисттердин тректерин өткөрүп жиберүү</string>
@@ -769,6 +813,21 @@ Rime Wordlist окуй турган тизмелерди белгилеңиз, �
   <string name="morphe_music_lyrics_mediasession_summary">Бү🔒ккөндөгү экранда, Android Auto жана Bluetooth-та учурдагы сапты көрсөтөт</string>
   <string name="morphe_music_lyrics_miniplayer_title">Миниплеердин сөздөрүн көрсөтүү</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Учурдагы сапты миниплеерде көрсөтөт, ал эми трек субтитрге жылдырылат</string>
+  <string name="morphe_music_lyrics_player_live_title">Тректин аталышынын астында түз эфирдеги тексттерди көрсөтүү</string>
+  <string name="morphe_music_lyrics_player_live_summary">Ырдын аталышы жана artistiнин астында синхрондолгон бир саптуу караоке алдын ала көрүнүшүн көрсөтөт. Жалгыз активдүү котормону, жалгыз романизацияны же эки режимдүүлүктү колдойт</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Тексттер алынууда</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Ыр башталууда</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Музыка башталууда</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Киришүү</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Жакында башталат</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Инструменталдык</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Инструменталдык тыным</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Музыкалык тыным</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Интерлюдия</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Сөздөр бүттү</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Сөздөрдүн аягы</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Инструменталдык финал</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Финал</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Ырдын аталышынын/аткаруучусунун форматы</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Миниплеерде жана MediaSession\'да ырдын тексти менен көрсөтүлүүчү тректин форматы. {t} — бул аталышы, {a} — аткаруучусу жана {v} — версиясы, мисалы, Acoustic, эгерде тексттин булагы аны берсе. Эки чекиттин ортосундагы текст андагы бардык өзгөрмөлөр мааниге ээ болгондо гана көрсөтүлөт; жөнөкөй чекит үчүн \\: деп жазыңыз. Ар бир сап кезеги менен көрсөтүлүп, текст өзгөргөндө кийинкисине өтөт</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Тексттин сабынын форматы</string>

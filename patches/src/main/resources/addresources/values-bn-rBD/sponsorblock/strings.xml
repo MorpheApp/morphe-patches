@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">বাতিল করার বিজ্ঞপ্তি কতক্ষণ দৃশ্যমান থাকবে তা সেট করুন</string>
   <string name="morphe_sb_video_length_without_segments_title">সেগমেন্ট ছাড়া ভিডিওর দৈর্ঘ্য দেখান</string>
   <string name="morphe_sb_video_length_without_segments_summary">সীকবারে দেখানো মোট ভিডিওর সময়কাল থেকে সমস্ত সেগমেন্ট বাদ দেয়</string>
+  <string name="morphe_sb_chapters_title">SponsorBlock চ্যাপ্টারগুলো দেখান</string>
+  <string name="morphe_sb_chapters_entry_1">কখনো নয়</string>
+  <string name="morphe_sb_chapters_entry_2">মূল চ্যাপ্টারগুলোকে অগ্রাধিকার দিন</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock চ্যাপ্টারগুলোকে অগ্রাধিকার দিন</string>
+  <string name="morphe_sb_chapters_entry_4">মূল চ্যাপ্টারগুলোর সাথে যুক্ত করুন</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">অধ্যায়সমূহ</string>
   <string name="morphe_sb_create_segment_category_title">নতুন সেগমেন্ট তৈরি হচ্ছে</string>
   <string name="morphe_sb_create_new_segment_title">\'নতুন সেগমেন্ট তৈরি করুন\' বোতামটি দেখান</string>
   <string name="morphe_sb_create_new_segment_summary">আপনাকে নতুন SponsorBlock সেগমেন্ট জমা দিতে দেয় এমন একটি বোতাম ভিডিও প্লেয়ারে যোগ করে</string>
@@ -146,9 +153,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s থেকে %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">স্কোর: %s</string>
+  <string name="morphe_sb_vote_segment_votes">ভোট %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">লক করা হয়েছে</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">অধ্যায়: %s</string>
   <string name="morphe_sb_new_segment_choose_category">সেগমেন্টের বিভাগ নির্বাচন করুন</string>
   <string name="morphe_sb_new_segment_disabled_category">ক্যাটাগরি সেটিংসে নিষ্ক্রিয় রয়েছে। জমা দিতে ক্যাটাগরি সক্রিয় করুন</string>
   <string name="morphe_sb_new_segment_title">নতুন SponsorBlock সেগমেন্ট</string>

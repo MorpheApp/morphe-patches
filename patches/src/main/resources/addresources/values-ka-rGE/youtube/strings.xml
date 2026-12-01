@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts-ის თაროებზე შესაძლოა კვლავ ჩანდეს ატვირთვის დრო
 • არ მუშაობს ავტომობილის განლაგებასთან"</string>
   <string name="morphe_hide_video_thumbnail_title">ვიდეოს მინიატურის დამალვა</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">ვიდეო სტიკერების დამალვა</string>
-  <string name="morphe_hide_video_labels_summary">მალავს ისეთ სტიკერებს, როგორიცაა „ავტომატურად დუბლირებული“ / „დუბლირებული“, „აღიქვამს საკომისიოს“, „ჰაიპირებული“, „ხალხმა ასევე უყურა“, „პროდუქტი(ები)“ და „შესაძლოა ასევე მოგეწონოთ“</string>
+  <string name="morphe_hide_video_labels_summary">მალავს ისეთ ეტიკეტებს, როგორიცაა \"ავტომატურად დუბლირებული\" / \"დუბლირებული\", \"იმსახურებს საკომისიოს\", \"ჰაიპირებული\", \"ახალი\", \"ხალხს ასევე უყურებია\", \"პროდუქტი(ები)\" და \"შესაძლოა ასევე მოგეწონოთ\"</string>
   <string name="morphe_hide_view_count_title">ნახვების რაოდენობის დამალვა</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"შეზღუდვები:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • ყველა ელემენტის დამალვა მთელ კომენტარების სექციას მალავს"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">კომენტარების კარუსელის ფილტრი</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">შეიყვანეთ კომენტარების კარუსელის სახელები ფილტრაციისთვის, განყოფილებით ახალ ხაზებზე</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI ჩატის შეჯამების დამალვა</string>
   <string name="morphe_hide_comments_channel_guidelines_title">არხის წესების დამალვა</string>
   <string name="morphe_hide_comments_contexts_title">კონტექსტური შეტყობინებების დამალვა</string>
   <string name="morphe_hide_comments_by_members_header_title">\"წევრების კომენტარები\" სათაურის დამალვა</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">ღილაკის \"შექმენი Short\" დამალვა</string>
   <string name="morphe_hide_comments_filter_bar_options_title">ფილტრის პანელის ოფციების დამალვა</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">მალავს ფილტრის პანელის ყველა ოფციას, გარდა \"ტოპისა\" და \"უახლესისა\"</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">საჩუქრების ანიმაციისა და ბარათების დამალვა</string>
-  <string name="morphe_hide_comments_gift_button_title">საჩუქრის ღილაკის დამალვა</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">დამალეთ პირდაპირი ჩატის დონატორების პანელი</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">ლაივ ჩატის ქვემოთ გადახვევის ღილაკის დამალვა</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">ცოცხალი ჩატის მინიშნებების დამალვა</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">მალავს ჩატის შეყვანის ზოლთან გამოჩენილ მინიშნებებს, როგორიცაა მხოლოდ გამომწერებისთვის განკუთვნილი ჩატის შეტყობინება</string>
   <string name="morphe_hide_comments_menu_button_title">მენიუს ღილაკის დამალვა</string>
   <string name="morphe_hide_comments_menu_button_summary">მალავს თითოეული კომენტარის 3-წერტილიან მენიუს ღილაკს</string>
   <string name="morphe_hide_comments_none_yet_title">დამალეთ \"კომენტარები ჯერ არ არის\" წინასწარი ნახვა</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">კომენტარი დამალულია Morphe-ის მიერ…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">კომენტარების წინსწრებადნახვის ბარათების დამალვა</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">მალავს მოძრავ ბარათებსა და გვერდის ინდიკატორს, რომლებიც ჩანს კომენტარების ღილაკზე</string>
-  <string name="morphe_hide_comments_timed_reactions_title">დროში დაबद्धებული რეაქციების დამალვა</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">მალავს ფუნქციას, რომელიც მომხმარებლებს საშუალებას აძლევს გამოიყენონ ემოჯი-რეაქციები კომენტარების განყოფილებაში და პირდაპირ ჩატში</string>
-  <string name="morphe_hide_comments_top_fans_button_title">დამალეთ ღილაკი \"ტოპ ფანები\"</string>
   <string name="morphe_hide_comments_topics_title">დამალეთ \"თემები\"</string>
   <string name="morphe_hide_comments_topics_summary">მალავს \"თემების\" ფილტრის პანელის ოფციას და \"თემის\" კომენტარების წინასწარ გადახედვას ვიდეოს ქვემოთ</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">დამალეთ სექცია \"ესტუმრეთ საზოგადოებას\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">გამოკვეთილი საძიებო ბმულების გასუფთავება</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">სუფთავებს გამოკვეთილ საძიებო ბმულებს და ტოვებს მხოლოდ ორიგინალ ჩვეულებრივ ტექსტს</string>
+  <string name="morphe_live_chat_screen_title">ლაივ ჩატი</string>
+  <string name="morphe_live_chat_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს ლაივ ჩატში</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI ჩატის შეჯამების დამალვა</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">დონატორების პანელის დამალვა</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">საჩუქრის ანიმაციებისა და ბარათების დამალვა</string>
+  <string name="morphe_hide_live_chat_gift_button_title">საჩუქრის ღილაკის დამალვა</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">ქვემოთ გადახვევის ღილაკის დამალვა</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">დროით შეზღუდული რეაქციების დამალვა</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">თავს الاساسებს ღილაკს, რომელიც მომხმარებლებს საშუალებას აძლევს, რეაქციები გამოხატონ ემოჯების მეშვეობით პირდაპირ ჩატში</string>
+  <string name="morphe_hide_live_chat_tooltips_title">მინიშნებების დამალვა</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">თავს الاساسებს ჩატის შეყვანის პანელთან გამოსახულ მინიშნებებს, მაგალითად, შეტყობინებას მხოლოდ გამომწევრებისთვის განკუთვნილი ჩატის შესახებ</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'ტოპ ფანების\' ღილაკის დამალვა</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს გასაშლელ მენიუში</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">სრული ეკრანის დიდი seekbar-ის ჩართვა</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts-ების დამალვა</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-ის ленტა</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">დამალვა მთავარ გვერდსა და დაკავშირებულ ვიდეოებში</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს Shorts-ის პლეერში</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">გამოთიშეთ ორჯერ დაჭერით მოწონება</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ჰორიზონტალური სვაიპის გათიშვა</string>
+  <string name="morphe_hide_shorts_posts_title">პოსტების დამალვა</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">მოქმედების ღილაკების წარწერების დამალვა</string>
   <string name="morphe_hide_shorts_ai_button_title">AI ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"ავტომატურად გახმოვანებული\" სტიკერის დამალვა</string>
   <string name="morphe_hide_shorts_effect_button_title">ეფექტის ღილაკის დამალვა</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">ინფორმაციის პანელის დამალვა</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">მოწონების ღილაკის შადრევნის ანიმაციის დამალვა</string>
-  <string name="morphe_hide_shorts_live_preview_title">ცოცხალი წინასწარი ნახვის დამალვა</string>
   <string name="morphe_hide_shorts_location_label_title">ლოკაციის სტიკერის დამალვა</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\"ახალი პოსტების\" ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">პაუზის დროს გამოჩენილი ღილაკების დამალვა</string>
@@ -1419,6 +1423,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">თქვენი კლიპები</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">გათიშეთ გაგრძელება გაშვებისას</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">ჩართეთ სქროლვა ინკოგნიტო რეჟიმში</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">ინკოგნიტო რეჟიმის დროს აჩვენებს რეკომენდირებულ Shorts-ებს თქვენი ნახვების ისტორიის გამოყენების გარეშე</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">გახსენით Shorts ამ პლეერით</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-ის პლეერი</string>
@@ -1435,17 +1442,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts-ების ავტომატური დაკვრა · გამორთულია</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts-ის ავტომატური დაკვრა ჩაირთო</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts-ის ავტომატური დაკვრა გამორთო</string>
-  <string name="morphe_skip_live_shorts_title">ცოცხალი Shorts-ების გამოტოვება</string>
-  <string name="morphe_skip_live_shorts_summary">გამოტოვებს პირდაპირ ეთერებს, რომლებიც ჩნდება Shorts-ის ფიდში</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">აჩვენეთ ეკრანის გასუფთავების ღილაკი</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts-ის პლეერის მენიუს ღილაკის ქვემოთ აჩვენებს ღილაკს, რომელიც მალავს ყველაფერს Short-ის ზემოთ, ისევე როგორც „ეკრანის გასუფთავება“ მენიუში</string>
-  <string name="morphe_shorts_clear_screen_button_label">გასუფთავება</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">მოქმედების ღილაკების წარწერების დამალვა</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts-ის მოქმედების ღილაკების წარწერები დამალულია, ჩანს მოწონებებისა და კომენტარების რაოდენობა</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts-ის მოქმედების ღილაკების წარწერები ჩანს</string>
-  <string name="morphe_shorts_download_action_button_title">ჩამოტვირთვის ღილაკის ჩვენება</string>
-  <string name="morphe_shorts_download_action_button_summary">აჩვენებს ჩამოტვირთვის ღილაკს Shorts-ის პლეერის მენიუს ღილაკის ქვემოთ</string>
+  <string name="morphe_shorts_clear_screen_button_title">აჩვენეთ ღილაკი \"ეკრანის გასუფთავება\"</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">ეკრანის გასუფთავება</string>
+  <string name="morphe_shorts_download_action_button_title">აჩვენეთ ჩამოტვირთვის ღილაკი</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">დაკვრა ფიდებში</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ყოველთვის ჩართული</string>

@@ -119,9 +119,9 @@ O'zgarishlar quyidagilarni o'z ichiga oladi:
 • Shorts javonlarida yuklash vaqti ko'rinishi mumkin
 • Avtomobil maketi bilan ishlamaydi"</string>
   <string name="morphe_hide_video_thumbnail_title">Video muqovasini yashirish</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Video yorliqlarini yashirish</string>
-  <string name="morphe_hide_video_labels_summary">\'Avtomatik dublyaj qilingan\' / \'Dublyaj qilingan\', \'Komissiya oladi\', \'Hype\', \'Boshqalar shuni tomosha qilishdi\', \'mahsulot(lar)\' va \'Sizga yoqishi mumkin\' kabi yorliqlarni yashiradi</string>
+  <string name="morphe_hide_video_labels_summary">\'Avtomatik dublyaj qilingan\' / \'Dublyaj qilingan\', \'Komissiya topadi\', \'Hype\', \'Yangi\', \'Boshqalar shuningdek tomosha qilishdi\', \'mahsulot(lar)\' va \'Sizga yoqishi mumkin\' kabi yorliqlarni yashiradi</string>
   <string name="morphe_hide_view_count_title">Ko\'rish sonini yashirish</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Cheklovlar:
@@ -408,7 +408,6 @@ Cheklovlar:
 • Barcha elementlarni yashirish butun izohlar bo'limini yashiradi"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Izohlar karusel filtri</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Filtlash uchun izohlar karusel nomlarini yangi qatorga kiriting</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI chat xulosasini yashirish</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Kanal qoidalarini yashirish</string>
   <string name="morphe_hide_comments_contexts_title">Xabar kontekstini yashirish</string>
   <string name="morphe_hide_comments_by_members_header_title">“A\'zolar izohlari” sarlavhasini yashirish</string>
@@ -417,12 +416,6 @@ Cheklovlar:
   <string name="morphe_hide_comments_create_a_short_button_title">“Qisqa video yaratish” tugmasini yashirish</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Filtruvar panelidagi variantlarni yashirish</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Faqat \'Yuqori\' va \'Eng so\'nggi\' variantlari qoldiriladi</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Sovg\'a animatsiyasi va kartochkalarini yashirish</string>
-  <string name="morphe_hide_comments_gift_button_title">Sovg\'a tugmasini yashirish</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Jonli chat donorlari panelini yashiring</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Jonli chatning pastga tushirish tugmasini yashirish</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Jonli chat maslahatlarini yashirish</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Chat kiritish paneli yaqinida ko\'rsatiladigan maslahat oynalarini, masalan, obunachilar chat xabarnomasini yashiradi</string>
   <string name="morphe_hide_comments_menu_button_title">Menyu tugmasini yashirish</string>
   <string name="morphe_hide_comments_menu_button_summary">Har bir izohning 3 nuqtali menyu tugmasini yashiradi</string>
   <string name="morphe_hide_comments_none_yet_title">\"Hali izohlar yo\'q\" oldindan ko\'rishni yashirish</string>
@@ -431,14 +424,23 @@ Cheklovlar:
   <string name="morphe_hide_comments_preview_comment_hidden">Izoh Morphe tomonidan yashirildi…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Preview izoh kartalarini yashirish</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Izohlar tugmasida ko\'rsatilgan sirpanuvchi kartalar va sahifa ko\'rsatkichini yashiradi</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Vaqtga bog\'langan reaksiyalarni yashirish</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Foydalanuvchilarga izohlar bo\"limi va jonli chatda emojilar bilan reaksiya bildirish imkonini beruvchi funksiyani yashiradi</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\'Top muxlislar\' tugmasini yashirish</string>
   <string name="morphe_hide_comments_topics_title">\"Mavzular\"ni yashirish</string>
   <string name="morphe_hide_comments_topics_summary">\"Mavzular\" filtrlash paneli opsiyasini va videoning pastidagi \"Mavzu\" izohlari oldindan ko\'rishlarini yashiradi</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\"Hamjamiyatga tashrif buyuring\" bo\'limini yashirish</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Ajratilgan qidiruv havolalarini tozalash</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Ajratilgan qidiruv havolalarini tozalaydi, faqat asl oddiy matnni qoldiradi</string>
+  <string name="morphe_live_chat_screen_title">Jonli chat</string>
+  <string name="morphe_live_chat_screen_summary">Jonli chatda qaysi komponentlar ko\'rinishini tanlang</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI chat xulosasini yashirish</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Donatorlar panelini yashirish</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Sovg\'a animatsiyasi va kartalarini yashirish</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Sovg\'a tugmasini yashirish</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Pastga aylantirish tugmasini yashirish</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Vaqtga bog\'langan reaksiyalarni yashirish</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Jonli chatda foydalanuvchilarga emojilar bilan reaksiya bildirish imkonini beruvchi tugmani yashiradi</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Yordamchi oynalarni yashirish</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Chat kiritish paneli yonida ko\'rsatiladigan yordamchi oyna oynalarini, masalan, faqat obunachilar uchun chat bildirishnomasi kabi yashiradi</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">“Top fanlar” tugmasini yashirish</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Pleer menyusida qaysi komponentlar ko\'rinishini tanlang</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1219,6 +1221,7 @@ Sozlamalarga kirish uchun General → Toolbar → Show Settings button orqali So
   <string name="morphe_fullscreen_large_seekbar_title">To\'liq ekrandagi katta sekbarni yoqish</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shortsni yashirish</string>
+  <string name="morphe_shorts_feed_category_title">Shorts lentasi</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Uy sahifasida va tavsiyalarda yashirish</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1229,6 +1232,8 @@ Sozlamalarga kirish uchun General → Toolbar → Show Settings button orqali So
   <string name="morphe_shorts_player_screen_summary">Shorts pleyerida qaysi komponentlar ko\'rinishini tanlang</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Ikki marta bosib yoqtirishni o\'chirish</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Gorizontal surishni o\"chirish</string>
+  <string name="morphe_hide_shorts_posts_title">Postlarni yashirish</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Harakat tugmalari yorliqlarini yashirish</string>
   <string name="morphe_hide_shorts_ai_button_title">AI tugmasini yashirish</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Auto-dubbed\' yorligʻini yashirish</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt tugmasini yashirish</string>
@@ -1239,7 +1244,6 @@ Sozlamalarga kirish uchun General → Toolbar → Show Settings button orqali So
   <string name="morphe_hide_shorts_info_panel_title">Ma\'lumot panelini yashirish</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Yoqtirish tugmasi favvora animatsiyasini yashirish</string>
-  <string name="morphe_hide_shorts_live_preview_title">Jonli efir ko\'rsatilishini yashirish</string>
   <string name="morphe_hide_shorts_location_label_title">Joy holati yorlig\'ini yashirish</string>
   <string name="morphe_hide_shorts_new_posts_button_title">“Yangi postlar” tugmasini yashirish</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">To\'xtatilgan qoplama tugmalarini yashirish</string>
@@ -1417,6 +1421,9 @@ Avtomobil maketi
   <string name="morphe_change_start_page_entry_your_clips">O\'z kliplaringiz</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Ishga tushirishda avtomatik ravishda qayta boshlashni o\'chirish</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Inkognito rejimida skrollashni yoqish</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Inkognito rejimida bo\"lishingiz davomida ko\"rish tarixingizdan foydalanmasdan tavsiya etilgan Shorts videolarini ko\"rsatadi</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Qisqa videolarni ochish</string>
   <string name="morphe_shorts_player_type_shorts">Qisqa pleyer</string>
@@ -1433,17 +1440,11 @@ Avtomobil maketi
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts avtomatik ijrosi · O\'chirilgan</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts avtomatik ijrosi yoqildi</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts avtomatik ijrosi o\"chirildi</string>
-  <string name="morphe_skip_live_shorts_title">Jonli Shorts videolarni o\'tkazib yuborish</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts lentasida paydo bo\'ladigan jonli efirlarni o\'tkazib yuboradi</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Ekranni tozalash tugmasini ko\'rsatish</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts pleyerining menyu tugmasi ostida Shorts ustidagi barcha narsalarni yashiradigan tugmani ko\'rsatadi, bu menyudagi Ekranni tozalash funksiyasi bilan bir xil</string>
-  <string name="morphe_shorts_clear_screen_button_label">Tozalash</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Harakat tugmalari yorliqlarini yashirish</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts harakat tugmalari yorliqlari yashirilgan, yoqtirishlar va izohlar soni ko\'rsatiladi</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts harakat tugmalari yorliqlari ko\'rsatiladi</string>
+  <string name="morphe_shorts_clear_screen_button_title">“Ekranni tozalash” tugmasini ko\'rsatish</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Ekranni tozalash</string>
   <string name="morphe_shorts_download_action_button_title">Yuklab olish tugmasini ko\'rsatish</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts pleyerining menyu tugmasi ostida yuklab olish tugmasini ko\'rsatadi</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lentada ijro etish</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Doimo yoqilgan</string>

@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Gaitu audio/bideo aldauntza</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Saiatu Audio Track bertsioa eta Musikako Bideo Ofiziala aldatzen</string>
+  <string name="morphe_music_audio_video_switch_no_video">Ez da musika bideoik aurkitu abestu honentzat remercie</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Ez da abesturik aurkitu musika bideo honek</string>
   <string name="morphe_music_auto_song_version_title">Joko beti abestu abestuaren bertsioa</string>
   <string name="morphe_music_auto_song_version_summary">Kuean dauden musika bideo ofizialak dagokion abestuarekin ordezkatzen ditu. \'Ez jo musika bideoak\' aplikazioziozioa aktibatuta izan behar du. Zirrarik ez duten pistak aldatu gabe geratzen dira</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling-ak automatikoki sinkronizatzen du zure YouTube Music erabilerak zure Last.fm edo ListenBrainz profilarekin
 
 Atzealdean erreproduktu duten bitartean scrobbling-a sinkronizatua dagoela ziurtatzeko, ziurtatu YouTube Music aplikazioaren bateria-erabilera \"Muga gabe\" konfiguratuta dagoela"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Erakutsi erreproduzitzen ari den pista zure Discord profilan</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Aktiba Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord kontua</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s gisa saioa hasita</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Saioa hasita ez da. Sakatu saioa hasteko</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ez da beharrezkoa, gailu honetako Discord aplikazioak tracka erakusten du. Sakatu saioa hasteko hala ere</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord-en saioa ezin izan da hasi: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord-en saioa ezin izan da hasi, web aialatzaik ez dago instalatuta</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Bistaratzea</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Erakutsi denbora-zigiluak</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Erakutsi pistaren igaroen eta geratzen diren denbora</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Erakutsi albumaren izena</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Erakutsi albumaren izena artelanarekin</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Erakutsi botoia</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Erakutsi pista YouTube Music-en irekitzen duen botoia</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ezagutu pausean dagoen bitartean</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Kendu pista zure profiletik erreprodukzioa pausean dagoen bitartean</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Garbitu metadatuak</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Kendu \"Bideo Ofiziala\", \"Remastered\" eta \"- Topic\" bezalako elementu gogorrak</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Testua</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Jardueraren izena</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Abestien izenburua</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Lehen lerroa</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Lehenestariak: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Bigarren lerroa</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Leheneginak: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Botoi txartela</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Kantuari sartzen duen botoiaren testua</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence-k zure Discord profilean erreproduzitzen ari den pista erakusten du
+
+Discord aplikazioa gailu honetan instalatuta badago, saioa hasitako kontuan erakusten du pista. Bestela, saioa hasi zure Discord kontuarekin
+
+Track-a ez bada agertzen, aktiba \"Zure aitutako jarduerak besteekin partekatu\" aukera Discord-en Jarduera Pribatutasun konfigurazioan
+
+Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube Music-en bateria erabilera \" Mugikabea\" gisa ezarri"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Komunitateak AI gisa salatu dituen artisten abestiak saltatu</string>
@@ -769,6 +813,21 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mediasession_summary">Lock screen-ean, Android Auto-n eta Bluetooth-en gaur egungo lerroa erakusten du</string>
   <string name="morphe_music_lyrics_miniplayer_title">Erakutsi miniplayer-eko letrak</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Egungo lerroa miniplayer-en erakusten du, pista subtituluan mugituta</string>
+  <string name="morphe_music_lyrics_player_live_title">Erakutsi letra zuzenak track izenaren azpian</string>
+  <string name="morphe_music_lyrics_player_live_summary">Abestu izenaren eta artistaren azpian karaoke aurbekuski sinkronizatua eta bakaldi bat erakutsi. Itzulpen aktiboa soilik, romanizazioa soilik edo modu bikoitzari jarraitzen dio</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Letrak eskuratzen</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Abestua hasten ari da</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Musika hasten da</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Sarrera</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Laster hasiko da</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentala</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentalaren atsedena</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Musika atsedena</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interludioa</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Letrak amaitu dira</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Letren amaiera</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentaleko amaiera</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Amaiera</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Abestiaren izenburuaren/artistaren formatua</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Miniplayer-ean eta MediaSession-ean letrekin batera erakusten den pistaren formatua. {t} izenburua da, {a} artista eta {v} bertsioa, esaterako Acoustic, letra-iturriak ematen badu. Bi puntuen artean dagoen testua soilik erakusten da barruko aldagai guztiek balioa dutenean; idatzi \\: puntu soil bat lortzeko. Lerro bakoitza txandaka erakusten da, letra aldatzen den bakoitzean aurrera egiten duelarik</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Letra-lerroaren formatua</string>

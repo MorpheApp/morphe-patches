@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Đặt thời gian hiển thị thông báo hoàn tác</string>
   <string name="morphe_sb_video_length_without_segments_title">Hiện thời lượng video không có phân đoạn</string>
   <string name="morphe_sb_video_length_without_segments_summary">Trừ tất cả các phân đoạn khỏi tổng thời lượng video hiển thị trên thanh tiến trình</string>
+  <string name="morphe_sb_chapters_title">Hiển thị các chương SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_1">Không bao giờ</string>
+  <string name="morphe_sb_chapters_entry_2">Ưu tiên các chương gốc</string>
+  <string name="morphe_sb_chapters_entry_3">Ưu tiên các chương SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">Kết hợp với các chương gốc</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Các chương</string>
   <string name="morphe_sb_create_segment_category_title">Tạo phân đoạn mới</string>
   <string name="morphe_sb_create_new_segment_title">Hiện nút \'Tạo phân đoạn mới\'</string>
   <string name="morphe_sb_create_new_segment_summary">Thêm nút vào trình phát video cho phép bạn gửi các phân đoạn SponsorBlock mới</string>
@@ -147,9 +154,11 @@ Mã định danh người dùng giống như mật khẩu, và nó không bao gi
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s đến %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Điểm: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Phiếu bầu %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Đã khóa</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Chương: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Chọn danh mục phân đoạn</string>
   <string name="morphe_sb_new_segment_disabled_category">Danh mục này bị tắt trong cài đặt. Bật danh mục để gửi</string>
   <string name="morphe_sb_new_segment_title">Tạo phân đoạn SponsorBlock mới</string>
