@@ -1326,6 +1326,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
 
     <!-- layout.hide.shorts.hideShortsComponentsPatch -->
     <string name="morphe_hide_shorts_category_title">Hide Shorts</string>
+    <string name="morphe_shorts_feed_category_title">Shorts feed</string>
     <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_shorts_home_title">Hide in Home feed &amp; related videos</string>
     <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1336,6 +1337,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_shorts_player_screen_summary">Choose which components appear in the Shorts player</string>
     <string name="morphe_disable_shorts_double_tap_to_like_title">Disable double-tap to like</string>
     <string name="morphe_disable_shorts_horizontal_swiping_title">Disable horizontal swiping</string>
+    <string name="morphe_hide_shorts_posts_title">Hide posts</string>
     <string name="morphe_hide_shorts_ai_button_title">Hide AI button</string>
     <string name="morphe_hide_shorts_auto_dubbed_label_title">Hide \'Auto-dubbed\' label</string>
     <string name="morphe_hide_shorts_effect_button_title">Hide Effect button</string>
@@ -1346,7 +1348,6 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_hide_shorts_info_panel_title">Hide info panel</string>
     <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
     <string name="morphe_hide_shorts_like_fountain_title">Hide Like button fountain animation</string>
-    <string name="morphe_hide_shorts_live_preview_title">Hide live preview</string>
     <string name="morphe_hide_shorts_location_label_title">Hide location label</string>
     <string name="morphe_hide_shorts_new_posts_button_title">Hide \'New posts\' button</string>
     <string name="morphe_hide_shorts_paused_overlay_buttons_title">Hide paused overlay buttons</string>
@@ -1570,8 +1571,6 @@ Automotive layout
     <string name="morphe_shorts_autoplay_flyout_title_off">Autoplay Shorts · Off</string>
     <string name="morphe_shorts_autoplay_flyout_toast_on">Autoplay Shorts turned on</string>
     <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts turned off</string>
-    <string name="morphe_skip_live_shorts_title">Skip live Shorts</string>
-    <string name="morphe_skip_live_shorts_summary">Skips live streams that appear in the Shorts feed</string>
 
     <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
     <string name="morphe_shorts_clear_screen_button_title">Show clear screen button</string>
