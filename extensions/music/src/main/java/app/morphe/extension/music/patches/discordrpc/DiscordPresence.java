@@ -42,7 +42,7 @@ final class DiscordPresence {
                                 @Nullable String image, boolean local) throws JSONException {
         final String trackUrl = TRACK_URL + track.videoId;
         JSONObject activity = new JSONObject()
-                .put("name", Settings.DISCORD_RPC_ACTIVITY_NAME.get().text)
+                .put("name", truncate(Settings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track), MAX_TEXT_LENGTH))
                 .put("type", ACTIVITY_TYPE_LISTENING)
                 // Makes the first line a link to the track.
                 .put("details_url", trackUrl);

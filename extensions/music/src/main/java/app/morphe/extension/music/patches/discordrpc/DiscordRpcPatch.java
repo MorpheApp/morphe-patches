@@ -26,12 +26,23 @@ public final class DiscordRpcPatch {
         YOUTUBE_MUSIC("YouTube Music"),
         YOUTUBE_MUSIC_MORPHE("YouTube Music Morphe"),
         YT_MUSIC("YT Music"),
-        YT_MUSIC_MORPHE("YT Music Morphe");
+        YT_MUSIC_MORPHE("YT Music Morphe"),
+        ARTIST(null),
+        SONG_TITLE(null);
 
-        final String text;
+        /**
+         * The fixed name, or null if the name is from the track.
+         */
+        @Nullable
+        private final String text;
 
-        ActivityName(String text) {
+        ActivityName(@Nullable String text) {
             this.text = text;
+        }
+
+        String getText(DiscordRpcManager.Track track) {
+            if (text != null) return text;
+            return this == ARTIST ? track.artist : track.title;
         }
     }
 
