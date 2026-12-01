@@ -9,7 +9,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
 import android.content.Context;
@@ -36,15 +35,12 @@ import com.facebook.litho.ComponentHost;
 import com.facebook.litho.TextContent;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.CodedInputStream;
-import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 import com.google.protobuf.WireFormat;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.lang.ref.WeakReference;
-import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -63,8 +59,6 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ActionButton;
@@ -152,7 +146,6 @@ import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.theme.SeekbarColorPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
-import app.morphe.extension.youtube.patches.utils.requests.PlaylistRoutes;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -359,14 +352,19 @@ public class FeedCardLayoutPatch {
     private static final int SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_FIELD = 2;
     private static final int SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD = 10;
     /**
-     * Fields of the engagement panels of the watch next response.
+     * Fields of the engagement panels, such as the comments panel.
      */
-    private static final int WATCH_NEXT_ENGAGEMENT_PANELS_FIELD = 25;
     private static final int ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD = 138681066;
     private static final int ENGAGEMENT_PANEL_PANEL_ID_FIELD = 1;
     private static final int ENGAGEMENT_PANEL_HEADER_FIELD = 2;
     private static final int ENGAGEMENT_PANEL_TITLE_HEADER_RENDERER_FIELD = 138681548;
-    private static final int ENGAGEMENT_PANEL_TITLE_HEADER_SUBHEADER_FIELD = 19;
+    private static final int ENGAGEMENT_PANEL_CONTENT_FIELD = 3;
+    private static final int ENGAGEMENT_PANEL_VE_TYPE_FIELD = 5;
+    private static final int ENGAGEMENT_PANEL_COMMENTS_VE_TYPE = 76278;
+    private static final int SECTION_LIST_RENDERER_FIELD = 49399797;
+    private static final int SECTION_LIST_TARGET_ID_FIELD = 17;
+    private static final int CONTINUATION_DATA_FIELD = 60487319;
+    private static final int COMMENTS_TOKEN_VIDEO_ID_FIELD = 4;
     private static final int ENGAGEMENT_PANEL_VISIBILITY_FIELD = 9;
     private static final int ENGAGEMENT_PANEL_VISIBILITY_EXPANDED = 1;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_FIELD = 18;
@@ -383,6 +381,7 @@ public class FeedCardLayoutPatch {
      * Menu items that the menu of the cards with a save button doesn't have.
      */
     private static final StringRef SAVE_TO_WATCH_LATER = StringRef.sfc("morphe_save_to_watch_later_title");
+    private static final StringRef COMMENTS_TITLE = StringRef.sfc("morphe_feed_card_layout_comments");
     private static final StringRef SAVE_TO_PLAYLIST = StringRef.sfc("accessibility_save_to_playlists");
     private static final String SENDER_VIEW_KEY = "com.google.android.libraries.youtube.rendering.elements.sender_view";
     /**
@@ -1220,7 +1219,7 @@ public class FeedCardLayoutPatch {
                                                     .setLikeCountEnabled(1)))
                                     .addActionButtons(ActionButton.newBuilder()
                                             .setButtonViewModel(button(icons.comment,
-                                                    str("morphe_feed_card_layout_comments")
+                                                    COMMENTS_TITLE.toString()
                                                             + COMMENT_BUTTON_LABEL_MARKER,
                                                     InnertubeCommandHolder.parseFrom(data.getOnTap()))))
                                     .addActionButtons(ActionButton.newBuilder()
@@ -2795,97 +2794,54 @@ public class FeedCardLayoutPatch {
 
             String videoId = videoIdField.getText();
             Logger.printDebug(() -> "Opening the comments panel of: " + videoId);
-            // The headers of the account that is signed in now, not when the request runs.
-            Map<String, String> authHeaders = AuthUtils.getRequestHeader();
 
-            Utils.runOnBackgroundThread(() -> {
-                byte[] panelCommand = null;
-                try {
-                    // The comments panel of the watch page has the token that loads the comments.
-                    byte[] requestBody = PlaylistRoutes.videoBody(videoId);
-                    HttpURLConnection connection = PlaylistRoutes.getConnection(
-                            PlaylistRoutes.GET_ENGAGEMENT_PANELS, authHeaders);
-                    connection.setFixedLengthStreamingMode(requestBody.length);
-                    connection.getOutputStream().write(requestBody);
-
-                    final int responseCode = connection.getResponseCode();
-                    List<ProtoNode> response = responseCode == Requester.HTTP_STATUS_CODE_SUCCESS
-                            ? ProtoNode.parse(Requester.parseBytes(connection))
-                            : null;
-                    if (response == null) {
-                        Logger.printInfo(() -> "Engagement panels request failed with code: " + responseCode);
-                    } else {
-                        for (ProtoNode panel : response) {
-                            if (panel.getFieldNumber() != WATCH_NEXT_ENGAGEMENT_PANELS_FIELD
-                                    || panel.children == null) continue;
-
-                            ProtoNode renderer = ProtoNode.field(panel.children,
-                                    ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD);
-                            ProtoNode panelIdField = renderer == null || renderer.children == null
-                                    ? null
-                                    : ProtoNode.field(renderer.children, ENGAGEMENT_PANEL_PANEL_ID_FIELD);
-                            if (panelIdField == null || !panelIdField.isText()
-                                    || !Utils.equalsAny(panelIdField.getText(), COMMENTS_PANEL_IDS)) continue;
-
-                            String panelId = panelIdField.getText();
-                            // The panel is shown over the feed, which hides the panels of other surfaces.
-                            ByteArrayOutputStream identifier = new ByteArrayOutputStream();
-                            CodedOutputStream identifierOutput = CodedOutputStream.newInstance(identifier);
-                            identifierOutput.writeEnum(ENGAGEMENT_PANEL_IDENTIFIER_SURFACE_FIELD,
-                                    ENGAGEMENT_PANEL_SURFACE_SHORTS);
-                            identifierOutput.writeString(ENGAGEMENT_PANEL_IDENTIFIER_TAG_FIELD, panelId);
-                            identifierOutput.flush();
-
-                            // The sort chips of the header are an Elements component, whose template comes with
-                            // the other templates of the watch page, which the response does not have.
-                            // Without its template, the component is an empty space.
-                            ProtoNode subheader = ProtoNode.field(ProtoNode.message(renderer.children,
-                                            ENGAGEMENT_PANEL_HEADER_FIELD, ENGAGEMENT_PANEL_TITLE_HEADER_RENDERER_FIELD),
-                                    ENGAGEMENT_PANEL_TITLE_HEADER_SUBHEADER_FIELD);
-                            if (subheader != null) {
-                                subheader.remove();
-                            }
-
-                            // The panels of the watch page are hidden until the watch page shows them.
-                            ByteArrayOutputStream shownRenderer = new ByteArrayOutputStream();
-                            CodedOutputStream rendererOutput = CodedOutputStream.newInstance(shownRenderer);
-                            rendererOutput.writeRawBytes(ProtoNode.write(renderer.children));
-                            rendererOutput.writeEnum(ENGAGEMENT_PANEL_VISIBILITY_FIELD,
-                                    ENGAGEMENT_PANEL_VISIBILITY_EXPANDED);
-                            rendererOutput.writeByteArray(ENGAGEMENT_PANEL_IDENTIFIER_FIELD, identifier.toByteArray());
-                            rendererOutput.flush();
-
-                            ByteArrayOutputStream engagementPanel = new ByteArrayOutputStream();
-                            CodedOutputStream panelOutput = CodedOutputStream.newInstance(engagementPanel);
-                            panelOutput.writeByteArray(ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD,
-                                    shownRenderer.toByteArray());
-                            panelOutput.flush();
-
-                            ByteArrayOutputStream endpoint = new ByteArrayOutputStream();
-                            CodedOutputStream endpointOutput = CodedOutputStream.newInstance(endpoint);
-                            endpointOutput.writeString(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_ID_FIELD, panelId);
-                            endpointOutput.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_FIELD,
-                                    engagementPanel.toByteArray());
-                            endpointOutput.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD,
-                                    identifier.toByteArray());
-                            endpointOutput.flush();
-
-                            ByteArrayOutputStream commandBytes = new ByteArrayOutputStream();
-                            CodedOutputStream commandOutput = CodedOutputStream.newInstance(commandBytes);
-                            commandOutput.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint.toByteArray());
-                            commandOutput.flush();
-                            panelCommand = commandBytes.toByteArray();
-                            break;
-                        }
-                    }
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Engagement panels request failed: " + videoId, ex);
-                }
-
-                // Without the comments panel, such as when the comments are turned off, the video is opened.
-                byte[] commandToRun = panelCommand != null ? panelCommand : watchCommand;
-                Utils.runOnMainThread(() -> CommandRouterPatch.executeCommand(commandToRun, new HashMap<>()));
+            // The token of the comments is made only from the video, the same as the token of the cards that
+            // YouTube sends, so no request is needed before the comments are loaded.
+            byte[] encodedId = ProtoNode.encodeString(COMMENTS_TOKEN_VIDEO_ID_FIELD, videoId);
+            byte[] tokenBytes = ProtoNode.encode(output -> {
+                output.writeByteArray(2, ProtoNode.encodeString(2, videoId));
+                output.writeInt32(3, 6);
+                output.writeByteArray(6, ProtoNode.encode(section -> {
+                    section.writeByteArray(4, ProtoNode.encode(comments -> {
+                        comments.writeRawBytes(encodedId);
+                        comments.writeInt32(6, 0);
+                        comments.writeInt32(15, 2);
+                    }));
+                    section.writeInt32(6, 1);
+                }));
             });
+            String token = Base64.encodeToString(tokenBytes, Base64.URL_SAFE | Base64.NO_WRAP).replace("=", "%3D");
+
+            String panelId = COMMENTS_PANEL_IDS[0];
+            // The panel is shown over the feed, which hides the panels of other surfaces.
+            byte[] identifier = ProtoNode.encode(output -> {
+                output.writeEnum(ENGAGEMENT_PANEL_IDENTIFIER_SURFACE_FIELD, ENGAGEMENT_PANEL_SURFACE_SHORTS);
+                output.writeString(ENGAGEMENT_PANEL_IDENTIFIER_TAG_FIELD, panelId);
+            });
+            byte[] title = ProtoNode.encodeMessage(1, ProtoNode.encodeMessage(1,
+                    ProtoNode.encodeString(1, COMMENTS_TITLE.toString())));
+            byte[] continuation = ProtoNode.encodeMessage(2, ProtoNode.encodeMessage(
+                    CONTINUATION_DATA_FIELD, ProtoNode.encodeString(1, token)));
+            byte[] renderer = ProtoNode.encode(output -> {
+                output.writeString(ENGAGEMENT_PANEL_PANEL_ID_FIELD, panelId);
+                output.writeByteArray(ENGAGEMENT_PANEL_HEADER_FIELD, ProtoNode.encodeMessage(
+                        ENGAGEMENT_PANEL_TITLE_HEADER_RENDERER_FIELD, title));
+                output.writeByteArray(ENGAGEMENT_PANEL_CONTENT_FIELD, ProtoNode.encodeMessage(
+                        SECTION_LIST_RENDERER_FIELD, ProtoNode.concat(continuation,
+                                ProtoNode.encodeString(SECTION_LIST_TARGET_ID_FIELD, panelId))));
+                output.writeInt32(ENGAGEMENT_PANEL_VE_TYPE_FIELD, ENGAGEMENT_PANEL_COMMENTS_VE_TYPE);
+                // The panels of the watch page are hidden until the watch page shows them.
+                output.writeEnum(ENGAGEMENT_PANEL_VISIBILITY_FIELD, ENGAGEMENT_PANEL_VISIBILITY_EXPANDED);
+                output.writeByteArray(ENGAGEMENT_PANEL_IDENTIFIER_FIELD, identifier);
+            });
+            byte[] endpoint = ProtoNode.encode(output -> {
+                output.writeString(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_ID_FIELD, panelId);
+                output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_FIELD, ProtoNode.encodeMessage(
+                        ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD, renderer));
+                output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD, identifier);
+            });
+            CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
+                    SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openCommentsPanel failure", ex);
