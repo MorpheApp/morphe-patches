@@ -14,7 +14,6 @@ import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class DiscordRpcPatch {
@@ -57,29 +56,11 @@ public final class DiscordRpcPatch {
     }
 
     /**
-     * Connects with the new token, or disconnects if the token was removed.
-     */
-    public static void onTokenChanged() {
-        Utils.verifyOnMainThread();
-        // Without a manager nothing has played yet, and the next track connects.
-        if (manager == null) return;
-        if (isEnabled()) {
-            manager.refresh();
-        } else {
-            manager.disconnect();
-        }
-    }
-
-    private static boolean isEnabled() {
-        return Settings.DISCORD_RPC_ENABLED.get() && !Settings.DISCORD_RPC_TOKEN.get().isBlank();
-    }
-
-    /**
-     * @return Null if Discord Rich Presence is off or has no token.
+     * @return Null if Discord Rich Presence is off.
      */
     @Nullable
     private static DiscordRpcManager getManager() {
-        if (isEnabled()) {
+        if (Settings.DISCORD_RPC_ENABLED.get()) {
             if (manager == null) {
                 manager = new DiscordRpcManager();
             }

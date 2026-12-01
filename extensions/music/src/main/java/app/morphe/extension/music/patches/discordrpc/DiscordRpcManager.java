@@ -14,6 +14,7 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -30,10 +31,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Shows the playing track as the Discord presence.
+ * Shows the playing track as the Discord presence via the local Discord app.
  * <p>
  * Playback changes arrive on the main thread. The presence is sent from a single
- * executor thread, which also runs the gateway.
+ * executor thread, which also runs the local RPC connection.
  */
 final class DiscordRpcManager {
 
@@ -95,7 +96,7 @@ final class DiscordRpcManager {
     private static final int MAX_CACHED_ARTWORK = 64;
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
-    private final DiscordGateway gateway = new DiscordGateway(executor, this::onGatewayReady);
+    private final DiscordLocalClient client = new DiscordLocalClient(executor, this::onClientReady);
 
     // Main thread.
     @Nullable
@@ -117,7 +118,7 @@ final class DiscordRpcManager {
     private long lastUpdateAtMs;
     @Nullable
     private String lastPayload;
-    private final Map<String, String> artworkAssets = new LinkedHashMap<>(16, 0.75f, true) {
+    private final Map<String, String> artworkUrls = new LinkedHashMap<>(16, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
             return size() > MAX_CACHED_ARTWORK;
@@ -125,8 +126,6 @@ final class DiscordRpcManager {
     };
     @Nullable
     private String artworkLookupVideoId;
-    @Nullable
-    private String failedArtworkVideoId;
 
     DiscordRpcManager() {
         VideoInformation.addVideoIdListener(videoId -> Utils.runOnMainThread(() -> {
@@ -197,14 +196,6 @@ final class DiscordRpcManager {
     }
 
     /**
-     * Shows the current state again, such as after the token changed.
-     */
-    void refresh() {
-        Utils.verifyOnMainThread();
-        publish();
-    }
-
-    /**
      * Removes the presence and closes the connection.
      * Any later playback change connects again.
      */
@@ -215,7 +206,7 @@ final class DiscordRpcManager {
         executor.execute(() -> {
             cancelPendingUpdate();
             lastPayload = null;
-            gateway.disconnect();
+            client.disconnect();
         });
     }
 
@@ -227,7 +218,7 @@ final class DiscordRpcManager {
 
     // region Executor
 
-    private void onGatewayReady() {
+    private void onClientReady() {
         // A new session starts without a presence and with its own rate limit.
         cancelPendingUpdate();
         lastPayload = null;
@@ -255,31 +246,30 @@ final class DiscordRpcManager {
     private void update() {
         pendingUpdate = null;
         try {
-            final String token = Settings.DISCORD_RPC_TOKEN.get().trim();
-            if (token.isEmpty()) return;
-            gateway.connect(token);
-            // Once connected, the gateway calls onGatewayReady which updates again.
-            if (!gateway.isReady()) return;
+            client.connect();
+            // Once connected, the client calls onClientReady which updates again.
+            if (!client.isReady()) return;
 
             State current = state;
             Track currentTrack = current.track;
-            final String payload;
+            final JSONObject activity;
             if (currentTrack == null || (!current.playing && Settings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
-                payload = DiscordPresence.clear();
+                activity = null;
             } else {
-                String asset = artworkAssets.get(currentTrack.videoId);
-                if (asset == null && !currentTrack.videoId.equals(failedArtworkVideoId)) {
-                    // Updates again when the artwork is found.
-                    lookUpArtwork(currentTrack, token);
+                String artworkUrl = artworkUrls.get(currentTrack.videoId);
+                if (artworkUrl == null) {
+                    // Updates again when the artwork URL is found.
+                    lookUpArtwork(currentTrack);
                     return;
                 }
-                payload = DiscordPresence.listening(currentTrack, current.playing,
-                        current.startTimeMs, asset);
+                activity = DiscordPresence.listening(currentTrack, current.playing,
+                        current.startTimeMs, artworkUrl);
             }
 
-            if (payload.equals(lastPayload)) return;
-            if (gateway.send(payload)) {
-                lastPayload = payload;
+            final String payloadKey = activity == null ? "clear" : activity.toString();
+            if (payloadKey.equals(lastPayload)) return;
+            if (client.send(activity)) {
+                lastPayload = payloadKey;
                 lastUpdateAtMs = System.currentTimeMillis();
                 Logger.printDebug(() -> "Discord presence updated");
             }
@@ -288,30 +278,17 @@ final class DiscordRpcManager {
         }
     }
 
-    private void lookUpArtwork(Track track, String token) {
+    private void lookUpArtwork(Track track) {
         // Only one lookup at a time. The update after it looks up the artwork of the newest track.
         if (artworkLookupVideoId != null) return;
         final String videoId = track.videoId;
         artworkLookupVideoId = videoId;
 
         Utils.runOnBackgroundThread(() -> {
-            String asset = null;
-            try {
-                // The media session has the artwork only as a bitmap.
-                asset = DiscordApi.fetchExternalAsset(token, TrackArtwork.getThumbnailUrl(videoId));
-            } catch (Exception ex) {
-                Logger.printException(() -> "Could not look up the artwork", ex);
-            }
-
-            final String result = asset;
+            final String artworkUrl = TrackArtwork.getThumbnailUrl(videoId);
             executor.execute(() -> {
                 artworkLookupVideoId = null;
-                if (result != null) {
-                    artworkAssets.put(videoId, result);
-                } else {
-                    // Shown without an image, instead of looking it up again with every update.
-                    failedArtworkVideoId = videoId;
-                }
+                artworkUrls.put(videoId, artworkUrl);
                 requestUpdate();
             });
         });

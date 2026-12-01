@@ -8,6 +8,7 @@
 package app.morphe.patches.music.interaction.discordrpc
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateHook
@@ -26,6 +27,22 @@ import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCa
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/discordrpc/DiscordRpcPatch;"
 
+private val discordRpcResourcePatch = patch {
+    execute {
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val queries = manifest.elements("queries").firstOrNull() ?: manifest.root.appendChild("queries")
+            queries.appendChild("package") {
+                setAttribute("android:name", "com.discord")
+            }
+            queries.appendChild("intent") {
+                appendChild("action") {
+                    setAttribute("android:name", "com.discord.socialsdk.rpc.IDiscordRpcService")
+                }
+            }
+        }
+    }
+}
+
 @Suppress("unused")
 val discordRpcPatch = patch(
     name = "Discord Rich Presence",
@@ -34,6 +51,7 @@ val discordRpcPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        discordRpcResourcePatch,
         mediaSessionHookPatch,
         musicVideoInformationPatch
     )
@@ -47,13 +65,6 @@ val discordRpcPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_music_discord_rpc_enabled"),
-                    NonInteractivePreference(
-                        key = "morphe_music_discord_rpc_token",
-                        titleKey = "morphe_music_discord_rpc_token_title",
-                        summaryKey = null,
-                        tag = "app.morphe.extension.music.settings.preference.DiscordTokenPreference",
-                        selectable = true
-                    ),
                     PreferenceCategory(
                         key = "morphe_music_discord_rpc_display_category",
                         preferences = setOf(

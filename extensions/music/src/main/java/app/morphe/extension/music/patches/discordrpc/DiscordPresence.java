@@ -17,11 +17,10 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.settings.StringSetting;
 
 /**
- * Builds the gateway presence update payloads.
+ * Builds the local Discord RPC activity payloads.
  */
 final class DiscordPresence {
 
-    private static final int OPCODE_PRESENCE_UPDATE = 3;
     private static final int ACTIVITY_TYPE_LISTENING = 2;
     private static final String ACTIVITY_NAME = "YouTube Music";
     private static final String TRACK_URL = "https://music.youtube.com/watch?v=";
@@ -34,21 +33,14 @@ final class DiscordPresence {
     }
 
     /**
-     * Presence with no activity, which removes the track from the profile.
+     * @param imageUrl Public URL of the artwork, or null to show no image.
      */
-    static String clear() throws JSONException {
-        return presenceUpdate(new JSONArray());
-    }
-
-    /**
-     * @param imageAsset Asset key of the artwork, or null to show no image.
-     */
-    static String listening(DiscordRpcManager.Track track, boolean playing, long startTimeMs,
-                            @Nullable String imageAsset) throws JSONException {
+    static JSONObject listening(DiscordRpcManager.Track track, boolean playing, long startTimeMs,
+                                @Nullable String imageUrl) throws JSONException {
         JSONObject activity = new JSONObject()
                 .put("name", ACTIVITY_NAME)
                 .put("type", ACTIVITY_TYPE_LISTENING)
-                .put("application_id", DiscordApi.APPLICATION_ID);
+                .put("status_display_type", 0);
 
         putIfNotBlank(activity, "details", renderTemplate(
                 Settings.DISCORD_RPC_DETAILS_TEMPLATE, track));
@@ -63,8 +55,8 @@ final class DiscordPresence {
             activity.put("timestamps", timestamps);
         }
 
-        if (imageAsset != null) {
-            JSONObject assets = new JSONObject().put("large_image", imageAsset);
+        if (imageUrl != null && !imageUrl.isBlank()) {
+            JSONObject assets = new JSONObject().put("large_image", imageUrl);
             if (Settings.DISCORD_RPC_SHOW_ALBUM.get()) {
                 putIfNotBlank(assets, "large_text", track.album);
             }
@@ -76,23 +68,23 @@ final class DiscordPresence {
             if (label.isBlank()) {
                 label = Settings.DISCORD_RPC_BUTTON_LABEL.defaultValue;
             }
-            activity.put("buttons", new JSONArray().put(truncate(label, MAX_BUTTON_LABEL_LENGTH)));
-            activity.put("metadata", new JSONObject().put("button_urls",
-                    new JSONArray().put(TRACK_URL + track.videoId)));
+            String url = TRACK_URL + track.videoId;
+            activity.put("details_url", url);
+            activity.put("buttons", new JSONArray().put(new JSONObject()
+                    .put("label", truncate(label, MAX_BUTTON_LABEL_LENGTH))
+                    .put("url", url)));
         }
 
-        return presenceUpdate(new JSONArray().put(activity));
+        return activity;
     }
 
-    private static String presenceUpdate(JSONArray activities) throws JSONException {
-        JSONObject data = new JSONObject()
-                .put("since", 0)
-                .put("activities", activities)
-                .put("status", "online")
-                .put("afk", false);
+    static String frame(@Nullable JSONObject activity, int pid, String nonce) throws JSONException {
         return new JSONObject()
-                .put("op", OPCODE_PRESENCE_UPDATE)
-                .put("d", data)
+                .put("cmd", "SET_ACTIVITY")
+                .put("nonce", nonce)
+                .put("args", new JSONObject()
+                        .put("pid", pid)
+                        .put("activity", activity == null ? JSONObject.NULL : activity))
                 .toString();
     }
 
