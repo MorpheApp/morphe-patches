@@ -336,7 +336,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting CROSSFADE_SESSION_CONTROL = new BooleanSetting("morphe_music_crossfade_session_control", TRUE, parentsAll(CROSSFADE_AVAILABILITY, parent(CROSSFADE_ENABLED)));
     public static final BooleanSetting CROSSFADE_ON_SEEK = new BooleanSetting("morphe_music_crossfade_on_seek", TRUE, parentsAll(CROSSFADE_AVAILABILITY, parent(CROSSFADE_ENABLED)));
     public static final EnumSetting<SeekCrossfadeDuration> CROSSFADE_SEEK_DURATION = new EnumSetting<>("morphe_music_crossfade_seek_duration", SeekCrossfadeDuration.MILLISECONDS_500, parentsAll(CROSSFADE_AVAILABILITY, parent(CROSSFADE_ENABLED), parent(CROSSFADE_ON_SEEK)));
-    public static final BooleanSetting CROSSFADE_CAST_DISCLAIMER = new BooleanSetting("morphe_music_crossfade_cast_disclaimer", TRUE, parentsAll(CROSSFADE_AVAILABILITY, parent(CROSSFADE_ENABLED)));
+    /**
+     * Not in the settings screen: the disclaimer's "Do not show this again" turns it off.
+     */
+    public static final BooleanSetting CROSSFADE_CAST_DISCLAIMER = new BooleanSetting("morphe_music_crossfade_cast_disclaimer", TRUE);
     // Fading on pause and resume uses a single player, so it works with every spoofed client.
     public static final BooleanSetting CROSSFADE_PAUSE_FADE = new BooleanSetting("morphe_music_crossfade_pause_fade", FALSE);
     public static final BooleanSetting CROSSFADE_RESUME_FADE = new BooleanSetting("morphe_music_crossfade_resume_fade", FALSE);

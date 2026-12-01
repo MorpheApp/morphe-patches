@@ -124,7 +124,6 @@ val crossfadePatch = patch(
                     SwitchPreference("morphe_music_crossfade_session_control", summary = true),
                     SwitchPreference("morphe_music_crossfade_on_seek", summary = true),
                     ListPreference("morphe_music_crossfade_seek_duration"),
-                    SwitchPreference("morphe_music_crossfade_cast_disclaimer", summary = true),
                     SwitchPreference("morphe_music_crossfade_pause_fade", summary = true),
                     SwitchPreference("morphe_music_crossfade_resume_fade", summary = true),
                     ListPreference("morphe_music_crossfade_pause_fade_duration"),
@@ -133,8 +132,7 @@ val crossfadePatch = patch(
                         preferences = setOf(
                             NonInteractivePreference("morphe_music_crossfade_about_how"),
                             NonInteractivePreference("morphe_music_crossfade_about_quirks"),
-                            NonInteractivePreference("morphe_music_crossfade_about_unsupported"),
-                            NonInteractivePreference("morphe_music_crossfade_about_credit")
+                            NonInteractivePreference("morphe_music_crossfade_about_unsupported")
                         )
                     )
                 )

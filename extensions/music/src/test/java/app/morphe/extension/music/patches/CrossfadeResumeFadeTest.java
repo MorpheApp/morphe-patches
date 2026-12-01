@@ -140,7 +140,9 @@ public class CrossfadeResumeFadeTest {
         pauseWithFade();
         resumeAndStartAudio();
         float previous = rig.exo.volume;
-        for (long ms = 0; ms <= FADE_MS; ms += 50) {
+        // The ramp started where the audio did, a little before it was seen.
+        long startedAt = -(long) get("pauseFadeStartMs");
+        for (long ms = startedAt; ms <= FADE_MS; ms += 50) {
             rampElapsed(ms);
             tick();
             assertTrue("Volume fell at " + ms + "ms", rig.exo.volume >= previous - EPSILON);

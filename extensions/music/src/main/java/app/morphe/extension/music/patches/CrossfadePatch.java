@@ -800,6 +800,8 @@ public class CrossfadePatch {
                 releasePlayer(oldPending);
             }
 
+            // The native stop chain loads the track onto the new player after this.
+            pendingLoadIssued = false;
             pollForNewTrackReady(newExo);
         } catch (Exception e) {
             logError(()-> "handleChainedSkip error", e);
@@ -816,6 +818,8 @@ public class CrossfadePatch {
         activeCoordinator = coordinator;
         crossfadeInProgress = true;
         swapStartTimeMs = System.currentTimeMillis();
+        // Cleared here, before the load: some paths load before they start polling.
+        pendingLoadIssued = false;
     }
 
     /**
@@ -1196,6 +1200,31 @@ public class CrossfadePatch {
      */
     private static final float PAUSE_FADE_AUDIBLE_LEVEL = 0.05f;
     /**
+     * A pause fade ends this long before the song, so the pause lands before the song ends.
+     */
+    private static final long PAUSE_FADE_END_MARGIN_MS = 300;
+    /**
+     * A fade shorter than this is not heard, so the pause goes through at once.
+     */
+    private static final long MIN_PAUSE_FADE_MS = 100;
+    /**
+     * Pause fade ticks, about one frame, so the volume falls and rises in small steps.
+     */
+    private static final long PAUSE_FADE_TICK_MS = 16;
+    /**
+     * The volume stays at zero this long before the held pause goes through, so the silence
+     * reaches the output first. Pausing at the last step of the fade would cut it off.
+     */
+    private static final long PAUSE_SILENCE_HOLD_MS = 40;
+    /**
+     * Set once the fade out reached zero, while the silence is held before the pause.
+     */
+    private static boolean pauseFadeSilenceReached = false;
+    /**
+     * A fade in starts as far back as the audio started, at most this much.
+     */
+    private static final long RESUME_RAMP_BACKDATE_MAX_MS = 100;
+    /**
      * The fraction of the app's volume the faded player plays at.
      */
     private static float pauseFadeLevel = 1.0f;
@@ -1318,7 +1347,9 @@ public class CrossfadePatch {
         pauseFadeRunning = false;
         pauseFadeWaitingForAudio = false;
         pauseFadeStartupResume = false;
+        pauseFadeSilenceReached = false;
         mainHandler.removeCallbacks(PAUSE_FADE_TICK);
+        mainHandler.removeCallbacks(SILENT_PAUSE_WATCH);
         try {
             applyPauseFadeVolume(1.0f);
         } catch (Exception e) {
@@ -1356,6 +1387,8 @@ public class CrossfadePatch {
                 ? Math.round(getPauseFadeDurationMs() * pauseFadeStartLevel)
                 : getPauseFadeDurationMs();
         pauseFadeStartMs = SystemClock.uptimeMillis();
+        pauseFadeSilenceReached = false;
+        mainHandler.removeCallbacks(SILENT_PAUSE_WATCH);
 
         // Reversing a fade out keeps going from the audible level, since audio is already playing.
         // A fade in that still waits for audio keeps waiting.
@@ -1395,7 +1428,7 @@ public class CrossfadePatch {
                     if (!started && waited < timeout) {
                         // The app can set the volume while it starts the player.
                         applyPauseFadeVolume(0.0f);
-                        mainHandler.postDelayed(this, TICK_MS);
+                        mainHandler.postDelayed(this, PAUSE_FADE_TICK_MS);
                         return;
                     }
                     pauseFadeWaitingForAudio = false;
@@ -1413,7 +1446,11 @@ public class CrossfadePatch {
                             return;
                         }
                     }
-                    pauseFadeStartMs = now;
+                    // The ramp starts where the audio did, so it is not heard late. The quadratic
+                    // ramp is still near silent that far in.
+                    long heardMs = started ? Math.min(RESUME_RAMP_BACKDATE_MAX_MS,
+                            Math.max(0, position - pauseFadeResumePositionMs)) : 0;
+                    pauseFadeStartMs = now - heardMs;
                     logDebug(() -> "Pause fade: audio started after " + waited + "ms (position "
                             + pauseFadeResumePositionMs + " -> " + position + ", state " + state
                             + (started ? "" : ", timed out") + "), ramping up");
@@ -1434,10 +1471,16 @@ public class CrossfadePatch {
                 }
 
                 if (t < 1.0f) {
-                    mainHandler.postDelayed(this, TICK_MS);
+                    mainHandler.postDelayed(this, PAUSE_FADE_TICK_MS);
                     return;
                 }
 
+                if (pauseFadingOut && !pauseFadeSilenceReached) {
+                    pauseFadeSilenceReached = true;
+                    applyPauseFadeVolume(0.0f);
+                    mainHandler.postDelayed(this, PAUSE_SILENCE_HOLD_MS);
+                    return;
+                }
                 pauseFadeRunning = false;
                 if (pauseFadingOut) {
                     applyPauseFadeVolume(0.0f);
@@ -1474,6 +1517,84 @@ public class CrossfadePatch {
         } finally {
             pauseFadeBypass = false;
         }
+        watchSilentPause();
+    }
+
+    // Playback can resume without playVideo. After a transient audio focus loss, such as a call
+    // or a notification sound, the app restarts its player directly. The paused player is silent,
+    // so it would play on at zero volume. The watch notices the position moving and fades in.
+
+    private static final long SILENT_WATCH_FAST_MS = 50;
+    private static final long SILENT_WATCH_SLOW_MS = 250;
+    /**
+     * Transient focus losses are mostly short, so the watch is quick at first.
+     */
+    private static final long SILENT_WATCH_FAST_PERIOD_MS = 30_000;
+    /**
+     * How much more a position may move than the time between polls and still count as playing.
+     * A seek while paused moves it much further.
+     */
+    private static final long SILENT_WATCH_SLACK_MS = 100;
+    private static long silentWatchStartMs = 0;
+    private static long silentWatchLastPollMs = 0;
+    private static long silentWatchLastPositionMs = -1;
+    private static int silentWatchAdvances = 0;
+
+    /**
+     * Watches a player paused at zero volume until it plays again or the fade state is dropped.
+     */
+    private static void watchSilentPause() {
+        mainHandler.removeCallbacks(SILENT_PAUSE_WATCH);
+        if (pauseFadePlayer == null) return;
+        silentWatchStartMs = SystemClock.uptimeMillis();
+        silentWatchLastPollMs = silentWatchStartMs;
+        silentWatchLastPositionMs = -1;
+        silentWatchAdvances = 0;
+        mainHandler.postDelayed(SILENT_PAUSE_WATCH, SILENT_WATCH_FAST_MS);
+    }
+
+    private static final Runnable SILENT_PAUSE_WATCH = new Runnable() {
+        @Override
+        public void run() {
+            ExoPlayerAccess player = pauseFadePlayer;
+            if (player == null || pauseFadeRunning || pauseFadeLevel > 0.0f) return;
+            try {
+                long now = SystemClock.uptimeMillis();
+                long position = player.patch_getCurrentPosition();
+                int state = player.patch_getPlaybackState();
+                long lastPosition = silentWatchLastPositionMs;
+                long elapsed = now - silentWatchLastPollMs;
+                silentWatchLastPositionMs = position;
+                silentWatchLastPollMs = now;
+
+                // Two polls in a row moving with the clock: playing, not a seek.
+                boolean moving = lastPosition >= 0 && state == STATE_READY && position > lastPosition
+                        && position - lastPosition <= elapsed + SILENT_WATCH_SLACK_MS;
+                silentWatchAdvances = moving ? silentWatchAdvances + 1 : 0;
+                if (silentWatchAdvances >= 2) {
+                    resumedWithoutPlayVideo(player);
+                    return;
+                }
+                mainHandler.postDelayed(this, now - silentWatchStartMs < SILENT_WATCH_FAST_PERIOD_MS
+                        ? SILENT_WATCH_FAST_MS : SILENT_WATCH_SLOW_MS);
+            } catch (Exception e) {
+                logWarn(() -> "Pause fade: silent pause watch failed", e);
+                cancelPauseFade("silent pause watch failed");
+            }
+        }
+    };
+
+    private static void resumedWithoutPlayVideo(ExoPlayerAccess player) {
+        pauseFadeTrackPlaying = true;
+        if (!Settings.CROSSFADE_RESUME_FADE.get() || crossfadeInProgress || isAudioRoutedToCast()) {
+            cancelPauseFade("resumed without playVideo");
+            return;
+        }
+        logDebug(() -> "Pause fade: playback resumed without playVideo, fading in");
+        startPauseFade(player, pauseFadeCoordinator, pauseFadeAtadRef.get(), false, 0);
+        // The audio is already playing, so the ramp starts now.
+        pauseFadeWaitingForAudio = false;
+        pauseFadeStartMs = SystemClock.uptimeMillis();
     }
 
     /**
@@ -1508,6 +1629,7 @@ public class CrossfadePatch {
             pauseFadeWaitingForAudio = false;
             mainHandler.removeCallbacks(PAUSE_FADE_TICK);
             applyPauseFadeVolume(0.0f);
+            watchSilentPause();
             return false;
         }
 
@@ -1517,6 +1639,8 @@ public class CrossfadePatch {
             pauseFadeRunning = false;
             pauseFadeWaitingForAudio = false;
             mainHandler.removeCallbacks(PAUSE_FADE_TICK);
+            pauseFadeLevel = 0.0f;
+            watchSilentPause();
             return false;
         }
 
@@ -1524,8 +1648,28 @@ public class CrossfadePatch {
         if (state != STATE_READY && state != STATE_BUFFERING) return false;
         // Nothing to fade, for example a pause the app repeats after the faded one.
         if (player == pauseFadePlayer && pauseFadeLevel <= 0.0f && !pauseFadeRunning) return false;
+        // The crossfade's skip to the next song is on its way, which would replace a held pause.
+        if (monitorTriggeredSkip) return false;
+
+        // The fade ends before the song does. A song that ends during the fade goes on to the
+        // next one, which drops the held pause and plays on.
+        long maxFadeMs = Long.MAX_VALUE;
+        long duration = player.patch_getDuration();
+        if (duration > 0) {
+            long remaining = duration - player.patch_getCurrentPosition();
+            maxFadeMs = remaining - PAUSE_FADE_END_MARGIN_MS;
+            if (maxFadeMs < MIN_PAUSE_FADE_MS) {
+                logDebug(() -> "Pause fade: only " + remaining + "ms of the song left, pausing at once");
+                return false;
+            }
+        }
 
         startPauseFade(player, coordinator[0], atadInstance, true, reason);
+        if (pauseFadeDurationMs > maxFadeMs) {
+            long shortened = maxFadeMs;
+            logDebug(() -> "Pause fade: shortened to " + shortened + "ms to end before the song");
+            pauseFadeDurationMs = maxFadeMs;
+        }
         return true;
     }
 
@@ -1808,6 +1952,10 @@ public class CrossfadePatch {
      * Time a committed shadow has to reach the target before the crossfade starts anyway.
      */
     private static final long SEEK_READY_TIMEOUT_MS = 5_000;
+    /**
+     * Poll interval for a seek shadow, about one frame.
+     */
+    private static final long SEEK_POLL_MS = 16;
 
     private static volatile ExoPlayerAccess seekShadowPlayer = null;
     /**
@@ -1842,6 +1990,21 @@ public class CrossfadePatch {
         return Settings.CROSSFADE_SEEK_DURATION.get().milliseconds;
     }
 
+    /**
+     * Set while a promoted shadow fades in, so a further seek crossfades from it.
+     */
+    private static volatile boolean seekFadeInRunning = false;
+
+    /**
+     * A seek during a seek crossfade crossfades again, from the player fading in. Seeks during a
+     * track crossfade jump the incoming player, as the app does.
+     */
+    private static boolean canChainSeekCrossfade() {
+        return crossfadeInProgress && seekFadeInRunning && !autoAdvanceCrossfadeActive
+                && seekShadowPlayer == null && pendingInPlayer == null && pendingOutPlayer == null
+                && crossfadeInPlayer != null;
+    }
+
     private static boolean isSeekShadow(ExoPlayerAccess player) {
         return player != null && player == seekShadowPlayer;
     }
@@ -1862,7 +2025,7 @@ public class CrossfadePatch {
         if (!CROSSFADE_ENABLED) return "crossfade off";
         if (!Settings.CROSSFADE_ON_SEEK.get()) return "seek crossfade off";
         if (isCrossfadePaused) return "crossfade paused for the session";
-        if (crossfadeInProgress) return "crossfade in progress";
+        if (crossfadeInProgress && !canChainSeekCrossfade()) return "crossfade in progress";
         if (!playerIsPlaying) return "not playing";
         if (pauseFadeRunning) return "pause or resume fade running";
         if (lastLoadDescriptor == null) return "no load request to repeat";
@@ -1893,15 +2056,27 @@ public class CrossfadePatch {
         if (!(coordinator.patch_getExoPlayer() instanceof ExoPlayerAccess current)) return false;
         if (current.patch_getPlaybackState() != STATE_READY) return false;
 
+        // A seek during a seek crossfade starts from the player fading in, which keeps fading
+        // in until the new shadow takes over from it.
+        boolean chained = crossfadeInProgress;
+        if (chained && current != crossfadeInPlayer) return false;
+
         long position = current.patch_getCurrentPosition();
         ExoPlayerAccess shadow = createNewPlayer(coordinator);
         if (shadow == null) return false;
 
-        beginCrossfade(coordinator, current, shadow);
-        swapCoordinatorPlayer(coordinator, current, shadow);
-        // The outgoing keeps playing at full volume until the shadow plays at the new position.
-        current.patch_setPlayWhenReady(true);
-        current.patch_setVolume(outgoingAppVolume);
+        if (chained) {
+            shadow.patch_setVolume(0.0f);
+            pendingInPlayer = shadow;
+            pendingLoadIssued = false;
+            swapCoordinatorPlayer(coordinator, current, shadow);
+        } else {
+            beginCrossfade(coordinator, current, shadow);
+            swapCoordinatorPlayer(coordinator, current, shadow);
+            // The outgoing keeps playing at full volume until the shadow plays at the new position.
+            current.patch_setPlayWhenReady(true);
+            current.patch_setVolume(outgoingAppVolume);
+        }
 
         seekShadowPlayer = shadow;
         seekAwaitingRelease = true;
@@ -1912,7 +2087,7 @@ public class CrossfadePatch {
         seekCrossfadeDurationMs = getSeekCrossfadeDurationMs();
 
         logDebug(() -> "Seek crossfade: arming shadow @" + System.identityHashCode(shadow)
-                + " (" + why + ") at " + position + "ms");
+                + " (" + why + ") at " + position + "ms" + (chained ? ", from a seek crossfade" : ""));
         seekShadowLoading = true;
         try {
             medialibPlayer.patch_loadVideoWith(lastLoadDescriptor);
@@ -1921,6 +2096,9 @@ public class CrossfadePatch {
         }
         // The load request can start elsewhere, such as at the position the app resumed at.
         shadow.patch_seekTo(position);
+        // The load applies the app's volume to its player, which is the shadow now. Heard on top
+        // of the outgoing, it would be a bump before the crossfade.
+        shadow.patch_setVolume(0.0f);
 
         pollForNewTrackReady(shadow);
         return true;
@@ -1930,7 +2108,7 @@ public class CrossfadePatch {
      * The shadow is to play from {@code targetMs} and crossfade in once it does.
      */
     private static void commitSeek(long targetMs, String why) {
-        ExoPlayerAccess outgoing = pendingOutPlayer;
+        ExoPlayerAccess outgoing = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
         long from = -1;
         try {
             if (outgoing != null) from = outgoing.patch_getCurrentPosition();
@@ -1952,22 +2130,16 @@ public class CrossfadePatch {
     }
 
     /**
-     * The touch ended without a seek: the shadow takes over where the outgoing is playing.
+     * The touch ended without a seek: the shadow is dropped and the song plays on.
      */
     private static final Runnable SEEK_RELEASE_CHECK = new Runnable() {
         @Override
         public void run() {
             ExoPlayerAccess shadow = seekShadowPlayer;
             if (shadow == null || !seekAwaitingRelease || shadow != pendingInPlayer) return;
-            try {
-                ExoPlayerAccess outgoing = pendingOutPlayer;
-                long position = outgoing != null ? outgoing.patch_getCurrentPosition() : seekTargetMs;
-                commitSeek(position, "touch ended without a seek, staying");
-                shadow.patch_seekTo(position);
-            } catch (Exception e) {
-                logWarn(() -> "Seek crossfade: release check failed", e);
-                recoverFailedSeek();
-            }
+            // The playing player is already where the song should be. Crossfading the shadow in
+            // at the same spot would overlap the same audio a moment apart.
+            returnFromSeekShadow("touch ended without a seek");
         }
     };
 
@@ -1982,9 +2154,12 @@ public class CrossfadePatch {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN -> {
                     mainHandler.removeCallbacks(SEEK_RELEASE_CHECK);
-                    if (seekShadowPlayer == null && armSeekShadow(lastAtadRef.get(), "time bar touch")) {
-                        seekTouchEnded = false;
+                    if (seekShadowPlayer == null) {
+                        armSeekShadow(lastAtadRef.get(), "time bar touch");
                     }
+                    // Also for a touch on a shadow that is armed already: the lift of the earlier
+                    // touch must not stop a rejected new one from being noticed.
+                    seekTouchEnded = false;
                 }
                 case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     seekTouchEnded = true;
@@ -2013,7 +2188,7 @@ public class CrossfadePatch {
                 commitSeek(positionMs, "seek");
                 return;
             }
-            if (crossfadeInProgress) {
+            if (crossfadeInProgress && !canChainSeekCrossfade()) {
                 // The native seek moves the player that is fading in.
                 logDebug(() -> "Seek crossfade: seek during a crossfade, jumping the incoming player");
                 return;
@@ -2068,28 +2243,49 @@ public class CrossfadePatch {
      * @return True if a seek shadow was recovered.
      */
     private static boolean recoverFailedSeek() {
+        return returnFromSeekShadow("shadow failed to load");
+    }
+
+    /**
+     * Drops the shadow and makes the player it took over from the coordinator's player again.
+     * That is the outgoing, or for a seek during a seek crossfade the player fading in, whose
+     * fade in then goes on. A committed seek is applied to it, without a crossfade.
+     *
+     * @return True if there was a shadow to drop.
+     */
+    private static boolean returnFromSeekShadow(String why) {
         ExoPlayerAccess shadow = seekShadowPlayer;
-        ExoPlayerAccess outgoing = pendingOutPlayer;
         PlayerCoordinatorAccess coordinator = activeCoordinator;
-        if (shadow == null || shadow != pendingInPlayer || outgoing == null || coordinator == null) {
+        if (shadow == null || shadow != pendingInPlayer || coordinator == null) {
             return false;
         }
-        logInfo(() -> "Seek crossfade: shadow failed to load, returning to the outgoing player");
+        ExoPlayerAccess previous = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
+        if (previous == null) return false;
+        boolean fadingIn = previous == crossfadeInPlayer;
+        logInfo(() -> "Seek crossfade: " + why + ", returning to the "
+                + (fadingIn ? "player fading in" : "outgoing player"));
         boolean committed = !seekAwaitingRelease;
         long target = seekTargetMs;
         try {
-            swapCoordinatorPlayer(coordinator, shadow, outgoing);
-            outgoing.patch_setVolume(outgoingAppVolume);
-            outgoing.patch_setPlayWhenReady(true);
-            if (committed && target >= 0) outgoing.patch_seekTo(target);
+            swapCoordinatorPlayer(coordinator, shadow, previous);
+            if (!fadingIn) previous.patch_setVolume(outgoingAppVolume);
+            previous.patch_setPlayWhenReady(true);
+            if (committed && target >= 0) previous.patch_seekTo(target);
         } catch (Exception e) {
-            logWarn(() -> "Seek crossfade: could not return to the outgoing player", e);
+            logWarn(() -> "Seek crossfade: could not return to the playing player", e);
         }
-        pendingOutPlayer = null;
         pendingInPlayer = null;
         detachPlayerListeners(shadow);
         releasePlayer(shadow);
-        clearCrossfadeState();
+        if (fadingIn && currentFadeInVolume < 1.0f) {
+            // Its fade in goes on and ends the crossfade.
+            clearSeekState();
+        } else {
+            pendingOutPlayer = null;
+            clearCrossfadeState();
+            // A fade in that ended while the shadow loaded left the monitor to this.
+            if (fadingIn) startAutoAdvanceMonitor();
+        }
         return true;
     }
 
@@ -2110,6 +2306,12 @@ public class CrossfadePatch {
         logDebug(() -> "onPauseVideo [crossfading=" + crossfadeInProgress + " autoAdv=" + autoAdvanceCrossfadeActive + "]");
 
         if (!crossfadeInProgress) {
+            return;
+        }
+
+        // A seek that has not crossfaded yet goes back to the player that is heard, at its
+        // position. Ending it as a crossfade would keep the shadow, which sits where the touch began.
+        if (returnFromSeekShadow("pause") && !crossfadeInProgress) {
             return;
         }
 
@@ -2167,9 +2369,11 @@ public class CrossfadePatch {
 
     private static void pollForNewTrackReady(final ExoPlayerAccess newPlayer) {
         final long deadline = System.currentTimeMillis() + READY_TIMEOUT_MS;
+        // A seek shadow plays the same song as the outgoing, so the app's volume reaching it is
+        // heard at once. It is also ready within moments, and a seek should answer as fast.
+        final long pollMs = isSeekShadow(newPlayer) ? SEEK_POLL_MS : READY_POLL_MS;
         lastPollState = -1;
         pollIdleStreakStartMs = 0;
-        pendingLoadIssued = false;
 
         mainHandler.postDelayed(new Runnable() {
             @Override
@@ -2184,7 +2388,7 @@ public class CrossfadePatch {
                     int state = newPlayer.patch_getPlaybackState();
                     if (state == STATE_READY) {
                         if (isSeekShadow(newPlayer) && holdSeekShadow(newPlayer)) {
-                            mainHandler.postDelayed(this, READY_POLL_MS);
+                            mainHandler.postDelayed(this, pollMs);
                             return;
                         }
                         if (newPlayer == repeatSelfRestartPlayer) {
@@ -2231,13 +2435,13 @@ public class CrossfadePatch {
                         return;
                     }
 
-                    mainHandler.postDelayed(this, READY_POLL_MS);
+                    mainHandler.postDelayed(this, pollMs);
                 } catch (Exception e) {
                     logError(()-> "Poll error", e);
                     recoverFailedLoad();
                 }
             }
-        }, READY_POLL_MS);
+        }, pollMs);
     }
 
     /**
@@ -2312,6 +2516,7 @@ public class CrossfadePatch {
         FadeCurve curve = Settings.CROSSFADE_CURVE.get();
         long seekFade = isSeekShadow(newPlayer) ? seekCrossfadeDurationMs : 0;
         long fadeDuration = seekFade > 0 ? seekFade : getCrossfadeDurationMs();
+        seekFadeInRunning = seekFade > 0;
         if (seekFade > 0) {
             // Promoted: the shadow is now the playing player, and later seeks start afresh.
             clearSeekState();
@@ -2392,8 +2597,14 @@ public class CrossfadePatch {
         animateCrossfade(newPlayer, trackAlreadyEnded ? QUICK_FADE_MS : seekFade);
     }
 
+    /**
+     * The position at the monitor's last poll, -1 before its first.
+     */
+    private static long monitorLastPositionMs = -1;
+
     private static void startAutoAdvanceMonitor() {
         stopAutoAdvanceMonitor();
+        monitorLastPositionMs = -1;
         if (!CROSSFADE_ENABLED || !Settings.CROSSFADE_ON_AUTO_ADVANCE.get()) {
             return;
         }
@@ -2418,7 +2629,8 @@ public class CrossfadePatch {
                 // An A-B loop pulls the song back only about once a second, so it would lose
                 // a loop end in the last seconds to the crossfade.
                 if (isAudioRoutedToCast() || sleepTimerEndOfTrack || isSabrStream()
-                        || (pauseFadeRunning && pauseFadingOut)
+                        // A resume fading in would jump back to full volume for the fade-out.
+                        || pauseFadeRunning
                         || LoopVideoPatch.isLoopActive()) {
                     mainHandler.postDelayed(this, MONITOR_POLL_MS);
                     return;
@@ -2451,6 +2663,11 @@ public class CrossfadePatch {
 
                     long pos = exo.patch_getCurrentPosition();
                     long dur = exo.patch_getDuration();
+                    // A paused player is still READY. Its position stands still, and a skip
+                    // would play the next song after the person paused.
+                    long lastPos = monitorLastPositionMs;
+                    monitorLastPositionMs = pos;
+                    boolean positionMoving = lastPos >= 0 && pos > lastPos;
                     if (dur <= 0) {
                         mainHandler.postDelayed(this, MONITOR_POLL_MS);
                         return;
@@ -2484,7 +2701,8 @@ public class CrossfadePatch {
                     }
                     tooLateForCrossfadeLogged = false;
 
-                    if (remaining <= fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS && remaining > 0) {
+                    if (remaining <= fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS && remaining > 0
+                            && positionMoving) {
                         logDebug(() -> "Auto-advance: monitor trigger at remaining=" + remaining
                                                 + "ms (fadeDuration=" + fadeDuration + "ms)");
                         stopAutoAdvanceMonitor();
@@ -2696,6 +2914,7 @@ public class CrossfadePatch {
     private static void clearCrossfadeState() {
         clearSeekState();
         seekCrossfadeDurationMs = 0;
+        seekFadeInRunning = false;
         crossfadeInPlayer = null;
         pendingInPlayer = null;
         pendingOutPlayer = null;

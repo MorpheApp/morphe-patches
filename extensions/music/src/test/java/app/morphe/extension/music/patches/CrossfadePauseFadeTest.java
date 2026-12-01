@@ -17,6 +17,8 @@ import org.junit.Test;
 
 import java.util.List;
 
+import app.morphe.extension.music.settings.Settings;
+
 /**
  * Fade out on pause: which pauses fade, how the volume falls, and that the held-back pause
  * always reaches the app exactly once.
@@ -250,6 +252,8 @@ public class CrossfadePauseFadeTest {
         rig.medialib.pause(REASON_GENERIC_PAUSE);
         rampElapsed(FADE_MS / 2);
         tick();
+        // The silence is held for a tick, then the pause goes through.
+        tick();
 
         assertEquals("Done after half the duration", List.of(REASON_GENERIC_PAUSE),
                 rig.medialib.pausesReachingApp);
@@ -285,4 +289,197 @@ public class CrossfadePauseFadeTest {
 
         assertEquals(List.of(REASON_GENERIC_PAUSE), rig.medialib.pausesReachingApp);
     }
+
+    // region Pause near the end of the song
+
+    @Test
+    public void pauseNearTheEndFadesOutBeforeTheSongEnds() {
+        // 500 ms left: the fade ends 300 ms before the song, instead of running past its end.
+        rig.exo.position = rig.exo.duration - 500;
+
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertTrue(running());
+        assertEquals(200L, (long) get("pauseFadeDurationMs"));
+    }
+
+    @Test
+    public void pauseInTheLastMomentsOfTheSongPausesAtOnce() {
+        rig.exo.position = rig.exo.duration - 350;
+
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertFalse(running());
+        assertEquals(List.of(REASON_GENERIC_PAUSE), rig.medialib.pausesReachingApp);
+    }
+
+    @Test
+    public void pauseWhileTheCrossfadeSkipIsOnItsWayPausesAtOnce() {
+        set("monitorTriggeredSkip", true);
+
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertFalse("A held pause would be replaced by the skip", running());
+        assertEquals(List.of(REASON_GENERIC_PAUSE), rig.medialib.pausesReachingApp);
+    }
+
+    // endregion
+
+    // region End of song monitor
+
+    private Runnable startMonitor() {
+        set("CROSSFADE_ENABLED", true);
+        app.morphe.extension.music.settings.Settings.CROSSFADE_ON_AUTO_ADVANCE.save(true);
+        set("lastAtadRef", new java.lang.ref.WeakReference<Object>(rig.medialib));
+        call("startAutoAdvanceMonitor", new Class<?>[]{});
+        return (Runnable) get("autoAdvanceMonitorRunnable");
+    }
+
+    private void pollAt(Runnable monitor, long remainingMs) {
+        rig.exo.position = rig.exo.duration - remainingMs;
+        monitor.run();
+    }
+
+    private boolean monitorTriggered() {
+        return get("autoAdvanceMonitorRunnable") == null;
+    }
+
+    @Test
+    public void monitorStartsTheCrossfadeWhilePlaying() {
+        Runnable monitor = startMonitor();
+
+        pollAt(monitor, 2_000);
+        pollAt(monitor, 1_900);
+
+        assertTrue(monitorTriggered());
+    }
+
+    @Test
+    public void pausedSongNearItsEndIsNotSkipped() {
+        // The pause fade ended inside the crossfade window. The player is paused but still ready.
+        Runnable monitor = startMonitor();
+
+        pollAt(monitor, 2_000);
+        pollAt(monitor, 2_000);
+        pollAt(monitor, 2_000);
+
+        assertFalse("A skip would play the next song after the pause", monitorTriggered());
+    }
+
+    @Test
+    public void resumeFadingInHoldsTheCrossfadeOff() {
+        Runnable monitor = startMonitor();
+        set("pauseFadeRunning", true);
+        set("pauseFadingOut", false);
+
+        pollAt(monitor, 2_000);
+        pollAt(monitor, 1_900);
+
+        assertFalse("The fade-out would start from full volume", monitorTriggered());
+    }
+
+    // endregion
+
+    // region Timing of the pause against the fade
+
+    @Test
+    public void silenceIsHeldBeforeThePause() {
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        rampElapsed(FADE_MS);
+        tick();
+        assertEquals("Silent at the end of the fade", 0.0f, rig.exo.volume, EPSILON);
+        assertTrue("The pause waits until the silence is heard", rig.medialib.pausesReachingApp.isEmpty());
+
+        tick();
+        assertEquals(List.of(REASON_GENERIC_PAUSE), rig.medialib.pausesReachingApp);
+    }
+
+    @Test
+    public void playDuringTheHeldSilenceFadesBackInWithoutPausing() {
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+        rampElapsed(FADE_MS);
+        tick();
+
+        CrossfadePatch.onPlayVideo(rig.medialib);
+        finishRamp();
+
+        assertTrue(rig.medialib.pausesReachingApp.isEmpty());
+        assertEquals(APP_VOLUME, rig.exo.volume, EPSILON);
+    }
+
+    private void pauseFully() {
+        rig.medialib.pause(REASON_AUDIO_FOCUS);
+        finishRamp();
+        assertEquals(1, rig.medialib.pausesReachingApp.size());
+    }
+
+    @Test
+    public void playbackResumedWithoutPlayVideoFadesIn() {
+        // A transient audio focus loss, such as a call: the app restarts its player directly.
+        pauseFully();
+
+        silentWatchPoll();
+        rig.exo.position += 50;
+        silentWatchPoll();
+        rig.exo.position += 50;
+        silentWatchPoll();
+
+        assertTrue("Fading in, not left playing at zero volume", running());
+        assertFalse("The audio is already playing", waitingForAudio());
+        finishRamp();
+        assertEquals(APP_VOLUME, rig.exo.volume, EPSILON);
+    }
+
+    @Test
+    public void pausedPlayerIsNotTakenForPlaying() {
+        pauseFully();
+
+        for (int i = 0; i < 5; i++) silentWatchPoll();
+
+        assertFalse(running());
+        assertEquals(0.0f, rig.exo.volume, EPSILON);
+    }
+
+    @Test
+    public void seekWhilePausedIsNotTakenForPlaying() {
+        pauseFully();
+
+        silentWatchPoll();
+        rig.exo.position += 30_000;
+        silentWatchPoll();
+        rig.exo.position += 20_000;
+        silentWatchPoll();
+
+        assertFalse(running());
+    }
+
+    @Test
+    public void playbackResumedWithoutPlayVideoGetsItsVolumeBackWhenResumeFadeIsOff() {
+        pauseFully();
+        Settings.CROSSFADE_RESUME_FADE.save(false);
+
+        silentWatchPoll();
+        rig.exo.position += 50;
+        silentWatchPoll();
+        rig.exo.position += 50;
+        silentWatchPoll();
+
+        assertEquals(APP_VOLUME, rig.exo.volume, EPSILON);
+    }
+
+    @Test
+    public void fadeInStartsWhereTheAudioStarted() {
+        pauseFully();
+        CrossfadePatch.onPlayVideo(rig.medialib);
+        assertTrue(waitingForAudio());
+
+        // The audio has played 60 ms by the time the position shows it.
+        rig.exo.position += 60;
+        tick();
+
+        assertEquals(-60L, (long) get("pauseFadeStartMs"));
+    }
+
+    // endregion
 }

@@ -67,7 +67,8 @@ final class CrossfadeTestEnv {
 
         @Override public int patch_getPlaybackState() { return state; }
         @Override public long patch_getCurrentPosition() { return position; }
-        @Override public long patch_getDuration() { return 300_000; }
+        long duration = 300_000;
+        @Override public long patch_getDuration() { return duration; }
         @Override public void patch_setVolume(float v) { volume = v; volumes.add(v); }
         boolean playWhenReady = true;
         boolean released;
@@ -184,9 +185,14 @@ final class CrossfadeTestEnv {
         @Override public Object patch_getPlayerChain() { return chain; }
         @Override public void patch_playNextInQueue() { }
         final List<Object> loads = new ArrayList<>();
+        /**
+         * What the app does on a load after the hook, such as applying its volume.
+         */
+        Runnable afterLoad;
         @Override public void patch_loadVideoWith(Object descriptor) {
             loads.add(descriptor);
             CrossfadePatch.onBeforeLoadVideo(this, descriptor);
+            if (afterLoad != null) afterLoad.run();
         }
         @Override public void patch_pauseVideo(int reason) { pause(reason); }
     }
@@ -235,6 +241,9 @@ final class CrossfadeTestEnv {
         set("pauseFadeLastLoadMs", -1_000_000L);
         set("pauseFadeFirstLoad", false);
         set("pauseFadeStartupResume", false);
+        set("pauseFadeSilenceReached", false);
+        set("silentWatchLastPositionMs", -1L);
+        set("silentWatchAdvances", 0);
         set("crossfadeInProgress", false);
         set("castDisclaimerBypass", false);
         set("repeatSelfRestartPlayer", null);
@@ -259,6 +268,15 @@ final class CrossfadeTestEnv {
         set("seekArmedAtMs", 0L);
         set("seekCommittedAtMs", 0L);
         set("seekCrossfadeDurationMs", 0L);
+        set("seekFadeInRunning", false);
+        // Pause and play events this close together count as one.
+        set("lastPauseEventMs", 0L);
+        set("lastPlayEventMs", 0L);
+        set("monitorTriggeredSkip", false);
+        set("autoAdvanceCrossfadeActive", false);
+        set("pendingLoadIssued", false);
+        set("currentFadeInVolume", 0.0f);
+        set("autoAdvanceMonitorRunnable", null);
         set("sabrStreamCheck", (java.util.function.BooleanSupplier) () -> false);
         ((java.util.Collection<?>) get("fadingOutPlayers")).clear();
     }
@@ -290,6 +308,15 @@ final class CrossfadeTestEnv {
     static void finishRamp() {
         rampElapsed(FADE_MS);
         tick();
+        // A fade out holds the silence for a tick before the pause.
+        if (running()) tick();
+    }
+
+    /**
+     * Runs one poll of the watch on a silent pause, as the main handler would.
+     */
+    static void silentWatchPoll() {
+        ((Runnable) get("SILENT_PAUSE_WATCH")).run();
     }
 
     static boolean running() {

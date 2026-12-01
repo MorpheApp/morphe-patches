@@ -124,6 +124,16 @@ public class CrossfadeSeekTest {
     }
 
     @Test
+    public void shadowStaysSilentWhenTheLoadAppliesTheAppVolume() {
+        // The app sets its volume on its player, which is the shadow once swapped in.
+        rig.medialib.afterLoad = () -> ((FakeExo) rig.coordinator.exo).patch_setVolume(APP_VOLUME);
+
+        touchTimeBar();
+
+        assertEquals("No bump on top of the outgoing", 0.0f, shadow().volume, EPSILON);
+    }
+
+    @Test
     public void shadowStartsAtThePlayingPosition() {
         touchTimeBar();
 
@@ -360,7 +370,24 @@ public class CrossfadeSeekTest {
         hold(shadow);
 
         assertFalse("Not left armed, holding off crossfades", (boolean) get("seekAwaitingRelease"));
-        assertEquals("Stays at the playing position", 90_000L, (long) get("seekTargetMs"));
+        assertFalse(crossfadeInProgress());
+        assertSame("The song plays on where it is", rig.exo, rig.coordinator.exo);
+        assertTrue(rig.exo.seeks.isEmpty());
+    }
+
+    @Test
+    public void newTouchOnAnArmedShadowIsStillWatchedForRejection() {
+        touchTimeBar();
+        FakeExo shadow = shadow();
+        // The first touch lifted, then a second one came that the time bar rejected.
+        set("seekTouchEnded", true);
+        touchTimeBar();
+        set("lastTimeBarTouchMs", System.currentTimeMillis() - 500);
+
+        hold(shadow);
+
+        assertFalse("Not left waiting 30 seconds", (boolean) get("seekAwaitingRelease"));
+        assertFalse(crossfadeInProgress());
     }
 
     @Test
@@ -402,16 +429,22 @@ public class CrossfadeSeekTest {
     // region Release without a seek
 
     @Test
-    public void releaseWithoutASeekStaysAtThePlayingPosition() {
+    public void releaseWithoutASeekKeepsThePlayingPlayer() {
         touchTimeBar();
+        FakeExo shadow = shadow();
         rig.exo.position = 92_000;
 
         releaseWithoutSeek();
 
-        assertEquals(92_000L, (long) get("seekTargetMs"));
-        assertEquals(92_000L, (long) shadow().seeks.get(shadow().seeks.size() - 1));
-        assertEquals("No audible jump: a quick fade between the same audio", 150L,
-                (long) get("seekCrossfadeDurationMs"));
+        // No crossfade of the same audio a moment apart: the song just plays on.
+        assertSame(rig.exo, rig.coordinator.exo);
+        assertTrue("Not moved", rig.exo.seeks.isEmpty());
+        assertEquals(APP_VOLUME, rig.exo.volume, EPSILON);
+        assertTrue(rig.exo.playWhenReady);
+        assertFalse(rig.exo.released);
+        assertTrue(shadow.released);
+        assertFalse(crossfadeInProgress());
+        assertNull(get("seekShadowPlayer"));
     }
 
     @Test
@@ -490,6 +523,114 @@ public class CrossfadeSeekTest {
             previous = duration.milliseconds;
         }
     }
+
+    // region Pause during a seek
+
+    @Test
+    public void pauseWhileTheShadowIsArmedReturnsToThePlayingPosition() {
+        touchTimeBar();
+        FakeExo shadow = shadow();
+        // The song played on while the finger was down.
+        rig.exo.position = 95_000;
+
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertSame("Paused where it was heard, not where the touch began", rig.exo, rig.coordinator.exo);
+        assertTrue(rig.exo.seeks.isEmpty());
+        assertTrue(shadow.released);
+        assertFalse(crossfadeInProgress());
+    }
+
+    @Test
+    public void pauseAfterTheSeekKeepsTheSeek() {
+        touchTimeBar();
+        CrossfadePatch.onBeforeSeekTo(rig.medialib, 150_000);
+
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertSame(rig.exo, rig.coordinator.exo);
+        assertEquals(150_000L, (long) rig.exo.seeks.get(rig.exo.seeks.size() - 1));
+        assertFalse(crossfadeInProgress());
+    }
+
+    // endregion
+
+    // region Loading
+
+    @Test
+    public void shadowLoadCountsAsIssuedForTheIdleRecovery() {
+        touchTimeBar();
+
+        // A slow load sits idle, and must not be taken for a dismissed queue.
+        assertTrue((boolean) get("pendingLoadIssued"));
+    }
+
+    // endregion
+
+    // region Seek during a seek crossfade
+
+    private FakeExo promoteFirstSeek() {
+        touchTimeBar();
+        CrossfadePatch.onBeforeSeekTo(rig.medialib, 150_000);
+        FakeExo first = shadow();
+        first.state = STATE_READY;
+        first.position = 150_000;
+        call("onPendingPlayerReady", new Class<?>[]{ExoPlayerAccess.class}, first);
+        set("currentFadeInVolume", 0.5f);
+        return first;
+    }
+
+    @Test
+    public void seekDuringASeekCrossfadeCrossfadesAgain() {
+        FakeExo first = promoteFirstSeek();
+
+        CrossfadePatch.onBeforeSeekTo(rig.medialib, 200_000);
+
+        assertEquals("A second shadow", 2, factory.created.size());
+        FakeExo second = shadow();
+        assertSame(second, get("pendingInPlayer"));
+        assertSame(second, rig.coordinator.exo);
+        assertEquals(200_000L, (long) get("seekTargetMs"));
+        assertFalse("The player fading in keeps playing until the new shadow takes over", first.released);
+
+        call("onPendingPlayerReady", new Class<?>[]{ExoPlayerAccess.class}, second);
+
+        assertSame(second, get("crossfadeInPlayer"));
+        boolean firstFadesOut = false;
+        for (Object fading : (Collection<?>) get("fadingOutPlayers")) {
+            if (field(fading, "player") == first) firstFadesOut = true;
+        }
+        assertTrue("The first shadow fades out from where its fade in was", firstFadesOut);
+    }
+
+    @Test
+    public void touchWithoutASeekDuringASeekCrossfadeReturnsToThePlayerFadingIn() {
+        FakeExo first = promoteFirstSeek();
+
+        touchTimeBar();
+        FakeExo second = shadow();
+        releaseWithoutSeek();
+
+        assertSame(first, rig.coordinator.exo);
+        assertTrue(second.released);
+        assertFalse(first.released);
+        assertTrue("Its fade in goes on", crossfadeInProgress());
+        assertSame(first, get("crossfadeInPlayer"));
+        assertNull(get("pendingInPlayer"));
+    }
+
+    @Test
+    public void seekDuringATrackCrossfadeFadeInIsLeftToTheApp() {
+        set("crossfadeInProgress", true);
+        set("crossfadeInPlayer", rig.exo);
+        set("activeCoordinator", rig.coordinator);
+
+        CrossfadePatch.onBeforeSeekTo(rig.medialib, 150_000);
+
+        assertTrue(factory.created.isEmpty());
+    }
+
+    // endregion
 
     private static Object field(Object owner, String name) {
         try {
