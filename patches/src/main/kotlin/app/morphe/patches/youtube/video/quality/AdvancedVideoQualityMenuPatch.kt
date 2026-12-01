@@ -10,28 +10,26 @@
 
 package app.morphe.patches.youtube.video.quality
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
+import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
-import app.morphe.patches.youtube.misc.recyclerviewtree.addRecyclerViewTreeHook
-import app.morphe.patches.youtube.misc.recyclerviewtree.recyclerViewTreeHookPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-
-private const val EXTENSION_FILTER =
-    "Lapp/morphe/extension/youtube/patches/components/AdvancedVideoQualityMenuFilter;"
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/quality/AdvancedVideoQualityMenuPatch;"
+private const val EXTENSION_QUALITY_MENU_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/playback/quality/AdvancedVideoQualityMenuPatch$QualityMenu;"
 
 internal val advancedVideoQualityMenuPatch = patch {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
-        lithoFilterPatch,
-        recyclerViewTreeHookPatch,
+        elementProtoParserHookPatch,
     )
 
     execute {
@@ -39,27 +37,52 @@ internal val advancedVideoQualityMenuPatch = patch {
             SwitchPreference("morphe_advanced_video_quality_menu", summary = true)
         )
 
-        // region Patch for the old type of the video quality menu.
-        // Used for regular videos when spoofing to old app version,
-        // and for the Shorts quality flyout on newer app versions.
+        // The quality menu of the player opens the list of the qualities instead of the quick menu.
         // Each player has its own menu, so the menu that opens must be the menu that was tapped.
-        ShortsQualityMenuFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p1 }, $EXTENSION_CLASS->openAdvancedQualityMenu(Z)Z
-                move-result p1
-            """
-        )
+        ShortsQualityMenuFingerprint.let {
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_QUALITY_MENU_INTERFACE,
+                    "patch_isAvailable",
+                    """
+                        iget-boolean v0, p0, ${it.instructionMatches.first().fieldReference}
+                        return v0
+                    """
+                )
+                addPatchInterface(
+                    EXTENSION_QUALITY_MENU_INTERFACE,
+                    "patch_openAdvancedQualityMenu",
+                    """
+                        const/4 v0, 0x1
+                        invoke-virtual { p0, v0 }, ${it.method}
+                        return-void
+                    """
+                )
+            }
 
-        // endregion
+            it.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0 }, $EXTENSION_CLASS->openAvailableQualityMenu($EXTENSION_QUALITY_MENU_INTERFACE)Z
+                    move-result v0
+                    if-eqz v0, :open
+                    return-void
+                    :open
+                    invoke-static { p1 }, $EXTENSION_CLASS->openAdvancedQualityMenu(Z)Z
+                    move-result p1
+                """
+            )
+        }
 
-        // region Patch for the new type of the video quality menu.
+        QualityMenuConstructorFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.first().index + 1,
+                "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
+                        "setQualityMenu(${EXTENSION_QUALITY_MENU_INTERFACE}Landroid/app/Activity;)V"
+            )
+        }
 
-        addRecyclerViewTreeHook(EXTENSION_CLASS)
-
-        // Required to check if the video quality menu is currently shown in order to click on the "Advanced" item.
-        addLithoFilter(EXTENSION_FILTER)
-
-        // endregion
+        // The quality item of the player menu opens the quality menu of the player instead of the quick menu.
+        hookElement("$EXTENSION_CLASS->openQualityMenuOfPlayer")
     }
 }

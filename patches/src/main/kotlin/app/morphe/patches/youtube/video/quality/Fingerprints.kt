@@ -696,9 +696,25 @@ internal object ShortsQualityMenuFingerprint : Fingerprint(
     parameters = listOf("Z"),
     returnType = "V",
     filters = listOf(
+        fieldAccess( // If the menu has qualities to select.
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            type = "Z"
+        ),
         resourceLiteral(
             type = ResourceType.STRING,
             name = "video_quality_unavailable_announcement"
         )
+    )
+)
+
+/**
+ * The quality menu of a player, created with the activity that shows it.
+ */
+internal object QualityMenuConstructorFingerprint : Fingerprint(
+    classFingerprint = ShortsQualityMenuFingerprint,
+    name = "<init>",
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/Object;-><init>()V")
     )
 )
