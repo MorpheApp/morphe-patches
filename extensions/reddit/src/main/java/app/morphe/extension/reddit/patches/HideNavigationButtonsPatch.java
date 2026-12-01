@@ -79,14 +79,16 @@ public final class HideNavigationButtonsPatch {
     }
 
     /**
-     * Interface to create shortcut tab UI models and locate the icon registry,
-     * added to the modern tab UI model class.
+     * Interface to create shortcut tab UI models, added to the modern tab UI model class.
      */
     public interface ShortcutTabFactoryInterface {
         // Methods are added during patching.
-        Object patch_newShortcutTab(int labelResId, int key, Object iconContent);
+        Object patch_newShortcutTab(int labelResId, int composableKey, Object iconContent);
 
-        String patch_getIconRegistryClassName();
+        /**
+         * @return Reddit icons mapped by their name.
+         */
+        Map<?, ?> patch_getIconRegistry();
     }
 
     public static final String TAB_HOME = "Home";
@@ -99,6 +101,12 @@ public final class HideNavigationButtonsPatch {
      */
     private static final String REMOVED_PREFIX = "-";
     private static final String SEPARATOR = ",";
+
+    private static final int MAX_VISIBLE_TABS = 6;
+    /**
+     * The glass Search button takes the place of one navigation bar button.
+     */
+    private static final int MAX_VISIBLE_TABS_WITH_SEARCH_BUTTON = MAX_VISIBLE_TABS - 1;
 
     private static final Map<String, NavigationButtonLegacy> labelToButtonLegacy = new HashMap<>();
     private static final Map<String, Integer> offeredTabs = new LinkedHashMap<>();
@@ -149,11 +157,14 @@ public final class HideNavigationButtonsPatch {
         return isSearchTabSupported() && Boolean.FALSE.equals(parseSetting().get(TAB_SEARCH));
     }
 
-    public static int getMaxVisibleTabs(boolean searchInBar) {
-        if (GlassNavigationBarPatch.isSearchButtonActive() && !searchInBar) {
-            return 5;
-        }
-        return 6;
+    /**
+     * @param searchTabInBar If the Search tab is in the navigation bar, which hides the glass Search button.
+     * @return The maximum number of navigation bar buttons.
+     */
+    public static int getMaxVisibleTabs(boolean searchTabInBar) {
+        return GlassNavigationBarPatch.isSearchButtonActive() && !searchTabInBar
+                ? MAX_VISIBLE_TABS_WITH_SEARCH_BUTTON
+                : MAX_VISIBLE_TABS;
     }
 
     /**
@@ -398,10 +409,11 @@ public final class HideNavigationButtonsPatch {
                 added.add(TAB_SEARCH);
             }
 
-            if (NavigationShortcuts.isSupported() && models.length > 0) {
-                for (Object shortcutModel : NavigationShortcuts.createModels(models[0])) {
-                    String shortcutId = NavigationShortcuts.getName(shortcutModel);
-                    if (shortcutId != null && !listed.contains(shortcutId) && added.add(shortcutId)) {
+            // Any tab UI model can create the shortcut tab models.
+            if (models.length > 0) {
+                for (Object shortcutModel : NavigationShortcuts.getModels(models[0])) {
+                    String name = getTabName(shortcutModel);
+                    if (!listed.contains(name) && added.add(name)) {
                         result.add(shortcutModel);
                     }
                 }
@@ -506,14 +518,14 @@ public final class HideNavigationButtonsPatch {
             List<String> visibleNames = new ArrayList<>(seenOffered.size());
             computeTabLists(seenOffered.keySet(), visibleNames, new ArrayList<>());
 
-            int cap = Math.max(1, getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size());
-            if (visibleNames.size() > cap) {
+            // A saved list can have more buttons than the bar holds. Home is always kept.
+            int maxVisible = Math.max(1, getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size());
+            if (visibleNames.size() > maxVisible) {
                 boolean hasHome = visibleNames.contains(TAB_HOME);
-                List<String> capped = new ArrayList<>(visibleNames.subList(0, cap));
-                if (hasHome && !capped.contains(TAB_HOME)) {
-                    capped.set(cap - 1, TAB_HOME);
+                visibleNames = new ArrayList<>(visibleNames.subList(0, maxVisible));
+                if (hasHome && !visibleNames.contains(TAB_HOME)) {
+                    visibleNames.set(maxVisible - 1, TAB_HOME);
                 }
-                visibleNames = capped;
             }
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());

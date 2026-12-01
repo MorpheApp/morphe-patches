@@ -9,8 +9,6 @@ package app.morphe.extension.reddit.patches;
 
 import androidx.annotation.Nullable;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,202 +21,137 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
 /**
- * Storage and feed-list capture for the Custom feed navigation bar shortcut.
+ * Chosen feed of the Custom feed navigation bar shortcut, and the custom feeds the app loaded.
  */
 @SuppressWarnings("unused")
 public final class CustomFeedShortcut {
+
+    /**
+     * Interface to read custom feed fields, added to the app custom feed model.
+     */
+    public interface CustomFeedInterface {
+        // Methods are added during patching.
+        String patch_getPath();
+
+        String patch_getDisplayName();
+    }
 
     public static final class FeedEntry {
         public final String path;
         public final String displayName;
 
-        FeedEntry(String path, String displayName) {
+        FeedEntry(String path, @Nullable String displayName) {
             this.path = path;
-            this.displayName = displayName;
+            String name = sanitizeName(displayName);
+            this.displayName = name.isEmpty() ? nameFromPath(path) : name;
         }
     }
 
     private static final int MAX_KNOWN_FEEDS = 50;
+    private static final char ENTRY_SEPARATOR = '\n';
+    private static final char NAME_SEPARATOR = '\t';
 
+    /**
+     * A feed path, such as user/name/m/feed, or a link to the feed.
+     */
     private static final Pattern PATH_PATTERN = Pattern.compile(
             "^(?:(?:https?://)?(?:(?:www|old|new|sh)\\.)?reddit\\.com/+|/*)(?:(?:u|user)/([A-Za-z0-9_-]{3,20})|(me))/m/([A-Za-z0-9_]{1,50})/*(?:[?#].*)?$",
             Pattern.CASE_INSENSITIVE);
 
-    @Nullable
-    private static volatile Class<?> cachedMultiredditClass;
-    @Nullable
-    private static volatile Method getPathMethod;
-    @Nullable
-    private static volatile Field pathField;
-    @Nullable
-    private static volatile Method getDisplayNameMethod;
-
-    private CustomFeedShortcut() {}
+    private CustomFeedShortcut() {
+    }
 
     /**
      * Injection point.
+     *
+     * @param feeds Custom feeds the app loaded for the signed-in user.
      */
     public static void rememberFeeds(@Nullable List<?> feeds) {
         try {
             if (feeds == null || feeds.isEmpty()) {
                 return;
             }
-            List<FeedEntry> merged = new ArrayList<>();
-            Set<String> seen = new HashSet<>();
-            for (Object item : feeds) {
-                if (item == null) {
-                    continue;
-                }
-                FeedEntry entry = readFeedEntry(item);
-                if (entry == null) {
-                    continue;
-                }
-                String key = entry.path.toLowerCase(Locale.ROOT);
-                if (seen.add(key)) {
-                    merged.add(entry);
-                    if (merged.size() >= MAX_KNOWN_FEEDS) {
-                        break;
+
+            List<FeedEntry> entries = new ArrayList<>(feeds.size());
+            for (Object feed : feeds) {
+                if (feed instanceof CustomFeedInterface customFeed) {
+                    String path = normalizePath(customFeed.patch_getPath());
+                    if (path != null) {
+                        entries.add(new FeedEntry(path, customFeed.patch_getDisplayName()));
                     }
                 }
             }
-            if (merged.isEmpty()) {
-                return;
+            if (!entries.isEmpty()) {
+                addKnownFeeds(entries);
             }
-            synchronized (CustomFeedShortcut.class) {
-                for (FeedEntry existing : getKnownFeeds()) {
-                    if (merged.size() >= MAX_KNOWN_FEEDS) {
-                        break;
-                    }
-                    String key = existing.path.toLowerCase(Locale.ROOT);
-                    if (seen.add(key)) {
-                        merged.add(existing);
-                    }
-                }
-                String encoded = encodeEntries(merged);
-                String previous = Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.get();
-                if (!encoded.equals(previous)) {
-                    Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.save(encoded);
-                }
-            }
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "rememberFeeds failure", ex);
         }
     }
 
-    @Nullable
-    private static FeedEntry readFeedEntry(Object item) throws Exception {
-        Class<?> cls = item.getClass();
-        Method pathMethod = getPathMethod;
-        Field resolvedPathField = pathField;
-        Method nameMethod = getDisplayNameMethod;
-        if (cachedMultiredditClass != cls || (pathMethod == null && resolvedPathField == null) || nameMethod == null) {
-            pathMethod = resolvePathMethod(cls);
-            resolvedPathField = pathMethod == null ? resolvePathField(cls) : null;
-            nameMethod = cls.getMethod("getDisplayName");
-            getPathMethod = pathMethod;
-            pathField = resolvedPathField;
-            getDisplayNameMethod = nameMethod;
-            cachedMultiredditClass = cls;
-        }
-        Object rawPath = pathMethod != null ? pathMethod.invoke(item) : resolvedPathField.get(item);
-        if (!(rawPath instanceof String)) {
-            return null;
-        }
-        String path = normalizePath((String) rawPath);
-        if (path == null) {
-            return null;
-        }
-        Object rawName = nameMethod.invoke(item);
-        String name = rawName instanceof String ? sanitizeName((String) rawName) : "";
-        if (name.isEmpty()) {
-            name = nameFromPath(path);
-        }
-        return new FeedEntry(path, name);
+    private static synchronized void addKnownFeeds(List<FeedEntry> entries) {
+        // Newly loaded feeds go first, and replace the saved entries of the same feeds.
+        List<FeedEntry> feeds = new ArrayList<>(entries);
+        feeds.addAll(getKnownFeeds());
+        saveKnownFeeds(feeds);
     }
 
-    @Nullable
-    private static Method resolvePathMethod(Class<?> cls) {
-        for (Method method : cls.getMethods()) {
-            if (method.getParameterTypes().length != 0 || method.getReturnType() != String.class) {
-                continue;
-            }
-            String name = method.getName();
-            if ("getPath".equals(name) || name.startsWith("getPath-")) {
-                return method;
-            }
-        }
-        return null;
-    }
-
-    private static Field resolvePathField(Class<?> cls) throws NoSuchFieldException {
-        Field field = cls.getDeclaredField("path");
-        field.setAccessible(true);
-        return field;
-    }
-
+    /**
+     * @return Custom feeds the app loaded, most recently loaded first.
+     */
     public static synchronized List<FeedEntry> getKnownFeeds() {
-        String raw = Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.get();
-        if (raw.isEmpty()) {
-            return new ArrayList<>();
+        List<FeedEntry> feeds = new ArrayList<>();
+        String saved = Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.get();
+        if (saved.isEmpty()) {
+            return feeds;
         }
-        List<FeedEntry> result = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
-        for (String line : raw.split("\n")) {
-            if (line.isEmpty()) {
-                continue;
-            }
-            int tab = line.indexOf('\t');
-            String rawPath = tab >= 0 ? line.substring(0, tab) : line;
-            String path = normalizePath(rawPath);
-            if (path == null) {
-                continue;
-            }
-            String key = path.toLowerCase(Locale.ROOT);
-            if (!seen.add(key)) {
-                continue;
-            }
-            String name = tab >= 0 ? sanitizeName(line.substring(tab + 1)) : "";
-            if (name.isEmpty()) {
-                name = nameFromPath(path);
-            }
-            result.add(new FeedEntry(path, name));
-            if (result.size() >= MAX_KNOWN_FEEDS) {
-                break;
+
+        for (String line : saved.split(String.valueOf(ENTRY_SEPARATOR))) {
+            int separator = line.indexOf(NAME_SEPARATOR);
+            String path = normalizePath(separator < 0 ? line : line.substring(0, separator));
+            if (path != null) {
+                feeds.add(new FeedEntry(path, separator < 0 ? null : line.substring(separator + 1)));
             }
         }
-        return result;
+        return feeds;
     }
 
     public static synchronized void forgetFeed(String path) {
-        String target = normalizePath(path);
-        if (target == null) {
-            return;
-        }
-        List<FeedEntry> known = getKnownFeeds();
-        List<FeedEntry> kept = new ArrayList<>(known.size());
-        boolean removed = false;
-        for (FeedEntry entry : known) {
-            if (entry.path.equalsIgnoreCase(target)) {
-                removed = true;
-            } else {
-                kept.add(entry);
+        List<FeedEntry> feeds = getKnownFeeds();
+        feeds.removeIf(entry -> entry.path.equalsIgnoreCase(path));
+        saveKnownFeeds(feeds);
+    }
+
+    private static void saveKnownFeeds(List<FeedEntry> feeds) {
+        StringBuilder builder = new StringBuilder();
+        Set<String> savedPaths = new HashSet<>();
+        for (FeedEntry entry : feeds) {
+            if (savedPaths.size() >= MAX_KNOWN_FEEDS) {
+                break;
+            }
+            if (savedPaths.add(entry.path.toLowerCase(Locale.ROOT))) {
+                if (builder.length() > 0) {
+                    builder.append(ENTRY_SEPARATOR);
+                }
+                builder.append(entry.path).append(NAME_SEPARATOR).append(entry.displayName);
             }
         }
-        if (removed) {
-            Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.save(encodeEntries(kept));
+
+        String value = builder.toString();
+        if (!value.equals(Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.get())) {
+            Settings.NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN.save(value);
         }
     }
 
+    /**
+     * @return The feed path as user/name/m/feed or me/m/feed, or null if it is not a custom feed.
+     */
     @Nullable
-    public static String normalizePath(@Nullable String raw) {
-        if (raw == null) {
+    public static String normalizePath(@Nullable String path) {
+        if (path == null) {
             return null;
         }
-        String trimmed = raw.trim();
-        if (trimmed.isEmpty()) {
-            return null;
-        }
-        Matcher matcher = PATH_PATTERN.matcher(trimmed);
+        Matcher matcher = PATH_PATTERN.matcher(path.trim());
         if (!matcher.matches()) {
             return null;
         }
@@ -227,25 +160,22 @@ public final class CustomFeedShortcut {
         return owner != null ? "user/" + owner + "/m/" + name : "me/m/" + name;
     }
 
-    public static String nameFromPath(@Nullable String path) {
-        if (path == null) {
-            return "";
-        }
-        int idx = path.lastIndexOf("/m/");
-        return idx >= 0 ? path.substring(idx + 3) : path;
+    /**
+     * @param path Normalized feed path.
+     */
+    public static String nameFromPath(String path) {
+        return path.substring(path.lastIndexOf("/m/") + 3);
     }
 
-    public static String formatShortPath(@Nullable String path) {
-        if (path == null) {
-            return "";
-        }
+    /**
+     * @param path Normalized feed path.
+     * @return The path as u/name/m/feed or m/feed.
+     */
+    public static String formatShortPath(String path) {
         if (path.startsWith("user/")) {
-            return "u/" + path.substring(5);
+            return "u/" + path.substring("user/".length());
         }
-        if (path.startsWith("me/m/")) {
-            return path.substring(3);
-        }
-        return path;
+        return path.substring("me/".length());
     }
 
     @Nullable
@@ -256,53 +186,33 @@ public final class CustomFeedShortcut {
     @Nullable
     public static String getChosenName() {
         String path = getChosenPath();
-        if (path == null) {
-            return null;
-        }
-        String name = sanitizeName(Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.get());
-        return name.isEmpty() ? nameFromPath(path) : name;
+        return path == null ? null : new FeedEntry(path, Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.get()).displayName;
     }
 
+    /**
+     * Saves the chosen feed, or clears it if the path is null or not a custom feed.
+     */
     public static void setChosen(@Nullable String path, @Nullable String name) {
         String normalized = normalizePath(path);
         if (normalized == null) {
-            return;
+            Settings.NAVIGATION_BAR_CUSTOM_FEED.resetToDefault();
+            Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.resetToDefault();
+        } else {
+            Settings.NAVIGATION_BAR_CUSTOM_FEED.save(normalized);
+            Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.save(new FeedEntry(normalized, name).displayName);
         }
-        String cleanName = sanitizeName(name);
-        if (cleanName.isEmpty()) {
-            cleanName = nameFromPath(normalized);
-        }
-        Settings.NAVIGATION_BAR_CUSTOM_FEED.save(normalized);
-        Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.save(cleanName);
-    }
-
-    public static void clearChosen() {
-        Settings.NAVIGATION_BAR_CUSTOM_FEED.resetToDefault();
-        Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.resetToDefault();
     }
 
     @Nullable
     static String getLink() {
         String path = getChosenPath();
-        return path != null ? "reddit://reddit/" + path : null;
+        return path == null ? null : "reddit://reddit/" + path;
     }
 
     private static String sanitizeName(@Nullable String name) {
         if (name == null) {
             return "";
         }
-        return name.replace('\t', ' ').replace('\r', ' ').replace('\n', ' ').trim();
-    }
-
-    private static String encodeEntries(List<FeedEntry> entries) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < entries.size(); i++) {
-            if (i > 0) {
-                sb.append('\n');
-            }
-            FeedEntry entry = entries.get(i);
-            sb.append(entry.path).append('\t').append(sanitizeName(entry.displayName));
-        }
-        return sb.toString();
+        return name.replace(NAME_SEPARATOR, ' ').replace('\r', ' ').replace(ENTRY_SEPARATOR, ' ').trim();
     }
 }

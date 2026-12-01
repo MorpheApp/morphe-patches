@@ -7,17 +7,11 @@
 
 package app.morphe.patches.reddit.layout.navigation
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -26,7 +20,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -39,20 +33,18 @@ import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch;"
@@ -78,6 +70,9 @@ private const val EXTENSION_SHORTCUTS_CLASS =
 private const val EXTENSION_CUSTOM_FEED_CLASS =
     "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;"
 
+private const val EXTENSION_CUSTOM_FEED_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/CustomFeedShortcut$CustomFeedInterface;"
+
 private const val EXTENSION_SHORTCUT_ICON_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$ShortcutIconInterface;"
 
@@ -95,6 +90,8 @@ private const val EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS =
 
 private const val EXTENSION_HEADER_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/SubredditCreateButtonPatch$HeaderState;"
+
+private const val MULTIREDDIT_CLASS = "Lcom/reddit/domain/model/Multireddit;"
 
 internal const val COMPOSABLE_LAMBDA_TYPE = "Landroidx/compose/runtime/internal/a;"
 
@@ -419,7 +416,141 @@ val hideNavigationButtonsPatch = patch(
             }
 
             IsSearchTabSupportedFingerprint.method.returnEarly(true)
-            applyShortcutTabsIfSupported(tabModelType, tabModelConstructor)
+        }
+
+        // endregion
+
+        // region Shortcut buttons
+
+        // Uses the Search tab click hook.
+        if (is_2026_47_0_or_greater) {
+            val iconRegistryField = IconRegistryFingerprint.let {
+                val field = ImmutableField(
+                    it.classDef.type,
+                    "patch_iconRegistry",
+                    "Ljava/util/Map;",
+                    AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
+                    null,
+                    null,
+                    null
+                )
+                it.classDef.staticFields.add(field.toMutable())
+
+                // Keep the map the app builds and discards.
+                it.method.addInstructions(
+                    it.instructionMatches.last().index,
+                    """
+                        move-result-object v0
+                        sput-object v0, $field
+                    """
+                )
+
+                field
+            }
+
+            val drawIconMethod = DrawIconFingerprint.method
+            val drawIconParameters = drawIconMethod.parameterTypes
+
+            // Draws the icon. 0x1c uses the default modifier, tint and flag.
+            mutableClassDefBy(drawIconParameters[0].toString()).addPatchInterface(
+                EXTENSION_SHORTCUT_ICON_INTERFACE,
+                "patch_drawIcon",
+                """
+                    move-object v0, p0
+                    const/4 v1, 0x0
+                    const/4 v2, 0x0
+                    const-wide/16 v3, 0x0
+                    const/4 v5, 0x0
+                    move-object v6, p1
+                    check-cast v6, ${drawIconParameters[5]}
+                    const/4 v7, 0x0
+                    const/16 v8, 0x1c
+                    invoke-static/range { v0 .. v8 }, $drawIconMethod
+                    return-void
+                """
+            )
+
+            val tabModelConstructor = BottomNavTabUiModelConstructorFingerprint.method
+            val composableLambdaConstructor = ComposableLambdaConstructorFingerprint.method
+
+            mutableClassDefBy(tabModelType).apply {
+                // Creates a tab UI model with the given label and icon content.
+                // Like the Search tab, it uses the MyCommunities tab.
+                addPatchInterface(
+                    EXTENSION_SHORTCUT_TAB_FACTORY_INTERFACE,
+                    "patch_newShortcutTab",
+                    """
+                        check-cast p3, ${composableLambdaConstructor.parameterTypes[2]}
+                        new-instance v4, $COMPOSABLE_LAMBDA_TYPE
+                        const/4 v5, 0x0
+                        invoke-direct { v4, p2, v5, p3 }, $composableLambdaConstructor
+                        new-instance v0, $tabModelType
+                        sget-object v1, Lcom/reddit/launch/bottomnav/BottomNavTab;->MyCommunities:Lcom/reddit/launch/bottomnav/BottomNavTab;
+                        move v2, p1
+                        move v3, p1
+                        const/4 v6, 0x0
+                        invoke-direct/range { v0 .. v6 }, $tabModelConstructor
+                        return-object v0
+                    """
+                )
+
+                // Reading the field initializes the icon registry class, which builds the map.
+                addPatchInterface(
+                    EXTENSION_SHORTCUT_TAB_FACTORY_INTERFACE,
+                    "patch_getIconRegistry",
+                    """
+                        sget-object v0, $iconRegistryField
+                        return-object v0
+                    """
+                )
+            }
+
+            // Labels of the Favorite and Custom feed buttons show the chosen subreddit and feed.
+            val labelField = BottomNavTabUiModelToStringFingerprint.instructionMatches[2].fieldReference
+            val labelMethods = listOf(BottomNavButtonLabelFingerprint.method) +
+                    BottomNavTabContentFingerprint.matchAll().map { it.method }
+
+            labelMethods.forEach { method ->
+                method.findInstructionIndicesReversedOrThrow(fieldAccess(labelField, Opcode.IGET)).forEach { index ->
+                    val labelResIdRegister = method.getInstruction<TwoRegisterInstruction>(index).registerA
+                    val moveResultIndex = method.indexOfFirstInstructionOrThrow(index, Opcode.MOVE_RESULT_OBJECT)
+                    val labelRegister = method.getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                    method.addInstructions(
+                        moveResultIndex + 1,
+                        """
+                            invoke-static { v$labelResIdRegister, v$labelRegister }, $EXTENSION_SHORTCUTS_CLASS->getBarLabel(ILjava/lang/String;)Ljava/lang/String;
+                            move-result-object v$labelRegister
+                        """
+                    )
+                }
+            }
+
+            // Custom feeds the app loads are offered in the Custom feed picker.
+            mutableClassDefBy(MULTIREDDIT_CLASS).apply {
+                addPatchInterface(
+                    EXTENSION_CUSTOM_FEED_INTERFACE,
+                    "patch_getPath",
+                    ImmutableFieldReference(MULTIREDDIT_CLASS, "path", "Ljava/lang/String;")
+                )
+                addPatchInterface(
+                    EXTENSION_CUSTOM_FEED_INTERFACE,
+                    "patch_getDisplayName",
+                    ImmutableFieldReference(MULTIREDDIT_CLASS, "displayName", "Ljava/lang/String;")
+                )
+            }
+
+            listOf(MyCustomFeedsListFingerprint, MyAuthoredCustomFeedsListFingerprint).forEach {
+                val listingMatch = it.instructionMatches.last()
+                // The first listing constructor argument is the list of custom feeds.
+                val feedsRegister = listingMatch.instruction.registersUsed[1]
+
+                it.method.addInstructions(
+                    listingMatch.index + 1,
+                    "invoke-static/range { v$feedsRegister .. v$feedsRegister }, " +
+                            "$EXTENSION_CUSTOM_FEED_CLASS->rememberFeeds(Ljava/util/List;)V"
+                )
+            }
         }
 
         // endregion
@@ -518,204 +649,3 @@ val hideNavigationButtonsPatch = patch(
     }
 }
 
-private fun findComposableLambdaCtor(): Method? =
-    classDefByOrNull(COMPOSABLE_LAMBDA_TYPE)?.methods?.firstOrNull { method ->
-        method.name == "<init>" &&
-            method.parameterTypes.size == 3 &&
-            method.parameterTypes[0].toString() == "I" &&
-            method.parameterTypes[1].toString() == "Z" &&
-            method.parameterTypes[2].toString().startsWith("L")
-    }
-
-private fun hookIconRegistry(iconRegistryMatch: Match) {
-    val method = iconRegistryMatch.method
-    val insertIndex = iconRegistryMatch.instructionMatches.last().index + 1
-    val nextInstruction = method.instructions.getOrNull(insertIndex)
-    val isMoveResult = nextInstruction?.opcode in setOf(
-        Opcode.MOVE_RESULT,
-        Opcode.MOVE_RESULT_WIDE,
-        Opcode.MOVE_RESULT_OBJECT
-    )
-    val hasLabels = method.implementation?.instructions?.getOrNull(insertIndex)?.location?.labels?.isNotEmpty() == true
-    if (nextInstruction == null || isMoveResult || hasLabels) {
-        throw PatchException("Unexpected instruction after icon registry map call: ${nextInstruction?.opcode}")
-    }
-
-    method.addInstructions(
-        insertIndex,
-        """
-            move-result-object v0
-            invoke-static { v0 }, $EXTENSION_SHORTCUTS_CLASS->setIconRegistry(Ljava/util/Map;)V
-        """
-    )
-}
-
-private fun addShortcutIconInterface(drawIconMatch: Match) {
-    val drawIconMethod = drawIconMatch.originalMethod
-    val drawIconParams = drawIconMethod.parameterTypes
-    mutableClassDefBy(drawIconParams[0].toString()).addPatchInterface(
-        EXTENSION_SHORTCUT_ICON_INTERFACE,
-        "patch_drawIcon",
-        """
-            move-object v0, p0
-            const/4 v1, 0x0
-            const/4 v2, 0x0
-            const-wide/16 v3, 0x0
-            const/4 v5, 0x0
-            move-object v6, p1
-            check-cast v6, ${drawIconParams[5]}
-            const/4 v7, 0x0
-            const/16 v8, 0x1c
-            invoke-static/range { v0 .. v8 }, $drawIconMethod
-            return-void
-        """
-    )
-}
-
-private fun addShortcutTabFactory(
-    tabModelType: String,
-    tabModelConstructor: Method,
-    composableLambdaCtor: Method,
-    iconRegistryClassType: String,
-) {
-    val blockParamType = composableLambdaCtor.parameterTypes[2].toString()
-    val iconRegistryClassName = iconRegistryClassType
-        .removeSurrounding("L", ";")
-        .replace('/', '.')
-    mutableClassDefBy(tabModelType).apply {
-        addPatchInterface(
-            EXTENSION_SHORTCUT_TAB_FACTORY_INTERFACE,
-            "patch_newShortcutTab",
-            """
-                new-instance v4, $COMPOSABLE_LAMBDA_TYPE
-                move v5, p2
-                const/4 v6, 0x0
-                move-object v7, p3
-                check-cast v7, $blockParamType
-                invoke-direct { v4, v5, v6, v7 }, $composableLambdaCtor
-                new-instance v0, $tabModelType
-                sget-object v1, Lcom/reddit/launch/bottomnav/BottomNavTab;->MyCommunities:Lcom/reddit/launch/bottomnav/BottomNavTab;
-                move v2, p1
-                move v3, p1
-                const/4 v5, 0x0
-                const/4 v6, 0x0
-                invoke-direct/range { v0 .. v6 }, $tabModelConstructor
-                return-object v0
-            """
-        )
-        addPatchInterface(
-            EXTENSION_SHORTCUT_TAB_FACTORY_INTERFACE,
-            "patch_getIconRegistryClassName",
-            """
-                const-string v0, "$iconRegistryClassName"
-                return-object v0
-            """
-        )
-    }
-}
-
-private fun applyShortcutTabsIfSupported(tabModelType: String, tabModelConstructor: Method) {
-    val iconRegistryMatch = IconRegistryFingerprint.matchOrNull()
-    val drawIconMatch = DrawIconFingerprint.matchOrNull()
-    val composableLambdaCtor = findComposableLambdaCtor()
-    if (iconRegistryMatch == null || drawIconMatch == null || composableLambdaCtor == null) {
-        return
-    }
-
-    hookIconRegistry(iconRegistryMatch)
-    addShortcutIconInterface(drawIconMatch)
-    addShortcutTabFactory(
-        tabModelType,
-        tabModelConstructor,
-        composableLambdaCtor,
-        iconRegistryMatch.classDef.type
-    )
-
-    Fingerprint(
-        definingClass = EXTENSION_SHORTCUTS_CLASS,
-        name = "isSupported",
-        returnType = "Z",
-        parameters = listOf()
-    ).method.returnEarly(true)
-
-    hookFavoriteBarLabels(tabModelType)
-    listOf(MyCustomFeedsListFingerprint, MyAuthoredCustomFeedsListFingerprint).forEach(::hookCustomFeedsFingerprint)
-}
-
-private fun hookCustomFeedsFingerprint(fingerprint: Fingerprint) {
-    val match = fingerprint.matchOrNull() ?: return
-    val initMatch = match.instructionMatches.last()
-    val rangeInst = initMatch.instruction as? RegisterRangeInstruction ?: return
-    // First constructor argument after `this` is the List<Multireddit>.
-    val listReg = rangeInst.startRegister + 1
-    match.method.addInstructions(
-        initMatch.index + 1,
-        "invoke-static/range { v$listReg .. v$listReg }, $EXTENSION_CUSTOM_FEED_CLASS->rememberFeeds(Ljava/util/List;)V"
-    )
-}
-
-private fun hookFavoriteBarLabels(tabModelType: String) {
-    val labelField = BottomNavTabUiModelToStringFingerprint.instructionMatches[2].fieldReference
-    BottomNavButtonLabelFingerprint.matchOrNull()?.let {
-        hookLabelReads(it.method, labelField)
-    }
-    Fingerprint(
-        parameters = listOf(tabModelType, "L", "L", "L"),
-        returnType = "L",
-        filters = listOf(
-            fieldAccess(labelField, Opcode.IGET),
-            methodCall(smali = "Landroid/content/Context;->getString(I)Ljava/lang/String;")
-        )
-    ).matchAllOrNull()?.forEach { match ->
-        hookLabelReads(match.method, labelField)
-    }
-}
-
-private class LabelSite(
-    val insertIndex: Int,
-    val idRegister: Int,
-    val stringRegister: Int,
-)
-
-private fun hookLabelReads(method: MutableMethod, labelField: FieldReference) {
-    val sites = method.instructions.indices.reversed().mapNotNull {
-        findLabelSite(method.instructions, it, labelField)
-    }
-    sites.forEach { site ->
-        method.addInstructions(
-            site.insertIndex,
-            """
-                invoke-static { v${site.idRegister}, v${site.stringRegister} }, $EXTENSION_SHORTCUTS_CLASS->getBarLabel(ILjava/lang/String;)Ljava/lang/String;
-                move-result-object v${site.stringRegister}
-            """
-        )
-    }
-}
-
-private fun findLabelSite(
-    instructions: List<Instruction>,
-    igetIndex: Int,
-    labelField: FieldReference,
-): LabelSite? {
-    val iget = (instructions[igetIndex] as? TwoRegisterInstruction)
-        ?.takeIf { it.opcode == Opcode.IGET && (it as? ReferenceInstruction)?.reference == labelField }
-    val idRegister = iget?.registerA?.takeIf { it <= 15 } ?: return null
-    return findStringInvokeIndex(instructions, igetIndex, idRegister)?.let { invokeIndex ->
-        (instructions.getOrNull(invokeIndex + 1) as? OneRegisterInstruction)
-            ?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT && it.registerA <= 15 }
-            ?.let { moveResult -> LabelSite(invokeIndex + 2, idRegister, moveResult.registerA) }
-    }
-}
-
-private fun findStringInvokeIndex(
-    instructions: List<Instruction>,
-    igetIndex: Int,
-    idRegister: Int,
-): Int? {
-    val maxIndex = minOf(igetIndex + 3, instructions.lastIndex)
-    return ((igetIndex + 1)..maxIndex).firstOrNull { j ->
-        val methodRef = (instructions[j] as? ReferenceInstruction)?.reference as? MethodReference
-        methodRef?.returnType == "Ljava/lang/String;" &&
-            instructions[j].registersUsed.lastOrNull() == idRegister
-    }
-}

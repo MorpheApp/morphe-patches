@@ -85,9 +85,12 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         List<String> removed = new ArrayList<>();
         HideNavigationButtonsPatch.computeTabLists(visible, removed);
 
+        String favoriteSubreddit = NavigationShortcuts.getFavoriteSubreddit();
+        String customFeedName = CustomFeedShortcut.getChosenName();
         List<String> labels = new ArrayList<>(visible.size());
         for (String name : visible) {
-            labels.add(getTabLabel(context, name, offeredTabs.getOrDefault(name, 0)));
+            labels.add(getTabLabel(context, name, offeredTabs.getOrDefault(name, 0),
+                    favoriteSubreddit, customFeedName));
         }
         setSummary(String.join(" · ", labels));
     }
@@ -127,31 +130,24 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                     if (listsChanged) {
                         HideNavigationButtonsPatch.saveTabLists(newVisible, newRemoved);
                     }
+
+                    // A removed shortcut forgets its subreddit or feed.
                     String newFavorite = newVisible.contains(NavigationShortcuts.FAVORITE_ID)
                             ? editor.pendingFavorite
                             : null;
-                    boolean favoriteChanged = !Objects.equals(newFavorite, initialFavorite);
-                    if (favoriteChanged) {
-                        if (newFavorite != null) {
-                            NavigationShortcuts.setFavoriteSubreddit(newFavorite);
-                        } else {
-                            NavigationShortcuts.clearFavoriteSubreddit();
-                        }
-                    }
-                    String newCustomPath = newVisible.contains(NavigationShortcuts.CUSTOM_FEED_ID)
+                    String newCustomFeedPath = newVisible.contains(NavigationShortcuts.CUSTOM_FEED_ID)
                             ? editor.pendingCustomFeedPath
                             : null;
-                    String newCustomName = newCustomPath != null ? editor.pendingCustomFeedName : null;
-                    boolean customFeedChanged = !Objects.equals(newCustomPath, initialCustomFeedPath)
-                            || !Objects.equals(newCustomName, initialCustomFeedName);
-                    if (customFeedChanged) {
-                        if (newCustomPath != null) {
-                            CustomFeedShortcut.setChosen(newCustomPath, newCustomName);
-                        } else {
-                            CustomFeedShortcut.clearChosen();
-                        }
+                    String newCustomFeedName = newCustomFeedPath == null ? null : editor.pendingCustomFeedName;
+                    boolean shortcutsChanged = !Objects.equals(newFavorite, initialFavorite)
+                            || !Objects.equals(newCustomFeedPath, initialCustomFeedPath)
+                            || !Objects.equals(newCustomFeedName, initialCustomFeedName);
+                    if (shortcutsChanged) {
+                        NavigationShortcuts.setFavoriteSubreddit(newFavorite);
+                        CustomFeedShortcut.setChosen(newCustomFeedPath, newCustomFeedName);
                     }
-                    if (listsChanged || favoriteChanged || customFeedChanged) {
+
+                    if (listsChanged || shortcutsChanged) {
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
@@ -159,21 +155,14 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 () -> {},
                 str("morphe_settings_reset"),
                 () -> {
-                    boolean changed = false;
-                    if (!Settings.NAVIGATION_BAR_TABS.isSetToDefault()) {
-                        Settings.NAVIGATION_BAR_TABS.resetToDefault();
-                        changed = true;
-                    }
-                    if (!Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT.isSetToDefault()) {
-                        NavigationShortcuts.clearFavoriteSubreddit();
-                        changed = true;
-                    }
-                    if (!Settings.NAVIGATION_BAR_CUSTOM_FEED.isSetToDefault()
-                            || !Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.isSetToDefault()) {
-                        CustomFeedShortcut.clearChosen();
-                        changed = true;
-                    }
+                    boolean changed = !Settings.NAVIGATION_BAR_TABS.isSetToDefault()
+                            || !Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT.isSetToDefault()
+                            || !Settings.NAVIGATION_BAR_CUSTOM_FEED.isSetToDefault()
+                            || !Settings.NAVIGATION_BAR_CUSTOM_FEED_NAME.isSetToDefault();
                     if (changed) {
+                        Settings.NAVIGATION_BAR_TABS.resetToDefault();
+                        NavigationShortcuts.setFavoriteSubreddit(null);
+                        CustomFeedShortcut.setChosen(null, null);
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
@@ -270,24 +259,13 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         }
 
         private String getEditorTabLabel(String tabName) {
-            if (NavigationShortcuts.FAVORITE_ID.equals(tabName)) {
-                return pendingFavorite != null
-                        ? "r/" + pendingFavorite
-                        : str("morphe_navigation_bar_shortcut_favorite_editor");
-            }
-            if (NavigationShortcuts.CUSTOM_FEED_ID.equals(tabName)) {
-                return pendingCustomFeedName != null
-                        ? pendingCustomFeedName
-                        : str("morphe_navigation_bar_shortcut_custom_feed_editor");
-            }
-            return getTabLabel(context, tabName, offeredTabs.getOrDefault(tabName, 0));
+            return getTabLabel(context, tabName, offeredTabs.getOrDefault(tabName, 0),
+                    pendingFavorite, pendingCustomFeedName);
         }
 
-        private static boolean isConfigurableShortcut(String tabName) {
-            return NavigationShortcuts.FAVORITE_ID.equals(tabName)
-                    || NavigationShortcuts.CUSTOM_FEED_ID.equals(tabName);
-        }
-
+        /**
+         * Asks for the subreddit or feed of a Favorite or Custom feed shortcut.
+         */
         private void promptShortcutConfig(String tabName, Runnable onConfigured) {
             if (NavigationShortcuts.FAVORITE_ID.equals(tabName)) {
                 showFavoriteDialog(onConfigured);
@@ -387,7 +365,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             TextView label = createRowLabel(context,
                     getEditorTabLabel(tabName),
                     textColor, showHandle ? 0 : Dim.dp8);
-            if (isConfigurableShortcut(tabName)) {
+            if (NavigationShortcuts.isConfigurable(tabName)) {
                 label.setOnClickListener(v -> promptShortcutConfig(tabName, () ->
                         label.setText(getEditorTabLabel(tabName))));
             }
@@ -407,7 +385,8 @@ public final class NavigationBarTabsPreference extends Preference implements Set
 
             if (reorderSupported) {
                 attachDragListeners(row, row);
-                if (isConfigurableShortcut(tabName)) {
+                // The clickable label would otherwise take the long press of its row.
+                if (NavigationShortcuts.isConfigurable(tabName)) {
                     attachDragListeners(label, row);
                 }
             }
@@ -427,27 +406,23 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             View plusButton = createActionButton(
                     context, addIconId, "+", textColor, str("morphe_settings_add"));
             plusButtons.add(plusButton);
-            plusButton.setOnClickListener(v -> {
-                if (visibleContainer.getChildCount() >= currentMaxVisibleTabs()) {
-                    return;
-                }
-                if (isConfigurableShortcut(tabName)) {
-                    promptShortcutConfig(tabName, () -> {
-                        if (row.getParent() != removedContainer
-                                || visibleContainer.getChildCount() >= currentMaxVisibleTabs()) {
-                            return;
-                        }
-                        plusButtons.remove(plusButton);
-                        removedContainer.removeView(row);
-                        addVisibleRow(tabName);
-                        updateEditorState();
-                    });
+            Runnable addBack = () -> {
+                // The row may already be added back while the shortcut dialog was open.
+                if (row.getParent() != removedContainer
+                        || visibleContainer.getChildCount() >= currentMaxVisibleTabs()) {
                     return;
                 }
                 plusButtons.remove(plusButton);
                 removedContainer.removeView(row);
                 addVisibleRow(tabName);
                 updateEditorState();
+            };
+            plusButton.setOnClickListener(v -> {
+                if (NavigationShortcuts.isConfigurable(tabName)) {
+                    promptShortcutConfig(tabName, addBack);
+                } else {
+                    addBack.run();
+                }
             });
             row.addView(plusButton);
 
@@ -600,9 +575,10 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         return tags;
     }
 
-    private static String getTabLabel(Context context, String tabName, int labelResId) {
-        String shortcutLabel = NavigationShortcuts.getEditorLabel(tabName);
-        if (shortcutLabel != null && !shortcutLabel.isEmpty()) {
+    private static String getTabLabel(Context context, String tabName, int labelResId,
+                                      @Nullable String favoriteSubreddit, @Nullable String customFeedName) {
+        String shortcutLabel = NavigationShortcuts.getEditorLabel(tabName, favoriteSubreddit, customFeedName);
+        if (shortcutLabel != null) {
             return shortcutLabel;
         }
         if (labelResId != 0) {

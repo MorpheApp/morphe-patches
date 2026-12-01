@@ -127,7 +127,7 @@ final class NavigationBarCustomFeedDialog {
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 context,
-                str("morphe_navigation_bar_shortcut_custom_feed_editor"),
+                str("morphe_navigation_bar_shortcut_custom_feed"),
                 null,
                 null,
                 null,
@@ -193,7 +193,7 @@ final class NavigationBarCustomFeedDialog {
 
         if (isChosen) {
             TextView checkView = new TextView(context);
-            checkView.setText("\u2713");
+            checkView.setText("✓");
             checkView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             checkView.setTypeface(Typeface.DEFAULT_BOLD);
             checkView.setTextColor(textColor);
@@ -202,7 +202,7 @@ final class NavigationBarCustomFeedDialog {
         }
 
         TextView forgetButton = new TextView(context);
-        forgetButton.setText("\u00D7");
+        forgetButton.setText("×");
         forgetButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         forgetButton.setTextColor(textColor);
         forgetButton.setAlpha(0.7f);
