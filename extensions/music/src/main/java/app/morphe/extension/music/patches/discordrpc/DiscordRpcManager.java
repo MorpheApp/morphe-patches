@@ -14,8 +14,8 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Executors;
@@ -95,7 +95,36 @@ final class DiscordRpcManager {
     private static final int MAX_CACHED_ARTWORK = 64;
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
-    private final DiscordGateway gateway = new DiscordGateway(executor, this::onGatewayReady);
+    /**
+     * Used when the Discord app is installed, since it needs no login.
+     */
+    private final DiscordAppClient appClient = new DiscordAppClient(executor, new DiscordAppClient.Listener() {
+        @Override
+        public void onReady() {
+            onConnectionReady();
+        }
+
+        @Override
+        public void onRefused() {
+            // Shows the presence with the login instead, if there is one.
+            requestUpdate();
+        }
+    });
+    /**
+     * Used with the Discord login, if the Discord app is not installed or refused.
+     */
+    private final DiscordGateway gateway = new DiscordGateway(executor, new DiscordGateway.Listener() {
+        @Override
+        public void onReady() {
+            refreshedAfterRefusal = false;
+            onConnectionReady();
+        }
+
+        @Override
+        public void onAuthenticationFailed() {
+            onGatewayAuthenticationFailed();
+        }
+    });
 
     // Main thread.
     @Nullable
@@ -117,16 +146,25 @@ final class DiscordRpcManager {
     private long lastUpdateAtMs;
     @Nullable
     private String lastPayload;
-    private final Map<String, String> artworkAssets = new LinkedHashMap<>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
-            return size() > MAX_CACHED_ARTWORK;
-        }
-    };
+    /**
+     * Artwork URLs of the tracks, for the Discord app.
+     */
+    private final Map<String, String> artworkUrls
+            = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
+    /**
+     * Artwork asset keys of the tracks, for the gateway.
+     */
+    private final Map<String, String> artworkAssets
+            = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
     @Nullable
     private String artworkLookupVideoId;
     @Nullable
     private String failedArtworkVideoId;
+    /**
+     * If the token was already refreshed after Discord refused it,
+     * so a refused new token does not refresh again and again.
+     */
+    private boolean refreshedAfterRefusal;
 
     DiscordRpcManager() {
         VideoInformation.addVideoIdListener(videoId -> Utils.runOnMainThread(() -> {
@@ -197,7 +235,7 @@ final class DiscordRpcManager {
     }
 
     /**
-     * Shows the current state again, such as after the token changed.
+     * Shows the current state again, such as after logging in.
      */
     void refresh() {
         Utils.verifyOnMainThread();
@@ -215,6 +253,7 @@ final class DiscordRpcManager {
         executor.execute(() -> {
             cancelPendingUpdate();
             lastPayload = null;
+            appClient.disconnect();
             gateway.disconnect();
         });
     }
@@ -227,11 +266,21 @@ final class DiscordRpcManager {
 
     // region Executor
 
-    private void onGatewayReady() {
-        // A new session starts without a presence and with its own rate limit.
+    private void onConnectionReady() {
+        // A new connection starts without a presence and with its own rate limit.
         cancelPendingUpdate();
         lastPayload = null;
         lastUpdateAtMs = 0;
+        requestUpdate();
+    }
+
+    private void onGatewayAuthenticationFailed() {
+        if (refreshedAfterRefusal) {
+            Logger.printInfo(() -> "Discord refused the refreshed access token");
+            return;
+        }
+        refreshedAfterRefusal = true;
+        DiscordAuth.invalidateAccessToken();
         requestUpdate();
     }
 
@@ -255,60 +304,98 @@ final class DiscordRpcManager {
     private void update() {
         pendingUpdate = null;
         try {
-            final String token = Settings.DISCORD_RPC_TOKEN.get().trim();
-            if (token.isEmpty()) return;
-            gateway.connect(token);
-            // Once connected, the gateway calls onGatewayReady which updates again.
-            if (!gateway.isReady()) return;
+            final boolean useApp = appClient.isUsable();
+            @Nullable final String token;
+            if (useApp) {
+                token = null;
+                // The gateway may still be connected from before the Discord app was usable.
+                if (gateway.isConnected()) {
+                    gateway.disconnect();
+                }
+                appClient.connect();
+                // Once connected, the client calls onConnectionReady which updates again.
+                if (!appClient.isReady()) return;
+            } else {
+                // Refreshing the token blocks the executor, which happens about once a week.
+                token = DiscordAuth.getAccessToken();
+                if (token == null) {
+                    // Logged out, so the presence of the previous login is removed.
+                    if (gateway.isConnected()) {
+                        Logger.printDebug(() -> "Discord gateway closed after logging out");
+                        gateway.disconnect();
+                        lastPayload = null;
+                    }
+                    return;
+                }
+                gateway.connect(DiscordApi.authorization(token));
+                // Once connected, the gateway calls onConnectionReady which updates again.
+                if (!gateway.isReady()) return;
+            }
 
             State current = state;
             Track currentTrack = current.track;
-            final String payload;
-            if (currentTrack == null || (!current.playing && Settings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
-                payload = DiscordPresence.clear();
-            } else {
-                String asset = artworkAssets.get(currentTrack.videoId);
-                if (asset == null && !currentTrack.videoId.equals(failedArtworkVideoId)) {
+            JSONObject activity = null;
+            if (currentTrack != null && (current.playing || !Settings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
+                final String videoId = currentTrack.videoId;
+                // The Discord app takes the artwork URL, the gateway an asset key of it.
+                String image = (useApp ? artworkUrls : artworkAssets).get(videoId);
+                if (image == null && !videoId.equals(failedArtworkVideoId)) {
                     // Updates again when the artwork is found.
                     lookUpArtwork(currentTrack, token);
                     return;
                 }
-                payload = DiscordPresence.listening(currentTrack, current.playing,
-                        current.startTimeMs, asset);
+                activity = DiscordPresence.listening(currentTrack, current.playing,
+                        current.startTimeMs, image, useApp);
             }
 
+            final String payload = useApp
+                    ? String.valueOf(activity)
+                    : DiscordPresence.gatewayPresenceUpdate(activity);
             if (payload.equals(lastPayload)) return;
-            if (gateway.send(payload)) {
+            if (useApp ? appClient.send(activity) : gateway.send(payload)) {
                 lastPayload = payload;
                 lastUpdateAtMs = System.currentTimeMillis();
-                Logger.printDebug(() -> "Discord presence updated");
+                Logger.printDebug(() -> "Discord presence updated" + (useApp ? " with the Discord app" : ""));
             }
         } catch (JSONException ex) {
             Logger.printException(() -> "Could not create Discord presence", ex);
         }
     }
 
-    private void lookUpArtwork(Track track, String token) {
+    /**
+     * @param token Access token to also look up the asset key for the gateway,
+     *              or null to only look up the URL for the Discord app.
+     */
+    private void lookUpArtwork(Track track, @Nullable String token) {
         // Only one lookup at a time. The update after it looks up the artwork of the newest track.
         if (artworkLookupVideoId != null) return;
         final String videoId = track.videoId;
         artworkLookupVideoId = videoId;
 
         Utils.runOnBackgroundThread(() -> {
+            String url = null;
             String asset = null;
             try {
                 // The media session has the artwork only as a bitmap.
-                asset = DiscordApi.fetchExternalAsset(token, TrackArtwork.getThumbnailUrl(videoId));
+                url = TrackArtwork.getThumbnailUrl(videoId);
+                if (token != null) {
+                    asset = DiscordApi.fetchExternalAsset(token, url);
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "Could not look up the artwork", ex);
             }
 
-            final String result = asset;
+            final String foundUrl = url;
+            final String foundAsset = asset;
             executor.execute(() -> {
                 artworkLookupVideoId = null;
-                if (result != null) {
-                    artworkAssets.put(videoId, result);
-                } else {
+                if (foundUrl != null) {
+                    artworkUrls.put(videoId, foundUrl);
+                }
+                if (foundAsset != null) {
+                    artworkAssets.put(videoId, foundAsset);
+                }
+                if (foundUrl == null || (token != null && foundAsset == null)) {
                     // Shown without an image, instead of looking it up again with every update.
                     failedArtworkVideoId = videoId;
                 }
