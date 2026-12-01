@@ -351,6 +351,42 @@ public class CrossfadeSeekTest {
     }
 
     @Test
+    public void touchTheTimeBarRejectedIsEndedOnceItGoesQuiet() {
+        // A touch just past the end of the track: the time bar rejects it and gets no lift.
+        touchTimeBar();
+        FakeExo shadow = shadow();
+        set("lastTimeBarTouchMs", System.currentTimeMillis() - 500);
+
+        hold(shadow);
+
+        assertFalse("Not left armed, holding off crossfades", (boolean) get("seekAwaitingRelease"));
+        assertEquals("Stays at the playing position", 90_000L, (long) get("seekTargetMs"));
+    }
+
+    @Test
+    public void fingerHeldOnTheTimeBarStaysArmed() {
+        touchTimeBar();
+        FakeExo shadow = shadow();
+        // Moves keep arriving while the finger is down.
+        set("lastTimeBarTouchMs", System.currentTimeMillis() - 100);
+
+        assertTrue(hold(shadow));
+        assertTrue((boolean) get("seekAwaitingRelease"));
+    }
+
+    @Test
+    public void liftedTouchWaitsForItsSeekRatherThanGoingQuiet() {
+        touchTimeBar();
+        FakeExo shadow = shadow();
+        set("seekTouchEnded", true);
+        set("lastTimeBarTouchMs", System.currentTimeMillis() - 450);
+
+        // The release check after the lift decides, so the seek it brings is not missed.
+        assertTrue(hold(shadow));
+        assertTrue((boolean) get("seekAwaitingRelease"));
+    }
+
+    @Test
     public void touchHeldTooLongIsTreatedAsEnded() {
         touchTimeBar();
         FakeExo shadow = shadow();

@@ -1797,6 +1797,19 @@ public class CrossfadePatch {
     private static volatile long seekArmedAtMs = 0;
     private static volatile long seekCommittedAtMs = 0;
     /**
+     * Time of the last event the time bar got, and whether its touch ended. A time bar that
+     * rejects a touch, such as one just past the end of its track, gets no further events for
+     * it, not even the lift, so a shadow armed by that touch would wait for a release that
+     * never comes.
+     */
+    private static volatile long lastTimeBarTouchMs = 0;
+    private static volatile boolean seekTouchEnded = false;
+    /**
+     * A finger on the time bar keeps sending moves. This long without any event, the touch
+     * was rejected or lost.
+     */
+    private static final long SEEK_TOUCH_IDLE_MS = 400;
+    /**
      * The crossfade duration while a seek crossfade runs, 0 for track crossfades.
      */
     private static volatile long seekCrossfadeDurationMs = 0;
@@ -1941,14 +1954,16 @@ public class CrossfadePatch {
         if (!CROSSFADE_ENABLED || timeBar == null || event == null) return;
         try {
             if (!TIME_BAR_CLASS.equals(timeBar.getClass().getName())) return;
+            lastTimeBarTouchMs = System.currentTimeMillis();
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN -> {
                     mainHandler.removeCallbacks(SEEK_RELEASE_CHECK);
-                    if (seekShadowPlayer == null) {
-                        armSeekShadow(lastAtadRef.get(), "time bar touch");
+                    if (seekShadowPlayer == null && armSeekShadow(lastAtadRef.get(), "time bar touch")) {
+                        seekTouchEnded = false;
                     }
                 }
                 case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    seekTouchEnded = true;
                     if (seekShadowPlayer != null && seekAwaitingRelease) {
                         mainHandler.postDelayed(SEEK_RELEASE_CHECK, SEEK_RELEASE_GRACE_MS);
                     }
@@ -1997,8 +2012,12 @@ public class CrossfadePatch {
      */
     private static boolean holdSeekShadow(ExoPlayerAccess shadow) {
         if (seekAwaitingRelease) {
-            if (System.currentTimeMillis() - seekArmedAtMs > SEEK_ARM_MAX_MS) {
+            long now = System.currentTimeMillis();
+            if (now - seekArmedAtMs > SEEK_ARM_MAX_MS) {
                 logDebug(() -> "Seek crossfade: touch held too long, ending it");
+                SEEK_RELEASE_CHECK.run();
+            } else if (!seekTouchEnded && now - lastTimeBarTouchMs > SEEK_TOUCH_IDLE_MS) {
+                logDebug(() -> "Seek crossfade: touch rejected or lost by the time bar, ending it");
                 SEEK_RELEASE_CHECK.run();
             }
             return true;

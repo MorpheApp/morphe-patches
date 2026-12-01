@@ -251,6 +251,8 @@ final class CrossfadeTestEnv {
         set("activeCoordinator", null);
         set("seekShadowPlayer", null);
         set("seekShadowLoading", false);
+        set("lastTimeBarTouchMs", 0L);
+        set("seekTouchEnded", false);
         set("seekAwaitingRelease", false);
         set("seekTargetMs", -1L);
         set("seekTargetReapplied", false);
