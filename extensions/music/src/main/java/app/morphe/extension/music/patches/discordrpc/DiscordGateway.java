@@ -220,8 +220,8 @@ final class DiscordGateway {
 
     private void onDispatch(String type, @Nullable JSONObject data) {
         if ("READY".equals(type) && data != null) {
-            sessionId = data.optString("session_id", null);
-            resumeUrl = data.optString("resume_gateway_url", null);
+            sessionId = optStringOrNull(data, "session_id");
+            resumeUrl = optStringOrNull(data, "resume_gateway_url");
         } else if (!"RESUMED".equals(type)) {
             return;
         }
@@ -277,7 +277,7 @@ final class DiscordGateway {
         heartbeatAcknowledged = true;
         // The first heartbeat is sent at a random point of the first interval, as the gateway asks.
         long firstDelayMs = (long) (intervalMs * ThreadLocalRandom.current().nextDouble());
-        heartbeat = executor.scheduleAtFixedRate(() -> {
+        heartbeat = executor.scheduleWithFixedDelay(() -> {
             if (!heartbeatAcknowledged) {
                 // No answer to the last heartbeat, so the connection is dead.
                 Logger.printDebug(() -> "Discord gateway heartbeat was not acknowledged");
@@ -340,5 +340,14 @@ final class DiscordGateway {
             reconnect.cancel(false);
             reconnect = null;
         }
+    }
+
+    @Nullable
+    private static String optStringOrNull(JSONObject data, String key) {
+        if (data.isNull(key)) {
+            return null;
+        }
+        String value = data.optString(key);
+        return value.isEmpty() ? null : value;
     }
 }
