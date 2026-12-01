@@ -69,6 +69,7 @@ public class CommentsFilter extends Filter {
     private static final String TRANSLATE_BUTTON_ACCESSIBILITY_ID = "id.ui.comments.translate.button";
     private static final String VIDEO_LOCKUP_WITH_ATTACHMENT_PATH = "video_lockup_with_attachment.e";
     private static final String VIDEO_METADATA_CAROUSEL_PATH = "video_metadata_carousel.e";
+    private static final String VIEW_REPLIES_BUTTON_PATH = "view_replies_button_cell.e";
 
     private static final List<String> commentsCarouselFilterStrings =
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
@@ -536,19 +537,19 @@ public class CommentsFilter extends Filter {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
             final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get()
                     && !commentsCarouselFilterStrings.isEmpty();
-            if (!hideTopics && !filterCarousel) {
-                return bytes;
-            }
-
-            // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar
-            // and the carousel are also in the bytes of their element, see FeedVideoCardsPatch.getElementText().
+            // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
+            // the carousel and the replies button are also in the bytes of their element,
+            // see FeedVideoCardsPatch.getElementText().
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             NewElement newElement = null;
             if (hideTopics && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
                 newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
-            } else if (elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
+            } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
                         filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList());
+            } else if (elementText.contains(VIEW_REPLIES_BUTTON_PATH)) {
+                newElement = CommentsElements.setRepliesCollapse(NewElement.parseFrom(bytes),
+                        !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get());
             }
 
             if (newElement != null) {

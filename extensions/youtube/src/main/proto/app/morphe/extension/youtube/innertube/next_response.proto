@@ -220,11 +220,31 @@ message YoutubeModel {
 
 message ViewModel {
     oneof data {
+        ViewRepliesButtonViewModel viewRepliesButtonViewModel = 1708;
         CompactifyVideoActionBarViewModel compactifyVideoActionBarViewModel = 2185;
         QualitySheetHeaderViewModel qualitySheetHeaderViewModel = 449024803;
         QuickQualitySheetContentViewModel quickQualitySheetContentViewModel = 449854123;
         CaptionsSheetContentViewModel captionsSheetContentViewModel = 461956826;
     }
+}
+
+message ViewRepliesButtonViewModel {
+    ViewRepliesButtonState state = 12;
+    string commentId = 14;
+    // Shown instead of the replies and the button when a comment of the replies is tapped.
+    CollapsedReplies collapsedReplies = 15;
+}
+
+message ViewRepliesButtonState {
+    int32 type = 2; // 0 if no replies are shown, 1 if more replies can be shown.
+}
+
+message CollapsedReplies {
+    CollapsedRepliesElement element = 36905;
+}
+
+message CollapsedRepliesElement {
+    NewElement newElement = 1;
 }
 
 message CompactifyVideoActionBarViewModel {
