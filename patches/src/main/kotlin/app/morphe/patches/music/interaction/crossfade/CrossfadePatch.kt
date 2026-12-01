@@ -27,6 +27,8 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.shared.MdxMediaRouteButtonPerformClickFingerprint
+import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -154,8 +156,9 @@ val crossfadePatch = patch(
         )
 
         // Range forms, so the hooks stay encodable however many registers the methods have.
-        // The seek is not held back: the native seek moves the shadow player loaded here.
-        SeekToFingerprint.method.addInstruction(
+        // The seek is not held back: the native seek moves the shadow player loaded here, so the
+        // app updates its own state as usual.
+        MedialibPlayerSeekToFingerprint.method.addInstruction(
             0,
             "invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->onBeforeSeekTo(Ljava/lang/Object;J)V"
         )
@@ -167,7 +170,7 @@ val crossfadePatch = patch(
 
         // Shows the casting disclaimer before the device picker. Returns true, the click is handled.
         // Range form because performClick has enough locals to push p0 past v15.
-        CastButtonClickFingerprint.method.addInstructionsWithLabels(
+        MdxMediaRouteButtonPerformClickFingerprint.method.addInstructionsWithLabels(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z

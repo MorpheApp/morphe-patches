@@ -13,9 +13,11 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
@@ -34,7 +36,6 @@ import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.widget.CheckBox;
 import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
@@ -46,9 +47,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.function.BooleanSupplier;
 
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.patches.sonos.SonosCastPatch;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -56,9 +58,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
-import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Crossfades by keeping the outgoing ExoPlayer alive and loading the next track into a second
@@ -897,7 +897,7 @@ public class CrossfadePatch {
     /**
      * Replaced by unit tests, which have no spoofed streams.
      */
-    private static java.util.function.BooleanSupplier sabrStreamCheck =
+    private static BooleanSupplier sabrStreamCheck =
             () -> !SpoofVideoStreamsPatch.disableSABR();
 
     private static volatile boolean sabrToastShown = false;
@@ -1117,8 +1117,10 @@ public class CrossfadePatch {
         cancelPauseFadeOnMain("loadVideo");
         if (pauseFadeFirstLoad) {
             pauseFadeFirstLoad = false;
-            // Runs after the load, once the player has the track.
-            mainHandler.post(() -> startStartupResumeFade(newAtzqInstance));
+            if (Settings.CROSSFADE_RESUME_FADE.get()) {
+                // Runs after the load, once the player has the track.
+                mainHandler.post(() -> startStartupResumeFade(newAtzqInstance));
+            }
         }
 
         if (descriptor != null) {
@@ -1279,7 +1281,7 @@ public class CrossfadePatch {
         try {
             Context context = Utils.getContext();
             if (context == null) return;
-            android.content.BroadcastReceiver receiver = new android.content.BroadcastReceiver() {
+            BroadcastReceiver receiver = new BroadcastReceiver() {
                 @Override
                 public void onReceive(Context c, Intent intent) {
                     if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) {
@@ -1288,9 +1290,8 @@ public class CrossfadePatch {
                     }
                 }
             };
-            android.content.IntentFilter filter =
-                    new android.content.IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
-            if (Build.VERSION.SDK_INT >= 33) {
+            IntentFilter filter = new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
             } else {
                 context.registerReceiver(receiver, filter);
@@ -1620,26 +1621,16 @@ public class CrossfadePatch {
         if (player == null) return false;
 
         if (player == pauseFadePlayer && pauseFadeRunning && !pauseFadingOut
-                && pauseFadeLevel < PAUSE_FADE_AUDIBLE_LEVEL) {
-            // Paused right as the fade in began. It is still near silent, so the pause goes
-            // through at once and the next resume fades in from zero.
+                && (pauseFadeWaitingForAudio || pauseFadeLevel < PAUSE_FADE_AUDIBLE_LEVEL)) {
+            // Paused before the resumed audio was heard, or right as the fade in began. It is
+            // still near silent, so the pause goes through at once and the next resume fades in
+            // from zero.
             float level = pauseFadeLevel;
             logDebug(() -> "Pause fade: pause at level " + level + ", near silent, pausing at once");
             pauseFadeRunning = false;
             pauseFadeWaitingForAudio = false;
             mainHandler.removeCallbacks(PAUSE_FADE_TICK);
             applyPauseFadeVolume(0.0f);
-            watchSilentPause();
-            return false;
-        }
-
-        if (player == pauseFadePlayer && pauseFadeRunning && pauseFadeWaitingForAudio) {
-            // Paused again before the resumed audio was heard. It is still silent, so the
-            // pause goes through at once and the next resume fades in from zero.
-            pauseFadeRunning = false;
-            pauseFadeWaitingForAudio = false;
-            mainHandler.removeCallbacks(PAUSE_FADE_TICK);
-            pauseFadeLevel = 0.0f;
             watchSilentPause();
             return false;
         }
@@ -1704,10 +1695,16 @@ public class CrossfadePatch {
      */
     private static void onPlayVideoPauseFade(Object atadInstance) {
         if (Looper.myLooper() != Looper.getMainLooper()) return;
-        registerNoisyReceiver();
 
         boolean wasPlaying = pauseFadeTrackPlaying;
         pauseFadeTrackPlaying = true;
+
+        if (!Settings.CROSSFADE_RESUME_FADE.get()) {
+            // Puts the volume back after a faded pause.
+            cancelPauseFade("play");
+            return;
+        }
+        registerNoisyReceiver();
 
         if (pauseFadeRunning && pauseFadeStartupResume) {
             // The startup resume already waits for this track to be heard.
@@ -1722,9 +1719,7 @@ public class CrossfadePatch {
         ExoPlayerAccess player = getPlayingExoPlayer(atadInstance, coordinator);
 
         String skipReason = null;
-        if (!Settings.CROSSFADE_RESUME_FADE.get()) {
-            skipReason = "disabled";
-        } else if (player == null) {
+        if (player == null) {
             skipReason = "no ExoPlayer";
         } else if (crossfadeInProgress) {
             skipReason = "crossfade in progress";
@@ -1840,11 +1835,13 @@ public class CrossfadePatch {
             }
             // A running cast opens its controller, which needs no warning.
             if (isAudioRoutedToCast()) return false;
+            // Sonos Cast shows its speaker sheet first, and its Google Cast entry clicks again.
+            // The disclaimer waits for that click, whichever of the two hooks runs first.
+            if (SonosCastPatch.showsSpeakerSheetOnClick()) return false;
 
             Activity activity = findActivity(castButton.getContext());
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
 
-            // Sonos Cast shows its speaker sheet first, and its Google Cast entry clicks again.
             showCastDisclaimer(activity, castButton, SonosCastPatch.isOpeningCastDialog());
             return true;
         } catch (Exception e) {
@@ -1854,11 +1851,10 @@ public class CrossfadePatch {
     }
 
     /**
+     * Repeats the held-back click, so the device picker the person asked for opens.
+     *
      * @param fromSpeakerSheet If the click came from the Google Cast entry of the Sonos Cast speaker
      *                         sheet. Clicking again the plain way would show that sheet again.
-     */
-    /**
-     * Repeats the held-back click, so the device picker the person asked for opens.
      */
     static void continueToCastDialog(View castButton, boolean fromSpeakerSheet) {
         castDisclaimerBypass = true;
@@ -1874,36 +1870,25 @@ public class CrossfadePatch {
     }
 
     private static void showCastDisclaimer(Activity activity, View castButton, boolean fromSpeakerSheet) {
-        CheckBox doNotShowAgain = new CheckBox(activity);
-        doNotShowAgain.setText(str("morphe_music_crossfade_cast_disclaimer_do_not_show_again"));
-        doNotShowAgain.setTextColor(ThemeUtils.getDialogTextColor());
-        doNotShowAgain.setTextSize(14);
+        // Both buttons continue to the device picker the person asked for.
+        Runnable continueToCastDialog = () ->
+                mainHandler.post(() -> continueToCastDialog(castButton, fromSpeakerSheet));
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 activity,
                 str("morphe_music_crossfade_cast_disclaimer_dialog_title"),
                 str("morphe_music_crossfade_cast_disclaimer_message"),
                 null,
-                str("morphe_music_crossfade_cast_disclaimer_dismiss"),
+                null,
+                continueToCastDialog,
+                null,
+                str("morphe_do_not_show_again"),
                 () -> {
-                    if (doNotShowAgain.isChecked()) {
-                        Settings.CROSSFADE_CAST_DISCLAIMER.save(false);
-                    }
-                    // Continues to the device picker the person asked for.
-                    mainHandler.post(() -> continueToCastDialog(castButton, fromSpeakerSheet));
+                    Settings.CROSSFADE_CAST_DISCLAIMER.save(false);
+                    continueToCastDialog.run();
                 },
-                null,
-                null,
-                null,
-                false
+                true
         );
-
-        // Above the buttons, which are the last child.
-        LinearLayout mainLayout = dialogPair.second;
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = Dim.dp8;
-        mainLayout.addView(doNotShowAgain, Math.max(0, mainLayout.getChildCount() - 1), params);
 
         Utils.showDialog(activity, dialogPair.first, true, null);
     }
@@ -2109,10 +2094,7 @@ public class CrossfadePatch {
      */
     private static void commitSeek(long targetMs, String why) {
         ExoPlayerAccess outgoing = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
-        long from = -1;
-        try {
-            if (outgoing != null) from = outgoing.patch_getCurrentPosition();
-        } catch (Exception ignored) {}
+        long from = outgoing == null ? -1 : outgoing.patch_getCurrentPosition();
 
         boolean smallJump = from >= 0 && Math.abs(targetMs - from) < SEEK_SMALL_JUMP_MS;
         seekCrossfadeDurationMs = smallJump
@@ -2182,10 +2164,13 @@ public class CrossfadePatch {
         if (!CROSSFADE_ENABLED) return;
         try {
             lastAtadRef = new WeakReference<>(atadInstance);
+            // The A-B loop hook of the same method can run after this one. The shadow must go
+            // where the native seek goes.
+            final long targetMs = LoopVideoPatch.clampSeekPosition(positionMs);
             ExoPlayerAccess shadow = seekShadowPlayer;
             if (shadow != null && crossfadeInProgress && shadow == pendingInPlayer) {
                 // The release of an armed touch, or a further seek while the shadow loads.
-                commitSeek(positionMs, "seek");
+                commitSeek(targetMs, "seek");
                 return;
             }
             if (crossfadeInProgress && !canChainSeekCrossfade()) {
@@ -2194,7 +2179,7 @@ public class CrossfadePatch {
                 return;
             }
             if (armSeekShadow(atadInstance, "seek without a touch")) {
-                commitSeek(positionMs, "seek");
+                commitSeek(targetMs, "seek");
             }
         } catch (Exception e) {
             logError(() -> "Seek crossfade: could not start", e);
@@ -2393,7 +2378,7 @@ public class CrossfadePatch {
                         }
                         if (newPlayer == repeatSelfRestartPlayer) {
                             repeatSelfRestartPlayer = null;
-                            seekRepeatToStart(newPlayer, "when ready");
+                            seekRepeatToStart(newPlayer, true);
                         }
                         logDebug(() -> "Pending track READY, promoting to crossfade");
                         onPendingPlayerReady(newPlayer);
@@ -2785,11 +2770,16 @@ public class CrossfadePatch {
      */
     private static final long REPEAT_RESTART_TOLERANCE_MS = 1500;
 
-    private static void seekRepeatToStart(ExoPlayerAccess player, String when) {
+    /**
+     * @param onlyIfPutBack Seeks only if the position is no longer at the start, for the check
+     *                      once the player is ready.
+     */
+    private static void seekRepeatToStart(ExoPlayerAccess player, boolean onlyIfPutBack) {
         try {
             long position = player.patch_getCurrentPosition();
-            if (position <= REPEAT_RESTART_TOLERANCE_MS && !"after reload".equals(when)) return;
-            logDebug(() -> "repeat-single: seeking to the start " + when + " (position " + position + "ms)");
+            if (onlyIfPutBack && position <= REPEAT_RESTART_TOLERANCE_MS) return;
+            logDebug(() -> "repeat-single: seeking to the start " + (onlyIfPutBack ? "when ready" : "after reload")
+                    + " (position " + position + "ms)");
             player.patch_seekTo(0);
         } catch (Exception e) {
             logWarn(() -> "repeat-single: could not seek to the start", e);
@@ -2835,7 +2825,7 @@ public class CrossfadePatch {
             // The cached request can be a resume that starts mid-song, such as the reload at
             // app startup, so repeat-one would loop back to that point instead of the start.
             repeatSelfRestartPlayer = newExo;
-            seekRepeatToStart(newExo, "after reload");
+            seekRepeatToStart(newExo, false);
 
             pollForNewTrackReady(newExo);
             return true;

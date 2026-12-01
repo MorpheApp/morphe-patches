@@ -25,6 +25,9 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
+import app.morphe.patches.music.shared.MdxMediaRouteButtonPerformClickFingerprint
+import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -62,7 +65,7 @@ class CrossfadeApkTest {
             assertReturnEarlyHook(method, "onBeforePauseVideo", "(Ljava/lang/Object;I)Z")
         },
         "cast button shows the disclaimer" to {
-            val method = CastButtonClickFingerprint.method
+            val method = MdxMediaRouteButtonPerformClickFingerprint.method
             assertReturnEarlyHook(method, "onCastButtonClick", "(Landroid/view/View;)Z")
             // performClick has more than 16 registers, so p0 needs the range form.
             assertEquals(Opcode.INVOKE_STATIC_RANGE, method.instructions.first().opcode)
@@ -77,7 +80,7 @@ class CrossfadeApkTest {
             assertReturnEarlyHook(StopVideoFingerprint.method, "onBeforeStopVideo", "(Ljava/lang/Object;I)Z")
         },
         "MedialibPlayer.seekTo starts the seek crossfade" to {
-            val method = SeekToFingerprint.method
+            val method = MedialibPlayerSeekToFingerprint.method
             assertEquals("J", method.parameterTypes.first().toString(), "seekTo takes the position first")
             assertEquals(StopVideoFingerprint.originalClassDef.type, method.definingClass,
                 "seekTo belongs to the medialib player")
@@ -86,7 +89,7 @@ class CrossfadeApkTest {
         },
         "time bar touches arm the shadow" to {
             val method = TimeBarTouchFingerprint.method
-            assertEquals(classDefBy(MUSIC_TIME_BAR_TYPE).superclass, method.definingClass,
+            assertEquals(classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE).superclass, method.definingClass,
                 "The time bar's own touch handler, in its superclass")
             assertFirstCall(method, "onTimeBarTouch")
             assertEquals(Opcode.INVOKE_STATIC_RANGE, method.instructions.first().opcode)

@@ -48,7 +48,7 @@ public final class SonosCastPatch {
      */
     public static boolean onCastButtonClick(View castButton) {
         try {
-            if (!Settings.SONOS_CAST.get() || openingCastDialog) {
+            if (!showsSpeakerSheetOnClick()) {
                 return false;
             }
 
@@ -58,6 +58,13 @@ public final class SonosCastPatch {
             Logger.printException(() -> "onCastButtonClick failure", ex);
             return false;
         }
+    }
+
+    /**
+     * If a Cast button click now shows the speaker sheet instead of the Cast dialog.
+     */
+    public static boolean showsSpeakerSheetOnClick() {
+        return Settings.SONOS_CAST.get() && !openingCastDialog;
     }
 
     /**

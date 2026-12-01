@@ -18,6 +18,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.string
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -86,25 +87,23 @@ internal object ExoPlayerImplFingerprint : Fingerprint(
     strings = listOf("ExoPlayerImpl", "seekTo ignored because an ad is playing")
 )
 
-/**
- * BasePlayer.seekTo(positionMs), in the superclass of ExoPlayerImpl. It seeks within the current
- * item by calling seekTo(mediaItemIndex, positionMs, isRepeatingCurrentItem) on itself.
- */
-internal object PlayerSeekToFingerprint : Fingerprint(
-    definingClass = { ExoPlayerImplFingerprint.originalClassDef.superclass!! },
-    returnType = "V",
-    parameters = listOf("J"),
-    filters = listOf(
-        methodCall(definingClass = "this", parameters = listOf("I", "J", "Z"), returnType = "V")
-    )
-)
-
 internal object LoadVideoFingerprint : Fingerprint(
     classFingerprint = StopVideoFingerprint,
     returnType = "V",
     filters = listOf(
         string("MedialibPlayer.loadVideo(", StringComparisonType.STARTS_WITH)
     )
+)
+
+/**
+ * The touch handler of the player time bar, in its superclass. A touch arms the shadow player
+ * for the seek that usually follows.
+ */
+internal object TimeBarTouchFingerprint : Fingerprint(
+    definingClass = { classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE).superclass!! },
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
 )
 
 /**
@@ -434,6 +433,19 @@ internal object PlayerSetVideoSurfaceFingerprint : Fingerprint(
     parameters = { listOf("Landroid/view/Surface;") }
 )
 
+/**
+ * BasePlayer.seekTo(positionMs), in the superclass of ExoPlayerImpl. It seeks within the current
+ * item by calling seekTo(mediaItemIndex, positionMs, isRepeatingCurrentItem) on itself.
+ */
+internal object PlayerSeekToFingerprint : Fingerprint(
+    definingClass = { ExoPlayerImplFingerprint.originalClassDef.superclass!! },
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf("I", "J", "Z"), returnType = "V")
+    )
+)
+
 internal object ExoPlayerReleaseFingerprint : Fingerprint(
     definingClass = EXO_PLAYER_TYPE,
     returnType = "V",
@@ -569,40 +581,3 @@ private fun ClassDef.isConcrete() =
 internal fun Field.isStatic() = AccessFlags.STATIC.isSet(accessFlags)
 
 // endregion
-
-/**
- * The cast button. Its click opens the device picker, or the controller of a running cast.
- */
-internal object CastButtonClickFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/MdxMediaRouteButton;",
-    name = "performClick",
-    returnType = "Z",
-    parameters = listOf(),
-)
-
-/**
- * MedialibPlayer.seekTo(positionMillis, ...). The seek crossfade loads the shadow player before
- * the native seek, which then moves the shadow, so the app updates its own state as usual.
- */
-internal object SeekToFingerprint : Fingerprint(
-    classFingerprint = StopVideoFingerprint,
-    returnType = "V",
-    parameters = listOf("J", "L"),
-    filters = listOf(
-        string("MedialibPlayer.seekTo(positionMillis=", StringComparisonType.STARTS_WITH)
-    )
-)
-
-internal const val MUSIC_TIME_BAR_TYPE =
-    "Lcom/google/android/apps/youtube/music/watchpage/MusicPlaybackControlsTimeBar;"
-
-/**
- * The touch handler of the player time bar, in its superclass. A touch arms the shadow player
- * for the seek that usually follows.
- */
-internal object TimeBarTouchFingerprint : Fingerprint(
-    definingClass = { classDefBy(MUSIC_TIME_BAR_TYPE).superclass!! },
-    name = "onTouchEvent",
-    returnType = "Z",
-    parameters = listOf("Landroid/view/MotionEvent;"),
-)

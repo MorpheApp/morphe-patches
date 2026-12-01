@@ -54,8 +54,8 @@ public class CrossfadeBehaviorTest {
         // The cached load request can resume mid-song, such as after a cold start.
         exo.position = 28_000;
 
-        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, String.class},
-                exo, "after reload");
+        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, boolean.class},
+                exo, false);
 
         assertEquals(List.of(0L), exo.seeks);
     }
@@ -64,13 +64,13 @@ public class CrossfadeBehaviorTest {
     public void repeatSeeksAgainWhenReadyOnlyIfThePositionWasPutBack() {
         FakeExo exo = new FakeExo();
         exo.position = 300;
-        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, String.class},
-                exo, "when ready");
+        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, boolean.class},
+                exo, true);
         assertTrue("Already at the start", exo.seeks.isEmpty());
 
         exo.position = 28_001;
-        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, String.class},
-                exo, "when ready");
+        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, boolean.class},
+                exo, true);
         assertEquals(List.of(0L), exo.seeks);
     }
 
@@ -302,8 +302,8 @@ public class CrossfadeBehaviorTest {
         };
         exo.position = 28_000;
 
-        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, String.class},
-                exo, "after reload");
+        call("seekRepeatToStart", new Class<?>[]{CrossfadePatch.ExoPlayerAccess.class, boolean.class},
+                exo, false);
     }
 
     // endregion
