@@ -9,6 +9,7 @@ package app.morphe.patches.music.misc.spotify
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -25,7 +26,8 @@ private const val EXTENSION_ACTIVITY =
 val openSpotifyLinksPatch = patch(
     name = "Open Spotify links",
     description = "Opens Spotify song and album links in YouTube Music. " +
-        "The links must be turned on in the \"Open by default\" settings of the app."
+        "The links must be turned on in the \"Open by default\" settings of the app. " +
+        "Root installation is not supported."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -49,66 +51,64 @@ val openSpotifyLinksPatch = patch(
 
                 // Song and album links, such as open.spotify.com/track/<id> or open.spotify.com/intl-fr/album/<id>.
                 // Playlist and artist links stay with Spotify or the browser.
-                appendChild("intent-filter") {
-                    appendChild("action") {
-                        setAttribute("android:name", "android.intent.action.VIEW")
-                    }
-                    appendChild("category") {
-                        setAttribute("android:name", "android.intent.category.DEFAULT")
-                    }
-                    appendChild("category") {
-                        setAttribute("android:name", "android.intent.category.BROWSABLE")
-                    }
-                    appendChild("data") {
-                        setAttribute("android:scheme", "https")
-                    }
-                    appendChild("data") {
-                        setAttribute("android:host", "open.spotify.com")
-                    }
-                    listOf("track", "album").forEach { type ->
-                        appendChild("data") {
-                            setAttribute("android:pathPrefix", "/$type/")
+                addIntentFilter(
+                    "android.intent.action.VIEW",
+                    browsable = true,
+                    listOf("android:scheme" to "https", "android:host" to "open.spotify.com") +
+                        listOf("track", "album").flatMap { type ->
+                            listOf(
+                                "android:pathPrefix" to "/$type/",
+                                "android:pathPattern" to "/intl-.*/$type/.*"
+                            )
                         }
-                        appendChild("data") {
-                            setAttribute("android:pathPattern", "/intl-.*/$type/.*")
-                        }
-                    }
-                }
+                )
 
                 // Short links. They can also lead to a playlist or an artist,
                 // which the extension then hands back to Spotify or the browser.
-                appendChild("intent-filter") {
-                    appendChild("action") {
-                        setAttribute("android:name", "android.intent.action.VIEW")
-                    }
-                    appendChild("category") {
-                        setAttribute("android:name", "android.intent.category.DEFAULT")
-                    }
-                    appendChild("category") {
-                        setAttribute("android:name", "android.intent.category.BROWSABLE")
-                    }
-                    appendChild("data") {
-                        setAttribute("android:scheme", "https")
-                    }
-                    listOf("spotify.link", "spotify.app.link").forEach { host ->
-                        appendChild("data") {
-                            setAttribute("android:host", host)
-                        }
-                    }
-                }
+                addIntentFilter(
+                    "android.intent.action.VIEW",
+                    browsable = true,
+                    listOf(
+                        "android:scheme" to "https",
+                        "android:host" to "spotify.link",
+                        "android:host" to "spotify.app.link"
+                    )
+                )
 
                 // Links shared as text, for apps that open links in their own browser.
-                appendChild("intent-filter") {
-                    appendChild("action") {
-                        setAttribute("android:name", "android.intent.action.SEND")
-                    }
-                    appendChild("category") {
-                        setAttribute("android:name", "android.intent.category.DEFAULT")
-                    }
-                    appendChild("data") {
-                        setAttribute("android:mimeType", "text/plain")
-                    }
-                }
+                addIntentFilter(
+                    "android.intent.action.SEND",
+                    browsable = false,
+                    listOf("android:mimeType" to "text/plain")
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Adds an intent filter with the default category, and a data element for each attribute in [data].
+ */
+private fun XmlElement.addIntentFilter(
+    action: String,
+    browsable: Boolean,
+    data: List<Pair<String, String>>
+) {
+    appendChild("intent-filter") {
+        appendChild("action") {
+            setAttribute("android:name", action)
+        }
+        appendChild("category") {
+            setAttribute("android:name", "android.intent.category.DEFAULT")
+        }
+        if (browsable) {
+            appendChild("category") {
+                setAttribute("android:name", "android.intent.category.BROWSABLE")
+            }
+        }
+        data.forEach { (name, value) ->
+            appendChild("data") {
+                setAttribute(name, value)
             }
         }
     }

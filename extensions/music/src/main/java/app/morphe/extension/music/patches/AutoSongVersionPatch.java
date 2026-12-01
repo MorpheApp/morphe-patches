@@ -16,11 +16,6 @@ import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.VID
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.await;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.capturedQueue;
 import static app.morphe.extension.music.shared.VideoInformation.isVideoId;
-import static app.morphe.extension.music.shared.WebRequests.ALBUMS_FILTER;
-import static app.morphe.extension.music.shared.WebRequests.SONGS_FILTER;
-import static app.morphe.extension.music.shared.WebRequests.collectRenderers;
-import static app.morphe.extension.music.shared.WebRequests.requestWeb;
-import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.musicVideoType;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.normalize;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.notifyQueueChanged;
@@ -29,6 +24,11 @@ import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.run
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.switchInQueue;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.videoAt;
 import static app.morphe.extension.music.patches.album.PlayAlbumSongsPatch.YOUTUBE_MUSIC_ALBUM_PREFIX;
+import static app.morphe.extension.music.shared.WebRequests.ALBUMS_FILTER;
+import static app.morphe.extension.music.shared.WebRequests.SONGS_FILTER;
+import static app.morphe.extension.music.shared.WebRequests.collectRenderers;
+import static app.morphe.extension.music.shared.WebRequests.requestWeb;
+import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
 
 import android.content.SharedPreferences;
 import android.os.SystemClock;

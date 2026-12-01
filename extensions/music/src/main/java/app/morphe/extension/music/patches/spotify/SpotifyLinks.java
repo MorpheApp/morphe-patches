@@ -59,7 +59,7 @@ final class SpotifyLinks {
      */
     private static final Pattern PAGE_DESCRIPTION = Pattern.compile(
             "<meta[^>]+property=\"og:description\"[^>]+content=\"([^\"]*)\"");
-    private static final String DESCRIPTION_SEPARATOR = " · ";
+    private static final String DESCRIPTION_SEPARATOR = " \u00b7 ";
 
     private static final String OEMBED_URL = "https://open.spotify.com/oembed?url=";
     private static final String YOUTUBE_MUSIC_WATCH_URL = "https://music.youtube.com/watch?v=";
@@ -134,6 +134,7 @@ final class SpotifyLinks {
     @Nullable
     private static Matcher followToItem(String link) throws IOException {
         String url = link;
+        // The first pass checks the link itself, each later pass a redirect target.
         for (int redirect = 0; redirect <= MAX_REDIRECTS; redirect++) {
             Matcher matcher = ITEM_LINK.matcher(url);
             if (matcher.find()) return matcher;
@@ -194,14 +195,14 @@ final class SpotifyLinks {
             if (rows.isEmpty()) return null;
             JSONObject topRow = rows.get(0);
 
-            List<JSONObject> endpoints = new ArrayList<>();
+            List<JSONObject> found = new ArrayList<>();
             if (isAlbum) {
-                collectRenderers(topRow, "watchPlaylistEndpoint", endpoints);
-                String playlistId = endpoints.isEmpty() ? "" : endpoints.get(0).optString("playlistId");
+                collectRenderers(topRow, "watchPlaylistEndpoint", found);
+                String playlistId = found.isEmpty() ? "" : found.get(0).optString("playlistId");
                 return playlistId.isEmpty() ? null : YOUTUBE_MUSIC_PLAYLIST_URL + playlistId;
             }
-            collectRenderers(topRow, "playlistItemData", endpoints);
-            String videoId = endpoints.isEmpty() ? "" : endpoints.get(0).optString("videoId");
+            collectRenderers(topRow, "playlistItemData", found);
+            String videoId = found.isEmpty() ? "" : found.get(0).optString("videoId");
             return videoId.isEmpty() ? null : YOUTUBE_MUSIC_WATCH_URL + videoId;
         } catch (Exception ex) {
             Logger.printInfo(() -> "Search failed: " + query, ex);
