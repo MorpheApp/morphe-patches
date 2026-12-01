@@ -8,7 +8,6 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -144,7 +143,7 @@ private fun installPlaylistPageToolbar(menuType: String, items: FieldReference) 
     }
 
     // The toolbar rows run their commands with the account scoped command router.
-    AccountScopedCommandRouterExecuteCommandFingerprint.method.addInstructionsWithLabels(
+    AccountScopedCommandRouterExecuteCommandFingerprint.method.addInstructions(
         0,
         """
             invoke-static/range { p1 .. p1 }, $ACTIONS->onPlaylistPageCommand($MESSAGE)Z

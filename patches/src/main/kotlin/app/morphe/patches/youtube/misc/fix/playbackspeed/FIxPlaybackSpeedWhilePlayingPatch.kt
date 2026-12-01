@@ -10,7 +10,7 @@
 
 package app.morphe.patches.youtube.misc.fix.playbackspeed
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -49,7 +49,7 @@ val fixPlaybackSpeedWhilePlayingPatch = patch{
                 val returnIndex = indexOfFirstInstructionOrThrow(playbackSpeedIndex, Opcode.RETURN_VOID)
                 val insertIndex = playbackSpeedIndex + 1
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { v$playbackSpeedRegister }, $EXTENSION_CLASS->playbackSpeedChanged(F)Z

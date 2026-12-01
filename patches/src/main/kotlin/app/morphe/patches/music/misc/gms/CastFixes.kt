@@ -9,7 +9,6 @@
 package app.morphe.patches.music.misc.gms
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.music.misc.playservice.is_9_30_or_greater
@@ -97,7 +96,7 @@ internal fun skipQueueRestorationWhileCasting() {
             // and does not come back after the cast ends.
             val index = it.instructionMatches.last().index + 1
 
-            addInstructionsWithLabels(
+            addInstructions(
                 index,
                 """
                     invoke-static { }, $EXTENSION_CLASS->skipQueueRestoration()Z

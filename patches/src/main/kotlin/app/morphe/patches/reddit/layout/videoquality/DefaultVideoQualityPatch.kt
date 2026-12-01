@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.videoquality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -102,7 +101,7 @@ val defaultVideoQualityPatch = patch(
                 it.method.apply {
                     val index = it.instructionMatches.last().index + 1
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         """
                             invoke-static { }, $EXTENSION_CLASS->isCacheAwareTrackSelectionEnabled()Z

@@ -9,7 +9,6 @@ package app.morphe.patches.music.interaction.jam
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -501,7 +500,7 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
     // Skip the local visibility checks and limit, but keep the native header code and the
     // registers it reads. The wrapper below sets the mirrored suggestion count and clears
     // an empty header.
-    refresh.addInstructionsWithLabels(
+    refresh.addInstructions(
         abi.visibilityCheck,
         """
           invoke-static {}, $extension->active()Z

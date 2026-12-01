@@ -11,7 +11,7 @@
 package app.morphe.patches.youtube.layout.hide.infocards
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -65,7 +65,7 @@ val hideInfoCardsPatch = patch(
             val invokeInterfaceIndex = it.instructionMatches[2].index
 
             it.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     invokeInterfaceIndex,
                     """
                         invoke-static {}, $EXTENSION_CLASS->hideInfoCardsMethodCall()Z

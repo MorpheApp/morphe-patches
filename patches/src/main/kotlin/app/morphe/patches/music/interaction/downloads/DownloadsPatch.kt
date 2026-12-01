@@ -11,7 +11,6 @@
 package app.morphe.patches.music.interaction.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -130,7 +129,7 @@ val downloadsPatch = patch(
         ResolveCommandFingerprint.method.apply {
             val commandType = parameterTypes.first().toString()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->replaceDownloadCommand(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)[B
@@ -204,7 +203,7 @@ val downloadsPatch = patch(
             val responseType = it.instructionMatches.first().instruction.getReference<TypeReference>()!!.type
             val commandField = it.instructionMatches[2].fieldReference
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     move-object/from16 v0, p0
@@ -287,7 +286,7 @@ val downloadsPatch = patch(
             match.method.apply {
                 val offlineStateType = parameterTypes[2].toString()
 
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B

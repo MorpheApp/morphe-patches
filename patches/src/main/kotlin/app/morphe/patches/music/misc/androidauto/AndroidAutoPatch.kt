@@ -9,8 +9,6 @@ package app.morphe.patches.music.misc.androidauto
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -119,7 +117,7 @@ val androidAutoPatch = patch(
         if (is_9_41_or_greater) {
             // A missing MediaStore ID produces an invalid album art URI that stops Downloads from loading.
             // Return null so YTM uses its default artwork.
-            DeviceFileArtworkUriFingerprint.method.addInstructionsWithLabels(
+            DeviceFileArtworkUriFingerprint.method.addInstructions(
                 0,
                 """
                     if-nez p0, :resume
@@ -624,7 +622,7 @@ private fun patchBrowseRequests() {
     val handler = BrowseRequestHandlerFingerprint.method
     patchPendingRootFetch(handler)
     // When the patch handles a page request, skip YTM's handler to avoid returning two results.
-    handler.addInstructionsWithLabels(
+    handler.addInstructions(
         0,
         """
             invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->handleBrowseRequest($BROWSE_REQUEST)Z
@@ -663,7 +661,7 @@ private fun patchPendingRootFetch(handler: MutableMethod) {
     val (containsKey, moveResult, cacheBranch) = BrowseRequestHandlerFingerprint.instructionMatches
     val (map, client) = containsKey.instruction.registersUsed
     val result = moveResult.getInstruction<OneRegisterInstruction>().registerA
-    handler.addInstructionsWithLabels(cacheBranch.index, """
+    handler.addInstructions(cacheBranch.index, """
         if-gez v$result, :resume
         return-void
         :resume
@@ -717,7 +715,7 @@ private fun addBrowseRequestInterface() {
  */
 private fun skipCustomMediaIdDecoding(requestedMediaIdField: FieldReference) {
     val decodedMediaIdMethod = decodedMediaIdFingerprint(requestedMediaIdField.definingClass).method
-    decodedMediaIdMethod.addInstructionsWithLabels(
+    decodedMediaIdMethod.addInstructions(
         0,
         """
             iget-object v0, p0, $requestedMediaIdField
@@ -864,7 +862,7 @@ private fun hookBrowseResults(deliverItemsMethod: MutableMethod) {
 
     val loadHomeMethod = "$EXTENSION_CLASS->loadHome(" +
         BROWSE_REQUEST + "Ljava/util/List;)Z"
-    deliverItemsMethod.addInstructionsWithLabels(
+    deliverItemsMethod.addInstructions(
         0,
         """
             invoke-static/range { p0 .. p1 }, $handleBrowseResultMethod

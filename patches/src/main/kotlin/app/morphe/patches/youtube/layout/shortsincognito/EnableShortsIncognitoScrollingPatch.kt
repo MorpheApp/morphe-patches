@@ -7,7 +7,7 @@
 
 package app.morphe.patches.youtube.layout.shortsincognito
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -48,7 +48,7 @@ val enableShortsIncognitoScrollingPatch = patch(
 
         // A soft refresh can replace the next Short while it is already shown.
         ReelSoftRefreshFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->disableSoftRefresh()Z

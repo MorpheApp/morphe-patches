@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.post
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -130,7 +129,7 @@ private fun flipPostActionBar() {
             // From the last change to the first, so the indexes stay valid.
 
             // Show the vote buttons in the comment row, before the comment button.
-            addInstructionsWithLabels(
+            addInstructions(
                 commentIndex,
                 """
                     invoke-static {}, $EXTENSION_FLIP_ACTION_BAR_CLASS->moveVoteButtons()Z
@@ -170,7 +169,7 @@ private fun flipPostActionBar() {
             changeArrangement(buttonsRowIndex, "getButtonsRowArrangement")
 
             // Don't show the vote buttons before the buttons row.
-            addInstructionsWithLabels(
+            addInstructions(
                 voteIndex,
                 """
                     invoke-static {}, $EXTENSION_FLIP_ACTION_BAR_CLASS->moveVoteButtons()Z

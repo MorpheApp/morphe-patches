@@ -7,7 +7,7 @@
 
 package app.morphe.patches.youtube.misc.privacy.ghostplay
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.p0Register
@@ -71,7 +71,7 @@ private fun MutableMethod.addStatsGuard(videoIdField: FieldReference? = null) {
     // v0 is free at the start of the method, as long as it is not a parameter.
     require(p0Register > 0) { "No free register in $this" }
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         if (videoIdField == null) {
             "const/4 v0, 0x0"
@@ -220,7 +220,7 @@ val ghostPlayPatch = patch(
             // v0 is free at the start of the method, as long as it is not a parameter.
             require(p0Register > 0) { "No free register in $this" }
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->onResolveLink(Landroid/app/Activity;)Z
@@ -236,7 +236,7 @@ val ghostPlayPatch = patch(
         UrlActivityStartActivityFingerprint.method.apply {
             require(p0Register > 0) { "No free register in $this" }
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->shouldBlockStart(Landroid/app/Activity;)Z

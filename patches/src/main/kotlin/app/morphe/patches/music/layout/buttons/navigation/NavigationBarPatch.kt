@@ -13,7 +13,6 @@ package app.morphe.patches.music.layout.buttons.navigation
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -392,7 +391,7 @@ val navigationBarPatch = patch(
                 val optionalField = it.instructionMatches.last().fieldReference
                 val insertIndex = targetIndex + 1
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         iget-object t0, p0, $optionalField

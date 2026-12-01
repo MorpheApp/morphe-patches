@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.trending
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -80,7 +79,7 @@ val hideTrendingShelvesPatch = patch(
 
         // region patch for hide trending header.
 
-        SearchSectionHeaderFingerprint.method.addInstructionsWithLabels(
+        SearchSectionHeaderFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$targetMethod($targetParam)Z
@@ -97,7 +96,7 @@ val hideTrendingShelvesPatch = patch(
         // region patch for hide trending contents.
 
         fun MutableMethod.applyHideTrending() {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->hideTrendingShelf()Z
@@ -117,7 +116,7 @@ val hideTrendingShelvesPatch = patch(
             TrendingItemFingerprint.matchAll().forEach { it.method.applyHideTrending() }
         }
 
-        TypeaheadSuggestionItemFingerprint.method.addInstructionsWithLabels(
+        TypeaheadSuggestionItemFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->hideTrendingCommunitiesShelf()Z

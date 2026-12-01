@@ -10,7 +10,7 @@
 
 package app.morphe.patches.youtube.interaction.seekbar
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -62,7 +62,7 @@ val enableTapToSeekPatch = patch(
                 val oMethod = tapToSeekMethods[0]
                 val nMethod = tapToSeekMethods[1]
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { }, $EXTENSION_CLASS->tapToSeekEnabled()Z
@@ -87,7 +87,7 @@ val enableTapToSeekPatch = patch(
             val isScrubbingMethod = it.instructionMatches.first().methodReference
             val completeScrubMethod = it.instructionMatches[3].methodReference
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p0, p1 }, $EXTENSION_CLASS->shouldCompleteScrub(Landroid/view/View;Landroid/view/MotionEvent;)Z

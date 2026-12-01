@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.layout.player.fullscreen
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -100,7 +99,7 @@ val disableFullscreenGesturesPatch = patch(
             }
         }
 
-        VideoZoomScaleBeginFingerprint.method.addInstructionsWithLabels(
+        VideoZoomScaleBeginFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p1 }, $DISABLE_FULLSCREEN_GESTURES_CLASS->disableZoomGestureBegin(Landroid/view/ScaleGestureDetector;)Z

@@ -8,7 +8,7 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -304,7 +304,7 @@ internal fun installNativeQueueEngine(
     }
 
     // Index 0 of the cloned method: no local register is written yet, so v0 is free.
-    receiveMethod.addInstructionsWithLabels(
+    receiveMethod.addInstructions(
         0,
         """
             invoke-virtual/range {p0 .. p1}, $wrapperType->patch_ignorePlaylistResponse($responseType)Z
@@ -333,7 +333,7 @@ internal fun installNativeQueueEngine(
     ).toMutable()
     mutableClassDefBy(wrapperType).fields.add(savedAutoplay)
 
-    autoplay.method.addInstructionsWithLabels(
+    autoplay.method.addInstructions(
         0,
         """
             iput-object p1, p0, $savedAutoplay
@@ -460,7 +460,7 @@ internal fun installNativeQueueEngine(
 
     nativeQueueWrapperDisposeFingerprint(
         nativeNavigator, queueDispose.name
-    ).method.addInstructionsWithLabels(
+    ).method.addInstructions(
         0,
         """
             const/4 t0, 0x0
@@ -487,7 +487,7 @@ internal fun installNativeQueueEngine(
     )
 
     val loadParameters = localLoad.originalMethod.parameterTypes.joinToString("")
-    localLoad.method.addInstructionsWithLabels(
+    localLoad.method.addInstructions(
         0,
         """
             iget-boolean t0, p0, $localItemsFlag

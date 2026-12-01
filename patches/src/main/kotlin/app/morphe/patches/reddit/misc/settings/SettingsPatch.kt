@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.listDecodableFiles
@@ -209,7 +208,7 @@ val settingsPatch = patch(
             StartUrlActivityFingerprint.let {
                 val index = it.instructionMatches.last().index
                 it.method.apply {
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         """
                             invoke-static { p1, p2 }, $EXTENSION_CLASS->openMorpheSettings(Landroid/app/Activity;Landroid/net/Uri;)Z
@@ -265,7 +264,7 @@ val settingsPatch = patch(
             val getActivityMethod = FragmentRequireActivityFingerprint.method
             val startActivityMethod = FragmentStartActivityForResultFingerprint.method
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->isAcknowledgment(Ljava/lang/Enum;)Z
@@ -292,7 +291,7 @@ val settingsPatch = patch(
             it.method.apply {
                 val insertIndex = it.instructionMatches.first().index
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex + 1,
                     """
                         invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->hook(Landroid/app/Activity;)Z
@@ -380,7 +379,7 @@ private fun addComposeSettingRow() {
             implementSettingIconComposable()
 
             // The class is shared by several rows. Only change the Morphe row.
-            addInstructionsWithLabels(
+            addInstructions(
                 callIndex,
                 """
                     invoke-virtual/range { p0 .. p0 }, $definingClass->patch_getKey()Ljava/lang/String;
@@ -432,7 +431,7 @@ private fun MutableMethod.overrideForMorpheRow(
         throw PatchException("No free register in $this")
     }
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             iget-object v0, p0, $keyField

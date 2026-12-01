@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.sidepanel
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -53,7 +53,7 @@ val postSidePanelPatch = patch(
                 """
             )
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->usePanel(Ljava/lang/Object;)Z
@@ -87,7 +87,7 @@ val postSidePanelPatch = patch(
         // The card transition expands the post to full screen, so open the panel without it.
         val pushScreen = OpenPostFingerprint.instructionMatches.last().methodReference
 
-        OpenPostWithTransitionFingerprint.method.addInstructionsWithLabels(
+        OpenPostWithTransitionFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->usePanel(Ljava/lang/Object;)Z

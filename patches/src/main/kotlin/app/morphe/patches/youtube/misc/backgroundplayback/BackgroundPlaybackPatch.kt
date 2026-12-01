@@ -13,7 +13,6 @@ package app.morphe.patches.youtube.misc.backgroundplayback
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -86,7 +85,7 @@ val backgroundPlaybackPatch = patch(
         fun MutableMethod.addIsPatchEnabledHook() {
             val returnInstruction = if (returnType == "Z") "return v0" else "return-void"
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->isPatchEnabled()Z

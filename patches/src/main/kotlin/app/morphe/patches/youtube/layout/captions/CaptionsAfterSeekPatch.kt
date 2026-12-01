@@ -8,7 +8,6 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -63,7 +62,7 @@ internal val captionsAfterSeekPatch = patch(
                 val flagResultIndex = it.instructionMatches.last().index
                 val flagRegister = getInstruction<OneRegisterInstruction>(flagResultIndex).registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     flagResultIndex + 1,
                     """
                         if-nez v$flagRegister, :enabled

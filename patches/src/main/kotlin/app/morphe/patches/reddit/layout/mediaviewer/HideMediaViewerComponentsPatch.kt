@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.mediaviewer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -85,7 +84,7 @@ val hideMediaViewerComponentsPatch = patch(
                         skipIndex,
                         "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->skipStatusBarPadding(Z)Z"
                     )
-                    addInstructionsWithLabels(
+                    addInstructions(
                         skipIndex + 1,
                         """
                             move-result v$register
@@ -129,7 +128,7 @@ val hideMediaViewerComponentsPatch = patch(
             CreateFullBleedChromeStateFingerprint.method.apply {
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                     val stateRegister = getInstruction<OneRegisterInstruction>(index).registerA
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         """
                             invoke-static { }, $EXTENSION_CLASS->hideOverlay()Z

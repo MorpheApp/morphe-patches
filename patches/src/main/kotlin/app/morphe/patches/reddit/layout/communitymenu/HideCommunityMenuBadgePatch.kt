@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.communitymenu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -32,7 +32,7 @@ val hideCommunityMenuBadgePatch = patch(
             it.method.apply {
                 val insertIndex = it.instructionMatches[0].index
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { }, $EXTENSION_CLASS->hideCommunityMenuBadge()Z

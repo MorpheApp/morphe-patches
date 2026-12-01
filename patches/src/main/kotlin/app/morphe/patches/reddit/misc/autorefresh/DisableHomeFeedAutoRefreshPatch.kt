@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.misc.autorefresh
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -36,7 +36,7 @@ val disableHomeFeedAutoRefreshPatch = patch(
                 // The new-instance overwrites its register, so it is free before it.
                 val freeRegister = newEvent.getInstruction<OneRegisterInstruction>().registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     newEvent.index,
                     """
                         invoke-static { }, $EXTENSION_CLASS->skipAutoRefresh()Z

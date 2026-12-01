@@ -7,7 +7,7 @@
 
 package app.morphe.patches.youtube.shared
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -182,7 +182,7 @@ fun hookVideoIntent(
     }
 
     if (detectShorts) {
-        shortsPlaybackIntentMethod.get()!!.addInstructionsWithLabels(
+        shortsPlaybackIntentMethod.get()!!.addInstructions(
             0,
             patchLogic(
                 "p1",

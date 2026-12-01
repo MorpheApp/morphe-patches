@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.sidebar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -98,7 +97,7 @@ val settingsInSidebarPatch = patch(
                 val itemRegister = getInstruction(checkCastIndex).registersUsed[0]
                 val insertIndex = checkCastIndex + 1
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static/range { v$itemRegister .. v$itemRegister }, $EXTENSION_CLASS->isSettingsRow(Ljava/lang/Object;)Z

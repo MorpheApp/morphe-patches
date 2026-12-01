@@ -7,7 +7,7 @@
 
 package app.morphe.patches.youtube.misc.fix.mediasession
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -99,7 +99,7 @@ internal val fixMediaSessionStopPatch = patch {
                 "setBackgroundPlaybackStoppingPlayer"
             )
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->isBackgroundPlaybackStopAllowed()Z
@@ -127,7 +127,7 @@ internal val fixMediaSessionStopPatch = patch {
             "setMediaSessionStoppingPlayer"
         )
 
-        MediaSessionStopFingerprint.method.addInstructionsWithLabels(
+        MediaSessionStopFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->isMediaSessionStopAllowed(Z)Z

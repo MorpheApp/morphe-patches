@@ -17,7 +17,6 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
@@ -542,7 +541,7 @@ internal fun sharedLithoFilterPatch(
                                 it.instructionMatches[4].index
                             ).registerD
 
-                            addInstructionsWithLabels(
+                            addInstructions(
                                 bindAgainIndex + 1,
                                 """
                                     if-nez v$bindAgainRegister, :bound_again
@@ -579,7 +578,7 @@ internal fun sharedLithoFilterPatch(
             StickyHeaderRestoreItemFingerprint.let {
                 val alphaField = it.instructionMatches[1].fieldReference
 
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     0,
                     """
                         iget v0, p0, $alphaField
@@ -618,7 +617,7 @@ internal fun sharedLithoFilterPatch(
                     val stickyHeadersRegister = container.registerB
                     val positionRegister = viewTypeCall.registerD
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         viewTypeIndex,
                         """
                             iget-object t0, v$stickyHeadersRegister, $headerListField

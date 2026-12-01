@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.video.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
@@ -203,7 +202,7 @@ val rememberVideoQualityPatch = patch {
                     val settingField = match.instructionMatches.last().fieldReference
                     val insertIndex = resolutionMatch.index + 1
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         insertIndex,
                         """
                             iget-object t0, v$qualityEventRegister, $settingField
@@ -219,7 +218,7 @@ val rememberVideoQualityPatch = patch {
             }
 
             VideoQualitySettingFingerprint.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->useAdvancedVideoQualitySetting()Z
@@ -334,7 +333,7 @@ val rememberVideoQualityPatch = patch {
                 val lastSelectedRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
                 val insertIndex = moveResultIndex + 1
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->getLastSelectedVideoQuality(Ljava/lang/String;)I
@@ -378,7 +377,7 @@ val rememberVideoQualityPatch = patch {
             // The first registers are free at the start of the method. The copy of the constraint made for
             // a fixed quality has a range of that quality with no formats, so it gets the original range
             // with the lower quality, and the last field the copy does not keep.
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     move-object/from16 v0, p0
@@ -684,7 +683,7 @@ val rememberVideoQualityPatch = patch {
                 val stopRequestsMethod = stopRequestsMatch.getMethodCalled()
                 val bufferManagerField = it.instructionMatches[1].getFieldAccessed()
 
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     0,
                     """
                         sget-object v0, $videoTrackTypeField

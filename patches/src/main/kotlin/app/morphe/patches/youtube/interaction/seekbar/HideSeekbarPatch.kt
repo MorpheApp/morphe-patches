@@ -10,7 +10,7 @@
 
 package app.morphe.patches.youtube.interaction.seekbar
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
@@ -54,7 +54,7 @@ val hideSeekbarPatch = patch(
             }
         }
 
-        SeekbarOnDrawFingerprint.method.addInstructionsWithLabels(
+        SeekbarOnDrawFingerprint.method.addInstructions(
             0,
             """
                 const/4 v0, 0x0

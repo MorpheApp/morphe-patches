@@ -9,7 +9,6 @@ package app.morphe.patches.music.layout.miniplayer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -129,7 +128,7 @@ val enableSwipeToDismissMiniplayerPatch = patch(
         )
 
         WatchWhileLayoutRequestPlayerStateFingerprint.let {
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->ignorePlayerStateRequest(${WATCH_WHILE_LAYOUT_INTERFACE}Ljava/lang/Enum;)Z
@@ -202,7 +201,7 @@ val enableSwipeToDismissMiniplayerPatch = patch(
                 PlayerPageBehaviorInterceptTouchEventFingerprint,
                 PlayerPageBehaviorTouchEventFingerprint
             ).forEach {
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->enableSwipeToDismissMiniplayer()Z
@@ -216,7 +215,7 @@ val enableSwipeToDismissMiniplayerPatch = patch(
                 )
             }
         } else {
-            PlayerPageBehaviorFingerprint.method.addInstructionsWithLabels(
+            PlayerPageBehaviorFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->enableSwipeToDismissMiniplayer()Z

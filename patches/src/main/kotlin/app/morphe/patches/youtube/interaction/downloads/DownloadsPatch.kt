@@ -14,7 +14,6 @@
 package app.morphe.patches.youtube.interaction.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -168,7 +167,7 @@ val downloadsPatch = patch(
         setExtensionIsPatchIncluded(EXTENSION_SHORTS_DOWNLOAD_BUTTON)
         setExtensionIsPatchIncluded(EXTENSION_EXPORT_DOWNLOAD_BUTTON)
 
-        YouTubeOfflineVideoEndpointFingerprint.method.addInstructionsWithLabels(
+        YouTubeOfflineVideoEndpointFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->inAppDownloadButtonOnClick(Ljava/lang/String;)Z
@@ -181,7 +180,7 @@ val downloadsPatch = patch(
         )
 
         // Open the external downloader with the playlist link, instead of saving the playlist.
-        YouTubeOfflinePlaylistEndpointFingerprint.method.addInstructionsWithLabels(
+        YouTubeOfflinePlaylistEndpointFingerprint.method.addInstructions(
             0,
             """
                 # The parameter registers can be higher than 15.
@@ -205,7 +204,7 @@ val downloadsPatch = patch(
         ResolveCommandFingerprint.method.apply {
             val commandType = parameterTypes.first().toString()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     # The parameter register can be higher than 15.
@@ -231,7 +230,7 @@ val downloadsPatch = patch(
         SaveOfflineVideoCallFingerprint.instructionMatches.first().getMethodCalled().apply {
             val offlineabilityType = parameterTypes[1].toString()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     # The parameter register can be higher than 15.
@@ -257,7 +256,7 @@ val downloadsPatch = patch(
             val responseType = it.instructionMatches.first().instruction.getReference<TypeReference>()!!.type
             val commandField = it.instructionMatches[2].fieldReference
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     # The parameter registers can be higher than 15.
@@ -356,7 +355,7 @@ val downloadsPatch = patch(
             match.method.apply {
                 val offlineStateType = parameterTypes[2].toString()
 
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static/range { p4 .. p4 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B

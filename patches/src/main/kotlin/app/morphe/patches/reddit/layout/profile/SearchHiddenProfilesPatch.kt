@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.profile
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -45,7 +45,7 @@ val searchHiddenProfilesPatch = patch(
                 val openSearchMatch = it.instructionMatches.last()
                 val openSearchIndex = openSearchMatch.index
 
-                addInstructionsWithLabels(
+                addInstructions(
                     openSearchIndex,
                     """
                         move-object/from16 t0, p0

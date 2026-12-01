@@ -11,7 +11,6 @@
 package app.morphe.patches.youtube.layout.hide.rollingnumber
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -55,7 +54,7 @@ val disableRollingNumberAnimationPatch = patch(
                 // ensure RYD patch adds its changes after the control flow label.
                 addInstructions(blockEndIndex, "nop")
 
-                addInstructionsWithLabels(
+                addInstructions(
                     blockStartIndex,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableRollingNumberAnimations()Z

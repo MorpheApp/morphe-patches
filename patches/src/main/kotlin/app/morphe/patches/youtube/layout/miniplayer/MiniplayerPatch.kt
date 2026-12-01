@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.layout.miniplayer
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
@@ -205,7 +204,7 @@ val miniplayerPatch = patch(
             fingerprint.method.apply {
                 val index = fingerprint.instructionMatches[matchIndex].index + 1
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index,
                     """
                         invoke-static {}, $EXTENSION_CLASS->disableResumingStartupMiniPlayer()Z
@@ -441,7 +440,7 @@ val miniplayerPatch = patch(
             it.method.apply {
                 val index = it.instructionMatches.last().index
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->getHorizontalDrag()Z
@@ -536,7 +535,7 @@ val miniplayerPatch = patch(
             }
         }
 
-        MiniplayerHorizontalDragAnimationEndFingerprint.method.addInstructionsWithLabels(
+        MiniplayerHorizontalDragAnimationEndFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z

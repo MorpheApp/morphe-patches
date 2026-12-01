@@ -11,7 +11,6 @@
 package app.morphe.patches.youtube.layout.formfactor
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.registersUsed
@@ -113,7 +112,7 @@ val changeFormFactorPatch = patch(
                 val listRegister = instruction.registersUsed[0]
                 val listIndexRegister = instruction.registersUsed[1]
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index,
                     """
                         invoke-static { v$listRegister, v$listIndexRegister }, $EXTENSION_CLASS->checkItemSectionRenderer(Ljava/util/List;I)Z

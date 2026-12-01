@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.repostdownload
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -133,7 +132,7 @@ private fun hookActionBar() {
 
     // Parameters: action, icon, appearance, modifier, ..., composer, flags.
     ActionBarButtonFingerprint.method.apply {
-        addInstructionsWithLabels(
+        addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->isDownloadAction(Ljava/lang/Object;)Z

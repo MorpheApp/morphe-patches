@@ -8,7 +8,7 @@
 package app.morphe.patches.reddit.misc.sharecontent
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.registersUsed
@@ -50,7 +50,7 @@ val sharePostContentPatch = patch(
                 val intentRegister = registers[if (is_2026_44_0_or_greater) 2 else 1]
                 val afterLaunch = it.method.getInstruction(launch.index + 1)
 
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     launch.index,
                     """
                         invoke-static { v$contextRegister, v$intentRegister }, $EXTENSION_CLASS->onShare(Landroid/content/Context;Landroid/content/Intent;)Z

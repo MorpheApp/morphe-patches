@@ -10,8 +10,7 @@
 
 package app.morphe.patches.youtube.layout.hide.signintotvpopup
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -46,7 +45,7 @@ val disableSignInToTVPopupPatch = patch(
                 val className = definingClass
                 val dismissMethodName = SignInToTVPopupDismissFingerprint.method.name
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableSignInToTVPopup()Z
@@ -60,7 +59,7 @@ val disableSignInToTVPopupPatch = patch(
             }
         }
 
-        HandoffPromoCommandResolverFingerprint.method.addInstructionsWithLabels(
+        HandoffPromoCommandResolverFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->disableConnectYourDevicesPopup()Z

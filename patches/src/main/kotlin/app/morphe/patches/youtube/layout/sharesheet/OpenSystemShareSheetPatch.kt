@@ -8,7 +8,7 @@
 package app.morphe.patches.youtube.layout.sharesheet
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
@@ -81,7 +81,7 @@ internal fun openSystemShareSheetPatch(
         }
 
         fun MutableMethod.openSystemShareSheet(index: Int, endpointRegister: Int) {
-            addInstructionsWithLabels(
+            addInstructions(
                 index,
                 """
                     invoke-interface/range { v$endpointRegister .. v$endpointRegister }, Lcom/google/protobuf/MessageLite;->toByteArray()[B

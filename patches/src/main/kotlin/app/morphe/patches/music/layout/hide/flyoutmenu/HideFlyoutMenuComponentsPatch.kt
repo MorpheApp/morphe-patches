@@ -8,7 +8,7 @@
 package app.morphe.patches.music.layout.hide.flyoutmenu
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -103,7 +103,7 @@ val hideFlyoutMenuComponentsPatch = patch(
                 val index = it.instructionMatches[1].index
                 val register = it.instructionMatches[1].getInstruction<TwoRegisterInstruction>().registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index,
                     """
                         iget-object v$register, p0, $menuItemRendererField

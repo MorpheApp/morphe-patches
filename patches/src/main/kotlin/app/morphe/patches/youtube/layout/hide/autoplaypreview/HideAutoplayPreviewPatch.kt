@@ -1,6 +1,6 @@
 package app.morphe.patches.youtube.layout.hide.autoplaypreview
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -57,7 +57,7 @@ val hideAutoplayPreviewPatch = patch(
                 }
             }
 
-            addInstructionsWithLabels(
+            addInstructions(
                 constIndex,
                 """
                     invoke-static {}, $EXTENSION_CLASS->hideAutoplayPreview()Z

@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.layout.sponsorblock
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -474,7 +473,7 @@ val sponsorBlockPatch = patch(
                     field.type == commandType
                 }
 
-                addInstructionsWithLabels(
+                addInstructions(
                     moveResultIndex + 1,
                     """
                         invoke-static { v$markerListRegister }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->showChapterTitleAsButton(Ljava/lang/Object;)Z

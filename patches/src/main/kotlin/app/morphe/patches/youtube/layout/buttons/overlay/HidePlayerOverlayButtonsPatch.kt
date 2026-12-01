@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.layout.buttons.overlay
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -222,7 +221,7 @@ val hidePlayerOverlayButtonsPatch = patch(
                 val insertIndex = castIndex + 1
                 val insertRegister = getInstruction<OneRegisterInstruction>(castIndex).registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { v$insertRegister }, $EXTENSION_CLASS->hideFullscreenButton(Landroid/widget/ImageView;)Landroid/widget/ImageView;
@@ -273,7 +272,7 @@ val hidePlayerOverlayButtonsPatch = patch(
                         parameterTypes.first() == "Landroid/view/ViewStub;"
             } + 1
 
-            addInstructionsWithLabels(
+            addInstructions(
                 constIndex,
                 """
                     invoke-static {}, $EXTENSION_CLASS->hideAutoplayButton()Z

@@ -13,7 +13,6 @@ package app.morphe.patches.youtube.misc.playercontrols
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.methodCall
@@ -454,7 +453,7 @@ val legacyPlayerControlsPatch = patch(
                         getInstruction<OneRegisterInstruction>(gradientViewIndex).registerA
 
                     // This field is Nullable, and if null, the bottom gradient is not set.
-                    addInstructionsWithLabels(
+                    addInstructions(
                         gradientFieldIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->useNullBottomGradient()Z

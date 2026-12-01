@@ -7,7 +7,7 @@
 
 package app.morphe.patches.music.interaction.sonos
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.interaction.audioducking.AudioFocusChangeFingerprint
@@ -59,7 +59,7 @@ val sonosCastPatch = patch(
         }
 
         // Show the speaker sheet instead of the Cast dialog.
-        MdxMediaRouteButtonPerformClickFingerprint.method.addInstructionsWithLabels(
+        MdxMediaRouteButtonPerformClickFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
@@ -95,7 +95,7 @@ val sonosCastPatch = patch(
         }
 
         // Keep playing on the speaker when another app plays on the phone.
-        AudioFocusChangeFingerprint.method.addInstructionsWithLabels(
+        AudioFocusChangeFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->deferAudioFocusChange(Landroid/media/AudioManager${'$'}OnAudioFocusChangeListener;I)Z

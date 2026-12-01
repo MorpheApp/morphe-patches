@@ -8,7 +8,7 @@
 package app.morphe.patches.reddit.layout.answers
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -49,7 +49,7 @@ val hideAnswersPreviewPatch = patch(
 }
 
 private fun MutableMethod.returnEarlyIf(condition: String) {
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             $condition

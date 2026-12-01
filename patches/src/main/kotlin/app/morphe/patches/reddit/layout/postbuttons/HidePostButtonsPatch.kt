@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.postbuttons
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -120,7 +119,7 @@ val hidePostButtonsPatch = patch(
  * [condition] returns true.
  */
 private fun MutableMethod.returnEarlyIf(condition: String) {
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             $condition

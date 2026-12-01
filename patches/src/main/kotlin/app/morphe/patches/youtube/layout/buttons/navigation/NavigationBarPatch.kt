@@ -14,7 +14,6 @@ package app.morphe.patches.youtube.layout.buttons.navigation
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -531,7 +530,7 @@ val navigationBarPatch = patch(
                 val index = instructionMatches.last().index
                 val listRegister = getInstruction<FiveRegisterInstruction>(index).registerC
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->isTranslucentNavigationBarBackgroundForced()Z
@@ -700,7 +699,7 @@ val navigationBarPatch = patch(
             }
 
             if (is_21_23_or_greater) {
-                AutoHideNavigationBarOnDismissMiniplayerFingerprint.method.addInstructionsWithLabels(
+                AutoHideNavigationBarOnDismissMiniplayerFingerprint.method.addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
@@ -839,7 +838,7 @@ val navigationBarPatch = patch(
         PivotBarRendererFingerprint.method.apply {
             val pivotBarItemType = parameterTypes.first().toString()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     # The parameter register can be higher than 15.
@@ -1258,7 +1257,7 @@ val navigationBarPatch = patch(
                 val protoListIndex = it.instructionMatches.first().index
                 val protoListRegister = getInstruction<FiveRegisterInstruction>(protoListIndex).registerC
 
-                addInstructionsWithLabels(
+                addInstructions(
                     protoListIndex,
                     """
                         invoke-interface { v$protoListRegister }, ${immutableMethodRef.get()}
@@ -1338,7 +1337,7 @@ val navigationBarPatch = patch(
 
                     val pivotBarItemOptionalType = PivotBarRendererFingerprint.method.returnType
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         insertIndex,
                         """
                             # Add the Subscriptions button, if the server removed it.

@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.modern
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -49,7 +49,7 @@ val homeFeedTabsPatch = patch(
             val index = it.instructionMatches.first().index
             val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 index + 1,
                 """
                     invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
@@ -63,7 +63,7 @@ val homeFeedTabsPatch = patch(
         }
 
         // Show the Popular tab without its experiment flag, and also to signed out users.
-        PopularHomeTabFingerprint.method.addInstructionsWithLabels(
+        PopularHomeTabFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z

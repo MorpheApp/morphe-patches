@@ -11,7 +11,7 @@
 package app.morphe.patches.youtube.video.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
@@ -52,7 +52,7 @@ internal val advancedVideoQualityMenuPatch = patch {
                 val match = it.instructionMatches[2]
                 val index = match.index
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index,
                     """
                         invoke-static { }, $EXTENSION_CLASS->showShortsQualityMenu()Z

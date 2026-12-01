@@ -7,7 +7,7 @@
 
 package app.morphe.patches.shared.misc.audio.drc
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
@@ -41,7 +41,7 @@ internal fun disableDRCAudioPatch(
         // which all the places that create the request preferences call.
         PlaybackAgnosticUserPreferencesFingerprint.matchAll().first()
             .instructionMatches.first().getMethodCalled().apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableDrcAudio()Z
@@ -67,7 +67,7 @@ internal fun disableDRCAudioPatch(
             """
 
         if (useNormalizationFlag()) {
-            VolumeNormalizationConfigFingerprint.method.addInstructionsWithLabels(
+            VolumeNormalizationConfigFingerprint.method.addInstructions(
                 0,
                 normalizationSmali(
                     "v0",
@@ -81,7 +81,7 @@ internal fun disableDRCAudioPatch(
                     val register = getInstruction<OneRegisterInstruction>(index).registerA
                     val free = instructionMatches[4].getInstruction<TwoRegisterInstruction>().registerA
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         normalizationSmali(
                             "v$free",

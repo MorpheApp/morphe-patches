@@ -11,7 +11,6 @@ package app.morphe.patches.music.layout.miniplayer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -92,7 +91,7 @@ internal val miniplayerColorHookPatch = patch {
         // for the navigation bar and the glass. The placeholder colors are not the colors of a song,
         // so the miniplayer keeps the color it has.
 
-        SwitchToggleColorParentFingerprint.method.addInstructionsWithLabels(
+        SwitchToggleColorParentFingerprint.method.addInstructions(
             0,
             """
                 invoke-static {}, $EXTENSION_CLASS->changeMiniplayerColor()Z

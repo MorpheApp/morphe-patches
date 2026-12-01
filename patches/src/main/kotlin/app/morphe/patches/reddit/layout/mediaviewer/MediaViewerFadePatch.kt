@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.mediaviewer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.p0Register
@@ -52,7 +51,7 @@ val mediaViewerFadePatch = patch(
             MediaViewerChromeFingerprint.method.apply {
                 // The method is static and has no wide parameters before the style.
                 val styleRegister = p0Register + parameterTypes.indexOfFirst { it.toString() == SCRIM_STYLE_CLASS }
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->useLegacyFadeStyle()Z
@@ -69,7 +68,7 @@ val mediaViewerFadePatch = patch(
             MediaViewerChromeFingerprint.method.apply {
                 // The method is static and has no wide parameters.
                 val darkerFadeRegister = p0Register + parameterTypes.indexOfLast { it.toString() == "Z" }
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->useLegacyFadeStyle()Z
@@ -86,7 +85,7 @@ val mediaViewerFadePatch = patch(
             MediaViewerChromeLegacyFingerprint.let {
                 it.method.apply {
                     val alternateIndex = it.instructionMatches[3].index
-                    addInstructionsWithLabels(
+                    addInstructions(
                         alternateIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->useAlternateFade()Z

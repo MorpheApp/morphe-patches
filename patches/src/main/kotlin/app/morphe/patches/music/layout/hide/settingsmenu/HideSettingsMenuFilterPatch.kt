@@ -7,7 +7,7 @@
 
 package app.morphe.patches.music.layout.hide.settingsmenu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -56,7 +56,7 @@ val hideSettingsMenuFilterPatch = patch(
             val fragmentField = it.instructionMatches.last().fieldReference
 
             it.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     implementation!!.instructions.size - 1,
                     """
                         invoke-virtual { p0 }, $peerMethod

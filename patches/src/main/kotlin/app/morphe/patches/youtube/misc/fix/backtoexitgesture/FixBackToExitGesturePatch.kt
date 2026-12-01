@@ -11,7 +11,7 @@
 package app.morphe.patches.youtube.misc.fix.backtoexitgesture
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -64,7 +64,7 @@ internal val fixBackToExitGesturePatch = patch(
             // one of two navigation controllers, and both ask the feed through this method, which
             // does the scrolling. Returning false skips it, and back then exits as usual.
             RecyclerViewTopScrollingCallingMethodFingerprint.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         const/4 t0, 0x1

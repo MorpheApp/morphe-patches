@@ -10,7 +10,6 @@ package app.morphe.patches.reddit.layout.copytext
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -200,7 +199,7 @@ val copyTextPatch = patch(
         }
 
         // Rich text renderer, used for post and comment bodies.
-        ComposeRichTextFingerprint.method.addInstructionsWithLabels(
+        ComposeRichTextFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->shouldWrapRichText()Z
@@ -259,7 +258,7 @@ val copyTextPatch = patch(
                 val collapsedRegister = getInstruction<OneRegisterInstruction>(branchIndex).registerA
                 val unitField = getInstruction<ReferenceInstruction>(it.instructionMatches.last().index).reference
 
-                addInstructionsWithLabels(
+                addInstructions(
                     branchIndex,
                     """
                         invoke-static/range { v$collapsedRegister .. v$collapsedRegister }, $EXTENSION_CLASS->shouldBlockCommentCollapse(Z)Z
@@ -330,7 +329,7 @@ val copyTextPatch = patch(
             "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onComposeTouchEvent(Landroid/view/MotionEvent;)V"
         )
 
-        FocusClearFingerprint.method.addInstructionsWithLabels(
+        FocusClearFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->shouldBlockFocusClear()Z

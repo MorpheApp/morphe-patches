@@ -8,7 +8,7 @@
 package app.morphe.patches.music.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.readXml
 import app.morphe.patcher.patch.resourceXml
@@ -219,7 +219,7 @@ val settingsPatch = patch(
             it.method.cloneParameters().apply {
                 val insertIndex = implementation!!.instructions.size - 1
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     customSettingsNameInstructions(
                         getPreferenceScreen = """

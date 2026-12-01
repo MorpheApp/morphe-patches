@@ -7,7 +7,7 @@
 
 package app.morphe.patches.music.interaction.dislikeredirection
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -94,7 +94,7 @@ private fun MutableMethod.injectRedirectionGuard(onClickIndex: Int) {
     val targetIndex = indexOfFirstInstructionReversedOrThrow(onClickIndex, Opcode.IF_EQZ)
     val insertRegister = getInstruction<OneRegisterInstruction>(targetIndex).registerA
 
-    addInstructionsWithLabels(
+    addInstructions(
         targetIndex + 1,
         """
             invoke-static { }, $EXTENSION_CLASS->disableDislikeRedirection()Z

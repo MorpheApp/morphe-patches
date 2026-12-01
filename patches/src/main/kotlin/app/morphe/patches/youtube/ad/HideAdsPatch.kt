@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.ad
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -100,7 +99,7 @@ val hideAdsPatch = patch(
     execute {
         // Hide video ads
 
-        PlayerBytesAdLayoutFingerprint.method.addInstructionsWithLabels(
+        PlayerBytesAdLayoutFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->hideVideoAds()Z
@@ -163,7 +162,7 @@ val hideAdsPatch = patch(
         // scheduled. The hooks above stop the slot from ever being scheduled, so the
         // deferral is never released and the video never starts. Skip the deferral.
         if (is_21_25_or_greater) {
-            PlayerBytesAdSchedulingFingerprint.method.addInstructionsWithLabels(
+            PlayerBytesAdSchedulingFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->hideVideoAds()Z
@@ -223,7 +222,7 @@ val hideAdsPatch = patch(
             val measuredWidthRegister = setMeasuredDimension.instruction.registersUsed[1]
             val measuredHeightRegister = setMeasuredDimension.instruction.registersUsed[2]
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 index,
                 """
                     # Override the internal measurement of the layout with zero values.
@@ -247,7 +246,7 @@ val hideAdsPatch = patch(
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { v$register }, $EXTENSION_CLASS->allowAds(Z)Z
