@@ -158,8 +158,8 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
- * YouTube shows the feed videos as cards (lockup.eml) to the accounts of an A/B test,
- * and with the classic layout (video_lockup_with_attachment.eml) to everyone else.
+ * YouTube shows the feed videos as cards (lockup.e) to the accounts of an A/B test,
+ * and with the classic layout (video_lockup_with_attachment.e) to everyone else.
  * Converts the feed videos to the layout chosen in the settings.
  */
 @SuppressWarnings("unused")
@@ -272,9 +272,10 @@ public class FeedCardLayoutPatch {
     private static final VideoTemplate THUMBNAIL_BOTTOM_OVERLAY = new VideoTemplate(
             THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE, null, 413471385, 4, 6);
     /**
-     * Suffix of the template names, before "|hash", such as "-fe" or "-w".
+     * What follows the template names, before "|hash", such as "-fe" or "-w". Anything can follow the name,
+     * as it changes with the A/B tests, except another variant of the template, such as "-js-fe".
      */
-    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("(?:-\\w+)?");
+    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("(?!-js-)[^|]*");
 
     /**
      * Title text style of the cards (regular weight).

@@ -152,7 +152,7 @@ public class RestoreOldVideoActionBarPatch {
      */
     private static final String BUNDLED_TEMPLATES_FOLDER = "mainapp_filegroup/_srs_resources_eml_bundle";
     private static final Pattern BUNDLED_CHANNEL_BAR_PATTERN =
-            Pattern.compile("compact_channel_bar\\.eml(-[a-z]+)?_[0-9a-f]+");
+            Pattern.compile("compact_channel_bar\\.e(?:ml)?(-[a-z]+)?_[0-9a-f]+");
     /**
      * The uri of the channel bar that the app ships in the APK, or null if it was not looked up yet
      * or the app has none.

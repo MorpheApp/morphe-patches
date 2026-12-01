@@ -421,7 +421,7 @@ public final class PostImageDownloadPatch {
      * of image posts is changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!ENABLED || bytes == null || (FeedVideoCardsPatch.emlTextLacks(bytes, POST)
+        if (!ENABLED || bytes == null || (FeedVideoCardsPatch.templateTextLacks(bytes, POST)
                 && !FeedVideoCardsPatch.contains(bytes, POSTS_LOCKUP_BYTES))
                 || !(FeedVideoCardsPatch.contains(bytes, GGPHT_BYTES)
                 || FeedVideoCardsPatch.contains(bytes, GOOGLE_USER_CONTENT_BYTES))) {

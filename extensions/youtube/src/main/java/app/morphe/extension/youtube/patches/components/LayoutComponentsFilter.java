@@ -1078,7 +1078,7 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * Hides the mixes of the card layout (lockup.eml), which have no url of the mix for
+     * Hides the mixes of the card layout (lockup.e), which have no url of the mix for
      * {@link #filterMixPlaylists(byte[])}. The bytes of the element are removed, so its list item is
      * removed when it's created, without the spacing of the list that an empty list item keeps.
      */
@@ -1096,7 +1096,7 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
-     * @return If the element is a mix of the card layout (lockup.eml), which has the id of the mix
+     * @return If the element is a mix of the card layout (lockup.e), which has the id of the mix
      *         but no url of the mix.
      */
     private static boolean isMixCard(byte[] buffer) throws InvalidProtocolBufferException {
@@ -1928,7 +1928,7 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
-     * Field of the metadata of the cards (lockup.eml), whose rows have the parts shown below the title,
+     * Field of the metadata of the cards (lockup.e), whose rows have the parts shown below the title,
      * such as the channel in the first row, and the view count and the upload time in the second row.
      */
     private static final int CONTENT_METADATA_FIELD = 514549827;
@@ -1948,7 +1948,7 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String VIEW_COUNT_ICON = "_play_";
 
     /**
-     * @return If the text is the text of a part of the metadata of a card (lockup.eml).
+     * @return If the text is the text of a part of the metadata of a card (lockup.e).
      */
     public static boolean isCardMetadataText(ProtoNode text) {
         return text.pathEndsWith(CONTENT_METADATA_FIELD, METADATA_ROW_FIELD, METADATA_PART_FIELD,
@@ -1977,7 +1977,7 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * Removes the view count and the upload time from the metadata of the cards (lockup.eml), such as
+     * Removes the view count and the upload time from the metadata of the cards (lockup.e), such as
      * "[icon] 1.2M   3d ago", which shows each in a part of its own that is not created by
      * {@link #modifyFeedSubtitleSpan(SpannableString, float)}. The card lays out the other parts without them.
      * The view count is also removed if the Feed view count patch shows it on the thumbnail.

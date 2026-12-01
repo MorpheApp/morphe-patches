@@ -326,7 +326,7 @@ public final class ShortsFilter extends Filter {
 
         shortsActionButton = new StringFilterGroup(
                 null,
-                // Can be any of: button.eml, shorts_video_action_button.eml, reel_action_button.eml, reel_pivot_button.eml
+                // Can be any of: button.e, shorts_video_action_button.e, reel_action_button.e, reel_pivot_button.e
                 "button.e"
         );
 

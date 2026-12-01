@@ -218,7 +218,7 @@ public final class PostTranslatePatch {
      * Called when an element is parsed. The element is not changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!ENABLED || bytes == null || FeedVideoCardsPatch.emlTextLacks(bytes, POST)) {
+        if (!ENABLED || bytes == null || FeedVideoCardsPatch.templateTextLacks(bytes, POST)) {
             return bytes;
         }
         try {

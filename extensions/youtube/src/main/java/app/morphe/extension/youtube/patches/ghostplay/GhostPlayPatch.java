@@ -109,7 +109,7 @@ public final class GhostPlayPatch {
 
     /**
      * Template of the action bar of the watch page, and of its collapsed version
-     * (compactify_video_action_bar.eml).
+     * (compactify_video_action_bar.e).
      */
     private static final String VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar.e";
 

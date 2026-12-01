@@ -141,8 +141,8 @@ public final class MusicActionButtonsFilter extends Filter {
             }
             // Wrapper- and inner-level renders embed sibling data in their proto buffer, so
             // a single marker would match the whole action bar. Only fire on the leaf-button
-            // render - path contains `|button.eml-fe|` but not the `button_inner` descendant.
-            if (!Utils.contains(path, "|button.eml-fe|") || Utils.contains(path, "button_inner")) {
+            // render - path contains `|button.e` but not the `button_inner` descendant.
+            if (!Utils.contains(path, "|button.e") || Utils.contains(path, "button_inner")) {
                 return false;
             }
             // Dispatch by endpoint marker. Each of the four known buttons has a unique

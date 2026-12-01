@@ -419,7 +419,7 @@ public final class FeedVideoCardsPatch {
      *         the search text is found. Faster than parsing the element to read its texts, as words
      *         such as "post" are found in most elements.
      */
-    public static boolean emlTextLacks(byte[] bytes, String search) {
+    public static boolean templateTextLacks(byte[] bytes, String search) {
         String element = getElementText(bytes);
         int index = indexOfTemplateExtension(element, 0);
         // The first search text from the start of the current text. The texts come one after another,

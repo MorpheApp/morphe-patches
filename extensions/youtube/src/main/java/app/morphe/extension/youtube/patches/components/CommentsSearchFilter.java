@@ -280,7 +280,7 @@ public final class CommentsSearchFilter extends Filter {
         }
 
         // Only the outermost component of the comment, the component right inside the thread such as
-        // 'comment_thread.eml|ContainerType|', holds the whole comment, such as its author and its text,
+        // 'comment_thread.e|ContainerType|', holds the whole comment, such as its author and its text,
         // and it shows or hides the comment as a whole. The inner components are never hidden: Litho also
         // lays them out apart from their comment, such as the like button when its count changes or the
         // button that shows the replies, and their buffer holds only their own part of the comment.
