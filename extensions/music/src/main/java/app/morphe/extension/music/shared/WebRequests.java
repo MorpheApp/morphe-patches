@@ -38,6 +38,9 @@ public final class WebRequests {
     /** Limits a search to the Albums tab. */
     public static final String ALBUMS_FILTER = "EgWKAQIYAWoKEAkQAxAEEAkQBQ==";
 
+    /** Limits a search to the Artists tab. */
+    public static final String ARTISTS_FILTER = "EgWKAQIgAWoKEAkQAxAEEAkQBQ==";
+
     private static final long DAY_MILLISECONDS = 86_400_000L;
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 5_000;
     private static final int READ_TIMEOUT_MILLISECONDS = 8_000;

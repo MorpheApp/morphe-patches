@@ -25,7 +25,7 @@ private const val EXTENSION_ACTIVITY =
 @Suppress("unused")
 val openSpotifyLinksPatch = patch(
     name = "Open Spotify links",
-    description = "Opens Spotify song and album links in YouTube Music. " +
+    description = "Opens Spotify song, album and artist links in YouTube Music. " +
         "The links must be turned on in the \"Open by default\" settings of the app. " +
         "Root installation is not supported."
 ) {
@@ -49,13 +49,13 @@ val openSpotifyLinksPatch = patch(
                 // Opens on top of the app with the link instead of bringing YouTube Music forward.
                 setAttribute("android:taskAffinity", "")
 
-                // Song and album links, such as open.spotify.com/track/<id> or open.spotify.com/intl-fr/album/<id>.
-                // Playlist and artist links stay with Spotify or the browser.
+                // Song, album and artist links, such as open.spotify.com/track/<id>
+                // or open.spotify.com/intl-fr/album/<id>. Playlist links stay with Spotify or the browser.
                 addIntentFilter(
                     "android.intent.action.VIEW",
                     browsable = true,
                     listOf("android:scheme" to "https", "android:host" to "open.spotify.com") +
-                        listOf("track", "album").flatMap { type ->
+                        listOf("track", "album", "artist").flatMap { type ->
                             listOf(
                                 "android:pathPrefix" to "/$type/",
                                 "android:pathPattern" to "/intl-.*/$type/.*"
@@ -63,7 +63,7 @@ val openSpotifyLinksPatch = patch(
                         }
                 )
 
-                // Short links. They can also lead to a playlist or an artist,
+                // Short links. They can also lead to a playlist,
                 // which the extension then hands back to Spotify or the browser.
                 addIntentFilter(
                     "android.intent.action.VIEW",
