@@ -94,8 +94,9 @@ final class DiscordPresence {
 
     /**
      * @param activity The activity to show, or null to remove the track from the profile.
+     * @param status   Status the user chose in Discord, so the update does not change it.
      */
-    static String gatewayPresenceUpdate(@Nullable JSONObject activity) throws JSONException {
+    static String gatewayPresenceUpdate(@Nullable JSONObject activity, String status) throws JSONException {
         JSONArray activities = new JSONArray();
         if (activity != null) {
             activities.put(activity);
@@ -103,7 +104,7 @@ final class DiscordPresence {
         JSONObject data = new JSONObject()
                 .put("since", 0)
                 .put("activities", activities)
-                .put("status", "online")
+                .put("status", status)
                 .put("afk", false);
         return new JSONObject()
                 .put("op", OPCODE_PRESENCE_UPDATE)

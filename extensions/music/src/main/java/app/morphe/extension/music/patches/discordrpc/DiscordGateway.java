@@ -37,7 +37,14 @@ final class DiscordGateway {
          * The gateway does not connect again until it gets another token.
          */
         void onAuthenticationFailed();
+
+        /**
+         * The user changed their status in Discord.
+         */
+        void onStatusChanged();
     }
+
+    private static final String DEFAULT_STATUS = "online";
 
     private static final String GATEWAY_URL = "wss://gateway.discord.gg";
     private static final String GATEWAY_QUERY = "/?v=10&encoding=json";
@@ -86,6 +93,10 @@ final class DiscordGateway {
     @Nullable
     private String resumeUrl;
     private int sequence;
+    /**
+     * Status the user chose in Discord, which the presence updates keep.
+     */
+    private String status = DEFAULT_STATUS;
 
     @Nullable
     private ScheduledFuture<?> heartbeat;
@@ -105,6 +116,13 @@ final class DiscordGateway {
 
     boolean isReady() {
         return ready;
+    }
+
+    /**
+     * @return Status the user chose in Discord, such as "dnd". "online" if not known.
+     */
+    String getStatus() {
+        return status;
     }
 
     /**
@@ -159,6 +177,7 @@ final class DiscordGateway {
         sessionId = null;
         resumeUrl = null;
         sequence = 0;
+        status = DEFAULT_STATUS;
         failedConnects = 0;
         refused = false;
         closeSocket(DiscordWebSocket.CLOSE_NORMAL);
@@ -219,14 +238,25 @@ final class DiscordGateway {
     }
 
     private void onDispatch(String type, @Nullable JSONObject data) {
+        if ("USER_SETTINGS_UPDATE".equals(type)) {
+            if (data != null && updateStatus(data)) {
+                Logger.printDebug(() -> "Discord status changed to " + status);
+                listener.onStatusChanged();
+            }
+            return;
+        }
         if ("READY".equals(type) && data != null) {
             sessionId = optStringOrNull(data, "session_id");
             resumeUrl = optStringOrNull(data, "resume_gateway_url");
+            JSONObject userSettings = data.optJSONObject("user_settings");
+            if (userSettings != null) {
+                updateStatus(userSettings);
+            }
         } else if (!"RESUMED".equals(type)) {
             return;
         }
 
-        Logger.printDebug(() -> "Discord gateway session " + type);
+        Logger.printDebug(() -> "Discord gateway session " + type + " with status " + status);
         ready = true;
         failedConnects = 0;
         listener.onReady();
@@ -340,6 +370,31 @@ final class DiscordGateway {
             reconnect.cancel(false);
             reconnect = null;
         }
+    }
+
+    /**
+     * @param userSettings User settings, or the changed user settings of an update.
+     * @return If the status changed.
+     */
+    private boolean updateStatus(JSONObject userSettings) {
+        String newStatus = optStringOrNull(userSettings, "status");
+        if (newStatus == null || newStatus.equals(status)) return false;
+        if (!isPresenceStatus(newStatus)) {
+            Logger.printDebug(() -> "Ignoring unknown Discord status: " + newStatus);
+            return false;
+        }
+        status = newStatus;
+        return true;
+    }
+
+    /**
+     * @return If a presence update can set the status. Offline is shown only without sessions.
+     */
+    private static boolean isPresenceStatus(String status) {
+        return switch (status) {
+            case "online", "idle", "dnd", "invisible" -> true;
+            default -> false;
+        };
     }
 
     @Nullable

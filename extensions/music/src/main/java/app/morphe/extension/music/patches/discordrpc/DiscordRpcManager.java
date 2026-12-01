@@ -124,6 +124,11 @@ final class DiscordRpcManager {
         public void onAuthenticationFailed() {
             onGatewayAuthenticationFailed();
         }
+
+        @Override
+        public void onStatusChanged() {
+            requestUpdate();
+        }
     });
 
     // Main thread.
@@ -350,7 +355,7 @@ final class DiscordRpcManager {
 
             final String payload = useApp
                     ? String.valueOf(activity)
-                    : DiscordPresence.gatewayPresenceUpdate(activity);
+                    : DiscordPresence.gatewayPresenceUpdate(activity, gateway.getStatus());
             if (payload.equals(lastPayload)) return;
             if (useApp ? appClient.send(activity) : gateway.send(payload)) {
                 lastPayload = payload;
