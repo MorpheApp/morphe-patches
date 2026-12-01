@@ -1512,19 +1512,15 @@ val hideLayoutComponentsPatch = patch(
         // region hide live chat shop button
 
         EngagementPanelHeaderButtonFingerprint.let {
-            it.method.apply {
-                val iconTypeIndex = it.instructionMatches[1].index
-                val iconTypeRegister = getInstruction<FiveRegisterInstruction>(iconTypeIndex).registersUsed.last()
-                val imageViewRegister = getInstruction<FiveRegisterInstruction>(
-                    it.instructionMatches[2].index
-                ).registersUsed.first()
+            val iconTypeMatch = it.instructionMatches[1]
+            val iconTypeRegister = iconTypeMatch.instruction.registersUsed.last()
+            val imageViewRegister = it.instructionMatches[2].instruction.registersUsed[0]
 
-                addInstructionsAtControlFlowLabel(
-                    iconTypeIndex,
-                    "invoke-static { v$imageViewRegister, v$iconTypeRegister }, " +
-                            "$COMMENTS_FILTER->hideLiveChatShopButton(Landroid/widget/ImageView;Ljava/lang/Enum;)V"
-                )
-            }
+            it.method.addInstructionsAtControlFlowLabel(
+                iconTypeMatch.index,
+                "invoke-static { v$imageViewRegister, v$iconTypeRegister }, " +
+                        "$COMMENTS_FILTER->hideLiveChatShopButton(Landroid/widget/ImageView;Ljava/lang/Enum;)V"
+            )
         }
 
         // endregion
