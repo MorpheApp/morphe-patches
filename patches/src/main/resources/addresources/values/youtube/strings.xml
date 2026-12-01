@@ -860,6 +860,8 @@ Changes include:
     <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
     <string name="morphe_disable_auto_feed_refresh_title">Disable auto feed refresh</string>
     <string name="morphe_disable_auto_feed_refresh_summary">Prevents feeds from refreshing automatically after they become outdated</string>
+    <string name="morphe_disable_home_button_feed_refresh_title">Disable Home button feed refresh</string>
+    <string name="morphe_disable_home_button_feed_refresh_summary">Prevents the Home feed from refreshing when the Home button is tapped twice. The feed is only scrolled to the top</string>
 
     <!-- layout.feedviews.feedViewCountPatch -->
     <string name="morphe_feed_view_count_title">Show view count on thumbnails</string>
