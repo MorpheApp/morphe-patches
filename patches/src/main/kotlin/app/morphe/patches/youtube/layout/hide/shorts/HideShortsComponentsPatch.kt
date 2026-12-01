@@ -30,6 +30,9 @@ import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
+import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
+import app.morphe.patches.youtube.layout.shortsactionbuttons.shortsActionButtonsLayoutPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
@@ -49,6 +52,7 @@ import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -105,6 +109,7 @@ private val hideShortsComponentsResourcePatch = patch {
                 // Like fountain may no longer be used by YT anymore.
                 //SwitchPreference("morphe_hide_shorts_like_fountain"),
                 SwitchPreference("morphe_disable_shorts_double_tap_to_like"),
+                SwitchPreference("morphe_hide_shorts_action_button_labels"),
                 SwitchPreference("morphe_hide_shorts_like_button", titleKey = "morphe_hide_like_button_title"),
                 SwitchPreference("morphe_hide_shorts_comments_button", titleKey = "morphe_hide_comments_button_title"),
                 SwitchPreference("morphe_hide_shorts_save_button", titleKey = "morphe_hide_save_button_title"),
@@ -193,7 +198,9 @@ val hideShortsComponentsPatch = patch(
         hideShortsComponentsResourcePatch,
         layoutReloadObserverPatch,
         lithoFilterPatch,
+        lithoSpannableStringPatch,
         navigationBarHookPatch,
+        shortsActionButtonsLayoutPatch,
         sharedExtensionPatch,
         versionCheckPatch,
     )
@@ -205,6 +212,7 @@ val hideShortsComponentsPatch = patch(
 
     execute {
         addLithoFilter(EXTENSION_FILTER)
+        setExtensionIsPatchIncluded(EXTENSION_FILTER)
 
         // region Hide the empty bar below a Short.
 
@@ -464,6 +472,13 @@ val hideShortsComponentsPatch = patch(
                 nop
             """
         )
+
+        // endregion
+
+        // region Hide action button labels.
+
+        // The action buttons are then moved closer together by shortsActionButtonsLayoutPatch.
+        hookLithoSpannableString(EXTENSION_FILTER)
 
         // endregion
     }

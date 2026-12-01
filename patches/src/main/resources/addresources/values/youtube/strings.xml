@@ -429,7 +429,6 @@ Limitations:
 • Hiding all items hides the entire comments section"</string>
     <string name="morphe_hide_comments_carousel_filter_strings_title">Comments carousel filter</string>
     <string name="morphe_hide_comments_carousel_filter_strings_summary">Enter the comments carousel names to filter by, separated by new lines</string>
-    <string name="morphe_hide_comments_ai_chat_summary_title">Hide AI chat summary</string>
     <string name="morphe_hide_comments_channel_guidelines_title">Hide channel guidelines</string>
     <string name="morphe_hide_comments_contexts_title">Hide context messages</string>
     <string name="morphe_hide_comments_by_members_header_title">Hide \'Comments by members\' header</string>
@@ -438,12 +437,6 @@ Limitations:
     <string name="morphe_hide_comments_create_a_short_button_title">Hide \'Create a Short\' button</string>
     <string name="morphe_hide_comments_filter_bar_options_title">Hide filter bar options</string>
     <string name="morphe_hide_comments_filter_bar_options_summary">Hides all filter bar options except \'Top\' and \'Newest\'</string>
-    <string name="morphe_hide_comments_gift_animation_and_cards_title">Hide gift animation and cards</string>
-    <string name="morphe_hide_comments_gift_button_title">Hide Gift button</string>
-    <string name="morphe_hide_comments_live_chat_donators_bar_title">Hide live chat donators bar</string>
-    <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Hide live chat scroll to bottom button</string>
-    <string name="morphe_hide_comments_live_chat_tooltips_title">Hide live chat tooltips</string>
-    <string name="morphe_hide_comments_live_chat_tooltips_summary">Hides tooltip popups shown near the chat input bar, such as the subscriber-only chat notice</string>
     <string name="morphe_hide_comments_menu_button_title">Hide Menu button</string>
     <string name="morphe_hide_comments_menu_button_summary">Hides the 3-dot menu button of each comment</string>
     <string name="morphe_hide_comments_none_yet_title">Hide \'No comments yet\' preview</string>
@@ -452,14 +445,23 @@ Limitations:
     <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Morphe…</string>
     <string name="morphe_hide_comments_preview_comment_cards_title">Hide preview comment cards</string>
     <string name="morphe_hide_comments_preview_comment_cards_summary">Hides the sliding cards and page indicator displayed on the comments button</string>
-    <string name="morphe_hide_comments_timed_reactions_title">Hide timed reactions</string>
-    <string name="morphe_hide_comments_timed_reactions_summary">Hides the feature that allows users to react with emojis in the comments section and live chat</string>
-    <string name="morphe_hide_comments_top_fans_button_title">Hide \'Top fans\' button</string>
     <string name="morphe_hide_comments_topics_title">Hide \'Topics\'</string>
     <string name="morphe_hide_comments_topics_summary">Hides the \'Topics\' filter bar option and the \'Topic\' comment previews below the video</string>
     <string name="morphe_hide_comments_visit_the_community_section_title">Hide \'Visit the Community\' section</string>
     <string name="morphe_sanitize_comments_highlighted_search_links_title">Sanitize highlighted search links</string>
     <string name="morphe_sanitize_comments_highlighted_search_links_summary">Sanitizes highlighted search links, leaving only the original plain text</string>
+    <string name="morphe_live_chat_screen_title">Live chat</string>
+    <string name="morphe_live_chat_screen_summary">Choose which components appear in the live chat</string>
+    <string name="morphe_hide_live_chat_ai_chat_summary_title">Hide AI chat summary</string>
+    <string name="morphe_hide_live_chat_donators_bar_title">Hide donators bar</string>
+    <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Hide gift animation and cards</string>
+    <string name="morphe_hide_live_chat_gift_button_title">Hide Gift button</string>
+    <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Hide scroll to bottom button</string>
+    <string name="morphe_hide_live_chat_timed_reactions_title">Hide timed reactions</string>
+    <string name="morphe_hide_live_chat_timed_reactions_summary">Hides the button that allows users to react with emojis in the live chat</string>
+    <string name="morphe_hide_live_chat_tooltips_title">Hide tooltips</string>
+    <string name="morphe_hide_live_chat_tooltips_summary">Hides tooltip popups shown near the chat input bar, such as the subscriber-only chat notice</string>
+    <string name="morphe_hide_live_chat_top_fans_button_title">Hide \'Top fans\' button</string>
 
     <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
     <string name="morphe_hide_player_flyout_summary">Choose which components appear in the flyout menu</string>
@@ -1338,6 +1340,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_disable_shorts_double_tap_to_like_title">Disable double-tap to like</string>
     <string name="morphe_disable_shorts_horizontal_swiping_title">Disable horizontal swiping</string>
     <string name="morphe_hide_shorts_posts_title">Hide posts</string>
+    <string name="morphe_hide_shorts_action_button_labels_title">Hide action button labels</string>
     <string name="morphe_hide_shorts_ai_button_title">Hide AI button</string>
     <string name="morphe_hide_shorts_auto_dubbed_label_title">Hide \'Auto-dubbed\' label</string>
     <string name="morphe_hide_shorts_effect_button_title">Hide Effect button</string>
@@ -1573,14 +1576,10 @@ Automotive layout
     <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts turned off</string>
 
     <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-    <string name="morphe_shorts_clear_screen_button_title">Show clear screen button</string>
-    <string name="morphe_shorts_clear_screen_button_summary">Shows a button below the menu button of the Shorts player that hides everything over the Short, the same as Clear screen in the menu</string>
-    <string name="morphe_shorts_clear_screen_button_label">Clear</string>
-    <string name="morphe_shorts_hide_action_button_labels_title">Hide action button labels</string>
-    <string name="morphe_shorts_hide_action_button_labels_summary_on">Labels of the Shorts action buttons are hidden, like and comment counts are shown</string>
-    <string name="morphe_shorts_hide_action_button_labels_summary_off">Labels of the Shorts action buttons are shown</string>
-    <string name="morphe_shorts_download_action_button_title">Show download button</string>
-    <string name="morphe_shorts_download_action_button_summary">Shows a download button below the menu button of the Shorts player</string>
+    <string name="morphe_shorts_clear_screen_button_title">Show \'Clear Screen\' button</string>
+    <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+    <string name="morphe_shorts_clear_screen_button_label">Clear Screen</string>
+    <string name="morphe_shorts_download_action_button_title">Show Download button</string>
 
     <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
     <string name="morphe_playback_in_feeds_title">Playback in feeds</string>

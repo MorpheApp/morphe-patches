@@ -20,6 +20,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
@@ -62,6 +63,12 @@ public class CommentsFilter extends Filter {
     private static final String VIDEO_METADATA_CAROUSEL_PATH = "video_metadata_carousel.e";
     private static final int ID_LIVE_CHAT_ACTION_PANEL =
             ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "live_chat_action_panel");
+    /**
+     * Icon types of the Shop button in the header of the live chat panel.
+     */
+    private static final List<String> SHOP_BUTTON_ICON_TYPES = List.of(
+            "BAG", "OUTLINE_BAG", "SHOPPING_BAG"
+    );
 
     private static final List<String> commentsCarouselFilterStrings =
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
@@ -89,7 +96,7 @@ public class CommentsFilter extends Filter {
         );
 
         var chatSummary = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_AI_CHAT_SUMMARY,
+                Settings.HIDE_LIVE_CHAT_AI_CHAT_SUMMARY,
                 "live_chat_summary_banner.e"
         );
 
@@ -172,7 +179,7 @@ public class CommentsFilter extends Filter {
         );
 
         var giftAnimationAndCards = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_GIFT_ANIMATION_AND_CARDS,
+                Settings.HIDE_LIVE_CHAT_GIFT_ANIMATION_AND_CARDS,
                 "gift_overlay.e",
                 "gift_attribution_card_classic_live.e"
         );
@@ -204,7 +211,7 @@ public class CommentsFilter extends Filter {
         );
 
         var timedReactions = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_TIMED_REACTIONS,
+                Settings.HIDE_LIVE_CHAT_TIMED_REACTIONS,
                 "emoji_control_panel",
                 "timed_reaction"
         );
@@ -215,7 +222,7 @@ public class CommentsFilter extends Filter {
         );
 
         var topFansButton = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_TOP_FANS_BUTTON,
+                Settings.HIDE_LIVE_CHAT_TOP_FANS_BUTTON,
                 "live_viewer_leaderboard_chat_entry_point.e"
         );
 
@@ -359,7 +366,7 @@ public class CommentsFilter extends Filter {
                     // Playlist sort button uses same components and must only filter if the player is opened.
                     && PlayerType.getCurrent().isMaximizedOrFullscreen()
             ) {
-                int treeNodeResultListSize = treeNodeResultList.size();
+                final int treeNodeResultListSize = treeNodeResultList.size();
                 if (treeNodeResultListSize > 2) {
                     treeNodeResultList.subList(1, treeNodeResultListSize - 1).clear();
                 }
@@ -402,7 +409,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatDonatorsBar(View view) {
-        if (view == null || !Settings.HIDE_COMMENTS_LIVE_CHAT_DONATORS_BAR.get()) {
+        if (view == null || !Settings.HIDE_LIVE_CHAT_DONATORS_BAR.get()) {
             return;
         }
 
@@ -422,7 +429,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static View hideLiveChatTooltip(View anchor) {
-        if (anchor == null || !Settings.HIDE_COMMENTS_LIVE_CHAT_TOOLTIPS.get()) {
+        if (anchor == null || !Settings.HIDE_LIVE_CHAT_TOOLTIPS.get()) {
             return anchor;
         }
 
@@ -439,7 +446,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatEmojiButton(View view) {
-        if (Settings.HIDE_COMMENTS_EMOJI_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_EMOJI_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             if (lp != null) {
                 lp.width = 0;
@@ -454,7 +461,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatGiftButton(@Nullable View view) {
-        if (Settings.HIDE_COMMENTS_GIFT_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             // Called each time the app gets the button container, so it is hidden only once.
             if (view.getVisibility() == View.GONE && lp != null && lp.width == 0 && lp.height == 0) {
@@ -483,7 +490,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatThanksButton(View view) {
-        if (Settings.HIDE_COMMENTS_THANKS_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_THANKS_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             if (lp != null) {
                 lp.width = 0;
@@ -499,7 +506,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatScrollToBottomButton(View view) {
-        if (Settings.HIDE_COMMENTS_LIVE_CHAT_SCROLL_TO_BOTTOM_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_SCROLL_TO_BOTTOM_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             if (lp != null) {
                 lp.width = 0;
@@ -507,6 +514,17 @@ public class CommentsFilter extends Filter {
                 view.setLayoutParams(lp);
             }
 
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The app shows the header button again each time it binds a button to it.
+     */
+    public static void hideLiveChatShopButton(ImageView view, Enum<?> iconType) {
+        if (Settings.HIDE_LIVE_CHAT_SHOP_BUTTON.get() && SHOP_BUTTON_ICON_TYPES.contains(iconType.name())) {
             view.setVisibility(View.GONE);
         }
     }
@@ -574,5 +592,12 @@ public class CommentsFilter extends Filter {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
         return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean useLiveChatGiftButtonOverlay(boolean original) {
+        return original && !Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get();
     }
 }
