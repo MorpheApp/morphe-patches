@@ -364,20 +364,32 @@ val navigationBarPatch = patch(
         // the player moves. The transparent and opaque styles always leave the blur out.
         NavigationBarBlurDrawFingerprint.let {
             it.method.apply {
-                val drawMatch = it.instructionMatches[2]
-                val drawRegisters = drawMatch.instruction.registersUsed
-                val viewRegister = drawRegisters[0]
-                val canvasRegister = drawRegisters[1]
-                val invokeDraw = if (drawMatch.instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
-                    "invoke-static/range { v$viewRegister .. v$canvasRegister }"
-                } else {
-                    "invoke-static { v$viewRegister, v$canvasRegister }"
-                }
+                instructions.withIndex()
+                    .filter { (_, instruction) ->
+                        val ref = instruction.getReference<MethodReference>()
+                        ref != null
+                                && ref.definingClass == "Landroid/view/View;"
+                                && ref.name == "draw"
+                                && ref.parameterTypes.size == 1
+                                && ref.parameterTypes[0].toString() == "Landroid/graphics/Canvas;"
+                                && ref.returnType == "V"
+                    }
+                    .asReversed()
+                    .forEach { (drawIndex, drawInstruction) ->
+                        val drawRegisters = drawInstruction.registersUsed
+                        val viewRegister = drawRegisters[0]
+                        val canvasRegister = drawRegisters[1]
+                        val invokeDraw = if (drawInstruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
+                            "invoke-static/range { v$viewRegister .. v$canvasRegister }"
+                        } else {
+                            "invoke-static { v$viewRegister, v$canvasRegister }"
+                        }
 
-                replaceInstruction(
-                    drawMatch.index,
-                    "$invokeDraw, $EXTENSION_CLASS->drawNavigationBarBlurSource(Landroid/view/View;Landroid/graphics/Canvas;)V"
-                )
+                        replaceInstruction(
+                            drawIndex,
+                            "$invokeDraw, $EXTENSION_CLASS->drawNavigationBarBlurSource(Landroid/view/View;Landroid/graphics/Canvas;)V"
+                        )
+                    }
 
                 val index = it.instructionMatches[1].index
                 val hardwareAcceleratedRegister = getInstruction<OneRegisterInstruction>(index).registerA

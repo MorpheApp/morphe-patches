@@ -18,6 +18,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -92,13 +93,34 @@ public final class GlassBackdrop {
         }
     }
 
+    private static int recordingDepth;
+
+    public static boolean isRecording() {
+        return recordingDepth > 0;
+    }
+
+    public static boolean isExternalSurfaceView(View view) {
+        return view instanceof SurfaceView || view instanceof TextureView;
+    }
+
     /**
-     * Draws a view without the {@link SurfaceView}s in it.
-     * Drawing a surface view into a second render node moves its surface, and on Android 12 and 13
-     * concurrent position updates from the two render nodes can crash the app.
+     * Draws a view without {@link SurfaceView}s and {@link TextureView}s in it.
+     * Drawing a surface or texture view into a second render node shares its native surface/layer
+     * across both render nodes, which on Android 12 and 13 can crash HWUI during concurrent updates
+     * or layer teardown.
      */
     public static void drawWithoutSurfaceViews(Canvas canvas, View view) {
-        if (view instanceof SurfaceView) return;
+        if (isExternalSurfaceView(view)) return;
+        recordingDepth++;
+        try {
+            drawWithoutSurfaceViewsInternal(canvas, view);
+        } finally {
+            recordingDepth--;
+        }
+    }
+
+    private static void drawWithoutSurfaceViewsInternal(Canvas canvas, View view) {
+        if (isExternalSurfaceView(view)) return;
         if (!(view instanceof ViewGroup group) || !holdsSurfaceView(group)) {
             view.draw(canvas);
             return;
@@ -125,22 +147,30 @@ public final class GlassBackdrop {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
             final float alpha = child.getAlpha();
-            if (child instanceof SurfaceView || child.getVisibility() != View.VISIBLE || alpha == 0) continue;
+            final int childWidth = child.getWidth();
+            final int childHeight = child.getHeight();
+            if (isExternalSurfaceView(child)
+                    || child.getVisibility() != View.VISIBLE
+                    || alpha == 0
+                    || childWidth <= 0
+                    || childHeight <= 0) {
+                continue;
+            }
 
             final int saveCount = canvas.save();
             canvas.translate(child.getLeft(), child.getTop());
             canvas.concat(child.getMatrix());
             if (group.getClipChildren()) {
-                canvas.clipRect(0, 0, child.getWidth(), child.getHeight());
+                canvas.clipRect(0, 0, childWidth, childHeight);
             }
             Rect childClip = child.getClipBounds();
             if (childClip != null) {
                 canvas.clipRect(childClip);
             }
             if (alpha < 1) {
-                canvas.saveLayerAlpha(null, Math.round(255 * alpha));
+                canvas.saveLayerAlpha(0, 0, childWidth, childHeight, Math.round(255 * alpha));
             }
-            drawWithoutSurfaceViews(canvas, child);
+            drawWithoutSurfaceViewsInternal(canvas, child);
             canvas.restoreToCount(saveCount);
         }
         canvas.restoreToCount(groupSaveCount);
@@ -149,7 +179,7 @@ public final class GlassBackdrop {
     public static boolean holdsSurfaceView(ViewGroup group) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (child instanceof SurfaceView
+            if (isExternalSurfaceView(child)
                     || (child instanceof ViewGroup childGroup && holdsSurfaceView(childGroup))) {
                 return true;
             }
@@ -170,16 +200,26 @@ public final class GlassBackdrop {
         final int height = target.getHeight();
         if (width <= 0 || height <= 0) return;
 
+        if (recordingDepth > 0) {
+            canvas.drawColor(background);
+            return;
+        }
+
         target.getLocationInWindow(targetLocation);
         source.getLocationInWindow(sourceLocation);
         node.setPosition(0, 0, width, height);
-        RecordingCanvas recording = node.beginRecording(width, height);
+        recordingDepth++;
         try {
-            recording.drawColor(background);
-            recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-            drawWithoutSurfaceViews(recording, source);
+            RecordingCanvas recording = node.beginRecording(width, height);
+            try {
+                recording.drawColor(background);
+                recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
+                drawWithoutSurfaceViewsInternal(recording, source);
+            } finally {
+                node.endRecording();
+            }
         } finally {
-            node.endRecording();
+            recordingDepth--;
         }
         refreshRenderEffectIfNeeded();
         canvas.drawRenderNode(node);
@@ -195,20 +235,30 @@ public final class GlassBackdrop {
         final int height = target.getHeight();
         if (width <= 0 || height <= 0) return;
 
+        if (recordingDepth > 0) {
+            canvas.drawColor(background);
+            return;
+        }
+
         target.getLocationInWindow(targetLocation);
         node.setPosition(0, 0, width, height);
-        RecordingCanvas recording = node.beginRecording(width, height);
+        recordingDepth++;
         try {
-            recording.drawColor(background);
-            for (View source : sources) {
-                source.getLocationInWindow(sourceLocation);
-                final int saveCount = recording.save();
-                recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-                drawWithoutSurfaceViews(recording, source);
-                recording.restoreToCount(saveCount);
+            RecordingCanvas recording = node.beginRecording(width, height);
+            try {
+                recording.drawColor(background);
+                for (View source : sources) {
+                    source.getLocationInWindow(sourceLocation);
+                    final int saveCount = recording.save();
+                    recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
+                    drawWithoutSurfaceViewsInternal(recording, source);
+                    recording.restoreToCount(saveCount);
+                }
+            } finally {
+                node.endRecording();
             }
         } finally {
-            node.endRecording();
+            recordingDepth--;
         }
         refreshRenderEffectIfNeeded();
         canvas.drawRenderNode(node);

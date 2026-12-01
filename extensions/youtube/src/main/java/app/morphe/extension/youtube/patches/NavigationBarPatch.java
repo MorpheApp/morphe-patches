@@ -28,7 +28,6 @@ import android.os.Looper;
 import android.util.SparseArray;
 import android.view.MenuItem;
 import android.view.MotionEvent;
-import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
@@ -970,6 +969,10 @@ public final class NavigationBarPatch {
             return false;
         }
 
+        if (WORKAROUND_BLUR_REFRESH && isPlayerTransitioningOrCoveringBar()) {
+            return false;
+        }
+
         return hardwareAccelerated && !(translucentNavigationBarBackgroundForced
                 && (NAVIGATION_BAR_STYLE == NavigationBarStyle.TRANSPARENT
                 || NAVIGATION_BAR_STYLE == NavigationBarStyle.OPAQUE));
@@ -992,9 +995,14 @@ public final class NavigationBarPatch {
     private static final Runnable invalidateBlurPivotBarEarly = NavigationBarPatch::invalidateBlurPivotBar;
     private static final Runnable invalidateBlurPivotBarLate = NavigationBarPatch::invalidateBlurPivotBar;
 
+    private static boolean isPlayerTransitioningOrCoveringBar() {
+        PlayerType type = PlayerType.getCurrent();
+        return !type.isNoneHiddenOrMinimized() && type != PlayerType.INLINE_MINIMAL;
+    }
+
     private static void invalidateBlurPivotBar() {
         View bar = blurPivotBarRef.get();
-        if (bar != null && bar.isAttachedToWindow() && bar.isShown()) {
+        if (bar != null && bar.isAttachedToWindow() && bar.isShown() && !isPlayerTransitioningOrCoveringBar()) {
             bar.invalidate();
         }
     }
@@ -1003,7 +1011,7 @@ public final class NavigationBarPatch {
         Utils.runOnMainThread(() -> {
             View bar = blurPivotBarRef.get();
             if (bar == null || !bar.isAttachedToWindow() || blurSourceViewRef.get() == null) return;
-            if (bar.isShown()) {
+            if (bar.isShown() && !isPlayerTransitioningOrCoveringBar()) {
                 bar.invalidate();
                 bar.postInvalidateOnAnimation();
             }
@@ -1016,7 +1024,8 @@ public final class NavigationBarPatch {
 
     /**
      * On Android 12 and 13, {@link GlassBackdrop#drawWithoutSurfaceViews} walks {@link ViewGroup}s
-     * containing a {@link SurfaceView} manually instead of attaching their children's live render nodes.
+     * containing an external surface manually instead of attaching their children's live render nodes,
+     * and blur recording is paused while the player is sliding or covering the bar.
      * Visibility, alpha, and translation changes during player transitions (such as minimizing a video)
      * can leave YouTube's {@code frostedGlassRenderNode} holding a stale frame until {@code PivotBar}
      * is invalidated. Registered lazily only once navigation bar blur actually draws.
@@ -1034,17 +1043,17 @@ public final class NavigationBarPatch {
         if (!blurPlayerObserverRegistered) {
             blurPlayerObserverRegistered = true;
             PlayerType.getOnChange().addObserver(type -> {
-                if (type.isNoneHiddenOrMinimized()
-                        || type == PlayerType.INLINE_MINIMAL
-                        || type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED
-                        || type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_DISMISSED) {
+                if (type.isNoneHiddenOrMinimized() || type == PlayerType.INLINE_MINIMAL) {
                     scheduleBlurRefresh();
                 }
             });
         }
 
         pivotBar.getViewTreeObserver().addOnScrollChangedListener(() -> {
-            if (blurRegisteredPivotBarRef.get() == pivotBar && blurSourceViewRef.get() != null && pivotBar.isShown()) {
+            if (blurRegisteredPivotBarRef.get() == pivotBar
+                    && blurSourceViewRef.get() != null
+                    && pivotBar.isShown()
+                    && !isPlayerTransitioningOrCoveringBar()) {
                 pivotBar.invalidate();
             }
         });
@@ -1055,7 +1064,7 @@ public final class NavigationBarPatch {
             try {
                 if (blurRegisteredPivotBarRef.get() != pivotBar) return true;
                 View source = blurSourceViewRef.get();
-                if (source == null || !pivotBar.isShown()) {
+                if (source == null || !pivotBar.isShown() || isPlayerTransitioningOrCoveringBar()) {
                     hadState[0] = false;
                     return true;
                 }
@@ -1103,13 +1112,13 @@ public final class NavigationBarPatch {
             if (depth > 0) {
                 for (int i = 0; i < count; i++) {
                     View child = group.getChildAt(i);
-                    if (child instanceof SurfaceView) continue;
+                    if (GlassBackdrop.isExternalSurfaceView(child)) continue;
                     hash = mixViewStateHash(hash, child, depth - 1);
                 }
             } else if (GlassBackdrop.holdsSurfaceView(group)) {
                 for (int i = 0; i < count; i++) {
                     View child = group.getChildAt(i);
-                    if (child instanceof SurfaceView) continue;
+                    if (GlassBackdrop.isExternalSurfaceView(child)) continue;
                     if (child instanceof ViewGroup childGroup && GlassBackdrop.holdsSurfaceView(childGroup)) {
                         hash = mixViewStateHash(hash, child, 0);
                     } else {
@@ -1129,21 +1138,24 @@ public final class NavigationBarPatch {
      * Injection point.
      * <p>
      * Draws the view recorded into the blurred background of the translucent navigation bar.
-     * On Android 12 and 13, {@link android.view.SurfaceView}s are skipped so concurrent surface
-     * position updates from the two render nodes do not crash the app while the player moves.
+     * On Android 12 and 13, {@link android.view.SurfaceView}s and {@link android.view.TextureView}s
+     * are skipped so concurrent surface/layer updates from the two render nodes do not crash HWUI.
      */
     public static void drawNavigationBarBlurSource(View view, Canvas canvas) {
         if (WORKAROUND_BLUR_REFRESH) {
+            if (GlassBackdrop.isRecording() || isPlayerTransitioningOrCoveringBar()) {
+                return;
+            }
             try {
                 if (blurSourceViewRef.get() != view) {
                     blurSourceViewRef = new WeakReference<>(view);
                 }
                 ensureBlurRefreshRegistered(blurPivotBarRef.get());
                 GlassBackdrop.drawWithoutSurfaceViews(canvas, view);
-                return;
             } catch (Exception ex) {
                 Logger.printException(() -> "drawNavigationBarBlurSource failure", ex);
             }
+            return;
         }
         view.draw(canvas);
     }
@@ -1429,7 +1441,9 @@ public final class NavigationBarPatch {
                     blurPivotBarRef = new WeakReference<>(navigationBar);
                 }
                 ensureBlurRefreshRegistered(navigationBar);
-                if (navigationBar.isShown() && Float.compare(navigationBar.getTranslationY(), result) != 0) {
+                if (navigationBar.isShown()
+                        && !isPlayerTransitioningOrCoveringBar()
+                        && Float.compare(navigationBar.getTranslationY(), result) != 0) {
                     navigationBar.postInvalidateOnAnimation();
                 }
             } catch (Exception ex) {
