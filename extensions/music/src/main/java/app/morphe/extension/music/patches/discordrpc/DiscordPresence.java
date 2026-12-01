@@ -23,7 +23,6 @@ final class DiscordPresence {
 
     private static final int OPCODE_PRESENCE_UPDATE = 3;
     private static final int ACTIVITY_TYPE_LISTENING = 2;
-    private static final String ACTIVITY_NAME = "YouTube Music";
     private static final String TRACK_URL = "https://music.youtube.com/watch?v=";
 
     // Field limits of Discord activities.
@@ -46,7 +45,7 @@ final class DiscordPresence {
     static String listening(DiscordRpcManager.Track track, boolean playing, long startTimeMs,
                             @Nullable String imageAsset) throws JSONException {
         JSONObject activity = new JSONObject()
-                .put("name", ACTIVITY_NAME)
+                .put("name", Settings.DISCORD_RPC_ACTIVITY_NAME.get().text)
                 .put("type", ACTIVITY_TYPE_LISTENING)
                 .put("application_id", DiscordApi.APPLICATION_ID);
 

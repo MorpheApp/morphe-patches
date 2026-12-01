@@ -95,7 +95,17 @@ final class DiscordRpcManager {
     private static final int MAX_CACHED_ARTWORK = 64;
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
-    private final DiscordGateway gateway = new DiscordGateway(executor, this::onGatewayReady);
+    private final DiscordGateway gateway = new DiscordGateway(executor, new DiscordGateway.Listener() {
+        @Override
+        public void onReady() {
+            onGatewayReady();
+        }
+
+        @Override
+        public void onAuthenticationFailed() {
+            onGatewayAuthenticationFailed();
+        }
+    });
 
     // Main thread.
     @Nullable
@@ -127,6 +137,11 @@ final class DiscordRpcManager {
     private String artworkLookupVideoId;
     @Nullable
     private String failedArtworkVideoId;
+    /**
+     * If the token was already refreshed after Discord refused it,
+     * so a refused new token does not refresh again and again.
+     */
+    private boolean refreshedAfterRefusal;
 
     DiscordRpcManager() {
         VideoInformation.addVideoIdListener(videoId -> Utils.runOnMainThread(() -> {
@@ -228,10 +243,21 @@ final class DiscordRpcManager {
     // region Executor
 
     private void onGatewayReady() {
+        refreshedAfterRefusal = false;
         // A new session starts without a presence and with its own rate limit.
         cancelPendingUpdate();
         lastPayload = null;
         lastUpdateAtMs = 0;
+        requestUpdate();
+    }
+
+    private void onGatewayAuthenticationFailed() {
+        if (refreshedAfterRefusal) {
+            Logger.printInfo(() -> "Discord refused the refreshed access token");
+            return;
+        }
+        refreshedAfterRefusal = true;
+        DiscordAuth.invalidateAccessToken();
         requestUpdate();
     }
 
@@ -255,9 +281,10 @@ final class DiscordRpcManager {
     private void update() {
         pendingUpdate = null;
         try {
-            final String token = Settings.DISCORD_RPC_TOKEN.get().trim();
-            if (token.isEmpty()) return;
-            gateway.connect(token);
+            // Refreshing the token blocks the executor, which happens about once a week.
+            final String token = DiscordAuth.getAccessToken();
+            if (token == null) return;
+            gateway.connect(DiscordApi.authorization(token));
             // Once connected, the gateway calls onGatewayReady which updates again.
             if (!gateway.isReady()) return;
 

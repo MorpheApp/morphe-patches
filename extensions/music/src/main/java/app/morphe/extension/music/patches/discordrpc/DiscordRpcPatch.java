@@ -20,6 +20,22 @@ import app.morphe.extension.shared.Utils;
 public final class DiscordRpcPatch {
 
     /**
+     * Name of the activity, shown as "Listening to (name)".
+     */
+    public enum ActivityName {
+        YOUTUBE_MUSIC("YouTube Music"),
+        YT_MUSIC("YT Music"),
+        YOUTUBE_MUSIC_MORPHE("YouTube Music Morphe"),
+        YT_MUSIC_MORPHE("YT Music Morphe");
+
+        final String text;
+
+        ActivityName(String text) {
+            this.text = text;
+        }
+    }
+
+    /**
      * Created the first time it is needed, so nothing runs while the patch is off. Main thread only.
      */
     @Nullable
@@ -57,9 +73,9 @@ public final class DiscordRpcPatch {
     }
 
     /**
-     * Connects with the new token, or disconnects if the token was removed.
+     * Connects with the new account, or disconnects after logging out.
      */
-    public static void onTokenChanged() {
+    public static void onLoginChanged() {
         Utils.verifyOnMainThread();
         // Without a manager nothing has played yet, and the next track connects.
         if (manager == null) return;
@@ -71,11 +87,11 @@ public final class DiscordRpcPatch {
     }
 
     private static boolean isEnabled() {
-        return Settings.DISCORD_RPC_ENABLED.get() && !Settings.DISCORD_RPC_TOKEN.get().isBlank();
+        return Settings.DISCORD_RPC_ENABLED.get() && DiscordAuth.isLoggedIn();
     }
 
     /**
-     * @return Null if Discord Rich Presence is off or has no token.
+     * @return Null if Discord Rich Presence is off or not logged in.
      */
     @Nullable
     private static DiscordRpcManager getManager() {

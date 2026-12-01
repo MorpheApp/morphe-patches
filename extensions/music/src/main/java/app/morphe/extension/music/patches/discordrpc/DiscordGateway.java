@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit;
 import app.morphe.extension.shared.Logger;
 
 /**
- * Connection to the Discord gateway (API v10, JSON encoding) as the user of the token.
+ * Connection to the Discord gateway (API v10, JSON encoding), authorized with the OAuth access token.
  * <p>
  * All methods must be called on the executor, and all socket events are handled there too.
  */
@@ -31,6 +31,12 @@ final class DiscordGateway {
          * The session is ready for presence updates, after a new session or a resumed one.
          */
         void onReady();
+
+        /**
+         * Discord refused the token, such as after it expired.
+         * The gateway does not connect again until it gets another token.
+         */
+        void onAuthenticationFailed();
     }
 
     private static final String GATEWAY_URL = "wss://gateway.discord.gg";
@@ -69,6 +75,9 @@ final class DiscordGateway {
     @Nullable
     private DiscordWebSocket socket;
     private boolean ready;
+    /**
+     * Authorization of the access token, such as "Bearer abc".
+     */
     @Nullable
     private String token;
 
@@ -227,6 +236,9 @@ final class DiscordGateway {
             sessionId = null;
             resumeUrl = null;
             refused = true;
+            if (code == CLOSE_AUTHENTICATION_FAILED) {
+                listener.onAuthenticationFailed();
+            }
             return;
         }
         if (code == CLOSE_INVALID_SEQUENCE || code == CLOSE_SESSION_TIMED_OUT) {
