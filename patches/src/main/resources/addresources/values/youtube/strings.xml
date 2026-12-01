@@ -783,7 +783,9 @@ After a video with the Ask button is opened once, the feature works with all vid
     <string name="morphe_feed_download_flyout_button_summary">Adds a download item to the menus of feed videos that have none</string>
     <string name="morphe_download_force_4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them</string>
     <string name="morphe_download_audio_language_title">Preferred download audio language</string>
-    <string name="morphe_download_audio_language_summary">Language code of the audio track to save, such as de, ru or pt-BR. Videos without a track of this language save the default track. Leave empty to always save the default track</string>
+    <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
+    <string name="morphe_download_audio_language_summary_default">Downloads save the default audio track of the video</string>
+    <string name="morphe_download_audio_language_entry_default">Default audio track</string>
     <string name="morphe_download_quality_about_title">1080p not available</string>
     <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Miscellaneous settings</string>
     <string name="morphe_export_download_folder_title">Export saved videos</string>
