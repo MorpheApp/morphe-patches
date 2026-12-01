@@ -27,12 +27,14 @@ val openSpotifyLinksPatch = patch(
     name = "Open Spotify links",
     description = "Opens Spotify song, album and artist links in YouTube Music. " +
         "The links must be turned on in the \"Open by default\" settings of the app. " +
-        "Root installation is not supported."
+        "Root installation is not supported.",
+    // The share menu lists the app for all shared text, including text without a link.
+    default = false,
 ) {
     dependsOn(
         sharedExtensionPatch,
         // Adds the strings of the extension.
-        settingsPatch
+        settingsPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)

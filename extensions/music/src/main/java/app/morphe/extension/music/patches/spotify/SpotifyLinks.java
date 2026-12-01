@@ -53,6 +53,12 @@ final class SpotifyLinks {
     private static final Pattern ITEM_LINK = Pattern.compile(
             "https?://open\\.spotify\\.com/(?:intl-[a-zA-Z-]+/)?(track|album|artist)/([A-Za-z0-9]{22})");
 
+    /**
+     * Any open.spotify.com link. One that is not a song, album or artist, such as a playlist,
+     * is not loaded, as the tracks listed on its page are not what the link is for.
+     */
+    private static final Pattern OPEN_SPOTIFY_LINK = Pattern.compile("https?://open\\.spotify\\.com/.*");
+
     /** Any Spotify link, to find one in shared text. */
     private static final Pattern ANY_LINK = Pattern.compile(
             "https?://(?:open\\.spotify\\.com|spotify\\.link|spotify\\.app\\.link)/[^\\s\"'<>]+");
@@ -66,9 +72,6 @@ final class SpotifyLinks {
     private static final String DESCRIPTION_SEPARATOR = " \u00b7 ";
 
     private static final String OEMBED_URL = "https://open.spotify.com/oembed?url=";
-    private static final String YOUTUBE_MUSIC_WATCH_URL = "https://music.youtube.com/watch?v=";
-    private static final String YOUTUBE_MUSIC_PLAYLIST_URL = "https://music.youtube.com/playlist?list=";
-    private static final String YOUTUBE_MUSIC_CHANNEL_URL = "https://music.youtube.com/channel/";
 
     /**
      * Short links need a desktop browser, for a mobile one they redirect to an intent:// link.
@@ -86,6 +89,42 @@ final class SpotifyLinks {
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 5_000;
     private static final int READ_TIMEOUT_MILLISECONDS = 8_000;
 
+    /**
+     * Type of a Spotify link, and how to find it in YouTube Music.
+     */
+    private enum ItemType {
+        TRACK("track", SONGS_FILTER, "playlistItemData", "videoId",
+                "https://music.youtube.com/watch?v="),
+        ALBUM("album", ALBUMS_FILTER, "watchPlaylistEndpoint", "playlistId",
+                "https://music.youtube.com/playlist?list="),
+        ARTIST("artist", ARTISTS_FILTER, "browseEndpoint", "browseId",
+                "https://music.youtube.com/channel/");
+
+        /** Path segment of the Spotify link. */
+        final String path;
+        /** Search filter of the YouTube Music tab with this type. */
+        final String searchFilter;
+        /** Object of a search result row that has the ID. */
+        final String renderer;
+        final String idKey;
+        final String youTubeMusicUrl;
+
+        ItemType(String path, String searchFilter, String renderer, String idKey, String youTubeMusicUrl) {
+            this.path = path;
+            this.searchFilter = searchFilter;
+            this.renderer = renderer;
+            this.idKey = idKey;
+            this.youTubeMusicUrl = youTubeMusicUrl;
+        }
+
+        static ItemType fromPath(String path) {
+            for (ItemType type : values()) {
+                if (type.path.equals(path)) return type;
+            }
+            throw new IllegalArgumentException("Unknown type: " + path);
+        }
+    }
+
     private SpotifyLinks() {
     }
 
@@ -96,8 +135,9 @@ final class SpotifyLinks {
     static String findLink(@Nullable Intent intent) {
         if (intent == null) return null;
 
-        String text = Intent.ACTION_SEND.equals(intent.getAction())
-                ? intent.getStringExtra(Intent.EXTRA_TEXT)
+        // Shared text can be styled text instead of a String.
+        CharSequence text = Intent.ACTION_SEND.equals(intent.getAction())
+                ? intent.getCharSequenceExtra(Intent.EXTRA_TEXT)
                 : intent.getDataString();
         if (text == null) return null;
 
@@ -115,12 +155,12 @@ final class SpotifyLinks {
         Matcher item = followToItem(link);
         if (item == null) return null;
 
-        String type = item.group(1);
-        String spotifyUrl = "https://open.spotify.com/" + type + "/" + item.group(2);
+        ItemType type = ItemType.fromPath(item.group(1));
+        String spotifyUrl = "https://open.spotify.com/" + type.path + "/" + item.group(2);
 
         String query = readTitle(spotifyUrl);
         // The title of an artist page is already the artist.
-        if (!type.equals("artist")) {
+        if (type != ItemType.ARTIST) {
             String artist = readArtist(spotifyUrl);
             if (artist != null) query += " " + artist;
         }
@@ -147,6 +187,7 @@ final class SpotifyLinks {
         for (int redirect = 0; redirect <= MAX_REDIRECTS; redirect++) {
             Matcher matcher = ITEM_LINK.matcher(url);
             if (matcher.find()) return matcher;
+            if (OPEN_SPOTIFY_LINK.matcher(url).matches()) return null;
 
             HttpURLConnection connection = openConnection(url, DESKTOP_USER_AGENT);
             connection.setInstanceFollowRedirects(false);
@@ -191,46 +232,26 @@ final class SpotifyLinks {
     }
 
     /**
-     * @param type Type of the Spotify link: track, album or artist.
-     * @return Link of the top result, or null if there is none.
+     * @return YouTube Music link of the top result, or null if there is none.
      */
     @Nullable
-    private static String search(String query, String type) {
+    private static String search(String query, ItemType type) {
         try {
-            final String filter = switch (type) {
-                case "album" -> ALBUMS_FILTER;
-                case "artist" -> ARTISTS_FILTER;
-                default -> SONGS_FILTER;
-            };
             JSONObject results = requestWebRemix(SEARCH_URL, new JSONObject()
                     .put("query", query)
-                    .put("params", filter));
+                    .put("params", type.searchFilter));
             List<JSONObject> rows = new ArrayList<>();
             collectRenderers(results, "musicResponsiveListItemRenderer", rows);
             if (rows.isEmpty()) return null;
-            JSONObject topRow = rows.get(0);
 
-            return switch (type) {
-                case "album" -> link(topRow, "watchPlaylistEndpoint", "playlistId", YOUTUBE_MUSIC_PLAYLIST_URL);
-                case "artist" -> link(topRow, "browseEndpoint", "browseId", YOUTUBE_MUSIC_CHANNEL_URL);
-                default -> link(topRow, "playlistItemData", "videoId", YOUTUBE_MUSIC_WATCH_URL);
-            };
+            List<JSONObject> found = new ArrayList<>();
+            collectRenderers(rows.get(0), type.renderer, found);
+            String id = found.isEmpty() ? "" : found.get(0).optString(type.idKey);
+            return id.isEmpty() ? null : type.youTubeMusicUrl + id;
         } catch (Exception ex) {
             Logger.printInfo(() -> "Search failed: " + query, ex);
             return null;
         }
-    }
-
-    /**
-     * @return {@code url} followed by the {@code key} value of the first {@code renderer} in the row.
-     *         Null if the row has none.
-     */
-    @Nullable
-    private static String link(JSONObject row, String renderer, String key, String url) {
-        List<JSONObject> found = new ArrayList<>();
-        collectRenderers(row, renderer, found);
-        String id = found.isEmpty() ? "" : found.get(0).optString(key);
-        return id.isEmpty() ? null : url + id;
     }
 
     private static HttpURLConnection openConnection(String url, String userAgent) throws IOException {

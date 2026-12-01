@@ -51,6 +51,8 @@ public final class OpenSpotifyLinksActivity extends Activity {
 
             Intent finalTarget = target;
             Utils.runOnMainThread(() -> {
+                // Closed during the search, such as with the back button.
+                if (isFinishing()) return;
                 open(finalTarget, link);
                 finish();
             });
