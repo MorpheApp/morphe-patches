@@ -359,38 +359,26 @@ val navigationBarPatch = patch(
         // so the fixes do nothing if the flags are left to the account, as with the default navigation bar style.
 
         // The blurred background of the translucent navigation bar is drawn only if the canvas is
-        // hardware accelerated. On Android 12 and 13, SurfaceViews are skipped while recording the
-        // view behind the bar so concurrent surface position updates do not crash the app while
-        // the player moves. The transparent and opaque styles always leave the blur out.
+        // hardware accelerated. The transparent and opaque styles always leave it out. On Android 12
+        // and 13 the view behind the bar is drawn into the blur without the player surface, which
+        // crashes the app while the player moves.
         NavigationBarBlurDrawFingerprint.let {
+            navigationBarBlurSourceDrawFingerprint(it.originalClassDef).matchAllMethodIndicesForEach { index ->
+                val instruction = getInstruction(index)
+                val (viewRegister, canvasRegister) = instruction.registersUsed
+                val invoke = if (instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
+                    "invoke-static/range { v$viewRegister .. v$canvasRegister }"
+                } else {
+                    "invoke-static { v$viewRegister, v$canvasRegister }"
+                }
+
+                replaceInstruction(
+                    index,
+                    "$invoke, $EXTENSION_CLASS->drawNavigationBarBlurSource(Landroid/view/View;Landroid/graphics/Canvas;)V"
+                )
+            }
+
             it.method.apply {
-                instructions.withIndex()
-                    .filter { (_, instruction) ->
-                        val ref = instruction.getReference<MethodReference>()
-                        ref != null
-                                && ref.definingClass == "Landroid/view/View;"
-                                && ref.name == "draw"
-                                && ref.parameterTypes.size == 1
-                                && ref.parameterTypes[0].toString() == "Landroid/graphics/Canvas;"
-                                && ref.returnType == "V"
-                    }
-                    .asReversed()
-                    .forEach { (drawIndex, drawInstruction) ->
-                        val drawRegisters = drawInstruction.registersUsed
-                        val viewRegister = drawRegisters[0]
-                        val canvasRegister = drawRegisters[1]
-                        val invokeDraw = if (drawInstruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
-                            "invoke-static/range { v$viewRegister .. v$canvasRegister }"
-                        } else {
-                            "invoke-static { v$viewRegister, v$canvasRegister }"
-                        }
-
-                        replaceInstruction(
-                            drawIndex,
-                            "$invokeDraw, $EXTENSION_CLASS->drawNavigationBarBlurSource(Landroid/view/View;Landroid/graphics/Canvas;)V"
-                        )
-                    }
-
                 val index = it.instructionMatches[1].index
                 val hardwareAcceleratedRegister = getInstruction<OneRegisterInstruction>(index).registerA
 

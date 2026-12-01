@@ -369,6 +369,7 @@ final class GlassNavigationBarBlur {
         } finally {
             target.endRecording();
         }
+        // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
             target.setRenderEffect(createRenderEffect());
         }

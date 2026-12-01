@@ -65,10 +65,14 @@ final class AppBackdropDrawable extends Drawable {
     AppBackdropDrawable(View menu, float blurRadius) {
         this.menu = menu;
         this.blurRadius = blurRadius;
+        setRenderEffect();
+        appDrawListener = menu::postInvalidateOnAnimation;
+    }
+
+    private void setRenderEffect() {
         if (blurRadius > 0) {
             node.setRenderEffect(RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP));
         }
-        appDrawListener = menu::postInvalidateOnAnimation;
     }
 
     /**
@@ -140,9 +144,7 @@ final class AppBackdropDrawable extends Drawable {
         } finally {
             node.endRecording();
         }
-        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S && blurRadius > 0) {
-            node.setRenderEffect(RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP));
-        }
+        if (GlassBackdrop.RENEW_BLUR_AFTER_RECORDING) setRenderEffect();
 
         final int saveCount = canvas.save();
         canvas.clipRect(bounds);

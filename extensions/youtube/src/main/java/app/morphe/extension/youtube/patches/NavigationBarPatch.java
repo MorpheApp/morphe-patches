@@ -31,6 +31,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.WindowInsets;
@@ -952,212 +953,118 @@ public final class NavigationBarPatch {
     }
 
     /**
+     * The blurred background of the navigation bar draws a copy of the watch layout. Android 12 and 13
+     * crash if the player surface is drawn there too, as the two positions of the surface are sent to it
+     * from two threads at the same time while the player moves
+     * (<a href="https://github.com/MorpheApp/morphe-patches/pull/3684#issuecomment-6322984709">...</a>),
+     * so the copy is drawn without the surface ({@link #drawNavigationBarBlurSource(View, Canvas)}).
+     */
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    private static final boolean BLUR_WITHOUT_SURFACES = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
+
+    /**
+     * The navigation bar, which draws the blur again when the copied views change. Android 12 and 13 only.
+     */
+    private static WeakReference<View> blurNavigationBarRef = new WeakReference<>(null);
+
+    /**
+     * The view the blur is a copy of. Android 12 and 13 only.
+     */
+    private static WeakReference<View> blurSourceRef = new WeakReference<>(null);
+
+    /**
      * Injection point.
      * <p>
-     * The blurred background of the navigation bar draws a copy of the watch layout into a blurred
-     * render node (Android 12 and later). On Android 12 and 13, {@link #drawNavigationBarBlurSource}
-     * skips {@link android.view.SurfaceView}s so the player surface is not drawn twice in the same
-     * frame, which otherwise crashes the app while the player moves
-     * (<a href="https://github.com/MorpheApp/morphe-patches/pull/3684#issuecomment-6322984709">...</a>).
-     * With {@link NavigationBarStyle#TRANSPARENT} and {@link NavigationBarStyle#OPAQUE} the copy
-     * is not drawn either, so the bar keeps its translucent color, without the blur.
+     * With {@link NavigationBarStyle#TRANSPARENT} and {@link NavigationBarStyle#OPAQUE} the copy of the
+     * watch layout is not drawn, so the bar keeps its translucent color, without the blur. On Android 12
+     * and 13 it is also left out while the player slides or covers the bar, where it can still crash the app.
      *
      * @param hardwareAccelerated If the canvas is hardware accelerated, which the blur is drawn for.
      */
     public static boolean useNavigationBarBlur(boolean hardwareAccelerated) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-            return false;
-        }
-
-        if (WORKAROUND_BLUR_REFRESH && isPlayerTransitioningOrCoveringBar()) {
-            return false;
-        }
-
-        return hardwareAccelerated && !(translucentNavigationBarBackgroundForced
+        return hardwareAccelerated && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && !(translucentNavigationBarBackgroundForced
                 && (NAVIGATION_BAR_STYLE == NavigationBarStyle.TRANSPARENT
-                || NAVIGATION_BAR_STYLE == NavigationBarStyle.OPAQUE));
+                || NAVIGATION_BAR_STYLE == NavigationBarStyle.OPAQUE))
+                && !(BLUR_WITHOUT_SURFACES && isPlayerMovingOrCoveringBar());
     }
 
-    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
-    private static final boolean WORKAROUND_BLUR_REFRESH =
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                    && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
-
-    private static final long BLUR_REFRESH_EARLY_DELAY_MS = 150;
-    private static final long BLUR_REFRESH_LATE_DELAY_MS = 350;
-    private static final int BLUR_STATE_TREE_DEPTH = 2;
-
-    private static WeakReference<View> blurPivotBarRef = new WeakReference<>(null);
-    private static WeakReference<View> blurRegisteredPivotBarRef = new WeakReference<>(null);
-    private static WeakReference<View> blurSourceViewRef = new WeakReference<>(null);
-    private static boolean blurPlayerObserverRegistered;
-
-    private static final Runnable invalidateBlurPivotBarEarly = NavigationBarPatch::invalidateBlurPivotBar;
-    private static final Runnable invalidateBlurPivotBarLate = NavigationBarPatch::invalidateBlurPivotBar;
-
-    private static boolean isPlayerTransitioningOrCoveringBar() {
+    private static boolean isPlayerMovingOrCoveringBar() {
         PlayerType type = PlayerType.getCurrent();
         return !type.isNoneHiddenOrMinimized() && type != PlayerType.INLINE_MINIMAL;
-    }
-
-    private static void invalidateBlurPivotBar() {
-        View bar = blurPivotBarRef.get();
-        if (bar != null && bar.isAttachedToWindow() && bar.isShown() && !isPlayerTransitioningOrCoveringBar()) {
-            bar.invalidate();
-        }
-    }
-
-    private static void scheduleBlurRefresh() {
-        Utils.runOnMainThread(() -> {
-            View bar = blurPivotBarRef.get();
-            if (bar == null || !bar.isAttachedToWindow() || blurSourceViewRef.get() == null) return;
-            if (bar.isShown() && !isPlayerTransitioningOrCoveringBar()) {
-                bar.invalidate();
-                bar.postInvalidateOnAnimation();
-            }
-            bar.removeCallbacks(invalidateBlurPivotBarEarly);
-            bar.removeCallbacks(invalidateBlurPivotBarLate);
-            bar.postDelayed(invalidateBlurPivotBarEarly, BLUR_REFRESH_EARLY_DELAY_MS);
-            bar.postDelayed(invalidateBlurPivotBarLate, BLUR_REFRESH_LATE_DELAY_MS);
-        });
-    }
-
-    /**
-     * On Android 12 and 13, {@link GlassBackdrop#drawWithoutSurfaceViews} walks {@link ViewGroup}s
-     * containing an external surface manually instead of attaching their children's live render nodes,
-     * and blur recording is paused while the player is sliding or covering the bar.
-     * Visibility, alpha, and translation changes during player transitions (such as minimizing a video)
-     * can leave YouTube's {@code frostedGlassRenderNode} holding a stale frame until {@code PivotBar}
-     * is invalidated. Registered lazily only once navigation bar blur actually draws.
-     */
-    @RequiresApi(Build.VERSION_CODES.S)
-    private static void ensureBlurRefreshRegistered(@Nullable View pivotBar) {
-        if (!WORKAROUND_BLUR_REFRESH || pivotBar == null
-                || blurSourceViewRef.get() == null
-                || blurRegisteredPivotBarRef.get() == pivotBar) {
-            return;
-        }
-
-        blurRegisteredPivotBarRef = new WeakReference<>(pivotBar);
-
-        if (!blurPlayerObserverRegistered) {
-            blurPlayerObserverRegistered = true;
-            PlayerType.getOnChange().addObserver(type -> {
-                if (type.isNoneHiddenOrMinimized() || type == PlayerType.INLINE_MINIMAL) {
-                    scheduleBlurRefresh();
-                }
-            });
-        }
-
-        pivotBar.getViewTreeObserver().addOnScrollChangedListener(() -> {
-            if (blurRegisteredPivotBarRef.get() == pivotBar
-                    && blurSourceViewRef.get() != null
-                    && pivotBar.isShown()
-                    && !isPlayerTransitioningOrCoveringBar()) {
-                pivotBar.invalidate();
-            }
-        });
-
-        int[] lastStateHash = {0};
-        boolean[] hadState = {false};
-        pivotBar.getViewTreeObserver().addOnPreDrawListener(() -> {
-            try {
-                if (blurRegisteredPivotBarRef.get() != pivotBar) return true;
-                View source = blurSourceViewRef.get();
-                if (source == null || !pivotBar.isShown() || isPlayerTransitioningOrCoveringBar()) {
-                    hadState[0] = false;
-                    return true;
-                }
-
-                final int hash = computeBlurStateHash(pivotBar, source);
-                if (!hadState[0] || hash != lastStateHash[0]) {
-                    hadState[0] = true;
-                    lastStateHash[0] = hash;
-                    pivotBar.invalidate();
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "Navigation bar blur pre-draw refresh failure", ex);
-            }
-            return true;
-        });
-    }
-
-    @RequiresApi(Build.VERSION_CODES.S)
-    private static int computeBlurStateHash(View pivotBar, View source) {
-        int hash = 17;
-        hash = 31 * hash + pivotBar.getVisibility();
-        hash = 31 * hash + pivotBar.getTop();
-        hash = 31 * hash + pivotBar.getHeight();
-        hash = 31 * hash + Math.round(pivotBar.getTranslationY());
-        hash = 31 * hash + Math.round(pivotBar.getAlpha() * 255f);
-        return mixViewStateHash(hash, source, BLUR_STATE_TREE_DEPTH);
-    }
-
-    @RequiresApi(Build.VERSION_CODES.S)
-    private static int mixViewStateHash(int hash, View view, int depth) {
-        hash = 31 * hash + System.identityHashCode(view);
-        hash = 31 * hash + view.getVisibility();
-        hash = 31 * hash + Math.round(view.getAlpha() * 255f);
-        hash = 31 * hash + view.getLeft();
-        hash = 31 * hash + view.getTop();
-        hash = 31 * hash + view.getWidth();
-        hash = 31 * hash + view.getHeight();
-        hash = 31 * hash + Math.round(view.getTranslationX());
-        hash = 31 * hash + Math.round(view.getTranslationY());
-        hash = 31 * hash + view.getScrollY();
-
-        if (view instanceof ViewGroup group) {
-            final int count = group.getChildCount();
-            hash = 31 * hash + count;
-            if (depth > 0) {
-                for (int i = 0; i < count; i++) {
-                    View child = group.getChildAt(i);
-                    if (GlassBackdrop.isExternalSurfaceView(child)) continue;
-                    hash = mixViewStateHash(hash, child, depth - 1);
-                }
-            } else if (GlassBackdrop.holdsSurfaceView(group)) {
-                for (int i = 0; i < count; i++) {
-                    View child = group.getChildAt(i);
-                    if (GlassBackdrop.isExternalSurfaceView(child)) continue;
-                    if (child instanceof ViewGroup childGroup && GlassBackdrop.holdsSurfaceView(childGroup)) {
-                        hash = mixViewStateHash(hash, child, 0);
-                    } else {
-                        hash = 31 * hash + System.identityHashCode(child);
-                        hash = 31 * hash + child.getVisibility();
-                        hash = 31 * hash + Math.round(child.getAlpha() * 255f);
-                        hash = 31 * hash + child.getTop();
-                        hash = 31 * hash + Math.round(child.getTranslationY());
-                    }
-                }
-            }
-        }
-        return hash;
     }
 
     /**
      * Injection point.
      * <p>
-     * Draws the view recorded into the blurred background of the translucent navigation bar.
-     * On Android 12 and 13, {@link android.view.SurfaceView}s and {@link android.view.TextureView}s
-     * are skipped so concurrent surface/layer updates from the two render nodes do not crash HWUI.
+     * Draws the watch layout into the blurred background of the navigation bar. On Android 12 and 13
+     * it is drawn without the videos ({@link GlassBackdrop#drawWithoutSurfaceViews(Canvas, View)}).
+     * The views around the player are then copied instead of referenced, so the bar is drawn again
+     * when they change ({@link BlurSourceWatcher}).
      */
-    public static void drawNavigationBarBlurSource(View view, Canvas canvas) {
-        if (WORKAROUND_BLUR_REFRESH) {
-            if (GlassBackdrop.isRecording() || isPlayerTransitioningOrCoveringBar()) {
-                return;
-            }
-            try {
-                if (blurSourceViewRef.get() != view) {
-                    blurSourceViewRef = new WeakReference<>(view);
-                }
-                ensureBlurRefreshRegistered(blurPivotBarRef.get());
-                GlassBackdrop.drawWithoutSurfaceViews(canvas, view);
-            } catch (Exception ex) {
-                Logger.printException(() -> "drawNavigationBarBlurSource failure", ex);
-            }
+    public static void drawNavigationBarBlurSource(View source, Canvas canvas) {
+        if (!BLUR_WITHOUT_SURFACES) {
+            source.draw(canvas);
             return;
         }
-        view.draw(canvas);
+
+        try {
+            // The watch layout holds glass views that draw a blurred copy of the page.
+            // Inside such a copy, the blur of the bar is left out.
+            if (GlassBackdrop.isRecording()) return;
+
+            if (blurSourceRef.get() != source) {
+                blurSourceRef = new WeakReference<>(source);
+                source.getViewTreeObserver().addOnPreDrawListener(new BlurSourceWatcher(source));
+            }
+            GlassBackdrop.drawWithoutSurfaceViews(canvas, source);
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawNavigationBarBlurSource failure", ex);
+        }
+    }
+
+    /**
+     * Draws the navigation bar again when the views copied into its blur change, or when the blur
+     * was left out while the player moved. Android 12 and 13 only.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static final class BlurSourceWatcher implements ViewTreeObserver.OnPreDrawListener {
+        private final WeakReference<View> sourceRef;
+        private boolean blurDrawn;
+        private int drawnStateHash;
+
+        BlurSourceWatcher(View source) {
+            sourceRef = new WeakReference<>(source);
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            try {
+                View source = sourceRef.get();
+                if (source == null) return true;
+                if (blurSourceRef.get() != source) {
+                    source.getViewTreeObserver().removeOnPreDrawListener(this);
+                    return true;
+                }
+
+                View navigationBar = blurNavigationBarRef.get();
+                if (navigationBar == null || !navigationBar.isShown() || isPlayerMovingOrCoveringBar()) {
+                    blurDrawn = false;
+                    return true;
+                }
+
+                final int hash = GlassBackdrop.copiedStateHash(source);
+                if (!blurDrawn || hash != drawnStateHash) {
+                    blurDrawn = true;
+                    drawnStateHash = hash;
+                    navigationBar.invalidate();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "BlurSourceWatcher onPreDraw failure", ex);
+            }
+            return true;
+        }
     }
 
     public static int getKeyboardMargin(int original) {
@@ -1413,17 +1320,8 @@ public final class NavigationBarPatch {
      * Called whenever the navigation bar is measured.
      */
     public static int getNavigationBarHeightMeasureSpec(View navigationBar, int heightMeasureSpec) {
-        if (WORKAROUND_BLUR_REFRESH) {
-            try {
-                if (blurPivotBarRef.get() != navigationBar) {
-                    blurPivotBarRef = new WeakReference<>(navigationBar);
-                }
-                if (blurSourceViewRef.get() != null) {
-                    ensureBlurRefreshRegistered(navigationBar);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "getNavigationBarHeightMeasureSpec blur refresh failure", ex);
-            }
+        if (BLUR_WITHOUT_SURFACES && blurNavigationBarRef.get() != navigationBar) {
+            blurNavigationBarRef = new WeakReference<>(navigationBar);
         }
         return YouTubeGlassNavigationBar.getHeightMeasureSpec(navigationBar, heightMeasureSpec);
     }
@@ -1434,23 +1332,7 @@ public final class NavigationBarPatch {
      * Called whenever the vertical translation of the navigation bar is set.
      */
     public static float getNavigationBarTranslationY(View navigationBar, float translationY) {
-        final float result = YouTubeGlassNavigationBar.getTranslationY(navigationBar, translationY);
-        if (WORKAROUND_BLUR_REFRESH && blurSourceViewRef.get() != null) {
-            try {
-                if (blurPivotBarRef.get() != navigationBar) {
-                    blurPivotBarRef = new WeakReference<>(navigationBar);
-                }
-                ensureBlurRefreshRegistered(navigationBar);
-                if (navigationBar.isShown()
-                        && !isPlayerTransitioningOrCoveringBar()
-                        && Float.compare(navigationBar.getTranslationY(), result) != 0) {
-                    navigationBar.postInvalidateOnAnimation();
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "getNavigationBarTranslationY blur refresh failure", ex);
-            }
-        }
-        return result;
+        return YouTubeGlassNavigationBar.getTranslationY(navigationBar, translationY);
     }
 
     /**
