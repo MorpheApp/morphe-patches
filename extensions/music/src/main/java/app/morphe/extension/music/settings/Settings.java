@@ -430,6 +430,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting DISCORD_RPC_REFRESH_TOKEN = new StringSetting("morphe_music_discord_rpc_refresh_token", "", false, false);
     public static final LongSetting DISCORD_RPC_TOKEN_EXPIRY = new LongSetting("morphe_music_discord_rpc_token_expiry", 0L, false, false);
     public static final StringSetting DISCORD_RPC_USER_NAME = new StringSetting("morphe_music_discord_rpc_user_name", "", false, false);
+    public static final StringSetting DISCORD_RPC_LOGIN_STATE = new StringSetting("morphe_music_discord_rpc_login_state", "", false, false);
+    public static final StringSetting DISCORD_RPC_LOGIN_VERIFIER = new StringSetting("morphe_music_discord_rpc_login_verifier", "", false, false);
     public static final BooleanSetting DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_music_discord_rpc_show_timestamps", TRUE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_music_discord_rpc_show_album", FALSE, false, parent(DISCORD_RPC_ENABLED));
     public static final BooleanSetting DISCORD_RPC_SHOW_BUTTONS = new BooleanSetting("morphe_music_discord_rpc_show_buttons", TRUE, false, parent(DISCORD_RPC_ENABLED));

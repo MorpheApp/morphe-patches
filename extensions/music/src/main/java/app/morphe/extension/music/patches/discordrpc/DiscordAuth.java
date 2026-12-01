@@ -38,8 +38,7 @@ import app.morphe.extension.shared.requests.Requester;
 public final class DiscordAuth {
 
     /**
-     * Registered with the Discord application. The login page never loads it,
-     * the login WebView handles it.
+     * Registered with the Discord application. {@link DiscordLoginRedirectActivity} receives it.
      */
     public static final String REDIRECT_URI = "morphediscord://oauth2/callback";
 
@@ -62,21 +61,6 @@ public final class DiscordAuth {
 
     private static final SecureRandom random = new SecureRandom();
 
-    /**
-     * A started authorization, which the redirect of the login page completes.
-     */
-    public static final class Authorization {
-        public final String url;
-        private final String state;
-        private final String verifier;
-
-        private Authorization(String url, String state, String verifier) {
-            this.url = url;
-            this.state = state;
-            this.verifier = verifier;
-        }
-    }
-
     private DiscordAuth() {
     }
 
@@ -84,9 +68,17 @@ public final class DiscordAuth {
         return !Settings.DISCORD_RPC_REFRESH_TOKEN.get().isEmpty();
     }
 
-    public static Authorization startAuthorization() {
+    /**
+     * Starts an authorization, which the redirect of the login page completes.
+     * The state and verifier are saved, since this app may be stopped while the browser is open.
+     *
+     * @return The URL of the Discord login page.
+     */
+    static String startAuthorization() {
         String verifier = randomBase64(VERIFIER_BYTES);
         String state = randomBase64(STATE_BYTES);
+        Settings.DISCORD_RPC_LOGIN_STATE.save(state);
+        Settings.DISCORD_RPC_LOGIN_VERIFIER.save(verifier);
         String url = Uri.parse(AUTHORIZE_URL).buildUpon()
                 .appendQueryParameter("client_id", DiscordApi.APPLICATION_ID)
                 .appendQueryParameter("response_type", "code")
@@ -97,7 +89,7 @@ public final class DiscordAuth {
                 .appendQueryParameter("code_challenge_method", "S256")
                 .build()
                 .toString();
-        return new Authorization(url, state, verifier);
+        return url;
     }
 
     /**
@@ -106,15 +98,23 @@ public final class DiscordAuth {
      * @param redirect The redirect URI with the result of the login page.
      * @throws IOException If the user declined, or the exchange failed.
      */
-    public static void completeAuthorization(Authorization authorization, Uri redirect)
-            throws IOException, JSONException {
+    static void completeAuthorization(Uri redirect) throws IOException, JSONException {
         Utils.verifyOffMainThread();
+        final String verifier;
+        synchronized (DiscordAuth.class) {
+            String state = Settings.DISCORD_RPC_LOGIN_STATE.get();
+            // Another login page, or a redirect that did not come from Discord.
+            if (state.isEmpty() || !state.equals(redirect.getQueryParameter("state"))) {
+                throw new IOException("State mismatch");
+            }
+            verifier = Settings.DISCORD_RPC_LOGIN_VERIFIER.get();
+            // The authorization can be completed only once.
+            Settings.DISCORD_RPC_LOGIN_STATE.resetToDefault();
+            Settings.DISCORD_RPC_LOGIN_VERIFIER.resetToDefault();
+        }
         String error = redirect.getQueryParameter("error");
         if (error != null) {
             throw new IOException(error);
-        }
-        if (!authorization.state.equals(redirect.getQueryParameter("state"))) {
-            throw new IOException("State mismatch");
         }
         String code = redirect.getQueryParameter("code");
         if (code == null) {
@@ -124,7 +124,7 @@ public final class DiscordAuth {
         JSONObject tokens = requestTokens("grant_type=authorization_code"
                 + "&code=" + encode(code)
                 + "&redirect_uri=" + encode(REDIRECT_URI)
-                + "&code_verifier=" + encode(authorization.verifier));
+                + "&code_verifier=" + encode(verifier));
         synchronized (DiscordAuth.class) {
             saveTokens(tokens);
         }

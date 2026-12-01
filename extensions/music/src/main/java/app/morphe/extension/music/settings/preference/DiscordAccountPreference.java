@@ -9,33 +9,35 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.annotation.SuppressLint;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
+import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
 
-import app.morphe.extension.music.patches.discordrpc.DiscordApi;
 import app.morphe.extension.music.patches.discordrpc.DiscordAuth;
+import app.morphe.extension.music.patches.discordrpc.DiscordLoginActivity;
 import app.morphe.extension.music.patches.discordrpc.DiscordRpcPatch;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
- * Logs in to Discord with OAuth2 in a WebView, and logs out.
+ * Logs in to Discord with OAuth2 in the browser, and logs out.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class DiscordAccountPreference extends Preference {
+
+    /**
+     * Updates the summary when the login completes, which happens after the browser closed.
+     * Shared preferences keep listeners as weak references, so this field keeps it.
+     */
+    private final SharedPreferences.OnSharedPreferenceChangeListener accountListener = (preferences, key) -> {
+        if (Settings.DISCORD_RPC_REFRESH_TOKEN.key.equals(key)
+                || Settings.DISCORD_RPC_USER_NAME.key.equals(key)) {
+            updateSummary();
+        }
+    };
 
     public DiscordAccountPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -61,6 +63,7 @@ public class DiscordAccountPreference extends Preference {
         setSelectable(true);
         setPersistent(false);
         updateSummary();
+        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(accountListener);
     }
 
     private void updateSummary() {
@@ -83,7 +86,7 @@ public class DiscordAccountPreference extends Preference {
     @Override
     protected void onClick() {
         if (!DiscordAuth.isLoggedIn()) {
-            showLoginDialog();
+            DiscordLoginActivity.start(getContext());
             return;
         }
 
@@ -118,86 +121,5 @@ public class DiscordAccountPreference extends Preference {
     private void onLoginChanged() {
         updateSummary();
         DiscordRpcPatch.onLoginChanged();
-    }
-
-    // JavaScript is required by the Discord login page.
-    @SuppressLint("SetJavaScriptEnabled")
-    private void showLoginDialog() {
-        Context context = getContext();
-        WebView webView;
-        try {
-            webView = new WebView(context);
-        } catch (Exception ex) {
-            // WebView is missing or disabled.
-            Logger.printException(() -> "Could not create the Discord login WebView", ex);
-            return;
-        }
-
-        WebSettings settings = webView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(false);
-        settings.setSaveFormData(false);
-
-        DiscordAuth.Authorization authorization = DiscordAuth.startAuthorization();
-
-        Dialog dialog = new Dialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(webView, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        dialog.setOnDismissListener(d -> {
-            webView.stopLoading();
-            webView.destroy();
-        });
-
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                if (uri.toString().startsWith(DiscordAuth.REDIRECT_URI)) {
-                    dialog.dismiss();
-                    completeLogin(authorization, uri);
-                    return true;
-                }
-                if ("https".equals(uri.getScheme())) {
-                    return false;
-                }
-                // Links to other apps.
-                try {
-                    context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Could not open link", ex);
-                }
-                return true;
-            }
-        });
-
-        dialog.show();
-        webView.loadUrl(authorization.url);
-    }
-
-    private void completeLogin(DiscordAuth.Authorization authorization, Uri redirect) {
-        Utils.runOnBackgroundThread(() -> {
-            try {
-                DiscordAuth.completeAuthorization(authorization, redirect);
-                try {
-                    Settings.DISCORD_RPC_USER_NAME.save(DiscordApi.fetchUserName(
-                            Settings.DISCORD_RPC_ACCESS_TOKEN.get()));
-                } catch (Exception ex) {
-                    // Only the summary shows the name.
-                    Logger.printInfo(() -> "Could not fetch the Discord user name", ex);
-                }
-                Utils.runOnMainThread(() -> {
-                    onLoginChanged();
-                    Utils.showToastShort(str("morphe_music_discord_rpc_account_summary_logged_in",
-                            getUserName()));
-                });
-            } catch (Exception ex) {
-                Logger.printInfo(() -> "Discord login failed", ex);
-                Utils.runOnMainThread(() -> Utils.showToastLong(
-                        str("morphe_music_discord_rpc_account_login_failed", ex.getMessage())));
-            }
-        });
     }
 }

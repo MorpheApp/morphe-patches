@@ -27,6 +27,10 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/discordrpc/DiscordRpcPatch;"
+private const val LOGIN_ACTIVITY_CLASS_NAME =
+    "app.morphe.extension.music.patches.discordrpc.DiscordLoginActivity"
+private const val LOGIN_REDIRECT_ACTIVITY_CLASS_NAME =
+    "app.morphe.extension.music.patches.discordrpc.DiscordLoginRedirectActivity"
 
 @Suppress("unused")
 val discordRpcPatch = patch(
@@ -98,6 +102,41 @@ val discordRpcPatch = patch(
             // Since Android 11, the Discord app and its RPC service are only visible if declared.
             manifest.elements("queries").first().appendChild("package") {
                 setAttribute("android:name", "com.discord")
+            }
+
+            val application = manifest.elements("application").first()
+            // Opens the Discord login page in the browser, and stays below it.
+            application.appendChild("activity") {
+                setAttribute("android:name", LOGIN_ACTIVITY_CLASS_NAME)
+                setAttribute("android:exported", "false")
+                setAttribute("android:excludeFromRecents", "true")
+                setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
+            }
+            // Receives the redirect of the Discord login page.
+            application.appendChild("activity") {
+                setAttribute("android:name", LOGIN_REDIRECT_ACTIVITY_CLASS_NAME)
+                setAttribute("android:exported", "true")
+                setAttribute("android:excludeFromRecents", "true")
+                setAttribute("android:noHistory", "true")
+                // The activity finishes before it is shown.
+                setAttribute("android:theme", "@android:style/Theme.NoDisplay")
+                appendChild("intent-filter") {
+                    appendChild("action") {
+                        setAttribute("android:name", "android.intent.action.VIEW")
+                    }
+                    appendChild("category") {
+                        setAttribute("android:name", "android.intent.category.DEFAULT")
+                    }
+                    appendChild("category") {
+                        setAttribute("android:name", "android.intent.category.BROWSABLE")
+                    }
+                    // Must match the redirect URI of DiscordAuth.
+                    appendChild("data") {
+                        setAttribute("android:scheme", "morphediscord")
+                        setAttribute("android:host", "oauth2")
+                        setAttribute("android:path", "/callback")
+                    }
+                }
             }
         }
     }
