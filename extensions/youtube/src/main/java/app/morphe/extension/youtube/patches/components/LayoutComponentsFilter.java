@@ -95,6 +95,15 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String LOCKUP_TEMPLATE = "lockup.e";
     /**
+     * Field path of the badge of the metadata of a video: badge model, view model holder, badge view model.
+     */
+    private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, 1147};
+    private static final int BADGE_ICON_FIELD = 7;
+    /**
+     * Icon of the 'Members only' badge of the videos of channel memberships.
+     */
+    private static final String MEMBERS_ONLY_BADGE_ICON = "yt_fill_experimental_star_circle";
+    /**
      * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
      */
     private static final String LOCKUP_MIX_ICON = "_mix_";
@@ -632,7 +641,7 @@ public final class LayoutComponentsFilter extends Filter {
         // 'Members only' badge of the videos of channel memberships.
         membersOnlyBadgeIconBuffer = new ByteArrayFilterGroup(
                 null,
-                "yt_fill_experimental_star_circle"
+                MEMBERS_ONLY_BADGE_ICON
         );
 
         // Labels such as 'Auto-dubbed' or 'Hyped' in the metadata of the feed cards of a newer A/B test.
@@ -758,6 +767,28 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private boolean isVideoLabelBadge(byte[] buffer) {
         boolean hasLabelIcon = false;
+
+        // The theme of the badge is before its text and icon in the elements of a newer A/B test,
+        // so the icon is read from its field, and is searched before the theme only without the field.
+        boolean hasBadgeModel = false;
+        List<ProtoNode> element = ProtoNode.parse(buffer);
+        if (element != null) {
+            for (ProtoNode model : ProtoNode.findMessages(element, BADGE_VIEW_MODEL_PATH)) {
+                hasBadgeModel = true;
+                ProtoNode icon = ProtoNode.field(model.children, BADGE_ICON_FIELD);
+                if (icon == null || !icon.isText()) {
+                    continue;
+                }
+                String iconName = icon.getText();
+                if (iconName.startsWith(MEMBERS_ONLY_BADGE_ICON)) {
+                    return false;
+                }
+                hasLabelIcon |= Utils.startsWithAny(iconName, "yt_fill_", "yt_outline_");
+            }
+        }
+        if (hasBadgeModel) {
+            return hasLabelIcon;
+        }
 
         FilterGroupResult badge = videoLabelsBuffer.check(buffer);
         while (badge.isFiltered()) {
