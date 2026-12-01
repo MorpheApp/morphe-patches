@@ -2896,7 +2896,13 @@ public final class NativePlaylistQueuePatch {
 
     public static boolean prepareSessionQueue(PlaybackSessionSnapshot.Queue saved, long positionMilliseconds) {
         if (saved.nativeRepeatMode() == null || !isPatchIncluded()
-                || !AddToQueuePatch.isNativeQueueEnabled() || !canStartQueue()) {
+                || !AddToQueuePatch.isNativeQueueEnabled() || ShortsPlayerState.isOpen()) {
+            return false;
+        }
+        // The session is opened only if the new activity has no open player. If the task was swiped away while the
+        // process was kept alive, the player type and the queue are still the ones of the player that was closed.
+        releaseNativeQueue();
+        if (queue != null) {
             return false;
         }
         var candidate = PlaylistQueue.fromSavedVideoIds(saved.videoIds(), saved.selectedIndex(), saved.nativeRepeatMode());

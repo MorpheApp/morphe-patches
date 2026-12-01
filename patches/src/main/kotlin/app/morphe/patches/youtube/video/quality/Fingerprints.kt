@@ -688,30 +688,9 @@ internal object VideoQualityItemSetResolutionFingerprint : Fingerprint(
     )
 )
 
-internal object ShowVideoQualityQuickMenuFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    strings = listOf("VIDEO_QUALITIES_QUICK_MENU_BOTTOM_SHEET_FRAGMENT"),
-    filters = listOf(
-        opcode(Opcode.MOVE_RESULT),
-        opcode(
-            opcode = Opcode.IF_NEZ,
-            location = MatchAfterWithin(3)
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            name = "getSupportFragmentManager",
-            location = MatchAfterWithin(3)
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = listOf("L", "Ljava/lang/String;"),
-            returnType = "V",
-            location = MatchAfterWithin(5)
-        )
-    )
-)
-
+/**
+ * Opens the menu with all the qualities (if the parameter is true), or the quick menu.
+ */
 internal object ShortsQualityMenuFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = listOf("Z"),
@@ -720,17 +699,6 @@ internal object ShortsQualityMenuFingerprint : Fingerprint(
         resourceLiteral(
             type = ResourceType.STRING,
             name = "video_quality_unavailable_announcement"
-        )
-    )
-)
-
-internal object ShortsQualityConstructorFingerprint : Fingerprint(
-    classFingerprint = ShortsQualityMenuFingerprint,
-    name = "<init>",
-    filters = listOf(
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this"
         )
     )
 )

@@ -14,10 +14,6 @@ import android.support.v7.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.annotation.NonNull;
-
-import java.lang.ref.WeakReference;
-
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.components.AdvancedVideoQualityMenuFilter;
@@ -28,25 +24,6 @@ import app.morphe.extension.youtube.settings.Settings;
  */
 @SuppressWarnings("unused")
 public final class AdvancedVideoQualityMenuPatch {
-
-    /**
-     * Interface to use obfuscated methods.
-     */
-    public interface ShortsQualityMenuInterface {
-        // Method is added during patching.
-        void patch_showShortsQualityMenu();
-    }
-
-    private static WeakReference<ShortsQualityMenuInterface> shortsQualityMenuRef = new WeakReference<>(null);
-
-    /**
-     * Injection point.
-     * <p>
-     * Shorts quality flyout.
-     */
-    public static void initialize(@NonNull ShortsQualityMenuInterface shortsQualityMenu) {
-        shortsQualityMenuRef = new WeakReference<>(shortsQualityMenu);
-    }
 
     /**
      * Injection point.  Regular videos.
@@ -93,17 +70,11 @@ public final class AdvancedVideoQualityMenuPatch {
     /**
      * Injection point.
      * <p>
-     * Shorts quality flyout.
+     * Old type of the quality flyout, such as in Shorts.
+     *
+     * @param original If the menu with all the qualities is opened, instead of the quick menu.
      */
-    public static boolean showShortsQualityMenu() {
-        if (Settings.ADVANCED_VIDEO_QUALITY_MENU.get()) {
-            ShortsQualityMenuInterface shortsQualityMenu = shortsQualityMenuRef.get();
-            if (shortsQualityMenu != null) {
-                Utils.runOnMainThread(shortsQualityMenu::patch_showShortsQualityMenu);
-                return true;
-            }
-        }
-
-        return false;
+    public static boolean openAdvancedQualityMenu(boolean original) {
+        return original || Settings.ADVANCED_VIDEO_QUALITY_MENU.get();
     }
 }
