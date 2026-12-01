@@ -336,6 +336,56 @@ internal object MiniplayerSideSnapFingerprint : Fingerprint(
     )
 )
 
+// Matches controller layout resize callback (N(II) / M(II)) at setBounds(cornerRect()).
+internal fun miniplayerLayoutResizeFingerprint(controllerType: String) = Fingerprint(
+    definingClass = controllerType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        anyInstruction(
+            methodCall(
+                opcode = Opcode.INVOKE_VIRTUAL,
+                definingClass = controllerType,
+                parameters = emptyList(),
+                returnType = "Landroid/graphics/Rect;"
+            ),
+            methodCall(
+                opcode = Opcode.INVOKE_DIRECT,
+                definingClass = controllerType,
+                parameters = emptyList(),
+                returnType = "Landroid/graphics/Rect;"
+            )
+        ),
+        opcode(
+            opcode = Opcode.MOVE_RESULT_OBJECT,
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = controllerType,
+            parameters = listOf("Landroid/graphics/Rect;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+// Matches controller bottom-UI / inset update method (I() / M() / l()) via Optional.ofNullable(Rect).
+internal fun miniplayerBottomUiUpdateFingerprint(controllerType: String) = Fingerprint(
+    definingClass = controllerType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            smali = "Lj$/util/Optional;->ofNullable(Ljava/lang/Object;)Lj$/util/Optional;"
+        ),
+        checkCast("Landroid/graphics/Rect;")
+    )
+)
+
 internal object NextGenWatchLayoutOnInterceptTouchEventFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
     name = "onInterceptTouchEvent",

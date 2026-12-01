@@ -42,6 +42,7 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerControls;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings({"unused", "SpellCheckingInspection"})
 public final class MiniplayerPatch {
@@ -243,26 +244,7 @@ public final class MiniplayerPatch {
             return;
         }
 
-        if (target == null || current == null || topLeft == null
-                || topRight == null || bottomLeft == null || bottomRight == null) {
-            return;
-        }
-
-        // Docked mode returns the same rect for every corner. Leave it alone.
-        if (topLeft.equals(topRight) || bottomLeft.equals(bottomRight)) {
-            return;
-        }
-
-        // Do not adjust an uninitialized or fully off-screen rect.
-        if (current.width() <= 0 || current.height() <= 0) {
-            return;
-        }
-
-        DisplayMetrics displayMetrics =
-                Utils.getContext().getResources().getDisplayMetrics();
-        int screenWidth = displayMetrics.widthPixels;
-
-        if (current.right <= 0 || current.left >= screenWidth) {
+        if (target == null || !isFloatingRectOnScreen(current, topLeft, topRight, bottomLeft, bottomRight)) {
             return;
         }
 
@@ -276,14 +258,83 @@ public final class MiniplayerPatch {
 
         Rect anchor = leftSide ? topLeft : topRight;
         Rect bottom = leftSide ? bottomLeft : bottomRight;
-
-        int minTop = Math.min(anchor.top, bottom.top);
-        int maxTop = Math.max(anchor.top, bottom.top);
-        int targetTop = Math.max(minTop, Math.min(current.top + dy, maxTop));
+        int targetTop = clampVerticalTop(current.top + dy, anchor.top, bottom.top);
 
         target.set(anchor);
         target.top = targetTop;
         target.bottom = targetTop + anchor.height();
+    }
+
+    /**
+     * Keeps the active floating miniplayer at its vertical position (and horizontal position on
+     * bottom-UI / inset updates) when scroll-driven chrome changes recalculate bounds.
+     */
+    public static void keepMiniplayerPositionOnResize(
+            Rect newRect,
+            Rect current,
+            Rect topLeft,
+            Rect topRight,
+            Rect bottomLeft,
+            Rect bottomRight,
+            boolean preserveHorizontalSide
+    ) {
+        if (!Settings.MINIPLAYER_DISABLE_AUTO_MOVE_ON_SCROLL.get()
+                || CURRENT_TYPE == DISABLED
+                || CURRENT_TYPE == MINIMAL
+                || MINIMAL_BAR_SELECTED
+                // Protects fullscreen, PiP, and transition layout updates from being clamped.
+                || PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) {
+            return;
+        }
+        if (newRect == null || !isFloatingRectOnScreen(current, topLeft, topRight, bottomLeft, bottomRight)) {
+            return;
+        }
+
+        int width = newRect.width();
+        int height = newRect.height();
+        // Width changes indicate rotation, split-screen, or resize toggle rather than scrolling.
+        if (width <= 0 || height <= 0 || width != current.width()) {
+            return;
+        }
+
+        int sideCenter = (topLeft.right + topRight.left) / 2;
+        boolean leftSide = (preserveHorizontalSide ? current.centerX() : newRect.centerX()) < sideCenter;
+        Rect anchor = leftSide ? topLeft : topRight;
+        Rect bottom = leftSide ? bottomLeft : bottomRight;
+
+        int minLeft = Math.min(topLeft.left, topRight.left);
+        int maxLeft = Math.max(topLeft.left, topRight.left);
+        int preservedLeft = preserveHorizontalSide
+                ? Math.max(minLeft, Math.min(current.left, maxLeft))
+                : newRect.left;
+        int preservedTop = clampVerticalTop(current.top, anchor.top, bottom.top);
+        newRect.set(preservedLeft, preservedTop, preservedLeft + width, preservedTop + height);
+    }
+
+    private static boolean isFloatingRectOnScreen(
+            Rect current,
+            Rect topLeft,
+            Rect topRight,
+            Rect bottomLeft,
+            Rect bottomRight
+    ) {
+        if (current == null || topLeft == null || topRight == null
+                || bottomLeft == null || bottomRight == null
+                || current.width() <= 0 || current.height() <= 0) {
+            return false;
+        }
+        // Docked mode returns the same rect for every corner.
+        if (topLeft.equals(topRight) || bottomLeft.equals(bottomRight)) {
+            return false;
+        }
+        int screenWidth = Utils.getContext().getResources().getDisplayMetrics().widthPixels;
+        return current.right > 0 && current.left < screenWidth;
+    }
+
+    private static int clampVerticalTop(int targetTop, int topCornerTop, int bottomCornerTop) {
+        int minTop = Math.min(topCornerTop, bottomCornerTop);
+        int maxTop = Math.max(topCornerTop, bottomCornerTop);
+        return Math.max(minTop, Math.min(targetTop, maxTop));
     }
 
     public static final class MiniplayerDragAndDropAvailability implements Setting.Availability {
@@ -315,6 +366,23 @@ public final class MiniplayerPatch {
                     Settings.MINIPLAYER_TYPE,
                     Settings.MINIPLAYER_DISABLE_DRAG_AND_DROP
             );
+        }
+    }
+
+    /**
+     * Auto-move prevention applies only to floating miniplayer types, not disabled or docked bar types.
+     */
+    public static final class MiniplayerDisableAutoMoveOnScrollAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
+            return type != DISABLED && type != MINIMAL
+                    && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_TYPE);
         }
     }
 
