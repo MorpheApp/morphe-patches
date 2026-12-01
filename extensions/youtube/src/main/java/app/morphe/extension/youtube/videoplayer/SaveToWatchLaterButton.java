@@ -18,10 +18,13 @@ import android.widget.ImageView;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
+import app.morphe.extension.youtube.patches.queue.QueueFullscreenActions;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.LocalQueueSheet;
 import app.morphe.extension.youtube.patches.utils.PlaylistPatch;
@@ -81,6 +84,8 @@ public class SaveToWatchLaterButton {
     private static void handleClick(Context context, boolean openQueue) {
         if (!openQueue) {
             SaveToWatchLaterPatch.saveVideo(VideoInformation.getVideoId());
+        } else if (NativePlaylistQueuePatch.isPatchIncluded() && AddToQueuePatch.isNativeQueueEnabled()) {
+            QueueFullscreenActions.openNativeQueuePanel();
         } else if (LocalQueuePatch.isEnabled()) {
             LocalQueueSheet.show(context);
         } else {

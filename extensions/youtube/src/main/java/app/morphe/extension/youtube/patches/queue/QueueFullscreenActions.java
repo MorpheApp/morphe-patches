@@ -14,15 +14,23 @@ import androidx.annotation.Nullable;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
+import java.util.HashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.innertube.queue.fullscreen.QueueFullscreenRenderer;
+import app.morphe.extension.youtube.patches.CommandRouterPatch;
 
-/** Supplies only the playlist action to YouTube's existing fullscreen renderer. */
+/** Opens the native playlist panel and supplies its action to YouTube's fullscreen renderer. */
 @SuppressWarnings("unused")
 public final class QueueFullscreenActions {
     /** Panel id of the playlist engagement panel of the watch page. */
-    public static final String PLAYLIST_PANEL_ID = "engagement-panel-playlist";
+    private static final String PLAYLIST_PANEL_ID = "engagement-panel-playlist";
+    private static final QueueFullscreenRenderer.Endpoint SHOW_PLAYLIST_PANEL_ENDPOINT =
+            QueueFullscreenRenderer.Endpoint.newBuilder()
+                    .setShowEngagementPanel(QueueFullscreenRenderer.ShowPanel.newBuilder()
+                            .setPanelId(PLAYLIST_PANEL_ID))
+                    .build();
+    private static final byte[] SHOW_PLAYLIST_PANEL_COMMAND = SHOW_PLAYLIST_PANEL_ENDPOINT.toByteArray();
 
     public interface Controller {
         Object patch_parseQuickActions(byte[] bytes);
@@ -36,6 +44,24 @@ public final class QueueFullscreenActions {
     private static boolean renderedWithQueue;
 
     private QueueFullscreenActions() {
+    }
+
+    public static void openPlaylistPanel() {
+        try {
+            if (!CommandRouterPatch.executeCommand(SHOW_PLAYLIST_PANEL_COMMAND, new HashMap<>())) {
+                Logger.printDebug(() -> "No command router of a shown activity");
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "openPlaylistPanel failure", ex);
+        }
+    }
+
+    public static void openNativeQueuePanel() {
+        if (NativePlaylistQueuePatch.ownsFullscreenPlaylist()) {
+            openPlaylistPanel();
+        } else {
+            NativePlaylistQueuePatch.queueCurrentVideo();
+        }
     }
 
     /** Injection point in the native UI model setter, including its null/reset path. */
@@ -64,9 +90,7 @@ public final class QueueFullscreenActions {
                             .setIcon("yt_outline_list_play_arrow_black_24")
                             .setAccessibilityLabel(str("show_playlist_videos"))
                             .setOnTap(QueueFullscreenRenderer.Command.newBuilder().setInnertubeCommand(
-                                    QueueFullscreenRenderer.Endpoint.newBuilder().setShowEngagementPanel(
-                                            QueueFullscreenRenderer.ShowPanel.newBuilder()
-                                                    .setPanelId(PLAYLIST_PANEL_ID)))));
+                                    SHOW_PLAYLIST_PANEL_ENDPOINT)));
             var updatedComponent = component.toBuilder().setModel(component.getModel().toBuilder()
                     .setQuickActions(actions.toBuilder().setPlaylistButton(button)));
             var element = renderer.getNewElement();

@@ -2840,6 +2840,18 @@ public final class NativePlaylistQueuePatch {
         addToQueue(videoId, playLast, "");
     }
 
+    /** Queues the current video or its playing playlist without reopening playback. */
+    static void queueCurrentVideo() {
+        String videoId = VideoInformation.getVideoId();
+        if (queue != null || publishing || pendingQueueStart != null || playlistRequestToken != null
+                || !canQueueFlyoutVideo(videoId)
+                || (readyController() == null && playingPlaylistController() == null)) {
+            Utils.showSnackbarShort(str("morphe_native_playlist_queue_not_ready"));
+            return;
+        }
+        addToQueue(videoId, true, VideoInformation.getChannelName());
+    }
+
     /** Release only our session; never modify the Morphe queue or its settings. */
     private static void releaseNativeQueue() {
         cancelPlaylistAddition();
