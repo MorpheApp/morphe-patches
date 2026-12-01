@@ -544,6 +544,49 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
 
 To ensure scrobbling is synced during background playback, ensure that YouTube Music's app battery usage is set to \"Unrestricted\""</string>
 
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <!-- 'Discord Rich Presence' must be kept untranslated -->
+    <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+    <string name="morphe_music_discord_rpc_screen_summary">Show the playing track on your Discord profile</string>
+    <string name="morphe_music_discord_rpc_enabled_title">Enable Discord Rich Presence</string>
+    <string name="morphe_music_discord_rpc_token_title">Discord account</string>
+    <string name="morphe_music_discord_rpc_token_summary_logged_in">Connected. Tap to manage the token</string>
+    <string name="morphe_music_discord_rpc_token_summary_logged_out">Not connected. Tap to log in</string>
+    <string name="morphe_music_discord_rpc_token_dialog_instruction">Log in with Discord, or paste your Discord token</string>
+    <string name="morphe_music_discord_rpc_token_dialog_hint">Discord token</string>
+    <string name="morphe_music_discord_rpc_login_button">Log in</string>
+    <string name="morphe_music_discord_rpc_token_toast_saved">Discord token saved</string>
+    <string name="morphe_music_discord_rpc_token_toast_cleared">Discord token cleared</string>
+    <string name="morphe_music_discord_rpc_token_extracted">Logged in. Tap Save to connect</string>
+    <string name="morphe_music_discord_rpc_token_status_empty">Enter a token first</string>
+    <string name="morphe_music_discord_rpc_token_status_validating">Validating…</string>
+    <!-- %s is the Discord user name. -->
+    <string name="morphe_music_discord_rpc_token_status_valid">Connected as %s</string>
+    <!-- %s is the error, such as 'HTTP 401'. -->
+    <string name="morphe_music_discord_rpc_token_status_invalid">Validation failed: %s</string>
+    <string name="morphe_music_discord_rpc_display_category_title">Display</string>
+    <string name="morphe_music_discord_rpc_show_timestamps_title">Show timestamps</string>
+    <string name="morphe_music_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the track</string>
+    <string name="morphe_music_discord_rpc_show_album_title">Show album name</string>
+    <string name="morphe_music_discord_rpc_show_album_summary">Show the album name with the artwork</string>
+    <string name="morphe_music_discord_rpc_show_buttons_title">Show button</string>
+    <string name="morphe_music_discord_rpc_show_buttons_summary">Show a button that opens the track in YouTube Music</string>
+    <string name="morphe_music_discord_rpc_hide_when_paused_title">Hide when paused</string>
+    <string name="morphe_music_discord_rpc_hide_when_paused_summary">Remove the track from your profile while playback is paused</string>
+    <string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
+    <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter such as \"Official Video\", \"Remastered\" and \"- Topic\"</string>
+    <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+    <!-- Placeholders such as {song.name} must be kept untranslated. -->
+    <string name="morphe_music_discord_rpc_details_template_title">First line</string>
+    <string name="morphe_music_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_music_discord_rpc_state_template_title">Second line</string>
+    <string name="morphe_music_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_music_discord_rpc_button_label_title">Button label</string>
+    <string name="morphe_music_discord_rpc_button_label_summary">Text of the button that opens the track</string>
+    <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence connects to Discord as your account and shows the playing track on your profile
+
+To keep it working during background playback, set the battery usage of YouTube Music to \"Unrestricted\""</string>
+
     <!-- interaction.soundproof.soundProofPatch -->
     <!-- 'SoundProof' must be kept untranslated -->
     <string name="morphe_music_soundproof_screen_title" translatable="false">SoundProof</string>
