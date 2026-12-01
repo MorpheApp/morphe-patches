@@ -46,7 +46,10 @@ import app.morphe.extension.shared.requests.Requester;
  */
 final class SpotifyLinks {
 
-    /** An open.spotify.com song, album or artist link, with an optional "/intl-fr/" language prefix. */
+    /**
+     * An open.spotify.com song, album or artist link, with an optional "/intl-fr/" language prefix.
+     * Spotify IDs are 22 letters and digits.
+     */
     private static final Pattern ITEM_LINK = Pattern.compile(
             "https?://open\\.spotify\\.com/(?:intl-[a-zA-Z-]+/)?(track|album|artist)/([A-Za-z0-9]{22})");
 
