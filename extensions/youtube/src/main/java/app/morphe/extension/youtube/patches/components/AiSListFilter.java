@@ -33,6 +33,10 @@ import app.morphe.extension.youtube.shared.PlayerType;
 @SuppressWarnings({"unused", "unchecked"})
 public final class AiSListFilter extends BufferPhraseFilter {
 
+    /** Shared static reference so the UI can query without holding a filter instance. */
+    private static final BufferHideStatsTracker sharedTracker =
+            new BufferHideStatsTracker(Settings.AISLIST_HIDES_24H);
+
     private volatile ByteTrieSearch blocklistSearch;
     private volatile ByteTrieSearch warnlistSearch;
     private volatile String lastBlocklistParsed;
@@ -338,10 +342,6 @@ public final class AiSListFilter extends BufferPhraseFilter {
     public static void resetHidesTracker() {
         sharedTracker.reset();
     }
-
-    /** Shared static reference so the UI can query without holding a filter instance. */
-    private static final BufferHideStatsTracker sharedTracker =
-            new BufferHideStatsTracker(Settings.AISLIST_HIDES_24H);
 
     @Override
     protected void onHideConfirmed(String matched) {

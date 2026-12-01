@@ -132,9 +132,18 @@ public final class VideoActionButtonsFilter extends Filter {
     }
 
     /**
+     * Panel that the Ask button opens, which is in the button whatever its type is.
+     */
+    private static final String ASK_PANEL_ID = "PAyouchat";
+    private static final String COMPACT_CHANNEL_BAR_PREFIX = "compact_channel_bar.e";
+    private static final String COMPACTIFY_VIDEO_ACTION_BAR_PREFIX = "compactify_video_action_bar.e";
+    private static final String ELEMENT_BUTTON_ID = "id.elements.button";
+    /**
      * Whether to perform {@link #hideActionButtons(byte[])}.
      */
     private static final boolean HIDE_ACTION_BUTTON;
+    private static final String MORE_BUTTON_PATH = "overflow_menu_button.e";
+    private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
 
     static {
         boolean hideActionButton = false;
@@ -147,25 +156,13 @@ public final class VideoActionButtonsFilter extends Filter {
         HIDE_ACTION_BUTTON = hideActionButton;
     }
 
-    private static final String COMPACT_CHANNEL_BAR_PREFIX = "compact_channel_bar.e";
-    private static final String COMPACTIFY_VIDEO_ACTION_BAR_PREFIX = "compactify_video_action_bar.e";
-    private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
-
-    /**
-     * Panel that the Ask button opens, which is in the button whatever its type is.
-     */
-    private static final String ASK_PANEL_ID = "PAyouchat";
-
-    private static final String ELEMENT_BUTTON_ID = "id.elements.button";
-    private static final String MORE_BUTTON_PATH = "overflow_menu_button.e";
-
+    private final StringFilterGroupList accessibilityGroupList = new StringFilterGroupList();
     private final StringFilterGroup actionBarGroup;
+    private final ByteArrayFilterGroupList bufferGroupList = new ByteArrayFilterGroupList();
+    private final StringFilterGroup channelProfile;
     private final StringFilterGroup likeSubscribeGlow;
     private final StringFilterGroup moreButton;
-    private final StringFilterGroup channelProfile;
     private final StringFilterGroup subscribeButton;
-    private final StringFilterGroupList accessibilityGroupList = new StringFilterGroupList();
-    private final ByteArrayFilterGroupList bufferGroupList = new ByteArrayFilterGroupList();
 
     public VideoActionButtonsFilter() {
         actionBarGroup = new StringFilterGroup(
@@ -179,20 +176,20 @@ public final class VideoActionButtonsFilter extends Filter {
         );
         addIdentifierCallbacks(actionBarGroup, channelBarGroup);
 
+        // The minimal layout draws no action bar without the channel in its element, so the channel is hidden here.
+        channelProfile = new StringFilterGroup(
+                Settings.HIDE_CHANNEL_PROFILE_BUTTON,
+                "|compact_channel_bar.e"
+        );
 
         likeSubscribeGlow = new StringFilterGroup(
                 Settings.DISABLE_LIKE_SUBSCRIBE_GLOW,
                 "animated_button_border.e"
         );
+
         moreButton = new StringFilterGroup(
                 Settings.HIDE_MORE_BUTTON,
                 MORE_BUTTON_PATH
-        );
-
-        // The minimal layout draws no action bar without the channel in its element, so the channel is hidden here.
-        channelProfile = new StringFilterGroup(
-                Settings.HIDE_CHANNEL_PROFILE_BUTTON,
-                "|compact_channel_bar.e"
         );
 
         subscribeButton = new StringFilterGroup(
@@ -212,12 +209,12 @@ public final class VideoActionButtonsFilter extends Filter {
                         "id.video.like"
                 ),
                 new StringFilterGroup(
-                        Settings.HIDE_SHARE_BUTTON,
-                        "id.video.share"
-                ),
-                new StringFilterGroup(
                         Settings.HIDE_SAVE_BUTTON,
                         "id.video.add_to.button"
+                ),
+                new StringFilterGroup(
+                        Settings.HIDE_SHARE_BUTTON,
+                        "id.video.share"
                 )
         );
         bufferGroupList.addAll(
@@ -243,21 +240,21 @@ public final class VideoActionButtonsFilter extends Filter {
                               StringFilterGroup matchedGroup,
                               FilterContentType contentType,
                               int contentIndex) {
-        if (matchedGroup == likeSubscribeGlow) {
-            return Utils.startsWithAny(path, COMPACT_CHANNEL_BAR_PREFIX, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
-        } else if (matchedGroup == moreButton) {
-            return true;
-        } else if (matchedGroup == channelProfile || matchedGroup == subscribeButton) {
-            // Only the Subscribe and Join buttons next to the channel avatar in the action bar,
-            // or in the channel bar above it.
-            return Utils.startsWithAny(path, COMPACT_CHANNEL_BAR_PREFIX, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
-        } else if (matchedGroup == actionBarGroup) {
+        if (matchedGroup == actionBarGroup) {
             if (Settings.HIDE_ACTION_BAR.get() || accessibilityGroupList.check(accessibility).isFiltered()) {
                 return true;
             } else if (accessibility != null && accessibility.startsWith(ELEMENT_BUTTON_ID) && !Utils.contains(path, MORE_BUTTON_PATH)) {
                 return bufferGroupList.check(buffer).isFiltered();
             }
             return false;
+        } else if (matchedGroup == channelProfile || matchedGroup == subscribeButton) {
+            // Only the Subscribe and Join buttons next to the channel avatar in the action bar,
+            // or in the channel bar above it.
+            return Utils.startsWithAny(path, COMPACT_CHANNEL_BAR_PREFIX, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
+        } else if (matchedGroup == likeSubscribeGlow) {
+            return Utils.startsWithAny(path, COMPACT_CHANNEL_BAR_PREFIX, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
+        } else if (matchedGroup == moreButton) {
+            return true;
         }
 
         return true;

@@ -154,6 +154,10 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     private static final Map<String, Channel> channels = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(MAX_CHANNELS));
 
+    /** Shared static reference so the UI can query without holding a filter instance. */
+    private static final BufferHideStatsTracker sharedTracker =
+            new BufferHideStatsTracker(Settings.KEYWORD_HIDES_24H);
+
     private final StringFilterGroup commentsFilter = new StringFilterGroup(
             Settings.HIDE_KEYWORD_CONTENT_COMMENTS,
             "comment_thread.e"
@@ -835,8 +839,4 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     public static void resetHidesTracker() {
         sharedTracker.reset();
     }
-
-    /** Shared static reference so the UI can query without holding a filter instance. */
-    private static final BufferHideStatsTracker sharedTracker =
-            new BufferHideStatsTracker(Settings.KEYWORD_HIDES_24H);
 }
