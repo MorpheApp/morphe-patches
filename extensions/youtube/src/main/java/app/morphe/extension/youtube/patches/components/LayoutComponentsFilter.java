@@ -212,6 +212,14 @@ public final class LayoutComponentsFilter extends Filter {
         HIDE_ALL
     }
 
+    /**
+     * @return If the Hide layout components patch is included, so its settings can be changed.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
     public LayoutComponentsFilter() {
         exceptions.addPatterns(
                 "comment_thread", // Whitelist comments

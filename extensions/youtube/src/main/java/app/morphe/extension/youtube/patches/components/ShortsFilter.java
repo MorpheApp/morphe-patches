@@ -890,6 +890,12 @@ public final class ShortsFilter extends Filter {
     private static final int SEQUENCE_PREFETCHED_ENTRIES_FIELD = 4;
 
     /**
+     * Path from an entry of the Shorts sequence to the ReelWatchEndpoint:
+     * entry command, ReelWatchEndpoint extension of the command.
+     */
+    private static final int[] REEL_WATCH_ENDPOINT_PATH = {1, 139608561};
+
+    /**
      * Path from an entry of the Shorts sequence to the params of a horizontal carousel:
      * entry command, ReelWatchEndpoint extension of the command, sequence params.
      * If the params are set, the Shorts player shows the Short as the first page of a carousel
@@ -898,10 +904,21 @@ public final class ShortsFilter extends Filter {
     private static final int[] HORIZONTAL_SEQUENCE_PARAMS_PATH = {1, 139608561, 66};
 
     /**
-     * Path from an entry of the Shorts sequence to the content type of the Short:
-     * entry command, ReelWatchEndpoint extension of the command, content, content type.
+     * Field number of the sequence params in the ReelWatchEndpoint.
      */
-    private static final int[] CONTENT_TYPE_PATH = {1, 139608561, 39, 1};
+    private static final int ENDPOINT_SEQUENCE_PARAMS_FIELD = 66;
+
+    /**
+     * Field number of the content in the ReelWatchEndpoint, and of the content type in the content.
+     */
+    private static final int ENDPOINT_CONTENT_FIELD = 39;
+    private static final int CONTENT_TYPE_FIELD = 1;
+
+    /**
+     * Field number of a ReelWatchEndpoint field that only live streams have.
+     * Older app versions such as 20.26 receive no content type, but still receive this field.
+     */
+    private static final int ENDPOINT_LIVE_STREAM_FIELD = 45;
 
     /**
      * Content type of a live stream, which the Shorts player shows as a preview page.
@@ -912,13 +929,6 @@ public final class ShortsFilter extends Filter {
      * Content type of a post, such as an image post of a channel.
      */
     private static final long CONTENT_TYPE_POST = 5;
-
-    /**
-     * Path from an entry of the Shorts sequence to a field that only live streams have:
-     * entry command, ReelWatchEndpoint extension of the command, live stream field.
-     * Older app versions such as 20.26 receive no content type, but still receive this field.
-     */
-    private static final int[] LIVE_STREAM_PATH = {1, 139608561, 45};
 
     /**
      * Element of the survey page about the previous page of the Shorts sequence,
@@ -942,7 +952,8 @@ public final class ShortsFilter extends Filter {
             final boolean disableHorizontalSwiping = Settings.DISABLE_SHORTS_HORIZONTAL_SWIPING.get();
             final boolean hideLive = Settings.HIDE_SHORTS_LIVE_STREAMS.get();
             final boolean hidePosts = Settings.HIDE_SHORTS_POSTS.get();
-            final boolean hideSurveys = Settings.HIDE_SURVEYS.get();
+            // The setting is from Hide layout components.
+            final boolean hideSurveys = LayoutComponentsFilter.isPatchIncluded() && Settings.HIDE_SURVEYS.get();
             if (response == null || !(disableHorizontalSwiping || hideLive || hidePosts || hideSurveys)) {
                 return null;
             }
@@ -962,15 +973,16 @@ public final class ShortsFilter extends Filter {
                 }
 
                 byte[] entry = field.getPayload();
-                final String removedPage = removedPage(entry, hideLive, hidePosts, hideSurveys);
-                if (removedPage != null) {
-                    Logger.printDebug(() -> "Removing " + removedPage + " from Shorts sequence response");
+                List<ProtoNode> endpoint = getMessage(entry, REEL_WATCH_ENDPOINT_PATH);
+                final String removedPageType = getRemovedPageType(entry, endpoint, hideLive, hidePosts, hideSurveys);
+                if (removedPageType != null) {
+                    Logger.printDebug(() -> "Removing " + removedPageType + " from Shorts sequence response");
                     iterator.remove();
                     modified = true;
                     continue;
                 }
 
-                if (disableHorizontalSwiping) {
+                if (disableHorizontalSwiping && ProtoNode.field(endpoint, ENDPOINT_SEQUENCE_PARAMS_FIELD) != null) {
                     byte[] entryWithoutCarousel = removeField(entry, HORIZONTAL_SEQUENCE_PARAMS_PATH, 0);
                     if (entryWithoutCarousel != null) {
                         Logger.printDebug(() -> "Removing horizontal carousel from Shorts sequence response");
@@ -988,19 +1000,23 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
-     * @return The kind of page to remove, or null to keep the entry.
+     * @param endpoint Fields of the ReelWatchEndpoint of the entry, or null if the entry has none.
+     * @return The type of page to remove, or null to keep the entry.
      */
     @Nullable
-    private static String removedPage(byte[] entry, boolean hideLive, boolean hidePosts, boolean hideSurveys) {
-        Long contentType = getVarint(entry);
+    private static String getRemovedPageType(byte[] entry, @Nullable List<ProtoNode> endpoint,
+                                             boolean hideLive, boolean hidePosts, boolean hideSurveys) {
+        ProtoNode contentTypeField = ProtoNode.field(parseMessageField(endpoint, ENDPOINT_CONTENT_FIELD), CONTENT_TYPE_FIELD);
+        Long contentType = contentTypeField == null ? null : contentTypeField.getVarint();
         if (contentType == null) {
-            if (hideLive && getField(entry, LIVE_STREAM_PATH) != null) {
+            if (hideLive && ProtoNode.field(endpoint, ENDPOINT_LIVE_STREAM_FIELD) != null) {
                 return "live stream";
             }
             return hideSurveys && FeedVideoCardsPatch.contains(entry, FOLLOW_UP_SURVEY_ELEMENT)
                     ? "survey"
                     : null;
         }
+
         if (hideLive && contentType == CONTENT_TYPE_LIVE) {
             return "live stream";
         }
@@ -1011,32 +1027,26 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
-     * @return The content type of the entry, or null if the entry has no content type.
+     * Each level is parsed from its own bytes, like {@link #removeField(byte[], int[], int)}.
+     *
+     * @return The fields of the message at the field number path, or null if there is no such message.
      */
     @Nullable
-    private static Long getVarint(byte[] entry) {
-        ProtoNode field = getField(entry, CONTENT_TYPE_PATH);
-        return field == null ? null : field.getVarint();
+    private static List<ProtoNode> getMessage(byte[] message, int... path) {
+        List<ProtoNode> fields = ProtoNode.parse(message);
+        for (int fieldNumber : path) {
+            fields = parseMessageField(fields, fieldNumber);
+        }
+        return fields;
     }
 
     /**
-     * Each level is parsed from its own bytes, like {@link #removeField(byte[], int[], int)}.
-     *
-     * @param path Field numbers of the message fields that contain the field, then the field number of the field.
-     * @return The field, or null if the message has no such field.
+     * @return The fields of the message field, parsed from its own bytes, or null if there is no such field.
      */
     @Nullable
-    private static ProtoNode getField(byte[] message, int[] path) {
-        byte[] payload = message;
-        for (int i = 0; i < path.length - 1; i++) {
-            ProtoNode field = ProtoNode.field(ProtoNode.parse(payload), path[i]);
-            if (field == null) {
-                return null;
-            }
-            payload = field.getPayload();
-        }
-
-        return ProtoNode.field(ProtoNode.parse(payload), path[path.length - 1]);
+    private static List<ProtoNode> parseMessageField(@Nullable List<ProtoNode> message, int fieldNumber) {
+        ProtoNode field = ProtoNode.field(message, fieldNumber);
+        return field == null ? null : ProtoNode.parse(field.getPayload());
     }
 
     /**
