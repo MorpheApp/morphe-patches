@@ -980,7 +980,12 @@ public final class NavigationBarPatch {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                     && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
 
+    private static final long BLUR_REFRESH_EARLY_DELAY_MS = 150;
+    private static final long BLUR_REFRESH_LATE_DELAY_MS = 350;
+    private static final int BLUR_STATE_TREE_DEPTH = 2;
+
     private static WeakReference<View> blurPivotBarRef = new WeakReference<>(null);
+    private static WeakReference<View> blurRegisteredPivotBarRef = new WeakReference<>(null);
     private static WeakReference<View> blurSourceViewRef = new WeakReference<>(null);
     private static boolean blurPlayerObserverRegistered;
 
@@ -997,31 +1002,34 @@ public final class NavigationBarPatch {
     private static void scheduleBlurRefresh() {
         Utils.runOnMainThread(() -> {
             View bar = blurPivotBarRef.get();
-            if (bar == null || !bar.isAttachedToWindow()) return;
+            if (bar == null || !bar.isAttachedToWindow() || blurSourceViewRef.get() == null) return;
             if (bar.isShown()) {
                 bar.invalidate();
                 bar.postInvalidateOnAnimation();
             }
             bar.removeCallbacks(invalidateBlurPivotBarEarly);
             bar.removeCallbacks(invalidateBlurPivotBarLate);
-            bar.postDelayed(invalidateBlurPivotBarEarly, 150);
-            bar.postDelayed(invalidateBlurPivotBarLate, 350);
+            bar.postDelayed(invalidateBlurPivotBarEarly, BLUR_REFRESH_EARLY_DELAY_MS);
+            bar.postDelayed(invalidateBlurPivotBarLate, BLUR_REFRESH_LATE_DELAY_MS);
         });
     }
 
     /**
      * On Android 12 and 13, {@link GlassBackdrop#drawWithoutSurfaceViews} walks {@link ViewGroup}s
      * containing a {@link SurfaceView} manually instead of attaching their children's live render nodes.
-     * As a result, visibility, alpha, and translation changes during player transitions (such as
-     * minimizing a video) can leave YouTube's {@code frostedGlassRenderNode} holding a stale frame
-     * until {@code PivotBar} is invalidated. Track the bar and source view state and invalidate
-     * {@code PivotBar} whenever they change.
+     * Visibility, alpha, and translation changes during player transitions (such as minimizing a video)
+     * can leave YouTube's {@code frostedGlassRenderNode} holding a stale frame until {@code PivotBar}
+     * is invalidated. Registered lazily only once navigation bar blur actually draws.
      */
     @RequiresApi(Build.VERSION_CODES.S)
-    private static void registerBlurRefresh(@Nullable View pivotBar) {
-        if (!WORKAROUND_BLUR_REFRESH || pivotBar == null || blurPivotBarRef.get() == pivotBar) return;
+    private static void ensureBlurRefreshRegistered(@Nullable View pivotBar) {
+        if (!WORKAROUND_BLUR_REFRESH || pivotBar == null
+                || blurSourceViewRef.get() == null
+                || blurRegisteredPivotBarRef.get() == pivotBar) {
+            return;
+        }
 
-        blurPivotBarRef = new WeakReference<>(pivotBar);
+        blurRegisteredPivotBarRef = new WeakReference<>(pivotBar);
 
         if (!blurPlayerObserverRegistered) {
             blurPlayerObserverRegistered = true;
@@ -1036,16 +1044,16 @@ public final class NavigationBarPatch {
         }
 
         pivotBar.getViewTreeObserver().addOnScrollChangedListener(() -> {
-            if (blurPivotBarRef.get() == pivotBar && blurSourceViewRef.get() != null && pivotBar.isShown()) {
+            if (blurRegisteredPivotBarRef.get() == pivotBar && blurSourceViewRef.get() != null && pivotBar.isShown()) {
                 pivotBar.invalidate();
             }
         });
 
-        final int[] lastStateHash = {0};
-        final boolean[] hadState = {false};
+        int[] lastStateHash = {0};
+        boolean[] hadState = {false};
         pivotBar.getViewTreeObserver().addOnPreDrawListener(() -> {
             try {
-                if (blurPivotBarRef.get() != pivotBar) return true;
+                if (blurRegisteredPivotBarRef.get() != pivotBar) return true;
                 View source = blurSourceViewRef.get();
                 if (source == null || !pivotBar.isShown()) {
                     hadState[0] = false;
@@ -1073,7 +1081,7 @@ public final class NavigationBarPatch {
         hash = 31 * hash + pivotBar.getHeight();
         hash = 31 * hash + Math.round(pivotBar.getTranslationY());
         hash = 31 * hash + Math.round(pivotBar.getAlpha() * 255f);
-        return mixViewStateHash(hash, source, 2);
+        return mixViewStateHash(hash, source, BLUR_STATE_TREE_DEPTH);
     }
 
     @RequiresApi(Build.VERSION_CODES.S)
@@ -1130,6 +1138,7 @@ public final class NavigationBarPatch {
                 if (blurSourceViewRef.get() != view) {
                     blurSourceViewRef = new WeakReference<>(view);
                 }
+                ensureBlurRefreshRegistered(blurPivotBarRef.get());
                 GlassBackdrop.drawWithoutSurfaceViews(canvas, view);
                 return;
             } catch (Exception ex) {
@@ -1393,7 +1402,16 @@ public final class NavigationBarPatch {
      */
     public static int getNavigationBarHeightMeasureSpec(View navigationBar, int heightMeasureSpec) {
         if (WORKAROUND_BLUR_REFRESH) {
-            registerBlurRefresh(navigationBar);
+            try {
+                if (blurPivotBarRef.get() != navigationBar) {
+                    blurPivotBarRef = new WeakReference<>(navigationBar);
+                }
+                if (blurSourceViewRef.get() != null) {
+                    ensureBlurRefreshRegistered(navigationBar);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getNavigationBarHeightMeasureSpec blur refresh failure", ex);
+            }
         }
         return YouTubeGlassNavigationBar.getHeightMeasureSpec(navigationBar, heightMeasureSpec);
     }
@@ -1405,10 +1423,17 @@ public final class NavigationBarPatch {
      */
     public static float getNavigationBarTranslationY(View navigationBar, float translationY) {
         final float result = YouTubeGlassNavigationBar.getTranslationY(navigationBar, translationY);
-        if (WORKAROUND_BLUR_REFRESH) {
-            registerBlurRefresh(navigationBar);
-            if (navigationBar.isShown() && Float.compare(navigationBar.getTranslationY(), result) != 0) {
-                navigationBar.postInvalidateOnAnimation();
+        if (WORKAROUND_BLUR_REFRESH && blurSourceViewRef.get() != null) {
+            try {
+                if (blurPivotBarRef.get() != navigationBar) {
+                    blurPivotBarRef = new WeakReference<>(navigationBar);
+                }
+                ensureBlurRefreshRegistered(navigationBar);
+                if (navigationBar.isShown() && Float.compare(navigationBar.getTranslationY(), result) != 0) {
+                    navigationBar.postInvalidateOnAnimation();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getNavigationBarTranslationY blur refresh failure", ex);
             }
         }
         return result;
