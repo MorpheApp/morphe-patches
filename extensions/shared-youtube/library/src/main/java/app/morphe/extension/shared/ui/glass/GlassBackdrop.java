@@ -146,7 +146,7 @@ public final class GlassBackdrop {
         canvas.restoreToCount(groupSaveCount);
     }
 
-    private static boolean holdsSurfaceView(ViewGroup group) {
+    public static boolean holdsSurfaceView(ViewGroup group) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
             if (child instanceof SurfaceView
