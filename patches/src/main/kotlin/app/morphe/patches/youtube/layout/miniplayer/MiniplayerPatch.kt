@@ -10,7 +10,6 @@
 package app.morphe.patches.youtube.layout.miniplayer
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.checkCast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -19,13 +18,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.numberOfParameterRegisters
-import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -38,8 +34,6 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
-import app.morphe.patches.youtube.interaction.nativeplaylistqueue.QueuePlayerCloseFlingLegacyFingerprint
-import app.morphe.patches.youtube.interaction.nativeplaylistqueue.QueuePlayerControllerFlingFingerprint
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -55,6 +49,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -83,6 +78,8 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/MiniplayerPatch;"
 internal const val MINIMAL_EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/MinimalMiniplayerPatch;"
+private const val CORNER_CONTROLLER_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/MiniplayerPatch$MiniplayerCornerController;"
 internal const val MINIMAL_BOUNDS_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/MinimalMiniplayerPatch$MiniplayerBoundsController;"
 
@@ -108,15 +105,6 @@ val miniplayerPatch = patch(
 
     execute {
         val preferences = mutableSetOf<BasePreference>()
-
-        val snapMatch = MiniplayerSideSnapFingerprint.matchAllOrNull()?.singleOrNull()
-            ?: MiniplayerSideSnapLegacyFingerprint.matchAllOrNull()?.singleOrNull()
-        val scrollLayoutMatch = snapMatch?.classDef?.type?.let {
-            miniplayerLayoutResizeFingerprint(it).matchAllOrNull()?.singleOrNull()
-        }
-        val scrollBottomUiMatch = snapMatch?.classDef?.type?.let {
-            miniplayerBottomUiUpdateFingerprint(it).matchAllOrNull()?.singleOrNull()
-        }
 
         if (is_20_37_or_greater) {
             // 21.29 removed all modern miniplayers except modern 4
@@ -158,12 +146,8 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_glass", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_rounded_corners")
         preferences += SwitchPreference("morphe_miniplayer_disable_drag_and_drop", summary = true)
-        if (snapMatch != null) {
-            preferences += SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true)
-        }
-        if (scrollLayoutMatch != null && scrollBottomUiMatch != null) {
-            preferences += SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true)
-        }
+        preferences += SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true)
+        preferences += SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true)
         if (!is_21_29_or_greater) {
             preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
@@ -200,8 +184,7 @@ val miniplayerPatch = patch(
             )
         }
 
-        fun Method.findReturnIndicesReversed(opcode: Opcode = Opcode.RETURN) =
-            findInstructionIndicesReversedOrThrow(opcode)
+        fun Method.findReturnIndicesReversed() = findInstructionIndicesReversedOrThrow(Opcode.RETURN)
 
         /**
          * Adds an override to force legacy tablet miniplayer to be used or not used.
@@ -487,150 +470,74 @@ val miniplayerPatch = patch(
 
         // endregion
 
-        // region Snap to nearest side and keep position on scroll
-        if (snapMatch != null) {
-            val cornerMethod = snapMatch.instructionMatches.first().methodReference
-            val enumType = cornerMethod.parameterTypes.single()
-            val controllerType = snapMatch.classDef.type
-            val currentRectField =
+        // region Snap to sides and keep the position when scrolling.
+
+        val snapToCornerFingerprint = if (is_21_46_or_greater) {
+            MiniplayerSnapToCornerFingerprint
+        } else {
+            MiniplayerSnapToCornerLegacyFingerprint
+        }
+
+        MiniplayerOffscreenHandlerFingerprint.classDef.apply {
+            addPatchInterface(
+                CORNER_CONTROLLER_INTERFACE,
+                "patch_getMiniplayerRect",
                 MiniplayerOffscreenHandlerFingerprint.instructionMatches.first().fieldReference
-
-            fun MutableClass.addCornerTargetBridge(
-                name: String,
-                targetMethod: String,
-                preserveHorizontalSide: Boolean? = null
-            ) {
-                val extraConst = preserveHorizontalSide?.let {
-                    "const/4 v6, ${if (it) "0x1" else "0x0"}"
-                } ?: ""
-                val rangeEnd = if (preserveHorizontalSide != null) "v6" else "v5"
-                val extraParam = if (preserveHorizontalSide != null) "Z" else ""
-
-                addMethod(
-                    name = name,
-                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                    returnType = "V",
-                    parameters = listOf("Landroid/graphics/Rect;"),
-                    smali = """
-                        invoke-static { }, $enumType->values()[$enumType
-                        move-result-object v0
-
-                        const/4 v1, 0x0
-                        aget-object v1, v0, v1
-                        invoke-virtual { p0, v1 }, $controllerType->${cornerMethod.name}($enumType)Landroid/graphics/Rect;
-                        move-result-object v2
-
-                        const/4 v1, 0x1
-                        aget-object v1, v0, v1
-                        invoke-virtual { p0, v1 }, $controllerType->${cornerMethod.name}($enumType)Landroid/graphics/Rect;
-                        move-result-object v3
-
-                        const/4 v1, 0x2
-                        aget-object v1, v0, v1
-                        invoke-virtual { p0, v1 }, $controllerType->${cornerMethod.name}($enumType)Landroid/graphics/Rect;
-                        move-result-object v4
-
-                        const/4 v1, 0x3
-                        aget-object v1, v0, v1
-                        invoke-virtual { p0, v1 }, $controllerType->${cornerMethod.name}($enumType)Landroid/graphics/Rect;
-                        move-result-object v5
-
-                        iget-object v1, p0, $currentRectField
-                        move-object v0, p1
-                        $extraConst
-                        invoke-static/range { v0 .. $rangeEnd }, $EXTENSION_CLASS->$targetMethod(Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;$extraParam)V
-                        return-void
-                    """
-                )
-            }
-
-            snapMatch.classDef.addCornerTargetBridge(
-                name = "patch_adjustSideSnap",
-                targetMethod = "adjustSideSnapTarget"
             )
 
-            val cornerCallIndex = snapMatch.instructionMatches.first().index
-            val rectRegister = snapMatch.method
-                .getInstruction<OneRegisterInstruction>(cornerCallIndex + 1)
-                .registerA
-
-            snapMatch.method.addInstruction(
-                cornerCallIndex + 2,
-                "invoke-virtual { p0, v$rectRegister }, " +
-                    "$controllerType->patch_adjustSideSnap(Landroid/graphics/Rect;)V"
+            // The corner index is the ordinal of the corner enum.
+            val cornerRectMethod = snapToCornerFingerprint.instructionMatches.first().methodReference
+            val cornerType = cornerRectMethod.parameterTypes.single()
+            addPatchInterface(
+                CORNER_CONTROLLER_INTERFACE,
+                "patch_getCornerRect",
+                """
+                    invoke-static { }, $cornerType->values()[$cornerType
+                    move-result-object v0
+                    aget-object v0, v0, p1
+                    invoke-virtual { p0, v0 }, $cornerRectMethod
+                    move-result-object v0
+                    return-object v0
+                """
             )
+        }
 
-            if (scrollLayoutMatch != null && scrollBottomUiMatch != null) {
-                snapMatch.classDef.addCornerTargetBridge(
-                    name = "patch_keepPositionOnResize",
-                    targetMethod = "keepMiniplayerPositionOnResize",
-                    preserveHorizontalSide = false
+        fun Fingerprint.addCornerControllerHook(rectMatchIndex: Int, extensionMethod: String) {
+            method.apply {
+                val index = instructionMatches[rectMatchIndex].index
+                val rectRegister = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { p0, v$rectRegister }, $EXTENSION_CLASS->" +
+                            "$extensionMethod($CORNER_CONTROLLER_INTERFACE Landroid/graphics/Rect;)V"
                 )
-                snapMatch.classDef.addCornerTargetBridge(
-                    name = "patch_keepPositionOnBottomUi",
-                    targetMethod = "keepMiniplayerPositionOnResize",
-                    preserveHorizontalSide = true
-                )
-
-                val setBoundsMatch = scrollLayoutMatch.instructionMatches.last()
-                val layoutRectRegister = scrollLayoutMatch.method
-                    .getInstruction<FiveRegisterInstruction>(setBoundsMatch.index)
-                    .registerD
-                scrollLayoutMatch.method.addInstruction(
-                    setBoundsMatch.index,
-                    "invoke-virtual { p0, v$layoutRectRegister }, " +
-                        "$controllerType->patch_keepPositionOnResize(Landroid/graphics/Rect;)V"
-                )
-
-                scrollBottomUiMatch.method.apply {
-                    findInstructionIndicesReversedOrThrow(
-                        checkCast("Landroid/graphics/Rect;")
-                    ).forEach { index ->
-                        val rectReg = getInstruction<OneRegisterInstruction>(index).registerA
-                        addInstruction(
-                            index + 1,
-                            "invoke-virtual { p0, v$rectReg }, " +
-                                "$controllerType->patch_keepPositionOnBottomUi(Landroid/graphics/Rect;)V"
-                        )
-                    }
-                }
-            }
-
-            if (is_21_44_or_greater) {
-                QueuePlayerControllerFlingFingerprint.matchSingle().method.apply {
-                    findReturnIndicesReversed(Opcode.RETURN_VOID).forEach { index ->
-                        addInstructionsAtControlFlowLabel(
-                            index,
-                            "invoke-static {}, $EXTENSION_CLASS->clearSideSnapFlingVelocity()V"
-                        )
-                    }
-
-                    addInstruction(
-                        0,
-                        "invoke-static/range { p2 .. p3 }, " +
-                            "$EXTENSION_CLASS->setSideSnapFlingVelocity(FF)V"
-                    )
-                }
-                QueuePlayerControllerFlingFingerprint.clearMatch()
-            } else if (is_21_30_or_greater) {
-                // 21.30-21.43 handle the fling in GestureDetector.OnFlingListener.
-                QueuePlayerCloseFlingLegacyFingerprint.matchSingle().method.apply {
-                    findReturnIndicesReversed(Opcode.RETURN).forEach { index ->
-                        addInstructionsAtControlFlowLabel(
-                            index,
-                            "invoke-static {}, $EXTENSION_CLASS->clearSideSnapFlingVelocity()V"
-                        )
-                    }
-
-                    addInstruction(
-                        0,
-                        "invoke-static/range { p3 .. p4 }, " +
-                            "$EXTENSION_CLASS->setSideSnapFlingVelocity(FF)V"
-                    )
-                }
-                QueuePlayerCloseFlingLegacyFingerprint.clearMatch()
             }
         }
+
+        snapToCornerFingerprint.addCornerControllerHook(1, "snapToSide")
+        MiniplayerLayoutFingerprint.addCornerControllerHook(1, "keepPositionOnLayout")
+        MiniplayerBottomBarChangeFingerprint.addCornerControllerHook(1, "keepPositionOnBottomBarChange")
+
+        // Fling velocity, to snap to where a fling is going.
+        MiniplayerFlingFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow {
+                opcode == Opcode.RETURN || opcode == Opcode.RETURN_VOID
+            }.forEach { index ->
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static { }, $EXTENSION_CLASS->clearFlingVelocity()V"
+                )
+            }
+
+            val velocityYParameter = parameterTypes.size
+            addInstruction(
+                0,
+                "invoke-static/range { p${velocityYParameter - 1} .. p$velocityYParameter }, " +
+                        "$EXTENSION_CLASS->setFlingVelocity(FF)V"
+            )
+        }
+
         // endregion
 
         // region List rebuilt after exiting fullscreen.
@@ -716,22 +623,12 @@ val miniplayerPatch = patch(
             }
         }
 
-        val controllerType = MiniplayerHorizontalDragPlaybackFingerprint.originalMethod.definingClass
-        // Keep YouTube's leading corner-sync call (controller.Q/T/n) intact so snap and fling
-        // animations update the active corner even when offscreen playback pause is suppressed.
-        MiniplayerHorizontalDragAnimationEndFingerprint.method.apply {
-            val cornerSyncIndex = indexOfFirstInstructionOrThrow(
-                methodCall(
-                    opcode = Opcode.INVOKE_VIRTUAL,
-                    definingClass = controllerType,
-                    parameters = emptyList(),
-                    returnType = "V"
-                )
-            )
-            val insertIndex = cornerSyncIndex + 1
-            val free = findFreeRegister(insertIndex)
+        // After the corner is updated, or snapping uses the corner from before the drag.
+        MiniplayerHorizontalDragAnimationEndFingerprint.let {
+            val insertIndex = it.instructionMatches.first().index + 1
+            val free = it.method.findFreeRegister(insertIndex)
 
-            addInstructionsWithLabels(
+            it.method.addInstructionsWithLabels(
                 insertIndex,
                 """
                     invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
