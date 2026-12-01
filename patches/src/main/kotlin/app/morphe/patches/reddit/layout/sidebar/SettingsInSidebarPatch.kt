@@ -65,6 +65,7 @@ val settingsInSidebarPatch = patch(
         // The presenter finds a clicked item by its adapter position in the list field,
         // so the row is added before the list is written to the field.
         CommunityDrawerBuildListFingerprint.let {
+            it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
             val index = it.instructionMatches.first().index
             it.method.apply {
                 val listRegister = getInstruction(index).registersUsed[0]

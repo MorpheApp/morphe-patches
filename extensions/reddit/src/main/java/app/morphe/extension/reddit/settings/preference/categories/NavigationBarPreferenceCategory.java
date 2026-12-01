@@ -15,6 +15,7 @@ import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.CustomFeedsSidebarRowPatch;
 import app.morphe.extension.reddit.patches.DisableBottomBarAutoHidePatch;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch;
 import app.morphe.extension.reddit.patches.HideCommunityMenuBadgePatch;
@@ -54,6 +55,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 HideNavigationButtonsPatch.isPatchIncluded() ||
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
+                CustomFeedsSidebarRowPatch.isPatchIncluded() ||
                 HideCommunityMenuBadgePatch.isPatchIncluded() ||
                 HideSidebarComponentsPatch.isPatchIncluded();
     }
@@ -224,6 +226,13 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.SETTINGS_IN_SIDEBAR
+            ));
+        }
+
+        if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.CUSTOM_FEEDS_SIDEBAR_ROW
             ));
         }
 
