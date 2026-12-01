@@ -32,6 +32,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
+import app.morphe.patches.youtube.layout.shortsactionbuttons.shortsActionButtonsLayoutPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
@@ -199,6 +200,7 @@ val hideShortsComponentsPatch = patch(
         lithoFilterPatch,
         lithoSpannableStringPatch,
         navigationBarHookPatch,
+        shortsActionButtonsLayoutPatch,
         sharedExtensionPatch,
         versionCheckPatch,
     )
@@ -475,13 +477,8 @@ val hideShortsComponentsPatch = patch(
 
         // region Hide action button labels.
 
+        // The action buttons are then moved closer together by shortsActionButtonsLayoutPatch.
         hookLithoSpannableString(EXTENSION_FILTER)
-
-        // Move the action buttons closer together when their labels are hidden.
-        ShortsBottomBarContainerFingerprint.method.addInstruction(
-            0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_FILTER->onShortsViewCreated(Landroid/view/View;)V"
-        )
 
         // endregion
     }

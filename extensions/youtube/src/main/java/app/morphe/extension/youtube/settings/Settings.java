@@ -1146,7 +1146,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_SANITIZE_COMMENTS_CATEGORY_BAR = new BooleanSetting("morphe_sanitize_comments_category_bar", FALSE);
     private static final BooleanSetting DEPRECATED_SEARCH_COMMENTS = new BooleanSetting("morphe_search_comments", TRUE);
     private static final BooleanSetting DEPRECATED_SEEKBAR_TAPPING = new BooleanSetting("morphe_seekbar_tapping", FALSE);
-    private static final BooleanSetting DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_shorts_hide_action_button_labels", FALSE);
+    private static final BooleanSetting DEPRECATED_SHORTS_HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_shorts_hide_action_button_labels", TRUE);
     private static final BooleanSetting DEPRECATED_SKIP_LIVE_SHORTS = new BooleanSetting("morphe_skip_live_shorts", FALSE);
     private static final BooleanSetting DEPRECATED_SWIPE_BRIGHTNESS = new BooleanSetting("morphe_swipe_brightness", FALSE);
     private static final BooleanSetting DEPRECATED_SWIPE_VOLUME = new BooleanSetting("morphe_swipe_volume", FALSE);

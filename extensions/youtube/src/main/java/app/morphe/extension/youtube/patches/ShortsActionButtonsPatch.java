@@ -74,8 +74,8 @@ public final class ShortsActionButtonsPatch {
     }
 
     /**
-     * The added buttons, from top to bottom. To add a button, add it here,
-     * and add its setting in the patch above the setting to hide the labels.
+     * The added buttons, from top to bottom. To add a button, add it here and add its setting in the patch,
+     * in the same order.
      */
     private static final List<ActionButton> BUTTONS = Arrays.asList(
             new ActionButton(
@@ -180,7 +180,7 @@ public final class ShortsActionButtonsPatch {
             }
 
             roots.put(root, Boolean.TRUE);
-            new RootListener(root);
+            root.addOnAttachStateChangeListener(new RootListener(root));
         } catch (Exception ex) {
             Logger.printException(() -> "onShortsViewCreated failure", ex);
         }
@@ -189,21 +189,37 @@ public final class ShortsActionButtonsPatch {
     /**
      * Updates the buttons of the Shorts in the view of a Shorts fragment before each frame is drawn,
      * so they move together with the action buttons.
+     * <p>
+     * The draw listeners are on the observer of the window, so they are only added while the root is attached.
      */
-    private static final class RootListener
-            implements ViewTreeObserver.OnPreDrawListener, ViewTreeObserver.OnGlobalLayoutListener {
-        /** The listeners are on the observer of the window, which the root does not keep. */
-        private final WeakReference<ViewGroup> rootRef;
+    private static final class RootListener implements View.OnAttachStateChangeListener,
+            ViewTreeObserver.OnPreDrawListener, ViewTreeObserver.OnGlobalLayoutListener {
+        private final ViewGroup root;
         /** Columns of buttons, by the overlay of the Short they are in. */
         private final Map<ViewGroup, Column> columns = new WeakHashMap<>();
         private long lastScan;
         private boolean laidOut;
 
         RootListener(ViewGroup root) {
-            rootRef = new WeakReference<>(root);
-            ViewTreeObserver observer = root.getViewTreeObserver();
+            this.root = root;
+            if (root.isAttachedToWindow()) {
+                onViewAttachedToWindow(root);
+            }
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            ViewTreeObserver observer = view.getViewTreeObserver();
             observer.addOnGlobalLayoutListener(this);
             observer.addOnPreDrawListener(this);
+            laidOut = true;
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            ViewTreeObserver observer = view.getViewTreeObserver();
+            observer.removeOnGlobalLayoutListener(this);
+            observer.removeOnPreDrawListener(this);
         }
 
         @Override
@@ -214,16 +230,12 @@ public final class ShortsActionButtonsPatch {
         @Override
         public boolean onPreDraw() {
             try {
-                ViewGroup root = rootRef.get();
-                if (root == null || !root.isAttachedToWindow()) {
-                    return true;
-                }
                 final long now = System.currentTimeMillis();
                 final boolean scan = laidOut || now - lastScan >= SCAN_INTERVAL_MILLISECONDS;
                 if (scan) {
                     laidOut = false;
                     lastScan = now;
-                    attachColumns(root);
+                    attachColumns();
                 }
                 for (Column column : columns.values()) {
                     column.update(scan);
@@ -234,7 +246,7 @@ public final class ShortsActionButtonsPatch {
             return true;
         }
 
-        private void attachColumns(ViewGroup root) {
+        private void attachColumns() {
             List<ViewGroup> overlays = new ArrayList<>();
             findOverlays(root, overlays);
             for (ViewGroup overlay : overlays) {

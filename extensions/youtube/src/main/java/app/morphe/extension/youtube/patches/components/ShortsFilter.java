@@ -48,7 +48,6 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.PushNotification.PushNotificationSupportedRenderers;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
-import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -1247,12 +1246,5 @@ public final class ShortsFilter extends Filter {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
         return text;
-    }
-
-    /**
-     * Injection point. Called when the view of the Shorts fragment is created.
-     */
-    public static void onShortsViewCreated(View view) {
-        ShortsActionButtonsPatch.onShortsViewCreated(view);
     }
 }

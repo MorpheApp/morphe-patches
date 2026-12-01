@@ -26,6 +26,21 @@ internal const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/Shor
 private const val EXTENSION_REEL_WATCH_FRAGMENT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/ShortsActionButtonsPatch$ReelWatchFragment;"
 
+/**
+ * Places the added buttons over the overlays of the Shorts in the view of the Shorts fragment,
+ * and moves the action buttons closer together when the Hide Shorts components patch hides their labels.
+ */
+internal val shortsActionButtonsLayoutPatch = patch {
+    dependsOn(sharedExtensionPatch)
+
+    execute {
+        ShortsFragmentViewCreatedFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onShortsViewCreated(Landroid/view/View;)V"
+        )
+    }
+}
+
 @Suppress("unused")
 val shortsActionButtonsPatch = patch(
     name = "Shorts action buttons",
@@ -37,6 +52,7 @@ val shortsActionButtonsPatch = patch(
         settingsPatch,
         videoInformationPatch,
         versionCheckPatch,
+        shortsActionButtonsLayoutPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -80,12 +96,6 @@ val shortsActionButtonsPatch = patch(
 
         PreferenceScreen.addShortsPlayerPreferences(
             SwitchPreference("morphe_shorts_download_action_button"),
-        )
-
-        // The buttons are placed over the overlays of the Shorts in the view of the Shorts fragment.
-        ShortsFragmentViewCreatedFingerprint.method.addInstruction(
-            0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onShortsViewCreated(Landroid/view/View;)V"
         )
     }
 }
