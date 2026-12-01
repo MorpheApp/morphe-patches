@@ -716,17 +716,33 @@ val miniplayerPatch = patch(
             }
         }
 
-        MiniplayerHorizontalDragAnimationEndFingerprint.method.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
-                move-result v0
-                if-eqz v0, :pause_playback_with_horizontal_drag
-                return-void
-                :pause_playback_with_horizontal_drag
-                nop
-            """
-        )
+        val controllerType = MiniplayerHorizontalDragPlaybackFingerprint.originalMethod.definingClass
+        // Keep YouTube's leading corner-sync call (controller.Q/T/n) intact so snap and fling
+        // animations update the active corner even when offscreen playback pause is suppressed.
+        MiniplayerHorizontalDragAnimationEndFingerprint.method.apply {
+            val cornerSyncIndex = indexOfFirstInstructionOrThrow(
+                methodCall(
+                    opcode = Opcode.INVOKE_VIRTUAL,
+                    definingClass = controllerType,
+                    parameters = emptyList(),
+                    returnType = "V"
+                )
+            )
+            val insertIndex = cornerSyncIndex + 1
+            val free = findFreeRegister(insertIndex)
+
+            addInstructionsWithLabels(
+                insertIndex,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
+                    move-result v$free
+                    if-eqz v$free, :pause_playback_with_horizontal_drag
+                    return-void
+                    :pause_playback_with_horizontal_drag
+                    nop
+                """
+            )
+        }
 
         MiniplayerHorizontalRepositionFingerprint.method.apply {
             val previousRectParamFieldAccess = MiniplayerRectDragFieldsNameFingerprint.instructionMatches[1]
