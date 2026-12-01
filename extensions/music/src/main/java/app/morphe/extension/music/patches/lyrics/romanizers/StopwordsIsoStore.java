@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
@@ -34,7 +33,8 @@ public final class StopwordsIsoStore {
     private static final String FILE = "stopwords-iso.json";
     private static final String NAME = "Stopwords ISO";
     private static final String URL =
-            "https://raw.githubusercontent.com/stopwords-iso/stopwords-iso/master/" + FILE;
+            "https://raw.githubusercontent.com/stopwords-iso/stopwords-iso/"
+                    + "6e8e9a2d1c019ad2a885bcbe157628dea624dfb6/" + FILE;
 
     private static volatile Map<String, Set<String>> parsed;
 
@@ -52,7 +52,7 @@ public final class StopwordsIsoStore {
         return f != null && f.exists() && parsed() != null;
     }
 
-    public static void ensure(@NonNull RomanizationDictionary.Listener listener) {
+    public static void ensure(RomanizationDictionary.Listener listener) {
         if (isReady()) {
             listener.onDownload(NAME, 100);
             listener.onReady(size());
@@ -90,7 +90,6 @@ public final class StopwordsIsoStore {
         }
     }
 
-    @NonNull
     public static Set<String> forLanguage(@Nullable String language) {
         Map<String, Set<String>> map = parsed();
         if (map == null || language == null || language.trim().isEmpty()) {
@@ -101,15 +100,9 @@ public final class StopwordsIsoStore {
         return words == null ? Collections.emptySet() : words;
     }
 
-    @NonNull
     public static Set<String> languages() {
         Map<String, Set<String>> map = parsed();
         return map == null ? Collections.emptySet() : map.keySet();
-    }
-
-    @NonNull
-    public static Set<String> stopwordsFor(@Nullable String language) {
-        return forLanguage(language);
     }
 
     public static int size() {
@@ -147,7 +140,6 @@ public final class StopwordsIsoStore {
         }
     }
 
-    @NonNull
     private static Map<String, Set<String>> read(File file) throws Exception {
         String json = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
         JSONObject root = new JSONObject(json);

@@ -150,9 +150,7 @@ public final class VideoInformation extends BaseVideoInformation {
                 // Include seekTime == 0: the ~1s progress hook is too slow for callers that
                 // read the position right after rewinding (e.g. recording an A-B segment).
                 videoTime = seekTime;
-                if (seekTime == 0) {
-                    seekToZeroAtUptimeMs = SystemClock.uptimeMillis();
-                }
+                seekToZeroAtUptimeMs = seekTime == 0 ? SystemClock.uptimeMillis() : -1;
             }
             return seeked;
         } catch (Exception ex) {

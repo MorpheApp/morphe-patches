@@ -60,6 +60,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
+import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
@@ -70,7 +71,6 @@ import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.patches.lyrics.romanizers.StopwordsIsoStore;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
-import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.requests.StoryFactFetcher;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
@@ -661,7 +661,7 @@ final class LyricsShareDialog {
                                 ? track.title() : (rawTitle != null ? rawTitle : "");
                         String artist = track != null && !track.artist().isEmpty()
                                 ? track.artist() : (rawArtist != null ? rawArtist : "");
-                        String language = LyricsRequests.translationLanguage();
+                        String language = LyricsAvailability.translationLanguage();
                         String promptTemplate = Settings.LYRICS_AI_KEYWORD_PROMPT.get();
                         // Keywords follow the translation target language; the word cloud stays source-language.
                         List<String> keywordSource = translatedLyricLines != null
@@ -840,7 +840,7 @@ final class LyricsShareDialog {
             if (busy[0]) return true;
             // Morphe locales cycle through three styles; unsupported ones have only clock/period.
             boolean literary = LyricsShareCardRenderer.supportsLiteraryTime(
-                    Locale.forLanguageTag(LyricsRequests.translationLanguage()));
+                    Locale.forLanguageTag(LyricsAvailability.translationLanguage()));
             if (Settings.TIME_MODE_CLOCK.equals(timeMode[0])) {
                 timeMode[0] = Settings.TIME_MODE_PERIOD;
             } else if (Settings.TIME_MODE_PERIOD.equals(timeMode[0])) {
@@ -990,7 +990,7 @@ final class LyricsShareDialog {
             Utils.runOnBackgroundThread(() -> {
                 StoryAiResult result = null;
                 try {
-                    String language = LyricsRequests.translationLanguage();
+                    String language = LyricsAvailability.translationLanguage();
                     String promptTemplate = Settings.LYRICS_AI_STORY_PROMPT.get();
                     List<String> cappedLines = capKeywordInput(allLyricLines);
                     String cached = LyricsCache.getCardAi(
@@ -1319,9 +1319,7 @@ final class LyricsShareDialog {
         }
     }
 
-    /**
-     /** Resolves a custom word list; failed remote lists fall back to defaults only for stopwords. */
-    @NonNull
+    /** Resolves a custom word list; failed remote lists fall back to defaults only for stopwords. */
     private static java.util.Set<String> resolveCustomWords(@Nullable String value,
                                                             boolean fallbackToDefault) {
         if (value == null || value.trim().isEmpty()) {

@@ -25,6 +25,7 @@ import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
 import app.morphe.extension.music.patches.discordrpc.DiscordRpcPatch.ActivityName;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
+import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsFormatter;
 import app.morphe.extension.music.patches.soundproof.domain.AiDetectionPolicy;
@@ -206,7 +207,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LYRICS_SHOW_FULLSCREEN_BUTTON = new BooleanSetting("morphe_music_lyrics_show_fullscreen_button", TRUE, false, parent(LYRICS_ENABLED));
     /** Show the 45% cover pane in fullscreen landscape; off gives the lyrics the full width. */
     public static final BooleanSetting LYRICS_FULLSCREEN_LANDSCAPE_COVER = new BooleanSetting("morphe_music_lyrics_fullscreen_landscape_cover", TRUE, false, parent(LYRICS_ENABLED));
-    /** Fullscreen landscape cover preset; colors and dimensions are kept per style in CARD_AI cache. */
+    /** Fullscreen landscape cover preset; its parameters are kept per style in LYRICS_COVER_STYLE_PARAMS. */
     public static final StringSetting LYRICS_COVER_STYLE = new StringSetting("morphe_music_lyrics_cover_style", CoverStyleConfig.DEFAULT_STYLE, false, parent(LYRICS_ENABLED));
     /** Per-style cover parameters as a JSON map; editable from the cards/fullscreen settings entry. */
     public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
@@ -374,13 +375,11 @@ public class Settings extends SharedYouTubeSettings {
     /** Remembered state for guess mode on share cards. */
     public static final BooleanSetting LYRICS_SHARE_GUESS_MODE = new BooleanSetting("morphe_music_lyrics_share_guess_mode", FALSE, false, parent(LYRICS_ENABLED));
     /** User-editable stopword list for the local word-cloud share card (comma/space separated). */
-    public static final StringSetting LYRICS_WORD_CLOUD_STOPWORDS = new StringSetting("morphe_music_lyrics_word_cloud_stopwords", app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords.DEFAULT, false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_WORD_CLOUD_STOPWORDS = new StringSetting("morphe_music_lyrics_word_cloud_stopwords", WordCloudStopwords.DEFAULT, false, parent(LYRICS_ENABLED));
     /** User-defined proper nouns excluded from the word cloud; comma/space separated. */
     public static final StringSetting LYRICS_WORD_CLOUD_PROPER_NOUNS = new StringSetting("morphe_music_lyrics_word_cloud_proper_nouns", "", false, parent(LYRICS_ENABLED));
     /** Remembered state for showing the English time-of-day element on share cards. */
     public static final BooleanSetting LYRICS_SHARE_SHOW_TIME_OF_DAY = new BooleanSetting("morphe_music_lyrics_share_show_time_of_day", FALSE, false, parent(LYRICS_ENABLED));
-    /** Use a clock label such as "3 a.m." instead of the 12 literary time-of-day words. */
-    public static final BooleanSetting LYRICS_SHARE_TIME_CLOCK_FORMAT = new BooleanSetting("morphe_music_lyrics_share_time_clock_format", FALSE, false, parent(LYRICS_ENABLED));
     /** Share-card time style: exact clock, day period only, or named literary period. */
     public static final String TIME_MODE_CLOCK = "clock";
     public static final String TIME_MODE_PERIOD = "period";

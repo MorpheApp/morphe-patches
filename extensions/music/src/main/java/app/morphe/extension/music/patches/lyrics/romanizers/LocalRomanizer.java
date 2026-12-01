@@ -851,7 +851,8 @@ public final class LocalRomanizer {
                             : new Read(text, null);
                 }
                 if (!PinyinDictionaryStore.isReady()) yield new Read(text, null);
-                // Read polyphones from the covering compound: 长 in 成长 is zhǎng, not cháng.
+                // Read polyphones from the covering compound, whose reading can differ from the
+                // reading of the character on its own.
                 final String contextual = line == null
                         ? null : contextualPinyinSyllableReading(text, line);
                 yield new Read(contextual != null ? contextual : PinyinRomanizer.romanize(text),

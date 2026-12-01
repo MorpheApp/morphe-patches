@@ -851,8 +851,7 @@ public final class LyricsRequests {
         }
 
         /** Release date, writers and sampling relations for the best recording match. */
-        @NonNull
-        public static String fetchRecordingFacts(@NonNull String artist, @NonNull String title) {
+        public static String fetchRecordingFacts(String artist, String title) {
             String clause = phrase("recording", artist + " " + title);
             if (clause == null) {
                 return "";

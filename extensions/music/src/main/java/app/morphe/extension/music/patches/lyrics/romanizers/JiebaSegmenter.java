@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Arrays;
@@ -20,8 +19,7 @@ public final class JiebaSegmenter {
 
     /** Injectable so the mapping can be tested without Android ICU. */
     public interface Normalizer {
-        @NonNull
-        String normalize(@NonNull String value);
+        String normalize(String value);
     }
 
     /** Log of the sum of all frequencies in the pinned jieba dictionary. */
@@ -39,8 +37,7 @@ public final class JiebaSegmenter {
     }
 
     /** Normalizes Chinese text for the simplified jieba word table, preserving indexes. */
-    @NonNull
-    public static String forWordTable(@NonNull String text) {
+    public static String forWordTable(String text) {
         return forWordTable(text, CharactersConverter::toSimplified);
     }
 
@@ -48,8 +45,7 @@ public final class JiebaSegmenter {
      * Converts each character on its own and keeps the original when the conversion changes the
      * character count, so word boundaries still map to the original text.
      */
-    @NonNull
-    public static String forWordTable(@NonNull String text, @NonNull Normalizer normalizer) {
+    public static String forWordTable(String text, Normalizer normalizer) {
         StringBuilder out = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); ) {
             int codePoint = text.codePointAt(i);

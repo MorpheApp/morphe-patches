@@ -11,6 +11,8 @@ import android.graphics.Color;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.Logger;
+
 /** Resolves the selected text colour slot into an opaque ARGB colour. */
 final class LyricsTextColor {
 
@@ -43,8 +45,8 @@ final class LyricsTextColor {
         if (customColor != null) {
             try {
                 return Color.parseColor(customColor) | 0xFF000000;
-            } catch (IllegalArgumentException ignored) {
-                // Invalid stored colours fall back to plain white silently.
+            } catch (IllegalArgumentException ex) {
+                Logger.printDebug(() -> "Invalid custom text color: " + customColor, ex);
             }
         }
         return defaultWhite();

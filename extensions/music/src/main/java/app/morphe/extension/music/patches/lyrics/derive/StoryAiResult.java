@@ -13,6 +13,8 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * Facts and interpretation stay separate so the renderer can label them honestly.
  */
@@ -109,6 +111,7 @@ public record StoryAiResult(
             obj.put("source_label", sourceLabel == null ? "" : sourceLabel);
             return obj.toString();
         } catch (Exception ex) {
+            Logger.printException(() -> "Could not serialize story", ex);
             return "";
         }
     }
@@ -139,6 +142,7 @@ public record StoryAiResult(
                     tags,
                     obj.optString("source_label", ""));
         } catch (Exception ex) {
+            Logger.printDebug(() -> "Invalid cached story", ex);
             return null;
         }
     }

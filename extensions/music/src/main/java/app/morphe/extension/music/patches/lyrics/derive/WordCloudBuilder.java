@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -223,7 +222,6 @@ public final class WordCloudBuilder {
         return out;
     }
 
-    @NonNull
     private static List<int[]> phraseRanges(String lowerLine, @Nullable ProperNounFilter filter) {
         if (filter == null) {
             return List.of();
@@ -268,7 +266,6 @@ public final class WordCloudBuilder {
         return !hasCase && end - start >= 2;
     }
 
-    @NonNull
     private static String clean(String token) {
         return PUNCTUATION.matcher(token).replaceAll("").toLowerCase(Locale.ROOT).trim();
     }
@@ -335,7 +332,8 @@ public final class WordCloudBuilder {
                 word = m.group(2);
                 try {
                     weight = Integer.parseInt(m.group(3));
-                } catch (NumberFormatException ignored) {
+                } catch (NumberFormatException ex) {
+                    Logger.printDebug(() -> "Invalid keyword weight: " + t, ex);
                 }
             } else {
                 var plain = NUMBERED_PLAIN.matcher(t);
@@ -347,7 +345,8 @@ public final class WordCloudBuilder {
                         word = pipe[0];
                         try {
                             weight = Integer.parseInt(pipe[1].trim());
-                        } catch (NumberFormatException ignored) {
+                        } catch (NumberFormatException ex) {
+                            Logger.printDebug(() -> "Invalid keyword weight: " + t, ex);
                         }
                     }
                 }

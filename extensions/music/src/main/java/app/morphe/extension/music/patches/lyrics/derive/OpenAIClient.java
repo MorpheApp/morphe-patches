@@ -902,7 +902,8 @@ public final class OpenAIClient {
                     return new StoryAiResult(verified, hook, background,
                             story, metaphor, moods, null);
                 }
-            } catch (JSONException ignored) {
+            } catch (JSONException ex) {
+                Logger.printDebug(() -> "Story reply is not JSON, using it as plain text", ex);
             }
         }
         // Plain-text fallback: keep the legacy prose prompt usable.

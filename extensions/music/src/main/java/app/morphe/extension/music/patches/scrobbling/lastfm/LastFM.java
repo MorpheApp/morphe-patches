@@ -196,13 +196,11 @@ public class LastFM {
             String response = Requester.parseStringAndDisconnect(conn);
             JSONObject root = new JSONObject(response);
             if (root.has("error") || !root.has("track")) return null;
-            JSONObject album = root.getJSONObject("track").optJSONObject("album");
-            if (album == null) return null;
-            JSONObject wiki = album.optJSONObject("wiki");
+            JSONObject wiki = root.getJSONObject("track").optJSONObject("wiki");
             if (wiki == null) return null;
-            String full = stripTags(wiki.optString("content", "")).replaceAll("\\s+", " ").trim();
+            String full = wikiText(wiki.optString("content", ""));
             if (!full.isEmpty()) return full;
-            String summary = stripTags(wiki.optString("summary", "")).trim();
+            String summary = wikiText(wiki.optString("summary", ""));
             return summary.isEmpty() ? null : summary;
         } catch (Exception ex) {
             Logger.printDebug(() -> "Last.fm: Could not fetch track wiki", ex);
@@ -210,8 +208,15 @@ public class LastFM {
         }
     }
 
-    private static String stripTags(String text) {
-        return text == null ? "" : text.replaceAll("<[^>]*>", "");
+    /**
+     * Last.fm ends every wiki text with a "Read more on Last.fm" link and a license note,
+     * which are not part of the article.
+     */
+    private static String wikiText(@Nullable String html) {
+        if (html == null) return "";
+        int footer = html.indexOf("<a href=\"https://www.last.fm");
+        String text = footer >= 0 ? html.substring(0, footer) : html;
+        return text.replaceAll("<[^>]*>", "").replaceAll("\\s+", " ").trim();
     }
 
     @Nullable

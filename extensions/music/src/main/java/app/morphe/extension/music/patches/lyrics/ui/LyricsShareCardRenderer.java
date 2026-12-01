@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import static app.morphe.extension.shared.StringRef.str;
+import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.shared.StringRef;
 
 import android.content.Context;
@@ -32,7 +33,6 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.File;
@@ -51,7 +51,6 @@ import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudBuilder;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
-import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ResourceUtils;
@@ -111,8 +110,7 @@ final class LyricsShareCardRenderer {
 
     /** Injectable so named-period labels can be tested without Android resources. */
     interface StringResolver {
-        @NonNull
-        String resolve(@NonNull String key);
+        String resolve(String key);
     }
 
     private static volatile StringResolver stringResolver = StringRef::str;
@@ -390,7 +388,6 @@ final class LyricsShareCardRenderer {
     }
 
     /** Builds the visible footer rows with exactly one gap between neighbours. */
-    @NonNull
     static FooterRows footerRows(boolean showBranding, boolean hasDateLine,
                                  int keywordLines, int sourceLines) {
         float keywordHeight = Math.max(0, keywordLines) * KEYWORD_BAND_HEIGHT;
@@ -886,7 +883,7 @@ final class LyricsShareCardRenderer {
             float brandTopPx = footerTopPx + rows.logoTop() * scale;
             float dateTopPx = footerTopPx + rows.dateTop() * scale;
 
-            Locale shareLocale = Locale.forLanguageTag(LyricsRequests.translationLanguage());
+            Locale shareLocale = Locale.forLanguageTag(LyricsAvailability.translationLanguage());
             String dateSuffix = buildFooterDateSuffix(LocalDate.now(), LocalTime.now(),
                     options.showWeekday(), options.showDate(), options.showTimeOfDay(),
                     options.timeMode(), shareLocale);
@@ -1170,8 +1167,8 @@ final class LyricsShareCardRenderer {
 
     /**
      * Time label for {@code mode} in {@code locale}.
-     * CLOCK uses the locale's natural short time (CLDR order: 5:30 PM / 17:30 / 오후 5:30).
-     * PERIOD is just the day period (下午 / 午後 / PM). LITERARY uses named periods translated by
+     * CLOCK uses the locale's natural short time (CLDR order, such as 5:30 PM or 17:30).
+     * PERIOD is just the day period (such as PM). LITERARY uses named periods translated by
      * Morphe; locales Morphe does not ship fall back to PERIOD.
      */
     static String buildFooterTimeOfDaySuffix(LocalTime time, String mode, Locale locale) {
@@ -1214,7 +1211,6 @@ final class LyricsShareCardRenderer {
     }
 
     /** Resource key of the named period; the key itself names the period for translators. */
-    @NonNull
     static String literaryTimeKey(LocalTime time) {
         int hour = time.getHour();
         if (hour < 2) return "morphe_music_lyrics_share_time_literary_00_02";

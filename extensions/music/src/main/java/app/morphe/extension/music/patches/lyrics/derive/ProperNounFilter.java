@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Collection;
@@ -34,7 +33,6 @@ public final class ProperNounFilter {
         this.customPhrases = fold(customPhrases);
     }
 
-    @NonNull
     private static Set<String> fold(@Nullable Collection<String> values) {
         Set<String> out = new HashSet<>();
         if (values != null) {
@@ -46,18 +44,17 @@ public final class ProperNounFilter {
         return Collections.unmodifiableSet(out);
     }
 
-    @NonNull
     public static ProperNounFilter from(@Nullable String language,
                                         @Nullable Collection<String> customTokens) {
         return new ProperNounFilter(customTokens);
     }
 
-    public boolean containsToken(@NonNull String lowercaseToken) {
+    public boolean containsToken(String lowercaseToken) {
         return customTokens.contains(lowercaseToken) || ProperNounStore.mightContain(lowercaseToken);
     }
 
     /** Short n-grams are checked against the same filter as single tokens. */
-    public boolean mightBePhrase(@NonNull String lowercasePhrase) {
+    public boolean mightBePhrase(String lowercasePhrase) {
         return customPhrases.contains(lowercasePhrase)
                 || ProperNounStore.mightContain(lowercasePhrase);
     }

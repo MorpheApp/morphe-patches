@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
-import androidx.annotation.NonNull;
 
 import org.json.JSONObject;
 
@@ -50,8 +49,7 @@ public final class StoryFactFetcher {
     private StoryFactFetcher() {
     }
 
-    @NonNull
-    public static Facts fetch(@NonNull TrackInfo track, @NonNull String language) {
+    public static Facts fetch(TrackInfo track, String language) {
         String artist = track.artist();
         String title = track.title();
         CompletionService<Contribution> completion = new ExecutorCompletionService<>(POOL);
@@ -120,7 +118,6 @@ public final class StoryFactFetcher {
         return new Contribution(value.trim(), label, false);
     }
 
-    @NonNull
     static Facts merge(List<Contribution> contributions) {
         List<String> parts = new ArrayList<>();
         List<String> labels = new ArrayList<>();

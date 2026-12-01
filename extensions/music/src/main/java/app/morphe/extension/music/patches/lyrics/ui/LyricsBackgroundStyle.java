@@ -22,6 +22,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.CardPalette;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 /** Maps share-card background style to the fullscreen lyrics background. */
@@ -99,6 +100,7 @@ public final class LyricsBackgroundStyle {
             if (hex.length() != 8) return fallback;
             return (int) Long.parseLong(hex, 16);
         } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid saved background color: " + value, ex);
             return fallback;
         }
     }

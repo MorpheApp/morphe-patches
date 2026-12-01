@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Arrays;
@@ -135,7 +134,6 @@ public final class PinyinRomanizer {
         return romanize(line, JiebaSegmenter::forWordTable);
     }
 
-    @NonNull
     static String romanize(String line, JiebaSegmenter.Normalizer normalize) {
         final String lookup = normalize.normalize(line);
         try (WordReadingTable table = PinyinDictionaryStore.word()) {

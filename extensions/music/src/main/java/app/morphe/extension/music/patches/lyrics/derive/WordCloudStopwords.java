@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Collection;
@@ -51,7 +50,6 @@ public final class WordCloudStopwords {
     }
 
     /** Blank means no custom words at all; used when a remote list is absent or failed. */
-    @NonNull
     public static Set<String> parseCustom(@Nullable String value) {
         if (value == null || value.trim().isEmpty()) {
             return Collections.emptySet();
@@ -59,7 +57,6 @@ public final class WordCloudStopwords {
         return split(value);
     }
 
-    @NonNull
     private static Set<String> split(String raw) {
         Set<String> out = new LinkedHashSet<>();
         for (String part : raw.split("[\\s,，、;；]+")) {

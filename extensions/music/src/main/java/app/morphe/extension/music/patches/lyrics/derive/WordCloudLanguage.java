@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Collection;
@@ -15,6 +14,7 @@ import java.util.Locale;
 
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.romanizers.StopwordsIsoStore;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.BaseSettings;
 
 /** Picks the ISO 639-1 language whose stopword table best fits the selected lyrics. */
@@ -23,7 +23,6 @@ public final class WordCloudLanguage {
     private WordCloudLanguage() {
     }
 
-    @NonNull
     public static String detect(@Nullable Collection<String> lines) {
         if (lines == null || lines.isEmpty()) {
             return fallback();
@@ -87,12 +86,12 @@ public final class WordCloudLanguage {
         return best;
     }
 
-    @NonNull
     private static String fallback() {
         try {
             String code = BaseSettings.MORPHE_LANGUAGE.get().getLocale().getLanguage();
             return code == null || code.isEmpty() ? "en" : code.toLowerCase(Locale.ROOT);
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not read the app language", ex);
             return "en";
         }
     }

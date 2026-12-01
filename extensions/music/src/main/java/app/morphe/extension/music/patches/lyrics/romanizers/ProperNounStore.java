@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.fastfilter.utils.Hash;
@@ -56,7 +55,7 @@ public final class ProperNounStore {
         return open() != null;
     }
 
-    public static void ensure(@NonNull RomanizationDictionary.Listener listener) {
+    public static void ensure(RomanizationDictionary.Listener listener) {
         if (open() != null) {
             listener.onDownload(NAME, 100);
             listener.onReady(keyCount());

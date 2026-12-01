@@ -16,6 +16,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
 
 public record CoverStyleConfig(
         String style,
@@ -93,7 +94,6 @@ public record CoverStyleConfig(
     }
 
     public CoverStyleConfig withStyle(String newStyle) {
-        CoverStyleConfig base = defaults(newStyle);
         return new CoverStyleConfig(
                 STYLES.contains(newStyle) ? newStyle : DEFAULT_STYLE,
                 cornerRadiusDp, shadowDp, borderWidthDp,
@@ -131,7 +131,8 @@ public record CoverStyleConfig(
                     token(obj.optString("paperColor", base.paperColor), base.paperColor),
                     token(obj.optString("shellColor", base.shellColor), base.shellColor),
                     clamp((float) obj.optDouble("tiltDegrees", base.tiltDegrees), -8f, 8f));
-        } catch (JSONException ignored) {
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "Invalid cover style JSON", ex);
             return d;
         }
     }
@@ -159,7 +160,8 @@ public record CoverStyleConfig(
             obj.put("shellColor", shellColor);
             obj.put("tiltDegrees", tiltDegrees);
             return obj.toString();
-        } catch (JSONException ignored) {
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not serialize cover style", ex);
             return "{}";
         }
     }
@@ -175,7 +177,8 @@ public record CoverStyleConfig(
             if (!entry.isEmpty()) {
                 return fromJson(entry).withStyle(style);
             }
-        } catch (JSONException ignored) {
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "Invalid cover style params", ex);
         }
         return defaults(style);
     }
@@ -187,7 +190,8 @@ public record CoverStyleConfig(
         for (Map.Entry<String, CoverStyleConfig> entry : all.entrySet()) {
             try {
                 obj.put(entry.getKey(), new JSONObject(entry.getValue().toJson()));
-            } catch (JSONException ignored) {
+            } catch (JSONException ex) {
+                Logger.printException(() -> "Could not save cover style " + entry.getKey(), ex);
             }
         }
         Settings.LYRICS_COVER_STYLE_PARAMS.save(obj.toString());
@@ -207,7 +211,8 @@ public record CoverStyleConfig(
                     all.put(style, fromJson(entry).withStyle(style));
                 }
             }
-        } catch (JSONException ignored) {
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "Invalid cover style params", ex);
         }
         return all;
     }
@@ -239,7 +244,8 @@ public record CoverStyleConfig(
         for (String style : STYLES) {
             try {
                 root.put(style, new JSONObject(defaults(style).toJson()));
-            } catch (JSONException ignored) {
+            } catch (JSONException ex) {
+                throw new IllegalStateException(ex);
             }
         }
         DEFAULT_PARAMS_JSON = root.toString();

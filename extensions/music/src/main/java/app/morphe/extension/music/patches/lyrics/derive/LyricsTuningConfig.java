@@ -10,6 +10,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * Hidden tuning variables for lyric visuals (spring, glow, gradient stops, scale).
  *
@@ -56,7 +58,7 @@ public record LyricsTuningConfig(
                 Gradient.defaults(), Scale.defaults());
     }
 
-    public static void reload(String json) {
+    public static synchronized void reload(String json) {
         cached = fromJson(json);
         revision++;
     }
@@ -72,7 +74,8 @@ public record LyricsTuningConfig(
                     Glow.fromJson(root.optJSONObject("glow")),
                     Gradient.fromJson(root.optJSONObject("gradient")),
                     Scale.fromJson(root.optJSONObject("scale")));
-        } catch (JSONException ignored) {
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "Invalid lyrics tuning JSON", ex);
             return defaults();
         }
     }
@@ -228,8 +231,9 @@ public record LyricsTuningConfig(
                 float prev = 0f;
                 boolean ok = true;
                 for (int i = 0; i < n; i++) {
-                    float v = clamp((float) arr.optDouble(i, Double.NaN), 0f, 1f);
-                    if (Float.isNaN(v)) { ok = false; break; }
+                    float raw = (float) arr.optDouble(i, Double.NaN);
+                    if (Float.isNaN(raw)) { ok = false; break; }
+                    float v = clamp(raw, 0f, 1f);
                     if (i > 0 && v < prev + 0.01f) { ok = false; break; }
                     tmp[i] = v;
                     prev = v;
@@ -289,8 +293,9 @@ public record LyricsTuningConfig(
                 float[] tmp = new float[n];
                 boolean ok = true;
                 for (int i = 0; i < n; i++) {
-                    float v = clamp((float) a.optDouble(i, Double.NaN), 0f, 1f);
-                    if (Float.isNaN(v)) { ok = false; break; }
+                    float raw = (float) a.optDouble(i, Double.NaN);
+                    if (Float.isNaN(raw)) { ok = false; break; }
+                    float v = clamp(raw, 0f, 1f);
                     tmp[i] = v;
                 }
                 if (ok) alphas = tmp;
@@ -302,8 +307,9 @@ public record LyricsTuningConfig(
                 float[] tmp = new float[n];
                 boolean ok = true;
                 for (int i = 0; i < n; i++) {
-                    float v = clamp((float) b.optDouble(i, Double.NaN), 0.5f, 1.3f);
-                    if (Float.isNaN(v)) { ok = false; break; }
+                    float raw = (float) b.optDouble(i, Double.NaN);
+                    if (Float.isNaN(raw)) { ok = false; break; }
+                    float v = clamp(raw, 0.5f, 1.3f);
                     tmp[i] = v;
                 }
                 if (ok) scales = tmp;
