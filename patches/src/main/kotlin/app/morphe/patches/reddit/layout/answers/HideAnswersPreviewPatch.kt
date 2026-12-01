@@ -11,7 +11,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -50,13 +49,12 @@ val hideAnswersPreviewPatch = patch(
 }
 
 private fun MutableMethod.returnEarlyIf(condition: String) {
-    val register = findFreeRegister(0)
     addInstructionsWithLabels(
         0,
         """
             $condition
-            move-result v$register
-            if-eqz v$register, :show
+            move-result t0
+            if-eqz t0, :show
             return-void
             :show
             nop

@@ -17,7 +17,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -244,7 +243,6 @@ val hidePlayerOverlayButtonsPatch = patch(
         InflateControlsGroupLayoutStubFingerprint.let {
             it.method.apply {
                 val insertIndex = it.instructionMatches.last().index + 1
-                val freeRegister = findFreeRegister(insertIndex)
 
                 addInstructions(
                     insertIndex,
@@ -252,8 +250,8 @@ val hidePlayerOverlayButtonsPatch = patch(
                         # Move the inflated layout to a temporary register.
                         # The result of the inflate method is by default not moved to a register after the method is called.
                         # 21.21+ now uses the returned inflated view but the changes here still work.
-                        move-result-object v$freeRegister
-                        invoke-static { v$freeRegister }, $EXTENSION_CLASS->styleControlButtonsBackground(Landroid/view/View;)Landroid/view/View;
+                        move-result-object t0
+                        invoke-static { t0 }, $EXTENSION_CLASS->styleControlButtonsBackground(Landroid/view/View;)Landroid/view/View;
                     """
                 )
             }

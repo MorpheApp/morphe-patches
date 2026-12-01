@@ -20,8 +20,6 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.PlaybackStartParametersConstructorFingerprint
@@ -204,21 +202,13 @@ val rememberVideoQualityPatch = patch {
                     val qualityEventRegister = resolutionInstruction.registerB
                     val settingField = match.instructionMatches.last().fieldReference
                     val insertIndex = resolutionMatch.index + 1
-                    val registerProvider = getFreeRegisterProvider(
-                        insertIndex,
-                        2,
-                        resolutionRegister,
-                        qualityEventRegister
-                    )
-                    val settingRegister = registerProvider.getFreeRegister4Bit()
-                    val advancedRegister = registerProvider.getFreeRegister4Bit()
 
                     addInstructionsWithLabels(
                         insertIndex,
                         """
-                            iget-object v$settingRegister, v$qualityEventRegister, $settingField
-                            sget-object v$advancedRegister, $advancedMenuField
-                            if-ne v$settingRegister, v$advancedRegister, :not_advanced
+                            iget-object t0, v$qualityEventRegister, $settingField
+                            sget-object t1, $advancedMenuField
+                            if-ne t0, t1, :not_advanced
                             invoke-static { v$resolutionRegister }, $EXTENSION_CLASS->getQualityMenuSelectedResolution(I)I
                             move-result v$resolutionRegister
                             :not_advanced
@@ -343,21 +333,17 @@ val rememberVideoQualityPatch = patch {
                 val moveResultIndex = it.instructionMatches.first().index + 1
                 val lastSelectedRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
                 val insertIndex = moveResultIndex + 1
-                // The field is set with an instruction that can only use registers v0-v15.
-                val registerProvider = getFreeRegisterProvider(insertIndex, 2, lastSelectedRegister)
-                val videoIdRegister = registerProvider.getFreeRegister4Bit()
-                val lastSelectedFreeRegister = registerProvider.getFreeRegister4Bit()
 
                 addInstructionsWithLabels(
                     insertIndex,
                     """
                         invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->getLastSelectedVideoQuality(Ljava/lang/String;)I
-                        move-result v$videoIdRegister
-                        if-ltz v$videoIdRegister, :original
-                        move-object/from16 v$lastSelectedFreeRegister, v$lastSelectedRegister
-                        iput v$videoIdRegister, v$lastSelectedFreeRegister, $resolutionField
-                        move-object/from16 v$videoIdRegister, p3
-                        iput-object v$videoIdRegister, v$lastSelectedFreeRegister, $videoIdField
+                        move-result t0
+                        if-ltz t0, :original
+                        move-object/from16 t1, v$lastSelectedRegister
+                        iput t0, t1, $resolutionField
+                        move-object/from16 t0, p3
+                        iput-object t0, t1, $videoIdField
                         :original
                         nop
                     """
@@ -499,18 +485,13 @@ val rememberVideoQualityPatch = patch {
                 val index = setResolutionMatch.index
                 val setResolutionInstruction = setResolutionMatch.getInstruction<FiveRegisterInstruction>()
                 val menuRegister = setResolutionInstruction.registerC
-                val qualitySetRegister = findFreeRegister(
-                    index,
-                    menuRegister,
-                    setResolutionInstruction.registerD
-                )
 
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
                         invoke-static { v$menuRegister }, $EXTENSION_CLASS->setShortsMenuSelectedQuality($EXTENSION_VIDEO_QUALITY_MENU_INTERFACE)Z
-                        move-result v$qualitySetRegister
-                        if-nez v$qualitySetRegister, :quality_set
+                        move-result t0
+                        if-nez t0, :quality_set
                     """,
                     ExternalLabel("quality_set", getInstruction(index + 1))
                 )
@@ -739,24 +720,20 @@ val rememberVideoQualityPatch = patch {
                 val insertIndex = bufferManagerMatch.index
 
                 it.method.apply {
-                    val registerProvider = getFreeRegisterProvider(insertIndex, 2)
-                    val sampleHolderRegister = registerProvider.getFreeRegister4Bit()
-                    val trackTypeRegister = registerProvider.getFreeRegister4Bit()
-
                     addInstructionsAtControlFlowLabel(
                         insertIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->shouldClearPlayedVideoSegment()Z
-                            move-result v$sampleHolderRegister
-                            if-eqz v$sampleHolderRegister, :keep_buffer
-                            iget-object v$sampleHolderRegister, p0, $bufferManagerField
-                            sget-object v$trackTypeRegister, $videoTrackTypeField
-                            invoke-virtual { v$sampleHolderRegister, v$trackTypeRegister }, $getMediaSegmentHolderMethod
-                            move-result-object v$sampleHolderRegister
-                            check-cast v$sampleHolderRegister, ${sampleHolderDiscardBufferMethod.definingClass}
-                            invoke-virtual { v$sampleHolderRegister, p1, p2 }, $sampleHolderDiscardBufferMethod
-                            move-result v$sampleHolderRegister
-                            if-eqz v$sampleHolderRegister, :keep_buffer
+                            move-result t0
+                            if-eqz t0, :keep_buffer
+                            iget-object t0, p0, $bufferManagerField
+                            sget-object t1, $videoTrackTypeField
+                            invoke-virtual { t0, t1 }, $getMediaSegmentHolderMethod
+                            move-result-object t0
+                            check-cast t0, ${sampleHolderDiscardBufferMethod.definingClass}
+                            invoke-virtual { t0, p1, p2 }, $sampleHolderDiscardBufferMethod
+                            move-result t0
+                            if-eqz t0, :keep_buffer
                             invoke-static { }, $EXTENSION_CLASS->onPlayedVideoSegmentCleared()V
                             :keep_buffer
                             nop

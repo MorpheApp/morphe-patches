@@ -353,24 +353,23 @@ val downloadsPatch = patch(
 
         // Keep saved videos playable, if the server disables them when they are refreshed.
         UpdateOfflineVideoPolicyFingerprint.matchAll().forEach { match ->
-            // The method has too few free registers.
-            match.method.cloneParameters().apply {
+            match.method.apply {
                 val offlineStateType = parameterTypes[2].toString()
 
                 addInstructionsWithLabels(
                     0,
                     """
                         invoke-static/range { p4 .. p4 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
-                        move-result-object v0
-                        if-eqz v0, :keep_offline_state
+                        move-result-object t0
+                        if-eqz t0, :keep_offline_state
 
-                        sget-object v1, ${protoDefaultInstance(offlineStateType)}
+                        sget-object t1, ${protoDefaultInstance(offlineStateType)}
                         invoke-static { }, $GET_GENERATED_REGISTRY
-                        move-result-object v2
-                        invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                        move-result-object v0
-                        check-cast v0, $offlineStateType
-                        move-object/from16 p4, v0
+                        move-result-object t2
+                        invoke-static { t1, t0, t2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                        move-result-object t0
+                        check-cast t0, $offlineStateType
+                        move-object/from16 p4, t0
                         :keep_offline_state
                         nop
                     """

@@ -17,7 +17,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
@@ -285,23 +284,23 @@ val downloadsPatch = patch(
 
         // Keep saved tracks playable if the server disables them during background policy refreshes.
         UpdateOfflineVideoPolicyFingerprint.matchAll().forEach { match ->
-            match.method.cloneParameters().apply {
+            match.method.apply {
                 val offlineStateType = parameterTypes[2].toString()
 
                 addInstructionsWithLabels(
                     0,
                     """
                         invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
-                        move-result-object v0
-                        if-eqz v0, :keep_offline_state
+                        move-result-object t0
+                        if-eqz t0, :keep_offline_state
 
-                        sget-object v1, ${protoDefaultInstance(offlineStateType)}
+                        sget-object t1, ${protoDefaultInstance(offlineStateType)}
                         invoke-static { }, $GET_GENERATED_REGISTRY
-                        move-result-object v2
-                        invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
-                        move-result-object v0
-                        check-cast v0, $offlineStateType
-                        move-object/from16 p4, v0
+                        move-result-object t2
+                        invoke-static { t1, t0, t2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                        move-result-object t0
+                        check-cast t0, $offlineStateType
+                        move-object/from16 p4, t0
                         :keep_offline_state
                         nop
                     """
@@ -405,14 +404,13 @@ val downloadsPatch = patch(
             it.method.cloneParameters().apply {
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                     val itemsRegister = getInstruction<OneRegisterInstruction>(index).registerA
-                    val menuRegister = findFreeRegister(index, itemsRegister)
 
                     // The loop jumps to the return when it ends, so the code goes at its label.
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
-                            iget-object v$menuRegister, p0, $menuField
-                            invoke-static { v$itemsRegister, v$menuRegister }, $addExportMenuItemMethod
+                            iget-object t0, p0, $menuField
+                            invoke-static { v$itemsRegister, t0 }, $addExportMenuItemMethod
                         """
                     )
                 }
@@ -424,13 +422,11 @@ val downloadsPatch = patch(
             val menuItemField = it.instructionMatches.first().fieldReference
 
             it.method.apply {
-                val register = findFreeRegister(0)
-
                 addInstructions(
                     0,
                     """
-                        iget-object v$register, p0, $menuItemField
-                        invoke-static { v$register }, $EXPORT_MENU_ITEM->onMenuItemClick(Ljava/lang/Object;)V
+                        iget-object t0, p0, $menuItemField
+                        invoke-static { t0 }, $EXPORT_MENU_ITEM->onMenuItemClick(Ljava/lang/Object;)V
                     """
                 )
             }

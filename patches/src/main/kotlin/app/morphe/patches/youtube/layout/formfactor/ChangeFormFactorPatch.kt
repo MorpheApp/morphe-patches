@@ -14,7 +14,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -113,18 +112,13 @@ val changeFormFactorPatch = patch(
                 val instruction = match.instruction
                 val listRegister = instruction.registersUsed[0]
                 val listIndexRegister = instruction.registersUsed[1]
-                val freeRegister = findFreeRegister(
-                    index,
-                    listRegister,
-                    listIndexRegister
-                )
 
                 addInstructionsWithLabels(
                     index,
                     """
                         invoke-static { v$listRegister, v$listIndexRegister }, $EXTENSION_CLASS->checkItemSectionRenderer(Ljava/util/List;I)Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :empty_list_check
+                        move-result t0
+                        if-nez t0, :empty_list_check
                         return-void
                         :empty_list_check
                         nop

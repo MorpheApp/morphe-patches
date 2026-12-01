@@ -19,9 +19,6 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -207,14 +204,13 @@ val miniplayerPatch = patch(
         }).let { (fingerprint, matchIndex) ->
             fingerprint.method.apply {
                 val index = fingerprint.instructionMatches[matchIndex].index + 1
-                val free = findFreeRegister(index)
 
                 addInstructionsWithLabels(
                     index,
                     """
                         invoke-static {}, $EXTENSION_CLASS->disableResumingStartupMiniPlayer()Z
-                        move-result v$free
-                        if-eqz v$free, :show_resuming_miniplayer
+                        move-result t0
+                        if-eqz t0, :show_resuming_miniplayer
                         return-void
                         :show_resuming_miniplayer
                         nop
@@ -312,8 +308,8 @@ val miniplayerPatch = patch(
             )
         } else {
             MiniplayerDragAndDropFingerprint.let {
-                it.method.cloneParameters().apply {
-                    val instructionIndex = it.instructionMatches.last().index + numberOfParameterRegisters
+                it.method.apply {
+                    val instructionIndex = it.instructionMatches.last().index
                     val instructionRegister = getInstruction<OneRegisterInstruction>(
                         instructionIndex
                     ).registerA
@@ -322,10 +318,10 @@ val miniplayerPatch = patch(
                         instructionIndex + 1,
                         """
                             invoke-static { v$instructionRegister }, $EXTENSION_CLASS->getMiniplayerDragAndDrop(I)Z
-                            move-result p0
-                            if-eqz p0, :get_drag_and_drop
-                            const/4 p0, 0
-                            return p0
+                            move-result t0
+                            if-eqz t0, :get_drag_and_drop
+                            const/4 t0, 0
+                            return t0
                             :get_drag_and_drop
                             nop
                         """
@@ -387,14 +383,13 @@ val miniplayerPatch = patch(
             }).let {
                 it.method.apply {
                     val index = it.instructionMatches.last().index
-                    val free = findFreeRegister(index)
 
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
                             invoke-static {}, $EXTENSION_CLASS->getRoundedCorners()Z
-                            move-result v$free
-                            if-nez v$free, :get_rounded_corners
+                            move-result t0
+                            if-nez t0, :get_rounded_corners
                         """,
                         ExternalLabel("get_rounded_corners", getInstruction(index + 1))
                     )
@@ -445,14 +440,13 @@ val miniplayerPatch = patch(
         MiniplayerOffscreenHandlerFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
-                val free = findFreeRegister(index + 1)
 
                 addInstructionsWithLabels(
                     index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->getHorizontalDrag()Z
-                        move-result v$free
-                        if-eqz v$free, :disable_offscreen_handler
+                        move-result t0
+                        if-eqz t0, :disable_offscreen_handler
                         return-void
                         :disable_offscreen_handler
                         nop
@@ -487,14 +481,13 @@ val miniplayerPatch = patch(
             it.method.apply {
                 // New size, kept as the last width and height.
                 val sizeKeptIndex = it.instructionMatches[7].index + 1
-                val orientationRegister = findFreeRegister(sizeKeptIndex)
 
                 addInstructions(
                     sizeKeptIndex,
                     """
                         invoke-static { p1 }, $EXTENSION_CLASS->getListOrientation(Landroid/view/View;)I
-                        move-result v$orientationRegister
-                        iput v$orientationRegister, p0, $sizeOrientationField
+                        move-result t0
+                        iput t0, p0, $sizeOrientationField
                     """
                 )
 
@@ -503,17 +496,15 @@ val miniplayerPatch = patch(
                     it.instructionMatches[5].index,
                     Opcode.IGET_OBJECT
                 )
-                val pendingRegister = findFreeRegister(sameSizeIndex)
-                val sizeOrientationRegister = findFreeRegister(sameSizeIndex, pendingRegister)
 
                 addInstructionsAtControlFlowLabel(
                     sameSizeIndex,
                     """
-                        iget-boolean v$pendingRegister, p0, $pendingField
-                        iget v$sizeOrientationRegister, p0, $sizeOrientationField
-                        invoke-static { p1, v$pendingRegister, v$sizeOrientationRegister }, $EXTENSION_CLASS->getListRebuildPending(Landroid/view/View;ZI)Z
-                        move-result v$pendingRegister
-                        iput-boolean v$pendingRegister, p0, $pendingField
+                        iget-boolean t0, p0, $pendingField
+                        iget t1, p0, $sizeOrientationField
+                        invoke-static { p1, t0, t1 }, $EXTENSION_CLASS->getListRebuildPending(Landroid/view/View;ZI)Z
+                        move-result t0
+                        iput-boolean t0, p0, $pendingField
                     """
                 )
             }
@@ -531,14 +522,13 @@ val miniplayerPatch = patch(
                 it.method.apply {
                     val insertIndex = it.instructionMatches.first().index
                     val labelIndex = it.instructionMatches.last().index
-                    val free = findFreeRegister(insertIndex)
 
                     addInstructionsAtControlFlowLabel(
                         insertIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->getMaximizeAnimation()Z
-                            move-result v$free
-                            if-eqz v$free, :get_maximize_animation
+                            move-result t0
+                            if-eqz t0, :get_maximize_animation
                         """,
                         ExternalLabel("get_maximize_animation", getInstruction(labelIndex))
                     )

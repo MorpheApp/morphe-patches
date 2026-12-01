@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -42,16 +41,14 @@ internal fun disableDRCAudioPatch(
         // which all the places that create the request preferences call.
         PlaybackAgnosticUserPreferencesFingerprint.matchAll().first()
             .instructionMatches.first().getMethodCalled().apply {
-                val free = findFreeRegister(0)
-
                 addInstructionsWithLabels(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableDrcAudio()Z
-                        move-result v$free
-                        if-eqz v$free, :drc_audio_enabled
-                        const/4 v$free, 0x0
-                        return v$free
+                        move-result t0
+                        if-eqz t0, :drc_audio_enabled
+                        const/4 t0, 0x0
+                        return t0
                         :drc_audio_enabled
                         nop
                     """

@@ -14,7 +14,6 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -101,13 +100,12 @@ val playlistTagsPatch = patch(
                 val dialogIndex = it.instructionMatches.first().index
                 val dialogRegister = getInstruction<TwoRegisterInstruction>(dialogIndex).registerA
                 val insertIndex = dialogIndex + 1
-                val menuRegister = findFreeRegister(insertIndex, dialogRegister)
 
                 addInstructions(
                     insertIndex,
                     """
-                        iget-object v$menuRegister, p0, $menuField
-                        invoke-static { v$dialogRegister, v$menuRegister }, $EXTENSION_CLASS->onMenuBottomSheetStart(Landroid/app/Dialog;Ljava/lang/Object;)V
+                        iget-object t0, p0, $menuField
+                        invoke-static { v$dialogRegister, t0 }, $EXTENSION_CLASS->onMenuBottomSheetStart(Landroid/app/Dialog;Ljava/lang/Object;)V
                     """
                 )
             }

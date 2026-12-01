@@ -21,7 +21,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.readXml
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
@@ -454,15 +453,13 @@ val legacyPlayerControlsPatch = patch(
                     val gradientViewRegister =
                         getInstruction<OneRegisterInstruction>(gradientViewIndex).registerA
 
-                    val free = findFreeRegister(gradientFieldIndex, gradientFieldRegister)
-
                     // This field is Nullable, and if null, the bottom gradient is not set.
                     addInstructionsWithLabels(
                         gradientFieldIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->useNullBottomGradient()Z
-                            move-result v$free
-                            if-eqz v$free, :show
+                            move-result t0
+                            if-eqz t0, :show
                             const/4 v$gradientFieldRegister, 0x0
                             :show
                             nop

@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.reddit.layout.collapseall.ActionBarActionConstructorFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
@@ -134,14 +133,12 @@ private fun hookActionBar() {
 
     // Parameters: action, icon, appearance, modifier, ..., composer, flags.
     ActionBarButtonFingerprint.method.apply {
-        val register = findFreeRegister(0)
-
         addInstructionsWithLabels(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->isDownloadAction(Ljava/lang/Object;)Z
-                move-result v$register
-                if-eqz v$register, :keep_icon
+                move-result t0
+                if-eqz t0, :keep_icon
                 invoke-static/range { p7 .. p7 }, $getDownloadIconMethod
                 move-result-object p1
                 :keep_icon

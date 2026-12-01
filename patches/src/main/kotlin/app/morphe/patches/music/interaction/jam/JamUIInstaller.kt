@@ -17,10 +17,8 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -496,9 +494,7 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
     val extension = JAM_MIRROR
     val contract = $$"Lapp/morphe/extension/music/patches/jam/JamMirror$AutoplayUi;"
     val owner = mutableClassDefBy(abi.refresh.definingClass)
-    // The method may have no free register at the visibility check.
-    val refresh = abi.refresh.getMutableMethod().cloneParameters()
-    val indexShift = refresh.numberOfParameterRegistersLogical
+    val refresh = abi.refresh.getMutableMethod()
     val name = refresh.name
     refresh.setName("patch_jamLocalAutoplayUi")
     // Participants need the native boundary even when their local radio mode hides it.
@@ -506,13 +502,13 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
     // registers it reads. The wrapper below sets the mirrored suggestion count and clears
     // an empty header.
     refresh.addInstructionsWithLabels(
-        abi.visibilityCheck + indexShift,
+        abi.visibilityCheck,
         """
           invoke-static {}, $extension->active()Z
-          move-result p0
-          if-nez p0, :header
+          move-result t0
+          if-nez t0, :header
         """,
-        ExternalLabel("header", refresh.getInstruction(abi.setLimitIndex + indexShift + 1)),
+        ExternalLabel("header", refresh.getInstruction(abi.setLimitIndex + 1)),
     )
     owner.addMethod(
         name = name,

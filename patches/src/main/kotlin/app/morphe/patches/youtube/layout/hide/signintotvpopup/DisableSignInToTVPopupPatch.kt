@@ -13,13 +13,11 @@ package app.morphe.patches.youtube.layout.hide.signintotvpopup
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableSignInToTVPopupPatch;"
@@ -45,12 +43,6 @@ val disableSignInToTVPopupPatch = patch(
         SignInToTVPopupFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
-                val register = getInstruction<OneRegisterInstruction>(
-                    index
-                ).registerA
-                val free = findFreeRegister(
-                    index, register
-                )
                 val className = definingClass
                 val dismissMethodName = SignInToTVPopupDismissFingerprint.method.name
 
@@ -58,8 +50,8 @@ val disableSignInToTVPopupPatch = patch(
                     index,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableSignInToTVPopup()Z
-                        move-result v$free
-                        if-eqz v$free, :allow_sign_in_popup
+                        move-result t0
+                        if-eqz t0, :allow_sign_in_popup
                         invoke-virtual { p0 }, $className->$dismissMethodName()V
                         :allow_sign_in_popup
                         nop

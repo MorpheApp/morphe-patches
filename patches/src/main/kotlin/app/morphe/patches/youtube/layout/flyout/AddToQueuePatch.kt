@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
@@ -103,12 +102,10 @@ val addToQueuePatch = patch(
                     val itemType = (getCharSequenceReference as MethodReference).parameterTypes.single().toString()
                     val ownerType = parameterTypes.single().toString()
                     val itemField = classDefBy(ownerType).fields.single { it.type == itemType }
-                    val itemRegister = findFreeRegister(runnableIndex, runnableRegister)
-                    check(itemRegister <= 15) { "Queue item reload requires a low scratch register" }
                     """
-                        move-object/from16 v$itemRegister, p0
-                        iget-object v$itemRegister, v$itemRegister, $itemField
-                        invoke-static {v$runnableRegister, v$itemRegister}, $EXTENSION_CLASS->replaceButtonRunnable(Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/lang/Runnable;
+                        move-object/from16 t0, p0
+                        iget-object t0, t0, $itemField
+                        invoke-static {v$runnableRegister, t0}, $EXTENSION_CLASS->replaceButtonRunnable(Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/lang/Runnable;
                         move-result-object v$runnableRegister
                     """
                 } else {

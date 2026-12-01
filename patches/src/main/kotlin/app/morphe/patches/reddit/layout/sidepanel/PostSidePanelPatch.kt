@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_48_0_or_greater
@@ -54,16 +53,15 @@ val postSidePanelPatch = patch(
                 """
             )
 
-            // Some app versions have no free register in this method.
-            it.method.cloneParameters().addInstructionsWithLabels(
+            it.method.addInstructionsWithLabels(
                 0,
                 """
                     invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->usePanel(Ljava/lang/Object;)Z
-                    move-result v0
-                    if-eqz v0, :full_screen
+                    move-result t0
+                    if-eqz t0, :full_screen
                     invoke-static { }, $createPanelPresentation
-                    move-result-object v0
-                    return-object v0
+                    move-result-object t0
+                    return-object t0
                     :full_screen
                     nop
                 """

@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -142,13 +141,11 @@ val seekbarThumbnailPreviewPatch = patch(
                 val index = indexOfFirstInstructionReversedOrThrow {
                     opcode == Opcode.INVOKE_DIRECT && getReference<MethodReference>() == seekMethod
                 }
-                val register = findFreeRegister(index)
-
                 addInstructions(
                     index,
                     """
-                        iget-object v$register, p0, $previewField
-                        invoke-static { v$register }, $EXTENSION_CLASS->setBigBoardScale(Landroid/widget/ImageView;)V
+                        iget-object t0, p0, $previewField
+                        invoke-static { t0 }, $EXTENSION_CLASS->setBigBoardScale(Landroid/widget/ImageView;)V
                     """
                 )
             }

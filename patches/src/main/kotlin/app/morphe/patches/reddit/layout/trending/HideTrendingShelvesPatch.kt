@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_11_0_or_greater
@@ -46,14 +45,13 @@ val hideTrendingShelvesPatch = patch(
 
             it.method.apply {
                 val index = it.instructionMatches.last().index
-                val free = findFreeRegister(index)
 
                 addInstructions(
                     index,
                     """
                         invoke-virtual/range { p0 .. p0 }, $languageMethod
-                        move-result-object v$free
-                        invoke-static { v$free }, $EXTENSION_CLASS->setContentLanguages(Ljava/util/List;)V
+                        move-result-object t0
+                        invoke-static { t0 }, $EXTENSION_CLASS->setContentLanguages(Ljava/util/List;)V
                     """
                 )
             }

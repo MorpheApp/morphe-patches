@@ -24,7 +24,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
@@ -771,16 +770,15 @@ val hideLayoutComponentsPatch = patch(
                 opcode == Opcode.INVOKE_SUPER && getReference<MethodReference>()?.name == "onMeasure"
             }.forEach { index ->
                 val boxRegister = getInstruction<FiveRegisterInstruction>(index).registerC
-                val freeRegister = findFreeRegister(index + 1, boxRegister)
 
                 addInstructionsWithLabels(
                     index + 1,
                     """
                         invoke-static { v$boxRegister }, $LAYOUT_COMPONENTS_FILTER->isEngagementPanelBoxEmpty(Landroid/view/ViewGroup;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :not_empty
-                        const/4 v$freeRegister, 0x0
-                        invoke-virtual { v$boxRegister, v$freeRegister, v$freeRegister }, $definingClass->setMeasuredDimension(II)V
+                        move-result t0
+                        if-eqz t0, :not_empty
+                        const/4 t0, 0x0
+                        invoke-virtual { v$boxRegister, t0, t0 }, $definingClass->setMeasuredDimension(II)V
                         :not_empty
                         nop
                     """

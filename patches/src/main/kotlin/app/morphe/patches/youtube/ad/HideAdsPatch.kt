@@ -19,7 +19,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -223,15 +222,14 @@ val hideAdsPatch = patch(
             val index = setMeasuredDimension.index
             val measuredWidthRegister = setMeasuredDimension.instruction.registersUsed[1]
             val measuredHeightRegister = setMeasuredDimension.instruction.registersUsed[2]
-            val tempRegister = it.method.findFreeRegister(index, measuredWidthRegister, measuredHeightRegister)
 
             it.method.addInstructionsWithLabels(
                 index,
                 """
                     # Override the internal measurement of the layout with zero values.
                     invoke-static {}, $EXTENSION_CLASS->hideGetPremiumView()Z
-                    move-result v$tempRegister
-                    if-eqz v$tempRegister, :allow
+                    move-result t0
+                    if-eqz t0, :allow
                     const/4 v$measuredWidthRegister, 0x0
                     const/4 v$measuredHeightRegister, 0x0
                     :allow

@@ -10,7 +10,6 @@ package app.morphe.patches.reddit.layout.modern
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -49,14 +48,13 @@ val homeFeedTabsPatch = patch(
             it.clearMatch()
             val index = it.instructionMatches.first().index
             val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
-            val freeRegister = it.method.findFreeRegister(index + 1, register)
 
             it.method.addInstructionsWithLabels(
                 index + 1,
                 """
                     invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
-                    move-result v$freeRegister
-                    if-eqz v$freeRegister, :tabs_off
+                    move-result t0
+                    if-eqz t0, :tabs_off
                     sget-object v$register, $FOR_YOU_FOLLOWING_VARIANT_CLASS->FOR_YOU_NAME:$FOR_YOU_FOLLOWING_VARIANT_CLASS
                     :tabs_off
                     nop

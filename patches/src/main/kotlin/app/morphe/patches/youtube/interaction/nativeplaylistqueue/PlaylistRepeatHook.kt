@@ -10,7 +10,6 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.util.addInstructionsAtControlFlowLabel
@@ -121,13 +120,12 @@ internal fun installPlaylistRepeat(
     val pressIndex = shufflePress.instructionMatches.first().index
     val headerRegister = (shufflePress.instructionMatches.first().instruction as TwoRegisterInstruction).registerB
     val press = shufflePress.method
-    val resultRegister = press.findFreeRegister(pressIndex)
     press.addInstructionsAtControlFlowLabel(
         pressIndex,
         """
             invoke-static/range {v$headerRegister .. v$headerRegister}, $EXTENSION_CLASS->onQueueShuffle($REPEAT_HEADER_INTERFACE)Z
-            move-result v$resultRegister
-            if-eqz v$resultRegister, :native_shuffle
+            move-result t0
+            if-eqz t0, :native_shuffle
             return-void
 
             :native_shuffle

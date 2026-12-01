@@ -14,7 +14,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
@@ -449,12 +448,12 @@ val glassNavigationBarPatch = patch(
 
             val roundedCornerShapeMethod = TabRowIndicatorFingerprint.instructionMatches[1].methodReference
 
-            NewRoundedCornerShapeFingerprint.method.addFreeRegisters(1).first.addInstructions(
+            NewRoundedCornerShapeFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $roundedCornerShapeMethod
-                    move-result-object v0
-                    return-object v0
+                    move-result-object t0
+                    return-object t0
                 """
             )
 

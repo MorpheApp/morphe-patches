@@ -17,7 +17,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
@@ -469,9 +468,6 @@ val sponsorBlockPatch = patch(
                     .getInstruction<TwoRegisterInstruction>().registerB
                 val moveResultIndex = it.instructionMatches[2].index
                 val commandRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
-                val freeRegister = findFreeRegister(
-                    moveResultIndex + 1, markerListRegister, commandRegister
-                )
 
                 val commandType = it.instructionMatches[4].fieldReference.type
                 val emptyCommandField = classDefBy(commandType).staticFields.first { field ->
@@ -482,8 +478,8 @@ val sponsorBlockPatch = patch(
                     moveResultIndex + 1,
                     """
                         invoke-static { v$markerListRegister }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->showChapterTitleAsButton(Ljava/lang/Object;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :not_sponsorblock
+                        move-result t0
+                        if-eqz t0, :not_sponsorblock
                         sget-object v$commandRegister, $emptyCommandField
                         invoke-static { v$commandRegister }, Lj${'$'}/util/Optional;->of(Ljava/lang/Object;)Lj${'$'}/util/Optional;
                         move-result-object v$commandRegister

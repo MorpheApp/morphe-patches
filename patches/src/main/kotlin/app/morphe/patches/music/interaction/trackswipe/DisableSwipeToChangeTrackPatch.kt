@@ -17,7 +17,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.findInstructionIndicesReversed
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -93,16 +92,14 @@ val disableSwipeToChangeTrackPatch = patch(
                 fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = VIEW_PAGER_CLASS)
             ).forEach { index ->
                 val pagerRegister = getInstruction<TwoRegisterInstruction>(index).registerA
-                val freeRegister = getFreeRegisterProvider(index + 1, pagerRegister)
-                    .getFreeRegister4Bit()
 
                 addInstructions(
                     index + 1,
                     """
-                        const/4 v$freeRegister, 0x1
-                        invoke-static { v$pagerRegister, v$freeRegister }, $EXTENSION_CLASS->isUserInputEnabled(Landroid/view/View;Z)Z
-                        move-result v$freeRegister
-                        invoke-virtual { v$pagerRegister, v$freeRegister }, $setUserInputEnabledMethod
+                        const/4 t0, 0x1
+                        invoke-static { v$pagerRegister, t0 }, $EXTENSION_CLASS->isUserInputEnabled(Landroid/view/View;Z)Z
+                        move-result t0
+                        invoke-virtual { v$pagerRegister, t0 }, $setUserInputEnabledMethod
                     """
                 )
             }

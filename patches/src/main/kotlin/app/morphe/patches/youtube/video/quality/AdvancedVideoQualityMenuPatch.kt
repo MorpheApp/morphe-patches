@@ -14,7 +14,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -52,14 +51,13 @@ internal val advancedVideoQualityMenuPatch = patch {
             it.method.apply {
                 val match = it.instructionMatches[2]
                 val index = match.index
-                val register = findFreeRegister(index)
 
                 addInstructionsWithLabels(
                     index,
                     """
                         invoke-static { }, $EXTENSION_CLASS->showShortsQualityMenu()Z
-                        move-result v$register
-                        if-eqz v$register, :ignore
+                        move-result t0
+                        if-eqz t0, :ignore
                         return-void                        
                         :ignore
                         nop

@@ -617,28 +617,18 @@ internal fun sharedLithoFilterPatch(
                     val viewTypeCall = getInstruction<FiveRegisterInstruction>(viewTypeIndex)
                     val stickyHeadersRegister = container.registerB
                     val positionRegister = viewTypeCall.registerD
-                    val registerProvider = getFreeRegisterProvider(
-                        viewTypeIndex,
-                        2,
-                        stickyHeadersRegister,
-                        container.registerA,
-                        viewTypeCall.registerC,
-                        positionRegister
-                    )
-                    val headerListRegister = registerProvider.getFreeRegister()
-                    val headerIndexRegister = registerProvider.getFreeRegister()
 
                     addInstructionsWithLabels(
                         viewTypeIndex,
                         """
-                            iget-object v$headerListRegister, v$stickyHeadersRegister, $headerListField
-                            iget v$headerIndexRegister, v$headerListRegister, $headerIndexField
-                            if-ltz v$headerIndexRegister, :saved_position
-                            iget-object v$headerListRegister, v$headerListRegister, $headerEntriesField
-                            invoke-interface { v$headerListRegister, v$headerIndexRegister }, Ljava/util/List;->get(I)Ljava/lang/Object;
-                            move-result-object v$headerListRegister
-                            check-cast v$headerListRegister, $entryType
-                            iget v$positionRegister, v$headerListRegister, $entryPositionField
+                            iget-object t0, v$stickyHeadersRegister, $headerListField
+                            iget t1, t0, $headerIndexField
+                            if-ltz t1, :saved_position
+                            iget-object t0, t0, $headerEntriesField
+                            invoke-interface { t0, t1 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                            move-result-object t0
+                            check-cast t0, $entryType
+                            iget v$positionRegister, t0, $entryPositionField
                             :saved_position
                             nop
                         """
