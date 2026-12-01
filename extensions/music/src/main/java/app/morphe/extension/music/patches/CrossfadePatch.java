@@ -1108,6 +1108,18 @@ public class CrossfadePatch {
         if (descriptor != null) {
             lastLoadDescriptor = descriptor;
         }
+
+        // Playback that starts without playVideo, such as a media button or the lock screen after
+        // the process was killed, would reach the end of its first song with no monitor, so the next
+        // song would only fade in after silence. Posted, so it runs once the player has the track.
+        if (CROSSFADE_ENABLED && !crossfadeInProgress && !seekShadowLoading) {
+            mainHandler.post(() -> {
+                if (crossfadeInProgress || seekShadowLoading) return;
+                logDebug(() -> "onBeforeLoadVideo: starting auto-advance monitor for the loaded track");
+                startAutoAdvanceMonitor();
+            });
+        }
+
         // Content is on its way, so the idle recovery must not abandon a slow load.
         if (crossfadeInProgress) {
             pendingLoadIssued = true;
