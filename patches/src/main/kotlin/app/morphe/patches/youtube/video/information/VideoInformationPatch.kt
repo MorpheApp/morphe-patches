@@ -55,7 +55,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -731,16 +730,12 @@ fun playerStatusHook(targetMethodClass: String, targetMethodName: String) {
  */
 fun playerStatusOverrideHook(targetMethodClass: String, targetMethodName: String) {
     playerStatusMethodRef.get()!!.apply {
-        val insertIndex = indexOfFirstInstructionOrThrow(Opcode.SGET_OBJECT)
-        // Instructions are added just above the SGET_OBJECT, so its register is free to use.
-        val freeRegister = getInstruction<OneRegisterInstruction>(insertIndex).registerA
-
         addInstructions(
-            insertIndex,
+            indexOfFirstInstructionOrThrow(Opcode.SGET_OBJECT),
             """
                 invoke-static/range { p1 .. p1 }, $targetMethodClass->$targetMethodName(Ljava/lang/Enum;)Z
-                move-result v$freeRegister
-                if-eqz v$freeRegister, :continue
+                move-result t0
+                if-eqz t0, :continue
                 return-void
                 :continue
                 nop

@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/DisableDRCAudioPatch;"
 
@@ -56,11 +55,11 @@ internal fun disableDRCAudioPatch(
             }
 
         // Nullifying the first parameter/check will disable the normalization.
-        fun normalizationSmali(free: String, register: String) =
+        fun normalizationSmali(register: String) =
             """
                 invoke-static { }, $EXTENSION_CLASS->disableLoudnessNormalization()Z
-                move-result $free
-                if-eqz $free, :loudness_normalization_enabled
+                move-result t0
+                if-eqz t0, :loudness_normalization_enabled
                 const/16 $register, 0x0
                 :loudness_normalization_enabled
                 nop
@@ -69,25 +68,15 @@ internal fun disableDRCAudioPatch(
         if (useNormalizationFlag()) {
             VolumeNormalizationConfigFingerprint.method.addInstructions(
                 0,
-                normalizationSmali(
-                    "v0",
-                    "p1"
-                )
+                normalizationSmali("p1")
             )
         } else if (useLegacyNormalizationFlag()) {
             VolumeNormalizationConfigLegacyFingerprint.apply {
                 method.apply {
                     val index = instructionMatches[3].index
                     val register = getInstruction<OneRegisterInstruction>(index).registerA
-                    val free = instructionMatches[4].getInstruction<TwoRegisterInstruction>().registerA
 
-                    addInstructions(
-                        index,
-                        normalizationSmali(
-                            "v$free",
-                            "v$register"
-                        )
-                    )
+                    addInstructions(index, normalizationSmali("v$register"))
                 }
             }
         }

@@ -140,13 +140,12 @@ internal fun hookInAppDownloadState() {
         )
 
         val toastIndex = it.instructionMatches.first().index
-        val freeRegister = it.method.getInstruction<OneRegisterInstruction>(toastIndex).registerA
         it.method.cloneParameters().addInstructionsAtControlFlowLabel(
             toastIndex + it.method.numberOfParameterRegistersLogical,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onAlreadySaved($ALREADY_SAVED_CALLBACK)Z
-                move-result v$freeRegister
-                if-eqz v$freeRegister, :show_toast
+                move-result t0
+                if-eqz t0, :show_toast
                 return-void
                 :show_toast
                 nop

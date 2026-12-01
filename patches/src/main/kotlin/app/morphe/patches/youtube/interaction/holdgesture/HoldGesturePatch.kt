@@ -100,8 +100,8 @@ val holdGesturePatch = patch(
                     """
                         if-nez v$register, :original
                         invoke-static { }, $EXTENSION_CLASS->onTapAndHold()Z
-                        move-result v$register
-                        if-eqz v$register, :original
+                        move-result t0
+                        if-eqz t0, :original
                         return-void
                         :original
                         nop

@@ -14,7 +14,6 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/DisableHomeFeedAutoRefreshPatch;"
@@ -33,15 +32,12 @@ val disableHomeFeedAutoRefreshPatch = patch(
             it.method.apply {
                 val newEvent = it.instructionMatches.first()
                 val sendEvent = it.instructionMatches.last()
-                // The new-instance overwrites its register, so it is free before it.
-                val freeRegister = newEvent.getInstruction<OneRegisterInstruction>().registerA
-
                 addInstructions(
                     newEvent.index,
                     """
                         invoke-static { }, $EXTENSION_CLASS->skipAutoRefresh()Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :skip_auto_refresh
+                        move-result t0
+                        if-nez t0, :skip_auto_refresh
                     """,
                     ExternalLabel("skip_auto_refresh", getInstruction(sendEvent.index + 1))
                 )

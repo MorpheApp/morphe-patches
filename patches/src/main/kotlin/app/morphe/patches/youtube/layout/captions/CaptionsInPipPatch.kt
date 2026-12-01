@@ -67,14 +67,13 @@ internal val captionsInPipPatch = patch(
                     val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
 
                     // Placed on the branch target where isPipActive is set, so it runs for both values.
-                    // Reuses the isPipActive register because some of these methods have no free registers.
                     addInstructionsAtControlFlowLabel(
                         stateIndex,
                         """
                             if-eqz v$pipRegister, :not_pip
                             invoke-interface { v${overlayCall.registerC} }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
-                            move-result-object v$pipRegister
-                            invoke-static/range { v$pipRegister .. v$pipRegister }, $EXTENSION_CLASS->isPipActive(Ljava/lang/String;)Z
+                            move-result-object t0
+                            invoke-static { t0 }, $EXTENSION_CLASS->isPipActive(Ljava/lang/String;)Z
                             move-result v$pipRegister
                             :not_pip
                             nop

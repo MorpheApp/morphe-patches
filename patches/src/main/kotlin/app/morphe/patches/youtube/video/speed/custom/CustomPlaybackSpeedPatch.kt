@@ -19,7 +19,6 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
@@ -51,7 +50,6 @@ import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
@@ -267,15 +265,12 @@ internal val customPlaybackSpeedPatch = patch(
                     )
 
                     it.method.apply {
-                        val index = it.instructionMatches.last().index
-                        val register = getInstruction<TwoRegisterInstruction>(index).registerA
-
                         addInstructionsAtControlFlowLabel(
-                            index,
+                            it.instructionMatches.last().index,
                             """
                                 invoke-static { }, $EXTENSION_CLASS->restoreOldPlaybackSpeedMenu()Z
-                                move-result v$register
-                                if-eqz v$register, :ignore
+                                move-result t0
+                                if-eqz t0, :ignore
                                 invoke-direct { p0 }, $helperMethod
                                 return-void
                                 :ignore

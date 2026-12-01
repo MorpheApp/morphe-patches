@@ -20,7 +20,6 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.RollingNumberTextViewAnimationUpdateFingerprint
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableRollingNumberAnimationsPatch;"
@@ -47,8 +46,6 @@ val disableRollingNumberAnimationPatch = patch(
             val blockStartIndex = it.instructionMatches.first().index
             val blockEndIndex = it.instructionMatches.last().index
             it.method.apply {
-                val freeRegister = getInstruction<OneRegisterInstruction>(blockStartIndex).registerA
-
                 // ReturnYouTubeDislike also makes changes to this same method,
                 // and must add control flow label to a noop instruction to
                 // ensure RYD patch adds its changes after the control flow label.
@@ -58,8 +55,8 @@ val disableRollingNumberAnimationPatch = patch(
                     blockStartIndex,
                     """
                         invoke-static { }, $EXTENSION_CLASS->disableRollingNumberAnimations()Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :disable_animations
+                        move-result t0
+                        if-nez t0, :disable_animations
                     """,
                     ExternalLabel("disable_animations", getInstruction(blockEndIndex)),
                 )

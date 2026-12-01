@@ -534,13 +534,13 @@ val hideLayoutComponentsPatch = patch(
                 val returnEmptyComponentInstruction = getInstruction(returnEmptyComponentIndex)
                 val returnEmptyComponentRegister = (returnEmptyComponentInstruction as FiveRegisterInstruction).registerC
 
-                // p2 is the conversion context and p3 is the byte array. p4 is free after cloning.
+                // p2 is the conversion context and p3 is the byte array.
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
                         invoke-static/range { p3 .. p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
-                        move-result p4
-                        if-eqz p4, :show
+                        move-result t0
+                        if-eqz t0, :show
                         invoke-static/range { p2 .. p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
                         move-object/from16 v$returnEmptyComponentRegister, p1   # Required for 19.47
                         goto :return_empty_component

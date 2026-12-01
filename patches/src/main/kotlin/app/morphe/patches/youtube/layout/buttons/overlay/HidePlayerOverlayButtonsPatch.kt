@@ -262,7 +262,6 @@ val hidePlayerOverlayButtonsPatch = patch(
 
         LayoutConstructorFingerprint.method.apply {
             val constIndex = indexOfFirstResourceIdOrThrow("autonav_toggle")
-            val constRegister = getInstruction<OneRegisterInstruction>(constIndex).registerA
 
             // Add a conditional branch around the code that inflates and adds the auto-repeat button.
             val gotoIndex = indexOfFirstInstructionOrThrow(constIndex) {
@@ -276,8 +275,8 @@ val hidePlayerOverlayButtonsPatch = patch(
                 constIndex,
                 """
                     invoke-static {}, $EXTENSION_CLASS->hideAutoplayButton()Z
-                    move-result v$constRegister
-                    if-nez v$constRegister, :hidden
+                    move-result t0
+                    if-nez t0, :hidden
                 """,
                 ExternalLabel("hidden", getInstruction(gotoIndex)),
             )
