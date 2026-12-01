@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import static app.morphe.extension.shared.StringRef.str;
+import app.morphe.extension.shared.StringRef;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -31,6 +32,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.File;
@@ -39,6 +41,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -48,7 +51,9 @@ import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudBuilder;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 
@@ -91,7 +96,9 @@ final class LyricsShareCardRenderer {
     private static final float KEYWORD_BAND_HEIGHT = 20f;
     private static final float DATE_BAND_HEIGHT = 24f;
     private static final float SOURCE_LINE_HEIGHT = 16f;
-    private static final float BAND_FOOTER_GAP = 24f;
+    private static final float LOGO_ROW_HEIGHT = 24f;
+    /** Uniform gap between every adjacent visible footer row. */
+    private static final float FOOTER_ROW_GAP = 24f;
     private static final DateTimeFormatter WEEKDAY_FORMAT =
             DateTimeFormatter.ofPattern("EEE", Locale.ENGLISH);
     private static final DateTimeFormatter WEEKDAY_FULL_FORMAT =
@@ -101,6 +108,19 @@ final class LyricsShareCardRenderer {
 
     private LyricsShareCardRenderer() {
     }
+
+    /** Injectable so named-period labels can be tested without Android resources. */
+    interface StringResolver {
+        @NonNull
+        String resolve(@NonNull String key);
+    }
+
+    private static volatile StringResolver stringResolver = StringRef::str;
+
+    static void setStringResolverForTests(@Nullable StringResolver resolver) {
+        stringResolver = resolver == null ? StringRef::str : resolver;
+    }
+
 
     /** Logical card geometry for share cards. */
     record CardLayout(
@@ -117,6 +137,11 @@ final class LyricsShareCardRenderer {
 
     /** Fitted font size and fallback scale when minimum legible size overflows available height. */
     record TextFit(float fontSize, float drawScale) {
+    }
+
+    /** Visible footer rows, stacked with one uniform gap so hidden rows never stack gaps. */
+    record FooterRows(float totalHeight, float keywordTop, float sourceTop,
+                      float dateTop, float logoTop) {
     }
 
     /** Extracted color palette from {@link DynamicBackgroundView}'s artwork/buffer. */
@@ -174,10 +199,19 @@ final class LyricsShareCardRenderer {
             @Nullable String bgBeforeText,
             @Nullable String bgAfterText,
             boolean isRightAligned,
-            boolean isRtl
+            boolean isRtl,
+            boolean isCentered
     ) {
+        ShareLineEntry(String originalText, @Nullable String romanizationText,
+                       @Nullable String translationText, @Nullable String bgBeforeText,
+                       @Nullable String bgAfterText, boolean isRightAligned, boolean isRtl) {
+            this(originalText, romanizationText, translationText, bgBeforeText, bgAfterText,
+                    isRightAligned, isRtl, false);
+        }
+
         static ShareLineEntry plain(String text) {
-            return new ShareLineEntry(text, null, null, null, null, false, ScriptDetector.isLineRtl(text));
+            return new ShareLineEntry(text, null, null, null, null, false,
+                    ScriptDetector.isLineRtl(text), false);
         }
 
         boolean hasBgVocals() {
@@ -214,7 +248,7 @@ final class LyricsShareCardRenderer {
             @Nullable StoryAiResult story,
             @Nullable List<WeightedWord> wordCloud,
             @Nullable Integer textColor,
-            boolean timeClockFormat,
+            String timeMode,
             int storyVariant,
             boolean showStoryHook,
             boolean showSourceLine
@@ -338,36 +372,43 @@ final class LyricsShareCardRenderer {
             int selectedLineCount, int extraLayerCount,
             boolean showBranding, boolean showWeekday, boolean showDate, boolean showTimeOfDay,
             int keywordLines, boolean showWordCloud, int sourceLines) {
-        int safeSourceLines = Math.max(0, sourceLines);
-        boolean hasFooter = showBranding || showWeekday || showDate || showTimeOfDay;
         boolean hasDateLine = showWeekday || showDate || showTimeOfDay;
+        FooterRows rows = footerRows(showBranding, hasDateLine, keywordLines, sourceLines);
         float baseExtra = selectedLineCount >= 5 ? 54f : (selectedLineCount == 4 ? 26f : 0f);
         float layerExtra = Math.min(84f, Math.max(0, extraLayerCount) * 24f);
-        float keywordExtra = Math.max(0, keywordLines) * KEYWORD_BAND_HEIGHT;
-        float dateExtra = hasDateLine ? DATE_BAND_HEIGHT : 0f;
-        // Source sits between the keyword band and the date/logo footer, never inside the footer.
-        float sourceExtra = safeSourceLines * SOURCE_LINE_HEIGHT;
-        // Keep the same breathing room from the footer that the date row enjoys.
-        float bandGap = (keywordLines > 0 || safeSourceLines > 0) ? BAND_FOOTER_GAP : 0f;
-        float brandSave = (hasFooter || keywordLines > 0 || safeSourceLines > 0 || showWordCloud)
-                ? 0f : 22f;
-        float cardH = 310f + baseExtra + layerExtra + keywordExtra + sourceExtra + bandGap
-                + dateExtra - brandSave;
+        float cardH = 310f + baseExtra + layerExtra + rows.totalHeight();
         float padding = 24f;
         float artworkSize = 48f;
         float lyricsWidth = LOGICAL_CARD_WIDTH - padding * 2f;
         float lyricsTop = padding + artworkSize + 14f;
-        float footerHeight = hasFooter
-                ? ((showBranding ? 24f : 0f) + (hasDateLine ? DATE_BAND_HEIGHT : 0f))
-                : 0f;
-        float footerTop = hasFooter ? (cardH - padding - footerHeight) : (cardH - padding);
-        float bottomGap = (hasFooter || keywordLines > 0 || safeSourceLines > 0 || showWordCloud)
-                ? 12f : 0f;
-        float lyricsHeight = footerTop - lyricsTop - bottomGap - keywordExtra - sourceExtra
-                - bandGap;
+        float footerTop = cardH - padding - rows.totalHeight();
+        float bottomGap = rows.totalHeight() > 0f ? 12f : 0f;
+        float lyricsHeight = footerTop - lyricsTop - bottomGap;
         return new CardLayout(
                 LOGICAL_CARD_WIDTH, cardH, padding, artworkSize,
                 lyricsWidth, lyricsTop, lyricsHeight, footerTop);
+    }
+
+    /** Builds the visible footer rows with exactly one gap between neighbours. */
+    @NonNull
+    static FooterRows footerRows(boolean showBranding, boolean hasDateLine,
+                                 int keywordLines, int sourceLines) {
+        float keywordHeight = Math.max(0, keywordLines) * KEYWORD_BAND_HEIGHT;
+        float sourceHeight = Math.max(0, sourceLines) * SOURCE_LINE_HEIGHT;
+        float dateHeight = hasDateLine ? DATE_BAND_HEIGHT : 0f;
+        float logoHeight = showBranding ? LOGO_ROW_HEIGHT : 0f;
+        float[] heights = {keywordHeight, sourceHeight, dateHeight, logoHeight};
+        float[] tops = new float[4];
+        float cursor = 0f;
+        int visible = 0;
+        for (int i = 0; i < heights.length; i++) {
+            if (heights[i] <= 0f) continue;
+            tops[i] = cursor;
+            cursor += heights[i] + FOOTER_ROW_GAP;
+            visible++;
+        }
+        float total = visible == 0 ? 0f : cursor - FOOTER_ROW_GAP;
+        return new FooterRows(total, tops[0], tops[1], tops[2], tops[3]);
     }
 
     /**
@@ -802,14 +843,14 @@ final class LyricsShareCardRenderer {
         canvas.restoreToCount(lyricsSave);
         }
 
-        float sourceBandPx = sourceLines * SOURCE_LINE_HEIGHT * scale;
-        float keywordBandPx = keywordLines * KEYWORD_BAND_HEIGHT * scale;
-        float bandBottomPx = layout.footerTop() * scale
-                - ((keywordLines > 0 || sourceLines > 0) ? BAND_FOOTER_GAP * scale : 0f);
+        FooterRows rows = footerRows(options.showBranding(),
+                options.showWeekday() || options.showDate() || options.showTimeOfDay(),
+                keywordLines, sourceLines);
+        float footerTopPx = layout.footerTop() * scale;
         if (keywordLines > 0) {
             keywordPaint.setColor(palette.secondaryTextColor());
-            float keywordTopPx = bandBottomPx
-                    - sourceBandPx - keywordBandPx + 2f * scale;
+            float keywordBandPx = keywordLines * KEYWORD_BAND_HEIGHT * scale;
+            float keywordTopPx = footerTopPx + rows.keywordTop() * scale;
             StaticLayout keywordLayout = buildKeywordLayout(
                     options.keywordLine(), keywordPaint, Math.round(lyricsWidthPx));
             float textY = keywordTopPx + Math.max(0f, (keywordBandPx - keywordLayout.getHeight()) * 0.5f);
@@ -827,7 +868,7 @@ final class LyricsShareCardRenderer {
             sourceDrawPaint.setTextSize(11.5f * scale);
             StaticLayout[] sourceLayouts = buildSourceLayouts(sourceLine, sourceDrawPaint,
                     lyricsWidthPx, lyricsWidthPx, 1f * scale);
-            float sourceTopPx = bandBottomPx - sourceBandPx + 2f * scale;
+            float sourceTopPx = footerTopPx + rows.sourceTop() * scale;
             for (StaticLayout sourceLayout : sourceLayouts) {
                 int sourceSave = canvas.save();
                 canvas.translate(padPx, sourceTopPx);
@@ -840,15 +881,15 @@ final class LyricsShareCardRenderer {
         boolean footerVisible = options.showBranding()
                 || options.showWeekday() || options.showDate() || options.showTimeOfDay();
         if (footerVisible) {
-            float footerTopPx = layout.footerTop() * scale;
             float footerRightX = padPx + lyricsWidthPx;
             boolean hasDateLine = options.showWeekday() || options.showDate() || options.showTimeOfDay();
-            float dateBandPx = hasDateLine ? DATE_BAND_HEIGHT * scale : 0f;
-            float brandTopPx = footerTopPx + dateBandPx;
+            float brandTopPx = footerTopPx + rows.logoTop() * scale;
+            float dateTopPx = footerTopPx + rows.dateTop() * scale;
 
+            Locale shareLocale = Locale.forLanguageTag(LyricsRequests.translationLanguage());
             String dateSuffix = buildFooterDateSuffix(LocalDate.now(), LocalTime.now(),
                     options.showWeekday(), options.showDate(), options.showTimeOfDay(),
-                    options.timeClockFormat());
+                    options.timeMode(), shareLocale);
             if (!dateSuffix.isEmpty()) {
                 float dateBudget = footerRightX - padPx;
                 if (dateBudget > 4f) {
@@ -864,7 +905,7 @@ final class LyricsShareCardRenderer {
                         datePaint.setTextSize(size);
                     }
                     drawSingleLineLabel(canvas, dateSuffix, datePaint, padPx,
-                            footerTopPx + 2f * scale, dateBudget);
+                            dateTopPx + 2f * scale, dateBudget);
                 }
             }
 
@@ -994,17 +1035,8 @@ final class LyricsShareCardRenderer {
                 sb.append(' ');
             }
 
-            Layout.Alignment align;
-            if (options.forceCenter()) {
-                align = Layout.Alignment.ALIGN_CENTER;
-            } else {
-                boolean right = i < entryRightAligned.length && entryRightAligned[i];
-                if (right) {
-                    align = e.isRtl() ? Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_OPPOSITE;
-                } else {
-                    align = e.isRtl() ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL;
-                }
-            }
+            Layout.Alignment align = entryAlignment(e, options.forceCenter(),
+                    i < entryRightAligned.length && entryRightAligned[i]);
 
             StaticLayout sl = StaticLayout.Builder.obtain(sb, 0, sb.length(), paint, widthPx)
                     .setAlignment(align)
@@ -1014,6 +1046,18 @@ final class LyricsShareCardRenderer {
             layouts.add(sl);
         }
         return layouts;
+    }
+
+    /** Centers v1000/v2000 agent lines even when the panel's global alignment is not centered. */
+    static Layout.Alignment entryAlignment(ShareLineEntry entry, boolean forceCenter,
+                                           boolean rightAligned) {
+        if (forceCenter || entry.isCentered()) {
+            return Layout.Alignment.ALIGN_CENTER;
+        }
+        if (rightAligned) {
+            return entry.isRtl() ? Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_OPPOSITE;
+        }
+        return entry.isRtl() ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL;
     }
 
     private static void appendStyledSubLine(
@@ -1058,20 +1102,47 @@ final class LyricsShareCardRenderer {
     static String buildFooterDateSuffix(LocalDate date, @Nullable LocalTime time,
                                         boolean showWeekday, boolean showDate,
                                         boolean showTimeOfDay, boolean clockFormat) {
+        return buildFooterDateSuffix(date, time, showWeekday, showDate, showTimeOfDay,
+                clockFormat ? Settings.TIME_MODE_CLOCK : Settings.TIME_MODE_LITERARY,
+                Locale.ENGLISH);
+    }
+
+    /**
+     * Weekday/date/time text in the translation target language's locale. Names, the date's
+     * field order and the day period come from CLDR; the weekday is placed before or after the
+     * date according to the locale's convention, and each element can be toggled independently.
+     * Calendar stays ISO, as before.
+     */
+    static String buildFooterDateSuffix(LocalDate date, @Nullable LocalTime time,
+                                        boolean showWeekday, boolean showDate,
+                                        boolean showTimeOfDay, String timeMode,
+                                        Locale locale) {
         String weekday = "";
         if (showWeekday) {
-            weekday = showDate ? WEEKDAY_FORMAT.format(date) : WEEKDAY_FULL_FORMAT.format(date);
+            DateTimeFormatter wf = DateTimeFormatter.ofPattern(
+                    showDate ? "EEE" : "EEEE", locale);
+            weekday = wf.format(date);
         }
-        String datePart = showDate ? DATE_FORMAT.format(date) : "";
+        String datePart = showDate
+                ? DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).format(date)
+                : "";
         String timePart = (showTimeOfDay && time != null)
-                ? buildFooterTimeOfDaySuffix(time, clockFormat) : "";
+                ? buildFooterTimeOfDaySuffix(time, timeMode, locale) : "";
+
+        // CJK locales put the weekday after the date; most others put it before.
+        boolean weekdayFirst = !isCjkLocale(locale);
+
         StringBuilder out = new StringBuilder();
-        if (!weekday.isEmpty()) {
+        if (weekdayFirst && !weekday.isEmpty()) {
             out.append(weekday);
             if (!datePart.isEmpty()) out.append(", ");
         }
         if (!datePart.isEmpty()) {
             out.append(datePart);
+        }
+        if (!weekdayFirst && !weekday.isEmpty()) {
+            if (out.length() > 0) out.append(' ');
+            out.append(weekday);
         }
         if (!timePart.isEmpty()) {
             if (out.length() > 0) out.append(" · ");
@@ -1080,29 +1151,84 @@ final class LyricsShareCardRenderer {
         return out.toString();
     }
 
-    /** English literary label for the current hour. */
+    /** Whether the locale conventionally writes the weekday after the date (Chinese/Japanese/Korean). */
+    private static boolean isCjkLocale(Locale locale) {
+        String language = locale.getLanguage();
+        return "zh".equals(language) || "ja".equals(language) || "ko".equals(language);
+    }
+
+    /** Named period for the current hour. */
     static String buildFooterTimeOfDaySuffix(LocalTime time) {
         return buildFooterTimeOfDaySuffix(time, false);
     }
 
     static String buildFooterTimeOfDaySuffix(LocalTime time, boolean clockFormat) {
-        if (clockFormat) {
-            int hour = time.getHour() % 12;
-            return (hour == 0 ? 12 : hour) + (time.getHour() < 12 ? " a.m." : " p.m.");
+        return buildFooterTimeOfDaySuffix(time,
+                clockFormat ? Settings.TIME_MODE_CLOCK : Settings.TIME_MODE_LITERARY,
+                Locale.ENGLISH);
+    }
+
+    /**
+     * Time label for {@code mode} in {@code locale}.
+     * CLOCK uses the locale's natural short time (CLDR order: 5:30 PM / 17:30 / 오후 5:30).
+     * PERIOD is just the day period (下午 / 午後 / PM). LITERARY uses named periods translated by
+     * Morphe; locales Morphe does not ship fall back to PERIOD.
+     */
+    static String buildFooterTimeOfDaySuffix(LocalTime time, String mode, Locale locale) {
+        if (Settings.TIME_MODE_CLOCK.equals(mode)) {
+            // English keeps its traditional "3 a.m." / "5 p.m." form for backwards compatibility;
+            // other locales use the locale's natural short time (CLDR order / 12-24h style).
+            if (Locale.ENGLISH.getLanguage().equals(locale.getLanguage())) {
+                int hour = time.getHour() % 12;
+                return (hour == 0 ? 12 : hour) + (time.getHour() < 12 ? " a.m." : " p.m.");
+            }
+            return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+                    .withLocale(locale).format(time);
         }
+        if (Settings.TIME_MODE_PERIOD.equals(mode)) {
+            return DateTimeFormatter.ofPattern("a", locale).format(time);
+        }
+        if (!supportsLiteraryTime(locale)) {
+            return DateTimeFormatter.ofPattern("a", locale).format(time);
+        }
+        return stringResolver.resolve(literaryTimeKey(time));
+    }
+
+    /** Only locales Morphe ships strings for can use the named-period strings. */
+    static boolean supportsLiteraryTime(@Nullable Locale locale) {
+        if (locale == null || locale.getLanguage().isEmpty()) {
+            return false;
+        }
+        String language = locale.getLanguage().toLowerCase(Locale.ROOT);
+        for (app.morphe.extension.shared.settings.AppLanguage supported
+                : app.morphe.extension.shared.settings.AppLanguage.values()) {
+            if (supported == app.morphe.extension.shared.settings.AppLanguage.DEFAULT) {
+                continue;
+            }
+            String code = supported.getLanguage();
+            if (code != null && language.equals(code.toLowerCase(Locale.ROOT))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Resource key of the named period; the key itself names the period for translators. */
+    @NonNull
+    static String literaryTimeKey(LocalTime time) {
         int hour = time.getHour();
-        if (hour < 2) return "Midnight";
-        if (hour < 4) return "The Wee Hours";
-        if (hour < 6) return "First Light";
-        if (hour < 8) return "Early Morning";
-        if (hour < 11) return "Morning";
-        if (hour < 13) return "High Noon";
-        if (hour < 15) return "Afternoon";
-        if (hour < 17) return "Late Afternoon";
-        if (hour < 18) return "Twilight";
-        if (hour < 19) return "Evening";
-        if (hour < 21) return "Nightfall";
-        return "The Dead of Night";
+        if (hour < 2) return "morphe_music_lyrics_share_time_literary_00_02";
+        if (hour < 4) return "morphe_music_lyrics_share_time_literary_02_04";
+        if (hour < 6) return "morphe_music_lyrics_share_time_literary_04_06";
+        if (hour < 8) return "morphe_music_lyrics_share_time_literary_06_08";
+        if (hour < 11) return "morphe_music_lyrics_share_time_literary_08_11";
+        if (hour < 13) return "morphe_music_lyrics_share_time_literary_11_13";
+        if (hour < 15) return "morphe_music_lyrics_share_time_literary_13_15";
+        if (hour < 17) return "morphe_music_lyrics_share_time_literary_15_17";
+        if (hour < 18) return "morphe_music_lyrics_share_time_literary_17_18";
+        if (hour < 19) return "morphe_music_lyrics_share_time_literary_18_19";
+        if (hour < 21) return "morphe_music_lyrics_share_time_literary_19_21";
+        return "morphe_music_lyrics_share_time_literary_21_00";
     }
 
     private static CardPalette forceWhiteTextPalette(CardPalette src) {

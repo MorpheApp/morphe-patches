@@ -64,7 +64,10 @@ import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudBuilder;
+import app.morphe.extension.music.patches.lyrics.derive.ProperNounFilter;
+import app.morphe.extension.music.patches.lyrics.derive.WordCloudLanguage;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
+import app.morphe.extension.music.patches.lyrics.romanizers.StopwordsIsoStore;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.requests.StoryFactFetcher;
@@ -114,6 +117,12 @@ final class LyricsShareDialog {
     private static final String ICON_BRANDING = "morphe_lyrics_brand";
     private static final String ICON_COPY = "morphe_yt_copy_bold";
     private static final String ICON_SHARE = "yt_outline_experimental_share_vd_theme_24";
+
+    private static String timeModeLabelKey(String mode) {
+        if (Settings.TIME_MODE_CLOCK.equals(mode)) return "morphe_music_lyrics_share_time_clock";
+        if (Settings.TIME_MODE_PERIOD.equals(mode)) return "morphe_music_lyrics_share_time_period";
+        return "morphe_music_lyrics_share_time_literary";
+    }
 
     private LyricsShareDialog() {
     }
@@ -178,7 +187,7 @@ final class LyricsShareDialog {
         final boolean[] showWeekday = {Settings.LYRICS_SHARE_SHOW_WEEKDAY.get()};
         final boolean[] showDate = {Settings.LYRICS_SHARE_SHOW_DATE.get()};
         final boolean[] showTimeOfDay = {Settings.LYRICS_SHARE_SHOW_TIME_OF_DAY.get()};
-        final boolean[] timeClockFormat = {Settings.LYRICS_SHARE_TIME_CLOCK_FORMAT.get()};
+        final String[] timeMode = {Settings.LYRICS_SHARE_TIME_MODE.get()};
         final boolean[] guessMode = {Settings.LYRICS_SHARE_GUESS_MODE.get()};
         final CardMode[] cardMode = {CardMode.LYRICS};
         final boolean[] keywordEnabled = {false};
@@ -412,7 +421,7 @@ final class LyricsShareDialog {
                     story[0],
                     wordCloud.get(),
                     customTextColor[0],
-                    timeClockFormat[0],
+                    timeMode[0],
                     storyVariant[0],
                     showHook[0],
                     showSourceLine[0]);
@@ -820,19 +829,28 @@ final class LyricsShareDialog {
         });
         optionsRow.addView(dateSwitch, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
 
+        final String[] timeModeLabel = {timeModeLabelKey(timeMode[0])};
         final LinearLayout timeSwitch = createOptionChip(context,
                 str("morphe_music_lyrics_share_layer_time"));
         styleOptionChip(timeSwitch, showTimeOfDay[0], ICON_TIME);
-        if (timeClockFormat[0]) {
-            timeSwitch.setContentDescription(str("morphe_music_lyrics_share_layer_time")
-                    + " · " + str("morphe_music_lyrics_share_time_clock"));
-        }
+        timeSwitch.setContentDescription(str("morphe_music_lyrics_share_layer_time")
+                + " · " + str(timeModeLabel[0]));
         timeSwitch.setOnLongClickListener(v -> {
             if (busy[0]) return true;
-            timeClockFormat[0] = !timeClockFormat[0];
-            Settings.LYRICS_SHARE_TIME_CLOCK_FORMAT.save(timeClockFormat[0]);
+            // Morphe locales cycle through three styles; unsupported ones have only clock/period.
+            boolean literary = LyricsShareCardRenderer.supportsLiteraryTime(
+                    Locale.forLanguageTag(LyricsRequests.translationLanguage()));
+            if (Settings.TIME_MODE_CLOCK.equals(timeMode[0])) {
+                timeMode[0] = Settings.TIME_MODE_PERIOD;
+            } else if (Settings.TIME_MODE_PERIOD.equals(timeMode[0])) {
+                timeMode[0] = literary ? Settings.TIME_MODE_LITERARY : Settings.TIME_MODE_CLOCK;
+            } else {
+                timeMode[0] = Settings.TIME_MODE_CLOCK;
+            }
+            Settings.LYRICS_SHARE_TIME_MODE.save(timeMode[0]);
+            timeModeLabel[0] = timeModeLabelKey(timeMode[0]);
             timeSwitch.setContentDescription(str("morphe_music_lyrics_share_layer_time")
-                    + (timeClockFormat[0] ? " · " + str("morphe_music_lyrics_share_time_clock") : ""));
+                    + " · " + str(timeModeLabel[0]));
             updateBackdropAndPreview.run();
             return true;
         });
@@ -916,8 +934,17 @@ final class LyricsShareDialog {
             Utils.runOnBackgroundThread(() -> {
                 List<WeightedWord> weightedResult = null;
                 try {
+                    String cloudLanguage = WordCloudLanguage.detect(allLyricLines);
                     java.util.Set<String> stopwords = WordCloudStopwords.parse(
                             Settings.LYRICS_WORD_CLOUD_STOPWORDS.get());
+                    if (StopwordsIsoStore.isReady()) {
+                        stopwords = new java.util.HashSet<>(stopwords);
+                        stopwords.addAll(StopwordsIsoStore.forLanguage(cloudLanguage));
+                    }
+                    java.util.Set<String> customProperNouns = WordCloudStopwords.parse(
+                            Settings.LYRICS_WORD_CLOUD_PROPER_NOUNS.get());
+                    ProperNounFilter properNouns =
+                            ProperNounFilter.from(cloudLanguage, customProperNouns);
                     java.util.Collection<String> banned = null;
                     if (guessMode[0]) {
                         String title = track != null ? track.title() : (rawTitle != null ? rawTitle : "");
@@ -928,7 +955,7 @@ final class LyricsShareDialog {
                         banned = set;
                     }
                     weightedResult = WordCloudBuilder.build(
-                            allLyricLines, 18, stopwords, banned);
+                            allLyricLines, 18, stopwords, banned, properNouns, cloudLanguage);
                 } catch (Throwable ex) {
                     Logger.printException(() -> "Failed to build share-card word cloud", ex);
                 }
