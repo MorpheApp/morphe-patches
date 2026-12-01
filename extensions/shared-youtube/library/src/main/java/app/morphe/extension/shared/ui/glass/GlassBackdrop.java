@@ -10,12 +10,16 @@ package app.morphe.extension.shared.ui.glass;
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
 import android.graphics.RecordingCanvas;
 import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.view.SurfaceView;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.RequiresApi;
@@ -27,10 +31,10 @@ import java.util.List;
  * The node only refers to the drawings of the views, so it is fast. Drawn by
  * {@link GlassCapsuleDrawable.Host#drawBackdrop(Canvas)} on a hardware accelerated canvas.
  * <p>
- * Used only on Android 14 and later: on Android 12 and 13 a blur render effect redrawn
- * while the player moves can crash the app.
+ * Available on Android 12 and later. {@link SurfaceView}s are skipped when recording so their
+ * surfaces are not moved and Android 12 and 13 do not crash on concurrent surface position updates.
  */
-@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+@RequiresApi(Build.VERSION_CODES.S)
 @SuppressWarnings("unused")
 public final class GlassBackdrop {
 
@@ -63,15 +67,94 @@ public final class GlassBackdrop {
         setBlurRadius(blurRadius);
     }
 
+    private static RenderEffect createRenderEffect(float blurRadius) {
+        return RenderEffect.createChainEffect(
+                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(FROSTED_GLASS_COLORS)),
+                RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP));
+    }
+
     /**
      * @param blurRadius More than 0.
      */
     public void setBlurRadius(float blurRadius) {
         if (blurRadius == this.blurRadius) return;
         this.blurRadius = blurRadius;
-        node.setRenderEffect(RenderEffect.createChainEffect(
-                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(FROSTED_GLASS_COLORS)),
-                RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP)));
+        node.setRenderEffect(createRenderEffect(blurRadius));
+    }
+
+    /**
+     * On API 31 (Android 12.0), HWUI can keep stale cached RenderEffect output when child render nodes
+     * move without re-recording. Re-applying a fresh RenderEffect invalidates the cached layer.
+     */
+    private void refreshRenderEffectIfNeeded() {
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S && blurRadius > 0) {
+            node.setRenderEffect(createRenderEffect(blurRadius));
+        }
+    }
+
+    /**
+     * Draws a view without the {@link SurfaceView}s in it.
+     * Drawing a surface view into a second render node moves its surface, and on Android 12 and 13
+     * concurrent position updates from the two render nodes can crash the app.
+     */
+    public static void drawWithoutSurfaceViews(Canvas canvas, View view) {
+        if (view instanceof SurfaceView) return;
+        if (!(view instanceof ViewGroup group) || !holdsSurfaceView(group)) {
+            view.draw(canvas);
+            return;
+        }
+
+        final int groupSaveCount = canvas.save();
+        Rect clipBounds = group.getClipBounds();
+        if (clipBounds != null) {
+            canvas.clipRect(clipBounds);
+        }
+        Drawable background = group.getBackground();
+        if (background != null) {
+            background.draw(canvas);
+        }
+        if (group.getClipToPadding()) {
+            canvas.clipRect(
+                    group.getPaddingLeft(),
+                    group.getPaddingTop(),
+                    group.getWidth() - group.getPaddingRight(),
+                    group.getHeight() - group.getPaddingBottom()
+            );
+        }
+        canvas.translate(-group.getScrollX(), -group.getScrollY());
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            final float alpha = child.getAlpha();
+            if (child instanceof SurfaceView || child.getVisibility() != View.VISIBLE || alpha == 0) continue;
+
+            final int saveCount = canvas.save();
+            canvas.translate(child.getLeft(), child.getTop());
+            canvas.concat(child.getMatrix());
+            if (group.getClipChildren()) {
+                canvas.clipRect(0, 0, child.getWidth(), child.getHeight());
+            }
+            Rect childClip = child.getClipBounds();
+            if (childClip != null) {
+                canvas.clipRect(childClip);
+            }
+            if (alpha < 1) {
+                canvas.saveLayerAlpha(null, Math.round(255 * alpha));
+            }
+            drawWithoutSurfaceViews(canvas, child);
+            canvas.restoreToCount(saveCount);
+        }
+        canvas.restoreToCount(groupSaveCount);
+    }
+
+    private static boolean holdsSurfaceView(ViewGroup group) {
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            if (child instanceof SurfaceView
+                    || (child instanceof ViewGroup childGroup && holdsSurfaceView(childGroup))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -94,10 +177,11 @@ public final class GlassBackdrop {
         try {
             recording.drawColor(background);
             recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-            source.draw(recording);
+            drawWithoutSurfaceViews(recording, source);
         } finally {
             node.endRecording();
         }
+        refreshRenderEffectIfNeeded();
         canvas.drawRenderNode(node);
     }
 
@@ -120,12 +204,13 @@ public final class GlassBackdrop {
                 source.getLocationInWindow(sourceLocation);
                 final int saveCount = recording.save();
                 recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-                source.draw(recording);
+                drawWithoutSurfaceViews(recording, source);
                 recording.restoreToCount(saveCount);
             }
         } finally {
             node.endRecording();
         }
+        refreshRenderEffectIfNeeded();
         canvas.drawRenderNode(node);
     }
 }

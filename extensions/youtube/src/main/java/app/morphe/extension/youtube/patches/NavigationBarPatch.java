@@ -18,6 +18,7 @@ import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
@@ -68,6 +69,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.AccessibilityData;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.BrowseEndpoint;
@@ -951,10 +953,10 @@ public final class NavigationBarPatch {
     /**
      * Injection point.
      * <p>
-     * The blurred background of the navigation bar draws a copy of the watch layout, so the player
-     * surface is drawn twice in every frame, at two positions. Android 12 and 13 send the two
-     * positions to the surface from two threads at the same time, and the app crashes while
-     * the player moves, such as when it is slowly dragged down to the miniplayer
+     * The blurred background of the navigation bar draws a copy of the watch layout into a blurred
+     * render node (Android 12 and later). On Android 12 and 13, {@link #drawNavigationBarBlurSource}
+     * skips {@link android.view.SurfaceView}s so the player surface is not drawn twice in the same
+     * frame, which otherwise crashes the app while the player moves
      * (<a href="https://github.com/MorpheApp/morphe-patches/pull/3684#issuecomment-6322984709">...</a>).
      * With {@link NavigationBarStyle#TRANSPARENT} and {@link NavigationBarStyle#OPAQUE} the copy
      * is not drawn either, so the bar keeps its translucent color, without the blur.
@@ -962,13 +964,33 @@ public final class NavigationBarPatch {
      * @param hardwareAccelerated If the canvas is hardware accelerated, which the blur is drawn for.
      */
     public static boolean useNavigationBarBlur(boolean hardwareAccelerated) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             return false;
         }
 
         return hardwareAccelerated && !(translucentNavigationBarBackgroundForced
                 && (NAVIGATION_BAR_STYLE == NavigationBarStyle.TRANSPARENT
                 || NAVIGATION_BAR_STYLE == NavigationBarStyle.OPAQUE));
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Draws the view recorded into the blurred background of the translucent navigation bar.
+     * On Android 12 and 13, {@link android.view.SurfaceView}s are skipped so concurrent surface
+     * position updates from the two render nodes do not crash the app while the player moves.
+     */
+    public static void drawNavigationBarBlurSource(View view, Canvas canvas) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            try {
+                GlassBackdrop.drawWithoutSurfaceViews(canvas, view);
+                return;
+            } catch (Exception ex) {
+                Logger.printException(() -> "drawNavigationBarBlurSource failure", ex);
+            }
+        }
+        view.draw(canvas);
     }
 
     public static int getKeyboardMargin(int original) {
