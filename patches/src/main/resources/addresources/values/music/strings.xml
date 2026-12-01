@@ -198,8 +198,16 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_screen_title">Crossfade</string>
     <string name="morphe_music_crossfade_screen_summary">Smoothly blend tracks into each other</string>
     <string name="morphe_music_crossfade_enabled_title">Enable crossfade</string>
-    <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-    <string name="morphe_music_crossfade_enabled_summary_unavailable">To use crossfade, change the \'Spoof video streams\' \'Default client\' to \'TV Simply\' or \'visionOS\'</string>
+    <!--- "TV Simply" must be kept untranslated -->
+    <string name="morphe_music_crossfade_enabled_summary_unavailable">Turning crossfade on also sets \'Spoof video streams\' to \'TV Simply\', which crossfade needs</string>
+    <string name="morphe_music_crossfade_setup_dialog_title">Set up crossfade</string>
+    <!--- "TV Simply" must be kept untranslated -->
+    <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade plays two songs at once, which the current streaming cannot do. It needs \'Spoof video streams\' turned on with the \'TV Simply\' client.
+
+Turning crossfade on changes these settings for you. The app restarts when you leave the settings."</string>
+    <string name="morphe_music_crossfade_setup_dialog_potoken">The external PoToken provider (PotHelper) is not used while \'Spoof video streams\' is on.</string>
+    <string name="morphe_music_crossfade_setup_dialog_confirm">Turn on</string>
+    <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade needs the \'Spoof video streams\' patch. Patch the app again with it included.</string>
     <string name="morphe_music_crossfade_curve_title">Fade curve</string>
     <string name="morphe_music_crossfade_curve_entry_equal_power">Equal power</string>
     <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtle hold</string>
@@ -210,9 +218,14 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_curve_preview_outgoing">Outgoing</string>
     <string name="morphe_music_crossfade_curve_preview_incoming">Incoming</string>
     <string name="morphe_music_crossfade_duration_title">Crossfade duration</string>
+    <string name="morphe_crossfade_duration_150ms">150 milliseconds</string>
     <string name="morphe_crossfade_duration_250ms">250 milliseconds</string>
+    <string name="morphe_crossfade_duration_400ms">400 milliseconds</string>
     <string name="morphe_crossfade_duration_500ms">500 milliseconds</string>
+    <string name="morphe_crossfade_duration_600ms">600 milliseconds</string>
     <string name="morphe_crossfade_duration_750ms">750 milliseconds</string>
+    <string name="morphe_crossfade_duration_800ms">800 milliseconds</string>
+    <string name="morphe_crossfade_duration_1500ms">1.5 seconds</string>
     <string name="morphe_crossfade_duration_11000ms">11 seconds</string>
     <string name="morphe_crossfade_duration_12000ms">12 seconds</string>
     <string name="morphe_music_crossfade_on_skip_title">Crossfade on manual skip</string>
@@ -221,6 +234,16 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_on_auto_advance_summary">Applies the crossfade effect when a track ends naturally</string>
     <string name="morphe_music_crossfade_session_control_title">Session control</string>
     <string name="morphe_music_crossfade_session_control_summary">Long-press the shuffle button to pause or resume crossfade</string>
+    <string name="morphe_music_crossfade_on_seek_title">Crossfade on seek</string>
+    <string name="morphe_music_crossfade_on_seek_summary">Blends into the new position when you seek, instead of jumping</string>
+    <string name="morphe_music_crossfade_seek_duration_title">Seek crossfade duration</string>
+    <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade while casting</string>
+    <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade is not supported while casting. You can still cast, and songs will change without crossfade until you stop casting.</string>
+    <string name="morphe_music_crossfade_pause_fade_title">Fade out on pause</string>
+    <string name="morphe_music_crossfade_pause_fade_summary">Lowers the volume smoothly before pausing, including when another app starts playing audio</string>
+    <string name="morphe_music_crossfade_resume_fade_title">Fade in on resume</string>
+    <string name="morphe_music_crossfade_resume_fade_summary">Raises the volume smoothly when playback resumes after a pause</string>
+    <string name="morphe_music_crossfade_pause_fade_duration_title">Pause and resume fade duration</string>
     <string name="morphe_music_crossfade_paused_toast">Crossfade paused for this session</string>
     <string name="morphe_music_crossfade_resumed_toast">Crossfade resumed</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">Video mode is not available while crossfade is enabled</string>
@@ -231,7 +254,9 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_about_how_title">How it works</string>
     <string name="morphe_music_crossfade_about_how_summary">"Crossfade overlaps the end of one song with the start of the next, using your duration and curve
 
-It runs on auto-advance and on manual skip, each with its own toggle. On auto-advance the blend starts a few seconds before the song ends"</string>
+It runs on auto-advance and on manual skip, each with its own toggle. On auto-advance the blend starts a few seconds before the song ends
+
+Fading on pause and resume works with every spoof stream client, even when crossfade itself is unavailable. Unplugging headphones still pauses at once"</string>
     <string name="morphe_music_crossfade_about_quirks_title">Limitations</string>
     <string name="morphe_music_crossfade_about_quirks_summary">"Music videos play as audio only while crossfade is on. Long-press shuffle to pause crossfade and watch the video
 
@@ -244,8 +269,6 @@ The lock screen or notification can briefly show a stale state mid-transition
 Pausing crossfade to watch a music video can leave some videos black. Pausing crossfade before you pick the song avoids it"</string>
     <string name="morphe_music_crossfade_about_unsupported_title">Not supported</string>
     <string name="morphe_music_crossfade_about_unsupported_summary">Casting or mirroring audio (Chromecast, screen or audio mirroring)</string>
-    <string name="morphe_music_crossfade_about_credit_title">Credit</string>
-    <string name="morphe_music_crossfade_about_credit_summary">Crossfade feature by VazerOG</string>
 
     <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
     <string name="morphe_music_remember_repeat_state_title">Remember repeat state</string>

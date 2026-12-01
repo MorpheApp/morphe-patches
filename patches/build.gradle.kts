@@ -25,6 +25,7 @@ patches {
 val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
 val jamApk = providers.gradleProperty("jamApk")
 val jamOutput = providers.gradleProperty("jamOutput")
+val crossfadeApks = providers.gradleProperty("crossfadeApks")
 
 // Resolve local composite build projects (smali, patcher) to jars for compilation,
 // same as the runtime classpath. Otherwise, both the classes directory and the jar
@@ -104,6 +105,11 @@ tasks {
         useJUnitPlatform()
         dependsOn(":extensions:youtube:generateReleaseProto", ":extensions:youtube:compileReleaseJavaWithJavac")
         jamApk.orNull?.let { systemProperty("jamApk", it) }
+        crossfadeApks.orNull?.let {
+            systemProperty("crossfadeApks", it)
+            // Patching a full YouTube Music APK does not fit in the default test heap.
+            maxHeapSize = "4g"
+        }
         // The Android-boundary tests load release bytecode in isolated class loaders.
         // Declare those actual classes as inputs so runtime changes invalidate cached results.
         inputs.dir(rootProject.file(

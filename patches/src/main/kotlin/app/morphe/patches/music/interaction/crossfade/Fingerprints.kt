@@ -18,6 +18,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.string
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -60,8 +61,13 @@ internal object PlayerVolumeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * The parameter is the stoppage reason, which tells user and audio focus pauses apart from
+ * internal ones such as seeks and player switches.
+ */
 internal object PauseVideoFingerprint : Fingerprint(
     returnType = "V",
+    parameters = listOf("I"),
     strings = listOf(
         string("MedialibPlayer.pauseVideo()", StringComparisonType.STARTS_WITH)
     )
@@ -87,6 +93,17 @@ internal object LoadVideoFingerprint : Fingerprint(
     filters = listOf(
         string("MedialibPlayer.loadVideo(", StringComparisonType.STARTS_WITH)
     )
+)
+
+/**
+ * The touch handler of the player time bar, in its superclass. A touch arms the shadow player
+ * for the seek that usually follows.
+ */
+internal object TimeBarTouchFingerprint : Fingerprint(
+    definingClass = { classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE).superclass!! },
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
 )
 
 /**
@@ -414,6 +431,19 @@ internal object PlayerSetVideoSurfaceFingerprint : Fingerprint(
     definingClass = { playerInterfaceType },
     returnType = { "V" },
     parameters = { listOf("Landroid/view/Surface;") }
+)
+
+/**
+ * BasePlayer.seekTo(positionMs), in the superclass of ExoPlayerImpl. It seeks within the current
+ * item by calling seekTo(mediaItemIndex, positionMs, isRepeatingCurrentItem) on itself.
+ */
+internal object PlayerSeekToFingerprint : Fingerprint(
+    definingClass = { ExoPlayerImplFingerprint.originalClassDef.superclass!! },
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf("I", "J", "Z"), returnType = "V")
+    )
 )
 
 internal object ExoPlayerReleaseFingerprint : Fingerprint(
