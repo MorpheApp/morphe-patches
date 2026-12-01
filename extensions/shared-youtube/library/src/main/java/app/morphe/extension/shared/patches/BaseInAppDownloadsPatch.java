@@ -293,11 +293,16 @@ public class BaseInAppDownloadsPatch {
      * @return An audio stream in the container of the video stream, or the stream the app picked.
      */
     @Nullable
-    public static FormatStreamInterface selectDownloadAudioStream(@Nullable FormatStreamInterface audioStream,
+    public static FormatStreamInterface selectDownloadAudioStream(@Nullable FormatStreamInterface pickedAudioStream,
                                                                   @Nullable FormatStreamInterface videoStream,
                                                                   StreamingDataInterface streamingData) {
+        if (pickedAudioStream == null || !isInAppDownloadMode()) {
+            return pickedAudioStream;
+        }
+        // The audio track of the preferred language first, then its stream in the container of the video.
+        final FormatStreamInterface audioStream = selectPreferredLanguageAudioStream(pickedAudioStream, streamingData);
         try {
-            if (audioStream == null || videoStream == null || !isInAppDownloadMode()) {
+            if (videoStream == null) {
                 return audioStream;
             }
 
@@ -324,6 +329,90 @@ public class BaseInAppDownloadsPatch {
             Logger.printException(() -> "selectDownloadAudioStream failure", ex);
             return audioStream;
         }
+    }
+
+    /**
+     * Audio of the preferred language of downloads (issue #4847). A video can have several audio tracks,
+     * such as the original and dubs in other languages; the app saves the default track, which is usually
+     * the original. If a language is set and the video has a track of it, that track is saved instead,
+     * in the same format (itag) as the stream the app picked when there is one, otherwise in the same
+     * container. A video without such a track keeps the track the app picked.
+     *
+     * @return The stream of the preferred language, or the stream the app picked.
+     */
+    private static FormatStreamInterface selectPreferredLanguageAudioStream(FormatStreamInterface picked,
+                                                                            StreamingDataInterface streamingData) {
+        try {
+            String preferred = SharedYouTubeSettings.DOWNLOAD_AUDIO_LANGUAGE.get().trim();
+
+            List<FormatStreamInterface> audioStreams = new ArrayList<>();
+            for (FormatStreamInterface stream : streamingData.patch_getFormatStreams()) {
+                String mimeType = stream.patch_getMimeType();
+                if (mimeType != null && mimeType.startsWith("audio/")) {
+                    audioStreams.add(stream);
+                }
+            }
+            Logger.printInfo(() -> "Download audio: " + audioStreams.size() + " audio streams "
+                    + describeAudioStreams(audioStreams) + ", the app picked " + describeAudio(picked)
+                    + (preferred.isEmpty() ? ", no preferred language is set" : ", preferred language: " + preferred));
+            if (preferred.isEmpty()) {
+                return picked;
+            }
+
+            if (AudioTrackTags.matchesLanguage(AudioTrackTags.language(picked.patch_getXtags()), preferred)) {
+                Logger.printInfo(() -> "Download audio: the picked track is already of language " + preferred);
+                return picked;
+            }
+
+            FormatStreamInterface best = null;
+            int bestScore = Integer.MIN_VALUE;
+            for (FormatStreamInterface stream : audioStreams) {
+                String xtags = stream.patch_getXtags();
+                if (!AudioTrackTags.matchesLanguage(AudioTrackTags.language(xtags), preferred)) {
+                    continue;
+                }
+                // The kind of track (original over dubs) first, then the format closest to the picked one.
+                int score = AudioTrackTags.contentRank(xtags) * 100;
+                if (stream.patch_getItag() == picked.patch_getItag()) {
+                    score += 20;
+                } else if (isWebm(stream) == isWebm(picked)) {
+                    score += 10;
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = stream;
+                }
+            }
+
+            if (best == null) {
+                Logger.printInfo(() -> "Download audio: no track of language " + preferred
+                        + ", the default track is saved: " + describeAudio(picked));
+                return picked;
+            }
+            FormatStreamInterface chosen = best;
+            Logger.printInfo(() -> "Download audio: saving the track of language " + preferred + ": "
+                    + describeAudio(chosen) + " instead of " + describeAudio(picked));
+            return chosen;
+        } catch (Exception ex) {
+            Logger.printException(() -> "selectPreferredLanguageAudioStream failure", ex);
+            return picked;
+        }
+    }
+
+    private static String describeAudio(FormatStreamInterface stream) {
+        return "itag " + stream.patch_getItag() + " " + stream.patch_getMimeType()
+                + " (" + AudioTrackTags.describe(stream.patch_getXtags()) + ")";
+    }
+
+    private static String describeAudioStreams(List<FormatStreamInterface> streams) {
+        StringBuilder builder = new StringBuilder("[");
+        for (FormatStreamInterface stream : streams) {
+            if (builder.length() > 1) {
+                builder.append(", ");
+            }
+            builder.append(describeAudio(stream));
+        }
+        return builder.append(']').toString();
     }
 
     /**

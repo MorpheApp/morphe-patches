@@ -86,6 +86,7 @@ private val downloadsResourcePatch = patch {
                     SwitchPreference("morphe_shorts_download_flyout_button", summary = true),
                     SwitchPreference("morphe_feed_download_flyout_button", summary = true),
                     SwitchPreference("morphe_download_force_4k", summary = true),
+                    TextPreference("morphe_download_audio_language"),
                     NonInteractivePreference(
                         "morphe_download_quality_about",
                         tag = "app.morphe.extension.youtube.settings.preference.DownloadQualityAboutPreference"
