@@ -51,6 +51,8 @@ public final class PlaylistPatch {
         MessageLite patch_parsePlaylistEditResponse(byte[] bytes);
     }
 
+    private static final boolean RESTORE_OLD_PLAYLIST_BUTTON = Settings.RESTORE_OLD_PLAYLIST_BUTTON.get();
+
     /**
      * Prefix of the browse id of a playlist page, followed by the playlist id.
      */
@@ -101,6 +103,16 @@ public final class PlaylistPatch {
             super(area, handle);
             this.area = area;
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Accounts get the bar or the round button depending on a server experiment,
+     * and the button is always the one of the setting.
+     */
+    public static boolean usePlaylistRoundButton(boolean original) {
+        return !RESTORE_OLD_PLAYLIST_BUTTON;
     }
 
     /**
