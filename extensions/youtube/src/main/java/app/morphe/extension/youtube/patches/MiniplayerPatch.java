@@ -206,6 +206,15 @@ public final class MiniplayerPatch {
         return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
     }
 
+    /**
+     * Floating types can be dragged and repositioned. Docked bars and disabled/minimal
+     * players answer their own gestures and do not use the floating miniplayer controller.
+     */
+    private static boolean isFloatingMiniplayerType(MiniplayerType type) {
+        return type != DISABLED && type != MINIMAL
+                && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
+    }
+
     public static void setSideSnapFlingVelocity(float vx, float vy) {
         sideSnapVelocityX = vx;
         sideSnapVelocityY = vy;
@@ -350,14 +359,14 @@ public final class MiniplayerPatch {
     }
 
     /**
-     * Side snapping does not require a modern miniplayer type: the stock snap method is only
-     * called when the miniplayer is actually draggable. Keep the setting available whenever
-     * drag and drop is enabled.
+     * Side snapping applies only to floating miniplayers. Docked bar types answer their own
+     * gestures, and the stock snap method is only called when drag and drop is enabled.
      */
     public static final class MiniplayerSnapToSidesAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
-            return !Settings.MINIPLAYER_DISABLE_DRAG_AND_DROP.get();
+            return isFloatingMiniplayerType(Settings.MINIPLAYER_TYPE.get())
+                    && !Settings.MINIPLAYER_DISABLE_DRAG_AND_DROP.get();
         }
 
         @Override
@@ -375,9 +384,7 @@ public final class MiniplayerPatch {
     public static final class MiniplayerDisableAutoMoveOnScrollAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
-            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
-            return type != DISABLED && type != MINIMAL
-                    && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
+            return isFloatingMiniplayerType(Settings.MINIPLAYER_TYPE.get());
         }
 
         @Override
