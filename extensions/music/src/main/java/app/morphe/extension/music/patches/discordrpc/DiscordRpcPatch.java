@@ -24,8 +24,8 @@ public final class DiscordRpcPatch {
      */
     public enum ActivityName {
         YOUTUBE_MUSIC("YouTube Music"),
-        YT_MUSIC("YT Music"),
         YOUTUBE_MUSIC_MORPHE("YouTube Music Morphe"),
+        YT_MUSIC("YT Music"),
         YT_MUSIC_MORPHE("YT Music Morphe");
 
         final String text;
