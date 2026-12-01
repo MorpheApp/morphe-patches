@@ -324,3 +324,79 @@ internal object IsSearchTabSupportedFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf()
 )
+
+/**
+ * Static map of Reddit icon names to their Compose icon definitions.
+ */
+internal object IconRegistryFingerprint : Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    filters = listOf(
+        string("accessibility"),
+        string("settings-fill"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("[Lkotlin/Pair;"),
+            returnType = "Ljava/util/Map;"
+        )
+    )
+)
+
+/**
+ * Draws a Reddit icon from the icon registry inside a Compose slot.
+ */
+internal object DrawIconFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/String;", "L", "J", "Z", "L", "I", "I")
+)
+
+/**
+ * Composable that renders a navigation bar button's label.
+ */
+internal object BottomNavButtonLabelFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        string("bottom_nav_button_label")
+    )
+)
+
+/**
+ * Repository method loading all custom feeds for the signed-in user.
+ */
+internal object MyCustomFeedsListFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Lkotlin/coroutines/jvm/internal/ContinuationImpl;",
+        "Z"
+    ),
+    filters = listOf(
+        string("GraphQL response missing 'allMultireddits' field for MyMultiredditsQuery"),
+        methodCall(
+            definingClass = "Lcom/reddit/domain/model/listing/Listing;",
+            name = "<init>"
+        )
+    )
+)
+
+/**
+ * Repository method loading authored custom feeds for the signed-in user.
+ */
+internal object MyAuthoredCustomFeedsListFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Lkotlin/coroutines/jvm/internal/ContinuationImpl;",
+        "Z"
+    ),
+    filters = listOf(
+        string("GraphQL response missing 'authoredMultireddits' field for MyAuthoredMultiredditsQuery"),
+        methodCall(
+            definingClass = "Lcom/reddit/domain/model/listing/Listing;",
+            name = "<init>"
+        )
+    )
+)

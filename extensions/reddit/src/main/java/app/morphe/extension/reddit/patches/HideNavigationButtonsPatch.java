@@ -70,6 +70,25 @@ public final class HideNavigationButtonsPatch {
         Object patch_newSearchTab();
     }
 
+    /**
+     * Interface to draw a shortcut icon, added to the Reddit icon model class.
+     */
+    public interface ShortcutIconInterface {
+        // Methods are added during patching.
+        void patch_drawIcon(Object composer);
+    }
+
+    /**
+     * Interface to create shortcut tab UI models and locate the icon registry,
+     * added to the modern tab UI model class.
+     */
+    public interface ShortcutTabFactoryInterface {
+        // Methods are added during patching.
+        Object patch_newShortcutTab(int labelResId, int key, Object iconContent);
+
+        String patch_getIconRegistryClassName();
+    }
+
     public static final String TAB_HOME = "Home";
     public static final String TAB_POST = "Post";
     public static final String TAB_PROFILE = "Profile";
@@ -130,6 +149,13 @@ public final class HideNavigationButtonsPatch {
         return isSearchTabSupported() && Boolean.FALSE.equals(parseSetting().get(TAB_SEARCH));
     }
 
+    public static int getMaxVisibleTabs(boolean searchInBar) {
+        if (GlassNavigationBarPatch.isSearchButtonActive() && !searchInBar) {
+            return 5;
+        }
+        return 6;
+    }
+
     /**
      * Injection point.
      *
@@ -138,6 +164,9 @@ public final class HideNavigationButtonsPatch {
      */
     public static boolean onTabClick(@Nullable Object tabModel) {
         try {
+            if (NavigationShortcuts.onClick(tabModel)) {
+                return true;
+            }
             if (tabModel != null && tabModel == searchTabModel) {
                 GlassNavigationBarSearchButton.openSearch();
                 return true;
@@ -369,6 +398,15 @@ public final class HideNavigationButtonsPatch {
                 added.add(TAB_SEARCH);
             }
 
+            if (NavigationShortcuts.isSupported() && models.length > 0) {
+                for (Object shortcutModel : NavigationShortcuts.createModels(models[0])) {
+                    String shortcutId = NavigationShortcuts.getName(shortcutModel);
+                    if (shortcutId != null && !listed.contains(shortcutId) && added.add(shortcutId)) {
+                        result.add(shortcutModel);
+                    }
+                }
+            }
+
             synchronized (extraTabs) {
                 extraTabs.clear();
                 extraTabs.addAll(added);
@@ -394,6 +432,10 @@ public final class HideNavigationButtonsPatch {
         // The Search tab model uses the MyCommunities tab, which the app never shows.
         if (item != null && item == searchTabModel) {
             return TAB_SEARCH;
+        }
+        String shortcutId = NavigationShortcuts.getName(item);
+        if (shortcutId != null) {
+            return shortcutId;
         }
         if (item instanceof NavigationTabInterface tabItem) {
             Enum<?> tabEnum = tabItem.patch_getTab();
@@ -463,6 +505,16 @@ public final class HideNavigationButtonsPatch {
 
             List<String> visibleNames = new ArrayList<>(seenOffered.size());
             computeTabLists(seenOffered.keySet(), visibleNames, new ArrayList<>());
+
+            int cap = Math.max(1, getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size());
+            if (visibleNames.size() > cap) {
+                boolean hasHome = visibleNames.contains(TAB_HOME);
+                List<String> capped = new ArrayList<>(visibleNames.subList(0, cap));
+                if (hasHome && !capped.contains(TAB_HOME)) {
+                    capped.set(cap - 1, TAB_HOME);
+                }
+                visibleNames = capped;
+            }
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());
             for (String name : visibleNames) {
