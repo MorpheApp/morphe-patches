@@ -61,9 +61,25 @@ public final class SonosCastPatch {
     }
 
     /**
+     * If the current Cast button click comes from the Google Cast entry of the speaker sheet.
+     * Crossfade shows its casting disclaimer in between, and must click through the same way.
+     */
+    public static boolean isOpeningCastDialog() {
+        return openingCastDialog;
+    }
+
+    /**
+     * If the phone audio is streamed to a speaker. The phone is muted then, and only one
+     * player's audio is streamed, so Crossfade turns itself off like when casting.
+     */
+    public static boolean isStreamingToSpeaker() {
+        return Settings.SONOS_CAST.get() && SonosCastManager.isConnected();
+    }
+
+    /**
      * Opens the Cast dialog of the app.
      */
-    static void openCastDialog(View castButton) {
+    public static void openCastDialog(View castButton) {
         openingCastDialog = true;
         try {
             castButton.performClick();

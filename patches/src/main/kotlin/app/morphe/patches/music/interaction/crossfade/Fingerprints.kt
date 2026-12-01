@@ -60,8 +60,13 @@ internal object PlayerVolumeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * The parameter is the stoppage reason, which tells user and audio focus pauses apart from
+ * internal ones such as seeks and player switches.
+ */
 internal object PauseVideoFingerprint : Fingerprint(
     returnType = "V",
+    parameters = listOf("I"),
     strings = listOf(
         string("MedialibPlayer.pauseVideo()", StringComparisonType.STARTS_WITH)
     )
@@ -79,6 +84,19 @@ internal object PlayVideoFingerprint : Fingerprint(
 internal object ExoPlayerImplFingerprint : Fingerprint(
     interfaces = listOf(EXO_PLAYER_TYPE),
     strings = listOf("ExoPlayerImpl", "seekTo ignored because an ad is playing")
+)
+
+/**
+ * BasePlayer.seekTo(positionMs), in the superclass of ExoPlayerImpl. It seeks within the current
+ * item by calling seekTo(mediaItemIndex, positionMs, isRepeatingCurrentItem) on itself.
+ */
+internal object PlayerSeekToFingerprint : Fingerprint(
+    definingClass = { ExoPlayerImplFingerprint.originalClassDef.superclass!! },
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf("I", "J", "Z"), returnType = "V")
+    )
 )
 
 internal object LoadVideoFingerprint : Fingerprint(
@@ -551,3 +569,40 @@ private fun ClassDef.isConcrete() =
 internal fun Field.isStatic() = AccessFlags.STATIC.isSet(accessFlags)
 
 // endregion
+
+/**
+ * The cast button. Its click opens the device picker, or the controller of a running cast.
+ */
+internal object CastButtonClickFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/MdxMediaRouteButton;",
+    name = "performClick",
+    returnType = "Z",
+    parameters = listOf(),
+)
+
+/**
+ * MedialibPlayer.seekTo(positionMillis, ...). The seek crossfade loads the shadow player before
+ * the native seek, which then moves the shadow, so the app updates its own state as usual.
+ */
+internal object SeekToFingerprint : Fingerprint(
+    classFingerprint = StopVideoFingerprint,
+    returnType = "V",
+    parameters = listOf("J", "L"),
+    filters = listOf(
+        string("MedialibPlayer.seekTo(positionMillis=", StringComparisonType.STARTS_WITH)
+    )
+)
+
+internal const val MUSIC_TIME_BAR_TYPE =
+    "Lcom/google/android/apps/youtube/music/watchpage/MusicPlaybackControlsTimeBar;"
+
+/**
+ * The touch handler of the player time bar, in its superclass. A touch arms the shadow player
+ * for the seek that usually follows.
+ */
+internal object TimeBarTouchFingerprint : Fingerprint(
+    definingClass = { classDefBy(MUSIC_TIME_BAR_TYPE).superclass!! },
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+)
