@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5451
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -23,7 +23,6 @@ import app.morphe.extension.music.patches.lyrics.romanizers.CjkWordGroups;
 import app.morphe.extension.music.patches.lyrics.romanizers.JapaneseDictionaryStore;
 import app.morphe.extension.music.patches.lyrics.romanizers.KuromojiDictStore;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
-import app.morphe.extension.music.patches.lyrics.derive.ProperNounFilter;
 import app.morphe.extension.shared.Logger;
 
 /** Local, offline word-cloud builder. */

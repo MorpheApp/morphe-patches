@@ -30,6 +30,18 @@ public class WordCloudBuilderTest {
     }
 
     @Test
+    public void customListParsingDoesNotFallBackForBlank() {
+        assertTrue(WordCloudStopwords.parseCustom(null).isEmpty());
+        assertTrue(WordCloudStopwords.parseCustom("   ").isEmpty());
+        Set<String> custom = WordCloudStopwords.parseCustom("Hong Kong, 愛情\nlove");
+        assertTrue(custom.contains("hong"));
+        assertTrue(custom.contains("kong"));
+        assertTrue(custom.contains("愛情"));
+        assertTrue(custom.contains("love"));
+        assertFalse(custom.contains("the"));
+    }
+
+    @Test
     public void legacyDotCachedKeywordsBecomeSeparateWords() {
         String normalized = WordCloudBuilder.normalizeCachedKeywords("love  ·  dream  ·  night");
         List<WeightedWord> words = WordCloudBuilder.parseWeightedKeywords(normalized, 12);

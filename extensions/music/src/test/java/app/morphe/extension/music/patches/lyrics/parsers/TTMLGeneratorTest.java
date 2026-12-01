@@ -614,4 +614,32 @@ public class TTMLGeneratorTest {
         assertFalse("Offset alone must not create iTunesMetadata",
                 ttml.contains("iTunesMetadata"));
     }
+
+    @Test
+    public void generatedMetadataRoundTripsThroughParser() {
+        // Generated morphe metadata must parse back into credits/source/agent names.
+        List<String> credits = List.of("词：宋健彰", "曲：周杰伦");
+        List<Word> words = List.of(new Word(1000, 2000, "Hello", null, false, null));
+        Map<String, String> agentNames = Map.of("singer1", "Addison Rae");
+        List<LyricsLine> lines = List.of(
+                new LyricsLine(1000, 2000, "Hello", words, "singer1", false, false, null));
+        Lyrics lyrics = new Lyrics(lines, "LRCLIB", true,
+                null, null, null,     // romanization, translations, romanizations
+                null, credits,        // songwriters, credits
+                "lrc", "lrc",         // rawFormat, formatType
+                "https://example.com/song", null, agentNames);
+        TrackInfo track = new TrackInfo("Round Trip", "Some Artist", "Some Album", 180);
+
+        String ttml = TTMLGenerator.generate(lyrics, track, null);
+        assertNotNull(ttml);
+
+        Lyrics reparsed = TTMLParser.ttmlToLyrics(ttml, "", null);
+        assertNotNull(reparsed);
+        assertEquals("LRCLIB", reparsed.providerName());
+        assertNotNull(reparsed.credits());
+        assertTrue(reparsed.credits().contains("词：宋健彰"));
+        assertTrue(reparsed.credits().contains("曲：周杰伦"));
+        assertNotNull(reparsed.agentNames());
+        assertEquals("Addison Rae", reparsed.agentNames().get("singer1"));
+    }
 }

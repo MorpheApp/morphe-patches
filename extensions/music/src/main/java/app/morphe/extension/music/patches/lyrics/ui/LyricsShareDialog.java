@@ -68,6 +68,7 @@ import app.morphe.extension.music.patches.lyrics.derive.ProperNounFilter;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudLanguage;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.patches.lyrics.romanizers.StopwordsIsoStore;
+import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.requests.StoryFactFetcher;
@@ -935,14 +936,14 @@ final class LyricsShareDialog {
                 List<WeightedWord> weightedResult = null;
                 try {
                     String cloudLanguage = WordCloudLanguage.detect(allLyricLines);
-                    java.util.Set<String> stopwords = WordCloudStopwords.parse(
-                            Settings.LYRICS_WORD_CLOUD_STOPWORDS.get());
+                    java.util.Set<String> stopwords = resolveCustomWords(
+                            Settings.LYRICS_WORD_CLOUD_STOPWORDS.get(), true);
                     if (StopwordsIsoStore.isReady()) {
                         stopwords = new java.util.HashSet<>(stopwords);
                         stopwords.addAll(StopwordsIsoStore.forLanguage(cloudLanguage));
                     }
-                    java.util.Set<String> customProperNouns = WordCloudStopwords.parse(
-                            Settings.LYRICS_WORD_CLOUD_PROPER_NOUNS.get());
+                    java.util.Set<String> customProperNouns = resolveCustomWords(
+                            Settings.LYRICS_WORD_CLOUD_PROPER_NOUNS.get(), false);
                     ProperNounFilter properNouns =
                             ProperNounFilter.from(cloudLanguage, customProperNouns);
                     java.util.Collection<String> banned = null;
@@ -1316,6 +1317,27 @@ final class LyricsShareDialog {
             }
             onFinished.run();
         }
+    }
+
+    /**
+     /** Resolves a custom word list; failed remote lists fall back to defaults only for stopwords. */
+    @NonNull
+    private static java.util.Set<String> resolveCustomWords(@Nullable String value,
+                                                            boolean fallbackToDefault) {
+        if (value == null || value.trim().isEmpty()) {
+            return fallbackToDefault ? WordCloudStopwords.parse(null) : WordCloudStopwords.parseCustom(null);
+        }
+        String trimmed = value.trim();
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+            MetadataCleaner.resolveSettingBlocking(trimmed);
+            String resolved = MetadataCleaner.resolveSetting(trimmed);
+            if (resolved == null || resolved.trim().isEmpty()) {
+                return fallbackToDefault ? WordCloudStopwords.parse(null)
+                        : WordCloudStopwords.parseCustom(null);
+            }
+            return WordCloudStopwords.parseCustom(resolved);
+        }
+        return WordCloudStopwords.parseCustom(trimmed);
     }
 
     /** Guess mode emits only the neutral prompt so the caption cannot leak the answer. */

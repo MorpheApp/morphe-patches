@@ -86,8 +86,14 @@ final class LyricsActiveLines {
             return Collections.emptySet();
         }
         final long scanTime = currentTimeMs + LyricsRetiming.HIGHLIGHT_LOOK_AHEAD_MS;
-        List<Integer> scanned = LyricsRetiming.findActiveRetimedLineIndices(
-                retimed, ctx.retimedAdjustedEndMax(), scanTime, 0L);
+        // End a line at the real time: look-ahead would cut ~190ms off an overlapping line's last word.
+        List<Integer> scanned = new ArrayList<>(LyricsRetiming.findActiveRetimedLineIndices(
+                retimed, ctx.retimedAdjustedEndMax(), currentTimeMs, 0L));
+        final int nextStarted = LyricsRetiming.findLastStartedLineIndex(retimed, scanTime);
+        if (nextStarted >= 0 && !scanned.contains(nextStarted)) {
+            scanned.add(nextStarted);
+            Collections.sort(scanned);
+        }
         Set<Integer> set = new TreeSet<>(scanned);
         for (int i : scanned) {
             final int lead = leadLineIndex(i, ctx);

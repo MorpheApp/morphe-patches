@@ -348,34 +348,60 @@ public final class UnisonProvider implements LyricsProvider {
         final String submitterName = submitter != null
                 ? LyricsRequests.optString(submitter, "displayName")
                 : null;
-        return parseLyrics(format, lyrics, videoId, submitterName);
+        return withSubmitter(withInfo(
+                parseLyrics(format, lyrics, videoId), variant), submitterName);
     }
 
     @Nullable
-    private Lyrics parseLyrics(String format, String lyrics, String videoId,
-                               @Nullable String submitter) {
+    private Lyrics parseLyrics(String format, String lyrics, String videoId) {
         switch (format.toLowerCase(Locale.ROOT)) {
             case "ttml":
-                return withSubmitter(
-                        TTMLParser.ttmlToLyrics(lyrics, name(), sourceUrl(videoId)), submitter);
+                return TTMLParser.ttmlToLyrics(lyrics, name(), sourceUrl(videoId));
             case "lrc":
                 LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(lyrics);
                 if (result.lines.isEmpty()) {
                     return null;
                 }
-                return withSubmitter(new Lyrics(result.lines, name(), true,
+                return new Lyrics(result.lines, name(), true,
                         null, null, null,
                         null, result.creditLines.isEmpty() ? null : result.creditLines,
-                        lyrics, "lrc", sourceUrl(videoId), null, null), submitter);
+                        lyrics, "lrc", sourceUrl(videoId), null, null);
             case "plain":
                 final List<LyricsLine> plain = LRCParser.parsePlain(lyrics);
                 if (plain.isEmpty()) {
                     return null;
                 }
-                return withSubmitter(new Lyrics(plain, name(), false,
-                        null, null, null, null, lyrics, "plain", sourceUrl(videoId)), submitter);
+                return new Lyrics(plain, name(), false,
+                        null, null, null, null, lyrics, "plain", sourceUrl(videoId));
             default:
                 return null;
         }
+    }
+
+    private static final String UNISON_ALBUM_PREFIX = "Album: ";
+    private static final String UNISON_ARTIST_PREFIX = "Artist: ";
+    private static final String UNISON_LANGUAGE_PREFIX = "Language: ";
+
+    /**
+     /** Surfaces Unison's song metadata as credits; {@link Lyrics} has no dedicated fields. */
+    @Nullable
+    private static Lyrics withInfo(@Nullable Lyrics lyrics, JSONObject variant) {
+        if (lyrics == null) {
+            return null;
+        }
+        final String album = LyricsRequests.optString(variant, "album");
+        final String artist = LyricsRequests.optString(variant, "artist");
+        final String language = LyricsRequests.optString(variant, "language");
+        Lyrics result = lyrics;
+        if (album != null && !album.isEmpty()) {
+            result = LyricsMerge.addCredit(result, UNISON_ALBUM_PREFIX + album);
+        }
+        if (artist != null && !artist.isEmpty()) {
+            result = LyricsMerge.addCredit(result, UNISON_ARTIST_PREFIX + artist);
+        }
+        if (language != null && !language.isEmpty()) {
+            result = LyricsMerge.addCredit(result, UNISON_LANGUAGE_PREFIX + language);
+        }
+        return result;
     }
 }

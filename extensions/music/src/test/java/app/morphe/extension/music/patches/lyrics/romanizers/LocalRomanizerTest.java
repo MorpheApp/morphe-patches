@@ -15,6 +15,8 @@ import static org.junit.Assert.assertNull;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -366,5 +368,52 @@ public class LocalRomanizerTest {
                 List.of("sarang", "hae", "yo"),
                 false);
         assertArrayEquals(new String[]{"sa rang ", "hae ", "yo"}, koOut);
+    }
+
+    private static WordReadingTable pinyinTable(String[] words, String[] readings) throws Exception {
+        Path file = Files.createTempFile("pinyin-context-test", ".bin");
+        file.toFile().deleteOnExit();
+        WordReadingTable.Builder builder =
+                new WordReadingTable.Builder(file, JiebaSegmentStore.MAGIC, 1 << 10);
+        for (int i = 0; i < words.length; i++) builder.put(words[i], readings[i]);
+        builder.finish(0);
+        return WordReadingTable.open(file, JiebaSegmentStore.MAGIC);
+    }
+
+    @Test
+    public void contextualPinyinReadsPolyphoneCharacterFromSurroundingWord() throws Exception {
+        WordReadingTable table = pinyinTable(
+                new String[]{"成长", "莘莘学子", "看着", "没入"},
+                new String[]{"chéng zhǎng", "shēn shēn xué zǐ", "kàn zhe", "mò rù"});
+        assertEquals("zhǎng", LocalRomanizer.contextualPinyinSyllableReading("长", "成长啊", table));
+        assertEquals("mò", LocalRomanizer.contextualPinyinSyllableReading("没", "看着我没入大地", table));
+        assertEquals("shēn shēn", LocalRomanizer.contextualPinyinSyllableReading("莘莘", "莘莘学子们", table));
+        assertEquals("zhe", LocalRomanizer.contextualPinyinSyllableReading("着", "看着我", table));
+    }
+
+    @Test
+    public void contextualPinyinPrefersTheLongestCoveringWord() throws Exception {
+        WordReadingTable table = pinyinTable(
+                new String[]{"长", "成长", "没", "没入", "没入大地"},
+                new String[]{"cháng", "chéng zhǎng", "méi", "mò rù", "mò rù dà dì"});
+        assertEquals("zhǎng", LocalRomanizer.contextualPinyinSyllableReading("长", "成长", table));
+        assertEquals("mò", LocalRomanizer.contextualPinyinSyllableReading("没", "没入大地", table));
+    }
+
+    @Test
+    public void contextualPinyinReturnsNullWhenNoLongerWordCovers() throws Exception {
+        WordReadingTable table = pinyinTable(new String[]{"长"}, new String[]{"cháng"});
+        // "长" alone: no longer word, so the isolated reading must be used instead.
+        assertNull(LocalRomanizer.contextualPinyinSyllableReading("长", "长", table));
+        assertNull(LocalRomanizer.contextualPinyinSyllableReading("长", "长啊", table));
+    }
+
+    @Test
+    public void contextualPinyinNullAndNonHanInputs() throws Exception {
+        WordReadingTable table = pinyinTable(new String[]{"成长"}, new String[]{"chéng zhǎng"});
+        assertNull(LocalRomanizer.contextualPinyinSyllableReading(null, "成长", table));
+        assertNull(LocalRomanizer.contextualPinyinSyllableReading("成长", null, table));
+        assertNull(LocalRomanizer.contextualPinyinSyllableReading("成长", "成长", null));
+        assertNull(LocalRomanizer.contextualPinyinSyllableReading("A", "成长 A", table));
     }
 }

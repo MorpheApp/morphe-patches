@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5451
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -33,7 +33,7 @@ public final class ProperNounStore {
     private static final String NAME = "Proper nouns";
     private static final String URL =
             "https://gist.githubusercontent.com/BingoKingo/d1f4ca24a088335553844931c24138d2/raw/"
-                    + "3e1efef5ebea102f5f43a135343063e02c0fd273/" + FILE;
+                    + "e308e63c429e8b9ef8b000b5e1021500ad6b8172/" + FILE;
 
     private static final int HEADER_BYTES = 20;
 

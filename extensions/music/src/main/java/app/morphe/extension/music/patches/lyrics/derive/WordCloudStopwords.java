@@ -1,19 +1,20 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5451
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import java.util.Arrays;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /** Editable stopword list; comma/space/newline separated. */
 public final class WordCloudStopwords {
@@ -46,7 +47,20 @@ public final class WordCloudStopwords {
     }
 
     public static Set<String> parse(String value) {
-        String raw = (value == null || value.trim().isEmpty()) ? DEFAULT : value;
+        return split((value == null || value.trim().isEmpty()) ? DEFAULT : value);
+    }
+
+    /** Blank means no custom words at all; used when a remote list is absent or failed. */
+    @NonNull
+    public static Set<String> parseCustom(@Nullable String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return Collections.emptySet();
+        }
+        return split(value);
+    }
+
+    @NonNull
+    private static Set<String> split(String raw) {
         Set<String> out = new LinkedHashSet<>();
         for (String part : raw.split("[\\s,，、;；]+")) {
             String t = part.trim().toLowerCase(Locale.ROOT);

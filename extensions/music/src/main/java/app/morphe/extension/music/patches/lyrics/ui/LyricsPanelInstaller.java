@@ -269,7 +269,7 @@ public final class LyricsPanelInstaller {
     private static boolean affectsPlayerLiveLyricsDisplay(String key) {
         return Settings.LYRICS_PLAYER_LIVE.key.equals(key)
                 || Settings.LYRICS_WORD_SYNC.key.equals(key)
-                || Settings.LYRICS_WORD_SMOOTH_SWEEP.key.equals(key)
+                || Settings.LYRICS_WORD_ANIMATION_MODE.key.equals(key)
                 || Settings.LYRICS_GAP_DOTS.key.equals(key)
                 || Settings.LYRICS_OFFSET_MS.key.equals(key)
                 || Settings.LYRICS_SB_MATCHING.key.equals(key)
