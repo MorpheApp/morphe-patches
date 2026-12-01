@@ -8,6 +8,7 @@
 package app.morphe.patches.reddit.layout.sidebar
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.checkCast
@@ -24,7 +25,7 @@ internal const val HEADER_ITEM_CLASS = "Lcom/reddit/screens/drawer/community/Hea
 private const val COMMUNITY_DRAWER_SCREEN_CLASS =
     "Lcom/reddit/screens/drawer/community/CommunityDrawerScreen;"
 
-internal const val BIND_LIST_ON_VIEW_CLASS =
+private const val BIND_LIST_ON_VIEW_CLASS =
     $$"Lcom/reddit/screens/drawer/community/CommunityDrawerPresenter$bindListOnView$2;"
 
 private object CommunityDrawerBuilderParentFingerprint : Fingerprint(
@@ -161,6 +162,9 @@ internal object HeaderItemUiModelToStringFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Presenter constructor that creates the Custom Feeds row.
+ */
 internal object CustomFeedsRowFieldFingerprint : Fingerprint(
     classFingerprint = CommunityDrawerBuildListFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
@@ -171,10 +175,48 @@ internal object CustomFeedsRowFieldFingerprint : Fingerprint(
             definingClass = "Lcom/reddit/screens/drawer/community/GenericPredefinedUiModelType;",
             name = "CUSTOM_FEEDS"
         ),
+        // Field of the row.
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            location = MatchAfterWithin(20)
+            definingClass = "this"
         )
+    )
+)
+
+private val customFeedsRowField = { CustomFeedsRowFieldFingerprint.instructionMatches.last().fieldReference }
+
+/**
+ * Presenter method that adds the Custom Feeds row to the Communities section,
+ * before the communities if the row is a favorite and after them otherwise.
+ */
+internal object CustomFeedsCommunitiesFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(reference = customFeedsRowField, opcode = Opcode.IGET_OBJECT),
+        methodCall(smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z", location = MatchAfterImmediately()),
+        fieldAccess(reference = customFeedsRowField, opcode = Opcode.IGET_OBJECT),
+        methodCall(smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Presenter method that adds the Favorites section,
+ * with the Custom Feeds row first if the row is a favorite.
+ */
+internal object CustomFeedsFavoritesFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(reference = customFeedsRowField, opcode = Opcode.IGET_OBJECT),
+        // Kotlin plus(element, collection), which puts the row first.
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;", "Ljava/util/Collection;"),
+            returnType = "Ljava/util/ArrayList;",
+            location = MatchAfterImmediately()
+        ),
+        // Adds the Favorites section.
+        methodCall(reference = { CommunityDrawerBuilderFingerprint.originalMethod })
     )
 )

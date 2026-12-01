@@ -15,17 +15,11 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.indexOfFirstInstructionOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
@@ -70,25 +64,20 @@ val settingsInSidebarPatch = patch(
 
         // The presenter finds a clicked item by its adapter position in the list field,
         // so the row is added before the list is written to the field.
-        CommunityDrawerBuildListFingerprint.method.apply {
-            // Other sidebar patches insert instructions into this method, so the index is found at execute time.
-            val newInstanceIndex = indexOfFirstInstructionOrThrow {
-                opcode == Opcode.NEW_INSTANCE &&
-                    getReference<TypeReference>()?.type == BIND_LIST_ON_VIEW_CLASS
-            }
-            val index = indexOfFirstInstructionReversedOrThrow(newInstanceIndex) {
-                opcode == Opcode.IPUT_OBJECT &&
-                    getReference<FieldReference>()?.type == "Ljava/util/List;"
-            }
-            val listRegister = getInstruction(index).registersUsed[0]
+        CommunityDrawerBuildListFingerprint.let {
+            it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
+            val index = it.instructionMatches.first().index
+            it.method.apply {
+                val listRegister = getInstruction(index).registersUsed[0]
 
-            addInstructions(
-                index,
-                """
-                    invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_CLASS->addSettingsRow(Ljava/util/List;)Ljava/util/List;
-                    move-result-object v$listRegister
-                """
-            )
+                addInstructions(
+                    index,
+                    """
+                        invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_CLASS->addSettingsRow(Ljava/util/List;)Ljava/util/List;
+                        move-result-object v$listRegister
+                    """
+                )
+            }
         }
 
         CommunityDrawerItemClickFingerprint.let {

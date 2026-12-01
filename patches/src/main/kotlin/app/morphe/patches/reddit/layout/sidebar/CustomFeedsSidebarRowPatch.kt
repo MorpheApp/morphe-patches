@@ -7,46 +7,22 @@
 
 package app.morphe.patches.reddit.layout.sidebar
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/CustomFeedsSidebarRowPatch;"
 
-private fun isRowFieldGet(instruction: Instruction, rowField: FieldReference): Boolean =
-    instruction.opcode == Opcode.IGET_OBJECT &&
-        instruction.getReference<FieldReference>() == rowField
-
-private fun isListAdd(instruction: Instruction): Boolean =
-    instruction.opcode == Opcode.INVOKE_INTERFACE &&
-        instruction.getReference<MethodReference>()?.let { ref ->
-            ref.definingClass == "Ljava/util/List;" &&
-                ref.name == "add" &&
-                ref.returnType == "Z" &&
-                ref.parameterTypes.size == 1 &&
-                ref.parameterTypes[0].toString() == "Ljava/lang/Object;"
-        } == true
-
-private fun isCollectionsKtCall(instruction: Instruction): Boolean =
-    instruction.opcode == Opcode.INVOKE_STATIC &&
-        instruction.getReference<MethodReference>()?.definingClass == "Lkotlin/collections/CollectionsKt;"
-
-private fun isBuilderCall(instruction: Instruction, builderMethod: MethodReference): Boolean =
-    (instruction.opcode == Opcode.INVOKE_STATIC || instruction.opcode == Opcode.INVOKE_STATIC_RANGE) &&
-        instruction.getReference<MethodReference>() == builderMethod
+private const val EXTENSION_PRESENTER_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/CustomFeedsSidebarRowPatch$SidebarPresenterInterface;"
 
 @Suppress("unused")
 val customFeedsSidebarRowPatch = patch(
@@ -58,47 +34,46 @@ val customFeedsSidebarRowPatch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        val rowField = CustomFeedsRowFieldFingerprint.instructionMatches.last().fieldReference
-        val builderMethod = CommunityDrawerBuilderFingerprint.method
-        val listParameterIndex = builderMethod.parameterTypes.indexOf("Ljava/util/List;")
+        // Replace both List.add() calls of the row.
+        CustomFeedsCommunitiesFingerprint.let {
+            it.method.apply {
+                listOf(it.instructionMatches[1], it.instructionMatches[3]).forEach { match ->
+                    val (listRegister, rowRegister) = match.getInstruction<Instruction>().registersUsed
 
-        CommunityDrawerBuildListFingerprint.method.apply {
-            val methodInstructions = instructions.toList()
-            val communityAddIndices = (1 until methodInstructions.size).filter { i ->
-                isListAdd(methodInstructions[i]) && isRowFieldGet(methodInstructions[i - 1], rowField)
+                    replaceInstruction(
+                        match.index,
+                        "invoke-static { v$listRegister, v$rowRegister }, " +
+                                "$EXTENSION_CLASS->addCommunitiesRow(Ljava/util/List;Ljava/lang/Object;)V"
+                    )
+                }
             }
-            if (communityAddIndices.isEmpty()) {
-                throw PatchException("Could not find Communities List.add calls for Custom Feeds")
-            }
+        }
 
-            val favoritesPrependIndex = (0 until methodInstructions.size - 1).firstOrNull { i ->
-                isRowFieldGet(methodInstructions[i], rowField) &&
-                    isCollectionsKtCall(methodInstructions[i + 1])
-            } ?: throw PatchException("Could not find Favorites prepend for Custom Feeds")
+        CustomFeedsFavoritesFingerprint.let {
+            val rowFieldMatch = it.instructionMatches.first()
 
-            val favoritesCallIndex = (favoritesPrependIndex + 2 until methodInstructions.size)
-                .firstOrNull { i -> isBuilderCall(methodInstructions[i], builderMethod) }
-                ?: throw PatchException("Could not find Favorites section call")
+            // Add an interface to allow extension code to get the obfuscated row field.
+            it.classDef.addPatchInterface(
+                EXTENSION_PRESENTER_INTERFACE,
+                "patch_getCustomFeedsRow",
+                rowFieldMatch.fieldReference
+            )
 
-            val listRegister = methodInstructions[favoritesCallIndex].registersUsed[listParameterIndex]
+            it.method.apply {
+                val presenterRegister = rowFieldMatch.getInstruction<TwoRegisterInstruction>().registerB
+                val sectionMatch = it.instructionMatches.last()
+                val listParameter = CommunityDrawerBuilderFingerprint.originalMethod
+                    .parameterTypes.indexOf("Ljava/util/List;")
+                val listRegister = sectionMatch.getInstruction<Instruction>().registersUsed[listParameter]
 
-            communityAddIndices.forEach { index ->
-                val (listReg, rowReg) = methodInstructions[index].registersUsed
-                replaceInstruction(
-                    index,
-                    "invoke-static { v$listReg, v$rowReg }, " +
-                        "$EXTENSION_CLASS->addToCommunities(Ljava/util/List;Ljava/lang/Object;)V"
+                // Older app versions have no free 4-bit register here,
+                // so the extension gets the row from the presenter.
+                addInstruction(
+                    sectionMatch.index,
+                    "invoke-static { v$listRegister, v$presenterRegister }, " +
+                            "$EXTENSION_CLASS->addStandaloneRow(Ljava/util/List;$EXTENSION_PRESENTER_INTERFACE)V"
                 )
             }
-
-            val freeRegister = findFreeRegister(favoritesCallIndex, listRegister)
-            addInstructions(
-                favoritesCallIndex,
-                """
-                    iget-object v$freeRegister, p0, $rowField
-                    invoke-static { v$listRegister, v$freeRegister }, $EXTENSION_CLASS->addStandaloneRow(Ljava/util/List;Ljava/lang/Object;)V
-                """
-            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

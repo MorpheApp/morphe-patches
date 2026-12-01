@@ -39,6 +39,13 @@ public class SidebarPreferenceCategory extends ConditionalPreferenceCategory {
             ));
         }
 
+        if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
+            addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.CUSTOM_FEEDS_SIDEBAR_ROW
+            ));
+        }
+
         if (HideSidebarComponentsPatch.isPatchIncluded()) {
             addPreference(new BooleanSettingPreference(
                     context,
@@ -75,13 +82,6 @@ public class SidebarPreferenceCategory extends ConditionalPreferenceCategory {
             addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_ABOUT_SHELF
-            ));
-        }
-
-        if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.CUSTOM_FEEDS_SIDEBAR_ROW
             ));
         }
 
