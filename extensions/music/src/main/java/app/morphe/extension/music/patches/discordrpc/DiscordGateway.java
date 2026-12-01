@@ -108,6 +108,13 @@ final class DiscordGateway {
     }
 
     /**
+     * @return If connected, connecting or waiting to reconnect.
+     */
+    boolean isConnected() {
+        return socket != null || reconnect != null;
+    }
+
+    /**
      * Connects if not already connected, connecting or waiting to reconnect.
      */
     void connect(String token) {
@@ -148,6 +155,7 @@ final class DiscordGateway {
      */
     void disconnect() {
         cancelReconnect();
+        token = null;
         sessionId = null;
         resumeUrl = null;
         sequence = 0;

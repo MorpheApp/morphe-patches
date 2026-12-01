@@ -308,13 +308,25 @@ final class DiscordRpcManager {
             @Nullable final String token;
             if (useApp) {
                 token = null;
+                // The gateway may still be connected from before the Discord app was usable.
+                if (gateway.isConnected()) {
+                    gateway.disconnect();
+                }
                 appClient.connect();
                 // Once connected, the client calls onConnectionReady which updates again.
                 if (!appClient.isReady()) return;
             } else {
                 // Refreshing the token blocks the executor, which happens about once a week.
                 token = DiscordAuth.getAccessToken();
-                if (token == null) return;
+                if (token == null) {
+                    // Logged out, so the presence of the previous login is removed.
+                    if (gateway.isConnected()) {
+                        Logger.printDebug(() -> "Discord gateway closed after logging out");
+                        gateway.disconnect();
+                        lastPayload = null;
+                    }
+                    return;
+                }
                 gateway.connect(DiscordApi.authorization(token));
                 // Once connected, the gateway calls onConnectionReady which updates again.
                 if (!gateway.isReady()) return;
