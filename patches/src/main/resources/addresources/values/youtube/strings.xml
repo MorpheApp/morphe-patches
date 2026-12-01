@@ -1338,6 +1338,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_disable_shorts_double_tap_to_like_title">Disable double-tap to like</string>
     <string name="morphe_disable_shorts_horizontal_swiping_title">Disable horizontal swiping</string>
     <string name="morphe_hide_shorts_posts_title">Hide posts</string>
+    <string name="morphe_hide_shorts_action_button_labels_title">Hide action button labels</string>
     <string name="morphe_hide_shorts_ai_button_title">Hide AI button</string>
     <string name="morphe_hide_shorts_auto_dubbed_label_title">Hide \'Auto-dubbed\' label</string>
     <string name="morphe_hide_shorts_effect_button_title">Hide Effect button</string>
@@ -1573,14 +1574,10 @@ Automotive layout
     <string name="morphe_shorts_autoplay_flyout_toast_off">Autoplay Shorts turned off</string>
 
     <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-    <string name="morphe_shorts_clear_screen_button_title">Show clear screen button</string>
-    <string name="morphe_shorts_clear_screen_button_summary">Shows a button below the menu button of the Shorts player that hides everything over the Short, the same as Clear screen in the menu</string>
-    <string name="morphe_shorts_clear_screen_button_label">Clear</string>
-    <string name="morphe_shorts_hide_action_button_labels_title">Hide action button labels</string>
-    <string name="morphe_shorts_hide_action_button_labels_summary_on">Labels of the Shorts action buttons are hidden, like and comment counts are shown</string>
-    <string name="morphe_shorts_hide_action_button_labels_summary_off">Labels of the Shorts action buttons are shown</string>
-    <string name="morphe_shorts_download_action_button_title">Show download button</string>
-    <string name="morphe_shorts_download_action_button_summary">Shows a download button below the menu button of the Shorts player</string>
+    <string name="morphe_shorts_clear_screen_button_title">Show \'Clear Screen\' button</string>
+    <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+    <string name="morphe_shorts_clear_screen_button_label">Clear Screen</string>
+    <string name="morphe_shorts_download_action_button_title">Show Download button</string>
 
     <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
     <string name="morphe_playback_in_feeds_title">Playback in feeds</string>
