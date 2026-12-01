@@ -1383,6 +1383,13 @@ public class FeedCardLayoutPatch {
                     VideoThumbnail.Builder thumbnail = VideoThumbnail.newBuilder()
                             .setImage(thumbnailViewModel.getImage());
                     for (ThumbnailOverlay overlay : thumbnailViewModel.getOverlaysList()) {
+                        // The cards have the watched percentage, and the classic layout has the watched fraction.
+                        final float watchedPercentage = overlay.getThumbnailBottomOverlayViewModel().getProgressBar()
+                                .getThumbnailOverlayProgressBarViewModel().getProgress();
+                        if (watchedPercentage > 0) {
+                            thumbnail.setProgress(watchedPercentage / 100);
+                        }
+
                         List<ThumbnailBadge> badges = overlay.hasThumbnailOverlayBadgeViewModel()
                                 ? overlay.getThumbnailOverlayBadgeViewModel().getThumbnailBadgesList()
                                 : overlay.getThumbnailBottomOverlayViewModel().getBadgesList();

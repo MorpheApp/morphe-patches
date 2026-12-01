@@ -439,7 +439,8 @@ message ThumbnailOverlayProgressBar {
 }
 
 message ThumbnailOverlayProgressBarViewModel {
-    float progress = 1; // Watched fraction, from 0 to 1.
+    // Watched fraction, from 0 to 1, or watched percentage, from 0 to 100, in the thumbnail of a card.
+    float progress = 1;
     int32 style = 6; // 3: at the bottom edge of the thumbnail, without the space below.
 }
 
