@@ -10,6 +10,7 @@ package app.morphe.extension.reddit.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.CustomFeedsSidebarRowPatch;
 import app.morphe.extension.reddit.patches.HideSidebarComponentsPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.settings.Settings;
@@ -25,7 +26,8 @@ public class SidebarPreferenceCategory extends ConditionalPreferenceCategory {
     @Override
     public boolean getSettingsStatus() {
         return SettingsInSidebarPatch.isPatchIncluded() ||
-                HideSidebarComponentsPatch.isPatchIncluded();
+                HideSidebarComponentsPatch.isPatchIncluded() ||
+                CustomFeedsSidebarRowPatch.isPatchIncluded();
     }
 
     @Override
@@ -73,6 +75,13 @@ public class SidebarPreferenceCategory extends ConditionalPreferenceCategory {
             addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIDE_ABOUT_SHELF
+            ));
+        }
+
+        if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
+            addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.CUSTOM_FEEDS_SIDEBAR_ROW
             ));
         }
 

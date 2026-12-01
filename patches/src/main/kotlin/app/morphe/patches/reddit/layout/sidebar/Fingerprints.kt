@@ -24,7 +24,7 @@ internal const val HEADER_ITEM_CLASS = "Lcom/reddit/screens/drawer/community/Hea
 private const val COMMUNITY_DRAWER_SCREEN_CLASS =
     "Lcom/reddit/screens/drawer/community/CommunityDrawerScreen;"
 
-private const val BIND_LIST_ON_VIEW_CLASS =
+internal const val BIND_LIST_ON_VIEW_CLASS =
     $$"Lcom/reddit/screens/drawer/community/CommunityDrawerPresenter$bindListOnView$2;"
 
 private object CommunityDrawerBuilderParentFingerprint : Fingerprint(
@@ -158,5 +158,23 @@ internal object HeaderItemUiModelToStringFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     filters = listOf(
         string("HeaderItemUiModel(uniqueId=")
+    )
+)
+
+internal object CustomFeedsRowFieldFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = "Lcom/reddit/screens/drawer/community/GenericPredefinedUiModelType;",
+            name = "CUSTOM_FEEDS"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(20)
+        )
     )
 )
