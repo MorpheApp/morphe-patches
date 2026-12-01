@@ -156,7 +156,7 @@ public final class AskFlyoutMenuPatch {
     /**
      * The Elements template of the answers of the Ask chat. Only watch page responses attach it.
      */
-    private static final String CHAT_RESPONSE_TEMPLATE = "chat_response.eml";
+    private static final String CHAT_RESPONSE_TEMPLATE = "chat_response.e";
 
     /**
      * If this class gave the processor the Elements resources of a watch page with an Ask panel

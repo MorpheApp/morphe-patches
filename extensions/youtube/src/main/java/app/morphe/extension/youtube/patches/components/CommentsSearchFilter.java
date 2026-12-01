@@ -109,8 +109,7 @@ public final class CommentsSearchFilter extends Filter {
      */
     private static volatile String searchVideoId = "";
 
-    private static final String COMMENT_THREAD_PATH = "comment_thread.eml";
-    private static final String TEMPLATE_END = ".eml";
+    private static final String COMMENT_THREAD_PATH = "comment_thread.e";
 
     /**
      * Shortest text of a buffer that is taken as an id, such as the id of a comment
@@ -527,7 +526,7 @@ public final class CommentsSearchFilter extends Filter {
             // The identifier of the element is the first template in the element,
             // as other elements can have a comment thread inside them.
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
-            final int templateEnd = elementText.indexOf(TEMPLATE_END) + TEMPLATE_END.length();
+            final int templateEnd = FeedVideoCardsPatch.indexOfTemplateExtension(elementText, 0) + ".e".length();
             if (!elementText.startsWith(COMMENT_THREAD_PATH, templateEnd - COMMENT_THREAD_PATH.length())
                     || !isSearchForCurrentVideo()) {
                 return bytes;

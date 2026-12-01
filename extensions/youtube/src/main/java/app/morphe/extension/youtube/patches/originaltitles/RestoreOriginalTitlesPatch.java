@@ -116,27 +116,27 @@ public final class RestoreOriginalTitlesPatch {
      */
     static final boolean CLEAN_UP_TITLES = DeArrowPatch.cleansUpTitles();
 
-    private static final String DESCRIPTION_IDENTIFIER = "description_rich_text_list.eml";
+    private static final String DESCRIPTION_IDENTIFIER = "description_rich_text_list.e";
     /**
      * Description of the description panel of a Short, which is a single text with its runs.
      */
-    private static final String SHORTS_DESCRIPTION_IDENTIFIER = "cell_description_body.eml";
+    private static final String SHORTS_DESCRIPTION_IDENTIFIER = "cell_description_body.e";
 
     private static final String DESCRIPTION_REDIRECT_PATH = "/redirect";
 
     /**
      * Title of the player overlay, which does not include the video id.
      */
-    private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.eml";
+    private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.e";
 
     /**
      * Header of the channel page, with the first line of the channel description.
      */
-    private static final String CHANNEL_HEADER_IDENTIFIER = "page_header.eml";
+    private static final String CHANNEL_HEADER_IDENTIFIER = "page_header.e";
     /**
      * Panel opened from the channel header, with the entire channel description.
      */
-    private static final String CHANNEL_ABOUT_IDENTIFIER = "about_channel_view.eml";
+    private static final String CHANNEL_ABOUT_IDENTIFIER = "about_channel_view.e";
 
     /**
      * State of the description body, which is in the component of the title of the opened video
@@ -149,14 +149,14 @@ public final class RestoreOriginalTitlesPatch {
      * Top bar of the Shorts player. Its menu includes the item that opens the description panel,
      * which has the description state, but the top bar does not show the title.
      */
-    private static final String SHORTS_TOP_BAR_IDENTIFIER = "top_bar.eml";
+    private static final String SHORTS_TOP_BAR_IDENTIFIER = "top_bar.e";
 
     /**
      * Video of the card layout, such as the feed videos of a newer A/B test.
      * Its accessibility label is in the renderer context of the view model, two messages below the view model
      * that includes the title, and not a field of the view model as in the other video components.
      */
-    private static final String LOCKUP_IDENTIFIER = "lockup.eml";
+    private static final String LOCKUP_IDENTIFIER = "lockup.e";
 
     /**
      * Messages between the view model of {@link #LOCKUP_IDENTIFIER} and its accessibility label

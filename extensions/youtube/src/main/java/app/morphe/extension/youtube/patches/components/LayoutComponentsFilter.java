@@ -93,7 +93,7 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Template of the cards of a newer layout, which have no url of the mix.
      */
-    private static final String LOCKUP_TEMPLATE = "lockup.eml";
+    private static final String LOCKUP_TEMPLATE = "lockup.e";
     /**
      * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
      */

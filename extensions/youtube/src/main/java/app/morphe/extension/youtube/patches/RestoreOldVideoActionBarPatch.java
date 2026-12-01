@@ -112,17 +112,17 @@ public class RestoreOldVideoActionBarPatch {
     private static final boolean FIX_VIDEO_ACTION_BAR = LAYOUT == VideoActionBarLayout.CLASSIC
             || LAYOUT == VideoActionBarLayout.CLASSIC_TWO_ROWS;
 
-    private static final String VIDEO_ACTION_BAR_TEMPLATE = "compactify_video_action_bar.eml";
+    private static final String VIDEO_ACTION_BAR_TEMPLATE = "compactify_video_action_bar.e";
     /**
      * Template of the action bar of the large screens, such as tablets, whose layout is not changed.
      * The name is also part of the name of {@link #VIDEO_ACTION_BAR_TEMPLATE}.
      */
-    private static final String LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar.eml";
+    private static final String LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar.e";
 
     /**
      * Template of the title of the watch page, with the channel name, the views and the date below it.
      */
-    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.eml";
+    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
 
     /**
      * Field path of the channel name below the title of the watch page: element, element type,
@@ -144,7 +144,7 @@ public class RestoreOldVideoActionBarPatch {
      * Some app versions, such as 20.26, cache only the variant of the channel bar that the action bar uses.
      */
     private static final FeedCardLayoutPatch.VideoTemplate CHANNEL_BAR_TEMPLATE = new FeedCardLayoutPatch.VideoTemplate(
-            "compact_channel_bar.eml", "compact_channel_bar.eml-js", 391108665, 6, 5);
+            "compact_channel_bar.e", "compact_channel_bar.e-js", 391108665, 6, 5);
     private static final int CHANNEL_BAR_ENVIRONMENT_FIELD = 4;
     /**
      * Folder of the templates that the app ships in the APK. A file is named as the uri of

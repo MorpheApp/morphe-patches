@@ -74,7 +74,7 @@ public final class NativePlaylistQueuePatch {
     private static final int NAVIGATION_TIMEOUT_MILLISECONDS = 10_000;
 
     private static final ByteTrieSearch CARD_COMPONENTS = new ByteTrieSearch(
-            ByteTrieSearch.convertStringsToBytes("video_lockup_with_attachment.eml"));
+            ByteTrieSearch.convertStringsToBytes("video_lockup_with_attachment.e"));
     private static final Map<String, VideoMetadata> metadataCache =
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000));
 

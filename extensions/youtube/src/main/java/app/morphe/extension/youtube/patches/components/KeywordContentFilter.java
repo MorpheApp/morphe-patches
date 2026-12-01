@@ -156,7 +156,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
     private final StringFilterGroup commentsFilter = new StringFilterGroup(
             Settings.HIDE_KEYWORD_CONTENT_COMMENTS,
-            "comment_thread.eml"
+            "comment_thread.e"
     );
 
     /**

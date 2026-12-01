@@ -278,7 +278,7 @@ public final class OpenPostImagesFullscreenPatch {
              * Uri of the template, with the hash of the version the app has.
              */
             static final FeedCardLayoutPatch.VideoTemplate TEMPLATE = new FeedCardLayoutPatch.VideoTemplate(
-                    "post_image_lightbox.eml", null, ElementModel.LIGHTBOX_FIELD_NUMBER,
+                    "post_image_lightbox.e", null, ElementModel.LIGHTBOX_FIELD_NUMBER,
                     LightboxModel.CONTEXT_FIELD_NUMBER, CAPABILITIES_FIELD);
 
             private static final Command RESET_GESTURE_STATES = list(

@@ -218,28 +218,29 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * Template names, followed by "|hash" or by a suffix and "|hash" (newer app versions), such as "-fe|hash".
+     * Template names without the end of the extension, as YouTube sends the same templates with the extension ".eml",
+     * or ".e" in a newer A/B test, followed by "|hash" or by a suffix and "|hash", such as ".eml-fe|hash" or ".e-w|hash".
      */
-    private static final String CLASSIC_TEMPLATE = "video_lockup_with_attachment.eml";
-    private static final String CARD_TEMPLATE = "lockup.eml";
-    private static final String THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE = "thumbnail_bottom_overlay.eml";
-    private static final String SHELF_HEADER_TEMPLATE = "shelf_header.eml";
-    private static final String HORIZONTAL_SHELF_TEMPLATE = "horizontal_shelf.eml";
-    private static final String SHORTS_VIDEO_CELL_TEMPLATE = "shorts_video_cell.eml";
+    private static final String CLASSIC_TEMPLATE = "video_lockup_with_attachment.e";
+    private static final String CARD_TEMPLATE = "lockup.e";
+    private static final String THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE = "thumbnail_bottom_overlay.e";
+    private static final String SHELF_HEADER_TEMPLATE = "shelf_header.e";
+    private static final String HORIZONTAL_SHELF_TEMPLATE = "horizontal_shelf.e";
+    private static final String SHORTS_VIDEO_CELL_TEMPLATE = "shorts_video_cell.e";
     /** Template of the Shorts of the Shorts shelf of the channel home. */
-    private static final String SHORTS_PIVOT_ITEM_TEMPLATE = "shorts_pivot_item.eml";
-    private static final String SHORTS_SHELF_TEMPLATE = "shorts_shelf.eml";
-    private static final String GRID_VIDEO_TEMPLATE = "grid_video_wrapper.eml";
+    private static final String SHORTS_PIVOT_ITEM_TEMPLATE = "shorts_pivot_item.e";
+    private static final String SHORTS_SHELF_TEMPLATE = "shorts_shelf.e";
+    private static final String GRID_VIDEO_TEMPLATE = "grid_video_wrapper.e";
     /**
      * Template of the playlists and the podcasts of the vertical shelves, such as in the channel home,
      * with the same model as {@link #GRID_VIDEO_TEMPLATE}.
      */
-    private static final String GRID_COLLECTION_TEMPLATE = "grid_video.eml";
+    private static final String GRID_COLLECTION_TEMPLATE = "grid_video.e";
     /**
      * Template of the playlists and the podcasts in a row of a list, such as in the vertical shelves
      * of the channel home, below the playlists of {@link #GRID_COLLECTION_TEMPLATE}.
      */
-    private static final String COMPACT_PLAYLIST_TEMPLATE = "compact_playlist.eml";
+    private static final String COMPACT_PLAYLIST_TEMPLATE = "compact_playlist.e";
 
     private static final int LOCKUP_CONTENT_TYPE_VIDEO = 1;
     private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
@@ -271,9 +272,9 @@ public class FeedCardLayoutPatch {
     private static final VideoTemplate THUMBNAIL_BOTTOM_OVERLAY = new VideoTemplate(
             THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE, null, 413471385, 4, 6);
     /**
-     * Suffix of the template names of newer app versions, before "|hash", such as "-fe".
+     * Suffix of the template names, before "|hash", such as "-fe" or "-w".
      */
-    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("-\\w+");
+    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("(?:-\\w+)?");
 
     /**
      * Title text style of the cards (regular weight).
@@ -3326,11 +3327,16 @@ public class FeedCardLayoutPatch {
     }
 
     private static boolean isTemplate(String uri, String template) {
-        if (!uri.startsWith(template)) {
+        // The extension is ".eml" or ".e", and the name of a variant continues after it, such as ".e-js".
+        final int extensionEnd = template.lastIndexOf(".e") + 2;
+        if (!uri.startsWith(template.substring(0, extensionEnd))) {
             return false;
         }
-        final int hashStart = uri.indexOf('|', template.length());
-        return hashStart == template.length() || (hashStart > 0
-                && TEMPLATE_SUFFIX_PATTERN.matcher(uri.substring(template.length(), hashStart)).matches());
+        final int variantStart = uri.startsWith("ml", extensionEnd) ? extensionEnd + 2 : extensionEnd;
+        String variant = template.substring(extensionEnd);
+        final int suffixStart = variantStart + variant.length();
+        final int hashStart = uri.indexOf('|', variantStart);
+        return hashStart >= suffixStart && uri.startsWith(variant, variantStart)
+                && TEMPLATE_SUFFIX_PATTERN.matcher(uri.substring(suffixStart, hashStart)).matches();
     }
 }
