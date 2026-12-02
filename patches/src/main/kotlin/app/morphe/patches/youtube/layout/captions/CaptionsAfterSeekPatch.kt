@@ -15,7 +15,7 @@ import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionsAfterSeekPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionsAfterSeekPatch;"
 
 /**
  * Captions are timed cues that replace the caption on screen when they start.

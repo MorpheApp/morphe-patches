@@ -35,23 +35,23 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/StableCaptionBlocks;"
+    "Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks;"
 private const val EXTENSION_MENU_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionMenu;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionMenu;"
 private const val EXTENSION_OVERLAY_CLASS =
-    "Lapp/morphe/extension/youtube/patches/DualCaptionOverlay;"
+    "Lapp/morphe/extension/youtube/patches/captions/DualCaptionOverlay;"
 private const val EXTENSION_STATE_CLASS =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$State;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$State;"
 private const val EXTENSION_FRAME_CLASS =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Frame;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Frame;"
 private const val EXTENSION_CUE_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Cue;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Cue;"
 private const val EXTENSION_ROW_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Row;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Row;"
 private const val EXTENSION_WINDOW_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Window;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Window;"
 private const val EXTENSION_TIMELINE_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Timeline;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Timeline;"
 
 internal val stableCaptionBlocksPatch = patch(
     description = "Shows automatic captions in stable blocks with optional bilingual translation.",
@@ -76,7 +76,7 @@ internal val stableCaptionBlocksPatch = patch(
             SwitchPreference("morphe_stable_caption_blocks", summary = true),
             ListPreference(
                 "morphe_secondary_caption_language",
-                tag = "app.morphe.extension.youtube.settings.preference.CaptionLanguagePreference",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionLanguagePreference",
                 entriesKey = null,
                 entryValuesKey = null,
             ),

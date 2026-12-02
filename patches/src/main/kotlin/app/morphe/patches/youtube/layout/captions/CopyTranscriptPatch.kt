@@ -18,7 +18,7 @@ import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.setExtensionIsPatchIncluded
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CopyTranscriptPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CopyTranscriptPatch;"
 
 internal val copyTranscriptPatch = patch(
     description = "Adds a button to the transcript panel that copies the transcript.",

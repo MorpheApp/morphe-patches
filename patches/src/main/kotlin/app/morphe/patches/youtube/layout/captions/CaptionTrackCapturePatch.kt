@@ -24,13 +24,13 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionTracks;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionTracks;"
 
 private const val EXTENSION_HANDLER_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/CaptionTracks$CaptionTrackHandlerInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/CaptionTracks$CaptionTrackHandlerInterface;"
 
 private const val EXTENSION_UPLOADED_CALLBACK_CLASS =
-    $$"Lapp/morphe/extension/youtube/patches/CaptionTracks$UploadedCaptionCallback;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/CaptionTracks$UploadedCaptionCallback;"
 
 /**
  * Observes the selected caption track and its loaded results, including cached results.
