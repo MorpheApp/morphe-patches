@@ -205,7 +205,7 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ends are fully round</string>
     <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ends have rounded corners</string>
     <string name="morphe_glass_navigation_bar_search_button_title">Search button</string>
-    <string name="morphe_glass_navigation_bar_search_button_summary_on">Search is a round button next to the navigation bar on phones. To put it inside the bar, add Search in Edit navigation bar</string>
+    <string name="morphe_glass_navigation_bar_search_button_summary_on">Search is a round button next to the navigation bar, or under the side rail on tablets. To put it inside the bar, add Search in Edit navigation bar</string>
     <string name="morphe_glass_navigation_bar_search_button_summary_off">Search is at the top of Home</string>
     <string name="morphe_glass_navigation_bar_search_button_label">Search</string>
     <string name="morphe_glass_navigation_bar_show_labels_title">Show labels</string>
@@ -442,6 +442,13 @@ Second \"item\" text"</string>
     <string name="morphe_remove_mature_post_dialog_summary">Automatically accepts the mature content warning when opening an 18+ post. Requires mature content to be enabled in Reddit settings</string>
     <string name="morphe_remove_notification_dialog_title">Remove notification suggestion dialog</string>
     <string name="morphe_remove_notification_dialog_summary">Automatically dismisses the notification suggestion dialog when visiting a subreddit</string>
+    <string name="morphe_permanently_disable_nsfw_title">Permanently disable NSFW content</string>
+    <string name="morphe_permanently_disable_nsfw_summary">Disables NSFW content and NSFW search results for all accounts and anonymous browsing. This cannot be undone</string>
+    <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW content and NSFW search results will be disabled for all accounts and anonymous browsing.
+
+This cannot be turned off in the app. Only clearing the app data undoes it."</string>
+    <string name="morphe_nsfw_blocked_title">NSFW content is permanently disabled</string>
+    <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled.</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
     <string name="morphe_remove_nsfw_dialog_summary">Automatically accepts the NSFW content warning when visiting a subreddit</string>
 
@@ -464,6 +471,14 @@ Second \"item\" text"</string>
     <string name="morphe_theme_entry_material_you_primary">Material You (Primary)</string>
     <string name="morphe_theme_entry_material_you_secondary">Material You (Secondary)</string>
     <string name="morphe_theme_entry_material_you_tertiary">Material You (Tertiary)</string>
+    <string name="morphe_theme_wallpaper_title">Use wallpaper colors</string>
+    <string name="morphe_theme_wallpaper_summary_off">Set the backgrounds and accent color to colors from your wallpaper</string>
+    <string name="morphe_theme_wallpaper_summary_on">Theme colors follow your wallpaper</string>
+    <string name="morphe_theme_wallpaper_applied">Theme set to your wallpaper colors</string>
+    <string name="morphe_theme_material_you_strength_title">Material You color strength</string>
+    <string name="morphe_theme_material_you_strength_entry_light">Light</string>
+    <string name="morphe_theme_material_you_strength_entry_medium">Medium</string>
+    <string name="morphe_theme_material_you_strength_entry_vivid">Vivid</string>
     <string name="morphe_theme_entry_dark_catppuccin" translatable="false">Catppuccin (Mocha)</string>
     <string name="morphe_theme_entry_dark_pink">Dark pink</string>
     <string name="morphe_theme_entry_dark_blue">Dark blue</string>
@@ -479,18 +494,23 @@ Second \"item\" text"</string>
     <string name="morphe_theme_entry_light_orange">Light orange</string>
     <string name="morphe_theme_entry_light_red">Light red</string>
     <string name="morphe_theme_accent_title">Accent color</string>
+    <string name="morphe_theme_accent_summary">Links, highlights, upvotes and filled buttons</string>
     <string name="morphe_theme_accent_color_title">Custom accent color</string>
     <string name="morphe_theme_accent_color_summary">Color of links, highlights, the upvote orange and filled buttons</string>
-    <string name="morphe_theme_dark_title">Dark theme background</string>
+    <string name="morphe_theme_dark_title">Dark theme: main background</string>
+    <string name="morphe_theme_dark_summary">Behind feeds, posts and comments</string>
     <string name="morphe_theme_dark_color_title">Custom dark background</string>
     <string name="morphe_theme_dark_color_summary">Background color of the dark theme</string>
-    <string name="morphe_theme_dark_secondary_title">Dark theme secondary background</string>
+    <string name="morphe_theme_dark_secondary_title">Dark theme: boxes and buttons</string>
+    <string name="morphe_theme_dark_secondary_summary">Search field, buttons, cards and other raised boxes</string>
     <string name="morphe_theme_dark_secondary_color_title">Custom dark secondary background</string>
     <string name="morphe_theme_dark_secondary_color_summary">Search field, buttons and raised boxes of the dark theme</string>
-    <string name="morphe_theme_light_title">Light theme background</string>
+    <string name="morphe_theme_light_title">Light theme: main background</string>
+    <string name="morphe_theme_light_summary">Behind feeds, posts and comments</string>
     <string name="morphe_theme_light_color_title">Custom light background</string>
     <string name="morphe_theme_light_color_summary">Background color of the light theme</string>
-    <string name="morphe_theme_light_secondary_title">Light theme secondary background</string>
+    <string name="morphe_theme_light_secondary_title">Light theme: boxes and buttons</string>
+    <string name="morphe_theme_light_secondary_summary">Search field, buttons, cards and other raised boxes</string>
     <string name="morphe_theme_light_secondary_color_title">Custom light secondary background</string>
     <string name="morphe_theme_light_secondary_color_summary">Search field, buttons and raised boxes of the light theme</string>
     <string name="morphe_theme_logo_title">Color the Reddit logo</string>

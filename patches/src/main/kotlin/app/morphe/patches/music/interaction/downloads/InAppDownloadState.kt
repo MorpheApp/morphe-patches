@@ -16,9 +16,9 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
@@ -28,7 +28,6 @@ import app.morphe.patches.shared.TextComponentLookupFingerprint
 import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -141,13 +140,12 @@ internal fun hookInAppDownloadState() {
         )
 
         val toastIndex = it.instructionMatches.first().index
-        val freeRegister = it.method.getInstruction<OneRegisterInstruction>(toastIndex).registerA
         it.method.cloneParameters().addInstructionsAtControlFlowLabel(
             toastIndex + it.method.numberOfParameterRegistersLogical,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onAlreadySaved($ALREADY_SAVED_CALLBACK)Z
-                move-result v$freeRegister
-                if-eqz v$freeRegister, :show_toast
+                move-result t0
+                if-eqz t0, :show_toast
                 return-void
                 :show_toast
                 nop
@@ -219,19 +217,16 @@ private fun hookLithoDownloadIcon() {
         converter.method.cloneParameters().apply {
             // The converter reuses its original parameter registers before storing the image source.
             val insertIndex = sourceStore.index + numberOfParameterRegistersLogical + 1
-            val scratch = getFreeRegisterProvider(insertIndex, 2, source)
-            val conversionContext = scratch.getFreeRegister()
-            val resourceId = scratch.getFreeRegister()
             addInstructions(
                 insertIndex,
                 """
-                    move-object/from16 v$conversionContext, p1
-                    iget-object v$conversionContext, v$conversionContext, $androidContextField
-                    invoke-static { v$conversionContext, v$source }, $sourceResourceId
-                    move-result v$resourceId
-                    move-object/from16 v$conversionContext, p2
-                    invoke-static { v$conversionContext, v$source, v$resourceId }, $EXTENSION_CLASS->markLithoMenuIcon($OBJECT${OBJECT}I)V
-                """,
+                    move-object/from16 t0, p1
+                    iget-object t0, t0, $androidContextField
+                    invoke-static { t0, v$source }, $sourceResourceId
+                    move-result t1
+                    move-object/from16 t0, p2
+                    invoke-static { t0, v$source, t1 }, $EXTENSION_CLASS->markLithoMenuIcon($OBJECT${OBJECT}I)V
+                """
             )
         }
     }

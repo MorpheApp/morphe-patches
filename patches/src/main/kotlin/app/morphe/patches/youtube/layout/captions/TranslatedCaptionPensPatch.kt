@@ -16,7 +16,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS =
@@ -61,14 +60,12 @@ internal val translatedCaptionPensPatch = patch(
 
         RequestResponseParserFingerprint.let {
             val requestMatch = it.instructionMatches[2]
-            // Register is first written after the method start.
-            val register = requestMatch.getInstruction<TwoRegisterInstruction>().registerA
 
             it.method.addInstructions(
                 0,
                 """
-                    iget-object v$register, p0, ${requestMatch.instruction.getReference<FieldReference>()}
-                    invoke-static { v$register }, $EXTENSION_CLASS->setParsedRequest(Ljava/lang/Object;)V
+                    iget-object t0, p0, ${requestMatch.instruction.getReference<FieldReference>()}
+                    invoke-static { t0 }, $EXTENSION_CLASS->setParsedRequest(Ljava/lang/Object;)V
                 """
             )
         }

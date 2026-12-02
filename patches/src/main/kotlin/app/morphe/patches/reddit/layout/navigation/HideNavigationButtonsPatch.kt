@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
@@ -19,8 +18,6 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
@@ -348,24 +345,13 @@ val hideNavigationButtonsPatch = patch(
                     val buttonStartRegister = getInstruction<RegisterRangeInstruction>(buttonMatch.index).startRegister
                     val modifierRegister = buttonStartRegister + 1
                     val composerRegister = buttonStartRegister + 13
-                    val loggedOutRegister = getInstruction<OneRegisterInstruction>(loggedOutMatch.index + 1).registerA
-
-                    val registerProvider = getFreeRegisterProvider(
-                        insertIndex,
-                        2,
-                        modifierRegister,
-                        composerRegister,
-                        loggedOutRegister
-                    )
-                    val freeModifierRegister = registerProvider.getFreeRegister4Bit()
-                    val freeComposerRegister = registerProvider.getFreeRegister4Bit()
 
                     addInstructions(
                         insertIndex,
                         """
-                            move-object/from16 v$freeModifierRegister, v$modifierRegister
-                            move-object/from16 v$freeComposerRegister, v$composerRegister
-                            invoke-static { v$freeModifierRegister, v$freeComposerRegister }, $drawProfileButtonMethod
+                            move-object/from16 t0, v$modifierRegister
+                            move-object/from16 t1, v$composerRegister
+                            invoke-static { t0, t1 }, $drawProfileButtonMethod
                         """
                     )
                 }
@@ -406,7 +392,7 @@ val hideNavigationButtonsPatch = patch(
                 val tabModelField = it.instructionMatches.first().fieldReference
                 val unitField = it.instructionMatches.last().fieldReference
 
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     0,
                     """
                         move-object/from16 v0, p0
@@ -642,27 +628,14 @@ val hideNavigationButtonsPatch = patch(
                     val expandedRegister = iconButtonMatch.instruction.registersUsed[4]
                     val composerRegister = iconButtonMatch.instruction.registersUsed[8]
 
-                    val registerProvider = getFreeRegisterProvider(
-                        insertIndex,
-                        4,
-                        p0Register,
-                        modifierRegister,
-                        expandedRegister,
-                        composerRegister
-                    )
-                    val freeStateRegister = registerProvider.getFreeRegister4Bit()
-                    val freeModifierRegister = registerProvider.getFreeRegister4Bit()
-                    val freeComposerRegister = registerProvider.getFreeRegister4Bit()
-                    val freeExpandedRegister = registerProvider.getFreeRegister4Bit()
-
                     addInstructions(
                         insertIndex,
                         """
-                            move-object/from16 v$freeStateRegister, p0
-                            move-object/from16 v$freeModifierRegister, v$modifierRegister
-                            move-object/from16 v$freeComposerRegister, v$composerRegister
-                            move/from16 v$freeExpandedRegister, v$expandedRegister
-                            invoke-static { v$freeStateRegister, v$freeModifierRegister, v$freeComposerRegister, v$freeExpandedRegister }, $drawCreateButtonMethod
+                            move-object/from16 t0, p0
+                            move-object/from16 t1, v$modifierRegister
+                            move-object/from16 t2, v$composerRegister
+                            move/from16 t3, v$expandedRegister
+                            invoke-static { t0, t1, t2, t3 }, $drawCreateButtonMethod
                         """
                     )
                 }

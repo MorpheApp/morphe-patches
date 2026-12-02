@@ -10,7 +10,6 @@ package app.morphe.patches.reddit.layout.reply
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.flag.featureFlagHookPatch
@@ -66,19 +65,19 @@ private fun addQuoteButton() {
 
     // Icon, content description, modifier, tint, ?, composer, changed, defaults.
     // The modifier, tint and the flag use their defaults, so the icon has the content color of the button.
-    DrawQuoteIconFingerprint.method.addFreeRegisters(9).first.addInstructions(
+    DrawQuoteIconFingerprint.method.addInstructions(
         0,
         """
-            sget-object v0, $quoteIconField
-            const/4 v1, 0x0
-            const/4 v2, 0x0
-            const-wide/16 v3, 0x0
-            const/4 v5, 0x0
-            move-object v6, p0
-            check-cast v6, ${iconComposable.parameterTypes[5]}
-            const/4 v7, 0x0
-            const/16 v8, 0x1c
-            invoke-static/range { v0 .. v8 }, $iconComposable
+            sget-object t0, $quoteIconField
+            const/4 t1, 0x0
+            const/4 t2, 0x0
+            const-wide/16 t3, 0x0
+            const/4 t5, 0x0
+            move-object t6, p0
+            check-cast t6, ${iconComposable.parameterTypes[5]}
+            const/4 t7, 0x0
+            const/16 t8, 0x1c
+            invoke-static/range { t0 .. t8 }, $iconComposable
             return-void
         """
     )
@@ -86,32 +85,32 @@ private fun addQuoteButton() {
     // All parameters except the text and the composer use their defaults,
     // so the text has the style of the button.
     val textMethod = TextFingerprint.originalMethod
-    DrawTextFingerprint.method.addFreeRegisters(25).first.addInstructions(
+    DrawTextFingerprint.method.addInstructions(
         0,
         """
-            move-object/from16 v0, p0
-            const/4 v1, 0x0
-            const-wide/16 v2, 0x0
-            const-wide/16 v4, 0x0
-            const/4 v6, 0x0
-            const/4 v7, 0x0
-            const/4 v8, 0x0
-            const-wide/16 v9, 0x0
-            const/4 v11, 0x0
-            const/4 v12, 0x0
-            const-wide/16 v13, 0x0
-            const/4 v15, 0x0
-            const/16 v16, 0x0
-            const/16 v17, 0x0
-            const/16 v18, 0x0
-            const/16 v19, 0x0
-            const/16 v20, 0x0
-            move-object/from16 v21, p1
-            check-cast v21, ${textMethod.parameterTypes[17]}
-            const/16 v22, 0x0
-            const/16 v23, 0x0
-            const v24, 0x3fffe
-            invoke-static/range { v0 .. v24 }, $textMethod
+            move-object/from16 t0, p0
+            const/4 t1, 0x0
+            const-wide/16 t2, 0x0
+            const-wide/16 t4, 0x0
+            const/4 t6, 0x0
+            const/4 t7, 0x0
+            const/4 t8, 0x0
+            const-wide/16 t9, 0x0
+            const/4 t11, 0x0
+            const/4 t12, 0x0
+            const-wide/16 t13, 0x0
+            const/4 t15, 0x0
+            const/16 t16, 0x0
+            const/16 t17, 0x0
+            const/16 t18, 0x0
+            const/16 t19, 0x0
+            const/16 t20, 0x0
+            move-object/from16 t21, p1
+            check-cast t21, ${textMethod.parameterTypes[17]}
+            const/16 t22, 0x0
+            const/16 t23, 0x0
+            const t24, 0x3fffe
+            invoke-static/range { t0 .. t24 }, $textMethod
             return-void
         """
     )
@@ -121,32 +120,32 @@ private fun addQuoteButton() {
     val buttonMethod = ButtonFingerprint.originalMethod
     val buttonParameters = buttonMethod.parameterTypes
     val secondaryStyleField = ButtonStyleSecondaryFingerprint.instructionMatches[2].fieldReference
-    DrawButtonFingerprint.method.addFreeRegisters(17).first.addInstructions(
+    DrawButtonFingerprint.method.addInstructions(
         0,
         """
-            move-object/from16 v0, p0
-            check-cast v0, ${buttonParameters[0]}
-            move-object/from16 v1, p1
-            check-cast v1, ${buttonParameters[1]}
-            move-object/from16 v2, p2
-            check-cast v2, ${buttonParameters[2]}
-            move-object/from16 v3, p3
-            check-cast v3, ${buttonParameters[3]}
-            const/4 v4, 0x0
-            const/4 v5, 0x0
-            const/4 v6, 0x0
-            const/4 v7, 0x0
-            const/4 v8, 0x0
-            sget-object v9, $secondaryStyleField
-            sget-object v10, ${buttonParameters[10]}->Small:${buttonParameters[10]}
-            const/4 v11, 0x0
-            const/4 v12, 0x0
-            move-object/from16 v13, p4
-            check-cast v13, ${buttonParameters[13]}
-            const/4 v14, 0x0
-            const/4 v15, 0x0
-            const/16 v16, 0x19f0
-            invoke-static/range { v0 .. v16 }, $buttonMethod
+            move-object/from16 t0, p0
+            check-cast t0, ${buttonParameters[0]}
+            move-object/from16 t1, p1
+            check-cast t1, ${buttonParameters[1]}
+            move-object/from16 t2, p2
+            check-cast t2, ${buttonParameters[2]}
+            move-object/from16 t3, p3
+            check-cast t3, ${buttonParameters[3]}
+            const/4 t4, 0x0
+            const/4 t5, 0x0
+            const/4 t6, 0x0
+            const/4 t7, 0x0
+            const/4 t8, 0x0
+            sget-object t9, $secondaryStyleField
+            sget-object t10, ${buttonParameters[10]}->Small:${buttonParameters[10]}
+            const/4 t11, 0x0
+            const/4 t12, 0x0
+            move-object/from16 t13, p4
+            check-cast t13, ${buttonParameters[13]}
+            const/4 t14, 0x0
+            const/4 t15, 0x0
+            const/16 t16, 0x19f0
+            invoke-static/range { t0 .. t16 }, $buttonMethod
             return-void
         """
     )

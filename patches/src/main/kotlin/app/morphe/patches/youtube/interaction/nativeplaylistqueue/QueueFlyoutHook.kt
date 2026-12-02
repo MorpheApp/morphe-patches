@@ -8,17 +8,15 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.youtube.layout.flyout.FeedFlyoutButtonsInitializerFingerprint
 import app.morphe.patches.youtube.misc.commandrouter.AccountScopedCommandRouterExecuteCommandFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -60,25 +58,23 @@ internal fun installQueueFlyout() {
         val read = click.instructionMatches.first()
         val item = (read.instruction as OneRegisterInstruction).registerA
         val method = click.method
-        val free = method.findFreeRegister(read.index + 1, item)
-        check(free <= 15) { "Native queue click icon conversion requires a low register" }
         val dismissal = method.getInstruction(click.instructionMatches[1].index)
         method.addInstructionsAtControlFlowLabel(
             read.index + 1,
             """
                 if-eqz v$item, :native_queue_command
                 invoke-static/range {v$item .. v$item}, $ACTIONS->onPlaylistQueueItemClick($MESSAGE)Z
-                move-result v$free
-                if-nez v$free, :native_queue_dismiss
+                move-result t0
+                if-nez t0, :native_queue_dismiss
                 invoke-static/range {v$item .. v$item}, $iconGetter
-                move-result-object v$free
-                if-eqz v$free, :native_queue_command
-                iget v$free, v$free, $iconField
-                invoke-static/range {v$free .. v$free}, $iconEnum
-                move-result-object v$free
-                invoke-static/range {v$free .. v$free}, $ACTIONS->onStockQueueItemClick(Ljava/lang/Enum;)Z
-                move-result v$free
-                if-nez v$free, :native_queue_dismiss
+                move-result-object t0
+                if-eqz t0, :native_queue_command
+                iget t0, t0, $iconField
+                invoke-static/range {t0 .. t0}, $iconEnum
+                move-result-object t0
+                invoke-static/range {t0 .. t0}, $ACTIONS->onStockQueueItemClick(Ljava/lang/Enum;)Z
+                move-result t0
+                if-nez t0, :native_queue_dismiss
                 :native_queue_command
                 nop
             """,
@@ -147,7 +143,7 @@ private fun installPlaylistPageToolbar(menuType: String, items: FieldReference) 
     }
 
     // The toolbar rows run their commands with the account scoped command router.
-    AccountScopedCommandRouterExecuteCommandFingerprint.method.addInstructionsWithLabels(
+    AccountScopedCommandRouterExecuteCommandFingerprint.method.addInstructions(
         0,
         """
             invoke-static/range { p1 .. p1 }, $ACTIONS->onPlaylistPageCommand($MESSAGE)Z

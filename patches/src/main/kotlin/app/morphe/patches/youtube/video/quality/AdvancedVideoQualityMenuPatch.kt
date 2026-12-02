@@ -12,15 +12,16 @@ package app.morphe.patches.youtube.video.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -64,7 +65,7 @@ internal val advancedVideoQualityMenuPatch = patch {
                 )
             }
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_CLASS->openAvailableQualityMenu($EXTENSION_QUALITY_MENU_INTERFACE)Z
@@ -112,6 +113,30 @@ internal val advancedVideoQualityMenuPatch = patch {
             it.method.addInstruction(
                 viewIndex + 1,
                 "invoke-static { v$viewRegister }, $EXTENSION_CLASS->addDragHandle(Landroid/view/View;)V"
+            )
+        }
+
+        // On wide screens, such as a phone in landscape, the list of the qualities is as wide as the other sheets
+        // of the player. The window is laid out by a superclass of the sheets, so only the list is changed.
+        SheetWindowLayoutFingerprint.let {
+            val layoutIndex = it.instructionMatches[2].index
+            val layoutInstruction = it.method.getInstruction<FiveRegisterInstruction>(layoutIndex)
+            val windowRegister = layoutInstruction.registerC
+            val widthRegister = layoutInstruction.registerD
+            val freeRegister = it.method.findFreeRegister(
+                layoutIndex, windowRegister, widthRegister, layoutInstruction.registerE
+            )
+
+            it.method.addInstructions(
+                layoutIndex,
+                """
+                    instance-of v$freeRegister, p0, ${QualityListMenuFingerprint.originalClassDef.type}
+                    if-eqz v$freeRegister, :layout
+                    invoke-static { v$windowRegister, v$widthRegister }, $EXTENSION_CLASS->getQualityListMenuWidth(Landroid/view/Window;I)I
+                    move-result v$widthRegister
+                    :layout
+                    nop
+                """
             )
         }
     }

@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.relatedposts
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -26,7 +26,7 @@ val hideRelatedPostsSectionPatch = patch(
     dependsOn(settingsPatch)
 
     execute {
-        RelatedPostSectionContentFingerprint.method.addInstructionsWithLabels(
+        RelatedPostSectionContentFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->hideRelatedPostsSection()Z

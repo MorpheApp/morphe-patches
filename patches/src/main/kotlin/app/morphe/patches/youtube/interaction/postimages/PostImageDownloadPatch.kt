@@ -7,7 +7,7 @@
 
 package app.morphe.patches.youtube.interaction.postimages
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.proto.hookElement
@@ -52,7 +52,7 @@ val postImageDownloadPatch = patch(
 
         // The download button is drawn on the overlay of the root host of the post,
         // so the touches of the root host decide if it was tapped.
-        FeedComponentHostTouchFingerprint.method.addInstructionsWithLabels(
+        FeedComponentHostTouchFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z

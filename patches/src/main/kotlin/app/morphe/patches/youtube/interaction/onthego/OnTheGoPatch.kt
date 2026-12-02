@@ -9,7 +9,7 @@
 package app.morphe.patches.youtube.interaction.onthego
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
@@ -117,7 +117,7 @@ val onTheGoPatch = patch(
         addLithoFilter(EXTENSION_FILTER)
 
         // Commands of Elements components, such as of the menu item, are run by the command router.
-        CommandRouterExecuteCommandFingerprint.method.addInstructionsWithLabels(
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onCommand(Lcom/google/protobuf/MessageLite;)Z

@@ -10,7 +10,7 @@
 
 package app.morphe.patches.youtube.video.codecs
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -50,7 +50,7 @@ val disableVideoCodecsPatch = patch(
             )
         )
 
-        Vp9CapabilityFingerprint.method.addInstructionsWithLabels(
+        Vp9CapabilityFingerprint.method.addInstructions(
             0,
             """
                 invoke-static {}, $EXTENSION_CLASS->allowVP9()Z
@@ -62,7 +62,7 @@ val disableVideoCodecsPatch = patch(
             """
         )
 
-        CodecSupportCheckFingerprint.method.addInstructionsWithLabels(
+        CodecSupportCheckFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p2 }, $EXTENSION_CLASS->allowCodec(Ljava/lang/String;)Z

@@ -8,21 +8,19 @@
 package app.morphe.patches.music.misc.audiovideoswitch
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.fieldAccess
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import app.morphe.patcher.patch.classDefByOrNull
-import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patches.music.misc.mediasession.addSetMetadataWithSessionHook
-import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.mediasession.addSetMetadataWithSessionHook
+import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -37,6 +35,8 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch;"
@@ -79,7 +79,7 @@ val enableAudioVideoSwitchPatch = patch(
                 it.instructionMatches.first().getMethodCalled()
             )
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_CLASS->onSwitchClicked(Ljava/lang/Object;)Z
@@ -93,7 +93,7 @@ val enableAudioVideoSwitchPatch = patch(
         }
 
         // Tracks the app has no other version for.
-        AudioVideoUnavailableFingerprint.method.addInstructionsWithLabels(
+        AudioVideoUnavailableFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p0 }, $EXTENSION_CLASS->onSwitchUnavailable(Ljava/lang/Object;)Z
@@ -135,7 +135,7 @@ val enableAudioVideoSwitchPatch = patch(
                 if (code.instructions.count { it.opcode == Opcode.IGET_BOOLEAN } != 1) return@apply
                 val field = getInstruction<TwoRegisterInstruction>(index)
                 if (field.registerB != code.registerCount - 2 || field.registerA == field.registerB) return@apply
-                addInstructionsWithLabels(index + 1, """
+                addInstructions(index + 1, """
                     invoke-static {v${field.registerA}}, $EXTENSION_CLASS->availableAppearance(Z)Z
                     move-result v${field.registerA}
                 """)

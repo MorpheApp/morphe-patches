@@ -20,7 +20,6 @@ import java.util.Locale;
 
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.settings.preference.IconListPreference;
 import app.morphe.extension.shared.ui.ColorDot;
 
 /**
@@ -28,13 +27,11 @@ import app.morphe.extension.shared.ui.ColorDot;
  * Only lists the presets the Android version supports.
  */
 @SuppressWarnings("deprecation")
-public final class ThemeAccentPreference extends IconListPreference {
+public final class ThemeAccentPreference extends ThemeIconListPreference {
     private final List<ThemeAccent> accents = new ArrayList<>();
 
     public ThemeAccentPreference(Context context) {
-        super(context);
-        setKey(Settings.THEME_ACCENT.key);
-        setTitle(str(getKey() + "_title"));
+        super(context, Settings.THEME_ACCENT.key);
 
         List<CharSequence> entries = new ArrayList<>();
         List<CharSequence> values = new ArrayList<>();

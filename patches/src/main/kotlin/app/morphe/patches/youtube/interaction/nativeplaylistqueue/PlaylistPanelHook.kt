@@ -9,12 +9,11 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.p0Register
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -249,10 +248,6 @@ internal fun installPlaylistPanel() {
     accept.method.cloneParameters().apply {
         // Cloning adjusts match indexes.
         val storeIndex = accept.instructionMatches.last().index + numberOfParameterRegistersLogical
-        val p0Register = p0Register
-        val guardRegister = findFreeRegister(
-            storeIndex, p0Register, p0Register + 1
-        )
         addInstruction(
             storeIndex + 1,
             "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onControllerUpdated($CONTROLLER_INTERFACE)V"
@@ -262,8 +257,8 @@ internal fun installPlaylistPanel() {
             storeIndex,
             """
                 invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->shouldIgnorePlaylistModel($CONTROLLER_INTERFACE$PLAYLIST_MODEL_INTERFACE)Z
-                move-result v$guardRegister
-                if-eqz v$guardRegister, :accept_model
+                move-result t0
+                if-eqz t0, :accept_model
                 return-void
        
                 :accept_model

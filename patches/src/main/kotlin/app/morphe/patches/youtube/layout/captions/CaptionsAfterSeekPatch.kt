@@ -8,11 +8,8 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -43,16 +40,13 @@ internal val captionsAfterSeekPatch = patch(
             val loadChunkMethod = it.method.cloneMutable(name = "patch_loadCaptionChunk")
             it.classDef.methods.add(loadChunkMethod)
 
-            // Index 0: no local register is written yet, so v0 is free if the method has local registers.
-            var method = it.method
-            if (method.p0Register == 0) method = method.cloneParameters()
-            method.addInstructions(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-virtual { p0, p1, p2 }, $loadChunkMethod
-                    iget-object v0, p0, $captionWindowsField
-                    iget-object v0, v0, $captionTimesField
-                    invoke-static { v0, p1, p2 }, $EXTENSION_CLASS->getCaptionStartTime(Ljava/util/List;J)J
+                    iget-object t0, p0, $captionWindowsField
+                    iget-object t0, t0, $captionTimesField
+                    invoke-static { t0, p1, p2 }, $EXTENSION_CLASS->getCaptionStartTime(Ljava/util/List;J)J
                     move-result-wide p1
                     invoke-virtual { p0, p1, p2 }, $loadChunkMethod
                     return-void
@@ -68,7 +62,7 @@ internal val captionsAfterSeekPatch = patch(
                 val flagResultIndex = it.instructionMatches.last().index
                 val flagRegister = getInstruction<OneRegisterInstruction>(flagResultIndex).registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     flagResultIndex + 1,
                     """
                         if-nez v$flagRegister, :enabled
