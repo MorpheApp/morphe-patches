@@ -21,6 +21,7 @@ jobs:
           ref: dev
           fetch-depth: 0
           clean: true
+          persist-credentials: false
 
       - name: Push strings
         uses: crowdin/github-action@v3
