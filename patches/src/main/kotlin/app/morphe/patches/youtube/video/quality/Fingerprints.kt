@@ -787,3 +787,62 @@ internal object QualityListStyleFingerprint : Fingerprint(
         opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(4))
     )
 )
+
+/**
+ * Method of the player response loader that adds the offline copy of a video to the player response
+ * of the video loaded online. It creates the uri of an offline stream, which expires 5 hours later.
+ */
+internal object OfflineVideoStreamUriFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45368475),
+        literal(18000000) // 5 hours.
+    )
+)
+
+/**
+ * Loads the offline copy of a video, if there is one, for the player response of the video loaded online.
+ */
+internal object OfflineVideoLookupFingerprint : Fingerprint(
+    classFingerprint = OfflineVideoStreamUriFingerprint,
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        methodCall(
+            smali = "Lcom/google/common/util/concurrent/ListenableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;"
+        )
+    )
+)
+
+/**
+ * Replaces the formats of the player response of the video loaded online with the streams
+ * of its offline copy ([OfflineVideoLookupFingerprint]).
+ */
+internal fun offlineVideoPlayerResponseFingerprint(lookupMethod: MethodReference) = Fingerprint(
+    classFingerprint = OfflineVideoStreamUriFingerprint,
+    filters = listOf(
+        methodCall(reference = lookupMethod),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Enum of how an offline copy of a video was saved, by the user or by YouTube itself.
+ */
+internal object OfflineVideoOriginFingerprint : Fingerprint(
+    name = "<clinit>",
+    strings = listOf("AUTO_OFFLINE", "EMERGENCY_BUFFER")
+)
+
+/**
+ * Constructor of the offline copy of a video, which saves how it was saved ([OfflineVideoOriginFingerprint]).
+ */
+internal fun offlineVideoConstructorFingerprint(offlineVideoClass: String) = Fingerprint(
+    definingClass = offlineVideoClass,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { OfflineVideoOriginFingerprint.originalClassDef.type }
+        )
+    )
+)

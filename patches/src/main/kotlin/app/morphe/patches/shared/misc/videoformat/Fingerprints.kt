@@ -19,6 +19,11 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
+internal object DbgPlayerErrorFingerprint : Fingerprint( // DBG
+    returnType = "V", // DBG
+    filters = listOf(app.morphe.patcher.string("queuedVideoError."), app.morphe.patcher.string("previousVideoError.")) // DBG
+) // DBG
+
 internal object HookAdaptiveFormatsFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
