@@ -21,7 +21,6 @@ import java.util.Locale;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
-import app.morphe.extension.shared.settings.preference.IconListPreference;
 import app.morphe.extension.shared.ui.ColorDot;
 
 /**
@@ -29,7 +28,7 @@ import app.morphe.extension.shared.ui.ColorDot;
  * Only lists the presets the theme and the Android version support.
  */
 @SuppressWarnings("deprecation")
-public final class ThemePresetPreference extends IconListPreference {
+public final class ThemePresetPreference extends ThemeIconListPreference {
     private final boolean dark;
     private final StringSetting customColorSetting;
     private final List<ThemeBackground> backgrounds = new ArrayList<>();
@@ -38,11 +37,9 @@ public final class ThemePresetPreference extends IconListPreference {
                                  EnumSetting<ThemeBackground> setting,
                                  StringSetting customColorSetting,
                                  boolean dark) {
-        super(context);
+        super(context, setting.key);
         this.dark = dark;
         this.customColorSetting = customColorSetting;
-        setKey(setting.key);
-        setTitle(str(getKey() + "_title"));
 
         List<CharSequence> entries = new ArrayList<>();
         List<CharSequence> values = new ArrayList<>();
