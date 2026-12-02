@@ -11,8 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,12 +31,16 @@ import app.morphe.extension.shared.ui.ColorDot;
  */
 @SuppressWarnings("deprecation")
 public final class ThemeAccentPreference extends IconListPreference {
+    private final String description;
     private final List<ThemeAccent> accents = new ArrayList<>();
+    @Nullable
+    private ThemeCustomColorRow customColorRow;
 
     public ThemeAccentPreference(Context context) {
         super(context);
         setKey(Settings.THEME_ACCENT.key);
         setTitle(str(getKey() + "_title"));
+        this.description = str(getKey() + "_summary");
 
         List<CharSequence> entries = new ArrayList<>();
         List<CharSequence> values = new ArrayList<>();
@@ -66,5 +72,27 @@ public final class ThemeAccentPreference extends IconListPreference {
             swatches[i] = ColorDot.createColorDotDrawable(accents.get(i).getColor(context));
         }
         return swatches;
+    }
+
+    public void setCustomColorRow(ThemeCustomColorRow row) {
+        customColorRow = row;
+        row.start();
+    }
+
+    @Override
+    public CharSequence getSummary() {
+        CharSequence value = super.getSummary();
+        if (TextUtils.isEmpty(value)) {
+            return description;
+        }
+        return TextUtils.concat(value, "\n", description);
+    }
+
+    @Override
+    protected void onPrepareForRemoval() {
+        super.onPrepareForRemoval();
+        if (customColorRow != null) {
+            customColorRow.stop();
+        }
     }
 }

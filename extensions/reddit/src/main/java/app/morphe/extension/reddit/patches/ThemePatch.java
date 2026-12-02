@@ -48,6 +48,7 @@ public final class ThemePatch {
     private static final long LIGHT_WEAK_BACKGROUND = toComposeColor(0xFFF6F8F9);
     private static final long DARK_WEAK_BACKGROUND = toComposeColor(0xFF000000);
     private static final long BLACK = toComposeColor(Color.BLACK);
+    private static final long WHITE = toComposeColor(Color.WHITE);
     private static final long TRANSPARENT = toComposeColor(Color.TRANSPARENT);
 
     // Stock fills of the secondary palette.
@@ -134,6 +135,9 @@ public final class ThemePatch {
     private static final double PRIMARY_DARK_TARGET_L = 40.0;
     private static final double PRIMARY_LIGHT_TARGET_L = 80.0;
 
+    private static final int PILL_ALPHA_LIGHT = 0x33;
+    private static final int PILL_ALPHA_DARK = 0x47;
+
     public enum ThemeBackground {
         APP_DEFAULT(0xFFFFFFFF, 0xFF0E1113),
         PURE_BLACK(Color.WHITE, Color.BLACK),
@@ -197,21 +201,65 @@ public final class ThemePatch {
         @RequiresApi(Build.VERSION_CODES.S)
         @ColorInt
         private int getMaterialYouColor(Context context, boolean darkTheme) {
-            return context.getColor(switch (this) {
-                case MATERIAL_YOU_NEUTRAL -> darkTheme
-                        ? android.R.color.system_neutral1_900
-                        : android.R.color.system_neutral1_100;
-                case MATERIAL_YOU_PRIMARY -> darkTheme
-                        ? android.R.color.system_accent1_800
-                        : android.R.color.system_accent1_200;
-                case MATERIAL_YOU_SECONDARY -> darkTheme
-                        ? android.R.color.system_accent2_800
-                        : android.R.color.system_accent2_200;
-                case MATERIAL_YOU_TERTIARY -> darkTheme
-                        ? android.R.color.system_accent3_800
-                        : android.R.color.system_accent3_200;
+            final int shade = getMaterialYouShade(darkTheme, Settings.THEME_MATERIAL_YOU_STRENGTH.get());
+            return context.getColor(getSystemColorId(shade));
+        }
+
+        private int getMaterialYouShade(boolean darkTheme, ThemeStrength strength) {
+            if (this == MATERIAL_YOU_NEUTRAL) {
+                return switch (strength) {
+                    case LIGHT -> darkTheme ? 900 : 10;
+                    case MEDIUM -> darkTheme ? 900 : 50;
+                    case VIVID -> darkTheme ? 800 : 100;
+                };
+            }
+            return switch (strength) {
+                case LIGHT -> darkTheme ? 900 : 50;
+                case MEDIUM -> darkTheme ? 800 : 100;
+                case VIVID -> darkTheme ? 700 : 200;
+            };
+        }
+
+        @RequiresApi(Build.VERSION_CODES.S)
+        private int getSystemColorId(int shade) {
+            return switch (this) {
+                case MATERIAL_YOU_NEUTRAL -> switch (shade) {
+                    case 10 -> android.R.color.system_neutral1_10;
+                    case 50 -> android.R.color.system_neutral1_50;
+                    case 100 -> android.R.color.system_neutral1_100;
+                    case 800 -> android.R.color.system_neutral1_800;
+                    case 900 -> android.R.color.system_neutral1_900;
+                    default -> throw new IllegalStateException("Unsupported neutral shade: " + shade);
+                };
+                case MATERIAL_YOU_PRIMARY -> switch (shade) {
+                    case 50 -> android.R.color.system_accent1_50;
+                    case 100 -> android.R.color.system_accent1_100;
+                    case 200 -> android.R.color.system_accent1_200;
+                    case 700 -> android.R.color.system_accent1_700;
+                    case 800 -> android.R.color.system_accent1_800;
+                    case 900 -> android.R.color.system_accent1_900;
+                    default -> throw new IllegalStateException("Unsupported primary shade: " + shade);
+                };
+                case MATERIAL_YOU_SECONDARY -> switch (shade) {
+                    case 50 -> android.R.color.system_accent2_50;
+                    case 100 -> android.R.color.system_accent2_100;
+                    case 200 -> android.R.color.system_accent2_200;
+                    case 700 -> android.R.color.system_accent2_700;
+                    case 800 -> android.R.color.system_accent2_800;
+                    case 900 -> android.R.color.system_accent2_900;
+                    default -> throw new IllegalStateException("Unsupported secondary shade: " + shade);
+                };
+                case MATERIAL_YOU_TERTIARY -> switch (shade) {
+                    case 50 -> android.R.color.system_accent3_50;
+                    case 100 -> android.R.color.system_accent3_100;
+                    case 200 -> android.R.color.system_accent3_200;
+                    case 700 -> android.R.color.system_accent3_700;
+                    case 800 -> android.R.color.system_accent3_800;
+                    case 900 -> android.R.color.system_accent3_900;
+                    default -> throw new IllegalStateException("Unsupported tertiary shade: " + shade);
+                };
                 default -> throw new IllegalStateException("Not a Material You preset: " + this);
-            });
+            };
         }
 
         /**
@@ -226,6 +274,18 @@ public final class ThemePatch {
                 case MATERIAL_YOU_TERTIARY -> "Tertiary";
                 default -> null;
             };
+        }
+    }
+
+    public enum ThemeStrength {
+        LIGHT("Light"),
+        MEDIUM("Medium"),
+        VIVID("Vivid");
+
+        private final String legacyStyleName;
+
+        ThemeStrength(String legacyStyleName) {
+            this.legacyStyleName = legacyStyleName;
         }
     }
 
@@ -807,6 +867,55 @@ public final class ThemePatch {
     }
 
     /**
+     * Injection point.
+     */
+    public static long getMenuIconTint(long original) {
+        try {
+            if (accentLab != null) {
+                return primaryColor(isDarkTheme ? WHITE : BLACK);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getMenuIconTint failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getMenuIconDefaults(int mask) {
+        try {
+            if (accentLab != null) {
+                // Bit 8 marks the tint parameter as defaulted so LocalContentColor is used instead.
+                return mask & ~8;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getMenuIconDefaults failure", ex);
+        }
+
+        return mask;
+    }
+
+    /**
+     * @return The pill color behind the selected bottom navigation button, using the theme accent if set.
+     */
+    static long getPillColor(long original) {
+        try {
+            if (accentLab != null) {
+                final boolean dark = isDarkTheme;
+                final int accent = toColor(primaryColor(dark ? WHITE : BLACK));
+                return toComposeColor(ColorUtils.setAlphaComponent(accent,
+                        dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getPillColor failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
      * Injection point. Called after an activity sets its XML theme, which older screens use.
      * The 'Material You' presets apply their colors on top of it, and the accent colors use the dark state.
      */
@@ -838,8 +947,9 @@ public final class ThemePatch {
             isDarkTheme = dark;
             String style = dark ? darkStyle : lightStyle;
             if (style != null) {
+                String strengthName = Settings.THEME_MATERIAL_YOU_STRENGTH.get().legacyStyleName;
                 theme.applyStyle(ResourceUtils.getIdentifier(ResourceType.STYLE,
-                        LEGACY_STYLE_PREFIX + (dark ? "Dark" : "Light") + style), true);
+                        LEGACY_STYLE_PREFIX + (dark ? "Dark" : "Light") + strengthName + style), true);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setLegacyThemeColors failure", ex);

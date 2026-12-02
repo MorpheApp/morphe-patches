@@ -11,8 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +34,10 @@ import app.morphe.extension.shared.ui.ColorDot;
 public final class ThemePresetPreference extends IconListPreference {
     private final boolean dark;
     private final StringSetting customColorSetting;
+    private final String description;
     private final List<ThemeBackground> backgrounds = new ArrayList<>();
+    @Nullable
+    private ThemeCustomColorRow customColorRow;
 
     public ThemePresetPreference(Context context,
                                  EnumSetting<ThemeBackground> setting,
@@ -43,6 +48,7 @@ public final class ThemePresetPreference extends IconListPreference {
         this.customColorSetting = customColorSetting;
         setKey(setting.key);
         setTitle(str(getKey() + "_title"));
+        this.description = str(getKey() + "_summary");
 
         List<CharSequence> entries = new ArrayList<>();
         List<CharSequence> values = new ArrayList<>();
@@ -79,5 +85,27 @@ public final class ThemePresetPreference extends IconListPreference {
                     backgrounds.get(i).getColor(context, dark, customColorSetting));
         }
         return swatches;
+    }
+
+    public void setCustomColorRow(ThemeCustomColorRow row) {
+        customColorRow = row;
+        row.start();
+    }
+
+    @Override
+    public CharSequence getSummary() {
+        CharSequence value = super.getSummary();
+        if (TextUtils.isEmpty(value)) {
+            return description;
+        }
+        return TextUtils.concat(value, "\n", description);
+    }
+
+    @Override
+    protected void onPrepareForRemoval() {
+        super.onPrepareForRemoval();
+        if (customColorRow != null) {
+            customColorRow.stop();
+        }
     }
 }
