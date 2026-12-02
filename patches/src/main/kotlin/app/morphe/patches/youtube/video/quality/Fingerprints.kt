@@ -747,6 +747,21 @@ internal object QualityListMenuViewFingerprint : Fingerprint(
 )
 
 /**
+ * Sets the size of the window of a sheet, such as the list of the qualities ([QualityListMenuFingerprint]),
+ * when the sheet is shown. The class is a superclass of the sheets.
+ */
+internal object SheetWindowLayoutFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/app/Dialog;->getWindow()Landroid/view/Window;"),
+        methodCall(smali = "Landroid/content/res/TypedArray;->getDimension(IF)F"),
+        methodCall(smali = "Landroid/view/Window;->setLayout(II)V"),
+        methodCall(smali = "Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V")
+    )
+)
+
+/**
  * Sets the style of the list of the qualities ([QualityListMenuFingerprint]), which comes from the server,
  * and creates the view of that style: with the current quality above the qualities, or without it.
  */
