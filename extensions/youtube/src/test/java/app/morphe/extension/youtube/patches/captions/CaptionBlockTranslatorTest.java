@@ -73,6 +73,14 @@ public class CaptionBlockTranslatorTest {
         assertEquals(1, f.urls.size());
         assertTrue(f.urls.get(0).startsWith("https://translate-pa.googleapis.com/"));
     }
+    @Test public void coldBatchReusesIdenticalTextWithoutLosingOutputPositions() throws Exception {
+        Fixture f = new Fixture();
+        f.add(200, google("eins"));
+        f.add(200, google("zwei"));
+        assertEquals(List.of("eins", "zwei", "eins"), f.translate("one", "two", "one"));
+        assertEquals(2, f.urls.size());
+    }
+
     @Test public void googleSendsEscapedTextWithExplicitSourceAndTarget() throws Exception {
         Fixture f = new Fixture(); Reply reply = f.add(200, google("eins"));
         assertEquals(List.of("eins"), f.translate("<one>&"));
@@ -339,6 +347,28 @@ public class CaptionBlockTranslatorTest {
         assertEquals(120000, longer.retryAfterMs);
     }
 
+    @Test public void aSuccessfulSiblingDoesNotDiscardThePendingCuesRetryDelay() throws Exception {
+        Fixture f = new Fixture();
+        f.add(200, google("eins"));
+        f.add(429, "limited").retry = "60";
+        f.add(503, "unavailable");
+        var source = List.of(new StableCaptionBlockPolicy.Block(0, 3000, "one", true),
+                new StableCaptionBlockPolicy.Block(3000, 6000, "two", true));
+        var session = new CaptionSession(source, "en", "de", null, f.translator,
+                Runnable::run, () -> {}, () -> {}, () -> f.now);
+
+        session.demand(0);
+        assertEquals("eins", session.snapshot(0).primary);
+        f.now = 1000;
+        session.demand(100);
+        assertEquals(3, f.urls.size());
+        f.add(200, google("zwei"));
+        f.now = 60_000;
+        session.demand(3100);
+        assertEquals("zwei", session.snapshot(3100).primary);
+        assertEquals(4, f.urls.size());
+    }
+
     private static class WaitingReply extends Reply {
         final CountDownLatch entered = new CountDownLatch(1), release = new CountDownLatch(1);
         final boolean body;
@@ -464,6 +494,39 @@ public class CaptionBlockTranslatorTest {
         assertThrows(CancellationException.class, () -> f.translator.translate("en", "de", List.of("one"), active::get));
         assertTrue(reply.disconnected); assertEquals(1, f.urls.size());
     }
+    @Test public void cancellationAtEndOfBodySkipsResponseFinalization() throws Exception {
+        Fixture f = new Fixture();
+        AtomicBoolean active = new AtomicBoolean(true);
+        Reply reply = new Reply(200, google("eins")) {
+            @Override public InputStream getInputStream() {
+                return new FilterInputStream(super.getInputStream()) {
+                    @Override public int read(byte[] buffer, int offset, int length) throws IOException {
+                        int count = super.read(buffer, offset, length);
+                        if (count == -1) {
+                            active.set(false);
+                            // A blocking read can also exhaust the budget. Cancellation takes precedence
+                            // over the post-read deadline check and provider fallback.
+                            f.now += 60_000;
+                        }
+                        return count;
+                    }
+                };
+            }
+            @Override public InputStream getErrorStream() { return null; }
+        };
+        f.replies.add(reply);
+        assertThrows(CancellationException.class, () -> f.translator.translate(
+                "en", "de", List.of("one"), () -> {
+                    assertFalse("Cancellation must be observed before closing the response body",
+                            !active.get() && reply.closed);
+                    return active.get();
+                }));
+        assertTrue(reply.closed);
+        assertTrue(reply.disconnected);
+        assertEquals(1, f.urls.size());
+        assertNull(f.translator.cached("en", "de", "one"));
+    }
+
     @Test public void cancellationStopsFallbackAndClosesCurrentConnection() throws Exception {
         Fixture f = new Fixture(); boolean[] active = {true};
         Reply interrupted = new Reply(500, "unavailable") {

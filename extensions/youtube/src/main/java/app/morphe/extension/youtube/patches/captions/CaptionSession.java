@@ -1,3 +1,10 @@
+/*
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
+ */
+
+
+
 package app.morphe.extension.youtube.patches.captions;
 
 import androidx.annotation.Nullable;
@@ -29,11 +36,18 @@ final class CaptionSession {
             return translate(source, target, texts);
         }
 
+        default TranslationBatch translateBatch(String source, String target, List<String> texts,
+                                                BooleanSupplier active) throws IOException {
+            return new TranslationBatch(translate(source, target, texts, active), 0, true);
+        }
+
         @Nullable
         default String cached(String source, String target, String text) {
             return null;
         }
     }
+
+    record TranslationBatch(List<String> values, long retryAfterMs, boolean retryable) {}
 
     static final class Snapshot {
         final long start, end;
@@ -47,6 +61,21 @@ final class CaptionSession {
             this.secondary = secondary;
             this.complete = complete;
         }
+    }
+
+    enum SecondaryStatus { NONE, PREPARING, UNAVAILABLE, TEMPORARY_FAILURE }
+
+    synchronized SecondaryStatus secondaryStatus() {
+        if (!active || !translateSecondary || secondaryLanguage == null
+                || secondaryLanguage.equalsIgnoreCase(sourceLanguage)) return SecondaryStatus.NONE;
+        int index = indexOfCue(position);
+        if (index < 0) return SecondaryStatus.NONE;
+
+        String value = slotValue(index, SECONDARY_SLOT, ready.get(index));
+        if (FAILED_OUTPUT.equals(value)) return SecondaryStatus.UNAVAILABLE;
+        if (value != null) return SecondaryStatus.NONE;
+        if (status[index] == STATUS_FAILED) return SecondaryStatus.TEMPORARY_FAILURE;
+        return running ? SecondaryStatus.PREPARING : SecondaryStatus.NONE;
     }
 
     private static final byte STATUS_PENDING = 0;
@@ -82,6 +111,8 @@ final class CaptionSession {
     private final boolean translatePrimary, translateSecondary;
 
     private final byte[] status, attempts;
+    @Nullable
+    private byte[] permanentFailures;
     private final long[] retryAt;
     private final Map<Integer, String[]> ready
             = Utils.createSizeRestrictedMap(CACHE_CAPACITY, true);
@@ -150,6 +181,10 @@ final class CaptionSession {
         }
     }
 
+    boolean translatesPrimary() {
+        return translatePrimary && !primaryLanguage.equalsIgnoreCase(sourceLanguage);
+    }
+
     synchronized long playbackTime() {
         return position;
     }
@@ -175,7 +210,7 @@ final class CaptionSession {
             // A user seek may recover transient failures. Ordinary frames never retry them.
             if (time < position - SEEK_BACK_THRESHOLD_MS) {
                 for (int i = 0; i < status.length; i++) {
-                    if (status[i] == STATUS_FAILED) {
+                    if (status[i] == STATUS_FAILED && !allRequestedSlotsFailed(i)) {
                         status[i] = STATUS_PENDING;
                         attempts[i] = 0;
                         retryAt[i] = 0;
@@ -191,6 +226,26 @@ final class CaptionSession {
         worker.execute(this::pump);
     }
 
+    private boolean allRequestedSlotsFailed(int index) {
+        return (!translatePrimary || primaryLanguage.equalsIgnoreCase(sourceLanguage) || permanentlyFailed(index, PRIMARY_SLOT))
+                && (!translateSecondary || secondaryLanguage == null || secondaryLanguage.equalsIgnoreCase(sourceLanguage)
+                    || permanentlyFailed(index, SECONDARY_SLOT));
+    }
+
+    private boolean permanentlyFailed(int index, int slot) {
+        return permanentFailures != null && (permanentFailures[index] & (1 << slot)) != 0;
+    }
+
+    private void markPermanentFailure(int index, int slot) {
+        if (permanentFailures == null) permanentFailures = new byte[source.size()];
+        permanentFailures[index] |= (byte) (1 << slot);
+    }
+
+    @Nullable
+    private String slotValue(int index, int slot, @Nullable String[] values) {
+        return permanentlyFailed(index, slot) ? FAILED_OUTPUT : values == null ? null : values[slot];
+    }
+
     private boolean needsTranslation() {
         return (translatePrimary && !primaryLanguage.equalsIgnoreCase(sourceLanguage))
                 || (translateSecondary && secondaryLanguage != null
@@ -202,8 +257,13 @@ final class CaptionSession {
      */
     private List<Integer> nextBatch() {
         List<Integer> batch = new ArrayList<>();
-        int first = 0;
-        while (first < source.size() && source.get(first).end <= position) first++;
+        int low = 0, high = source.size();
+        while (low < high) {
+            int mid = (low + high) >>> 1;
+            if (source.get(mid).end <= position) low = mid + 1;
+            else high = mid;
+        }
+        final int first = low;
 
         final long prefetchEnd = position + (long) (PREFETCH_MS * Math.min(MAX_PREFETCH_SPEED, Math.max(1, playbackRate)));
         // Never prefetch more blocks than can remain cached, or evictions requeue completed work.
@@ -222,6 +282,8 @@ final class CaptionSession {
 
             // Planning fit hints must not suppress valid native text translations.
             if (cue.text.codePointCount(0, cue.text.length()) > StableCaptionBlockPolicy.MAX_BLOCK_CHARS) {
+                if (translatePrimary) markPermanentFailure(i, PRIMARY_SLOT);
+                if (translateSecondary) markPermanentFailure(i, SECONDARY_SLOT);
                 status[i] = STATUS_FAILED;
                 attempts[i] = MAX_ATTEMPTS;
                 continue;
@@ -233,8 +295,8 @@ final class CaptionSession {
         return batch;
     }
 
-    private List<String> translated(@Nullable String target, List<Integer> batch, int slot) throws IOException {
-        if (target == null) return Collections.nCopies(batch.size(), "");
+    private TranslationBatch translated(@Nullable String target, List<Integer> batch, int slot) throws IOException {
+        if (target == null) return new TranslationBatch(Collections.nCopies(batch.size(), ""), 0, true);
 
         List<String> result = new ArrayList<>();
         List<String> missing = new ArrayList<>();
@@ -244,25 +306,27 @@ final class CaptionSession {
                 String[] cached = ready.get(index);
                 value = sourceLanguage.equalsIgnoreCase(target)
                         ? source.get(index).text
-                        : cached == null ? null : cached[slot];
+                        : slotValue(index, slot, cached);
             }
             result.add(value);
             if (value == null) missing.add(source.get(index).text);
         }
-        if (missing.isEmpty()) return result;
+        if (missing.isEmpty()) {
+            return new TranslationBatch(result, 0, true);
+        }
 
-        List<String> translated = translator.translate(sourceLanguage, target, missing, this::isActive);
-        if (translated == null || translated.size() != missing.size()) {
+        TranslationBatch translated = translator.translateBatch(sourceLanguage, target, missing, this::isActive);
+        if (translated.values == null || translated.values.size() != missing.size()) {
             throw new CaptionBlockTranslator.Failure("Incomplete caption batch", 0, false);
         }
         int next = 0;
         for (int i = 0; i < result.size(); i++) {
             if (result.get(i) == null) {
-                String value = translated.get(next++);
+                String value = translated.values.get(next++);
                 result.set(i, value == null || value.isBlank() ? null : value);
             }
         }
-        return result;
+        return new TranslationBatch(result, translated.retryAfterMs, translated.retryable);
     }
 
     /**
@@ -271,36 +335,44 @@ final class CaptionSession {
      * @return Minimum time to wait before retrying the batch.
      */
     private long translateSlot(List<Integer> batch, int slot) {
-        List<String> output = null;
+        TranslationBatch output = null;
+        String target = slot == PRIMARY_SLOT ? primaryLanguage : secondaryLanguage;
         long retryDelay = 0;
         try {
-            output = translated(slot == PRIMARY_SLOT ? primaryLanguage : secondaryLanguage, batch, slot);
+            output = translated(target, batch, slot);
         } catch (CaptionBlockTranslator.Failure failure) {
-            Logger.printInfo(() -> "Caption translation unavailable", failure);
+            Logger.printInfo(() -> "Caption translation unavailable" + ": " + failure.getClass().getSimpleName());
             retryDelay = failure.retryAfterMs;
             if (!failure.retryable) {
                 synchronized (this) {
+                    if (!active) return retryDelay;
                     for (int index : batch) {
-                        //noinspection DataFlowIssue
-                        String[] values = ready.computeIfAbsent(index, ignored -> new String[SLOT_COUNT]);
-                        if (values[slot] == null) values[slot] = FAILED_OUTPUT;
+                        if (slotValue(index, slot, ready.get(index)) == null) markPermanentFailure(index, slot);
                     }
                 }
             }
         } catch (CancellationException ex) {
             Logger.printDebug(() -> "Caption translation cancelled");
         } catch (IOException ex) {
-            Logger.printInfo(() -> "Caption translation failed", ex);
+            Logger.printInfo(() -> "Caption translation failed" + ": " + ex.getClass().getSimpleName());
         } catch (RuntimeException ex) {
-            Logger.printException(() -> "translateSlot failure", ex);
+            Logger.printException(() -> "translateSlot failure" + ": " + ex.getClass().getSimpleName());
         }
 
         if (output != null) {
+            retryDelay = output.retryAfterMs;
             synchronized (this) {
+                if (!active) {
+                    return retryDelay;
+                }
                 for (int i = 0; i < batch.size(); i++) {
-                    if (output.get(i) != null) {
+                    int index = batch.get(i);
+                    String value = output.values.get(i);
+                    if (value == null && !output.retryable) {
+                        markPermanentFailure(index, slot);
+                    } else if (value != null && !permanentlyFailed(index, slot)) {
                         //noinspection DataFlowIssue
-                        ready.computeIfAbsent(batch.get(i), ignored -> new String[SLOT_COUNT])[slot] = output.get(i);
+                        ready.computeIfAbsent(index, ignored -> new String[SLOT_COUNT])[slot] = value;
                     }
                 }
             }
@@ -317,11 +389,12 @@ final class CaptionSession {
         boolean error = false;
         for (int index : batch) {
             String[] values = ready.get(index);
-            final boolean missing = (translatePrimary && (values == null || values[PRIMARY_SLOT] == null))
-                    || (translateSecondary && secondaryLanguage != null
-                    && (values == null || values[SECONDARY_SLOT] == null));
-            final boolean failedOutput = values != null && ((translatePrimary && FAILED_OUTPUT.equals(values[PRIMARY_SLOT]))
-                    || (translateSecondary && secondaryLanguage != null && FAILED_OUTPUT.equals(values[SECONDARY_SLOT])));
+            String first = slotValue(index, PRIMARY_SLOT, values);
+            String second = slotValue(index, SECONDARY_SLOT, values);
+            final boolean missing = (translatePrimary && first == null)
+                    || (translateSecondary && secondaryLanguage != null && second == null);
+            final boolean failedOutput = translatePrimary && FAILED_OUTPUT.equals(first)
+                    || translateSecondary && secondaryLanguage != null && FAILED_OUTPUT.equals(second);
             if (missing) {
                 attempts[index]++;
                 retryAt[index] = clock.getAsLong() + Math.max(retryDelay, RETRY_BASE_MS << (attempts[index] - 1));
@@ -387,14 +460,14 @@ final class CaptionSession {
         String[] output = ready.get(found);
         String first = !translatePrimary ? "" : primaryLanguage.equalsIgnoreCase(sourceLanguage)
                 ? cue.text
-                : output == null ? null : output[PRIMARY_SLOT];
+                : slotValue(found, PRIMARY_SLOT, output);
         String second;
         if (!translateSecondary || secondaryLanguage == null) {
             second = "";
         } else if (secondaryLanguage.equalsIgnoreCase(sourceLanguage)) {
             second = cue.text;
         } else {
-            second = output == null ? null : output[SECONDARY_SLOT];
+            second = slotValue(found, SECONDARY_SLOT, output);
         }
         if (first == null) first = translator.cached(sourceLanguage, primaryLanguage, cue.text);
         if (second == null)

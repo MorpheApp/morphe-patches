@@ -132,7 +132,11 @@ public final class VideoInformation extends BaseVideoInformation {
         /**
          * If the video ID of the video started by the player controller has been set.
          */
-        boolean videoIdSet;
+        volatile boolean videoIdSet;
+
+        String loadedVideoId() {
+            return videoIdSet ? videoId : "";
+        }
     }
 
     private static final PlayerVideo regularPlayerVideo = new PlayerVideo();
@@ -143,7 +147,7 @@ public final class VideoInformation extends BaseVideoInformation {
      * it belongs to is known.
      */
     @Nullable
-    private static WeakReference<PlaybackController> pendingPlayerControllerRef;
+    private static volatile WeakReference<PlaybackController> pendingPlayerControllerRef;
 
     private static volatile String playerResponsePlaylistId = "";
     private static volatile String playerResponseVideoId = "";
@@ -194,9 +198,11 @@ public final class VideoInformation extends BaseVideoInformation {
      *         of the regular player.
      */
     private static PlayerVideo getPlayerVideo() {
-        return ShortsPlayerState.isOpen() && !PlayerType.getCurrent().isMaximizedOrFullscreen()
-                ? shortsPlayerVideo
-                : regularPlayerVideo;
+        return isShortsPlayerInFront() ? shortsPlayerVideo : regularPlayerVideo;
+    }
+
+    public static boolean isShortsPlayerInFront() {
+        return ShortsPlayerState.isOpen() && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
     /**
@@ -219,13 +225,13 @@ public final class VideoInformation extends BaseVideoInformation {
             PlayerVideo playerVideo,
             WeakReference<PlaybackController> playerControllerRef
     ) {
+        playerVideo.videoIdSet = false;
         playerVideo.playerControllerRef = playerControllerRef;
         playerVideo.videoLength = 0;
         playerVideo.channelId = "";
         playerVideo.channelName = "";
         playerVideo.videoTitle = "";
         playerVideo.playlistId = "";
-        playerVideo.videoIdSet = false;
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -468,15 +474,16 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void setVideoId(String newlyLoadedVideoId) {
         PlayerVideo playerVideo = getLoadingPlayerVideo();
-        playerVideo.videoIdSet = true;
         // The playlist ID hook is called after the video ID hook of the same player response,
         // and is skipped for Shorts.
         if (!playerResponseVideoIdIsShort && newlyLoadedVideoId.equals(playerResponseVideoId)) {
             playerVideo.playlistId = playerResponsePlaylistId;
         }
-        if (!playerVideo.videoId.equals(newlyLoadedVideoId)) {
+        boolean changed = !playerVideo.videoId.equals(newlyLoadedVideoId);
+        playerVideo.videoId = newlyLoadedVideoId;
+        playerVideo.videoIdSet = true;
+        if (changed) {
             Logger.printDebug(() -> "New video ID: " + newlyLoadedVideoId);
-            playerVideo.videoId = newlyLoadedVideoId;
             LocalQueuePatch.onVideoChanged();
             onVideoIdChange.invoke(newlyLoadedVideoId);
         }
@@ -835,6 +842,10 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static String getVideoId() {
         return getPlayerVideo().videoId;
+    }
+
+    public static String getLoadedVideoId() {
+        return pendingPlayerControllerRef == null ? getPlayerVideo().loadedVideoId() : "";
     }
 
     /**

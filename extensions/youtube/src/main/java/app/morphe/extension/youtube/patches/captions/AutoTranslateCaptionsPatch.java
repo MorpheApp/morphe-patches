@@ -285,9 +285,8 @@ public final class AutoTranslateCaptionsPatch {
         return parameters != null && parameters.containsKey("tlang");
     }
 
-    /** Keep YouTube URL validation shared by original and native translated tracks. */
     @Nullable
-    static Map<String, String> captionParameters(@Nullable String url) {
+    public static URI timedTextUri(@Nullable String url) {
         if (url == null) return null;
         try {
             URI uri = URI.create(url);
@@ -296,7 +295,20 @@ public final class AutoTranslateCaptionsPatch {
                     || !("youtube.com".equalsIgnoreCase(host)
                     || host.toLowerCase(Locale.ROOT).endsWith(".youtube.com"))
                     || uri.getUserInfo() != null || (uri.getPort() != -1 && uri.getPort() != 443)
-                    || !"/api/timedtext".equals(uri.getRawPath()) || uri.getRawQuery() == null) return null;
+                    || !"/api/timedtext".equals(uri.getRawPath())) return null;
+            return uri;
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
+    }
+
+    /** Keep YouTube URL validation shared by original and native translated tracks. */
+    @Nullable
+    static Map<String, String> captionParameters(@Nullable String url) {
+        if (url == null) return null;
+        try {
+            URI uri = timedTextUri(url);
+            if (uri == null || uri.getRawQuery() == null) return null;
             Map<String, String> fields = new HashMap<>();
             for (String part : uri.getRawQuery().split("&", -1)) {
                 int split = part.indexOf('=');
