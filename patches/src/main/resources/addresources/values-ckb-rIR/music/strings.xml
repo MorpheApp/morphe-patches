@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">چالاککردنی گۆڕینی دەنگ/ڤیدیۆ</string>
   <string name="morphe_music_enable_audio_video_switch_summary">هەوڵ بدە وەشانی تراکی دەنگ و ڤیدیۆی فەرمی مۆسیقا بگۆڕیت</string>
+  <string name="morphe_music_audio_video_switch_no_video">هیچ ڤیدیۆی موزیکێک بۆ ئەم گۆرانییە نەدۆزرایەوە</string>
+  <string name="morphe_music_audio_video_switch_no_audio">هیچ گۆرانییەک بۆ ئەم ڤیدیۆی موزیکە نەدۆزرایەوە</string>
   <string name="morphe_music_auto_song_version_title">هەمیشە وەشانەکەی گۆرانی لکێنە</string>
   <string name="morphe_music_auto_song_version_summary">ڤیدیۆکۆلیپەکانی فەرمی لە ڕیزبەندییەکەدا دەگۆڕێت بۆ گۆرانییە هاوتەریبەکەی. پێویستە ڕێکخستنی ئەپڵیکەیشنی \'Don\'t play music videos\' چالاک بێت. ئەو گۆرانیانەی کە هاوتەریبێکی وردیان نییە بەبێ گۆڕان دەمێننەوە</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"scrobbling بە شێوەیەکی ئۆتۆماتیکی بەکارهێنانی YouTube Music ڕێکدەخات لەگەڵ پرۆفایلی Last.fm یان ListenBrainz
 
 بۆ دڵنیابوون لەوەی scrobbling لە کاتی لێدانی گۆرانی لە پشتپاشان ڕێکدەخرێت، دڵنیاببە کە بەکارهێنانی باتری ئەپی YouTube Music لەسەر \"Unrestricted\" ڕاگراوە"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">تراکە لێدراوەکە لە پرۆفایلی Discord-تدا پیشان بدە</string>
+  <string name="morphe_music_discord_rpc_enabled_title">چالاککردنی Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">هەژماری Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">چوونەوە بە ناو %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">نەچووەتە ژوورەوە. بۆ چوونە ژوورەوە کلیک بکە</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">پێویست نییە، ئەپڵیکەیشنی Discord لەم ئامێرەدا گۆرانییەکە نیشان دەدات. هەرچەندە بۆ چوونە ژوورەوە کلیک بکە</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">نەتوانرا چووە ژوورەوە بۆ Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">نەتوانرا چووە ژوورەوە بۆ Discord، هیچ وێبگەڕاوێک جێگیر نەکراوە</string>
+  <string name="morphe_music_discord_rpc_display_category_title">پیشاندان</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">نیشاندانی کاتەکان</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">نیشاندانی کاتی ڕابردوو و کاتی ماوەی گۆرانییەکە</string>
+  <string name="morphe_music_discord_rpc_show_album_title">نیشاندانی ناوی ئەلبوم</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">نیشاندانی ناوی ئەلبومەکە لەگەڵ وێنەکەی</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">نیشاندانی دوگمە</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">دوگمەیەک نیشان بدە کە گۆرانییەکە لە YouTube Music بکاتەوە</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">بشاردراوە لە کاتی وەستان</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">گۆرانییەکە لە پڕۆفایلەکەت لابەرە کاتێک لێدانی موزیکەکە وەستاوە</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">پاککردنەوەی داتای ناوەڕۆک</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">لابردنی شتە زیادەکانی وەک \"Official Video\" و \"Remastered\" و \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">دەق</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">ناوی چالاکی</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">هونەر</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">ناونیشانی گۆرانی</string>
+  <string name="morphe_music_discord_rpc_details_template_title">هێڵی یەکەم</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">پلەیس هۆڵدەرەکان: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">هێڵی دووەم</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">پلەیس هۆڵدەرەکان: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">ناونیشانی دوگمەکە</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">تێکستی ئەو دوگمەیەی کە گۆرانییەکە دەکاتەوە</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence ئەو تَرێکەی لێی دەدەم لە پڕۆفایلی Discord-ی تۆ نیشان دەدات
+
+ئەگەر ئەپڵیکەیشنی Discord لەم ئامێرەدا دامەزراوە، تَرێکەکە لەو ئەکاونتە نیشان دەدات کە تێیدا چوونەتە ژوورەوە. ئەگەر نا، بە ئەکاونتی Discord-ت بچۆ ژوورەوە
+
+ئەگەر تَرێکەکە نیشان نەدا، بژاردەی \"Share your detected activities with others\" لە ڕێکخستنەکانی Activity Privacy لە Discord چالاک بکە
+
+بۆ ئەوەی لە کاتی لێدانی پشتەوە بەردەوام بێت، بەکارهێنانی باتری YouTube Music بخە سەر \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">تراکەکانی ئەو هونەرمەندانە تێپەڕ دەکات کە کۆمەڵگە ڕایگەیاندووە بە AI</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">دێڕی ئێستا لە شاشەی قفڵ، Android Auto و Bluetooth پیشان دەدات</string>
   <string name="morphe_music_lyrics_miniplayer_title">پیشاندانی تێکستی مینیپڵەیەر</string>
   <string name="morphe_music_lyrics_miniplayer_summary">هێڵی ئێستا لە مینیپڵەیەردا پیشان دەدات، لەگەڵ گواستنەوەی تڕاکەکە بۆ ژێرنووسەکە</string>
+  <string name="morphe_music_lyrics_player_live_title">نیشاندانی تێکستی ڕاستەوخۆ لە خوار ناونیشانی گۆرانییەکە</string>
+  <string name="morphe_music_lyrics_player_live_summary">پێشنพัฒارێکی کاراوکێ یەکدێژی هاوسنگدراو لە خوار ناونیشانی گۆرانی و ئەستێدەکە نیشان دەدات. تەنها شوێن وەرگێڕانی چالاک، تەنها ڕۆمانایزەشن، یان شێوازی دوولایەنە دەکەوێت</string>
+  <string name="morphe_music_lyrics_player_live_fetching">هێنانی تێکستەکان</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">گۆرانییەکە دەست پێدەکات</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">مۆسیقا دەست پێدەکات</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">پێشەکی</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">بەزوودی دەست پێدەکات</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">ئامرازی مۆسیقا</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">پشکی ئامرازی مۆسیقا</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">پشکی مۆسیقا</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">ناوبەست</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">تێکستەکە کۆتایی هات</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">کۆتایی تێکستەکە</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">کۆتایی ئامرازی</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">کۆتایی</string>
   <string name="morphe_music_lyrics_mini_track_format_title">فۆرماتی ناونیشانی گۆرانی/هونەرمەند</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">فۆرماتی تڕاکەکە کە لەگەڵ تێکستەکە لە مینیپڵەیەر و MediaSession پیشان دەدرێت. {t} ناونیشانەکەیە، {a} هونەرمەندەکەیە و {v} وەشانەکەیە، وەک Acoustic، کاتێک سەرچاوەی تێکستەکە دانەیە. تێکستی نێوان دوو کۆلۆن تەنها کاتێک پیشان دەدرێت کە هەموو گۆڕاوەکانی ناوەوەی بەهایان هەبێت؛ بۆ کۆلۆنێکی ئاسایی \\: بنوسە. هەر دێڕێک بە ڕیزبەندی پیشان دەدرێت و دەگۆڕێت هەر کاتێک تێکستەکە بگۆڕێت</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">فۆرماتی دێڕی تێکست</string>

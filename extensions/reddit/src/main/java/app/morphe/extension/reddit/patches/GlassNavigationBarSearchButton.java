@@ -96,9 +96,7 @@ final class GlassNavigationBarSearchButton extends View {
                 new InsetDrawable(new ShapeDrawable(new OvalShape()), SHADOW_MARGIN)));
         setOnClickListener(v -> {
             try {
-                if (searchAction != null) {
-                    searchAction.invoke();
-                }
+                openSearch();
             } catch (Exception ex) {
                 Logger.printException(() -> "onClick failure", ex);
             }
@@ -214,6 +212,16 @@ final class GlassNavigationBarSearchButton extends View {
     }
 
     /**
+     * Opens search, the same as the search field at the top of Home.
+     * Does nothing if Home was not shown yet.
+     */
+    static void openSearch() {
+        if (searchAction != null) {
+            searchAction.invoke();
+        }
+    }
+
+    /**
      * @param size         Diameter of the button.
      * @param endMargin    Space between the button and the end of the screen.
      * @param bottomMargin Space between the button and the bottom of the navigation bar.
@@ -273,7 +281,7 @@ final class GlassNavigationBarSearchButton extends View {
             return;
         }
 
-        final boolean show = GlassNavigationBarPatch.isSearchButtonActive()
+        final boolean show = GlassNavigationBarPatch.isSearchButtonShown()
                 && searchAction != null
                 && buttonSize > 0
                 && isBottomNavAttached

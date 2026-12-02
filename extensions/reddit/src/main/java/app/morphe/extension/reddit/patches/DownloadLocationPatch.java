@@ -19,17 +19,18 @@ import android.provider.MediaStore;
 
 import androidx.annotation.Nullable;
 
+import com.reddit.domain.image.model.ImageResolution;
+import com.reddit.domain.model.Image;
 import com.reddit.domain.model.Link;
 import com.reddit.domain.model.LinkMedia;
+import com.reddit.domain.model.Preview;
 import com.reddit.domain.model.RedditVideo;
 
 import org.json.JSONObject;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -38,6 +39,7 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.DocumentTree;
 import app.morphe.extension.reddit.utils.DownloadPathPattern;
 import app.morphe.extension.reddit.utils.PickedFolderVideos;
+import app.morphe.extension.reddit.utils.PostMedia;
 import app.morphe.extension.reddit.utils.RedditAccounts;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -101,8 +103,12 @@ public final class DownloadLocationPatch {
     private static final String TYPE_VIDEO = "video";
 
     private static final int MAX_VIDEO_SOURCES = 500;
+    /**
+     * Each image is stored with its url and its file name.
+     */
+    private static final int MAX_IMAGE_SOURCES = 2000;
 
-    private record Source(@Nullable String subreddit, @Nullable String author) {
+    private record Source(@Nullable String postId, @Nullable String subreddit, @Nullable String author) {
     }
 
     /**
@@ -119,13 +125,16 @@ public final class DownloadLocationPatch {
     /**
      * Video download url to the post it's from.
      */
-    private static final Map<String, VideoPost> videoPosts = Collections.synchronizedMap(
-            new LinkedHashMap<>(64, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, VideoPost> eldest) {
-                    return size() > MAX_VIDEO_SOURCES;
-                }
-            });
+    private static final Map<String, VideoPost> videoPosts =
+            Utils.createSizeRestrictedMap(MAX_VIDEO_SOURCES, true);
+
+    /**
+     * Image url, and image file name without an extension, to the id of the post it's from.
+     * The file name finds the post when a preview or resized url of the image is downloaded.
+     * Urls contain a / and file names can't, so the keys don't collide.
+     */
+    private static final Map<String, String> imagePostIds =
+            Utils.createSizeRestrictedMap(MAX_IMAGE_SOURCES, true);
 
     /**
      * Set when a video download starts, and cleared when its destination is set,
@@ -188,11 +197,14 @@ public final class DownloadLocationPatch {
             // Posts are created soon after the app starts.
             PickedFolderVideos.resumePendingVideos();
 
+            String postId = link.getId();
+            recordImages(link, postId);
+
             LinkMedia media = link.getMedia();
             RedditVideo video = media == null ? null : media.getRedditVideo();
             String url = video == null ? null : video.getDownloadUrl();
             if (url != null && !url.isEmpty()) {
-                videoPosts.put(url, new VideoPost(new Source(link.getSubreddit(), link.getAuthor()), video.isGif()));
+                videoPosts.put(url, new VideoPost(new Source(postId, link.getSubreddit(), link.getAuthor()), video.isGif()));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onLinkCreated failure", ex);
@@ -211,8 +223,13 @@ public final class DownloadLocationPatch {
             String type = path != null && path.toLowerCase(Locale.ROOT).endsWith(".gif")
                     ? TYPE_GIF
                     : TYPE_IMAGE;
-            Source source = new Source(params.patch_getSubreddit(), params.patch_getAuthor());
-            savingImage.set(new Media(source, type, getImageName(url)));
+            String imageName = getImageName(url);
+            String postId = imagePostIds.get(PostMedia.toDownloadUrl(url));
+            if (postId == null && imageName != null) {
+                postId = imagePostIds.get(imageName);
+            }
+            Source source = new Source(postId, params.patch_getSubreddit(), params.patch_getAuthor());
+            savingImage.set(new Media(source, type, imageName));
         } catch (Exception ex) {
             Logger.printException(() -> "onImageSave failure", ex);
         }
@@ -312,7 +329,7 @@ public final class DownloadLocationPatch {
                 : mimeType.equals("image/gif") ? TYPE_GIF
                 : TYPE_IMAGE;
         return insert(resolver, uri, values,
-                new Media(new Source(post.getSubreddit(), post.getAuthor()), type, getImageName(url)));
+                new Media(new Source(post.getId(), post.getSubreddit(), post.getAuthor()), type, getImageName(url)));
     }
 
     @Nullable
@@ -404,7 +421,7 @@ public final class DownloadLocationPatch {
      * @return An example path of a downloaded image or video, for the settings.
      */
     public static String getExamplePath(String folder, String pattern, String account, boolean video) {
-        Media media = new Media(new Source("pics", "example_user"), video ? TYPE_VIDEO : TYPE_IMAGE, "abc123");
+        Media media = new Media(new Source("1a2b3c", "pics", "example_user"), video ? TYPE_VIDEO : TYPE_IMAGE, "abc123");
         String redditFileName = DownloadPathPattern.getRedditFileName(LocalDateTime.now()) + (video ? ".mp4" : ".jpg");
         Destination destination = getDestination(folder, pattern, account, media, redditFileName, false);
 
@@ -547,10 +564,47 @@ public final class DownloadLocationPatch {
                 ANONYMOUS_ACCOUNT.equals(account) ? ANONYMOUS_TOKEN_VALUE : account,
                 source == null ? null : source.subreddit,
                 source == null ? null : source.author,
+                source == null ? null : source.postId,
                 media == null ? null : media.type,
                 media == null ? null : media.original,
                 LocalDateTime.now()
         );
+    }
+
+    /**
+     * Image downloads only have the url, so the images of a post are recorded when it's created.
+     */
+    private static void recordImages(Link link, @Nullable String postId) {
+        if (postId == null || postId.isEmpty()) return;
+
+        recordImage(link.getUrl(), postId);
+
+        for (String url : PostMedia.getGalleryUrls(link)) {
+            recordImage(url, postId);
+        }
+
+        Preview preview = link.getPreview();
+        List<Image> images = preview == null ? null : preview.getImages();
+        if (images != null) {
+            for (Image image : images) {
+                ImageResolution source = image.getSource();
+                if (source != null) {
+                    recordImage(source.getUrl(), postId);
+                }
+            }
+        }
+    }
+
+    private static void recordImage(@Nullable String url, String postId) {
+        if (url == null || url.isEmpty()) return;
+
+        String downloadUrl = PostMedia.toDownloadUrl(url);
+        imagePostIds.put(downloadUrl, postId);
+
+        String imageName = getImageName(downloadUrl);
+        if (imageName != null && !imageName.isEmpty()) {
+            imagePostIds.put(imageName, postId);
+        }
     }
 
     /**

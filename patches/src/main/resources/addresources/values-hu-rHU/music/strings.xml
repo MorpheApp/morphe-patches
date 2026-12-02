@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Hang/videó váltás engedélyezése</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Próbálja meg átváltani az audioverzió és a hivatalos videóklip között</string>
+  <string name="morphe_music_audio_video_switch_no_video">Nem található videoklip ehhez a dalhoz</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Nem található dal ehhez a videokliphez</string>
   <string name="morphe_music_auto_song_version_title">Mindig a dal verzióját játssza le</string>
   <string name="morphe_music_auto_song_version_summary">A sorban lévő hivatalos videóklipeket a megfelelő dalszámmal cseréli. Ehhez az alkalmazásbeállításban a „Ne játsszon videóklipeket” opciójának be kell swimmerne. Azok a számok, amelyeknek nincs pontos egyezése, változatlanok maradnak</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_scrobbling_about_summary">"A scrobbling automatikusan szinkronizálja a YouTube Music használatát a Last.fm vagy a ListenBrainz profiljával.
 
 A háttérlejátszás közbeni szinkronizálás biztosításához győződjön meg róla, hogy a YouTube Music alkalmazás akkumulátorhasználata \"Korlátozatlan\" értékre van állítva."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Mutasd a lejátszott számot a Discord-profilodon</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence engedélyezése</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-fiók</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Bejelentkezve mint %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nincs bejelentkezve. Koppintson a bejelentkezéshez</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nincs szükség rá, ezen a készüléken a Discord alkalmazás mutatja a számot. Koppintson, ha mégis be akar jelentkezni</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Nem sikerült bejelentkezni a Discordba: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Nem sikerült bejelentkezni a Discordba, mert nincs telepítve webböngésző</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Megjelenítés</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Időbélyegzők megjelenítése</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mutassa a szám és a maradék időt a számra</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Album név megjelenítése</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Az album név megjelenítése a borítóképpel</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Gomb megjelenítése</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Egy olyan gomb megjelenítése, amely megnyitja a számot a YouTube Musicben</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Elrejtés szüneteléskor</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">A szám eltávolítása a profilodból a lejátszás szünetelése közben</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metaadatok tisztítása</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Olyan zavaró elemek eltávolítása, mint az \"Official Video\", a \"Remastered\" és a \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Szöveg</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktivitás neve</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Művész</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dal címe</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Első sor</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Második sor</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Gomb felirata</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">A számot megnyitó gomb szövege</string>
+  <string name="morphe_music_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszott számot a Discord profilodon
+
+Ha a Discord alkalmazás telepítve van ezen a készüléken, a bejelentkezett fiókban jeleníti meg a számot. Ellenkező esetben jelentkezz be a Discord fiókoddal
+
+Ha a szám nem jelenik meg, kapcsold be a \"Másokkal oszd meg az észlelt tevékenységeidet\" opciót a Discord Tevékenység Privátbeállításainál
+
+A háttérben történő lejátszás során való működéshez állítsd a YouTube Music akkumulátor-használatát \"Korlátlanná\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ugralja át azon művészek számait, akiket a közösség AI-ként jelentett</string>
@@ -769,6 +813,21 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mediasession_summary">Megjeleníti az aktuális sort a zárolt képernyőn, az Android Auto-ban és Bluetooth eszközökön</string>
   <string name="morphe_music_lyrics_miniplayer_title">Dalszöveg megjelenítése a minilejátszóban</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Jelenlegi sor megjelenítése a miniLejátszóban, a szám áthelyezésével az alfejlécbe</string>
+  <string name="morphe_music_lyrics_player_live_title">Élő dalszövegek megjelenítése a szám címe alatt</string>
+  <string name="morphe_music_lyrics_player_live_summary">Szinkronizált egysoros karaoke előnézetet jelenít meg a dal címe és a művész alatt. Csak az aktív fordítást, csak a romanizációt, vagy kettős módot követ</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Dalszöveg betöltése</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">A dal kezdődik</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">A zene kezdődik</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Bevezető</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Hamarosan kezdődik</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentális</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentális sz szak</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Zenei szünet</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Közjáték</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">A dalszöveg vége</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Dalszöveg vége</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentális koda</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Koda</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Dal címe/művész formátuma</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">A Miniplayerben és a MediaSessionben a dalszámmal együtt megjelenített szöveg formátuma. A {t} a cím, az {a} a művész, és a {v} a verzió, például Akusztikus, ha a dalszöveg forrás rendelkezik vele. A két kettőspont közötti szöveg csak akkor jelenik meg, ha minden benne lévő változónak van értéke; a sima kettősponthoz írja: \\:. Minden sor sorban jelenik meg, és váltik, amint a dalszöveg változik</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Dalszöveg sor formátuma</string>

@@ -19,7 +19,8 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
-import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.shared.settings.EnumSetting;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.IconListPreference;
 import app.morphe.extension.shared.ui.ColorDot;
 
@@ -30,12 +31,17 @@ import app.morphe.extension.shared.ui.ColorDot;
 @SuppressWarnings("deprecation")
 public final class ThemePresetPreference extends IconListPreference {
     private final boolean dark;
+    private final StringSetting customColorSetting;
     private final List<ThemeBackground> backgrounds = new ArrayList<>();
 
-    public ThemePresetPreference(Context context, boolean dark) {
+    public ThemePresetPreference(Context context,
+                                 EnumSetting<ThemeBackground> setting,
+                                 StringSetting customColorSetting,
+                                 boolean dark) {
         super(context);
         this.dark = dark;
-        setKey((dark ? Settings.THEME_DARK : Settings.THEME_LIGHT).key);
+        this.customColorSetting = customColorSetting;
+        setKey(setting.key);
         setTitle(str(getKey() + "_title"));
 
         List<CharSequence> entries = new ArrayList<>();
@@ -69,7 +75,8 @@ public final class ThemePresetPreference extends IconListPreference {
         Context context = getContext();
         Drawable[] swatches = new Drawable[backgrounds.size()];
         for (int i = 0; i < swatches.length; i++) {
-            swatches[i] = ColorDot.createColorDotDrawable(backgrounds.get(i).getColor(context, dark));
+            swatches[i] = ColorDot.createColorDotDrawable(
+                    backgrounds.get(i).getColor(context, dark, customColorSetting));
         }
         return swatches;
     }

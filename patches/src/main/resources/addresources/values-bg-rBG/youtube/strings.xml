@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Рафтовете със Shorts все още могат да показват времето на качване
 • Не работи с автомобилен интерфейс"</string>
   <string name="morphe_hide_video_thumbnail_title">Скриване на видео миниатюрата</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Скриване на етикетите на видеоклиповете</string>
-  <string name="morphe_hide_video_labels_summary">Скрива етикети като „Автоматично дублиран“ / „Дублиран“, „Печели комисиона“, „Хайп“, „Хората гледат още“, „продукт(и)“ и „Може също да харесате“</string>
+  <string name="morphe_hide_video_labels_summary">Скрива етикети като \"Автоматично дублиран\" / \"Дублиран\", \"Печели комисионна\", \"Хайпнат\", \"Ново\", \"Хората гледаха също\", \"продукт(и)\" и \"Може също да ви хареса\"</string>
   <string name="morphe_hide_view_count_title">Скриване на броя гледания</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Ограничения:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • Скриването на всички елементи крие целия раздел с коментари"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Филтър за каруселите с коментари</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Въведете имената на каруселите с коментари, за да филтрирате, разделени с нови редове</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Скрийте или покажете AI обобщението на чата</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Скрийте или покажете указанията на канала</string>
   <string name="morphe_hide_comments_contexts_title">Скриване на съобщенията от контекста</string>
   <string name="morphe_hide_comments_by_members_header_title">Скрийте или покажете заглавието \'Коментари от членове\'</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Скриване на бутона \'Създаване на Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Скриване на опциите на филтърната лента</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Скрива всички опции на филтърната лента, с изключение на „Най-нови“ и „Най-добри“</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Скрий анимацията и картите за подаръци</string>
-  <string name="morphe_hide_comments_gift_button_title">Скриване на бутона „Подарък“</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Скрий лентата с дарители в чата на живо</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Скриване на бутона за превъртане долу в чата на живо</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Скриване на подсказките в чата на живо</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Скрива изскачащите подсказки, показвани близо до лентата за въвеждане на чата, като например известието за чат само за абонати</string>
   <string name="morphe_hide_comments_menu_button_title">Скриване на бутона за меню</string>
   <string name="morphe_hide_comments_menu_button_summary">Скрива бутона за меню с 3 точки на всеки коментар</string>
   <string name="morphe_hide_comments_none_yet_title">Скриване на предвизнара „Все още няма коментари“</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">Коментарът е скрит от Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Скриване на картите с предвизнагледи на коментари</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Скрива плъзящите се карти и индикатора за страница, изгледани върху бутона за коментари</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Скриване на времевите реакции</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Скрива функцията, която позволява на потребителите да реагират с емотикони в секцията за коментари и в чата на живо</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Скриване на бутона „Топ фенове“</string>
   <string name="morphe_hide_comments_topics_title">Скрий \"Теми\"</string>
   <string name="morphe_hide_comments_topics_summary">Скрива опцията за филтър \"Теми\" и предварителните прегледи на коментари по теми под видеото</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Скриване на раздела „Посетете общността“</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Пречистване на подчертаните връзки от търсенето</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Пречиства връзките от търсенето, оставяйки само оригиналния обикновен текст</string>
+  <string name="morphe_live_chat_screen_title">Чат на живо</string>
+  <string name="morphe_live_chat_screen_summary">Изберете кои компоненти да се показват в чата на живо</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Скрийте или покажете AI обобщението на чата</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Скриване на лентата с дарители</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Скриване на анимациите и картите за подаръци</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Скриване на бутона „Подарък“</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Скриване на бутона за превъртане до дъното</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Скриване на времевите реакции</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Скрива бутона, който позволява на потребителите да реагират с емотикони в чата на живо</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Скриване на подсказките</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Скрива всъизскачащите подсказки, показани близо до лентата за въвеждане на чата, като например известието за чат само за абонати</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Скриване на бутона „Топ фенове“</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Изберете кои компоненти да се показват в изскачащото меню</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">Активиране на голямата лента за превъртане на цял екран</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Скриване на Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Фид с Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Скрий в началната страница и свързани видеа</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">Изберете кои компоненти да се показват в плейъра на Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Деактивирай двойното докосване за харесване</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Изключване на хоризонталното плъзгане</string>
+  <string name="morphe_hide_shorts_posts_title">Скрий публикациите</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Скриване на етикетите на бутоните за действие</string>
   <string name="morphe_hide_shorts_ai_button_title">Скриване на бутона \"AI\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скриване на етикета \'Автоматично дублиране\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Скриване на бутона за ефекти</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">Скриване на информационния панел</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Скриване на анимацията на фонтана при харесване</string>
-  <string name="morphe_hide_shorts_live_preview_title">Скриване на визуализацията на живо</string>
   <string name="morphe_hide_shorts_location_label_title">Скриване на етикета за местоположение</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Скриване на бутона \'Нови публикации\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Скриване на бутоните при пауза</string>
@@ -1419,6 +1423,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши клипове</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Деактивирай възстановяването при стартиране</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Превъртане в инкогнито режим</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Показва препоръчани \'кратки видеа\', докато сте в инкогнито, без да използва историята на гледане</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Отваряне на Shorts с</string>
   <string name="morphe_shorts_player_type_shorts">Плейър за Shorts</string>
@@ -1435,17 +1442,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">Автоматично пускане на Shorts · Изкл</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Автоматичното пускане на Shorts е включено</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Автоматичното пускане на Shorts е изключено</string>
-  <string name="morphe_skip_live_shorts_title">Пропускане на Shorts на живо</string>
-  <string name="morphe_skip_live_shorts_summary">Пропуска потоци на живо, които се появяват в емисията с Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
   <string name="morphe_shorts_clear_screen_button_title">Показване на бутона „Изчистване на екрана“</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Показва бутон под бутона за меню на плейъра за Shorts, който скрива всичко върху Shorts видеото, подобно на функцията „Изчистване на екрана“ в менюто</string>
-  <string name="morphe_shorts_clear_screen_button_label">Изчистване</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Скриване на етикетите на бутоните за действие</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Етикетите на бутоните за действие на Shorts са скрити, показват се броячите за харесвания и коментари</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Етикетите на бутоните за действие на Shorts се показват</string>
-  <string name="morphe_shorts_download_action_button_title">Показване на бутона за изтегляне</string>
-  <string name="morphe_shorts_download_action_button_summary">Показва бутон за изтегляне под бутона за меню на плейъра на Shorts</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Изчистване на екрана</string>
+  <string name="morphe_shorts_download_action_button_title">Показване на бутона „Изтегляне“</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Възпроизвеждане в емисии</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Винаги включено</string>

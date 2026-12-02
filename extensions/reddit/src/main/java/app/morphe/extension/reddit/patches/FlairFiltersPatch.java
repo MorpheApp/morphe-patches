@@ -15,7 +15,6 @@ import com.reddit.domain.model.Link;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -24,6 +23,7 @@ import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Hides feed posts with a flair of a community. A flair filter is a line such as
@@ -76,12 +76,8 @@ public final class FlairFiltersPatch {
      * Flairs of the most recently created feed posts, by link id.
      * Element flairs come from the feed, the link flair from the full post.
      */
-    private static final Map<String, PostFlairs> POST_FLAIRS = new LinkedHashMap<>(MAX_POSTS, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, PostFlairs> eldest) {
-            return size() > MAX_POSTS;
-        }
-    };
+    private static final Map<String, PostFlairs> POST_FLAIRS
+            = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
     /**
      * Flairs seen since the app started, as flair filters.

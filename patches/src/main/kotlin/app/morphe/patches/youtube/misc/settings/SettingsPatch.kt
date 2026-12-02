@@ -16,7 +16,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
 import app.morphe.patches.all.misc.fix.openurllinks.removeLinkVerification
@@ -77,10 +77,7 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val BASE_ACTIVITY_HOOK_CLASS = "Lapp/morphe/extension/shared/settings/BaseActivityHook;"
@@ -402,54 +399,34 @@ internal fun modifyActivityForSettingsInjection(
     }
 
     // Override base context to allow using Morphe specific settings.
-    ImmutableMethod(
-        activityOnCreateClass.type,
-        "attachBaseContext",
-        listOf(ImmutableMethodParameter("Landroid/content/Context;", null, null)),
-        "V",
-        AccessFlags.PROTECTED.value,
-        null,
-        null,
-        MutableMethodImplementation(3)
-    ).toMutable().apply {
-        addInstructions(
-            0,
-            """
-                invoke-static { p1 }, $BASE_ACTIVITY_HOOK_CLASS->getAttachBaseContext(Landroid/content/Context;)Landroid/content/Context;
-                move-result-object p1
-                invoke-super { p0, p1 }, ${activityOnCreateClass.superclass}->attachBaseContext(Landroid/content/Context;)V
-                return-void
-            """
-        )
-    }.let(activityOnCreateClass.methods::add)
+    activityOnCreateClass.addMethod(
+        name = "attachBaseContext",
+        accessFlags = listOf(AccessFlags.PROTECTED),
+        parameters = listOf("Landroid/content/Context;"),
+        smali = """
+            invoke-static { p1 }, $BASE_ACTIVITY_HOOK_CLASS->getAttachBaseContext(Landroid/content/Context;)Landroid/content/Context;
+            move-result-object p1
+            invoke-super { p0, p1 }, ${activityOnCreateClass.superclass}->attachBaseContext(Landroid/content/Context;)V
+            return-void
+        """
+    )
 
     // Override finish() to intercept back gesture, and to show the restart dialog if needed.
-    ImmutableMethod(
-        activityOnCreateClass.type,
-        if (isYouTubeMusic) "finish" else "onBackPressed",
-        emptyList(),
-        "V",
-        AccessFlags.PUBLIC.value,
-        null,
-        null,
-        MutableMethodImplementation(3)
-    ).toMutable().apply {
-        // Slightly different hooks are needed, otherwise the back button can behave wrong.
-        val extensionMethodName = if (isYouTubeMusic) "handleFinish" else "handleBackPress"
-        val invokeFinishOpcode = if (isYouTubeMusic) "invoke-super" else "invoke-virtual"
+    // Slightly different hooks are needed, otherwise the back button can behave wrong.
+    val extensionMethodName = if (isYouTubeMusic) "handleFinish" else "handleBackPress"
+    val invokeFinishOpcode = if (isYouTubeMusic) "invoke-super" else "invoke-virtual"
 
-        addInstructions(
-            0,
-            """
-                invoke-static { p0 }, $extensionClassType->$extensionMethodName(Landroid/app/Activity;)Z
-                move-result v0
-                if-nez v0, :handled
-                $invokeFinishOpcode { p0 }, Landroid/app/Activity;->finish()V
-                :handled
-                return-void
-            """
-        )
-    }.let(activityOnCreateClass.methods::add)
+    activityOnCreateClass.addMethod(
+        name = if (isYouTubeMusic) "finish" else "onBackPressed",
+        smali = """
+            invoke-static { p0 }, $extensionClassType->$extensionMethodName(Landroid/app/Activity;)Z
+            move-result v0
+            if-nez v0, :handled
+            $invokeFinishOpcode { p0 }, Landroid/app/Activity;->finish()V
+            :handled
+            return-void
+        """
+    )
 }
 
 /**

@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • قد تظل أرفف Shorts تُظهر أوقات التحميل
 • لا تعمل مع تخطيط Automotive"</string>
   <string name="morphe_hide_video_thumbnail_title">إخفاء صورة الفيديو المصغرة</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">إخفاء علامات الفيديو</string>
-  <string name="morphe_hide_video_labels_summary">يُخفي العلامات مثل \'مُدبلج تلقائيًا\' / \'مدبلج\', \'يكسب عمولة\', \'أكبر تشجيع\', \'شاهد المستخدمون أيضًا\', \'المنتج (المنتجات)\' و\'قد يعجبك أيضًا\'</string>
+  <string name="morphe_hide_video_labels_summary">يُخفي العلامات مثل \'مُدبلج تلقائيًا\' / \'مدبلج\'، \'يكسب عمولة\'، \'أكبر تشجيع\'، \'جديد\'، \'شاهد المستخدمون أيضًا\'، \'المنتج (المنتجات)\' و\'قد يعجبك أيضًا\'</string>
   <string name="morphe_hide_view_count_title">إخفاء عدد المشاهدات</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"القيود:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • إخفاء جميع العناصر يخفي قسم التعليقات بالكامل"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">شريط تصفية التعليقات</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">أدخل أسماء عناصر شريط التعليقات المراد تصفيتها، بحيث يكون كل اسم في سطر منفصل</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">إخفاء ملخّص محادثة الذكاء الاصطناعي</string>
   <string name="morphe_hide_comments_channel_guidelines_title">إخفاء إرشادات القناة</string>
   <string name="morphe_hide_comments_contexts_title">إخفاء رسائل السياق</string>
   <string name="morphe_hide_comments_by_members_header_title">إخفاء علامة \'تعليقات الأعضاء\'</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">إخفاء زر \'إنشاء Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">إخفاء خيارات شريط التصفية</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">يخفي جميع خيارات شريط التصفية باستثناء \'الأهم\' و\'الأحدث\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">إخفاء التأثيرات المتحركة وبطاقات الهدايا</string>
-  <string name="morphe_hide_comments_gift_button_title">إخفاء زر الهدايا</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">إخفاء شريط مُتبرِّعي المحادثة المباشرة</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">إخفاء زر التمرير لأسفل في المحادثة المباشرة</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">إخفاء تلميحات المحادثة المباشرة</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">يُخفي نوافذ التلميحات المنبثقة التي تظهر بجوار شريط كتابة المحادثة، مثل إشعار المحادثة مخصصة للمشتركين فقط</string>
   <string name="morphe_hide_comments_menu_button_title">إخفاء زر القائمة</string>
   <string name="morphe_hide_comments_menu_button_summary">يخفي زر القائمة ذي النقاط الثلاث لكل تعليق</string>
   <string name="morphe_hide_comments_none_yet_title">إخفاء عرض \'ليس هناك أي تعليقات حتى الآن\'</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">تم إخفاء التعليق بواسطة Morphe...</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">إخفاء بطاقات عرض التعليق</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">يخفي البطاقات المنزلقة ومؤشر الصفحات المعروض على زر التعليقات</string>
-  <string name="morphe_hide_comments_timed_reactions_title">إخفاء ردود الفعل المؤقتة</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">يخفي الميزة التي تسمح للمستخدمين بالتفاعل باستخدام الرموز التعبيرية في قسم التعليقات والمحادثة المباشرة</string>
-  <string name="morphe_hide_comments_top_fans_button_title">إخفاء زر \'أهم المعجبين\'</string>
   <string name="morphe_hide_comments_topics_title">إخفاء \'المواضيع\'</string>
   <string name="morphe_hide_comments_topics_summary">يخفي خيار \'المواضيع\' بشريط تصفية التعليقات ومعاينات تعليق \'الموضوع\' أسفل الفيديو</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">إخفاء قسم \'زيارة المجتمع\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">تنظيف روابط البحث المميزة</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">ينظف روابط البحث المميزة، ويترك فقط النص الأصلي العادي</string>
+  <string name="morphe_live_chat_screen_title">المحادثة المباشرة</string>
+  <string name="morphe_live_chat_screen_summary">اختر المكونات التي تظهر في المحادثة المباشرة</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">إخفاء ملخّص محادثة الذكاء الاصطناعي</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">إخفاء شريط المتبرعين</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">إخفاء التأثيرات المتحركة وبطاقات الهدايا</string>
+  <string name="morphe_hide_live_chat_gift_button_title">إخفاء زر الهدايا</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">إخفاء زر التمرير لأسفل</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">إخفاء ردود الفعل المؤقتة</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">يخفي الزر الذي يسمح للمستخدمين بالتفاعل باستخدام الرموز التعبيرية في المحادثة المباشرة</string>
+  <string name="morphe_hide_live_chat_tooltips_title">إخفاء تلميحات الأدوات</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">يُخفي نوافذ التلميحات المنبثقة التي تظهر بجوار شريط كتابة المحادثة، مثل إشعار المحادثة مخصصة للمشتركين فقط</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">إخفاء زر \'أهم المعجبين\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">اختر المكونات التي تظهر في القائمة المنبثقة</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1225,6 +1227,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_fullscreen_large_seekbar_title">تمكين شريط التقدم الكبير بملء الشاشة</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">إخفاء Shorts</string>
+  <string name="morphe_shorts_feed_category_title">خلاصة Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">إخفاء في خلاصة الصفحة الرئيسية &amp; الفيديوهات ذات الصلة</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1235,6 +1238,8 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_shorts_player_screen_summary">اختر المكونات التي تظهر في مشغل Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">تعطيل النقر المزدوج للإعجاب في Shorts</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">تعطيل السحب الأفقي</string>
+  <string name="morphe_hide_shorts_posts_title">إخفاء المنشورات</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">إخفاء تسميات زر الإجراء</string>
   <string name="morphe_hide_shorts_ai_button_title">إخفاء زر الذكاء الاصطناعي</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">إخفاء علامة \'مُدبلج تلقائيًا\'</string>
   <string name="morphe_hide_shorts_effect_button_title">إخفاء زر التأثير</string>
@@ -1245,7 +1250,6 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_hide_shorts_info_panel_title">إخفاء لوحة المعلومات</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">إخفاء التأثير الفوّار لـزر أعجبني</string>
-  <string name="morphe_hide_shorts_live_preview_title">إخفاء مشاهدة البث المباشر</string>
   <string name="morphe_hide_shorts_location_label_title">إخفاء تسمية الموقع</string>
   <string name="morphe_hide_shorts_new_posts_button_title">إخفاء زر \'منشورات جديدة\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">إخفاء أزرار واجهة التوقف</string>
@@ -1423,6 +1427,9 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_change_start_page_entry_your_clips">فيديوهاتك</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">تعطيل الاستئناف عند بدء التشغيل</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">تفعيل التمرير في وضع التصفح المتخفي</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">يعرض مقاطع Shorts الموصى بها أثناء التصفح المتخفي، دون استخدام سجل المشاهدة الخاص بك</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">فتح فيديوهات Shorts باستخدام</string>
   <string name="morphe_shorts_player_type_shorts">مشغل Shorts</string>
@@ -1439,17 +1446,11 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_shorts_autoplay_flyout_title_off">التشغيل التلقائي لفيديوهات Shorts · متوقف</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">تم تفعيل التشغيل التلقائي لفيديوهات Shorts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">تم إيقاف التشغيل التلقائي لفيديوهات Shorts</string>
-  <string name="morphe_skip_live_shorts_title">تخطي بث Shorts المباشر</string>
-  <string name="morphe_skip_live_shorts_summary">يتخطى البثوث المباشرة التي تظهر في خلاصة Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">عرض زر مسح الشاشة</string>
-  <string name="morphe_shorts_clear_screen_button_summary">يعرض زرًا أسفل زر القائمة في مشغل Shorts يقوم بإخفاء كل شيء فوق Short، تمامًا مثل خيار \"الشاشة النظيفة\" في القائمة</string>
-  <string name="morphe_shorts_clear_screen_button_label">مسح</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">إخفاء تسميات زر الإجراء</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">تسميات أزرار إجراءات Shorts مخفية، ويتم عرض أعداد الإعجابات والتعليقات</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">يتم عرض تسميات أزرار إجراءات Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">عرض زر \"مسح الشاشة\"</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">مسح الشاشة</string>
   <string name="morphe_shorts_download_action_button_title">عرض زر التنزيل</string>
-  <string name="morphe_shorts_download_action_button_summary">يظهر زر تنزيل أسفل زر القائمة في مشغل Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">التشغيل في الخلاصات</string>
   <string name="morphe_playback_in_feeds_entry_always_on">مفعّل دائمًا</string>

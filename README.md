@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.5.0-dev.7](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;278 patches total
+> **[v2.5.0-dev.8](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;282 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;63 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;64 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -65,8 +65,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable auto captions](#disable-auto-captions) | Adds an option to disable captions from being automatically enabled. |  |
 | [Disable dislike redirection](#disable-dislike-redirection) | Adds an option to prevent skipping to the next track when the dislike button is pressed. |  |
 | [Disable swipe to change track](#disable-swipe-to-change-track) | Adds options to disable changing the track by swiping left or right on the player or the miniplayer. |  |
+| [Discord Rich Presence](#discord-rich-presence) | Adds an option to show the playing track on your Discord profile. |  |
 | [Downloads](#downloads) | Adds support to download songs, albums, and playlists using the in-app download button, either inside YouTube Music or with an external downloader app, and exports songs and videos saved by the app to the device. |  |
-| [Enable audio/video switch](#enable-audio-video-switch) | Adds an option to switch between the audio and the video version of a track by redirecting videoId. |  |
+| [Enable audio/video switch](#enable-audio-video-switch) | Adds an option to switch between the song and the music video of a track without YouTube Music Premium, and for tracks the app has no other version for. |  |
 | [Enable debugging](#enable-debugging) | Adds options for debugging and exporting Morphe logs to the clipboard. |  |
 | [Enable exclusive audio playback](#enable-exclusive-audio-playback) | Enables the option to play audio without video. |  |
 | [Enable forced miniplayer](#enable-forced-miniplayer) | Adds an option to enable forced miniplayer when switching between music videos, podcasts, or songs. |  |
@@ -167,6 +168,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Double tap to seek](#double-tap-to-seek) | Adds additional double-tap to seek values to the YouTube settings menu. |  |
 | [Download post images](#download-post-images) | Adds a button and a menu item to download the images and GIFs of posts. |  |
 | [Downloads](#downloads) | Adds support to download videos with an external downloader app using the in-app download button or a video player action button, adds an option to download videos in-app, and exports saved videos to the device. |  |
+| [Enable Shorts scrolling in incognito](#enable-shorts-scrolling-in-incognito) | Adds an option to scroll through Shorts while in incognito mode. |  |
 | [Enable debugging](#enable-debugging) | Adds options for debugging and exporting Morphe logs to the clipboard. |  |
 | [Exit fullscreen mode](#exit-fullscreen-mode) | Adds options to automatically exit fullscreen mode when a video reaches the end. |  |
 | [Feed card layout](#feed-card-layout) | Adds an option to show or hide the card layout of feed videos, which YouTube sends as an A/B test. |  |
@@ -236,10 +238,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Seekbar](#seekbar) | Adds options to show old seekbar thumbnails, disable precise seeking when swiping up on the seekbar, slide to seek instead of playing at 2x speed when pressing and holding, tapping the player seekbar to seek, hiding the video player seekbar, enabling seeking in live streams, customizing the seekbar thumb with an image or GIF, moving the seekbar progress continuously, and expanding the live stream DVR duration. |  |
 | [Series tracking](#series-tracking) | Adds a series library to History with local progress and episode continuation. This patch works with YouTube 21.02 and newer. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube settings screen by their visible name. |  |
-| [Shorts action buttons](#shorts-action-buttons) | Adds clear screen and download buttons to the Shorts player, and an option to hide the labels of the Shorts action buttons. The clear screen button works with YouTube 21.20 and newer. |  |
+| [Shorts action buttons](#shorts-action-buttons) | Adds Clear Screen and Download buttons to the Shorts player. The Clear Screen button works with YouTube 21.20 and newer. |  |
 | [Shorts autoplay](#shorts-autoplay) | Adds options to automatically play the next Short, and a Shorts player menu item to turn it on or off. |  |
 | [Shorts icon style](#shorts-icon-style) | Adds an option to change the style of the Shorts action button icons. | • Custom icons |
-| [Skip live Shorts](#skip-live-shorts) | Automatically skips live streams that appear in the Shorts feed. |  |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
 | [Snackbar](#snackbar) | Adds options to hide the snackbar or change its colors and shape. |  |
 | [SponsorBlock](#sponsorblock) | Adds options to enable and configure SponsorBlock, which can skip undesired video segments such as sponsored content. |  |
@@ -260,7 +261,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;78 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;81 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -276,7 +277,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Collapse all comments](#collapse-all-comments) | Adds an option to show a button next to the comment count of a post that collapses or expands all comments. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Colorize comment indent lines](#colorize-comment-indent-lines) | Adds an option to give each reply level in a comment thread its own line color. |  |
 | [Comment emoji reply](#comment-emoji-reply) | Adds an option to reply to a comment with an emoji by pressing and holding it. This patch works with Reddit 2026.40.0 and newer. |  |
+| [Content-type filter](#content-type-filter) | Adds an option to show only video, image, text or link posts in the Home and Popular feeds. |  |
 | [Copy text](#copy-text) | Adds an option to make post and comment text selectable and copyable. This patch works with Reddit 2026.24.0 and newer. |  |
+| [Custom Feeds sidebar row](#custom-feeds-sidebar-row) | Adds an option to show Custom Feeds as its own row above Favorites in the sidebar. |  |
 | [Custom branding name for Reddit](#custom-branding-name-for-reddit) | Changes the Reddit app name to the name specified in patch options. | • App name |
 | [Custom font](#custom-font) | Adds an option to replace Reddit Sans / Roboto with a custom TTF or OTF font file at runtime. |  |
 | [Customize navigation bar](#customize-navigation-bar) | Adds options to restyle the bottom navigation bar, or the side rail on tablets, as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer. |  |
@@ -291,10 +294,11 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable trackers](#disable-trackers) | Disables the AppsFlyer attribution SDK and Firebase Analytics, Crashlytics and Sessions data collection. |  |
 | [Double-tap to upvote](#double-tap-to-upvote) | Adds an option to upvote a post in the feed by double-tapping it. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Download all from gallery](#download-all-from-gallery) | Adds an option to download every item of a gallery post with the Download button of the share sheet. This patch works with Reddit 2026.44.0 and newer. |  |
-| [Download location](#download-location) | Adds options to choose the folder and file name of downloaded images and videos, which can use the subreddit, author and account, and can be set per account. |  |
+| [Download location](#download-location) | Adds options to choose the folder and file name of downloaded images and videos, which can use the subreddit, author, post id and account, and can be set per account. |  |
 | [Enable debugging](#enable-debugging) | Adds options for exporting Morphe logs and for blocking or forcing Reddit experiments. |  |
 | [Feed auto-scroll](#feed-auto-scroll) | Adds an option to slowly scroll the feed on screen automatically. |  |
 | [Feed media max height](#feed-media-max-height) | Adds an option to change the maximum height of images, videos and galleries in the feed. |  |
+| [Finer text size](#finer-text-size) | Adds an option to give the Increase text size slider finer steps, from 85% to 200%. |  |
 | [Flair filters](#flair-filters) | Adds an option to hide feed posts with a flair of a community. |  |
 | [Force system font](#force-system-font) | Adds an option that renders Reddit with the device system font instead of Reddit Sans / Roboto. |  |
 | [Full width feed media](#full-width-feed-media) | Adds an option to show images and videos edge to edge in the feed and post details, without side padding and rounded corners. |  |
@@ -314,7 +318,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide home tabs](#hide-home-tabs) | Adds options to hide the For You, Following and Popular tabs of the home feed. This patch works with Reddit 2026.40.0 and later. |  |
 | [Hide interactive posts](#hide-interactive-posts) | Adds an option to hide game and other interactive app posts from the home feed and other recommended feeds. |  |
 | [Hide media viewer components](#hide-media-viewer-components) | Adds options to hide the "See the conversation" button, the title, buttons and video controls of the media viewer, and the status bar with them. Hiding the title, buttons and video controls requires Reddit 2026.38.0 or newer, and hiding the status bar requires Reddit 2026.40.0 or newer. |  |
-| [Hide navigation buttons](#hide-navigation-buttons) | Adds an editor to reorder, remove and add back buttons in the navigation bar, and an option to show a Create post button in communities when the Create button is removed. |  |
+| [Hide navigation buttons](#hide-navigation-buttons) | Adds an editor to reorder, remove and add back buttons or add shortcut buttons in the navigation bar, and an option to show a Create post button in communities when the Create button is removed. |  |
 | [Hide post buttons](#hide-post-buttons) | Adds options to hide the buttons of posts in the feeds, the post detail screen and the media viewer, such as the Join, vote, comment, award, repost and share buttons. Hiding the buttons below posts works with Reddit 2026.24.0 and newer. |  |
 | [Hide sidebar components](#hide-sidebar-components) | Adds options to hide the sidebar components. |  |
 | [Hide suspension banner](#hide-suspension-banner) | Adds an option to hide the banner shown while your account is suspended or banned. |  |
@@ -334,7 +338,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Private browsing mode](#private-browsing-mode) | Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.43.0 to 2026.47.0. |  |
 | [Redgifs audio](#redgifs-audio) | Adds an option to play the original Redgifs video, which has audio, instead of Reddit's silent copy. |  |
 | [Remember collapsed comments](#remember-collapsed-comments) | Adds an option to keep comments you collapsed collapsed when reopening a post. |  |
-| [Remove subreddit dialog](#remove-subreddit-dialog) | Adds options to remove the NSFW community warning and notifications suggestion dialogs by dismissing them automatically. |  |
+| [Remove subreddit dialog](#remove-subreddit-dialog) | Adds options to remove the NSFW community warning, mature post and notifications suggestion dialogs by dismissing them automatically. |  |
 | [Repost button downloads](#repost-button-downloads) | Adds an option to turn the Repost button below posts into a Download button. This patch works with Reddit 2026.44.0 and newer. |  |
 | [Sanitize sharing links](#sanitize-sharing-links) | Adds options to remove tracking query parameters from shared links and to share them with an embed-friendly domain. |  |
 | [Search hidden profiles](#search-hidden-profiles) | Adds an option to make the profile search find the posts of profiles that hide their posts or comments. |  |
@@ -346,7 +350,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Start as guest](#start-as-guest) | Skips the forced startup login screen using Reddit's native guest browsing mode. |  |
 | [Swipe up for comments](#swipe-up-for-comments) | Adds an option to open the comments by swiping up in the media viewer, and to swipe sideways for the next post. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Tablet grid feed](#tablet-grid-feed) | Adds an option to show feeds as a grid with 2 or 3 columns on tablets. |  |
-| [Theme](#theme) | Adds options to change the background color of the light and dark themes. This patch works with Reddit 2026.37.0 and newer. |  |
+| [Theme](#theme) | Adds options to change the background, secondary background and accent colors of the light and dark themes, and to color the Reddit logo. This patch works with Reddit 2026.37.0 and newer. |  |
 | [Video playback speed](#video-playback-speed) | Adds an option to show Reddit's playback speed controls in the full-screen video player. This patch works with Reddit 2026.40.0 and newer. |  |
 
 </details>

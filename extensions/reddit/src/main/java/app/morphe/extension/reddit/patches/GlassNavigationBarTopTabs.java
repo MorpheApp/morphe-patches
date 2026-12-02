@@ -22,6 +22,7 @@ import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 
@@ -56,7 +57,7 @@ public final class GlassNavigationBarTopTabs {
         @Override
         public Object invoke(ContentDrawScope scope) {
             try {
-                if (isActive()) {
+                if (isCapsuleActive()) {
                     drawCapsule(scope);
                 }
             } catch (Exception ex) {
@@ -80,7 +81,7 @@ public final class GlassNavigationBarTopTabs {
         @Override
         public Object invoke(ContentDrawScope scope) {
             try {
-                if (isActive()) {
+                if (isCapsuleActive()) {
                     drawSelectedPill(scope);
                     return null;
                 }
@@ -121,6 +122,7 @@ public final class GlassNavigationBarTopTabs {
     private static final float HEADER_HEIGHT_DP = 8;
     private static final float CAPSULE_MARGIN_DP = 4;
     private static final float TOP_BAR_GLASS_GAP_DP = 8;
+    private static final float DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP = 48;
     private static final float SELECTED_PILL_INSET_X_DP = 2;
     private static final float SELECTED_PILL_INSET_Y_DP = 4;
     private static final float TAB_CORNER_RADIUS_DP = 100;
@@ -137,6 +139,12 @@ public final class GlassNavigationBarTopTabs {
 
     private static final boolean ENABLED = GlassNavigationBarPatch.isSearchButtonEnabled()
             && Settings.GLASS_NAVIGATION_BAR_TOP_TABS.get();
+    private static final boolean GLASS_TABS = ENABLED
+            && Settings.GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.get();
+    private static final int HEIGHT_PERCENT = SeekBarPreference.clampToRange(
+            Settings.GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT);
+    private static final int WIDTH_PERCENT = SeekBarPreference.clampToRange(
+            Settings.GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH);
 
     /**
      * Read when the top bar is drawn, so Compose draws it again when the feed on screen changes.
@@ -174,6 +182,10 @@ public final class GlassNavigationBarTopTabs {
 
     private static boolean isActive() {
         return ENABLED && GlassNavigationBarPatch.isSearchButtonActive();
+    }
+
+    private static boolean isCapsuleActive() {
+        return isActive() && GLASS_TABS;
     }
 
     /**
@@ -326,8 +338,11 @@ public final class GlassNavigationBarTopTabs {
             // its full height in the top bar row.
             if (tabsModifier == null) {
                 Modifier weight = (Modifier) ComposeUtils.newWeightModifier(TABS_WEIGHT, true);
+                final float extraDp = WIDTH_PERCENT >= 100
+                        ? 0
+                        : getTabsAreaDp() * (100 - WIDTH_PERCENT) / 200f;
                 final float gap = GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP / 2
-                        + TOP_BAR_GLASS_GAP_DP - CAPSULE_MARGIN_DP;
+                        + TOP_BAR_GLASS_GAP_DP - CAPSULE_MARGIN_DP + extraDp;
                 tabsModifier = ((Modifier) weight.patch_padding(gap, 0, gap, 0))
                         .patch_drawWithContent(CapsuleDraw.INSTANCE);
             }
@@ -447,7 +462,7 @@ public final class GlassNavigationBarTopTabs {
 
         try {
             // Other tab rows use the same indicator.
-            if (isActive() && pagerRef != null && pagerRef.get() == pager) {
+            if (isCapsuleActive() && pagerRef != null && pagerRef.get() == pager) {
                 return modifier.patch_drawWithContent(SelectedPillDraw.INSTANCE);
             }
         } catch (Exception ex) {
@@ -470,13 +485,23 @@ public final class GlassNavigationBarTopTabs {
         return TEXT_UNIT_TYPE_SP | (Float.floatToRawIntBits(value) & 0xFFFFFFFFL);
     }
 
+    private static float getTabsAreaDp() {
+        final float buttonGlassPx = GlassNavigationBarPatch.getTopBarButtonGlassHeightPx();
+        final float topBarButtonDiameterDp = buttonGlassPx > 0
+                ? buttonGlassPx / getDensity()
+                : DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP;
+        return Math.max(0, GlassNavigationBarPatch.getScreenWidthDp()
+                - 2 * (topBarButtonDiameterDp + GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP
+                        + TOP_BAR_GLASS_GAP_DP));
+    }
+
     private static void drawCapsule(ContentDrawScope scope) {
         final long size = scope.patch_getSize();
         final float width = unpackFirst(size);
         final float height = unpackSecond(size);
         final float marginX = CAPSULE_MARGIN_DP * getDensity();
         final float buttonHeight = GlassNavigationBarPatch.getTopBarButtonGlassHeightPx();
-        final float capsuleHeight = buttonHeight > 0 ? buttonHeight : height;
+        final float capsuleHeight = (buttonHeight > 0 ? buttonHeight : height) * HEIGHT_PERCENT / 100f;
 
         tabsHeightPx = height;
         capsuleHeightPx = capsuleHeight;

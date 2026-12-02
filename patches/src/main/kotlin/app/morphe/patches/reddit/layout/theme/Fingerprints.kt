@@ -16,6 +16,8 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object NeutralPaletteToStringFingerprint : Fingerprint(
@@ -216,5 +218,107 @@ internal object SheetIndicatorConstructorFingerprint : Fingerprint(
             smali = "Landroid/graphics/drawable/GradientDrawable;->setColor(I)V",
             location = MatchAfterWithin(3)
         )
+    )
+)
+
+/**
+ * Loads a Reddit logo drawable.
+ */
+internal sealed class LogoFingerprint(val drawableName: String) : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, drawableName)
+    )
+)
+
+internal object BrandFullColorLogoFingerprint : LogoFingerprint("icon_brand_full_color")
+
+internal object SnooLogoFingerprint : LogoFingerprint("icon_snoo_logo")
+
+/**
+ * Snoo of the search bar.
+ */
+internal object SearchSnooLogoFingerprint : LogoFingerprint("icon_global_search_snoo")
+
+/**
+ * Sets the XML theme of an activity before its views are created.
+ */
+internal object ThemeDelegateOnCreateFingerprint : Fingerprint(
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        string("RedditThemeDelegate.onPreCreate"),
+        methodCall(definingClass = "Landroid/content/Context;", name = "setTheme")
+    )
+)
+
+/**
+ * Extension stub flipped to true on Reddit versions that support Material You accents.
+ */
+internal object IsAccentSupportedFingerprint : Fingerprint(
+    definingClass = EXTENSION_CLASS,
+    name = "isAccentSupported",
+    returnType = "Z",
+    parameters = listOf()
+)
+
+/**
+ * Static initializer of the Compose color palette, containing the stock accent and brand constants.
+ */
+internal object ColorPaletteFingerprint : Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    filters = listOf(
+        literal(0xFFF7F8FDL),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("J"),
+            returnType = "J",
+            location = MatchAfterWithin(3)
+        ),
+        literal(0xFF1870F4L),
+        literal(0xFFFF4500L)
+    )
+)
+
+/**
+ * String representation of the Compose brand colors.
+ */
+private object BrandColorsToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("Brand(background=")
+    )
+)
+
+/**
+ * Getter returning one of the Compose brand colors.
+ */
+internal object BrandColorGetterFingerprint : Fingerprint(
+    classFingerprint = BrandColorsToStringFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "J",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(name = "getValue", returnType = "Ljava/lang/Object;"),
+        opcode(Opcode.RETURN_WIDE)
+    )
+)
+
+/**
+ * String representation of the Compose primary button colors, calling the color getter first.
+ */
+internal object PrimaryColorsToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = listOf(),
+            returnType = "J"
+        ),
+        string("Primary(background=")
     )
 )

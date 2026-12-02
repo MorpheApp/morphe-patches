@@ -235,7 +235,7 @@ internal object ReelSequenceResponseFingerprint : Fingerprint(
 )
 
 /**
- * 20.51 - 21.22
+ * 20.26 - 21.22
  */
 internal object ReelSequenceResponseLegacyFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),

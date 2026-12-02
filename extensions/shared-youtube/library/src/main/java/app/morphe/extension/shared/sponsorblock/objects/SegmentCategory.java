@@ -1,3 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.shared.sponsorblock.objects;
 
 import static app.morphe.extension.shared.StringRef.sf;
@@ -90,6 +100,11 @@ public enum SegmentCategory {
      */
     public static String sponsorBlockAPIFetchCategories = "[]";
 
+    /**
+     * Same as {@link #sponsorBlockAPIFetchCategories} with chapters included.
+     */
+    public static String sponsorBlockAPIFetchCategoriesWithChapters = "[%22" + SponsorChapter.API_KEY + "%22]";
+
     static {
         for (SegmentCategory value : categoriesWithoutUnsubmitted)
             mValuesMap.put(value.keyValue, value);
@@ -152,6 +167,9 @@ public enum SegmentCategory {
             sponsorBlockAPIFetchCategories = "[]";
         else
             sponsorBlockAPIFetchCategories = "[%22" + TextUtils.join("%22,%22", enabledCategories) + "%22]";
+
+        enabledCategories.add(SponsorChapter.API_KEY);
+        sponsorBlockAPIFetchCategoriesWithChapters = "[%22" + TextUtils.join("%22,%22", enabledCategories) + "%22]";
     }
 
     /**

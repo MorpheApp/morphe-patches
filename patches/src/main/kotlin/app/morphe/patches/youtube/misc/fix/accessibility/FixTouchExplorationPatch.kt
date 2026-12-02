@@ -8,16 +8,13 @@
 package app.morphe.patches.youtube.misc.fix.accessibility
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 /**
  * Touch exploration events can loop between Litho's TouchDelegate and ComponentHost, causing StackOverflowError.
@@ -39,19 +36,15 @@ internal val fixTouchExplorationPatch = patch(
         } else {
             val classDef = TouchDelegateConstructorFingerprint.classDef
 
-            classDef.methods.add(
-                ImmutableMethod(
-                    classDef.type,
-                    "onTouchExplorationHoverEvent",
-                    listOf(ImmutableMethodParameter("Landroid/view/MotionEvent;", null, null)),
-                    "Z",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(2),
-                ).toMutable().apply {
-                    returnEarly(false)
-                }
+            classDef.addMethod(
+                name = "onTouchExplorationHoverEvent",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = "Z",
+                parameters = listOf("Landroid/view/MotionEvent;"),
+                smali = """
+                    const/4 v0, 0x0
+                    return v0
+                """
             )
         }
     }

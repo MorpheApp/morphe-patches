@@ -10,6 +10,7 @@ package app.morphe.extension.shared.sponsorblock;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.List;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Utils;
@@ -20,6 +21,7 @@ import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 
 /**
@@ -160,6 +162,9 @@ public final class SponsorBlockApi {
 
         /** Adjusted skipped-segment toast duration, in ms. */
         long toastOnSkipDurationMs();
+
+        /** Whether chapters are fetched together with the segments, and passed to {@link UiBridge#setChapters(List)}. */
+        boolean fetchChapters();
     }
 
     /**
@@ -226,6 +231,13 @@ public final class SponsorBlockApi {
          */
         void clearUnsubmittedSegmentTimes();
 
+        /**
+         * Called on the main thread with the chapters of the current video, if
+         * {@link SettingsAdapter#fetchChapters()} is enabled and the video has chapters.
+         * Called again after a chapter is removed, with an empty list if no chapters are left.
+         */
+        void setChapters(@NonNull List<SponsorChapter> chapters);
+
         UiBridge NO_OP = new UiBridge() {
             @Override public void showSkipSegmentButton(@NonNull SponsorSegment segment) {}
             @Override public void hideSkipSegmentButton() {}
@@ -238,6 +250,7 @@ public final class SponsorBlockApi {
             }
             @Override public void notifyNewSegmentPreviewed() {}
             @Override public void clearUnsubmittedSegmentTimes() {}
+            @Override public void setChapters(@NonNull List<SponsorChapter> chapters) {}
         };
     }
 

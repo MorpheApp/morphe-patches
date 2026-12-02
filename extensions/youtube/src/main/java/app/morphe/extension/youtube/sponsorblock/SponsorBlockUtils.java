@@ -45,6 +45,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
@@ -145,26 +146,31 @@ public class SponsorBlockUtils {
         );
         dialogPair.first.show();
     }
+    private static CharSequence[] getVoteOptionTitles(SegmentVote[] voteOptions, boolean isLocked) {
+        final int voteOptionsLength = voteOptions.length;
+        final boolean userIsVip = Settings.SB_USER_IS_VIP.get();
+        CharSequence[] items = new CharSequence[voteOptionsLength];
+
+        for (int i = 0; i < voteOptionsLength; i++) {
+            SegmentVote voteOption = voteOptions[i];
+            CharSequence title = voteOption.title.toString();
+            if (userIsVip && isLocked && voteOption.highlightIfVipAndVideoIsLocked) {
+                SpannableString coloredTitle = new SpannableString(title);
+                coloredTitle.setSpan(new ForegroundColorSpan(LOCKED_COLOR),
+                        0, title.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                title = coloredTitle;
+            }
+            items[i] = title;
+        }
+        return items;
+    }
+
     private static void onSegmentVoteClicked(Context context, SponsorSegment segment) {
         try {
             SegmentVote[] voteOptions = (segment.category == SegmentCategory.HIGHLIGHT)
                     ? SegmentVote.voteTypesWithoutCategoryChange // Highlight segments cannot change category.
                     : SegmentVote.values();
-            final int voteOptionsLength = voteOptions.length;
-            final boolean userIsVip = Settings.SB_USER_IS_VIP.get();
-            CharSequence[] items = new CharSequence[voteOptionsLength];
-
-            for (int i = 0; i < voteOptionsLength; i++) {
-                SegmentVote voteOption = voteOptions[i];
-                CharSequence title = voteOption.title.toString();
-                if (userIsVip && segment.isLocked && voteOption.highlightIfVipAndVideoIsLocked) {
-                    SpannableString coloredTitle = new SpannableString(title);
-                    coloredTitle.setSpan(new ForegroundColorSpan(LOCKED_COLOR),
-                            0, title.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    title = coloredTitle;
-                }
-                items[i] = title;
-            }
+            CharSequence[] items = getVoteOptionTitles(voteOptions, segment.isLocked);
 
             new AlertDialog.Builder(context).setItems(items, (dialog1, which1) -> {
                 SegmentVote voteOption = voteOptions[which1];
@@ -180,6 +186,24 @@ public class SponsorBlockUtils {
             }).show();
         } catch (Exception ex) {
             Logger.printException(() -> "onSegmentVoteClicked failure", ex);
+        }
+    }
+
+    private static void onChapterVoteClicked(Context context, SponsorChapter chapter) {
+        try {
+            // Chapters have only one category.
+            SegmentVote[] voteOptions = SegmentVote.voteTypesWithoutCategoryChange;
+            CharSequence[] items = getVoteOptionTitles(voteOptions, chapter.isLocked);
+
+            new AlertDialog.Builder(context).setItems(items, (dialog, which) -> {
+                SegmentVote voteOption = voteOptions[which];
+                SBRequester.voteForChapterOnBackgroundThread(chapter, voteOption,
+                        voteOption == SegmentVote.DOWNVOTE
+                                ? () -> SegmentPlaybackController.removeChapter(chapter)
+                                : null);
+            }).show();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onChapterVoteClicked failure", ex);
         }
     }
 
@@ -365,74 +389,80 @@ public class SponsorBlockUtils {
         try {
             Utils.verifyOnMainThread();
             SponsorSegment[] segments = SegmentPlaybackController.getSegments();
-            if (segments == null || segments.length == 0) {
-                // Button is hidden if no segments exist.
+            SponsorChapter[] chapters = SegmentPlaybackController.getChapters();
+
+            List<CharSequence> titleList = new ArrayList<>();
+            List<Runnable> voteActions = new ArrayList<>();
+            if (segments != null) {
+                for (SponsorSegment segment : segments) {
+                    if (segment.category == SegmentCategory.UNSUBMITTED) {
+                        continue;
+                    }
+
+                    String startTime = formatSegmentTime(segment.start);
+                    String time = segment.category == SegmentCategory.HIGHLIGHT
+                            ? startTime
+                            : str("morphe_sb_vote_segment_time_to_from", startTime, formatSegmentTime(segment.end));
+                    titleList.add(createVoteItemTitle(segment.category.getTitleWithColorDot(),
+                            time, segment.votes, segment.isLocked));
+                    voteActions.add(() -> onSegmentVoteClicked(context, segment));
+                }
+            }
+            if (chapters != null) {
+                for (SponsorChapter chapter : chapters) {
+                    String time = str("morphe_sb_vote_segment_time_to_from",
+                            formatSegmentTime(chapter.start), formatSegmentTime(chapter.end));
+                    titleList.add(createVoteItemTitle(str("morphe_sb_vote_chapter_title", chapter.title),
+                            time, chapter.votes, chapter.isLocked));
+                    voteActions.add(() -> onChapterVoteClicked(context, chapter));
+                }
+            }
+
+            if (titleList.isEmpty()) {
+                // Button is hidden if no segments or chapters exist.
                 // But if prior video had segments, and current video does not,
                 // then the button persists until the overlay fades out (this is intentional, as abruptly hiding the button is jarring).
                 Utils.showSnackbarShort(str("morphe_sb_vote_no_segments"));
                 return;
             }
 
-            final int numberOfSegments = segments.length;
-            List<CharSequence> titleList = new ArrayList<>(numberOfSegments);
-            List<SponsorSegment> segmentList = new ArrayList<>(numberOfSegments);
-            for (SponsorSegment segment : segments) {
-                if (segment.category == SegmentCategory.UNSUBMITTED) {
-                    continue;
-                }
-
-                SpannableStringBuilder spannableBuilder = new SpannableStringBuilder();
-
-                spannableBuilder.append(segment.category.getTitleWithColorDot());
-                spannableBuilder.append('\n');
-
-                String startTime = formatSegmentTime(segment.start);
-                if (segment.category == SegmentCategory.HIGHLIGHT) {
-                    spannableBuilder.append(startTime);
-                } else {
-                    String toFromString = str("morphe_sb_vote_segment_time_to_from",
-                            startTime, formatSegmentTime(segment.end));
-                    spannableBuilder.append(toFromString);
-                }
-
-                spannableBuilder.setSpan(new StyleSpan(Typeface.BOLD),
-                        0, spannableBuilder.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-                spannableBuilder.append('\n');
-                final int scoreStart = spannableBuilder.length();
-                spannableBuilder.append(str("morphe_sb_vote_segment_score",
-                        statsNumberFormatter.format(segment.votes)));
-                if (segment.isLocked) {
-                    spannableBuilder.append(" · ").append(str("morphe_sb_vote_segment_locked"));
-                }
-                final int scoreEnd = spannableBuilder.length();
-                spannableBuilder.setSpan(new RelativeSizeSpan(SCORE_TEXT_SIZE),
-                        scoreStart, scoreEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                // Fade the text color of the dialog theme, which differs from the app theme.
-                spannableBuilder.setSpan(new CharacterStyle() {
-                    @Override
-                    public void updateDrawState(TextPaint paint) {
-                        paint.setAlpha(SCORE_TEXT_ALPHA);
-                    }
-                }, scoreStart, scoreEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-                titleList.add(spannableBuilder);
-                segmentList.add(segment);
-            }
-
-            if (titleList.isEmpty()) {
-                Utils.showSnackbarShort(str("morphe_sb_vote_no_segments"));
-                return;
-            }
-
             CharSequence[] titles = titleList.toArray(new CharSequence[0]);
-            SponsorSegment[] filteredSegments = segmentList.toArray(new SponsorSegment[0]);
-
             new AlertDialog.Builder(context).setItems(titles, (dialog, which) ->
-                    onSegmentVoteClicked(context, filteredSegments[which])).show();
+                    voteActions.get(which).run()).show();
         } catch (Exception ex) {
             Logger.printException(() -> "onVotingClicked failure", ex);
         }
+    }
+
+    /**
+     * @return A voting dialog item with the title and time in bold, and the score below them.
+     */
+    private static CharSequence createVoteItemTitle(CharSequence title, String time, int votes, boolean isLocked) {
+        SpannableStringBuilder spannableBuilder = new SpannableStringBuilder();
+        spannableBuilder.append(title);
+        spannableBuilder.append('\n');
+        spannableBuilder.append(time);
+        spannableBuilder.setSpan(new StyleSpan(Typeface.BOLD),
+                0, spannableBuilder.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        spannableBuilder.append('\n');
+        final int scoreStart = spannableBuilder.length();
+        spannableBuilder.append(str("morphe_sb_vote_segment_votes",
+                statsNumberFormatter.format(votes)));
+        if (isLocked) {
+            spannableBuilder.append(" · ").append(str("morphe_sb_vote_segment_locked"));
+        }
+        final int scoreEnd = spannableBuilder.length();
+        spannableBuilder.setSpan(new RelativeSizeSpan(SCORE_TEXT_SIZE),
+                scoreStart, scoreEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // Fade the text color of the dialog theme, which differs from the app theme.
+        spannableBuilder.setSpan(new CharacterStyle() {
+            @Override
+            public void updateDrawState(TextPaint paint) {
+                paint.setAlpha(SCORE_TEXT_ALPHA);
+            }
+        }, scoreStart, scoreEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return spannableBuilder;
     }
 
     private static void onNewCategorySelect(SponsorSegment segment, Context context) {

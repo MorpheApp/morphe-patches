@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Iespējot audio/video pārslēgumu</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Mēģiniet pārslēgties starp audio celiņa versiju un oficiālo mūzikas video</string>
+  <string name="morphe_music_audio_video_switch_no_video">Šai dziesmai nav atrasts mūzikas klipa</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Šim mūzikas klipam nav atrasta dziesma</string>
   <string name="morphe_music_auto_song_version_title">Vienmēr atskaņot dziesmas versiju</string>
   <string name="morphe_music_auto_song_version_summary">Aizstāj oficiālos mūzikas video rindā ar atbilstošo dziesmu. aprasa: lietotnes iestatījumam \"Neatskaņot mūzikas video\" ir jābūt ieslēgtam. Dziesmas bez precīza atbilstošuma paliek nemainītas</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automātiski sinhronizē jūsu YouTube Music lietojumu ar jūsu Last.fm vai ListenBrainz profilu
 
 Lai nodrošinātu, ka scrobbling tiek sinhronizēts fona atskaņošanas laikā, pārliecinieties, ka YouTube Music lietotnes akumulatora lietojums ir iestatīts uz \"Bez ierobežojumiem\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Rādīt atskaņotā izpildījuma informāciju savā Discord profilā</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Ienablekt Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord konts</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Pierakstīts kā %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nav pierakstīts. Pieskarieties, lai pierakstītos</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nav nepieciešams, šīs ierīces Discord lietotne rāda iz tracksuitu. Pieskarieties, lai tomēr pierakstītos</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Neizdevās pierakstīties Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Neizdevās pierakstīties Discord, nav instalēta tīmekļa pārlūka</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Rādīt</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Rādīt laika zīmes</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Rādīt trekam iztekējošo un atlikušo laiku</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Rādīt albuma nosaukumu</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Rādīt albuma nosaukumu kopā ar vāršanumu</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Rādīt pogu</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver gludņu YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Slēpt, kad ir uzpauzēts</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Noņemt gludņu no sava profila, kamēr atskaņošana ir uzpauzēta</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Notīrīt metadatumus</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Noņemt liekus elementus, piemēram, \"Official Video\", \"Remastered\" un \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Teksts</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktīvității nosaukums</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Mākslinieks</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dziesmas nosaukums</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Pirmā rindas</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Rezervētāji: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Otrā rindā</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Rezervācijas: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Pogas apraksts</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Pogas teksts, kas atver treku</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā trekā jūsu Discord profilā
+
+Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
+
+Ja treks netiek rādīts, Discord aktivitātes privātuma iestatījumos ieslēdziet \"Kopīgot savas noteiktās aktivitātes ar citiem\"
+
+Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulatora izmantošanu iestati uz \"Bez ierobežojumiem\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Izlaist trekus, kurus kopiena ir ziņojusi kā AI mākslinieku</string>
@@ -769,6 +813,21 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mediasession_summary">Rāda pašreizējo rindu bloķētā ekrānā, Android Auto un Bluetooth režīmā</string>
   <string name="morphe_music_lyrics_miniplayer_title">Rādīt dziesmu tekstus miniatskaņotājā</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Rāda pašreizējo rindu minimālais spēlētājā, pārvietojot izpildījumu uz apakštitru sadaļu</string>
+  <string name="morphe_music_lyrics_player_live_title">Rādīt tiešraides dziesmu tekstus zem trekā nosaukuma</string>
+  <string name="morphe_music_lyrics_player_live_summary">Rāda sinhronizētu vienas rindas karaoke prizksubseteq zem dziesmas nosaukuma un izpildītāja. Seko tikai aktīvajam tulkojumam, tikai romanizācijai vai dualajam režīmam</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Tiek meklēts dziesmas teksts</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Dziesma sākas</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Mūzika sākas</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Ievads</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Drīz sāksies</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentāls</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentālā pauze</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Mūzikālā pauze</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interlūdija</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Dziesmas teksts beidzās</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Dziesmas teksta beigas</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentāla noslēguma daļa</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Noslēgums</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Dziesmas nosaukuma/izpildītāja formāts</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Treka formāts, kas tiek rādīts kopā ar tekstu miniatūrajā spēlētājā un MediaSession. {t} ir nosaukums, {a} ir izpildītājs un {v} ir versija, piemēram, Acoustic, ja teksta avots to nodrošina. Teksts starp divām kolu zīmēm tiek rādīts tikai tad, ja katram mainīgajam tajā ir vērtība; rakstiet \\:, lai ievietotu parastu kolu zīmi. Katra rinda tiek rādīta pēc kārtas, mainoties dziesmas tekstam</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Teksta rindas formāts</string>

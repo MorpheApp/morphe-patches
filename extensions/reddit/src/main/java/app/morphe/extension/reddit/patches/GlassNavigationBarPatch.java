@@ -316,6 +316,8 @@ public final class GlassNavigationBarPatch {
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
+    private static final boolean SEARCH_TAB_ADDED = SEARCH_BUTTON_ENABLED
+            && HideNavigationButtonsPatch.isSearchTabAdded();
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
@@ -428,10 +430,10 @@ public final class GlassNavigationBarPatch {
 
             setRailShown(false);
 
-            // The buttons sit inside the capsule, which ends before the search button when active.
+            // The buttons sit inside the capsule, which ends before the search button when shown.
             final float start = getSidePadding(getScreenWidthDp())
                     + BAR_CAPSULE_INSET_DP * WIDTH_PERCENT / 100;
-            final float end = isSearchButtonActive()
+            final float end = isSearchButtonShown()
                     ? start + BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 + SEARCH_BUTTON_GAP_DP
                     : start;
             return modifier.patch_padding(start, 0, end, 0);
@@ -863,6 +865,13 @@ public final class GlassNavigationBarPatch {
         return SEARCH_BUTTON_ENABLED;
     }
 
+    /**
+     * @return If the round search button is shown, which it is not while Search is a navigation bar tab.
+     */
+    static boolean isSearchButtonShown() {
+        return isSearchButtonActive() && !SEARCH_TAB_ADDED;
+    }
+
     private static boolean isBarPillActive() {
         return GLASS_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
     }
@@ -889,7 +898,7 @@ public final class GlassNavigationBarPatch {
         }
     }
 
-    private static int getScreenWidthDp() {
+    static int getScreenWidthDp() {
         // Split screen windows are narrower than the display.
         Activity activity = Utils.getActivity();
         Context context = activity == null ? Utils.getContext() : activity;
@@ -955,7 +964,7 @@ public final class GlassNavigationBarPatch {
         }
 
         float capsuleWidth = width - 2 * left;
-        if (isSearchButtonActive()) {
+        if (isSearchButtonShown()) {
             // The search button is a circle as tall as the capsule, at the end of the bar.
             GlassNavigationBarSearchButton.setBounds(
                     Math.round(height),

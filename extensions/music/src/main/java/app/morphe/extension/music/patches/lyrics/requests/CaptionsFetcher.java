@@ -41,6 +41,7 @@ import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.potoken.PoTokenManager;
+import app.morphe.extension.shared.spoof.requests.VisitorIdRequester;
 
 @SuppressWarnings("unused")
 public final class CaptionsFetcher {
@@ -260,7 +261,8 @@ public final class CaptionsFetcher {
         String resolvedPoToken = extractPoToken(json);
         if (resolvedPoToken == null || resolvedPoToken.isEmpty()) {
             try {
-                resolvedPoToken = PoTokenManager.getPlayerPoToken(ClientType.ANDROID, videoId);
+                resolvedPoToken = PoTokenManager.getPlayerPoToken(videoId,
+                        VisitorIdRequester.getVisitorId(ClientType.ANDROID, null));
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not resolve a player PoToken", ex);
             }

@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Поставете го времетраењето за кое зачувувањето на известување ќе биде видливо</string>
   <string name="morphe_sb_video_length_without_segments_title">Прикажи ја должината на видеото без сегментите</string>
   <string name="morphe_sb_video_length_without_segments_summary">Одзема ги сите сегменти од вкупното време на видеото прикажано на лентата за премотување</string>
+  <string name="morphe_sb_chapters_title">Прикажи SponsorBlock поглавја</string>
+  <string name="morphe_sb_chapters_entry_1">Никогаш</string>
+  <string name="morphe_sb_chapters_entry_2">Предпочитај ги оригиналните поглавја</string>
+  <string name="morphe_sb_chapters_entry_3">Предпочитај ги SponsorBlock поглавјата</string>
+  <string name="morphe_sb_chapters_entry_4">Комбинирај со оригиналните поглавја</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Поглавја</string>
   <string name="morphe_sb_create_segment_category_title">Креирање нови сегменти</string>
   <string name="morphe_sb_create_new_segment_title">Прикажи го копчето \'Креирај нов сегмент\'</string>
   <string name="morphe_sb_create_new_segment_summary">Додава копче во видео плеерот кое ви овозможува да поднесете нови SponsorBlock сегменти</string>
@@ -148,9 +155,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s до %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Резултат: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Гласови %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Заклучено</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Поглавје: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Изберете ја категоријата на сегментот</string>
   <string name="morphe_sb_new_segment_disabled_category">Категоријата е оневозможена во поставките. Овозможете ја категоријата за да поднесете</string>
   <string name="morphe_sb_new_segment_title">Нов сегмент на SponsorBlock</string>

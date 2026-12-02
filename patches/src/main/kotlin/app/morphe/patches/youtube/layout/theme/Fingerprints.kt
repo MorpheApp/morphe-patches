@@ -505,3 +505,12 @@ internal object CinematicBackgroundPropertyFingerprint : Fingerprint(
         methodCall(smali = "Landroid/widget/FrameLayout;->setAlpha(F)V")
     )
 )
+
+/**
+ * 21.44+ Gives a page, such as the home feed, the background color the server sends for it.
+ */
+internal object PageServerBackgroundColorFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45874937L)
+    )
+)

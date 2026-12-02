@@ -152,38 +152,45 @@ public class ThemePatch extends BaseThemePatch {
      * gives the navigation bar a plain color, which with the light theme is a dark color of its own, and
      * shows the background of the app below the navigation bar, around the system navigation buttons.
      * The view the app dims the status bar with is empty and drawn over the player, and the app keeps writing
-     * the dimming into its background, so the color is its foreground. The icons of the status bar are light
-     * on it, as the app keeps the dark icons of the light theme.
+     * the dimming into its background, so the color is its foreground.
+     * With the dark color of the app, the bars keep the colors of the app.
+     * The icons of the status bar follow the color, see {@link #setShortsStatusBarIcons(View, boolean, Boolean, int)}.
      * The opaque navigation bar style paints the bars itself.
      */
     public static void setShortsSystemBarsColor(View bottomBarContainer) {
         try {
-            if (ThemeColorPatch.isAppDefaultDarkColor()
-                    || Settings.NAVIGATION_BAR_STYLE.get() == NavigationBarStyle.OPAQUE
+            if (Settings.NAVIGATION_BAR_STYLE.get() == NavigationBarStyle.OPAQUE
                     || bottomBarContainer == shortsSystemBarsContainer.get()) {
                 return;
             }
             shortsSystemBarsContainer = new WeakReference<>(bottomBarContainer);
 
-            final int color = ThemeUtils.getThemeDarkColor();
+            final boolean appDarkColor = ThemeColorPatch.isAppDefaultDarkColor();
+            final int color = appDarkColor ? Color.BLACK : ThemeUtils.getThemeDarkColor();
             View root = bottomBarContainer.getRootView();
 
             View statusBarView = root.findViewById(STATUS_BAR_VIEW_ID);
             if (statusBarView != null) {
-                Drawable foreground = new ColorDrawable(color);
-                // If the dark icons of the status bar were turned off for the Shorts player.
-                boolean[] darkIconsRemoved = {false};
+                Drawable foreground = appDarkColor ? null : new ColorDrawable(color);
+                // The icons the app showed before they were changed for the Shorts player.
+                Boolean[] appDarkIcons = {null};
                 statusBarView.getViewTreeObserver().addOnPreDrawListener(() -> {
                     final boolean open = ShortsPlayerState.isOpen();
-                    final Drawable current = statusBarView.getForeground();
-                    if (open && current != foreground) {
-                        statusBarView.setForeground(foreground);
-                    } else if (!open && current == foreground) {
-                        statusBarView.setForeground(null);
+                    if (foreground != null) {
+                        final Drawable current = statusBarView.getForeground();
+                        if (open && current != foreground) {
+                            statusBarView.setForeground(foreground);
+                        } else if (!open && current == foreground) {
+                            statusBarView.setForeground(null);
+                        }
                     }
-                    darkIconsRemoved[0] = setShortsStatusBarIcons(statusBarView, open, darkIconsRemoved[0]);
+                    appDarkIcons[0] = setShortsStatusBarIcons(statusBarView, open, appDarkIcons[0], color);
                     return true;
                 });
+            }
+
+            if (appDarkColor) {
+                return;
             }
 
             View pivotBar = bottomBarContainer.findViewById(PIVOT_BAR_ID);
@@ -226,47 +233,62 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * Turns off the dark icons of the status bar while the Shorts player is open,
-     * and turns them on again when it closes.
+     * Gives the status bar the icons with the higher contrast ratio on its color while the Shorts player is open,
+     * as defined by WCAG, and gives it the icons the app showed again when the player closes. The app keeps
+     * the icons of its theme over the player, such as the dark icons of the light theme over the black player.
+     * Also used by the opaque navigation bar style, which paints the status bar black over the Shorts player.
      *
-     * @param darkIconsRemoved If the dark icons were turned off for the Shorts player.
-     * @return If the dark icons are turned off for the Shorts player.
+     * @param color        The color behind the status bar while the Shorts player is open.
+     * @param appDarkIcons If the app showed dark icons before they were changed for the Shorts player,
+     *                     or null if they were not changed.
+     * @return The value of appDarkIcons for the next call.
      */
+    @Nullable
     @SuppressWarnings("deprecation")
-    private static boolean setShortsStatusBarIcons(View view, boolean shortsOpen, boolean darkIconsRemoved) {
+    public static Boolean setShortsStatusBarIcons(View view, boolean shortsOpen, @Nullable Boolean appDarkIcons,
+                                                  @ColorInt int color) {
+        if (!shortsOpen && appDarkIcons == null) {
+            return null;
+        }
+
+        final boolean darkIcons;
+        if (shortsOpen) {
+            // The icons are black or white, and the relative luminance of black is 0.
+            final float background = Color.luminance(color) + 0.05f;
+            darkIcons = background / 0.05f > 1.05f / background;
+        } else {
+            darkIcons = appDarkIcons;
+        }
+
+        final boolean currentDarkIcons;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowInsetsController controller = view.getWindowInsetsController();
-            if (controller == null) return darkIconsRemoved;
+            if (controller == null) return appDarkIcons;
 
             final int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-            final boolean darkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
-            if (shortsOpen && darkIcons) {
-                controller.setSystemBarsAppearance(0, lightBars);
-                return true;
+            currentDarkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
+            if (currentDarkIcons != darkIcons) {
+                controller.setSystemBarsAppearance(darkIcons ? lightBars : 0, lightBars);
             }
-            if (!shortsOpen && darkIconsRemoved) {
-                if (!darkIcons && !Utils.isDarkModeEnabled()) {
-                    controller.setSystemBarsAppearance(lightBars, lightBars);
-                }
-                return false;
+        } else {
+            View decorView = view.getRootView();
+            final int flags = decorView.getSystemUiVisibility();
+            currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+            if (currentDarkIcons != darkIcons) {
+                decorView.setSystemUiVisibility(darkIcons
+                        ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                        : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
             }
-            return darkIconsRemoved;
         }
 
-        View decorView = view.getRootView();
-        final int flags = decorView.getSystemUiVisibility();
-        final boolean darkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
-        if (shortsOpen && darkIcons) {
-            decorView.setSystemUiVisibility(flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            return true;
+        if (!shortsOpen) {
+            return null;
         }
-        if (!shortsOpen && darkIconsRemoved) {
-            if (!darkIcons && !Utils.isDarkModeEnabled()) {
-                decorView.setSystemUiVisibility(flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            }
-            return false;
+        // The icons of the app are those before the first change.
+        if (appDarkIcons == null && currentDarkIcons != darkIcons) {
+            return currentDarkIcons;
         }
-        return darkIconsRemoved;
+        return appDarkIcons;
     }
 
     /**

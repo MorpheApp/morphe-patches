@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • قفسه‌های Shorts ممکن است همچنان زمان بارگذاری را نشان دهند
 • با طرح‌بندی خودرویی کار نمی‌کند"</string>
   <string name="morphe_hide_video_thumbnail_title">پنهان‌کردن تصویر بندانگشتی ویدئو</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">پنهان کردن برچسب‌های ویدیو</string>
-  <string name="morphe_hide_video_labels_summary">برچسب‌هایی مانند «دوبله خودکار» / «دوبله‌شده»، «کمیسیون دریافت می‌کند»، «داغ»، «افراد همچنین تماشا کرده‌اند»، «محصول(ها)» و «شاید بپسندید» را پنهان می‌کند</string>
+  <string name="morphe_hide_video_labels_summary">برچسب‌هایی مانند \"دوبله خودکار\" / \"دوبله شده\"، \"کمیسیون می‌گیرد\"، \"پرطرفدار\"، \"جدید\"، \"دیگران همچنین تماشا کردند\"، \"محصول(ات)\" و \"شاید این‌ها را هم بپسندید\" را مخفی می‌کند</string>
   <string name="morphe_hide_view_count_title">پنهان‌کردن تعداد بازدید</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"محدودیت‌ها:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • پنهان کردن همه موارد، کل بخش نظرات را پنهان می‌کند"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">فیلتر گردونهٔ دیدگاه‌ها</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">نام‌های گردونهٔ دیدگاه‌ها را که باید بر اساس آن‌ها فیلتر شود، هرکدام در خطی جدا وارد کنید</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">پنهان‌کردن خلاصهٔ گفت‌وگوی هوش مصنوعی</string>
   <string name="morphe_hide_comments_channel_guidelines_title">پنهان‌کردن دستورالعمل‌های کانال</string>
   <string name="morphe_hide_comments_contexts_title">پنهان‌کردن پیام‌های زمینه</string>
   <string name="morphe_hide_comments_by_members_header_title">پنهان‌کردن سربرگ «دیدگاه‌های اعضا»</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">پنهان‌کردن دکمهٔ «ساخت Short»</string>
   <string name="morphe_hide_comments_filter_bar_options_title">پنهان‌کردن گزینه‌های نوار فیلتر</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">همهٔ گزینه‌های نوار فیلتر به‌جز «برترها» و «جدیدترین‌ها» را پنهان می‌کند</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">پنهان‌کردن انیمیشن و کارت‌های هدیه</string>
-  <string name="morphe_hide_comments_gift_button_title">پنهان‌کردن دکمهٔ هدیه</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">پنهان‌کردن نوار اهداکنندگان گفت‌وگوی زنده</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">پنهان کردن دکمه پیمایش به پایین چت زنده</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">پنهان‌کردن راهنماهای گفت‌وگوی زنده</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">پنجره‌های راهنمای نزدیک نوار ورودی گفت‌وگو، مانند اعلان گفت‌وگوی فقط مشترکان، را پنهان می‌کند</string>
   <string name="morphe_hide_comments_menu_button_title">پنهان کردن دکمه منو</string>
   <string name="morphe_hide_comments_menu_button_summary">دکمه منوی ۳-نقطه هر نظر را پنهان می‌کند</string>
   <string name="morphe_hide_comments_none_yet_title">مخفی کردن پیش‌نمایش \"هنوز نظری وجود ندارد\"</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">نظر پنهان شده توسط Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">پنهان‌کردن کارت‌های پیش‌نمایش دیدگاه</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">کارت‌های لغزان و نشانگر صفحه‌ی نمایش‌داده‌شده روی دکمه‌ی دیدگاه‌ها را پنهان می‌کند</string>
-  <string name="morphe_hide_comments_timed_reactions_title">پنهان‌کردن واکنش‌های زمان‌دار</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">ویژگی امکان واکنش‌دادن کاربران با ایموجی در بخش دیدگاه‌ها و گفت‌وگوی زنده را پنهان می‌کند</string>
-  <string name="morphe_hide_comments_top_fans_button_title">پنهان‌کردن دکمهٔ «طرفداران برتر»</string>
   <string name="morphe_hide_comments_topics_title">مخفی کردن \"موضوعات\"</string>
   <string name="morphe_hide_comments_topics_summary">گزینه نوار فیلتر \"موضوعات\" و پیش‌نمایش‌های کامنت \"موضوع\" در زیر ویدیو را مخفی می‌کند</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">مخفی کردن بخش \"از انجمن دیدن کنید\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">پاک‌سازی پیوندهای جست‌وجوی برجسته</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">پیوندهای جست‌وجوی برجسته را پاک‌سازی می‌کند و فقط متن سادهٔ اصلی را نگه می‌دارد</string>
+  <string name="morphe_live_chat_screen_title">چت زنده</string>
+  <string name="morphe_live_chat_screen_summary">انتخاب کنید کدام مؤلفه‌ها در چت زنده نمایش داده شوند</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">پنهان‌کردن خلاصهٔ گفت‌وگوی هوش مصنوعی</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">پنهان‌کردن نوار اهداکنندگان</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">پنهان‌کردن انیمیشن و کارت‌های هدیه</string>
+  <string name="morphe_hide_live_chat_gift_button_title">پنهان‌کردن دکمهٔ هدیه</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">پنهان کردن دکمه پیمایش به پایین چت زنده</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">پنهان‌کردن واکنش‌های زمان‌دار</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">دکمه‌ای که به کاربران اجازه می‌دهد در گفت‌وگوی زنده با ایموجی واکنش نشان دهند را پنهان می‌کند</string>
+  <string name="morphe_hide_live_chat_tooltips_title">پنهان‌کردن تولتیپ‌ها</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">پنجره‌های راهنمای نزدیک نوار ورودی گفت‌وگو، مانند اعلان گفت‌وگوی فقط مشترکان، را پنهان می‌کند</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">پنهان‌کردن دکمهٔ «طرفداران برتر»</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">انتخاب کنید کدام مؤلفه‌ها در منوی بازشو نمایش داده شوند</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">فعال‌کردن نوار جست‌وجوی بزرگ در تمام‌صفحه</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">پنهان‌کردن Shorts</string>
+  <string name="morphe_shorts_feed_category_title">فید Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">پنهان‌کردن در خوراک خانه و ویدئوهای مرتبط</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">انتخاب کنید کدام مؤلفه‌ها در پخش‌کنندهٔ Shorts نمایش داده شوند</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">غیرفعال‌کردن دو ضربه برای پسندیدن</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">غیرفعال‌کردن کشیدن افقی</string>
+  <string name="morphe_hide_shorts_posts_title">پنهان‌کردن پست‌ها</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">پنهان‌کردن برچسب‌های دکمهٔ عملیات</string>
   <string name="morphe_hide_shorts_ai_button_title">پنهان‌کردن دکمهٔ هوش مصنوعی</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">پنهان‌کردن برچسب «دوبلهٔ خودکار»</string>
   <string name="morphe_hide_shorts_effect_button_title">پنهان‌کردن دکمهٔ افکت</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">پنهان‌کردن پنل اطلاعات</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">پنهان‌کردن انیمیشن فوارهٔ دکمهٔ پسندیدن</string>
-  <string name="morphe_hide_shorts_live_preview_title">پنهان‌کردن پیش‌نمایش زنده</string>
   <string name="morphe_hide_shorts_location_label_title">پنهان‌کردن برچسب مکان</string>
   <string name="morphe_hide_shorts_new_posts_button_title">پنهان‌کردن دکمهٔ «پست‌های جدید»</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">پنهان‌کردن دکمه‌های روی‌هم‌افتاده هنگام مکث</string>
@@ -1418,6 +1422,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">کلیپ‌های شما</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">غیرفعال‌کردن ادامهٔ پخش هنگام راه‌اندازی</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">فعال کردن اسکرول در حالت ناشناس</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">نمایش Shorts پیشنهادی در حالت ناشناس، بدون استفاده از تاریخچه تماشای شما</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">بازکردن Shorts با</string>
   <string name="morphe_shorts_player_type_shorts">پخش‌کنندهٔ Shorts</string>
@@ -1434,17 +1441,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">پخش خودکار Shorts · خاموش</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">پخش خودکار Shorts فعال شد</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">پخش خودکار Shorts غیرفعال شد</string>
-  <string name="morphe_skip_live_shorts_title">رد کردن Shorts زنده</string>
-  <string name="morphe_skip_live_shorts_summary">پخش زنده‌هایی را که در فید Shorts ظاهر می‌شوند رد می‌کند</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">نمایش دکمهٔ پاک‌سازی صفحه</string>
-  <string name="morphe_shorts_clear_screen_button_summary">دکمه‌ای را در زیر دکمهٔ منوی پخش‌کننده Shorts نمایش می‌دهد که تمام موارد روی Short را پنهان می‌کند، مشابه گزینه «پاک‌سازی صفحه» در منو</string>
-  <string name="morphe_shorts_clear_screen_button_label">پاک‌کردن</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">پنهان‌کردن برچسب‌های دکمه‌های عملیاتی</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">برچسب‌های دکمه‌های عملیاتی Shorts پنهان شده‌اند و تعداد لایک‌ها و نظرات نمایش داده می‌شود</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">برچسب‌های دکمه‌های عملیاتی Shorts نمایش داده می‌شوند</string>
+  <string name="morphe_shorts_clear_screen_button_title">نمایش دکمهٔ «پاک‌سازی صفحه»</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">پاک‌سازی صفحه</string>
   <string name="morphe_shorts_download_action_button_title">نمایش دکمهٔ دانلود</string>
-  <string name="morphe_shorts_download_action_button_summary">یک دکمهٔ دانلود را در زیر دکمهٔ منوی پخش‌کننده Shorts نمایش می‌دهد</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">پخش در خوراک‌ها</string>
   <string name="morphe_playback_in_feeds_entry_always_on">همیشه روشن</string>

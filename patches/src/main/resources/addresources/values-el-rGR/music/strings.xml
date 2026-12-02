@@ -20,9 +20,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_android_auto_last_played">Τελευταία αναπαραγωγή</string>
   <string name="morphe_music_android_auto_subscriptions">Συνδρομές</string>
   <string name="morphe_music_android_auto_other_results">Άλλα αποτελέσματα</string>
-  <string name="morphe_music_android_auto_uploaded_songs">Τραγούδια που ανεβάστηκαν</string>
-  <string name="morphe_music_android_auto_uploaded_albums">Άλμπουμ που ανεβάστηκαν</string>
-  <string name="morphe_music_android_auto_uploaded_artists">Καλλιτέχνες που ανεβάστηκαν</string>
+  <string name="morphe_music_android_auto_uploaded_songs">Μεταφορτωμένα τραγούδια</string>
+  <string name="morphe_music_android_auto_uploaded_albums">Μεταφορτωμένα άλμπουμ</string>
+  <string name="morphe_music_android_auto_uploaded_artists">Μεταφορτωμένοι καλλιτέχνες</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Ενημερώστε το Jam patch του οικοδεσπότη ώστε να χρησιμοποιεί παύση και συνέχιση</string>
   <string name="morphe_music_jam_probe_title">Κοινή χρήση ουράς Jam</string>
@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Ενεργοποίηση εναλλαγής ήχου/βίντεο</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Προσπαθήστε να εναλλάξετε την έκδοση ηχητικού κομματιού και το επίσημο μουσικό βίντεο</string>
+  <string name="morphe_music_audio_video_switch_no_video">Δεν βρέθηκε μουσικό βίντεο για αυτό το τραγούδι</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Δεν βρέθηκε τραγούδι για αυτό το μουσικό βίντεο</string>
   <string name="morphe_music_auto_song_version_title">Να αναπαράγεται πάντα η έκδοση του τραγουδιού</string>
   <string name="morphe_music_auto_song_version_summary">Αντικαθιστά τα επίσημα μουσικά βίντεο στην ουρά με το αντίστοιχο τραγούδι. Απαιτεί η ρύθμιση της εφαρμογής \"Μην αναπαράγετε μουσικά βίντεο\" να είναι ενεργή. Τα κομμάτια χωρίς ακριβή αντιστοιχία παραμένουν αλλαγμένα</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Το scrobbling συγχρονίζει αυτόματα τη χρήση του YouTube Music με το προφίλ σας στο Last.fm ή ListenBrainz.
 
 Για να διασφαλίσετε ότι το scrobbling συγχρονίζεται κατά την αναπαραγωγή στο παρασκήνιο, βεβαιωθείτε ότι η χρήση μπαταρίας της εφαρμογής YouTube Music έχει ρυθμιστεί σε \"Μη περιορισμένη\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Εμφάνιση του κομματιού που αναπαράγεται στο προφίλ σας στο Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Ενεργοποίηση του Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Λογαριασμός Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Συνδεδεμένος ως %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Δεν είστε συνδεδεμένος. Πατήστε για σύνδεση</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Δεν είναι απαραίτητο, η εφαρμογή Discord σε αυτή τη συσκευή εμφανίζει το κομμάτι. Πατήστε για σύνδεση ούτως ή άλλως</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Δεν ήταν δυνατή η σύνδεση στο Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Δεν ήταν δυνατή η σύνδεση στο Discord, δεν είναι εγκατεστημένος κάποιος περιηγητής ιστού</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Προβολή</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Εμφάνιση χρονικών σημείων</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Εμφάνιση του écoulμένου και του εναπομείναντος χρόνου του κομματιού</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Εμφάνιση ονόματος άλμπου</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Εμφάνιση του ονόματος του άλμπου μαζί με το εξώφυλλο</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Κουμπί εμφάνισης</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Εμφάνιση κουμπιού που ανοίγει το κομμάτι στο YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Απόκρυψη κατά την αναμονή</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Αφαίρεση του κομματιού από το προφίλ σας κατά τη διάρκεια της αναμονής της αναπαραγωγής</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Καθαρισμός μεταδεδομένων</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Αφαίρεση περιττών στοιχείων όπως \"Official Video\", \"Remastered\" και \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Κείμενο</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Όνομα δραστηριότητας</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Καλλιτέχνης</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Τίτλος τραγουδιού</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Πρώτη γραμμή</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Υποδείγματα: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Δεύτερη γραμμή</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Υποδείγματα: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Ετικέτα κουμπιού</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Κείμενο του κουμπιού που ανοίγει το κομμάτι</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Το Discord Rich Presence εμφανίζει το κομμάτι που αναπαράγεται στο προφίλ σας στο Discord
+
+Εάν η εφαρμογή Discord είναι εγκατεστημένη σε αυτή τη συσκευή, εμφανίζει το κομμάτι στον λογαριασμό στον οποίο είναι συνδεδεμένη. Διαφορετικά, συνδεθείτε με τον λογαριασμό σας στο Discord
+
+Εάν το κομμάτι δεν εμφανίζεται, ενεργοποιήστε την επιλογή \"Κοινοποιήστε τις ανιχνευμένες δραστηριότητές σας με άλλους\" στις ρυθμίσεις Απόρρηθου Δραστηριότητας του Discord
+
+Για να συνεχίσει να λειτουργεί κατά τη διάρκεια της αναπαραγωγής στο παρασκήνιο, ορίστε τη χρήση μπαταρίας του YouTube Music σε \"Χωρίς περιορισμούς\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Παράλειψη κομματιών καλλιτεχνών που η κοινότητα ανέφερε ως AI</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">Εμφανίζει την τρέχουσα γραμμή στην οθόνη κλειδώματος, στο Android Auto και στο Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Εμφάνιση στίχων στο Miniplayer.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Εμφάνιση της τρέχουσας γραμμής στο μίνι παίκτη, με το κομμάτι να μεταφέρεται στον υπότιτλο</string>
+  <string name="morphe_music_lyrics_player_live_title">Εμφάνιση στίχων σε πραγματικό χρόνο κάτω από τον τίτλο του κομματιού</string>
+  <string name="morphe_music_lyrics_player_live_summary">Εμφανίζει μια συγχρονισμένη προεπισκόπηση καραόκε μίας γραμμής κάτω από τον τίτλο του τραγουδιού και τον καλλιτέχνη. Ακολουθεί μόνο την ενεργή μετάφραση, μόνο τη ρωμαϊκή μεταγραφή ή τον διπλό τρόπο</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Ανάκτηση στίχων</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Το τραγούδι ξεκινά</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Η μουσική ξεκινά</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Εισαγωγή</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Ξεκινά σύντομα</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Οργανική</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Οργανικό διάλειμμα</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Μουσικό διάλειμμα</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Ενδιάμεσος λόγος</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Οι στίχοι τελείωσαν</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Τέλος στίχων</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Ορχηστρικό κλείσιμο</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Κλείσιμο</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Μορφή τίτλου τραγουδιού/καλλιτέχνη</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Μορφή του κομματιού που εμφανίζεται με τους στίχους στο Miniplayer και στο MediaSession. Το {t} είναι ο τίτλος, το {a} είναι ο καλλιτέχνης και το {v} είναι η έκδοση, όπως η Acoustic, όταν η πηγή των στίχων παρέχει μία τέτοια. Το κείμενο ανάμεσα σε δύο άνω και κάτω τελείες εμφανίζεται μόνο όταν κάθε μεταβλητή μέσα σε αυτό έχει τιμή· γράψτε \\: για μια απλή άνω και κάτω τελεία. Κάθε γραμμή εμφανίζεται με τη σειρά, προχωρώντας κάθε φορά που αλλάζουν οι στίχοι</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Μορφή γραμμής στίχου</string>

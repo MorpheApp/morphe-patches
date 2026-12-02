@@ -12,44 +12,9 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.shared.feedElementFieldFilters
+import app.morphe.patches.reddit.shared.feedElementToStringFingerprint
 import com.android.tools.smali.dexlib2.Opcode
-
-private fun feedElementToStringFingerprint(name: String) = Fingerprint(
-    name = "toString",
-    parameters = listOf(),
-    returnType = "Ljava/lang/String;",
-    filters = listOf(
-        string("$name(linkId=")
-    )
-)
-
-/**
- * Fields that the constructor of every feed element sets first:
- * link id, unique id, promoted and identifier.
- */
-private fun feedElementFieldFilters() = listOf(
-    fieldAccess(
-        opcode = Opcode.IPUT_OBJECT,
-        definingClass = "this",
-        type = "Ljava/lang/String;"
-    ),
-    fieldAccess(
-        opcode = Opcode.IPUT_OBJECT,
-        definingClass = "this",
-        type = "Ljava/lang/String;",
-        location = MatchAfterImmediately()
-    ),
-    fieldAccess(
-        opcode = Opcode.IPUT_BOOLEAN,
-        definingClass = "this",
-        location = MatchAfterImmediately()
-    ),
-    fieldAccess(
-        opcode = Opcode.IPUT_OBJECT,
-        definingClass = "this",
-        location = MatchAfterImmediately()
-    )
-)
 
 internal object PostTitleElementToStringFingerprint : Fingerprint(
     name = "toString",

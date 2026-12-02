@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts-ի դարակները կարող են դեռ ցուցադրել վերբեռնման ժամանակը
 • Չի աշխատում ավտոմոբիլային դասավորության հետ"</string>
   <string name="morphe_hide_video_thumbnail_title">Թաքցնել տեսանյութի նկարը</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Թաքցնել տեսանյութերի պիտակները</string>
-  <string name="morphe_hide_video_labels_summary">Թաքցնում է այնպիսի պիտակներ, ինչպիսիք են՝ «Ավտոմատ թարգմանված» / «Թարգմանված», «Ստանում է միջնորդավճար», «Հայտարգություն», «Մարդիկ դիտել են նաև», «ապրանք(ներ)» և «Ձեզ դուր կարող է գալ»</string>
+  <string name="morphe_hide_video_labels_summary">Թաքցնում է այնպիսի պիտակներ, ինչպիսիք են՝ \"Ավտոմատ կրկնօրինակված\" / \"Կրկնօրինակված\", \"Վարձակատվորվում է\", \"Հայտարագովազված\", \"Նոր\", \"Մարդիկ նաև դիտել են\", \"ապրանք(ներ)\" և \"Ձեզ դուր կարող է գալ նաև\"</string>
   <string name="morphe_hide_view_count_title">Թաքցնել դիտումների քանակը</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Սահմանափակումներ.
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • Բոլոր տարրերի թաքցնումը թաքցնում է մեկնաբանությունների ամբողջ բաժինը"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Մեկնաբանությունների կարուսելի զտիչ</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Մուտքագրեք մեկնաբանությունների կարուսելի անվանումները զտման համար՝ բաժանելով նոր տողերով</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Թաքցնել AI չատի ամփոփումը</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Թաքցնել ալիքի կանոնները</string>
   <string name="morphe_hide_comments_contexts_title">Թաքցնել համատեքստային հաղորդագրությունները</string>
   <string name="morphe_hide_comments_by_members_header_title">Թաքցնել \"Անդամների մեկնաբանություններ\" վերնագիրը</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Թաքցնել \"Ստեղծել Short\" կոճակը</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Թաքցնել զտիչների տողի տարբերակները</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Թաքցնում է զտիչների տողի բոլոր տարբերակները, բացի \"Հայտնի\" և \"Ամենանորից\" տարբերակներից</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Թաքցնել նվերների անիմացիան և քարտերը</string>
-  <string name="morphe_hide_comments_gift_button_title">Թաքցնել «Նվեր» կոճակը</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Թաքցնել ուղիղ եթերային չաթի նվիրատուների շերտը</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Թաքցնել ուղիղ չատում ներքև գնալու կոճակը</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Թաքցնել ուղիղ եթեր եկտեսության հուշումները</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Թաքցնում է չատի մուտքագրման տողի մոտ ցուցադրվող հուշումները, օրինակ՝ միայն բաժանորդների համար նախատեսված չատի ծանուցումը</string>
   <string name="morphe_hide_comments_menu_button_title">Թաքցնել մենյուի կոճակը</string>
   <string name="morphe_hide_comments_menu_button_summary">Թաքցնում է յուրաքանչյուր մեկնաբանության 3-կետանի մենյուի կոճակը</string>
   <string name="morphe_hide_comments_none_yet_title">Թաքցնել \"Դեռ չկան մեկնաբանություններ\" նախադիտումը</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">Մեկնաբանությունը թաքցված է Morphe-ի կողմից…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Թաքցնել մեկնաբանությունների նախադիտման քարտերը</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Թաքցնում է սահող քարտերը և էջի ցուցիչը, որոնք ցուցադրվում են մեկնաբանությունների կոճակի վրա</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Թաքցնել ժամանակային արձագանքները</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Թաքցնում է այն հնարավորությունը, որը թույլ է տալիս օգտատերերին արձագանքել էմոջիներով մեկնաբանությունների բաժնում և ուղիղ եթերում</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Թաքցնել \"Լավագույն երկրպագուները\" կոճակը</string>
   <string name="morphe_hide_comments_topics_title">Թաքցնել \"Թեմաները\"</string>
   <string name="morphe_hide_comments_topics_summary">Թաքցնում է \"Թեմաների\" զտիչների տողի տարբերակը և տեսանյութի ներքևում գտնվող \"Թեմայի\" մեկնաբանությունների նախադիտումները</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Թաքցնել \"Այցելեք համայնք\" բաժինը</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Մաքրել ընդգծված որոնման հղումները</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Մաքրում է ընդգծված որոնման հղումները՝ թողնելով միայն բնօրինակ սովորական տեքստը</string>
+  <string name="morphe_live_chat_screen_title">Ուղիղ չատ</string>
+  <string name="morphe_live_chat_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն ուղիղ չատում</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Թաքցնել AI չատի ամփոփումը</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Թաքցնել նվիրատուների վահանակը</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Թաքցնել նվերների անիմացիան և քարտերը</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Թաքցնել «Նվեր» կոճակը</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Թաքցնել ուղիղ չատում ներքև գնալու կոճակը</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Թաքցնել ժամանակավոր արձագանքները</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Թաքցնում է կոճակը, որը թույլ է տալիս օգտատերերին արձագանքել էմոջիներով ուղիղ եթերային չաթում</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Թաքցնել հուշումները</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Թաքցնում է չաթի մուտքագրման տողի մոտ ցուցադրվող հուշումների պատուհանները, օրինակ՝ միայն բաժանորդների համար նախատեսված չաթի ծանուցումը</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Թաքցնել \"Լավագույն երկրպագ khuyếnիչները\" կոճակը</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն թռիչքային մենյուում</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">Միացնել լրիվ էկրանի մեծ սահիկը</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Թաքցնել Shorts-ը</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-ի ленտա</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Թաքցնել «Գլխավոր» լիգայում և հարակից տեսանյութերում</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն Shorts-ի նվագարկիչում</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Անջատել կրկնակի հպումը՝ հավանելու համար</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Անջատել հորիզոնական սլայդումը</string>
+  <string name="morphe_hide_shorts_posts_title">Թաքցնել հրապարակումները</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Թաքցնել գործողությունների կոճակների պիտակները</string>
   <string name="morphe_hide_shorts_ai_button_title">Թաքցնել AI կոճակը</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Թաքցնել «Ավտոմատ թարգմանված» պիտակը</string>
   <string name="morphe_hide_shorts_effect_button_title">Թաքցնել էֆեկտի կոճակը</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">Թաքցնել տեղեկատվական վահանակը</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Թաքցնել «Հավանել» կոճակի շռայլության անիմացիան</string>
-  <string name="morphe_hide_shorts_live_preview_title">Թաքցնել ուղիղ եթերների նախադիտումը</string>
   <string name="morphe_hide_shorts_location_label_title">Թաքցնել տեղադրության պիտակը</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Թաքցնել \"Նոր գրառումներ\" կոճակը</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Թաքցնել դադարեցման վերապատկերման կոճակները</string>
@@ -1419,6 +1423,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">Ձեր հատվածները</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Անջատել միացման ժամանակ շարունակումը</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Միացնել թերթումը գաղտնի ռեժիմում</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Ցուցադրում է առաջարկվող Shorts-երը գաղտնի ռեժիմում՝ առանց ձեր դիտումների պատմությունը օգտագործելու</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Բացել Shorts-ը հետևյալով՝</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-ի նվագիչ</string>
@@ -1435,17 +1442,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts-երի ավտոմատ նվագարկում · Անջատված</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts-երի ավտոմատ միացումը միացված է</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts-երի ավտոմատ միացումը անջատված է</string>
-  <string name="morphe_skip_live_shorts_title">Բաց թողնել ուղիղ Shorts-երը</string>
-  <string name="morphe_skip_live_shorts_summary">Բաց է թողնում ուղիղ հեռարձակումները, որոնք հայտնվում են Shorts-երի հոսքում</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Ցուցադրել էկրանը մաքրելու կոճակը</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Ցուցադրում է կոճակ Shorts նվագարկիչի մենյուի կոճակի ներքևում, որը թաքցնում է Shorts-ի վրայի ամբողջը, ինչպես մենյուի «Մաքրել էկրանը» տարբերակը</string>
-  <string name="morphe_shorts_clear_screen_button_label">Մաքրել</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Թաքցնել գործողության կոճակների պիտակները</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts-ի գործողության կոճակների պիտակները թաքցված են, ցուցադրվում են հավանման և մեկնաբանությունների քանակները</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts-ի գործողության կոճակների պիտակները ցուցադրվում են</string>
+  <string name="morphe_shorts_clear_screen_button_title">Ցուցադրել \"Մաքրել էկրանը\" կոճակը</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Մաքրել էկրանը</string>
   <string name="morphe_shorts_download_action_button_title">Ցուցադրել ներբեռնման կոճակը</string>
-  <string name="morphe_shorts_download_action_button_summary">Ցուցադրում է ներբեռնման կոճակ Shorts-ի նվագարկիչի մենյու կոճակի ներքևում</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Վերարտադրումը լենտաներում</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Միշտ միացված</string>

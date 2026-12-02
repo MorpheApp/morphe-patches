@@ -17,7 +17,6 @@ import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -73,13 +72,8 @@ public final class GeniusProvider implements LyricsProvider {
     private static final AtomicLong lastRequestTime = new AtomicLong();
 
     private static final int RECORD_CACHE_SIZE = 32;
-    private static final Map<Long, JSONObject> recordCache =
-            Collections.synchronizedMap(new LinkedHashMap<>(RECORD_CACHE_SIZE, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<Long, JSONObject> eldest) {
-                    return size() > RECORD_CACHE_SIZE;
-                }
-            });
+    private static final Map<Long, JSONObject> recordCache = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(RECORD_CACHE_SIZE));
 
     private static final ConcurrentHashMap<Long, Object> recordLocks = new ConcurrentHashMap<>();
 

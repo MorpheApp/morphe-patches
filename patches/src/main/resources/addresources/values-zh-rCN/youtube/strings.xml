@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts 专区可能仍会显示上传时间
 • 不适用于车载布局"</string>
   <string name="morphe_hide_video_thumbnail_title">隐藏视频缩略图</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">隐藏视频标签</string>
-  <string name="morphe_hide_video_labels_summary">隐藏“自动配音”/“配音”、“赚取佣金”、“热门”、“大家还看了”、“商品”和“你可能还喜欢”等标签</string>
+  <string name="morphe_hide_video_labels_summary">隐藏“自动配音”/“配音”、“赚取佣金”、“热门”、“新”、“大家还看了”、“商品(s)”和“你可能还喜欢”等标签</string>
   <string name="morphe_hide_view_count_title">隐藏观看次数</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"限制：
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • 隐藏所有项目将隐藏整个评论区"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">评论轮播过滤器</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">输入要过滤的评论轮播图名称，以换行符分隔，每行一个</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">隐藏 AI 聊天摘要</string>
   <string name="morphe_hide_comments_channel_guidelines_title">隐藏频道准则</string>
   <string name="morphe_hide_comments_contexts_title">隐藏上下文消息</string>
   <string name="morphe_hide_comments_by_members_header_title">隐藏“会员的评论”标题</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">隐藏“创作短视频”按钮</string>
   <string name="morphe_hide_comments_filter_bar_options_title">隐藏筛选栏选项</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">隐藏所有筛选栏选项，除了“热门”和“最新”</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">隐藏礼物动画和卡片</string>
-  <string name="morphe_hide_comments_gift_button_title">隐藏礼物按钮</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">隐藏直播捐赠者栏</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">隐藏直播聊天滚动到底部按钮</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">隐藏实时聊天提示</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">隐藏聊天输入栏附近显示的提示弹窗，例如仅限订阅者的聊天提示</string>
   <string name="morphe_hide_comments_menu_button_title">隐藏菜单按钮</string>
   <string name="morphe_hide_comments_menu_button_summary">隐藏每条评论的三点菜单按钮</string>
   <string name="morphe_hide_comments_none_yet_title">隐藏“暂无评论”预览</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">评论已被 Morphe 隐藏……</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">隐藏预览评论卡片</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">隐藏显示在评论按钮上的滑动卡片和页面指示器</string>
-  <string name="morphe_hide_comments_timed_reactions_title">隐藏限时反应</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">隐藏评论区和直播聊天中用表情符号互动的功能</string>
-  <string name="morphe_hide_comments_top_fans_button_title">隐藏“Top fans”按钮</string>
   <string name="morphe_hide_comments_topics_title">隐藏“话题”</string>
   <string name="morphe_hide_comments_topics_summary">隐藏“话题”过滤栏选项以及视频下方的“话题”评论预览</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">隐藏“访问社区”部分</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">清理高亮显示的搜索链接</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">清理高亮显示的搜索链接，仅保留原始纯文本</string>
+  <string name="morphe_live_chat_screen_title">实时聊天</string>
+  <string name="morphe_live_chat_screen_summary">选择要在实时聊天中显示的组件</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">隐藏 AI 聊天摘要</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">隐藏捐赠者栏</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">隐藏礼物动画和卡片</string>
+  <string name="morphe_hide_live_chat_gift_button_title">隐藏礼物按钮</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">隐藏滚动到底部按钮</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">隐藏限时反应</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">隐藏允许用户在实时聊天中使用表情符号互动的按钮</string>
+  <string name="morphe_hide_live_chat_tooltips_title">隐藏工具提示</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">隐藏聊天输入栏附近显示的提示弹窗，例如仅限订阅者的聊天提示</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">隐藏“顶级粉丝”按钮</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">选择在浮动菜单中显示哪些组件</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">启用全屏大进度条</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">隐藏 Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts Feed</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">在首页信息流和相关视频中隐藏</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">选择要在 Shorts 播放器上显示的组件</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">禁用双击点赞</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">禁用水平滑动</string>
+  <string name="morphe_hide_shorts_posts_title">隐藏帖子</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">隐藏操作按钮标签</string>
   <string name="morphe_hide_shorts_ai_button_title">隐藏 AI 按钮</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隐藏“自动配音”标签</string>
   <string name="morphe_hide_shorts_effect_button_title">隐藏特效按钮</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">隐藏信息面板</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">隐藏点赞按钮喷泉动画</string>
-  <string name="morphe_hide_shorts_live_preview_title">隐藏实时预览</string>
   <string name="morphe_hide_shorts_location_label_title">隐藏位置标签</string>
   <string name="morphe_hide_shorts_new_posts_button_title">隐藏“新帖”按钮</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">隐藏暂停时显示的叠加层按钮</string>
@@ -1419,6 +1423,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪辑</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">禁用在启动时恢复</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">启用无痕模式下的滚动</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">在无痕模式下显示推荐的 Shorts，且不使用您的观看记录</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">使用 Shorts 播放器打开</string>
   <string name="morphe_shorts_player_type_shorts">Shorts 播放器</string>
@@ -1435,17 +1442,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">自动播放 Shorts · 关闭</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">已开启自动播放 Shorts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">已关闭自动播放 Shorts</string>
-  <string name="morphe_skip_live_shorts_title">跳过直播 Short</string>
-  <string name="morphe_skip_live_shorts_summary">跳过出现在 Short 信息流中的直播</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">显示清除屏幕按钮</string>
-  <string name="morphe_shorts_clear_screen_button_summary">在 Shorts 播放器的菜单按钮下方显示一个按钮，用于隐藏 Short 上的所有内容，与菜单中的“清除屏幕”功能相同</string>
-  <string name="morphe_shorts_clear_screen_button_label">清除</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">隐藏操作按钮标签</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">隐藏 Shorts 操作按钮标签，显示点赞和评论数</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">显示 Shorts 操作按钮标签</string>
+  <string name="morphe_shorts_clear_screen_button_title">显示“清除屏幕”按钮</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">清除屏幕</string>
   <string name="morphe_shorts_download_action_button_title">显示下载按钮</string>
-  <string name="morphe_shorts_download_action_button_summary">在 Shorts 播放器的菜单按钮下方显示下载按钮</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">在信息流中播放</string>
   <string name="morphe_playback_in_feeds_entry_always_on">始终开启</string>

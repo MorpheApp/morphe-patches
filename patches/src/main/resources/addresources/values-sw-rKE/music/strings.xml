@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Wezesha swichi ya sauti/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Jaribu kubadilisha Toleo la Nyimbo za Sauti na Video Rasmi ya Muziki</string>
+  <string name="morphe_music_audio_video_switch_no_video">Hakuna video ya muziki iliyopatikana kwa wimbo huu</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Hakuna wimbo uliopatikana kwa video hii ya muziki</string>
   <string name="morphe_music_auto_song_version_title">Cheza toleo la wimbo kila wakati</string>
   <string name="morphe_music_auto_song_version_summary">Inabadala video rasmi za muziki kwenye foleni na wimbo unaolingana. Inahitaji mpangilio wa programu \'Usicheze video za muziki\' kuwa wazi. Nyimbo zisizo na mlingano kamili huachwa kama zilivyo</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling husawazisha kiotomatiki matumizi yako ya YouTube Music na wasifu wako wa Last.fm au ListenBrainz
 
 Ili kuhakikisha scrobbling inasawazishwa wakati wa uchezaji wa nyuma, hakikisha kuwa matumizi ya betri ya programu ya YouTube Music yamewekwa kuwa \"Haina vizuizi\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Onyesha wimbo unaocheza kwenye wasifu wako wa Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Washa Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Akaunti ya Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Umeingia kama %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Hujaingia. Gusa ili kuingia</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Haitihitajiki, programu ya Discord kwenye kifaa hiki inaonyesha wimbo. Gusa ili kuingia vyovyote</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Hakuwezekana kuingia kwenye Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Hakuwezekana kuingia kwenye Discord, hakuna kivinjari cha wavuti kilichosakinishwa</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Kionyesho</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Onyesha muda</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Onyesha muda uliopita na uliobaki wa wimbo</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Onyesha jina la albamu</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Onyesha jina la albamu pamoja na picha ya jalada</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Onyesha kitufe</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Onyesha kitufe kinachofungua wimbo kwenye YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ficha wakati imesitishwa</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ondoa wimbo kwenye wasifu wako wakati uchezaji umesitishwa</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Safisha metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ondoa mambo yasiyo ya lazima kama \"Official Video\", \"Remastered\" na \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Maandishi</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Jina la shughuli</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Msanii</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Kichwa cha wimbo</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Mstari wa kwanza</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Weka nafasi: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Mstari wa pili</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Viashiria: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Label ya kitufe</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Maandishi ya kitufe kinachofungua wimbo</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence inaonyesha nyimbo inayocheza kwenye wasifu wako wa Discord
+
+Ikiwa programu ya Discord imewekwa kwenye kifaa hiki, inaonyesha wimbo kwenye akaunti iliyoingizwa. Vinginevyo, ingia kwa akaunti yako ya Discord
+
+Ikiwa wimbo hauonyeshi, washa \"Share your detected activities with others\" katika mipangilio ya Activity Privacy ya Discord
+
+Ili kuendelea kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya betri ya YouTube Music kuwa \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ruka nyimbo za wasanii ambao jamii imewaripoti kama AI</string>
@@ -769,6 +813,21 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mediasession_summary">Inaonyesha mstari wa sasa kwenye kioo cha kufunga, Android Auto na Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Onyesha Mashairi ya Miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Inaonyesha mstari wa sasa katika miniplayer, huku wimbo ukihamishiwa kwenye kichwa kidogo</string>
+  <string name="morphe_music_lyrics_player_live_title">Onyesha mashairi ya moja kwa moja chini ya kichwa cha wimbo</string>
+  <string name="morphe_music_lyrics_player_live_summary">Inaonyesha onyo la karaoke la mstari mmoja lililosawazishwa chini ya kichwa cha wimbo na msanii. Inafuata tafsiri inayofanya kazi tu, romanization pekee, au hali mseto</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Inapakua mashairi</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Wimbo unaanza</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Muziki unaanza</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Utangulizi</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Inaanza hivi punde</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Ala pekee</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Mkutano wa ala</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Mkutano wa muziki</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Kiitikio</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Mashairi yameisha</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Mwisho wa mashairi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Kimalizio cha ala</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Kimalizio</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Muundo wa kichwa cha wimbo/msanii</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Muundo wa wimbo unaoonyeshwa na mashairi katika Miniplayer na MediaSession. {t} ni kichwa, {a} ni msanii na {v} ni toleo, kama vile Acoustic, wakati chanzo cha mashairi kinapotoa. Maandishi kati ya koloni mbili huonyeshwa tu wakati kila kigezo ndani yake kina thamani; andika \\: kwa ajili ya koloni ya kawaida. Kila mstari huonyeshwa kwa zamu, ukisonga mbele kila mashairi yanapobadilika</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Muundo wa mstari wa shairi</string>

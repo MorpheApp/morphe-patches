@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts сөрелерінде жүктеу уақыты әлі де көрсетілуі мүмкін
 • Автомобиль интерфейсімен жұмыс істемейді"</string>
   <string name="morphe_hide_video_thumbnail_title">Видео мұқабасын жасыру</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Бейне белгілерін жасыру</string>
-  <string name="morphe_hide_video_labels_summary">\'Автоматты түрде дубляжталған\' / \'Дубляжталған\', \'Комиссия табыс әкеледі\', \'Хайп\', \'Адамдар соны да қарады\', \'өнім(дер)\' және \'Сізге ұнауы мүмкін\' сияқты белгілерді жасырады</string>
+  <string name="morphe_hide_video_labels_summary">\"Автоматты дубляжталған\" / \"Дубляжталған\", \"Комиссия табылады\", \"Хайпталған\", \"Жаңа\", \"Басқалар соны да қарады\", \"өнім(дер)\" және \"Сізге ұнауы мүмкін\" сияқты белгілерді жасырады</string>
   <string name="morphe_hide_view_count_title">Көру санын жасыру</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Шектеулер:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • Барлық элементтерді жасыру пікірлер бөлімінің барлығын жасырады"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Пікірлер каруселінің сүзгісі</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Сүзгіден өткізу үшін пікірлер каруселінің атауларын жаңа жолдармен бөліп енгізіңіз</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">ЖИ чат қорытындысын жасыру</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Арна нұсқаулықтарын жасыру</string>
   <string name="morphe_hide_comments_contexts_title">Контекст хабарламаларын жасыру</string>
   <string name="morphe_hide_comments_by_members_header_title">\"Мүшелердің пікірлері\" тақырыбын жасыру</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\"Short жасау\" батырмасын жасыру</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Сүзу жолағы параметрлерін жасыру</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\"Танымал\" және \"Жаңасы\" параметрлерінен басқа барлық сүзу жолағы параметрлерін жасырады</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Сыйлық анимациясы мен карталарын жасыру</string>
-  <string name="morphe_hide_comments_gift_button_title">Сыйлық батырмасын жасыру</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Тікелей чат донаторларының жолағын жасыру</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Тікелей чаттың төменге айналдыру түймесін жасыру</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Тікелей чат көмекші мәтіндерін жасыру</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Чат енгізу жолағының жанында көрсетілетін көмекші мәтіндерді, мысалы, тек жазылушыларға арналған чат туралы хабарламаны жасырады</string>
   <string name="morphe_hide_comments_menu_button_title">Мәзір түймесін жасыру</string>
   <string name="morphe_hide_comments_menu_button_summary">Әр пікірдің 3-нүктелі мәзір түймесін жасырады</string>
   <string name="morphe_hide_comments_none_yet_title">\"Әлі пікірлер жоқ\" алдын ала қарауын жасыру</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">Пікір Morphe арқылы жасырылды…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Пікірлердің алдын ала қарау карталарын жасыру</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Пікірлер батырмасында көрсетілетін жылжитын карталар мен бет индикаторын жасырады</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Уақытты реакцияларды жасыру</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Пайдаланушыларға пікірлер бөлімінде және тікелей чатта эмодзилермен реакция білдіруге мүмкіндік беретін функцияны жасырады</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\"Топ-жанкүйерлер\" батырмасын жасыру</string>
   <string name="morphe_hide_comments_topics_title">\"Тақырыптар\"ды жасыру</string>
   <string name="morphe_hide_comments_topics_summary">\"Тақырыптар\" сүзгі жолағы опциясын және бейне төменгі жағындағы \"Тақырып\" пікірлерінің алдын ала қаралымдарын жасырады</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\"Қоғамдастыққа кіріңіз\" бөлімін жасыру</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Белгіленген іздеу сілтемелерін тазарту</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Белгіленген іздеу сілтемелерін тазартады, тек түпнұсқа қарапайым мәтінді қалдырады</string>
+  <string name="morphe_live_chat_screen_title">Тікелей чат</string>
+  <string name="morphe_live_chat_screen_summary">Тікелей чатта қай компоненттер көрінетінін таңдаңыз</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">ЖИ чат қорытындысын жасыру</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Донорлар жолағын жасыру</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Сыйлық анимациясы мен карталарын жасыру</string>
+  <string name="morphe_hide_live_chat_gift_button_title">«Сыйлық» түймесін жасыру</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Төменге айналдыру түймесін жасыру</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Уақытша реакцияларды жасыру</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Пайдаланушыларға тікелей чатта эмодзилермен реакция жасауға мүмкіндік беретін түймені жасырады</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Көмекші мәтіндерді жасыру</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Чат енгізу жолағының жанында көрсетілетін көмекші мәтін терезелерін, мысалы, тек жазылушыларға арналған чат туралы хабарламаны жасырады</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">«Үздік жанкүйерлер» түймесін жасыру</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Жылдам мәзірде қай компоненттер пайда болатынын таңдаңыз</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_fullscreen_large_seekbar_title">Толық экрандағы үлкен іздеу жолағын қосу</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts бөлімін жасыру</string>
+  <string name="morphe_shorts_feed_category_title">Shorts лентасы</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Басты бет лентасы &amp; байланысты бейнебаяндарда жасыру</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_shorts_player_screen_summary">Shorts плеерінде қай компоненттер пайда болатынын таңдаңыз</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Лайк қою үшін екі рет түртуді өшіру</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Көлденең сырғытуды өшіру</string>
+  <string name="morphe_hide_shorts_posts_title">Жазбаларды жасыру</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Әрекет батырмаларының белгілерін жасыру</string>
   <string name="morphe_hide_shorts_ai_button_title">AI батырмасын жасыру</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"Автоматты түрде дубляждалған\" белгісін жасыру</string>
   <string name="morphe_hide_shorts_effect_button_title">Эффект батырмасын жасыру</string>
@@ -1241,7 +1246,6 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_hide_shorts_info_panel_title">Ақпараттық панельді жасыру</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Лайк түймесінің фонтан анимациясын жасыру</string>
-  <string name="morphe_hide_shorts_live_preview_title">Тікелей эфир алдын қарамасын жасыру</string>
   <string name="morphe_hide_shorts_location_label_title">Орналасқан жер белгісін жасыру</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'Жаңа жазбалар\' батырмасын жасыру</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Кідіртілген күйдегі қабат батырмаларын жасыру</string>
@@ -1419,6 +1423,9 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_change_start_page_entry_your_clips">Сіздің клиптеріңіз</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Іске қосу кезінде жалғастыруды өшіру</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Инкогнито режимінде айналдыруды қосу</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Инкогнито режимінде қарау тарихыңызды пайдаланбай, ұсынылған Shorts видеоларын көрсетеді</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts-ты мынамен ашу</string>
   <string name="morphe_shorts_player_type_shorts">Shorts плеері</string>
@@ -1435,17 +1442,11 @@ API кілтін ешқашан бөліспеңіз. Оған қолжетім�
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts видеоларын автоматты түрде ойнату · Өшірулі</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts автоойнату қосылды</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts автоойнату өшірілді</string>
-  <string name="morphe_skip_live_shorts_title">Тікелей Shorts бейнелерін өткізіп жіберу</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts лентасында пайда болатын тікелей эфирлерді өткізіп жібереді</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Экранды тазалау батырмасын көрсету</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts плеерінің мәзір батырмасының төменгі жағында Shorts-тың үстіндегі барлық нәрсені жасыратын батырманы көрсетеді, бұл мәзірдегі «Экранды тазалау» функциясымен бірдей</string>
-  <string name="morphe_shorts_clear_screen_button_label">Тазалау</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Әрекет түймелерінің таңбаларын жасыру</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts әрекет түймелерінің таңбалары жасырылған, лайк пен пікір саны көрсетіледі</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts әрекет түймелерінің таңбалары көрсетіледі</string>
-  <string name="morphe_shorts_download_action_button_title">Жүктеу түймесін көрсету</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts плеерінің мәзір түймесінің астында жүктеу түймесін көрсетеді</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'Экранды тазалау\' батырмасын көрсету</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Экранды тазалау</string>
+  <string name="morphe_shorts_download_action_button_title">Жүктеу батырмасын көрсету</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Ленталарда ойнату</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Әрқашан қосу</string>

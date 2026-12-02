@@ -119,9 +119,9 @@ Değişiklikler şunları içerir:
 • Shorts rafları yine de yüklenme zamanlarını gösterebilir
 • Otomotiv düzeniyle çalışmaz"</string>
   <string name="morphe_hide_video_thumbnail_title">Video ön izlemesini gizle</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Video etiketlerini gizle</string>
-  <string name="morphe_hide_video_labels_summary">\'Otomatik dublajlı\' / \'Dublajlı\', \'Komisyon kazanır\', \'Abartılı\', \'Bunları da izledi\', \'ürün(ler)\' ve \'Bunlar da ilginizi çekebilir\' gibi etiketleri gizler</string>
+  <string name="morphe_hide_video_labels_summary">\'Otomatik dublajlı\' / \'Dublajlı\', \'Komisyon kazanır\', \'Popüler\', \'Yeni\', \'Kişiler şunları da izledi\', \'ürün(ler)\' ve \'Şunları da beğenebilirsiniz\' gibi etiketleri gizler</string>
   <string name="morphe_hide_view_count_title">İzlenme sayısını gizle</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Sınırlamalar:
@@ -408,7 +408,6 @@ Kısıtlamalar:
 • Tüm öğeleri gizlemek bütün yorumlar kısmını gizler"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Yorumlar döngüsü filtresi</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Filtrelemek istediğiniz yorum döngüsü adlarını yeni satırlarla ayırarak girin</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Yapay zeka sohbet özetini gizle</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Kanal yönergelerini gizle</string>
   <string name="morphe_hide_comments_contexts_title">Bağlam mesajlarını gizle</string>
   <string name="morphe_hide_comments_by_members_header_title">\'Üyelerin yorumları\' başlığını gizle</string>
@@ -417,12 +416,6 @@ Kısıtlamalar:
   <string name="morphe_hide_comments_create_a_short_button_title">\'Short oluştur\' düğmesini gizle</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Filtre çubuğu seçeneklerini gizle</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\'En popüler\' ve \'En yeni\' dışındaki tüm filtre çubuğu seçeneklerini gizler</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Hediye animasyonunu ve kartlarını gizle</string>
-  <string name="morphe_hide_comments_gift_button_title">Hediye düğmesini gizle</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Canlı sohbet bağışçıları çubuğunu gizle</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Canlı sohbet en aşağı kaydırma düğmesini gizle</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Canlı sohbet araç ipuçlarını gizle</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Sadece abonelere özel sohbet bildirimi gibi sohbet giriş çubuğunun yanında gösterilen araç ipucu pencerelerini gizler</string>
   <string name="morphe_hide_comments_menu_button_title">Menü düğmesini gizle</string>
   <string name="morphe_hide_comments_menu_button_summary">Her yorumun 3 noktalı menü düğmesini gizler</string>
   <string name="morphe_hide_comments_none_yet_title">\'Henüz yorum yok\' önizlemesini gizle</string>
@@ -431,14 +424,23 @@ Kısıtlamalar:
   <string name="morphe_hide_comments_preview_comment_hidden">Yorum Morphe tarafından gizlendi…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ön izleme yorum kartlarını gizle</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Yorumlar butonunda görüntülenen kaydırılabilir kartları ve sayfa göstergesini gizler</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Süreli tepkileri gizle</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Kullanıcıların yorum bölümünde ve canlı sohbette emojilerle tepki vermesini sağlayan özelliği gizler</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\'En iyi hayranlar\' düğmesini gizle</string>
   <string name="morphe_hide_comments_topics_title">\'Konular\'ı gizle</string>
   <string name="morphe_hide_comments_topics_summary">\'Konular\' filtre çubuğu seçeneğini ve videonun altındaki \'Konu\' yorum önizlemelerini gizler</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'Topluluğu Ziyaret Et\' bölümünü gizle</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Öne çıkan arama bağlantılarını temizle</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Öne çıkan arama bağlantılarını temizler, yalnızca orijinal düz metni bırakır</string>
+  <string name="morphe_live_chat_screen_title">Canlı sohbet</string>
+  <string name="morphe_live_chat_screen_summary">Canlı sohbette hangi bileşenlerin görüneceğini seçin</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Yapay zeka sohbet özetini gizle</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Bağışçılar çubuğunu gizle</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Hediye animasyonunu ve kartlarını gizle</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Hediye düğmesini gizle</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">En aşağı kaydırma düğmesini gizle</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Süreli tepkileri gizle</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Kullanıcıların canlı sohbette emojilerle tepki vermesini sağlayan düğmeyi gizler</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Araç ipuçlarını gizle</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Yalnızca abonelere özel sohbet bildirimi gibi, sohbet giriş çubuğunun yakınında gösterilen araç ipucu açılır pencerelerini gizler</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'En iyi hayranlar\' düğmesini gizle</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Açılır menüde hangi bileşenlerin görüneceğini seçin</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Genel → 
   <string name="morphe_fullscreen_large_seekbar_title">Tam ekranda büyük ilerleme çubuğunu etkinleştir</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts\'u gizle</string>
+  <string name="morphe_shorts_feed_category_title">Shorts akışı</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ana Sayfa akışında &amp; ilgili videolarda gizle</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Genel → 
   <string name="morphe_shorts_player_screen_summary">Shorts oynatıcısında hangi bileşenlerin görüneceğini seçin</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Çift dokunarak beğenmeyi devre dışı bırak</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Yatay kaydırmayı devre dışı bırak</string>
+  <string name="morphe_hide_shorts_posts_title">Gönderileri gizle</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Eylem düğmesi etiketlerini gizle</string>
   <string name="morphe_hide_shorts_ai_button_title">Yapay zeka düğmesini gizle</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Dublajlı\' etiketini gizle</string>
   <string name="morphe_hide_shorts_effect_button_title">Efekt düğmesini gizle</string>
@@ -1241,7 +1246,6 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Genel → 
   <string name="morphe_hide_shorts_info_panel_title">Bilgi panelini gizle</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Beğeni düğmesi çeşme animasyonunu gizle</string>
-  <string name="morphe_hide_shorts_live_preview_title">Canlı ön izlemesini gizle</string>
   <string name="morphe_hide_shorts_location_label_title">Konum etiketini gizle</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Yeni gönderiler düğmesini gizle</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Duraklama katmanı düğmelerini gizle</string>
@@ -1419,6 +1423,9 @@ Otomotiv düzeni
   <string name="morphe_change_start_page_entry_your_clips">Klipleriniz</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Başlangıçta devam etmeyi devre dışı bırak</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Gizli modda kaydırmayı etkinleştir</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Gizli moddayken, izleme geçmişinizi kullanmadan önerilen Shorts videolarını gösterir</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts\'u şununla aç</string>
   <string name="morphe_shorts_player_type_shorts">Shorts oynatıcı</string>
@@ -1435,17 +1442,11 @@ Otomotiv düzeni
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts\'u otomatik oynat · Kapalı</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts otomatik oynatma açıldı</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts otomatik oynatma kapatıldı</string>
-  <string name="morphe_skip_live_shorts_title">Canlı Shorts\'ları atla</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts akışında görünen canlı yayınları atlar</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Ekranı temizle düğmesini göster</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts oynatıcısının menü düğmesinin altında, menüdeki Ekranı temizle özelliğiyle aynı şekilde, Short üzerindeki her şeyi gizleyen bir düğme gösterir</string>
-  <string name="morphe_shorts_clear_screen_button_label">Temiz</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Eylem düğmesi etiketlerini gizle</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts eylem düğmelerinin etiketleri gizlenir, beğeni ve yorum sayıları gösterilir</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts eylem düğmelerinin etiketleri gösterilir</string>
-  <string name="morphe_shorts_download_action_button_title">İndirme düğmesini göster</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts oynatıcısındaki menü düğmesinin altında bir indirme düğmesi gösterir</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'Ekranı temizle\' düğmesini göster</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Ekranı temizle</string>
+  <string name="morphe_shorts_download_action_button_title">İndir düğmesini göster</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Akışlarda oynatma</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Her zaman açık</string>

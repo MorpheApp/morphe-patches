@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Միացնել աուդիո/վիդեո փոխարկիչը</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Փորձեք փոխել աուդիո տրեկի տարբերակը և պաշտոնական երաժշտական տեսահոլովակը</string>
+  <string name="morphe_music_audio_video_switch_no_video">Այս երգի համար երաժշտական տեսահոլովակ չի գտնվել</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Այս տեսահոլովակի համար երգ չի գտնվել</string>
   <string name="morphe_music_auto_song_version_title">Միշտ նվագարկել երգի տարբերակը</string>
   <string name="morphe_music_auto_song_version_summary">Հերթի պաշտոնական երաժշտական հոլովակները փոխարինում է համապատասխան երգով: Պահանջում է հավելվածի «Չնվագարկել երաժշտական հոլովակներ» կարգավորումը միացնված լինի: Առանց ճշգրիտ համընկնման գրկերը մնում են անփոփոխ</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling-ն ավտոմատ կերպով սինխրոնացնում է ձեր YouTube Music-ի օգտագործումը ձեր Last.fm կամ ListenBrainz պրոֆիլի հետ
 
 Որպեսզի scrobbling-ը սինխրոնացվի ֆոնային ընտացքի ժամանակ, համոզվեք, որ YouTube Music հավելվածի մարտկոցի օգտագործումը սահմանված է որպես \"Սահմանափակում չկա\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Ցուցադրել նվագվող թրեքը ձեր Discord պրոֆիլում</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Միացնել Discord Rich Presence-ը</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-ի հաշիվ</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Մուտք եք գործել որպես %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Չեք մուտք գործել: Մուտք գործելու համար հպեք</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Անհրաժեշտ չէ, այս սարքի Discord հավելվածը ցուցադրում է տրեկը: Այնուամենայնիվ, մուտք գործելու համար հպեք</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Չհաջողվեց մուտք գործել Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Չհաջողվեց մուտք գործել Discord, վեբ բրաուզեր տեղադրված չէ</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Ցուցադրում</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Ցուցադրել ժամանակային նշումները</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Ցուցադրել տրեկի անցած և մնացած ժամանակը</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Ցուցադրել ալբոմի անվանումը</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Ցուցադրել ալբոմի անվանումը շապիկի հետ</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Ցուցադրել կոճակը</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Ցուցադրել կոճակ, որը բացում է տրեկը YouTube Music-ում</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Թաքցնել դադարի ժամանակ</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Հեռացնել տրեկը ձեր պրոֆիլից, երբ ընտացքը դադարեցված է</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Մաքրել մետատվյալները</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Հեռացնել ավելորդ տեքստերը, ինչպիսիք են \"Official Video\"-ն, \"Remastered\"-ը և \"- Topic\"-ը</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Տեքստ</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Գործունեության անվանումը</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Կատարող</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Երգի վերնագիր</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Առաջին տող</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Փոխարինիչներ՝ {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Երկրորդ տող</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Տեղադրնշաններ՝ {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Կոճակի պիտակը</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Այն կոճակի տեքստը, որը բացում է թրեկը</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence-ը ցույց է տալիս նվագվող տրեկը ձեր Discord պրոֆիլում
+
+Եթե Discord հավելվածը տեղադրված է այս սարքի վրա, այն ցույց է տալիս տրեկը այն հաշվի վրա, որով մուտք եք գործել: Հակառակ դեպքում, մուտք գործեք ձեր Discord հաշվով
+
+Եթե տրեկը չի երևում, միացրեք \"Share your detected activities with others\" տարբերակը Discord-ի Activity Privacy կարգավորումներում
+
+Որպեսզի այն շարունակի աշխատել ֆոնային նվագման ժամանակ, YouTube Music-ի մարտկոցի օգտագործումը սահմանեք \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Բաց թողնել այն արտիստների թրեքները, որոնց համայնքը նշել է որպես AI</string>
@@ -769,6 +813,21 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_mediasession_summary">Ցուցադրում է ընթացիկ տողը կողպելու էկրանին, Android Auto-ում և Bluetooth-ով</string>
   <string name="morphe_music_lyrics_miniplayer_title">Ցուցադրել մինի-նվագարկիչի տեքստերը</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Ցուցադրում է ընթացիկ տողը մինիպլայերում, իսկ թրեքը տեղափոխվում է ենթավերնագրի տող</string>
+  <string name="morphe_music_lyrics_player_live_title">Ցուցադրել կենդանի տեքստերը թրեքի վերնագրի ներքևում</string>
+  <string name="morphe_music_lyrics_player_live_summary">Ցուցադրում է սինխրոնացված միտող karaoke նախադիտում երգի վերնագրի և կատարողի ներքևում: Հետևում է միայն ակտիվ թարգմանությանը, միայն ռոմանիզացիային կամ երկակի ռեժիմին</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Բեռնում է տեքստերը</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Երգը սկսվում է</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Երաժշտությունը սկսվում է</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Նախաբան</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Շուտով կսկսվի</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Ինստրումենտալ</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Ինստրումենտալ դադար</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Երաժշտական դադար</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Միջերկու</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Բառերը ավարտվեցին</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Բառերի ավարտ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Գործիքային վերջաբան</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Վերջաբան</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Երգի վերնագիր/կատարողի ձևաչափ</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Մինիպլեյերում և MediaSession-ում բառերի հետ ցուցադրվող թրեկի ձևաչափը: {t}-ն վերնագիրն է, {a}-ն կատարողը, իսկ {v}-ն տարբերակը, օրինակ՝ Acoustic, եթե բառերի աղբյուրը տրամադրում է այդպիսին: Երկու կետերի միջև գրված տեքստը ցուցադրվում է միայն այն դեպքում, երբ դրա ներսի բոլոր փոփոխականները ունեն արժեք. սովորական կետի համար գրեք \\: Յուրաքանչյուր տող ցուցադրվում է հերթով՝ փոխվելով բառերի փոփոխության հետ մեկտեղ</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Լիրիկայի տողի ձևաչափ</string>

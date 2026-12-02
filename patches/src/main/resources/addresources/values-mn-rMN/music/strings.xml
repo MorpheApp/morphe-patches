@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Аудио/видео шилжүүлэгчийг идэвхжүүлэх</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Аудио трекий хувилбар болон албан ёсны хөгжмийн клипийг шилжүүлж үзэх</string>
+  <string name="morphe_music_audio_video_switch_no_video">Энэ дууны хөгжмийн бичлэг олдсонгүй</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Энэ хөгжмийн бичлэгт зориулсан дуу олдсонгүй</string>
   <string name="morphe_music_auto_song_version_title">Үргэлж дууны хувилбарыг тоглуулах</string>
   <string name="morphe_music_auto_song_version_summary">Дарааллын албан ёсны хөгжмийн бичлэгүүдийг тохирох дуугаар сольж солино. Үүний тулд апп-ын \'Хөгжмийн бичлэгүүдийг тоглуулахгүй\' гэсэн тохиргоо идэвхтэй байх шаардлагатай. Яг таарсан хувилбаргүй дуунууд өөрчлөгдөөгүй хэвээр үлдэнэ</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling нь таны YouTube Music-ийн ашиглалтыг Last.fm эсвэл ListenBrainz профильтай автоматаар синхрончилна
 
 Ард фондоор тоглуулах үед scrobbling синхрончлол хэвийн явахын тулд YouTube Music аппликейшний батерейны хэрэглээг \"Хязгааргүй\" болгож тохируулаарай"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Тоглож буй дуулалгаа Discord профайл дээрээ харуулах</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence-ийг идэвхжүүлэх</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord бүртгэл</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s нэрээр нэвтэрсэн</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Нэвтрээгүй байна. Нэвтрэхийн тулд тов시лоорой</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Шаардлагагүй, энэ төхөөрөмж дээрх Discord аппликейшн дууг харуулна. Гэсэн ч нэвтрэхийг хүсвэл товшилно уу</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord-д нэвтэрч чадсангүй: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord-д нэвтэрч чадсангүй, веб хөтөч суурилуулаагүй байна</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Харуулах</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Цаг хугацааг харуулах</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Трекийг тоглосон болон үлдсэн хугацааг харуулна</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Цомгийн нэрийг харуулах</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Цомгийн нэрийг зургийн хамт харуулна</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Товчлуур харуулах</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Дууг YouTube Music дээр нээх товчлуурыг харуулах</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Түр зогсоосон үед нуух</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Тоглуулалт түр зогссон үед дууг танил хаягаас устгах</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Мета өгөгдлийг цэвэрлэх</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" болон \"- Topic\" гэх мэт илүүц мэдээллийг устгах</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Үйл ажиллагааны нэр</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Уран бүтээлч</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Дууны нэр</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Эхний мөр</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Орлуулах утгууд: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Хоёр дахь мөр</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Орлуулах утгууд: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Тумцны шошго</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Дууг нээх товчлуурын текст</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence нь таны Discord профайл дээр тоглогож буй трекийг харуулна
+
+Хэрэв энэ төхөөрөмж дээр Discord аппликейшн суурилуулсан бол нэвтэрсэн хаяг дээр трекийг харуулна. Үгүй бол Discord хаягаараа нэвтэрнэ үү
+
+Хэрэв трек харагдахгүй бол Discord-ын Activity Privacy тохиргооноос \"Share your detected activities with others\" гэсэн сонголтыг идэвхжүүлнэ үү
+
+Ард тал дээр тоглуулах үед үргэлжлүүлэн ажиллахын тулд YouTube Music-ийн батерейны хэрэглээг \"Unrestricted\" болгож тохируулна уу"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Олон нийтийн мэдээлсэн AI уран бүтээлчдийн трекүүдийг алгасах</string>
@@ -769,6 +813,21 @@ Rime-ийн үгсийн жагсаалтад уншуулах жагсаалт�
   <string name="morphe_music_lyrics_mediasession_summary">Түгжээтэй дэлгэц, Android Auto болон Bluetooth дээр одоогийн мөрийг харуулна</string>
   <string name="morphe_music_lyrics_miniplayer_title">Мини-тоглуулагчийн дууны үгийг харуулах</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Мини-плейер дээр одоогийн мөрийг харуулна, трек нь дэд гарчиг руу шилжинэ</string>
+  <string name="morphe_music_lyrics_player_live_title">Дууны нэрний доор шууд дууны үгийг харуулах</string>
+  <string name="morphe_music_lyrics_player_live_summary">Дууны нэр болон уран бүтээгчийн доор нэг мөр бүхий синхрончлогдсон караоке урьдчилан харагдлыг харуулна. Зөвхөн идэвхтэй орчуулга, зөвхөн романизаци эсвэл хос горимыг дагаж ажиллана</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Дууны үгийг татаж байна</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Дуу эхэлж байна</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Хөгжим эхэлж байна</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Эхлэл</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Удахгүй эхэлнэ</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Хөгжим</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Хөгжмийн завсар</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Хөгжмийн завсар</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Завсар</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Дууны үг дууслаа</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Дууны үгний төгсгөл</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Хөгжмийн төгсгөл</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Төгсгөл</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Дууны нэр/уран бүтээлчийн формат</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Мини-тоглуулагч болон MediaSession-д дууны үгтэй хамт харуулах трекийн формат. {t} нь гарчиг, {a} нь уран бүтээлч, {v} нь хувилбар (жишээ нь: Acoustic) юм. Хоёр цэгтэй хэсгийн текст нь доторх бүх хувьсагчид утгатай үед л харагдах бөгөөд энгийн цэг тавихын тулд \\: гэж бичнэ. Дууны үг өөрчлөгдөх бүрт мөр бүр дарааллын дагуу харагдана</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Дууны үгийн мөрийн формат</string>

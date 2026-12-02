@@ -135,6 +135,38 @@
         <item>MILLISECONDS_11000</item>
         <item>MILLISECONDS_12000</item>
     </string-array>
+    <string-array name="morphe_music_crossfade_seek_duration_entries">
+        <item>@string/morphe_crossfade_duration_150ms</item>
+        <item>@string/morphe_crossfade_duration_250ms</item>
+        <item>@string/morphe_crossfade_duration_500ms</item>
+        <item>@string/morphe_crossfade_duration_750ms</item>
+        <item>@string/morphe_duration_1s</item>
+    </string-array>
+    <string-array name="morphe_music_crossfade_seek_duration_entry_values">
+        <item>MILLISECONDS_150</item>
+        <item>MILLISECONDS_250</item>
+        <item>MILLISECONDS_500</item>
+        <item>MILLISECONDS_750</item>
+        <item>MILLISECONDS_1000</item>
+    </string-array>
+    <string-array name="morphe_music_crossfade_pause_fade_duration_entries">
+        <item>@string/morphe_crossfade_duration_150ms</item>
+        <item>@string/morphe_crossfade_duration_250ms</item>
+        <item>@string/morphe_crossfade_duration_400ms</item>
+        <item>@string/morphe_crossfade_duration_600ms</item>
+        <item>@string/morphe_crossfade_duration_800ms</item>
+        <item>@string/morphe_duration_1s</item>
+        <item>@string/morphe_crossfade_duration_1500ms</item>
+    </string-array>
+    <string-array name="morphe_music_crossfade_pause_fade_duration_entry_values">
+        <item>MILLISECONDS_150</item>
+        <item>MILLISECONDS_250</item>
+        <item>MILLISECONDS_400</item>
+        <item>MILLISECONDS_600</item>
+        <item>MILLISECONDS_800</item>
+        <item>MILLISECONDS_1000</item>
+        <item>MILLISECONDS_1500</item>
+    </string-array>
 
     <!-- misc.spoof.spoofVideoStreamsPatch -->
     <string-array name="morphe_spoof_video_streams_client_type_entries">
@@ -333,6 +365,24 @@
         <item>CANTONESE</item>
         <item>PINYIN</item>
         <item>NONE</item>
+    </string-array>
+
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <string-array name="morphe_music_discord_rpc_activity_name_entries">
+        <item>YouTube Music</item>
+        <item>YouTube Music Morphe</item>
+        <item>YT Music</item>
+        <item>YT Music Morphe</item>
+        <item>@string/morphe_music_discord_rpc_activity_name_entry_artist</item>
+        <item>@string/morphe_music_discord_rpc_activity_name_entry_song_title</item>
+    </string-array>
+    <string-array name="morphe_music_discord_rpc_activity_name_entry_values">
+        <item>YOUTUBE_MUSIC</item>
+        <item>YOUTUBE_MUSIC_MORPHE</item>
+        <item>YT_MUSIC</item>
+        <item>YT_MUSIC_MORPHE</item>
+        <item>ARTIST</item>
+        <item>SONG_TITLE</item>
     </string-array>
 
 </resources>

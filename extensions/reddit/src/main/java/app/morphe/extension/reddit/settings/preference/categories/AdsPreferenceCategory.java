@@ -13,12 +13,12 @@ import android.preference.PreferenceScreen;
 import app.morphe.extension.reddit.patches.HideAdsPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
-import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
 public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
     public AdsPreferenceCategory(Context context, PreferenceScreen screen) {
-        super(context, screen, "morphe_ads_screen", "morphe_ads_screen_title", "morphe_ads_screen_summary");
+        super(context, screen, "morphe_ads_screen",
+                "morphe_ads_screen_title", "morphe_ads_screen_summary");
     }
 
     @Override
@@ -30,13 +30,11 @@ public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
     public void addPreferences(Context context) {
         addPreference(new BooleanSettingPreference(
                 context,
-                Settings.HIDE_COMMENT_ADS
+                Settings.HIDE_POST_ADS
         ));
         addPreference(new BooleanSettingPreference(
                 context,
-                Settings.HIDE_POST_ADS
+                Settings.HIDE_COMMENT_ADS
         ));
-
-        Utils.setPreferenceTitlesToMultiLine(this);
     }
 }

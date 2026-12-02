@@ -16,21 +16,18 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
 
 internal const val EXTENSION_CLASS =
@@ -44,9 +41,6 @@ private const val EXTENSION_SELECTION_MANAGER_INTERFACE =
 
 // Arbitrary Compose group key of the lambda passed to SelectionContainer.
 private const val SELECTION_CONTENT_LAMBDA_KEY = 0x4D4F5250
-
-// Registers v0 to v4 are used by the SelectionContainer smali.
-private const val SELECTION_CONTAINER_SMALI_REGISTERS = 5
 
 val copyTextPatch = patch(
     name = "Copy text",
@@ -173,29 +167,16 @@ val copyTextPatch = patch(
                 }
             }
 
-            val invokeMethod = ImmutableMethod(
-                composable.definingClass,
-                methodName,
-                listOf(
-                    ImmutableMethodParameter("[Ljava/lang/Object;", null, null),
-                    ImmutableMethodParameter("Ljava/lang/Object;", null, null)
-                ),
-                "V",
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(paramTypes.size + 3)
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        $unpackArguments
-                        invoke-static/range { v0 .. v${paramTypes.size - 1} }, $composable
-                        return-void
-                    """
-                )
-            }
-            composableFingerprint.classDef.methods.add(invokeMethod)
+            val invokeMethod = composableFingerprint.classDef.addMethod(
+                name = methodName,
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                parameters = listOf("[Ljava/lang/Object;", "Ljava/lang/Object;"),
+                smali = """
+                    $unpackArguments
+                    invoke-static/range { v0 .. v${paramTypes.size - 1} }, $composable
+                    return-void
+                """
+            )
 
             invokerFingerprint.method.addInstructions(
                 0,
@@ -240,31 +221,21 @@ val copyTextPatch = patch(
 
         addInvokeComposableMethod(PostTitleFingerprint, "patch_invokePostTitle", InvokePostTitleFingerprint)
 
-        val selectablePostTitleMethod = ImmutableMethod(
-            postTitleMethod.definingClass,
-            "patch_selectablePostTitle",
-            postTitleMethod.parameters.map { ImmutableMethodParameter(it.type, null, null) },
-            "V",
-            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-            null,
-            null,
-            MutableMethodImplementation(SELECTION_CONTAINER_SMALI_REGISTERS + postTitleParamTypes.size)
-        ).toMutable().apply {
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->shouldWrapPostTitle()Z
-                    move-result v0
-                    if-nez v0, :morphe_selectable
-                    invoke-static/range { p0 .. p${postTitleParamTypes.lastIndex} }, $postTitleMethod
-                    return-void
+        val selectablePostTitleMethod = PostTitleFingerprint.classDef.addMethod(
+            name = "patch_selectablePostTitle",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+            parameters = postTitleParamTypes,
+            smali = """
+                invoke-static { }, $EXTENSION_CLASS->shouldWrapPostTitle()Z
+                move-result v0
+                if-nez v0, :morphe_selectable
+                invoke-static/range { p0 .. p${postTitleParamTypes.lastIndex} }, $postTitleMethod
+                return-void
 
-                    :morphe_selectable
-                    ${selectionContainerSmali(postTitleParamTypes, "createPostTitleContent")}
-                """
-            )
-        }
-        PostTitleFingerprint.classDef.methods.add(selectablePostTitleMethod)
+                :morphe_selectable
+                ${selectionContainerSmali(postTitleParamTypes, "createPostTitleContent")}
+            """
+        )
 
         PostTitleSectionFingerprint.let {
             it.method.apply {

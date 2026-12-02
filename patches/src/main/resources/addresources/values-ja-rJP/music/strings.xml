@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">音声/動画切り替えを有効にする</string>
   <string name="morphe_music_enable_audio_video_switch_summary">音声トラックのバージョンと公式ミュージックビデオの切り替えを試みます</string>
+  <string name="morphe_music_audio_video_switch_no_video">この曲のミュージックビデオは見つかりませんでした</string>
+  <string name="morphe_music_audio_video_switch_no_audio">このミュージックビデオの曲は見つかりませんでした</string>
   <string name="morphe_music_auto_song_version_title">常に曲バージョンを再生する</string>
   <string name="morphe_music_auto_song_version_summary">キュー内の公式ミュージックビデオを、一致する楽曲に置き換えます。アプリ設定の「ミュージックビデオを再生しない」がオンである必要があります。完全な一致がないトラックは変更されません</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobble は、YouTube Music で再生した楽曲を Last.fm または ListenBrainz のプロフィールに記録する機能です
 
 バックグラウンドで再生した楽曲を Scrobble するには、デバイスの設定で YouTube Music を「バックグラウンド実行時に電池を使用可能」にしてください"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Discordのプロフィールに再生中のトラックを表示します</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
+  <string name="morphe_music_discord_rpc_account_title">Discordアカウント</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s としてログイン中</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">このデバイスのDiscordアプリでトラックが表示されるため、不要です。それでもログインする場合はタップしてください</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">ウェブブラウザがインストールされていないため、Discordにログインできませんでした</string>
+  <string name="morphe_music_discord_rpc_display_category_title">表示</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">タイムスタンプを表示</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">トラックの経過時間と残り時間を表示します</string>
+  <string name="morphe_music_discord_rpc_show_album_title">アルバム名を表示</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">アルバム名とアートワークを表示します</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">ボタンを表示</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示します</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">一時停止中に非表示</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからトラックを削除します</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">テキスト</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">アクティビティ名</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">アーティスト</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">曲名</string>
+  <string name="morphe_music_discord_rpc_details_template_title">1行目</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">2行目</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">ボタンのラベル</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
+
+このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
+
+トラックが表示されない場合は、Discordのアクティビティプライバシー設定で「検出されたアクティビティを他のユーザーに共有する」をオンにしてください
+
+バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">コミュニティによってAIであると報告されたアーティストのトラックをスキップします</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">ロック画面、Android Auto、およびBluetoothに現在の行を表示します</string>
   <string name="morphe_music_lyrics_miniplayer_title">ミニプレイヤーの歌詞を表示</string>
   <string name="morphe_music_lyrics_miniplayer_summary">ミニプレイヤーで現在行を表示し、トラックをサブタイトルに移動</string>
+  <string name="morphe_music_lyrics_player_live_title">トラックタイトルの下にライブ歌詞を表示</string>
+  <string name="morphe_music_lyrics_player_live_summary">曲名とアーティスト名の下に、同期された1行のカラオケプレビューを表示します。有効な翻訳のみ、ローマ字のみ、またはデュアルモードに従います</string>
+  <string name="morphe_music_lyrics_player_live_fetching">歌詞を取得中</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">曲が始まります</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">音楽を開始しています</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">イントロ</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">まもなく開始します</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">インストゥルメンタル</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">間奏中の歌詞表示</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">音楽ブレイク</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">間奏</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">歌詞が終了しました</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">歌詞の終わり</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">インストゥルメンタル・アウトロ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">アウトロ</string>
   <string name="morphe_music_lyrics_mini_track_format_title">曲 / アーティスト行のフォーマット</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">ミニプレーヤー / メディア コントロールの歌詞行の隣に、曲情報を一行ずつ表示する機能で使用するフォーマット。{t} は曲名、{a} はアーティスト名、{v} はアコースティックなどのバージョンを表す変数です。バージョンは提供されない場合があり、その場合は \{v\} に値が入りません。2 つのコロンで囲まれたテキストは、その中に含まれるすべての変数に値が入っている場合にのみ表示されます。通常のコロンを表示するには、\\: のように記述してください。複数行のフォーマットを指定した場合または文字数制限により複数行に分割された場合、歌詞行の歌詞が更新されるたびに行を切り替えて巡回しながら、各行を一行ずつ順番に表示します</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">歌詞行のフォーマット</string>

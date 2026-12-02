@@ -58,7 +58,7 @@ public final class SnackbarPatch {
     /**
      * Litho path of a snackbar.
      */
-    private static final String LITHO_SNACKBAR_PATH = "snackbar.eml";
+    private static final String LITHO_SNACKBAR_PATH = "snackbar.e";
 
     private static final int DARK_BACKGROUND_COLOR;
     private static final int LIGHT_BACKGROUND_COLOR;

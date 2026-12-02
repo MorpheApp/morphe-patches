@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • แถบ Shorts อาจยังคงแสดงเวลาอัปโหลด
 • ไม่ทำงานกับรูปแบบการแสดงผลสำหรับรถยนต์"</string>
   <string name="morphe_hide_video_thumbnail_title">ซ่อนภาพขนาดย่อของวิดีโอ</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">ซ่อนป้ายวิดีโอ</string>
-  <string name="morphe_hide_video_labels_summary">ซ่อนป้ายกำกับเช่น \'มีเสียงพากย์อัตโนมัติ\' / \'มีเสียงพากย์\', \'ได้รับค่าคอมมิชชัน\', \'มาแรง\', \'ผู้คนยังรับชม\', \'สินค้า\' และ \'คุณอาจจะชอบ\'</string>
+  <string name="morphe_hide_video_labels_summary">ซ่อนป้ายกำกับเช่น \'มีเสียงพากย์อัตโนมัติ\' / \'มีเสียงพากย์\', \'ได้รับค่าคอมมิชชัน\', \'มาแรง\', \'ใหม่\', \'ผู้คนยังรับชม\', \'สินค้า(s)\' และ \'คุณอาจจะชอบ\'</string>
   <string name="morphe_hide_view_count_title">ซ่อนจำนวนการดู</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"ข้อจำกัด:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • การซ่อนรายการทั้งหมดจะซ่อนส่วนความคิดเห็นทั้งหมด"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">ตัวกรองแคโรเซลความคิดเห็น</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">ป้อนชื่อแคโรเซลความคิดเห็นเพื่อกรอง โดยคั่นด้วยบรรทัดใหม่</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">ซ่อนสรุปแชท AI</string>
   <string name="morphe_hide_comments_channel_guidelines_title">ซ่อนแนวทางปฏิบัติของช่อง</string>
   <string name="morphe_hide_comments_contexts_title">ซ่อนข้อความบริบท</string>
   <string name="morphe_hide_comments_by_members_header_title">ซ่อนส่วนหัว \'ความคิดเห็นโดยสมาชิก\'</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">ซ่อนปุ่ม \'สร้าง Shorts\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">ซ่อนตัวเลือกแถบกรอง</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">ซ่อนตัวเลือกแถบกรองทั้งหมด ยกเว้น \'ยอดนิยม\' และ \'ใหม่ล่าสุด\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">ซ่อนแอนิเมชันและบัตรของขวัญ</string>
-  <string name="morphe_hide_comments_gift_button_title">ซ่อนปุ่มของขวัญ</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">ซ่อนแถบผู้บริจาคแชทสด</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">ซ่อนปุ่มเลื่อนไปยังด้านล่างของการแชทสด</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">ซ่อนคำแนะนำเครื่องมือแชทสด</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">ซ่อนป๊อปอัปคำแนะนำเครื่องมือที่แสดงใกล้กับแถบป้อนข้อมูลแชท เช่น ประกาศแชทสำหรับสมาชิกเท่านั้น</string>
   <string name="morphe_hide_comments_menu_button_title">ซ่อนปุ่มเมนู</string>
   <string name="morphe_hide_comments_menu_button_summary">ซ่อนปุ่มเมนู 3 จุดของความคิดเห็นแต่ละรายการ</string>
   <string name="morphe_hide_comments_none_yet_title">ซ่อนตัวอย่าง \'ยังไม่มีความคิดเห็น\'</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">ความคิดเห็นซ่อนโดย Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">ซ่อนการ์ดความคิดเห็นตัวอย่าง</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">ซ่อนการ์ดแบบเลื่อนและตัวบ่งชี้หน้าซึ่งแสดงอยู่บนปุ่มความคิดเห็น</string>
-  <string name="morphe_hide_comments_timed_reactions_title">ซ่อนปฏิกิริยาตามเวลา</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">ซ่อนฟีเจอร์ที่อนุญาตให้ผู้ใช้แสดงความรู้สึกด้วยอิโมจิในส่วนความคิดเห็นและแชทสด</string>
-  <string name="morphe_hide_comments_top_fans_button_title">ซ่อนปุ่ม \'Top fans\'</string>
   <string name="morphe_hide_comments_topics_title">ซ่อน \'หัวข้อ\'</string>
   <string name="morphe_hide_comments_topics_summary">ซ่อนตัวเลือกแถบตัวกรอง \'หัวข้อ\' และตัวอย่างความคิดเห็นแบบ \'หัวข้อ\' ใต้คำบรรยายวิดีโอ</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">ซ่อนส่วน \'เยี่ยมชมชุมชน\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">ทำให้ลิงก์การค้นหาที่ไฮไลต์เป็นรูปแบบปกติ</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">เปลี่ยนลิงก์การค้นหาที่ไฮไลต์เป็นข้อความธรรมดา</string>
+  <string name="morphe_live_chat_screen_title">แชทสด</string>
+  <string name="morphe_live_chat_screen_summary">เลือกส่วนประกอบที่จะปรากฏในแชทสด</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">ซ่อนสรุปแชท AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">ซ่อนแถบผู้บริจาค</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">ซ่อนแอนิเมชันและบัตรของขวัญ</string>
+  <string name="morphe_hide_live_chat_gift_button_title">ซ่อนปุ่มของขวัญ</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">ซ่อนปุ่มเลื่อนลงด้านล่าง</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">ซ่อนปฏิกิริยาตามเวลา</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">ซ่อนปุ่มที่อนุญาตให้ผู้ใช้แสดงรีแอคชันด้วยอีโมจิในแชทสด</string>
+  <string name="morphe_hide_live_chat_tooltips_title">ซ่อนคำแนะนำเครื่องมือ</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">ซ่อนป๊อปอัปคำแนะนำเครื่องมือที่แสดงใกล้กับแถบป้อนข้อมูลแชท เช่น ประกาศแชทสำหรับสมาชิกเท่านั้น</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">ซ่อนปุ่ม \'แฟนตัวยง\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">เลือกส่วนประกอบที่จะปรากฏในเมนูแบบเลื่อนออกของเครื่องเล่น</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">เปิดใช้งานแถบเลื่อนขนาดใหญ่แบบเต็มหน้าจอ</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">ซ่อน Shorts</string>
+  <string name="morphe_shorts_feed_category_title">ฟีด Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">ซ่อนในหน้าแรกและวิดีโอที่เกี่ยวข้อง</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">เลือกส่วนประกอบที่จะแสดงในเครื่องเล่น Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ปิดใช้งานการแตะสองครั้งเพื่อกดชอบ</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ปิดใช้งานการปัดแนวนอน</string>
+  <string name="morphe_hide_shorts_posts_title">ซ่อนโพสต์</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">ซ่อนป้ายกำกับปุ่มการดำเนินการ</string>
   <string name="morphe_hide_shorts_ai_button_title">ซ่อนปุ่ม AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ซ่อนป้าย \'มีเสียงพากย์อัตโนมัติ\'</string>
   <string name="morphe_hide_shorts_effect_button_title">ซ่อนปุ่มเอฟเฟกต์</string>
@@ -1241,7 +1246,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">ซ่อนแผงข้อมูล</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">ซ่อนเอฟเฟกต์น้ำพุปุ่มชอบ</string>
-  <string name="morphe_hide_shorts_live_preview_title">ซ่อนตัวอย่างไลฟ์</string>
   <string name="morphe_hide_shorts_location_label_title">ซ่อนป้ายกำกับสถานที่</string>
   <string name="morphe_hide_shorts_new_posts_button_title">ซ่อนปุ่ม \'โพสต์ใหม่\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">ซ่อนปุ่มซ้อนทับหยุดชั่วคราว</string>
@@ -1419,6 +1423,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">คลิปของคุณ</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">ปิดใช้งานการกลับมาเล่นต่อเมื่อเริ่มระบบ</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">เปิดใช้งานการเลื่อนในโหมดไม่ระบุตัวตน</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">แสดง Shorts ที่แนะนำขณะใช้โหมดไม่ระบุตัวตน โดยไม่ใช้ประวัติการรับชมของคุณ</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">เปิด Shorts ด้วย</string>
   <string name="morphe_shorts_player_type_shorts">เครื่องเล่น Shorts</string>
@@ -1435,17 +1442,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">เล่น Shorts อัตโนมัติ · ปิด</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">เปิดเล่น Shorts อัตโนมัติแล้ว</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">ปิดเล่น Shorts อัตโนมัติแล้ว</string>
-  <string name="morphe_skip_live_shorts_title">ข้าม Shorts แบบไลฟ์</string>
-  <string name="morphe_skip_live_shorts_summary">ข้ามสตรีมแบบไลฟ์ที่ปรากฏในฟีด Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">แสดงปุ่มล้างหน้าจอ</string>
-  <string name="morphe_shorts_clear_screen_button_summary">แสดงปุ่มใต้ปุ่มเมนูของเครื่องเล่น Shorts เพื่อซ่อนทุกอย่างที่ทับอยู่บน Shorts ซึ่งเหมือนกับคำสั่งล้างหน้าจอในเมนู</string>
-  <string name="morphe_shorts_clear_screen_button_label">โปร่งใส</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">ซ่อนป้ายกำกับปุ่มดำเนินการ</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">ซ่อนป้ายกำกับของปุ่มดำเนินการใน Shorts โดยจะแสดงจำนวนการกดถูกใจและจำนวนความคิดเห็นแทน</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">แสดงป้ายกำกับของปุ่มดำเนินการใน Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">แสดงปุ่ม \'ล้างหน้าจอ\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">ล้างหน้าจอ</string>
   <string name="morphe_shorts_download_action_button_title">แสดงปุ่มดาวน์โหลด</string>
-  <string name="morphe_shorts_download_action_button_summary">แสดงปุ่มดาวน์โหลดใต้ปุ่มเมนูของเครื่องเล่น Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">การเล่นในฟีด</string>
   <string name="morphe_playback_in_feeds_entry_always_on">เปิดตลอดเวลา</string>

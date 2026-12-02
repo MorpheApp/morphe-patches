@@ -14,9 +14,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -35,11 +35,7 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoIntentInterceptor
 import app.morphe.patches.youtube.shared.openVideoIntentPatch
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/FeedCardLayoutPatch;"
@@ -65,26 +61,14 @@ private fun MutableClass.hookViewGroupMethod(name: String, parameterType: String
         return
     }
 
-    methods.add(
-        ImmutableMethod(
-            type,
-            name,
-            listOf(ImmutableMethodParameter(parameterType, null, null)),
-            "V",
-            AccessFlags.PUBLIC.value,
-            null,
-            null,
-            MutableMethodImplementation(2),
-        ).toMutable().apply {
-            addInstructions(
-                0,
-                """
-                    invoke-super { p0, p1 }, Landroid/view/ViewGroup;->$name($parameterType)V
-                    invoke-static { p0, p1 }, $extensionMethod
-                    return-void
-                """
-            )
-        }
+    addMethod(
+        name = name,
+        parameters = listOf(parameterType),
+        smali = """
+            invoke-super { p0, p1 }, Landroid/view/ViewGroup;->$name($parameterType)V
+            invoke-static { p0, p1 }, $extensionMethod
+            return-void
+        """
     )
 }
 

@@ -6,8 +6,8 @@ option optimize_for = LITE_RUNTIME;
 option java_package = "app.morphe.extension.youtube.innertube";
 option java_outer_classname = "PostImageLightboxOuterClass";
 
-// Element of a post of the feed cards (lockup.eml), and the element of the fullscreen view
-// of the images of a post (post_image_lightbox.eml), which the posts feed shows in a dialog.
+// Element of a post of the feed cards (lockup.e), and the element of the fullscreen view
+// of the images of a post (post_image_lightbox.e), which the posts feed shows in a dialog.
 message Element {
     optional ElementType type = 1;
 }

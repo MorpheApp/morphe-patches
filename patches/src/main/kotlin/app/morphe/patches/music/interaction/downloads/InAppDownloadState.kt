@@ -40,11 +40,11 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState;"
 private const val ENDPOINT_RESOLVER =
-    "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$EndpointResolver;"
+    $$"Lapp/morphe/extension/music/patches/downloads/InAppDownloadState$EndpointResolver;"
 private const val TRACK_STORE =
-    "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$TrackStore;"
+    $$"Lapp/morphe/extension/music/patches/downloads/InAppDownloadState$TrackStore;"
 private const val ALREADY_SAVED_CALLBACK =
-    "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$AlreadySavedCallback;"
+    $$"Lapp/morphe/extension/music/patches/downloads/InAppDownloadState$AlreadySavedCallback;"
 
 private const val STRING = "Ljava/lang/String;"
 private const val OBJECT = "Ljava/lang/Object;"
@@ -111,7 +111,7 @@ internal fun hookInAppDownloadState() {
     }
 
     MusicSaveTrackFingerprint.let {
-        val trackStoreClass = mutableClassDefBy(it.instructionMatches.first().fieldReference!!.type)
+        val trackStoreClass = mutableClassDefBy(it.instructionMatches.first().fieldReference.type)
 
         MusicTrackStoreConstructorFingerprint.match(trackStoreClass).let { constructor ->
             constructor.method.addInstruction(
@@ -123,12 +123,12 @@ internal fun hookInAppDownloadState() {
         trackStoreClass.addPatchInterface(
             TRACK_STORE,
             "patch_readTrackState",
-            it.instructionMatches[1].methodReference!!
+            it.instructionMatches[1].methodReference
         )
         trackStoreClass.addPatchInterface(
             TRACK_STORE,
             "patch_isDownloadComplete",
-            MusicDownloadCompletedNotificationFingerprint.instructionMatches[1].methodReference!!
+            MusicDownloadCompletedNotificationFingerprint.instructionMatches[1].methodReference
         )
     }
 
@@ -137,7 +137,7 @@ internal fun hookInAppDownloadState() {
         it.classDef.addPatchInterface(
             ALREADY_SAVED_CALLBACK,
             "patch_getVideoId",
-            it.instructionMatches.last().fieldReference!!
+            it.instructionMatches.last().fieldReference
         )
 
         val toastIndex = it.instructionMatches.first().index

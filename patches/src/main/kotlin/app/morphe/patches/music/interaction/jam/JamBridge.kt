@@ -7,18 +7,13 @@
 
 package app.morphe.patches.music.interaction.jam
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 /** Small native access adapters. All queue and presentation policy belongs in the extension. */
 internal fun ProtoAbi.decode(bytes: String, result: String): String {
@@ -31,34 +26,6 @@ internal fun ProtoAbi.decode(bytes: String, result: String): String {
         move-result-object $result
         check-cast $result, $type
     """
-}
-
-/**
- * Adds a method that is called by app code, usually a wrapper with the name of a native method
- * that has been renamed. Methods that extension code calls are added with addPatchInterface.
- */
-internal fun MutableClass.addBridge(
-    name: String,
-    parameters: List<String>,
-    returnType: String,
-    registers: Int,
-    accessFlags: Int = AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-    body: String,
-) {
-    methods.add(
-        ImmutableMethod(
-                type,
-                name,
-                parameters.map { ImmutableMethodParameter(it, null, null) },
-                returnType,
-                accessFlags,
-                null,
-                null,
-                MutableMethodImplementation(registers),
-            )
-            .toMutable()
-            .apply { addInstructions(0, body) }
-    )
 }
 
 internal fun invokeKind(reference: MethodReference): String {

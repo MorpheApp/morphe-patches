@@ -8,14 +8,13 @@
 package app.morphe.patches.music.video.information
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.videoinformation.PlayerControllerSetTimeReferenceFingerprint
@@ -24,11 +23,8 @@ import app.morphe.util.addInstructionsToEnd
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.lang.ref.WeakReference
 
 internal const val EXTENSION_CLASS = "Lapp/morphe/extension/music/shared/VideoInformation;"
@@ -36,7 +32,7 @@ private const val EXTENSION_PLAYER_INTERFACE =
     $$"Lapp/morphe/extension/music/shared/VideoInformation$PlaybackController;"
 
 // Register layout inside the synthetic setVideoInformation(playerResponseModel) method.
-private const val REG_PLAYER_RESPONSE = 4
+// The player response model is the parameter p1.
 private const val REG_VIDEO_ID = 0
 private const val REG_VIDEO_LENGTH = 1
 // Second half of the wide video-length value (v1:v2).
@@ -142,41 +138,31 @@ val musicVideoInformationPatch = patch(
             playerResponseModelClass = (getInstruction<ReferenceInstruction>(videoIdInterfaceIdx)
                 .reference as MethodReference).definingClass
 
-            videoIdCall = "invoke-interface { v$REG_PLAYER_RESPONSE }, " +
+            videoIdCall = "invoke-interface { p1 }, " +
                     getInstruction<ReferenceInstruction>(videoIdInterfaceIdx).reference
 
             // Find the video length method directly from the interface class definition.
             val videoLengthMethod = classDefBy(playerResponseModelClass).methods
                 .first { it.returnType == "J" && it.parameterTypes.isEmpty() }
-            videoLengthCall = "invoke-interface {v$REG_PLAYER_RESPONSE}, " +
+            videoLengthCall = "invoke-interface { p1 }, " +
                     "$playerResponseModelClass->${videoLengthMethod.name}()J"
 
             // Inject a private helper method into this class that extracts video ID + length
             // from the player response model and forwards them to the extension.
-            val videoInformationMethod = ImmutableMethod(
-                definingClass,
-                "setVideoInformation",
-                listOf(ImmutableMethodParameter(playerResponseModelClass, emptySet(), null)),
-                "V",
-                AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                emptySet(),
-                null,
-                MutableMethodImplementation(REG_PLAYER_RESPONSE + 1),
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        $videoIdCall
-                        move-result-object v$REG_VIDEO_ID
-                        invoke-static { v$REG_VIDEO_ID }, $EXTENSION_CLASS->setVideoId(Ljava/lang/String;)V
-                        $videoLengthCall
-                        move-result-wide v$REG_VIDEO_LENGTH
-                        invoke-static { v$REG_VIDEO_LENGTH, v$REG_VIDEO_LENGTH_DUMMY }, $EXTENSION_CLASS->setVideoLength(J)V
-                        return-void
-                    """
-                )
-            }
-            videoIdClass.methods.add(videoInformationMethod)
+            val videoInformationMethod = videoIdClass.addMethod(
+                name = "setVideoInformation",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                parameters = listOf(playerResponseModelClass),
+                smali = """
+                    $videoIdCall
+                    move-result-object v$REG_VIDEO_ID
+                    invoke-static { v$REG_VIDEO_ID }, $EXTENSION_CLASS->setVideoId(Ljava/lang/String;)V
+                    $videoLengthCall
+                    move-result-wide v$REG_VIDEO_LENGTH
+                    invoke-static { v$REG_VIDEO_LENGTH, v$REG_VIDEO_LENGTH_DUMMY }, $EXTENSION_CLASS->setVideoLength(J)V
+                    return-void
+                """
+            )
             videoInformationMethodRef = WeakReference(videoInformationMethod)
 
             addInstruction(

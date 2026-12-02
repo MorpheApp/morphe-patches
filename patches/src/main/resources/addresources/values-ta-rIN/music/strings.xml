@@ -23,6 +23,8 @@ Second \"item\" text"</string>
   <!-- misc.album.albumMusicVideoPatch -->
   <string name="morphe_music_play_album_songs_summary">இசை வீடியோக்களுக்குப் பதிலாக ஒரு ஆல்பத்தின் பாடல்களை இயக்கவும்</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
+  <string name="morphe_music_audio_video_switch_no_video">இந்த பாடலுக்கு இசை வீடியோ எதுவும் கிடைக்கவில்லை</string>
+  <string name="morphe_music_audio_video_switch_no_audio">இந்த இசை வீடியோவிற்கு பாடல் எதுவும் கிடைக்கவில்லை</string>
   <string name="morphe_music_auto_song_version_title">எப்போதும் பாடல் பதிப்பையே இயக்கு</string>
   <string name="morphe_music_auto_song_version_summary">வரிசையில் உள்ள அதிகாரப்பூர்வ இசை வீடியோக்களை அதற்குப் பொருத்தமான பாடலால் மாற்றும். இதற்கு செயலியின் அமைப்பில் \'இசை வீடியோக்களை இயக்காதே\' என்பது ஆன் செய்யப்பட வேண்டும். சரியான பொருத்தம் இல்லாத பாடல்கள் மாற்றப்படாமல் இருக்கும்</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -209,6 +211,48 @@ Second \"item\" text"</string>
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">உங்கள் Discord சுயவிவரத்தில் இயங்கிக் கொண்டிருக்கும் பாடலைக் காட்டவும்</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence-ஐ இயக்கவும்</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord கணக்கு</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s ஆக உள்நுழைந்துள்ளீர்கள்</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">உள்நுழையவில்லை. உள்நுழைய தட்டவும்</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">தேவையில்லை, இந்த சாதனத்தில் உள்ள Discord செயலி பாடலைக் காட்டுகிறது. இருந்தாலும் உள்நுழைய தட்டவும்</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord-இல் உள்நுழைய முடியவில்லை: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord-இல் உள்நுழைய முடியவில்லை, வலை உலாவி நிறுவப்படவில்லை</string>
+  <string name="morphe_music_discord_rpc_display_category_title">காட்சி</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">நேர முத்திரைகளைக் காட்டு</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">பாடலின் கடந்த மற்றும் மீதமுள்ள நேரத்தைக் காட்டு</string>
+  <string name="morphe_music_discord_rpc_show_album_title">ஆல்பத்தின் பெயரைக்காட்டு</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">ஆல்பத்தின் பெயரை கலைப்படைப்புடன் காட்டவும்</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">பொத்தானைக் காட்டு</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music-இல் பாடத்தைத் திறக்கும் பட்டனைக் காட்டுங்கள்</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">இடைநிறுத்தப்படும்போது மறைக்கவும்</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">இசை இடைநிறுத்தப்பட்டிருக்கும் போது உங்கள் சுயவிவரத்திலிருந்து பாடத்தை நீக்கவும்</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">மெட்டாடேட்டாவைச் சுத்தப்படுத்து</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" மற்றும் \"- Topic\" போன்ற தேவையற்றவற்றை நீக்கவும்</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">உரை</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">செயல்பாட்டின் பெயர்</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">கலைஞர்</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">பாடல் தலைப்பு</string>
+  <string name="morphe_music_discord_rpc_details_template_title">முதல் வரி</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">இடholders: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">இரண்டாம் வரி</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">இடக்குறியீடுகள்: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">பொத்தான் லேபிள்</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">பாடத்தைத் திறக்கும் பொத்தானின் உரை</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயங்கிக்கொண்டிருக்கும் பாடலைக் காண்பிக்கும்
+
+இந்த சாதனத்தில் Discord செயலி நிறுவப்பட்டிருந்தால், அது உள்நுழைந்துள்ள கணக்கில் பாடலைக் காண்பிக்கும். இல்லையெனில், உங்கள் Discord கணக்கைப் பயன்படுத்தி உள்நுழையவும்
+
+பாடல் தோன்றவில்லை என்றால், Discord-ன் Activity Privacy அமைப்புகளில் \"Share your detected activities with others\" என்பதை இயக்கவும்
+
+பின்னணி இயக்கத்தின் போது இது தொடர்ந்து செயல்பட, YouTube Music-ன் பேட்டரி பயன்பாட்டை \"Unrestricted\" என அமைக்கவும்"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">சமூகத்தால் AI என்று புகாரளிக்கப்பட்ட கலைஞர்களின் பாடல்களைத் தவிர்க்கவும்</string>
@@ -405,6 +449,21 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_dynamic_background_animated_title">டைனமிக் பின்னணியை அனிமேட் செய்யவும்</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">இயங்கும்போது பின்னணியை நகர்த்தவும், YouTube Music-க்கு மைக்ரோஃபோன் அனுமதி இருந்தால் இசையுடன் அதை துடிக்கச் செய்யவும். குறைந்த பேட்டரியைப் பயன்படுத்தும் நிலையான பின்னணிக்கு இதை ஆஃப் செய்யவும்</string>
   <string name="morphe_music_lyrics_mediasession_summary">லாக் ஸ்கிரீன், Android Auto மற்றும் ப்ளூடூத்தில் தற்போதைய வரியைக் காட்டுகிறது</string>
+  <string name="morphe_music_lyrics_player_live_title">பாடல் தலைப்பிற்கு கீழே நேரடி வரிகளைக் காட்டு</string>
+  <string name="morphe_music_lyrics_player_live_summary">பாடல் தலைப்பு மற்றும் கலைஞருக்கு கீழே ஒத்திசைக்கப்பட்ட ஒற்றை வரி காரோக்கி முன்னோட்டத்தைக் காட்டுகிறது. செயலில் உள்ள மொழிபெயர்ப்பை மட்டும், ரோமானைசேஷனை மட்டும் அல்லது இரட்டை பயன்முறையைப் பின்பற்றுகிறது</string>
+  <string name="morphe_music_lyrics_player_live_fetching">வரிகள் பெறப்படுகின்றன</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">பாடல் தொடங்குகிறது</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">இசை தொடங்குகிறது</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">அறிமுகம்</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">விரைவில் தொடங்கும்</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">இசைக்கருவி இசை</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">இசைக்கருவி இடைவேளை</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">இசை இடைவேளை</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">இடைக்காலம்</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">பாடல்கள் முடிவடைந்தன</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">பாடல் வரிகளின் முடிவு</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">இசைக்கருவி முடிவு</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">முடிவு</string>
   <string name="morphe_music_lyrics_han_form_title">சீன வடிவ மாற்றம்</string>
   <string name="morphe_music_lyrics_han_form_summary">இதை ஆன் செய்யும் போது, பாடல்களை எளிய மற்றும் பாரம்பரிய எழுத்துக்களுக்கு இடையே மாற்ற உங்கள் மொழிபெயர்ப்பு இலக்கு மொழியைப் பின்பற்றுகிறது</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"தற்காலிக ஆஃப்செட்டை அமைக்க கிடைமட்டமாக ஸ்வைப் செய்யவும்

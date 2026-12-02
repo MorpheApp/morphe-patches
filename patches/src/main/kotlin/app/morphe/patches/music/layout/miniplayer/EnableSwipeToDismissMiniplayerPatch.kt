@@ -12,9 +12,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_43_or_greater
@@ -27,13 +27,10 @@ import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.Reference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/EnableSwipeToDismissMiniplayerPatch;"
 private const val WATCH_WHILE_LAYOUT_INTERFACE =
@@ -79,38 +76,26 @@ val enableSwipeToDismissMiniplayerPatch = patch(
             // The change miniplayer color patch can add code to the start of this method.
             it.clearMatch()
 
-            val helperMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_swipeToDismissMiniplayer",
-                listOf(
-                    ImmutableMethodParameter(musicActivityPeerClass, null, null)
-                ),
-                "V",
-                AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(5),
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        iget-object v0, p0, ${widgetReferences[0]}
-                        invoke-interface { v0 }, ${widgetReferences[1]}
-                        move-result-object v0
-                        check-cast v0, ${widgetReferences[2]}
-                        sget-object v1, $interactionLoggingSwipeField
-                        new-instance v2, ${widgetReferences[3]}
-                        const v3, 0x878b
-                        invoke-static { v3 }, ${widgetReferences[4]}
-                        move-result-object v3
-                        invoke-direct { v2, v3 }, ${widgetReferences[5]}
-                        const/4 v3, 0x0
-                        invoke-interface { v0, v1, v2, v3 }, ${widgetReferences[6]}
-                        return-void
-                    """
-                )
-            }
-            it.classDef.methods.add(helperMethod)
+            val helperMethod = it.classDef.addMethod(
+                name = "patch_swipeToDismissMiniplayer",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                parameters = listOf(musicActivityPeerClass),
+                smali = """
+                    iget-object v0, p0, ${widgetReferences[0]}
+                    invoke-interface { v0 }, ${widgetReferences[1]}
+                    move-result-object v0
+                    check-cast v0, ${widgetReferences[2]}
+                    sget-object v1, $interactionLoggingSwipeField
+                    new-instance v2, ${widgetReferences[3]}
+                    const v3, 0x878b
+                    invoke-static { v3 }, ${widgetReferences[4]}
+                    move-result-object v3
+                    invoke-direct { v2, v3 }, ${widgetReferences[5]}
+                    const/4 v3, 0x0
+                    invoke-interface { v0, v1, v2, v3 }, ${widgetReferences[6]}
+                    return-void
+                """
+            )
 
             it.method.apply {
                 val insertIndex = it.instructionMatches.first().index

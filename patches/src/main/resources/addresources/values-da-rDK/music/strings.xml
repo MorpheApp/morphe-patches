@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktivér lyd/video-skift</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Prøv at skifte mellem lydsporversion og officiel musikvideo</string>
+  <string name="morphe_music_audio_video_switch_no_video">Ingen musikvideo fundet til denne sang</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Ingen sang fundet til denne musikvideo</string>
   <string name="morphe_music_auto_song_version_title">Afspil altid sangversionen</string>
   <string name="morphe_music_auto_song_version_summary">Erstatter officielle musikvideoer i køen med den matchende sang. Kræver at app-indstillingen \'Afspil ikke musikvideoer\' er slået til. Numre uden et præcist match forbliver uændrede</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling synkroniserer automatisk din YouTube Music-brug med din Last.fm- eller ListenBrainz-profil
 
 For at sikre, at scrobbling synkroniseres under afspilning i baggrunden, skal du sikre dig, at YouTube Musics app-batteriforbrug er indstillet til \"Ubegrænset\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Vis det afspillede nummer på din Discord-profil</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Aktiver Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-konto</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Logget inn som %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Ikke logget inn. Trykk for å logge inn</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ikke nødvendig, Discord-appen på denne enheten viser sporet. Trykk for å logge inn uansett</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Kunne ikke logge inn på Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Kunne ikke logge inn på Discord, ingen nettleser er installert</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Skærm</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Vis tidsstempler</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Vis den forløbne og resterende tid for nummeret</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Vis albumnavn</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Vis albumnavnet sammen med coverbilledet</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Vis knap</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Vis en knap, der åbner sporet i YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skjul når pauset</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Fjern sporet fra din profil, mens afspilningen er pauset</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Ryd op i metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Fjern rod såsom \"Official Video\", \"Remastered\" og \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktivitetsnavn</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Kunstner</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Sangtitel</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Første linje</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Pladsholdere: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Anden linje</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Pladsholdere: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Knaptekst</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Tekst på knappen, der åbner nummeret</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence viser det afspillede nummer på din Discord-profil
+
+Hvis Discord-appen er installeret på denne enhed, vises nummeret på den konto, der er logget ind på. Log ellers ind med din Discord-konto
+
+Hvis nummeret ikke vises, skal du slå \"Del dine registrerede aktiviteter med andre\" til i privatlivsindstillingerne for aktiviteter i Discord
+
+For at holde det kørende under afspilning i baggrunden skal batteriforbruget for YouTube Music indstilles til \"Ubegrænset\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Spring numre over fra kunstnere, som fællesskabet har rapporteret som AI</string>
@@ -769,6 +813,21 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mediasession_summary">Viser den aktuelle linje på låseskærmen, Android Auto og Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Vis Miniplayer-tekster</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Viser den nuværende linje i mini-spilleren, med sporet flyttet til underteksten</string>
+  <string name="morphe_music_lyrics_player_live_title">Vis live sangtekster under tracktitlen</string>
+  <string name="morphe_music_lyrics_player_live_summary">Viser en synkroniseret enkeltlinjet karaoke-forhåndsvisning under sangtitlen og kunstneren. Følger kun aktiv oversættelse, kun romanisering eller dual tilstand</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Henter sangtekster</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Sangen starter</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Musik starter</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Intro</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Starter snart</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentalt stykke</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Musikpause</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interlude</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Sangtekst afsluttet</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Slut på sangtekst</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumental outro</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Outro</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Format for sangtitel/artist</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Formatet for sporet, der vises med sangteksten i miniplayeren og MediaSession. {t} er titlen, {a} er kunstneren og {v} er versionen, f.eks. akustisk, når kilden til sangteksten angiver en. Tekst mellem to kolonner vises kun, når hver variabel i den har en værdi; skriv \\: for et almindeligt kolon. Hver linje vises efter tur og skifter, hver gang sangteksten ændres</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Format for tekstlinje</string>

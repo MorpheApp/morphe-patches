@@ -42,22 +42,17 @@ import app.morphe.extension.youtube.whitelist.WhitelistType;
 @SuppressWarnings("unused")
 public final class AdsFilter extends Filter {
 
+    private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
+    private static final boolean HIDE_END_SCREEN_STORE_BANNER =
+            Settings.HIDE_END_SCREEN_STORE_BANNER.get();
     private static final String[] PLAYER_POPUP_AD_PANEL_IDS = {
             "PAproduct", // Shopping.
             "jumpahead" // Premium promotion.
     };
-
-    // https://encrypted-tbn0.gstatic.com/shopping?q=abc
-    private static final String STORE_BANNER_DOMAIN = "gstatic.com/shopping";
-    private static final boolean HIDE_END_SCREEN_STORE_BANNER =
-            Settings.HIDE_END_SCREEN_STORE_BANNER.get();
-
-    private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
     /**
-     * Searched in every element on the main thread, see FeedVideoCardsPatch.getElementText().
+     * Style of the 'Premium' badge below the metadata of a video.
      */
-    private static final String STATEMENT_BANNER = "statement_banner";
-    private static final String YOODLE = "EgliaWd5b29kbGU"; // Base64 chunk that decodes to 'bigyoodle'
+    private static final int PREMIUM_BADGE_STYLE = 11;
     /**
      * Browse id of the Premium page, opened by the buttons of the Premium promotions.
      */
@@ -68,9 +63,12 @@ public final class AdsFilter extends Filter {
      */
     private static final String PROMOTION_IMAGE_PATH = "gstatic.com/youtube/img/promos/";
     /**
-     * Style of the 'Premium' badge below the metadata of a video.
+     * Searched in every element on the main thread, see FeedVideoCardsPatch.getElementText().
      */
-    private static final int PREMIUM_BADGE_STYLE = 11;
+    private static final String STATEMENT_BANNER = "statement_banner";
+    // https://encrypted-tbn0.gstatic.com/shopping?q=abc
+    private static final String STORE_BANNER_DOMAIN = "gstatic.com/shopping";
+    private static final String YOODLE = "EgliaWd5b29kbGU"; // Base64 chunk that decodes to 'bigyoodle'
 
     private final StringTrieSearch exceptions = new StringTrieSearch();
 
@@ -382,6 +380,16 @@ public final class AdsFilter extends Filter {
 
     /**
      * Injection point.
+     * <p>
+     * The ads of the Shorts feed are placed between the Shorts of every channel,
+     * so they are not ads of a whitelisted channel.
+     */
+    public static String hideShortsAds(String osName) {
+        return SpoofOSNamePatch.getOSName(Settings.HIDE_VIDEO_ADS.get());
+    }
+
+    /**
+     * Injection point.
      */
     public static byte[] hideStatementBanner(byte[] bytes) {
         try {
@@ -419,16 +427,6 @@ public final class AdsFilter extends Filter {
         }
 
         return bytes;
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * The ads of the Shorts feed are placed between the Shorts of every channel,
-     * so they are not ads of a whitelisted channel.
-     */
-    public static String hideShortsAds(String osName) {
-        return SpoofOSNamePatch.getOSName(Settings.HIDE_VIDEO_ADS.get());
     }
 
     /**

@@ -15,6 +15,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -49,12 +50,10 @@ import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/speed/CustomPlaybackSpeedPatch;"
@@ -237,46 +236,35 @@ internal val customPlaybackSpeedPatch = patch(
                     val fragmentManagerField = fields.single { field ->
                         field.type == fragmentManagerMethod.definingClass
                     }
-                    val helperMethod = ImmutableMethod(
-                        type,
-                        "patch_showOldPlaybackSpeedBottomSheet",
-                        listOf(),
-                        "V",
-                        AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(4),
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                # Check if the bottom sheet is available.
-                                iget-object v0, p0, $onItemClickField
-                                invoke-virtual { v0 }, $bottomSheetAvailabilityPrimaryMethodCall
-                                move-result v1
-                                if-nez v1, :ignore
+                    val helperMethod = addMethod(
+                        name = "patch_showOldPlaybackSpeedBottomSheet",
+                        accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                        smali = """
+                            # Check if the bottom sheet is available.
+                            iget-object v0, p0, $onItemClickField
+                            invoke-virtual { v0 }, $bottomSheetAvailabilityPrimaryMethodCall
+                            move-result v1
+                            if-nez v1, :ignore
 
-                                # Check if the bottom sheet is available.
-                                invoke-virtual { v0 }, $bottomSheetAvailabilitySecondaryMethodCall
-                                move-result v1
-                                if-nez v1, :ignore
+                            # Check if the bottom sheet is available.
+                            invoke-virtual { v0 }, $bottomSheetAvailabilitySecondaryMethodCall
+                            move-result v1
+                            if-nez v1, :ignore
 
-                                # Check if the fragment ID is not null.
-                                iget-object v2, v0, $fragmentIdField
-                                if-eqz v2, :ignore
+                            # Check if the fragment ID is not null.
+                            iget-object v2, v0, $fragmentIdField
+                            if-eqz v2, :ignore
 
-                                # Shows the bottom sheet dialog.
-                                iget-object v1, p0, $fragmentManagerField
-                                invoke-virtual { v1 }, $fragmentManagerMethod
-                                move-result-object v1
-                                invoke-virtual { v0, v1, v2 }, $bottomSheetBuilderMethodCall
+                            # Shows the bottom sheet dialog.
+                            iget-object v1, p0, $fragmentManagerField
+                            invoke-virtual { v1 }, $fragmentManagerMethod
+                            move-result-object v1
+                            invoke-virtual { v0, v1, v2 }, $bottomSheetBuilderMethodCall
 
-                                :ignore
-                                return-void
-                            """
-                        )
-                    }
-                    methods.add(helperMethod)
+                            :ignore
+                            return-void
+                        """
+                    )
 
                     it.method.apply {
                         val index = it.instructionMatches.last().index

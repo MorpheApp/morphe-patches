@@ -8,9 +8,8 @@
 package app.morphe.patches.youtube.interaction.downloads
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
@@ -22,12 +21,9 @@ import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val OFFLINE_PLAYBACK_WORKER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/InAppDownloadsPatch$OfflinePlaybackWorker;"
@@ -176,27 +172,17 @@ internal fun hookOfflineDownloadResume() {
         val workerField = offlinePlaybackRunnableWorkerFingerprint(workerClassDef.type)
             .match(worker.method).instructionMatches.first().fieldReference
 
-        val helperMethod = ImmutableMethod(
-            worker.classDef.type,
-            "patch_setDownloadStartTime",
-            listOf(ImmutableMethodParameter("Ljava/lang/Object;", null, null)),
-            "V",
-            AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-            null,
-            null,
-            MutableMethodImplementation(4),
-        ).toMutable().apply {
-            addInstructions(
-                0,
-                """
-                    iget-object v0, p0, $workerField
-                    iget-object v1, p0, $descriptorField
-                    invoke-static { v0, v1, p1 }, $setDownloadStartTime
-                    return-void
-                """
-            )
-        }
-        worker.classDef.methods.add(helperMethod)
+        val helperMethod = worker.classDef.addMethod(
+            name = "patch_setDownloadStartTime",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            parameters = listOf("Ljava/lang/Object;"),
+            smali = """
+                iget-object v0, p0, $workerField
+                iget-object v1, p0, $descriptorField
+                invoke-static { v0, v1, p1 }, $setDownloadStartTime
+                return-void
+            """
+        )
 
         // The original code changes the register of the Runnable, so the parameters are cloned.
         worker.method.cloneParameters().apply {
@@ -239,41 +225,28 @@ private fun applyDownloadStartTime(
     val startPlayback = localDirectorStartPlaybackFingerprint(playerType).match(loadMethod)
     val (startTimeSetter, startPlaybackCall) = startPlayback.instructionMatches
 
-    val helperMethod = ImmutableMethod(
-        startPlayback.classDef.type,
-        "patch_applyDownloadStartTime",
-        listOf(
-            ImmutableMethodParameter(loadTargetType, null, null),
-            ImmutableMethodParameter(descriptorType, null, null)
-        ),
-        "V",
-        AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-        null,
-        null,
-        MutableMethodImplementation(5),
-    ).toMutable().apply {
-        addInstructionsWithLabels(
-            0,
-            """
-                if-eqz p1, :done
-                iget-object v0, p1, $startTimeMsField
-                if-eqz v0, :done
+    val helperMethod = startPlayback.classDef.addMethod(
+        name = "patch_applyDownloadStartTime",
+        accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+        parameters = listOf(loadTargetType, descriptorType),
+        smali = """
+            if-eqz p1, :done
+            iget-object v0, p1, $startTimeMsField
+            if-eqz v0, :done
 
-                # Use the start time once, and not again if the descriptor is loaded again.
-                const/4 v1, 0x0
-                iput-object v1, p1, $startTimeMsField
+            # Use the start time once, and not again if the descriptor is loaded again.
+            const/4 v1, 0x0
+            iput-object v1, p1, $startTimeMsField
 
-                iget-object v2, p0, $playerField
-                invoke-virtual { v0 }, Ljava/lang/Long;->longValue()J
-                move-result-wide v0
-                invoke-static { v2, v0, v1 }, ${startTimeSetter.methodReference}
+            iget-object v2, p0, $playerField
+            invoke-virtual { v0 }, Ljava/lang/Long;->longValue()J
+            move-result-wide v0
+            invoke-static { v2, v0, v1 }, ${startTimeSetter.methodReference}
 
-                :done
-                return-void
-            """
-        )
-    }
-    startPlayback.classDef.methods.add(helperMethod)
+            :done
+            return-void
+        """
+    )
 
     startPlayback.method.cloneParameters().apply {
         // p1 is the load target and p2 is the descriptor. The original code does not use the
