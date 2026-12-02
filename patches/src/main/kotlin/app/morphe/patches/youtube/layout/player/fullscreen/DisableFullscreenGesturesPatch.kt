@@ -12,10 +12,9 @@ package app.morphe.patches.youtube.layout.player.fullscreen
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -29,7 +28,6 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.insertLiteralOverride
 import app.morphe.util.toPublicAccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -83,18 +81,17 @@ val disableFullscreenGesturesPatch = patch(
         PlayerDragGestureInitFingerprint.apply {
             method.apply {
                 val index = instructionMatches.last().index
-                val free = findFreeRegister(index)
 
                 method.addInstructionsAtControlFlowLabel(
                     index,
                     """
                         invoke-static { p4 }, ${playerDragGestureTypeMethod.definingClass}->${playerDragGestureTypeMethod.name}(I)Ljava/lang/String;
-                        move-result-object v$free
-                        invoke-static { v$free }, $DISABLE_FULLSCREEN_GESTURES_CLASS->disableFullscreenGestures(Ljava/lang/String;)Z
-                        move-result v$free
-                        if-eqz v$free, :disable_fullscreen_gesture
-                        const/4 v$free, 0x0
-                        return v$free
+                        move-result-object t0
+                        invoke-static { t0 }, $DISABLE_FULLSCREEN_GESTURES_CLASS->disableFullscreenGestures(Ljava/lang/String;)Z
+                        move-result t0
+                        if-eqz t0, :disable_fullscreen_gesture
+                        const/4 t0, 0x0
+                        return t0
                         :disable_fullscreen_gesture
                         nop
                     """
@@ -102,7 +99,7 @@ val disableFullscreenGesturesPatch = patch(
             }
         }
 
-        VideoZoomScaleBeginFingerprint.method.addInstructionsWithLabels(
+        VideoZoomScaleBeginFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p1 }, $DISABLE_FULLSCREEN_GESTURES_CLASS->disableZoomGestureBegin(Landroid/view/ScaleGestureDetector;)Z

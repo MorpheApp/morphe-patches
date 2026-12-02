@@ -8,10 +8,8 @@
 package app.morphe.patches.reddit.layout.mediaviewer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -24,7 +22,6 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -54,7 +51,7 @@ val mediaViewerFadePatch = patch(
             MediaViewerChromeFingerprint.method.apply {
                 // The method is static and has no wide parameters before the style.
                 val styleRegister = p0Register + parameterTypes.indexOfFirst { it.toString() == SCRIM_STYLE_CLASS }
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->useLegacyFadeStyle()Z
@@ -71,7 +68,7 @@ val mediaViewerFadePatch = patch(
             MediaViewerChromeFingerprint.method.apply {
                 // The method is static and has no wide parameters.
                 val darkerFadeRegister = p0Register + parameterTypes.indexOfLast { it.toString() == "Z" }
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static { }, $EXTENSION_CLASS->useLegacyFadeStyle()Z
@@ -88,15 +85,12 @@ val mediaViewerFadePatch = patch(
             MediaViewerChromeLegacyFingerprint.let {
                 it.method.apply {
                     val alternateIndex = it.instructionMatches[3].index
-                    // The default gradient is still live in this register when the swap is skipped.
-                    val brushRegister = getInstruction<OneRegisterInstruction>(alternateIndex).registerA
-                    val freeRegister = findFreeRegister(alternateIndex, brushRegister)
-                    addInstructionsWithLabels(
+                    addInstructions(
                         alternateIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->useAlternateFade()Z
-                            move-result v$freeRegister
-                            if-eqz v$freeRegister, :keep_default_fade
+                            move-result t0
+                            if-eqz t0, :keep_default_fade
                         """,
                         ExternalLabel("keep_default_fade", getInstruction(alternateIndex + 1))
                     )

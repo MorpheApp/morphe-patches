@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.feedscroll
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -35,7 +35,7 @@ val keepFeedPositionPatch = patch(
         val postIdType = FeedStateToStringFingerprint.instructionMatches
             .last().fieldReference.type
 
-        RememberOpenedPostFingerprint.method.addInstructionsWithLabels(
+        RememberOpenedPostFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->skipRememberOpenedPost()Z

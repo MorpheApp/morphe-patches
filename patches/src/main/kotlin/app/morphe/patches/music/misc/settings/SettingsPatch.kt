@@ -8,13 +8,11 @@
 package app.morphe.patches.music.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.readXml
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
 import app.morphe.patches.all.misc.fix.openurllinks.removeLinkVerification
@@ -220,24 +218,20 @@ val settingsPatch = patch(
             // read again from the unchanged p0.
             it.method.cloneParameters().apply {
                 val insertIndex = implementation!!.instructions.size - 1
-                val registerProvider = getFreeRegisterProvider(insertIndex, 3, p0Register)
-                val screenRegister = registerProvider.getFreeRegister()
-                val preferenceRegister = registerProvider.getFreeRegister()
-                val nameRegister = registerProvider.getFreeRegister()
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     customSettingsNameInstructions(
                         getPreferenceScreen = """
                             invoke-virtual { p0 }, $peerMethod
-                            move-result-object v$screenRegister
-                            iget-object v$screenRegister, v$screenRegister, $fragmentField
-                            invoke-virtual { v$screenRegister }, $SETTINGS_HEADERS_FRAGMENT_CLASS->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
-                            move-result-object v$screenRegister
+                            move-result-object t0
+                            iget-object t0, t0, $fragmentField
+                            invoke-virtual { t0 }, $SETTINGS_HEADERS_FRAGMENT_CLASS->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
+                            move-result-object t0
                         """,
-                        screenRegister = screenRegister,
-                        preferenceRegister = preferenceRegister,
-                        nameRegister = nameRegister
+                        screenRegister = "t0",
+                        preferenceRegister = "t1",
+                        nameRegister = "t2"
                     )
                 )
             }

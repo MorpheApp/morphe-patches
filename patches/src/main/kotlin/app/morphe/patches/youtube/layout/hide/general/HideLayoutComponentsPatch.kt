@@ -13,7 +13,6 @@ package app.morphe.patches.youtube.layout.hide.general
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -21,10 +20,10 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
@@ -76,7 +75,6 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
 import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -537,13 +535,13 @@ val hideLayoutComponentsPatch = patch(
                 val returnEmptyComponentInstruction = getInstruction(returnEmptyComponentIndex)
                 val returnEmptyComponentRegister = (returnEmptyComponentInstruction as FiveRegisterInstruction).registerC
 
-                // p2 is the conversion context and p3 is the byte array. p4 is free after cloning.
+                // p2 is the conversion context and p3 is the byte array.
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
                         invoke-static/range { p3 .. p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
-                        move-result p4
-                        if-eqz p4, :show
+                        move-result t0
+                        if-eqz t0, :show
                         invoke-static/range { p2 .. p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
                         move-object/from16 v$returnEmptyComponentRegister, p1   # Required for 19.47
                         goto :return_empty_component
@@ -744,7 +742,7 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide HaTS surveys
 
-        HatsSurveyDisplayFingerprint.method.addInstructionsWithLabels(
+        HatsSurveyDisplayFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideHatsSurvey()Z
@@ -778,16 +776,15 @@ val hideLayoutComponentsPatch = patch(
                 opcode == Opcode.INVOKE_SUPER && getReference<MethodReference>()?.name == "onMeasure"
             }.forEach { index ->
                 val boxRegister = getInstruction<FiveRegisterInstruction>(index).registerC
-                val freeRegister = findFreeRegister(index + 1, boxRegister)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { v$boxRegister }, $LAYOUT_COMPONENTS_FILTER->isEngagementPanelBoxEmpty(Landroid/view/ViewGroup;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :not_empty
-                        const/4 v$freeRegister, 0x0
-                        invoke-virtual { v$boxRegister, v$freeRegister, v$freeRegister }, $definingClass->setMeasuredDimension(II)V
+                        move-result t0
+                        if-eqz t0, :not_empty
+                        const/4 t0, 0x0
+                        invoke-virtual { v$boxRegister, t0, t0 }, $definingClass->setMeasuredDimension(II)V
                         :not_empty
                         nop
                     """
@@ -1238,7 +1235,7 @@ val hideLayoutComponentsPatch = patch(
                     "check-cast v$protoRegister, $checkCastRef"
                 }
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         iget-object v$protoRegister, v$protoRegister, $titleStringFieldRef
@@ -1268,7 +1265,7 @@ val hideLayoutComponentsPatch = patch(
                 val objectInstruction = getInstruction<TwoRegisterInstruction>(objectIndex)
                 val objectReference = getInstruction<ReferenceInstruction>(objectIndex).reference
 
-                addInstructionsWithLabels(
+                addInstructions(
                     objectIndex + 1,
                     """
                         invoke-static { v${objectInstruction.registerA} }, $LAYOUT_COMPONENTS_FILTER->hideChannelTab(Ljava/lang/String;)Z
@@ -1472,7 +1469,7 @@ val hideLayoutComponentsPatch = patch(
         // Sliding up in fullscreen drags the "More videos" panel, which also shows the
         // player controls. While holding, the controls stay hidden but their top and
         // bottom gradients still fade in.
-        ShowControlsOnRelatedPanelDragFingerprint.method.addInstructionsWithLabels(
+        ShowControlsOnRelatedPanelDragFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideTapAndHoldGradient()Z
@@ -1604,7 +1601,7 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide auto-generated chapters
 
-        AddTimelineMarkersFingerprint.method.addInstructionsWithLabels(
+        AddTimelineMarkersFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p1 }, $LAYOUT_COMPONENTS_FILTER->hideAutoGeneratedChapters(Ljava/lang/String;)Z

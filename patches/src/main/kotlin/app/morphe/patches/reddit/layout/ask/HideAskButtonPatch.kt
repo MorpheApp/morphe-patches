@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.layout.ask
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.flag.featureFlagHookPatch
 import app.morphe.patches.reddit.misc.flag.hookFeatureFlag
@@ -35,7 +35,7 @@ val hideAskButtonPatch = patch(
     execute {
         hookFeatureFlag("$EXTENSION_CLASS->hideAskButton")
 
-        AskButtonComposableFingerprint.method.addInstructionsWithLabels(
+        AskButtonComposableFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->shouldHideAskButton()Z

@@ -8,7 +8,6 @@
 package app.morphe.patches.youtube.interaction.continuewatching
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -77,7 +76,7 @@ val disableContinueWatchingPromptPatch = patch(
         }
 
         (if (is_21_30_or_greater) AutoplayConfirmDialogEnabledFingerprint
-        else AutoplayConfirmDialogEnabledLegacyFingerprint).method.addInstructionsWithLabels(
+        else AutoplayConfirmDialogEnabledLegacyFingerprint).method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->disableConfirmDialog()Z

@@ -1,6 +1,6 @@
 package app.morphe.patches.youtube.layout.hide.relatedvideooverlay
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -28,7 +28,7 @@ val hideRelatedVideoOverlayPatch = patch(
         )
 
         RelatedEndScreenResultsFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static {}, $EXTENSION_CLASS->hideRelatedVideoOverlay()Z

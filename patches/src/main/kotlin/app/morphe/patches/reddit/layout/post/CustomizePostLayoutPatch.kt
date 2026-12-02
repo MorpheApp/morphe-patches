@@ -8,13 +8,11 @@
 package app.morphe.patches.reddit.layout.post
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -24,7 +22,6 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_39_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -132,26 +129,20 @@ private fun flipPostActionBar() {
             // From the last change to the first, so the indexes stay valid.
 
             // Show the vote buttons in the comment row, before the comment button.
-            val registerProvider = getFreeRegisterProvider(commentIndex, 5)
-            val stateRegister = registerProvider.getFreeRegister4Bit()
-            val appearanceRegister = registerProvider.getFreeRegister4Bit()
-            val modifierRegister = registerProvider.getFreeRegister4Bit()
-            val composerRegister = registerProvider.getFreeRegister4Bit()
-            val flagsRegister = registerProvider.getFreeRegister4Bit()
-            addInstructionsWithLabels(
+            addInstructions(
                 commentIndex,
                 """
                     invoke-static {}, $EXTENSION_FLIP_ACTION_BAR_CLASS->moveVoteButtons()Z
-                    move-result v$stateRegister
-                    if-eqz v$stateRegister, :comment
-                    move-object/from16 v$stateRegister, p0
-                    move-object/from16 v$appearanceRegister, p1
-                    invoke-static { v$appearanceRegister }, $appearanceMethod
-                    move-result-object v$appearanceRegister
-                    const/4 v$modifierRegister, 0x0
-                    move-object/from16 v$composerRegister, v$commentComposerRegister
-                    const/4 v$flagsRegister, 0x0
-                    invoke-static { v$stateRegister, v$appearanceRegister, v$modifierRegister, v$composerRegister, v$flagsRegister }, $voteMethod
+                    move-result t0
+                    if-eqz t0, :comment
+                    move-object/from16 t0, p0
+                    move-object/from16 t1, p1
+                    invoke-static { t1 }, $appearanceMethod
+                    move-result-object t1
+                    const/4 t2, 0x0
+                    move-object/from16 t3, v$commentComposerRegister
+                    const/4 t4, 0x0
+                    invoke-static { t0, t1, t2, t3, t4 }, $voteMethod
                     :comment
                     nop
                 """
@@ -178,13 +169,12 @@ private fun flipPostActionBar() {
             changeArrangement(buttonsRowIndex, "getButtonsRowArrangement")
 
             // Don't show the vote buttons before the buttons row.
-            val skipRegister = findFreeRegister(voteIndex)
-            addInstructionsWithLabels(
+            addInstructions(
                 voteIndex,
                 """
                     invoke-static {}, $EXTENSION_FLIP_ACTION_BAR_CLASS->moveVoteButtons()Z
-                    move-result v$skipRegister
-                    if-nez v$skipRegister, :skip
+                    move-result t0
+                    if-nez t0, :skip
                 """,
                 ExternalLabel("skip", getInstruction(voteIndex + 1))
             )

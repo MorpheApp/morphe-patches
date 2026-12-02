@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.misc.privacy
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
@@ -27,7 +27,7 @@ val sanitizeSharingLinksPatch = patch(
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
-        ShareLinkFormatterFingerprint.method.addInstructionsWithLabels(
+        ShareLinkFormatterFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p0 }, $EXTENSION_CLASS->changeShareDomain(Ljava/lang/String;)Ljava/lang/String;
@@ -53,7 +53,7 @@ val sanitizeSharingLinksPatch = patch(
             GetShortUrlLegacyFingerprint to "const/4 v0, 0x0"
         }
 
-        shortUrlFingerprint.method.addInstructionsWithLabels(
+        shortUrlFingerprint.method.addInstructions(
             0,
             """
                 invoke-static {}, $EXTENSION_CLASS->disableShortLinks()Z

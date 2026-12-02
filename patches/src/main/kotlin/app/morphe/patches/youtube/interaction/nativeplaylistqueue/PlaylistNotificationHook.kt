@@ -8,11 +8,10 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -229,13 +228,12 @@ internal fun installPlaylistNotification(
     for ((match, hook) in listOf(notification to "onNotificationNext", previous to "onNotificationPrevious")) {
         val method = match.method
         val index = match.instructionMatches.first().index
-        val result = method.findFreeRegister(index)
         method.addInstructionsAtControlFlowLabel(
             index,
             """
                 invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->$hook($MEDIA_CONTROLS_INTERFACE)Z
-                move-result v$result
-                if-eqz v$result, :native_skip
+                move-result t0
+                if-eqz t0, :native_skip
                 return-void
 
                 :native_skip

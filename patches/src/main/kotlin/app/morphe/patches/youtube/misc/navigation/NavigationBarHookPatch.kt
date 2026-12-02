@@ -379,13 +379,12 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
                 val setEnumIntegerIndex = it.instructionMatches.last().index
                 val enumMapRegister = getInstruction<FiveRegisterInstruction>(setEnumIntegerIndex).registerC
                 val insertIndex = setEnumIntegerIndex + 1
-                val freeRegister = findFreeRegister(insertIndex, enumMapRegister)
 
                 addInstructions(
                     insertIndex,
                     """
-                        sget-object v$freeRegister, $cairoNotificationEnumReference
-                        invoke-static { v$enumMapRegister, v$freeRegister }, $EXTENSION_CLASS->setCairoNotificationFilledIcon(Ljava/util/EnumMap;Ljava/lang/Enum;)V
+                        sget-object t0, $cairoNotificationEnumReference
+                        invoke-static { v$enumMapRegister, t0 }, $EXTENSION_CLASS->setCairoNotificationFilledIcon(Ljava/util/EnumMap;Ljava/lang/Enum;)V
                     """
                 )
             }

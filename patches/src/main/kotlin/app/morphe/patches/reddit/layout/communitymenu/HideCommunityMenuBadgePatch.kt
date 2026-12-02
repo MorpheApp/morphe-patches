@@ -7,11 +7,9 @@
 
 package app.morphe.patches.reddit.layout.communitymenu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -33,19 +31,13 @@ val hideCommunityMenuBadgePatch = patch(
         CommunityMenuBadgeFingerprint.let {
             it.method.apply {
                 val insertIndex = it.instructionMatches[0].index
-                val constStringRegister = getInstruction(it.instructionMatches[1].index).registersUsed[0]
-                val register = if (constStringRegister <= 15) {
-                    constStringRegister
-                } else {
-                    findFreeRegister(insertIndex)
-                }
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { }, $EXTENSION_CLASS->hideCommunityMenuBadge()Z
-                        move-result v$register
-                        if-nez v$register, :hide_badge
+                        move-result t0
+                        if-nez t0, :hide_badge
                     """,
                     ExternalLabel("hide_badge", getInstruction(it.instructionMatches[3].index))
                 )

@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.misc.redgifs
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -96,7 +95,7 @@ val redgifsAudioPatch = patch(
             // Video player urls of the feed. Reddit plays the dash url if the legacy url
             // is the same, so the dash url is removed to play the Redgifs video (mp4) instead.
             DomainVideoUrlsConstructorFingerprint.method.apply {
-                addInstructionsWithLabels(
+                addInstructions(
                     indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
                     """
                         iget-object p1, p0, $DOMAIN_VIDEO_URLS_CLASS->legacyUrl:Ljava/lang/String;

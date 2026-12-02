@@ -8,11 +8,9 @@
 package app.morphe.patches.reddit.layout.trending
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_11_0_or_greater
@@ -46,14 +44,13 @@ val hideTrendingShelvesPatch = patch(
 
             it.method.apply {
                 val index = it.instructionMatches.last().index
-                val free = findFreeRegister(index)
 
                 addInstructions(
                     index,
                     """
                         invoke-virtual/range { p0 .. p0 }, $languageMethod
-                        move-result-object v$free
-                        invoke-static { v$free }, $EXTENSION_CLASS->setContentLanguages(Ljava/util/List;)V
+                        move-result-object t0
+                        invoke-static { t0 }, $EXTENSION_CLASS->setContentLanguages(Ljava/util/List;)V
                     """
                 )
             }
@@ -82,7 +79,7 @@ val hideTrendingShelvesPatch = patch(
 
         // region patch for hide trending header.
 
-        SearchSectionHeaderFingerprint.method.addInstructionsWithLabels(
+        SearchSectionHeaderFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$targetMethod($targetParam)Z
@@ -99,7 +96,7 @@ val hideTrendingShelvesPatch = patch(
         // region patch for hide trending contents.
 
         fun MutableMethod.applyHideTrending() {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->hideTrendingShelf()Z
@@ -119,7 +116,7 @@ val hideTrendingShelvesPatch = patch(
             TrendingItemFingerprint.matchAll().forEach { it.method.applyHideTrending() }
         }
 
-        TypeaheadSuggestionItemFingerprint.method.addInstructionsWithLabels(
+        TypeaheadSuggestionItemFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->hideTrendingCommunitiesShelf()Z

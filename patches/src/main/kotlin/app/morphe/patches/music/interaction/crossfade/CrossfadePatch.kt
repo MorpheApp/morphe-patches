@@ -10,7 +10,6 @@ package app.morphe.patches.music.interaction.crossfade
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
@@ -38,7 +37,6 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -79,7 +77,7 @@ private fun makeFieldPublic(fieldRef: FieldReference) {
  * Returns early when the extension method returns true.
  */
 private fun MutableMethod.addReturnEarlyHook(registers: String, extensionMethod: String) =
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static { $registers }, $EXTENSION_CLASS->$extensionMethod
@@ -170,7 +168,7 @@ val crossfadePatch = patch(
 
         // Shows the casting disclaimer before the device picker. Returns true, the click is handled.
         // Range form because performClick has enough locals to push p0 past v15.
-        MdxMediaRouteButtonPerformClickFingerprint.method.addInstructionsWithLabels(
+        MdxMediaRouteButtonPerformClickFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
@@ -525,7 +523,7 @@ val crossfadePatch = patch(
                 ExoPlayerReleaseCallsAnalyticsFingerprint.instructionMatches.first().methodReference.name
             analyticsCollectorClass.methods.first {
                 it.name == analyticsReleaseName && it.returnType == "V" && it.parameterTypes.isEmpty()
-            }.addInstructionsWithLabels(
+            }.addInstructions(
                 0,
                 """
                     sget-boolean v0, $EXTENSION_CLASS->suppressCwhU:Z

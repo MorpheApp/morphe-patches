@@ -9,21 +9,16 @@ package app.morphe.patches.music.misc.androidauto
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -122,7 +117,7 @@ val androidAutoPatch = patch(
         if (is_9_41_or_greater) {
             // A missing MediaStore ID produces an invalid album art URI that stops Downloads from loading.
             // Return null so YTM uses its default artwork.
-            DeviceFileArtworkUriFingerprint.method.addInstructionsWithLabels(
+            DeviceFileArtworkUriFingerprint.method.addInstructions(
                 0,
                 """
                     if-nez p0, :resume
@@ -324,19 +319,15 @@ internal fun hookMusicBrowserServiceDependency(
     val componentRead = onCreateMatch.instructionMatches[1]
     val generatedComponentRegister = componentRead.getInstruction<TwoRegisterInstruction>().registerA
     val insertionIndex = componentRead.index + 1
-    val dependencyRegister = mutableOnCreateMethod.findFreeRegister(
-        insertionIndex,
-        mutableOnCreateMethod.p0Register,
-    )
 
     mutableOnCreateMethod.addInstructions(
         insertionIndex,
         """
-            iget-object v$dependencyRegister, v$generatedComponentRegister, $providerField
-            invoke-interface/range { v$dependencyRegister .. v$dependencyRegister }, $providerGetMethod
-            move-result-object v$dependencyRegister
-            check-cast v$dependencyRegister, $extensionInterface
-            invoke-static/range { v$dependencyRegister .. v$dependencyRegister }, $setter
+            iget-object t0, v$generatedComponentRegister, $providerField
+            invoke-interface/range { t0 .. t0 }, $providerGetMethod
+            move-result-object t0
+            check-cast t0, $extensionInterface
+            invoke-static/range { t0 .. t0 }, $setter
         """
     )
 }
@@ -631,7 +622,7 @@ private fun patchBrowseRequests() {
     val handler = BrowseRequestHandlerFingerprint.method
     patchPendingRootFetch(handler)
     // When the patch handles a page request, skip YTM's handler to avoid returning two results.
-    handler.addInstructionsWithLabels(
+    handler.addInstructions(
         0,
         """
             invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->handleBrowseRequest($BROWSE_REQUEST)Z
@@ -670,7 +661,7 @@ private fun patchPendingRootFetch(handler: MutableMethod) {
     val (containsKey, moveResult, cacheBranch) = BrowseRequestHandlerFingerprint.instructionMatches
     val (map, client) = containsKey.instruction.registersUsed
     val result = moveResult.getInstruction<OneRegisterInstruction>().registerA
-    handler.addInstructionsWithLabels(cacheBranch.index, """
+    handler.addInstructions(cacheBranch.index, """
         if-gez v$result, :resume
         return-void
         :resume
@@ -724,7 +715,7 @@ private fun addBrowseRequestInterface() {
  */
 private fun skipCustomMediaIdDecoding(requestedMediaIdField: FieldReference) {
     val decodedMediaIdMethod = decodedMediaIdFingerprint(requestedMediaIdField.definingClass).method
-    decodedMediaIdMethod.addInstructionsWithLabels(
+    decodedMediaIdMethod.addInstructions(
         0,
         """
             iget-object v0, p0, $requestedMediaIdField
@@ -871,16 +862,14 @@ private fun hookBrowseResults(deliverItemsMethod: MutableMethod) {
 
     val loadHomeMethod = "$EXTENSION_CLASS->loadHome(" +
         BROWSE_REQUEST + "Ljava/util/List;)Z"
-    // The optional limiter still needs p1 after the Home hook returns.
-    val scratch = deliverItemsMethod.findFreeRegister(0, deliverItemsMethod.p0Register + 1)
-    deliverItemsMethod.addInstructionsWithLabels(
+    deliverItemsMethod.addInstructions(
         0,
         """
             invoke-static/range { p0 .. p1 }, $handleBrowseResultMethod
             move-result-object p1
             invoke-static/range { p0 .. p1 }, $loadHomeMethod
-            move-result v$scratch
-            if-eqz v$scratch, :native_delivery
+            move-result t0
+            if-eqz t0, :native_delivery
             return-void
             :native_delivery
             $sizeLimitInstructions
@@ -903,26 +892,25 @@ private fun patchPlaylistMediaIdBuilder(encodeCommandMediaIdMethod: MethodRefere
         .single { method -> method.name == "build" && method.parameterTypes.isEmpty() }
     val patchClass = mutableClassDefBy(EXTENSION_CLASS)
     val stub = patchClass.methods.single { it.name == "createPlaylistMediaId" }
-    val method = stub.addFreeRegisters(7).first
-    method.addInstructions(
+    stub.addInstructions(
         0,
         """
             # No song ID; use the playlist ID and default playback options.
-            const/4 v0, 0x0
-            move-object v1, p0
-            const/4 v2, 0x0
-            const/4 v3, 0x0
-            const/4 v4, 0x0
-            const/4 v5, 0x0
-            const/4 v6, 0x0
-            invoke-static/range { v0 .. v6 }, $createPlaybackCommandMethod
-            move-result-object v0
-            invoke-virtual { v0 }, $buildCommandMethod
-            move-result-object v0
-            check-cast v0, $commandType
-            invoke-static { v0 }, $encodeCommandMediaIdMethod
-            move-result-object v0
-            return-object v0
+            const/4 t0, 0x0
+            move-object t1, p0
+            const/4 t2, 0x0
+            const/4 t3, 0x0
+            const/4 t4, 0x0
+            const/4 t5, 0x0
+            const/4 t6, 0x0
+            invoke-static/range { t0 .. t6 }, $createPlaybackCommandMethod
+            move-result-object t0
+            invoke-virtual { t0 }, $buildCommandMethod
+            move-result-object t0
+            check-cast t0, $commandType
+            invoke-static { t0 }, $encodeCommandMediaIdMethod
+            move-result-object t0
+            return-object t0
         """
     )
 }
@@ -939,12 +927,11 @@ private fun patchCommandEncoder(encoder: MethodReference) {
     val command = resolveProto(encoder.parameterTypes.single().toString(), "Android Auto playback command")
     val patchClass = mutableClassDefBy(EXTENSION_CLASS)
     val stub = patchClass.methods.single { it.name == "encodeCommand" }
-    val method = stub.addFreeRegisters(2).first
-    method.addInstructions(0, """
-        ${command.decode("p0", "v0")}
-        invoke-static { v0 }, $encoder
-        move-result-object v0
-        return-object v0
+    stub.addInstructions(0, """
+        ${command.decode("p0", "t0", "t1")}
+        invoke-static { t0 }, $encoder
+        move-result-object t0
+        return-object t0
     """)
 }
 

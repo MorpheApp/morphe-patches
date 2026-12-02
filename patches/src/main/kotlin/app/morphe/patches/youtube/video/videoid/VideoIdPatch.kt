@@ -15,7 +15,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.youtube.misc.addon.EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -77,14 +76,13 @@ fun hookBackgroundPlayVideoId(
             it.method.apply {
                 val titleMatch = it.instructionMatches.first()
                 val videoRegister = titleMatch.getInstruction<FiveRegisterInstruction>().registerC
-                val videoIdRegister = findFreeRegister(titleMatch.index, videoRegister)
 
                 addInstructions(
                     titleMatch.index,
                     """
                         invoke-interface { v$videoRegister }, $videoStageVideoIdMethod
-                        move-result-object v$videoIdRegister
-                        invoke-static { v$videoIdRegister }, $methodDescriptor
+                        move-result-object t0
+                        invoke-static { t0 }, $methodDescriptor
                     """
                 )
             }

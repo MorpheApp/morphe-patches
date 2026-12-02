@@ -10,7 +10,7 @@
 
 package app.morphe.patches.youtube.misc.gms
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patches.shared.PrimeMethodFingerprint
 import app.morphe.patches.shared.misc.gms.EXTENSION_CLASS
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatch
@@ -43,7 +43,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     patchGnpApiKeyHeaders = { !is_21_34_or_greater || is_21_39_or_greater },
     executeBlock = {
         // GmsCore allows the capabilities it can not look up, which makes every account a supervised account.
-        AccountHasCapabilitiesFingerprint.method.addInstructionsWithLabels(
+        AccountHasCapabilitiesFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->denySupervisedAccountCapability([Ljava/lang/String;)Z

@@ -63,7 +63,7 @@ often. Hooks check the setting first and "do nothing" if the setting is off.
   and use the parameter registers as free registers.
 - Prefer an inline label with `nop` at the end of the inserted smali over
   `ExternalLabel(..., getInstruction(i))`. Use `ExternalLabel` only when the target is an existing
-  instruction elsewhere. Inline labels require `addInstructionsWithLabels`.
+  instruction elsewhere.
 
 ### Accessing app code from extensions
 

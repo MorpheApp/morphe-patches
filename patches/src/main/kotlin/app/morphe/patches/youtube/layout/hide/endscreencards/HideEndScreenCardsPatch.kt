@@ -1,7 +1,7 @@
 package app.morphe.patches.youtube.layout.hide.endscreencards
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -57,7 +57,7 @@ val hideEndScreenCardsPatch = patch(
             }
         }
 
-        ShowEndscreenCardsFingerprint.method.addInstructionsWithLabels(
+        ShowEndscreenCardsFingerprint.method.addInstructions(
             0,
             """
                 invoke-static {}, $EXTENSION_CLASS->hideEndScreenCards()Z
