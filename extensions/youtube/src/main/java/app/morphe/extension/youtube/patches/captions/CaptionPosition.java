@@ -14,18 +14,40 @@ import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.VerticalBounds;
+import app.morphe.extension.youtube.settings.Settings;
 
-/** Placement of the caption windows inside the native subtitle viewport. */
+/** Moves the measured caption windows together inside the native subtitle viewport. */
 public final class CaptionPosition {
+    private static final Map<View, Translation> translations = new WeakHashMap<>();
+
     public interface Viewport {
         int patch_getCaptionSafeInset(int dimension);
 
         int patch_getCaptionSafeSize(int dimension);
     }
 
+    private record Translation(float nativeValue, float appliedValue) {}
+
     private CaptionPosition() {}
+
+    static boolean isEnabled() {
+        return position() >= 0;
+    }
+
+    static boolean hasCustomPosition() {
+        return isEnabled() || !translations.isEmpty();
+    }
+
+    private static int position() {
+        return SeekBarPreference.clampToRange(CaptionViewportPatch.useBilingualAppearance()
+                ? Settings.BILINGUAL_CAPTION_POSITION : Settings.CAPTION_POSITION);
+    }
 
     static boolean hasDefaultPlacement(View view) {
         return view instanceof StableCaptionBlocks.Window window
@@ -88,8 +110,49 @@ public final class CaptionPosition {
         }
     }
 
+    static void apply(ViewGroup parent) {
+        int position = position();
+        float offset = 0;
+        if (position >= 0 && parent instanceof Viewport && CaptionViewportPatch.isRegularCaptionViewport()) {
+            float top = Float.POSITIVE_INFINITY, bottom = Float.NEGATIVE_INFINITY;
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View child = parent.getChildAt(i);
+                if (!isVisibleCaptionWindow(child)) continue;
+                if (!hasDefaultPlacement(child)) {
+                    // Leave a group containing an authored window at its native placement.
+                    top = Float.POSITIVE_INFINITY;
+                    bottom = Float.NEGATIVE_INFINITY;
+                    break;
+                }
+                float origin = child.getTop() + nativeTranslation(child);
+                float scale = child.getScaleY();
+                float pivotOffset = child.getPivotY() * (1 - scale);
+                top = Math.min(top, origin + pivotOffset);
+                bottom = Math.max(bottom, origin + pivotOffset + child.getHeight() * scale);
+            }
+            VerticalBounds safe = safeVerticalBounds(parent, parent.getHeight());
+            offset = CaptionViewportPolicy.positionOffset(position, top, bottom, safe.top(), safe.bottom());
+        }
+
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i);
+            if (!(child instanceof StableCaptionBlocks.Window)) continue;
+            float nativeValue = nativeTranslation(child);
+            float applied = isVisibleCaptionWindow(child) ? nativeValue + offset : nativeValue;
+            if (applied != child.getTranslationY()) child.setTranslationY(applied);
+            if (applied == nativeValue) translations.remove(child);
+            else translations.put(child, new Translation(nativeValue, applied));
+        }
+    }
+
     private static boolean isVisibleCaptionWindow(View view) {
         return view instanceof StableCaptionBlocks.Window && view.getVisibility() == View.VISIBLE
                 && view.getHeight() > 0;
+    }
+
+    private static float nativeTranslation(View view) {
+        float current = view.getTranslationY();
+        Translation previous = translations.get(view);
+        return previous != null && previous.appliedValue == current ? previous.nativeValue : current;
     }
 }

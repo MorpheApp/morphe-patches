@@ -134,13 +134,17 @@ public class TranslatedCaptionPensPatch {
         visiblePublisherPens.remove();
         boolean repair = Boolean.TRUE.equals(isTranslatedAutomaticTrack.get());
         boolean publisher = Boolean.TRUE.equals(isTranslatedPublisherTrack.get());
-        if (input == null || (!repair && !publisher
+        boolean darkPairIncluded = DarkTextCaptionPair.isPatchIncluded();
+        boolean darkPair = darkPairIncluded && !isAutoTranslated();
+        if (darkPairIncluded) DarkTextCaptionPair.finish();
+        if (input == null || (!repair && !publisher && !darkPair
                 && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
         CaptionInputReplay.Copy copy = CaptionInputReplay.copy(input, CaptionXml.MAX_BYTES);
         if (!copy.complete) return copy.input;
         Document document = CaptionXml.read(copy.bytes);
         // Capture the source captions before the repair removes events from the document.
         StableCaptionBlocks.capture(document);
+        if (darkPair) DarkTextCaptionPair.capture(document);
         if (publisher) {
             Set<Integer> pens = TranslatedPublisherPenPolicy.visiblePens(document);
             if (!pens.isEmpty()) visiblePublisherPens.set(pens);
