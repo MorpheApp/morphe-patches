@@ -42,14 +42,16 @@ val captionsPatch = patch(
         fun take(vararg keys: String) = keys.mapNotNull { remaining.remove(it) }.toSet()
 
         val languages = take(
-            "morphe_preferred_caption_language",
+            "morphe_caption_language_order",
             "morphe_secondary_caption_language",
-            "morphe_auto_translate_additional_languages",
+            "morphe_caption_translation_menu",
         )
         val presentation = take(
             "morphe_caption_scale",
             "morphe_stable_caption_blocks",
             "morphe_auto_captions_style",
+            "morphe_caption_reset_cc",
+            "morphe_caption_known_audio_languages",
             "morphe_captions_in_pip",
         )
         val copyTranscript = take(

@@ -149,7 +149,7 @@ public final class CopyTranscriptPatch {
 
     private static void copyTranscript(String videoId) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
-        final String language = transcriptLanguage();
+        final String language = transcriptLanguage(videoId);
 
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -183,11 +183,11 @@ public final class CopyTranscriptPatch {
      *         or null to use the default caption track.
      */
     @Nullable
-    private static String transcriptLanguage() {
-        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage();
+    private static String transcriptLanguage(String videoId) {
+        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
         if (selected != null) return selected;
 
-        String preferred = Settings.PREFERRED_CAPTION_LANGUAGE.get();
+        String preferred = CaptionLanguage.primaryPreference();
         if ("off".equalsIgnoreCase(preferred)) return null;
         return "default".equalsIgnoreCase(preferred)
                 ? Requester.getAppLocale().toLanguageTag()

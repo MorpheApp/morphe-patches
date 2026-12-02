@@ -19,7 +19,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -45,7 +45,13 @@ internal val autoTranslateCaptionsPatch = patch(
 
     execute {
         settingsMenuCaptionGroup.add(
-            SwitchPreference("morphe_auto_translate_additional_languages", summary = true)
+            NonInteractivePreference(
+                "morphe_caption_translation_menu",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionLanguageOrderPreference",
+                selectable = true,
+                // The summary is set by the preference class.
+                summaryKey = null,
+            )
         )
 
         val labelField = CaptionTrackBuilderBuildFingerprint.instructionMatches[0]
@@ -112,10 +118,24 @@ internal val autoTranslateCaptionsPatch = patch(
         )
 
         val adapter = "${directTracks.definingClass}->patch_getAutoTranslateTracks()Ljava/util/List;"
-        // Route the UI getter and the existing preferred-language interface getter through it.
+        CaptionTracksManagerDirectTracksFingerprint.classDef.addMethod(
+            name = "patch_getAutoTranslateMenuTracks",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            returnType = "Ljava/util/List;",
+            smali = """
+                invoke-virtual { p0 }, $adapter
+                move-result-object v0
+                invoke-static { v0 }, $EXTENSION_CLASS->prioritizeMenuTracks(Ljava/util/List;)Ljava/util/List;
+                move-result-object v0
+                return-object v0
+            """
+        )
+        val menuAdapter = "${directTracks.definingClass}->patch_getAutoTranslateMenuTracks()Ljava/util/List;"
+        // The menu shows the favorite and recent languages first. The track selection uses the original order.
         AutoTranslateTracksCallFingerprint.matchAllMethodIndicesForEach { index ->
             val register = getInstruction(index).registersUsed[0]
-            replaceInstruction(index, "invoke-virtual/range { v$register .. v$register }, $adapter")
+            val getter = if (name == "patch_getAutoTranslateCaptionTracks") adapter else menuAdapter
+            replaceInstruction(index, "invoke-virtual/range { v$register .. v$register }, $getter")
         }
 
         // Reuse YouTube's localized option factory and preserve its remaining native checks.

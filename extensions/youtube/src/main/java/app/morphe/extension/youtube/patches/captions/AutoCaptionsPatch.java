@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5733
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -14,8 +14,13 @@ import android.os.SystemClock;
 
 import java.util.concurrent.atomic.AtomicLong;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.CaptionTrackInterface;
+import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public class AutoCaptionsPatch {
@@ -28,6 +33,15 @@ public class AutoCaptionsPatch {
         WITHOUT_VOLUME_ONLY
     }
 
+    /**
+     * Captions the user turned on or off with the player. Remembered separately for videos and Shorts.
+     */
+    public enum ManualVisibility {
+        UNSET,
+        ON,
+        OFF
+    }
+
     private static final AtomicLong captionGuardUntil = new AtomicLong(Long.MAX_VALUE);
 
     /**
@@ -37,10 +51,71 @@ public class AutoCaptionsPatch {
     private static final int SELECTION_REASON_TRACKS_LOADED = 2;
 
     /**
+     * Reason of a caption track selection with the CC button of the player.
+     */
+    private static final int SELECTION_REASON_USER = 1;
+
+    /**
+     * Reason of a caption track selection when the caption tracks are cleared,
+     * and when the audio track changes.
+     */
+    private static final int SELECTION_REASON_NONE = 0;
+
+    /**
      * Reason of the caption track selection that is being applied, set on the main thread
-     * before {@link #disableAutoCaptions(boolean)} is called for it.
+     * before {@link #disableAutoCaptions(SubtitleManagerInterface, CaptionTrackInterface, boolean, boolean)}
+     * is called for it.
      */
     private static int captionSelectionReason;
+
+    private static boolean isShortsPlayer() {
+        return VideoInformation.isShortsPlayerInFront()
+                && PlayerType.getCurrent() != PlayerType.WATCH_WHILE_PICTURE_IN_PICTURE;
+    }
+
+    private static EnumSetting<ManualVisibility> visibilitySetting(boolean shorts) {
+        return shorts ? Settings.SHORTS_CAPTION_VISIBILITY : Settings.VIDEO_CAPTION_VISIBILITY;
+    }
+
+    static ManualVisibility rememberedVisibility() {
+        return visibilitySetting(isShortsPlayer()).get();
+    }
+
+    public static boolean hasRememberedChoice(boolean shorts) {
+        return visibilitySetting(shorts).get() != ManualVisibility.UNSET;
+    }
+
+    public static void resetRememberedChoices() {
+        resetRememberedChoice(false);
+        resetRememberedChoice(true);
+    }
+
+    public static void resetRememberedChoice(boolean shorts) {
+        visibilitySetting(shorts).resetToDefault();
+    }
+
+    static void rememberManualChoice(boolean enabled) {
+        EnumSetting<ManualVisibility> setting = visibilitySetting(isShortsPlayer());
+        ManualVisibility choice = enabled ? ManualVisibility.ON : ManualVisibility.OFF;
+        if (setting.get() != choice) {
+            Logger.printDebug(() -> "Remember captions turned " + choice + " for " + setting.key);
+            setting.save(choice);
+        }
+    }
+
+    /**
+     * If YouTube cleared the default track because captions were turned off before,
+     * the track is selected again if the user turned captions on.
+     */
+    static boolean shouldRestoreRememberedTrack() {
+        // YouTube also selects no track to clear the caption tracks, with reason 0.
+        return captionSelectionReason == SELECTION_REASON_TRACKS_LOADED
+                && rememberedVisibility() == ManualVisibility.ON;
+    }
+
+    static boolean isManualSelection() {
+        return captionSelectionReason == SELECTION_REASON_USER;
+    }
 
     /**
      * Injection point.
@@ -51,8 +126,41 @@ public class AutoCaptionsPatch {
 
     /**
      * Injection point.
+     *
+     * @param track    Caption track that is selected.
+     * @param original If YouTube does not show the track.
+     * @param forced   If the track is shown even with captions turned off.
+     * @return If the track is not shown.
      */
-    public static boolean disableAutoCaptions(boolean original) {
+    public static boolean disableAutoCaptions(SubtitleManagerInterface manager, CaptionTrackInterface track,
+                                              boolean original, boolean forced) {
+        try {
+            final int reason = captionSelectionReason;
+            if (reason == SELECTION_REASON_USER) {
+                return original;
+            }
+
+            ManualVisibility visibility = rememberedVisibility();
+            if (visibility != ManualVisibility.UNSET) {
+                KnownCaptionLanguages.forgetHiddenTrack();
+                return visibility == ManualVisibility.OFF;
+            }
+
+            boolean disabled = disableAutoCaptions(original);
+            if (disabled || forced
+                    || (reason != SELECTION_REASON_TRACKS_LOADED && reason != SELECTION_REASON_NONE)) {
+                KnownCaptionLanguages.forgetHiddenTrack();
+                return disabled;
+            }
+
+            return KnownCaptionLanguages.hideTrack(manager, track);
+        } catch (Exception ex) {
+            Logger.printException(() -> "disableAutoCaptions failure", ex);
+            return original;
+        }
+    }
+
+    private static boolean disableAutoCaptions(boolean original) {
         AutoCaptionsStyle style = Settings.AUTO_CAPTIONS_STYLE.get();
         if (style == AutoCaptionsStyle.DEFAULT) {
             return original;
@@ -96,6 +204,11 @@ public class AutoCaptionsPatch {
      * in order to prevent auto-captioning with volume enabled
      */
     public static boolean disableMuteAutoCaptions(boolean original) {
+        // Captions the user turned on or off are not changed by the volume.
+        if (rememberedVisibility() != ManualVisibility.UNSET) {
+            return false;
+        }
+
         AutoCaptionsStyle style = Settings.AUTO_CAPTIONS_STYLE.get();
         if (style == AutoCaptionsStyle.DEFAULT) {
             return original;
@@ -106,7 +219,7 @@ public class AutoCaptionsPatch {
 
     /**
      * Injection point.
-     * Called before {@link #disableAutoCaptions(boolean)}.
+     * Called before {@link #disableAutoCaptions(SubtitleManagerInterface, CaptionTrackInterface, boolean, boolean)}.
      */
     public static void newVideoStarted(VideoInformation.PlaybackController ignoredPlayerController) {
         captionGuardUntil.set(Long.MAX_VALUE);
@@ -114,7 +227,7 @@ public class AutoCaptionsPatch {
 
     /**
      * Injection point.
-     * Called after {@link #disableAutoCaptions(boolean)}.
+     * Called after {@link #disableAutoCaptions(SubtitleManagerInterface, CaptionTrackInterface, boolean, boolean)}.
      */
     public static void videoInformationLoaded() {
         // Repeated loaded events must not re-lock a video after its initial guard expired.

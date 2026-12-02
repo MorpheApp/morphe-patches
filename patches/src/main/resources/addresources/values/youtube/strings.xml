@@ -690,8 +690,6 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_auto_captions_style_entry_4">Show when muted</string>
 
     <!-- layout.captions.autoTranslateCaptionsPatch -->
-    <string name="morphe_auto_translate_additional_languages_title">Additional auto-translate languages</string>
-    <string name="morphe_auto_translate_additional_languages_summary">Adds more languages to the auto-translate menu</string>
 
     <!-- layout.captions.captionCookiesPatch -->
     <string name="morphe_caption_cookies_title">Caption cookies</string>
@@ -731,8 +729,6 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
 
     <!-- layout.captions.preferredCaptionLanguagePatch -->
-    <string name="morphe_preferred_caption_language_title">Preferred caption language</string>
-    <string name="morphe_preferred_caption_language_summary">Automatically selects a caption language for each video</string>
     <string name="morphe_preferred_caption_language_entry_off">Off</string>
 
     <!-- layout.captions.stableCaptionBlocksPatch -->
@@ -2370,4 +2366,48 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_tablet">Tablet</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
     <string name="morphe_watch_later">Watch later</string>
+    <string name="morphe_caption_known_audio_languages_title">Known languages</string>
+    <string name="morphe_caption_original_language">Original video language</string>
+    <string name="morphe_caption_language_order_title">Preferred languages</string>
+    <string name="morphe_caption_language_order_empty">YouTube chooses the language</string>
+    <string name="morphe_caption_favorites_title">Favorite languages</string>
+    <string name="morphe_caption_favorites_empty">No favorite languages</string>
+    <string name="morphe_caption_language_add">Add language</string>
+    <string name="morphe_caption_language_up">Move up</string>
+    <string name="morphe_caption_language_down">Move down</string>
+    <string name="morphe_caption_language_remove">Remove</string>
+    <string name="morphe_caption_language_separator">", "</string>
+    <string name="morphe_caption_translation_menu_title">Auto-translate menu</string>
+    <string name="morphe_caption_translation_menu_options">Menu options</string>
+    <string name="morphe_caption_translation_menu_recent">Show recent languages</string>
+    <string name="morphe_caption_translation_menu_additional">Show more languages</string>
+    <string name="morphe_caption_language_search">Search languages</string>
+    <string name="morphe_caption_known_languages_empty">No known languages selected</string>
+    <string name="morphe_caption_language_app">App language</string>
+    <string name="morphe_caption_language_selected">Selected languages</string>
+    <string name="morphe_caption_language_no_matches">No matching languages</string>
+    <string name="morphe_caption_language_action">%1$s: %2$s</string>
+    <string name="morphe_caption_language_priority_hint">Your first available language is used.</string>
+    <string name="morphe_caption_language_available">Available languages</string>
+    <string name="morphe_caption_language_limit">Up to %d languages. Remove one to add another.</string>
+    <string name="morphe_caption_language_modes">Language modes</string>
+    <string name="morphe_caption_language_priority_row">Priority %1$d, %2$s</string>
+    <string name="morphe_caption_reset_cc_title">Reset manual caption choices</string>
+    <string name="morphe_caption_reset_cc_summary">Forget the saved on or off choice and return to the current visibility mode</string>
+    <string name="morphe_caption_reset_watch_cc">Forget choice for videos</string>
+    <string name="morphe_caption_reset_shorts_cc">Forget choice for Shorts</string>
+    <string name="morphe_caption_visibility_reset_hint">Changing the mode clears remembered manual CC choices for videos and Shorts.</string>
+    <string name="morphe_caption_language_unsaved_title">Unsaved changes</string>
+    <string name="morphe_caption_language_unsaved_message">Go back without saving your language preferences?</string>
+    <string name="morphe_caption_language_discard">Discard changes</string>
+    <string name="morphe_caption_known_picker_hint">Hide automatic captions when the audio is in a language you select here.</string>
+    <string name="morphe_caption_secondary_picker_hint">Choose the second subtitle language. During playback, open the player’s Captions menu and turn on Bilingual captions.</string>
+    <string name="morphe_caption_reset_cc_empty">No manual caption choices saved</string>
+    <string name="morphe_caption_reset_watch_done">Videos use the current caption visibility mode</string>
+    <string name="morphe_caption_reset_shorts_done">Shorts use the current caption visibility mode</string>
+    <string name="morphe_caption_secondary_menu_hint">Turn on Bilingual captions in the player menu.</string>
+    <string name="morphe_caption_menu_favorites_summary">Favorites: %s</string>
+    <string name="morphe_caption_menu_recent_enabled">Recent languages on</string>
+    <string name="morphe_caption_menu_additional_enabled">More languages on</string>
+    <string name="morphe_caption_menu_default">Default YouTube menu</string>
 </resources>

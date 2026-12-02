@@ -185,6 +185,21 @@ public final class AutoTranslateCaptionsPatch {
         return result.isEmpty() ? tracks : sortTranslationTracks(result, locale);
     }
 
+    /** Injection point for the Auto-translate menu. */
+    @Nullable
+    public static List<CaptionTrackInterface> prioritizeMenuTracks(@Nullable List<CaptionTrackInterface> tracks) {
+        if (tracks == null || tracks.size() < 2) return tracks;
+        try {
+            List<String> favorites = CaptionLanguage.favorites();
+            String recent = Settings.CAPTION_SHOW_RECENT_LANGUAGES.get() ? Settings.CAPTION_RECENT_LANGUAGES.get() : "";
+            if (favorites.isEmpty() && recent.isEmpty()) return tracks;
+            return CaptionLanguageMenu.prioritize(tracks, favorites, recent);
+        } catch (Exception ex) {
+            Logger.printException(() -> "prioritizeMenuTracks failure", ex);
+            return tracks;
+        }
+    }
+
     /**
      * Prefer the original track YouTube uses for translations (or its default
      * caption track) when available; otherwise, preserve the original order.
@@ -318,7 +333,7 @@ public final class AutoTranslateCaptionsPatch {
                 String rawKey = split < 0 ? part : part.substring(0, split);
                 //noinspection CharsetObjectCanBeUsed
                 String key = URLDecoder.decode(rawKey, "UTF-8");
-                if (!List.of("v", "lang", "kind", "name", "tlang").contains(key)) continue;
+                if (!List.of("v", "lang", "kind", "name", "tlang", "variant").contains(key)) continue;
                 if (!key.equals(rawKey) || fields.containsKey(key)) return null;
                 //noinspection CharsetObjectCanBeUsed
                 fields.put(key, URLDecoder.decode(split < 0 ? "" : part.substring(split + 1), "UTF-8"));

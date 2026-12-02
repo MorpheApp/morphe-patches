@@ -112,6 +112,8 @@ public class PreferredCaptionRoutingTest {
             public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getAutoTranslateCaptionTracks() { return List.of(); }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCaptionTranslationSource() { return null; }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return currentAudio; }
+            public List<String> patch_getCaptionAudioTrackIds() { return null; }
+            public String patch_getCurrentCaptionAudioTrackId() { return null; }
         }, null);
     }
     @Test public void sourceTranslationUsesTheValidatedCurrentAudioAsr() {
@@ -137,6 +139,8 @@ public class PreferredCaptionRoutingTest {
             public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getAutoTranslateCaptionTracks() { return List.of(); }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCaptionTranslationSource() { return asr; }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return null; }
+            public List<String> patch_getCaptionAudioTrackIds() { return null; }
+            public String patch_getCurrentCaptionAudioTrackId() { return null; }
         };
         assertSame(authored, PreferredCaptionLanguagePatch.blockTranslationSource(manager, authored));
         assertSame(asr, PreferredCaptionLanguagePatch.blockTranslationSource(manager, asr));
@@ -157,6 +161,8 @@ public class PreferredCaptionRoutingTest {
             public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getAutoTranslateCaptionTracks() { return List.of(translated); }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCaptionTranslationSource() { return german; }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return null; }
+            public List<String> patch_getCaptionAudioTrackIds() { return null; }
+            public String patch_getCurrentCaptionAudioTrackId() { return null; }
         };
         assertSame(english, PreferredCaptionLanguagePatch.blockTranslationSource(manager, translated));
         Source missing = new Source("fr", english.url.replace("a.en", "a.es").replace("lang=en", "lang=es") + "&tlang=fr", "ta.es.fr");
@@ -173,6 +179,8 @@ public class PreferredCaptionRoutingTest {
             public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getAutoTranslateCaptionTracks() { return List.of(); }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCaptionTranslationSource() { return english; }
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return turkish; }
+            public List<String> patch_getCaptionAudioTrackIds() { return null; }
+            public String patch_getCurrentCaptionAudioTrackId() { return null; }
         };
         assertSame(turkish, PreferredCaptionLanguagePatch.blockTranslationSource(manager, turkish));
         assertSame(turkish, PreferredCaptionLanguagePatch.blockTranslationSource(manager, null));
