@@ -695,6 +695,8 @@ public final class StableCaptionBlocks {
             }
             return result;
         }
+        text = NativeCaptionDirection.fitLayout(text, paint, width);
+        text = NativeCaptionRuby.fitWidth(text, paint, width);
         StaticLayout authored = NativeCaptionFormatting.layout(text, paint, width, alignment,
                 spacingMult, spacingAdd, includePad);
         return authored != null ? authored : new StaticLayout(text, paint, width, alignment,
