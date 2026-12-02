@@ -51,18 +51,4 @@ internal object Constants {
             )
         )
     )
-
-    /**
-     * Versions for the `No automatic mix` patch. The queue code of older versions is different.
-     */
-    val COMPATIBILITY_YOUTUBE_MUSIC_NO_AUTOMATIC_MIX = Compatibility(
-        name = "YouTube Music",
-        packageName = "com.google.android.apps.youtube.music",
-        apkFileType = COMPATIBILITY_YOUTUBE_MUSIC.apkFileType,
-        appIconColor = COMPATIBILITY_YOUTUBE_MUSIC.appIconColor,
-        signatures = COMPATIBILITY_YOUTUBE_MUSIC.signatures,
-        targets = COMPATIBILITY_YOUTUBE_MUSIC.targets.filter {
-            it.version in setOf("9.46.51", "9.45.51", "9.44.52")
-        }
-    )
 }

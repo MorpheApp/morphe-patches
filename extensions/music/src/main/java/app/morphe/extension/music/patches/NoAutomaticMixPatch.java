@@ -7,12 +7,15 @@
 
 package app.morphe.extension.music.patches;
 
+import android.text.TextUtils;
+
+import androidx.annotation.Nullable;
+
+import com.google.protobuf.MessageLite;
+
 import java.lang.ref.WeakReference;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import app.morphe.extension.music.settings.Settings;
@@ -34,18 +37,54 @@ import app.morphe.extension.shared.Logger;
 public final class NoAutomaticMixPatch {
 
     /**
+     * Implemented by the playback start descriptor during patching.
+     */
+    public interface PlaybackStart {
+        @Nullable
+        String patch_getVideoId();
+
+        @Nullable
+        String patch_getPlaylistId();
+    }
+
+    /**
+     * Implemented during patching by the songs the queue parsed from a server reply.
+     */
+    public interface ParsedSongs {
+        List<Object> patch_getSongs();
+
+        int patch_getCurrentIndex();
+    }
+
+    /**
+     * Implemented by the playback queue during patching.
+     */
+    public interface Queue {
+        int patch_getLaneSize(int lane);
+
+        void patch_removeFromLane(int lane, int index, int count);
+
+        void patch_addToLane(int lane, int index, Collection<?> songs);
+
+        void patch_setAutoplayLaneHasMix(boolean hasMix);
+
+        void patch_setEndless(boolean endless);
+    }
+
+    /**
      * Playlist ids of mixes and radios start with this.
      */
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
 
     /**
-     * Field of the reply's song list that holds its playlist id.
+     * Field of the song list of a reply that holds its playlist id.
      */
-    private static final int PLAYLIST_ID_FIELD = 5;
-    private static final int WIRE_TYPE_VARINT = 0;
-    private static final int WIRE_TYPE_FIXED64 = 1;
-    private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
-    private static final int WIRE_TYPE_FIXED32 = 5;
+    private static final int SONG_LIST_PLAYLIST_ID_FIELD = 5;
+
+    /**
+     * Queue lane of the songs that autoplay adds. Lane 0 holds the songs that were chosen.
+     */
+    private static final int AUTOPLAY_LANE = 1;
 
     /**
      * The last watch reply that answers a playback of only a song.
@@ -55,31 +94,22 @@ public final class NoAutomaticMixPatch {
     /**
      * The queue is loading that reply.
      */
-    private static volatile boolean loadingSingleSongReply;
+    private static boolean loadingSingleSongReply;
 
     /**
      * The mix of the reply being loaded was moved to the autoplay lane.
      */
-    private static volatile boolean mixMoved;
-
-    private static volatile Method toByteArrayMethod;
+    private static boolean mixMoved;
 
     /**
      * Injection point. Called with each watch reply and the playback start it answers.
-     *
-     * @param playbackStart What was chosen: a song, and possibly the playlist it is part of.
-     * @param reply         The server reply.
      */
-    public static void onWatchReply(Object playbackStart, Object reply) {
+    public static void onWatchReply(@Nullable PlaybackStart playbackStart, @Nullable Object reply) {
         try {
-            if (!Settings.NO_AUTOMATIC_MIX.get() || playbackStart == null || reply == null) return;
+            if (playbackStart == null || reply == null || !Settings.NO_AUTOMATIC_MIX.get()) return;
 
-            // For example "PlaybackStartDescriptor:\n  VideoId:abc\n  PlaylistId:\n  Index:0\n ..."
-            String description = playbackStart.toString();
-            String videoId = readValue(description, "VideoId:");
-            String playlistId = readValue(description, "PlaylistId:");
-
-            if (!videoId.isEmpty() && playlistId.isEmpty()) {
+            if (!TextUtils.isEmpty(playbackStart.patch_getVideoId())
+                    && TextUtils.isEmpty(playbackStart.patch_getPlaylistId())) {
                 singleSongReply = new WeakReference<>(reply);
             }
         } catch (Exception ex) {
@@ -90,140 +120,61 @@ public final class NoAutomaticMixPatch {
     /**
      * Injection point. Called when the queue starts loading a watch reply.
      */
-    public static void onQueueLoad(Object reply) {
+    public static void onWatchReplyLoading(@Nullable Object reply) {
         loadingSingleSongReply = reply != null && reply == singleSongReply.get();
     }
 
     /**
-     * Injection point. Called before the songs of a server reply are put in the queue.
+     * Injection point. Called before the songs of the watch reply are put in the queue.
      *
-     * @param songList The song list of the reply.
-     * @param parsed   The parsed songs: holds the list of songs and the index of the current song.
-     * @return The songs taken off the list, which go to the autoplay lane, or null to load the
-     * reply as it is.
+     * @param songList    The song list of the reply.
+     * @param parsedSongs The songs parsed from the song list.
      */
-    public static List<Object> takeMix(Object songList, Object parsed) {
+    public static void moveMixToAutoplay(Queue queue, MessageLite songList, ParsedSongs parsedSongs) {
+        mixMoved = false;
+        if (!loadingSingleSongReply) return;
+        loadingSingleSongReply = false;
+
         try {
-            if (!loadingSingleSongReply) return null;
-            loadingSingleSongReply = false;
-
-            String playlistId = getPlaylistId(toByteArray(songList));
-            if (!playlistId.startsWith(MIX_PLAYLIST_ID_PREFIX)) return null;
-
-            List<Object> songs = null;
-            Integer currentIndex = null;
-            for (Field field : parsed.getClass().getDeclaredFields()) {
-                if (Modifier.isStatic(field.getModifiers())) continue;
-                field.setAccessible(true);
-
-                if (field.getType() == int.class) {
-                    currentIndex = field.getInt(parsed);
-                } else if (!field.getType().isPrimitive()) {
-                    Object value = field.get(parsed);
-                    if (value instanceof List) {
-                        //noinspection unchecked
-                        songs = (List<Object>) value;
-                    }
-                }
-            }
+            String playlistId = new ProtoMessage(songList.toByteArray())
+                    .stringField(SONG_LIST_PLAYLIST_ID_FIELD);
+            if (!playlistId.startsWith(MIX_PLAYLIST_ID_PREFIX)) return;
 
             // The chosen song comes first in its mix.
-            if (songs == null || currentIndex == null || currentIndex > 0 || songs.size() < 2) {
-                return null;
-            }
+            List<Object> songs = parsedSongs.patch_getSongs();
+            if (parsedSongs.patch_getCurrentIndex() > 0 || songs.size() < 2) return;
 
             List<Object> mix = songs.subList(1, songs.size());
             List<Object> autoplaySongs = new ArrayList<>(mix);
             mix.clear();
 
-            final int movedCount = autoplaySongs.size();
-            Logger.printDebug(() -> "Moved " + movedCount + " songs of " + playlistId + " to autoplay");
+            final int oldAutoplaySongCount = queue.patch_getLaneSize(AUTOPLAY_LANE);
+            if (oldAutoplaySongCount > 0) {
+                queue.patch_removeFromLane(AUTOPLAY_LANE, 0, oldAutoplaySongCount);
+            }
+            queue.patch_addToLane(AUTOPLAY_LANE, 0, autoplaySongs);
             mixMoved = true;
-            return autoplaySongs;
+
+            Logger.printDebug(() -> "Moved " + autoplaySongs.size() + " songs of " + playlistId + " to autoplay");
         } catch (Exception ex) {
-            Logger.printException(() -> "takeMix failure", ex);
-            return null;
+            Logger.printException(() -> "moveMixToAutoplay failure", ex);
         }
     }
 
     /**
-     * Injection point. Called when the songs of a server reply are in the queue.
-     *
-     * @return If the mix of the reply was moved to the autoplay lane, so the queue is to be marked
-     * as having autoplay songs and as not endless.
+     * Injection point. Called when the songs of the watch reply are in the queue.
      */
-    public static boolean wasMixMoved() {
-        boolean moved = mixMoved;
-        mixMoved = false;
-        return moved;
-    }
+    public static void onWatchReplyLoaded(Queue queue) {
+        try {
+            if (!mixMoved) return;
+            mixMoved = false;
 
-    /**
-     * Returns the text after the key, up to the end of its line, or an empty string.
-     */
-    private static String readValue(String text, String key) {
-        int start = text.indexOf(key);
-        if (start < 0) return "";
-        start += key.length();
-
-        int end = text.indexOf('\n', start);
-        String value = (end < 0 ? text.substring(start) : text.substring(start, end)).trim();
-        return value.equals("null") ? "" : value;
-    }
-
-    private static byte[] toByteArray(Object message) throws Exception {
-        Method method = toByteArrayMethod;
-        if (method == null || !method.getDeclaringClass().isInstance(message)) {
-            method = message.getClass().getMethod("toByteArray");
-            method.setAccessible(true);
-            toByteArrayMethod = method;
+            // Mark the autoplay lane as holding the mix, like the app does when it adds autoplay
+            // songs. The queue is the chosen song and autoplay, so it is not endless anymore.
+            queue.patch_setAutoplayLaneHasMix(true);
+            queue.patch_setEndless(false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onWatchReplyLoaded failure", ex);
         }
-        return (byte[]) method.invoke(message);
-    }
-
-    /**
-     * Returns the text of a top level field of a protobuf message, or an empty string.
-     */
-    private static String getPlaylistId(byte[] bytes) {
-        int i = 0;
-        while (i < bytes.length) {
-            long tag = 0;
-            int shift = 0;
-            while (i < bytes.length) {
-                int b = bytes[i++] & 0xff;
-                tag |= (long) (b & 0x7f) << shift;
-                shift += 7;
-                if ((b & 0x80) == 0) break;
-            }
-            int field = (int) (tag >>> 3);
-            int wireType = (int) (tag & 7);
-
-            if (wireType == WIRE_TYPE_VARINT) {
-                while (i < bytes.length && (bytes[i++] & 0x80) != 0) {
-                    // Skip the value.
-                }
-            } else if (wireType == WIRE_TYPE_LENGTH_DELIMITED) {
-                int length = 0;
-                shift = 0;
-                while (i < bytes.length) {
-                    int b = bytes[i++] & 0xff;
-                    length |= (b & 0x7f) << shift;
-                    shift += 7;
-                    if ((b & 0x80) == 0) break;
-                }
-                if (length < 0 || i + length > bytes.length) return "";
-                if (field == PLAYLIST_ID_FIELD) {
-                    return new String(bytes, i, length, StandardCharsets.UTF_8);
-                }
-                i += length;
-            } else if (wireType == WIRE_TYPE_FIXED32) {
-                i += 4;
-            } else if (wireType == WIRE_TYPE_FIXED64) {
-                i += 8;
-            } else {
-                return "";
-            }
-        }
-        return "";
     }
 }
