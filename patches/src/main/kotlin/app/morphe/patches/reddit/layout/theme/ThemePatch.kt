@@ -27,7 +27,6 @@ import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
@@ -268,7 +267,7 @@ val themePatch = patch(
                 // The tint is the fourth parameter, followed by the default parameters mask.
                 val tintRegister = registers[3]
                 val defaultsRegister = registers[8]
-                it.method.addInstructionsAtControlFlowLabel(
+                it.method.addInstructions(
                     iconMatch.index,
                     """
                         invoke-static/range { v$tintRegister .. v${tintRegister + 1} }, $EXTENSION_CLASS->getMenuIconTint(J)J
