@@ -1527,13 +1527,17 @@ public class FeedCardLayoutPatch {
                             .build();
                 }
 
-                // The other cards, such as the posts, have no classic layout. The experiments of the card layout are
-                // sent only to the accounts of the A/B test, so without them the card style is not drawn.
+                // The other cards, such as the posts, have no classic layout, and the videos keep the card layout
+                // while the classic template is not cached, such as after the app data is cleared. The experiments
+                // of the card layout are sent only to the accounts of the A/B test, so without them the card style
+                // is not drawn. The videos also lose the buttons, which the classic layout does not have.
                 ElementsExperiments experiments = card.getContext().getElementsExperiments();
-                if (converted == null && experiments.hasCardLayoutExperiments()) {
+                LockupModel withoutButtons = converted == null ? removeActionButtons(card) : null;
+                if (withoutButtons != null || (converted == null && experiments.hasCardLayoutExperiments())) {
+                    LockupModel classicCard = withoutButtons == null ? card : withoutButtons;
                     converted = componentType.toBuilder()
-                            .setModel(model.toBuilder().setLockupModel(card.toBuilder()
-                                    .setContext(card.getContext().toBuilder()
+                            .setModel(model.toBuilder().setLockupModel(classicCard.toBuilder()
+                                    .setContext(classicCard.getContext().toBuilder()
                                             .setElementsExperiments(experiments.toBuilder().clearCardLayoutExperiments()))))
                             .build();
                 }
@@ -3014,29 +3018,13 @@ public class FeedCardLayoutPatch {
                 }
             }
         }
-        // The card layout without buttons removes the buttons of the videos and the Shorts that YouTube
-        // sends as cards with buttons. The other cards, such as the playlists and the promotions,
-        // keep their buttons, as their menu may not have their actions.
-        if (CARD_LAYOUT && !ACTION_BUTTONS && !isCardLabel(label) && metadata.getActionButtonsCount() > 0
-                && (contentType == LOCKUP_CONTENT_TYPE_VIDEO || contentType == LOCKUP_CONTENT_TYPE_SHORT)) {
-            boolean hasSaveButton = false;
-            for (ActionButton button : metadata.getActionButtonsList()) {
-                hasSaveButton |= button.hasAddToPlaylistButtonViewModel();
-            }
-            LockupMetadataViewModel.Builder withoutButtons = metadata.toBuilder().clearActionButtons();
-            if (hasSaveButton) {
-                ButtonViewModel menuButton = metadata.getMenuButton().getButtonViewModel();
-                withoutButtons.setMenuButton(metadata.getMenuButton().toBuilder()
-                        .setButtonViewModel(menuButton.toBuilder().setOnTap(
-                                addSaveMenuItems(menuButton.getOnTap(), lockupViewModel.getContentId()))));
-            }
-            lockupViewModel = lockupViewModel.toBuilder()
-                    .setMetadata(lockupViewModel.getMetadata().toBuilder()
-                            .setLockupMetadataViewModel(withoutButtons))
-                    .build();
-            card = card.toBuilder()
-                    .setViewModel(card.getViewModel().toBuilder().setLockupViewModel(lockupViewModel))
-                    .build();
+        // The card layout without buttons removes the buttons of the cards with buttons.
+        LockupModel withoutButtons = CARD_LAYOUT && !ACTION_BUTTONS && !isCardLabel(label)
+                ? removeActionButtons(card)
+                : null;
+        if (withoutButtons != null) {
+            card = withoutButtons;
+            lockupViewModel = card.getViewModel().getLockupViewModel();
             converted = componentType.toBuilder()
                     .setModel(model.toBuilder().setLockupModel(card))
                     .build();
@@ -3062,6 +3050,41 @@ public class FeedCardLayoutPatch {
                     .build();
         }
         return converted;
+    }
+
+    /**
+     * Removes the buttons of the videos and the Shorts that YouTube sends as cards with buttons.
+     * The other cards, such as the playlists and the promotions, keep their buttons,
+     * as their menu may not have their actions.
+     *
+     * @return The card without the buttons, or null if the card is not changed.
+     */
+    @Nullable
+    private static LockupModel removeActionButtons(LockupModel card) throws InvalidProtocolBufferException {
+        LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
+        LockupMetadataViewModel metadata = lockupViewModel.getMetadata().getLockupMetadataViewModel();
+        final int contentType = lockupViewModel.getContentType();
+        if (metadata.getActionButtonsCount() == 0
+                || (contentType != LOCKUP_CONTENT_TYPE_VIDEO && contentType != LOCKUP_CONTENT_TYPE_SHORT)) {
+            return null;
+        }
+
+        boolean hasSaveButton = false;
+        for (ActionButton button : metadata.getActionButtonsList()) {
+            hasSaveButton |= button.hasAddToPlaylistButtonViewModel();
+        }
+        LockupMetadataViewModel.Builder withoutButtons = metadata.toBuilder().clearActionButtons();
+        if (hasSaveButton) {
+            ButtonViewModel menuButton = metadata.getMenuButton().getButtonViewModel();
+            withoutButtons.setMenuButton(metadata.getMenuButton().toBuilder()
+                    .setButtonViewModel(menuButton.toBuilder().setOnTap(
+                            addSaveMenuItems(menuButton.getOnTap(), lockupViewModel.getContentId()))));
+        }
+        return card.toBuilder()
+                .setViewModel(card.getViewModel().toBuilder().setLockupViewModel(lockupViewModel.toBuilder()
+                        .setMetadata(lockupViewModel.getMetadata().toBuilder()
+                                .setLockupMetadataViewModel(withoutButtons))))
+                .build();
     }
 
     /**
