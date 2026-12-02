@@ -7,20 +7,17 @@
 
 package app.morphe.patches.music.misc.audiovideoswitch
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getMutableMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
+import app.morphe.patches.music.misc.playservice.is_9_30_or_greater
+import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -35,7 +32,6 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -57,6 +53,7 @@ val enableAudioVideoSwitchPatch = patch(
         musicPlayerResponseMethodHookPatch,
         audioVideoModePatch,
         mediaSessionHookPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -111,49 +108,47 @@ val enableAudioVideoSwitchPatch = patch(
             "invoke-static { p0 }, $EXTENSION_CLASS->onSwitchViewInflated(Landroid/view/View;)V"
         )
 
-        val switchView = AudioVideoSwitchViewOnFinishInflateFingerprint.classDef.type
-        Fingerprint(parameters = listOf("Z"), returnType = "V",
-            filters = listOf(methodCall(definingClass = switchView, name = "setAlpha",
-                parameters = listOf("F"), returnType = "V", opcode = Opcode.INVOKE_VIRTUAL)),
-        ).matchAllOrNull()?.singleOrNull()?.let { match ->
-            val index = match.instructionMatches.single().index
-            match.method.apply {
-                val call = getInstruction<FiveRegisterInstruction>(index)
-                replaceInstruction(index, "invoke-static {v${call.registerC}, v${call.registerD}}, " +
-                        "$EXTENSION_CLASS->applyAvailabilityAlpha(Landroid/view/View;F)V")
+        // The switch of a track the app has no other version for is dimmed,
+        // but the patch can search for the other version.
+        AudioVideoSwitchSetAvailableFingerprint.let {
+            val setAlpha = it.instructionMatches.first()
+            val registers = setAlpha.instruction.registersUsed
+
+            it.method.replaceInstruction(
+                setAlpha.index,
+                "invoke-static { v${registers[0]}, v${registers[1]} }, " +
+                        "$EXTENSION_CLASS->setSwitchAlpha(Landroid/view/View;F)V"
+            )
+        }
+
+        if (is_9_30_or_greater) {
+            AudioVideoSwitchIconTintFingerprint.let {
+                val availableField = it.instructionMatches.first()
+                val register = availableField.getInstruction<TwoRegisterInstruction>().registerA
+
+                it.method.addInstructions(
+                    availableField.index + 1,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->isSwitchAvailable(Z)Z
+                        move-result v$register
+                    """
+                )
             }
         }
 
-        // Some layouts dim icons in a color selector instead of the whole view.
-        Fingerprint(definingClass = switchView, parameters = listOf("Z"),
-            returnType = "Landroid/content/res/ColorStateList;",
-            filters = listOf(fieldAccess(definingClass = switchView, type = "Z", opcode = Opcode.IGET_BOOLEAN)),
-        ).matchAllOrNull()?.singleOrNull()?.let { match ->
-            val index = match.instructionMatches.single().index
-            match.method.apply {
-                val code = implementation ?: return@apply
-                if (code.instructions.count { it.opcode == Opcode.IGET_BOOLEAN } != 1) return@apply
-                val field = getInstruction<TwoRegisterInstruction>(index)
-                if (field.registerB != code.registerCount - 2 || field.registerA == field.registerB) return@apply
-                addInstructions(index + 1, """
-                    invoke-static {v${field.registerA}}, $EXTENSION_CLASS->availableAppearance(Z)Z
-                    move-result v${field.registerA}
-                """)
-            }
-        }
-
-        addSetMetadataWithSessionHook("$EXTENSION_CLASS->capturePlaybackSession(" +
-                "Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V")
-        val transportCommands = mapOf("onPlay" to emptyList(), "onPause" to emptyList(), "onSeekTo" to listOf("J"))
-        classDefByOrNull { owner ->
-            owner.superclass == "Landroid/media/session/MediaSession\$Callback;" &&
-                    transportCommands.all { (name, params) ->
-                        owner.methods.any { it.name == name && it.parameterTypes == params && it.returnType == "V" }
-                    }
-        }?.methods?.forEach { method ->
-            if (transportCommands[method.name] == method.parameterTypes && method.returnType == "V") {
-                method.getMutableMethod().addInstruction(0, "invoke-static {}, $EXTENSION_CLASS->onTransportChanged()V")
-            }
+        // Restoring the playback state after a switch must not undo what the user did meanwhile.
+        addSetMetadataWithSessionHook(
+            "$EXTENSION_CLASS->setMediaSession(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
+        )
+        mapOf(
+            "onPlay" to listOf(),
+            "onPause" to listOf(),
+            "onSeekTo" to listOf("J")
+        ).forEach { (name, parameters) ->
+            mediaSessionCallbackFingerprint(name, parameters).method.addInstruction(
+                0,
+                "invoke-static { }, $EXTENSION_CLASS->onTransportCommand()V"
+            )
         }
 
         installAudioVideoSwitchQueue(resolveAudioVideoQueue())

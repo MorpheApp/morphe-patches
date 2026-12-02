@@ -3284,7 +3284,8 @@ public class CrossfadePatch {
         activityRunning = true;
         logInfo(() -> "onActivityStart");
 
-        // A recreated Activity can still be playing the explicitly selected video.
+        // Pausing is per session, and the process is not always killed on swipe.
+        // A recreated Activity can still be playing the video the user switched to.
         if (isCrossfadePaused && !EnableAudioVideoSwitchPatch.hasSelectedVideo()) {
             logDebug(() -> "onActivityStart: auto-resetting isCrossfadePaused to false");
             isCrossfadePaused = false;
