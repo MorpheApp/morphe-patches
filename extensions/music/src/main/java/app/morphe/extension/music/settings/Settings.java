@@ -69,7 +69,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_YOUR_DOWNLOADS_SHELF = new BooleanSetting("morphe_music_hide_your_downloads_shelf", FALSE, true);
 
     // General
-    public static final BooleanSetting PAUSE_WHEN_MUTED = new BooleanSetting("morphe_music_pause_when_muted", FALSE, true);
+    public static final BooleanSetting NO_AUTOMATIC_MIX = new BooleanSetting("morphe_music_no_automatic_mix", TRUE);
+    public static final BooleanSetting PAUSE_WHEN_MUTED =new BooleanSetting("morphe_music_pause_when_muted", FALSE, true);
     public static final BooleanSetting SONOS_CAST = new BooleanSetting("morphe_music_sonos_cast", FALSE, true);
 
     // General (Layout)
