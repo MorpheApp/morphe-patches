@@ -379,6 +379,12 @@ public final class RestoreOriginalTitlesPatch {
     private static final Set<TextView> playerTitleViews = Collections.newSetFromMap(new WeakHashMap<>());
 
     /**
+     * View that shows the title of the opened video -> video id of the title that the app set last.
+     * Accessed only on the main thread.
+     */
+    private static final Map<TextView, String> playerTitleViewVideoIds = new WeakHashMap<>();
+
+    /**
      * Translated title -> video ids of the videos with the title, of the titles that are verified.
      * Different videos can have the same title, such as a video and its reupload.
      */
@@ -1326,12 +1332,22 @@ public final class RestoreOriginalTitlesPatch {
             // The title is of the video found when the text was set, also when it's fetched after another video
             // was opened, such as a Short opened while the video is in the miniplayer.
             String titleVideoId = videoId == null ? playerTitleVideoId(text.toString()) : videoId;
+            if (videoId == null) {
+                // The app set the text, so a title fetched later for a text set before is not set,
+                // such as the title of the previous video while the title of the new video is loading.
+                if (titleVideoId == null) {
+                    playerTitleViewVideoIds.remove(view);
+                } else {
+                    playerTitleViewVideoIds.put(view, titleVideoId);
+                }
+            }
             if (titleVideoId == null) {
                 return;
             }
             String replacement = playerTitle(text.toString(), titleVideoId, () -> {
                 // The view is set again only if it still shows the loading title of this text.
-                if (view.getText().toString().equals(LOADING_TITLE.toString())) {
+                if (titleVideoId.equals(playerTitleViewVideoIds.get(view))
+                        && view.getText().toString().equals(LOADING_TITLE.toString())) {
                     setPlayerTitle(view, text, titleVideoId);
                 }
             });
