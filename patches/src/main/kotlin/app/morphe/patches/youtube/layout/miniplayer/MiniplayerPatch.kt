@@ -17,6 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -56,7 +57,6 @@ import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.format.videoFormatPatch
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.ResourceGroup
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -615,14 +615,13 @@ val miniplayerPatch = patch(
         // After the corner is updated, or snapping uses the corner from before the drag.
         MiniplayerHorizontalDragAnimationEndFingerprint.let {
             val insertIndex = it.instructionMatches.first().index + 1
-            val free = it.method.findFreeRegister(insertIndex)
 
             it.method.addInstructions(
                 insertIndex,
                 """
                     invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
-                    move-result v$free
-                    if-eqz v$free, :pause_playback_with_horizontal_drag
+                    move-result t0
+                    if-eqz t0, :pause_playback_with_horizontal_drag
                     return-void
                     :pause_playback_with_horizontal_drag
                     nop

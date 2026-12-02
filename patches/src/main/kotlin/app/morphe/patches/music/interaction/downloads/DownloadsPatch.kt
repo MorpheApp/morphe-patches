@@ -14,6 +14,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
@@ -49,7 +50,6 @@ import app.morphe.patches.youtube.interaction.downloads.ResolveCommandFingerprin
 import app.morphe.patches.youtube.interaction.downloads.UpdateOfflineVideoPolicyFingerprint
 import app.morphe.patches.youtube.interaction.downloads.playerResponseGetterFingerprint
 import app.morphe.patches.youtube.interaction.downloads.playerResponseModelFromBytesFingerprint
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
