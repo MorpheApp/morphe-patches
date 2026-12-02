@@ -12,6 +12,10 @@ on:
 jobs:
   release:
     name: Build
+    permissions:
+      contents: read
+      # settings.gradle.kts reads GitHub Packages with this token.
+      packages: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -11,6 +11,8 @@ on:
 jobs:
   push:
     name: Push strings
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dev
