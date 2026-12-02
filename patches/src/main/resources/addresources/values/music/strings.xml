@@ -1069,67 +1069,68 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_manage">Manage</string>
     <string name="morphe_music_opacity_title">Opacity</string>
     <string name="morphe_music_rim_brightness_title">Rim brightness</string>
+
     <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
     <string name="morphe_music_tags">Tags</string>
-<string name="morphe_crossfade_duration_1500ms">1.5 seconds</string>
-<string name="morphe_crossfade_duration_150ms">150 milliseconds</string>
-<string name="morphe_crossfade_duration_400ms">400 milliseconds</string>
-<string name="morphe_crossfade_duration_600ms">600 milliseconds</string>
-<string name="morphe_crossfade_duration_800ms">800 milliseconds</string>
-<string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade while casting</string>
-<string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade is not supported while casting. You can still cast, and songs will change without crossfade until you stop casting.</string>
-<string name="morphe_music_crossfade_on_seek_title">Crossfade on seek</string>
-<string name="morphe_music_crossfade_on_seek_summary">Blends into the new position when you seek, instead of jumping</string>
-<string name="morphe_music_crossfade_pause_fade_title">Fade out on pause</string>
-<string name="morphe_music_crossfade_pause_fade_summary">Lowers the volume smoothly before pausing, including when another app starts playing audio</string>
-<string name="morphe_music_crossfade_pause_fade_duration_title">Pause and resume fade duration</string>
-<string name="morphe_music_crossfade_resume_fade_title">Fade in on resume</string>
-<string name="morphe_music_crossfade_resume_fade_summary">Raises the volume smoothly when playback resumes after a pause</string>
-<string name="morphe_music_crossfade_seek_duration_title">Seek crossfade duration</string>
-<string name="morphe_music_crossfade_setup_dialog_message">"Crossfade plays two songs at once, which the current streaming cannot do. It needs \'Spoof video streams\' turned on with the \'TV Simply\' client.
+    <string name="morphe_crossfade_duration_1500ms">1.5 seconds</string>
+    <string name="morphe_crossfade_duration_150ms">150 milliseconds</string>
+    <string name="morphe_crossfade_duration_400ms">400 milliseconds</string>
+    <string name="morphe_crossfade_duration_600ms">600 milliseconds</string>
+    <string name="morphe_crossfade_duration_800ms">800 milliseconds</string>
+    <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade while casting</string>
+    <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade is not supported while casting. You can still cast, and songs will change without crossfade until you stop casting.</string>
+    <string name="morphe_music_crossfade_on_seek_title">Crossfade on seek</string>
+    <string name="morphe_music_crossfade_on_seek_summary">Blends into the new position when you seek, instead of jumping</string>
+    <string name="morphe_music_crossfade_pause_fade_title">Fade out on pause</string>
+    <string name="morphe_music_crossfade_pause_fade_summary">Lowers the volume smoothly before pausing, including when another app starts playing audio</string>
+    <string name="morphe_music_crossfade_pause_fade_duration_title">Pause and resume fade duration</string>
+    <string name="morphe_music_crossfade_resume_fade_title">Fade in on resume</string>
+    <string name="morphe_music_crossfade_resume_fade_summary">Raises the volume smoothly when playback resumes after a pause</string>
+    <string name="morphe_music_crossfade_seek_duration_title">Seek crossfade duration</string>
+    <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade plays two songs at once, which the current streaming cannot do. It needs \'Spoof video streams\' turned on with the \'TV Simply\' client.
 
 Turning crossfade on changes these settings for you. The app restarts when you leave the settings."</string>
-<string name="morphe_music_crossfade_setup_dialog_confirm">Turn on</string>
-<string name="morphe_music_crossfade_setup_dialog_potoken">The external PoToken provider (PotHelper) is not used while \'Spoof video streams\' is on.</string>
-<string name="morphe_music_crossfade_setup_dialog_title">Set up crossfade</string>
-<string name="morphe_music_crossfade_setup_unavailable_message">Crossfade needs the \'Spoof video streams\' patch. Patch the app again with it included.</string>
-<string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-<string name="morphe_music_discord_rpc_screen_summary">Show the playing track on your Discord profile</string>
-<string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence shows the playing track on your Discord profile
+    <string name="morphe_music_crossfade_setup_dialog_confirm">Turn on</string>
+    <string name="morphe_music_crossfade_setup_dialog_potoken">The external PoToken provider (PotHelper) is not used while \'Spoof video streams\' is on.</string>
+    <string name="morphe_music_crossfade_setup_dialog_title">Set up crossfade</string>
+    <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade needs the \'Spoof video streams\' patch. Patch the app again with it included.</string>
+    <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+    <string name="morphe_music_discord_rpc_screen_summary">Show the playing track on your Discord profile</string>
+    <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence shows the playing track on your Discord profile
 
 If the Discord app is installed on this device, it shows the track on the account it is logged in to. Otherwise, log in with your Discord account
 
 If the track does not show, turn on \"Share your detected activities with others\" in the Activity Privacy settings of Discord
 
 To keep it working during background playback, set the battery usage of YouTube Music to \"Unrestricted\""</string>
-<string name="morphe_music_discord_rpc_account_title">Discord account</string>
-<string name="morphe_music_discord_rpc_account_login_failed">Could not log in to Discord: %s</string>
-<string name="morphe_music_discord_rpc_account_no_browser">Could not log in to Discord, no web browser is installed</string>
-<string name="morphe_music_discord_rpc_account_summary_discord_app">Not needed, the Discord app on this device shows the track. Tap to log in anyway</string>
-<string name="morphe_music_discord_rpc_account_summary_logged_in">Logged in as %s</string>
-<string name="morphe_music_discord_rpc_account_summary_logged_out">Not logged in. Tap to log in</string>
-<string name="morphe_music_discord_rpc_activity_name_title">Activity name</string>
-<string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
-<string name="morphe_music_discord_rpc_activity_name_entry_song_title">Song title</string>
-<string name="morphe_music_discord_rpc_button_label_title">Button label</string>
-<string name="morphe_music_discord_rpc_button_label_summary">Text of the button that opens the track</string>
-<string name="morphe_music_discord_rpc_details_template_title">First line</string>
-<string name="morphe_music_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
-<string name="morphe_music_discord_rpc_display_category_title">Display</string>
-<string name="morphe_music_discord_rpc_enabled_title">Enable Discord Rich Presence</string>
-<string name="morphe_music_discord_rpc_hide_when_paused_title">Hide when paused</string>
-<string name="morphe_music_discord_rpc_hide_when_paused_summary">Remove the track from your profile while playback is paused</string>
-<string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
-<string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter such as \"Official Video\", \"Remastered\" and \"- Topic\"</string>
-<string name="morphe_music_discord_rpc_show_album_title">Show album name</string>
-<string name="morphe_music_discord_rpc_show_album_summary">Show the album name with the artwork</string>
-<string name="morphe_music_discord_rpc_show_buttons_title">Show button</string>
-<string name="morphe_music_discord_rpc_show_buttons_summary">Show a button that opens the track in YouTube Music</string>
-<string name="morphe_music_discord_rpc_show_timestamps_title">Show timestamps</string>
-<string name="morphe_music_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the track</string>
-<string name="morphe_music_discord_rpc_state_template_title">Second line</string>
-<string name="morphe_music_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
-<string name="morphe_music_discord_rpc_templates_category_title">Text</string>
-<string name="morphe_music_lyrics_word_smooth_sweep_title">Animate synced words smoothly</string>
-<string name="morphe_music_lyrics_word_smooth_sweep_summary">Highlights each word with a soft sweep, glow, and slight lift as it is sung. Turn off to save battery or for a sharp fill on slower devices</string>
+    <string name="morphe_music_discord_rpc_account_title">Discord account</string>
+    <string name="morphe_music_discord_rpc_account_login_failed">Could not log in to Discord: %s</string>
+    <string name="morphe_music_discord_rpc_account_no_browser">Could not log in to Discord, no web browser is installed</string>
+    <string name="morphe_music_discord_rpc_account_summary_discord_app">Not needed, the Discord app on this device shows the track. Tap to log in anyway</string>
+    <string name="morphe_music_discord_rpc_account_summary_logged_in">Logged in as %s</string>
+    <string name="morphe_music_discord_rpc_account_summary_logged_out">Not logged in. Tap to log in</string>
+    <string name="morphe_music_discord_rpc_activity_name_title">Activity name</string>
+    <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
+    <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Song title</string>
+    <string name="morphe_music_discord_rpc_button_label_title">Button label</string>
+    <string name="morphe_music_discord_rpc_button_label_summary">Text of the button that opens the track</string>
+    <string name="morphe_music_discord_rpc_details_template_title">First line</string>
+    <string name="morphe_music_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_music_discord_rpc_display_category_title">Display</string>
+    <string name="morphe_music_discord_rpc_enabled_title">Enable Discord Rich Presence</string>
+    <string name="morphe_music_discord_rpc_hide_when_paused_title">Hide when paused</string>
+    <string name="morphe_music_discord_rpc_hide_when_paused_summary">Remove the track from your profile while playback is paused</string>
+    <string name="morphe_music_discord_rpc_metadata_cleanup_title">Clean up metadata</string>
+    <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Remove clutter such as \"Official Video\", \"Remastered\" and \"- Topic\"</string>
+    <string name="morphe_music_discord_rpc_show_album_title">Show album name</string>
+    <string name="morphe_music_discord_rpc_show_album_summary">Show the album name with the artwork</string>
+    <string name="morphe_music_discord_rpc_show_buttons_title">Show button</string>
+    <string name="morphe_music_discord_rpc_show_buttons_summary">Show a button that opens the track in YouTube Music</string>
+    <string name="morphe_music_discord_rpc_show_timestamps_title">Show timestamps</string>
+    <string name="morphe_music_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the track</string>
+    <string name="morphe_music_discord_rpc_state_template_title">Second line</string>
+    <string name="morphe_music_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+    <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+    <string name="morphe_music_lyrics_word_smooth_sweep_title">Animate synced words smoothly</string>
+    <string name="morphe_music_lyrics_word_smooth_sweep_summary">Highlights each word with a soft sweep, glow, and slight lift as it is sung. Turn off to save battery or for a sharp fill on slower devices</string>
 </resources>
