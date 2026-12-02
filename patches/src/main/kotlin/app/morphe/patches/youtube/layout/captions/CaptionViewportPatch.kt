@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.util.setExtensionIsPatchIncluded
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.fullscreen.hookWatchPlayerViewLayout
@@ -39,13 +40,18 @@ internal val captionViewportPatch = patch(
 
         settingsMenuCaptionGroup.add(
             NonInteractivePreference(
-                "morphe_caption_scale",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                "morphe_caption_appearance_editor",
+                summaryKey = null,
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionAppearancePreference",
                 selectable = true,
             )
         )
         if (is_21_15_or_greater) {
             hookWatchPlayerViewLayout(EXTENSION_CLASS)
+            setExtensionIsPatchIncluded("Lapp/morphe/extension/youtube/patches/captions/NekoCapPlayback;")
+            setExtensionIsPatchIncluded(
+                "Lapp/morphe/extension/youtube/settings/preference/captions/CaptionAppearancePreference;"
+            )
         }
 
         // Font size is calculated from the overlay size. Use the height of the fitted video instead.

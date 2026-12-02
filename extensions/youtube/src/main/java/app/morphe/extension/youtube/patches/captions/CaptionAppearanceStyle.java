@@ -146,7 +146,7 @@ public final class CaptionAppearanceStyle {
     static CaptionAppearanceStyle current() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !isPatchIncluded() || (Settings.CAPTION_STYLE.get().isEmpty()
                 && Settings.BILINGUAL_CAPTION_STYLE.get().isEmpty())) return DEFAULT;
-        return current(false);
+        return current(CaptionViewportPatch.useBilingualAppearance());
     }
 
     static CaptionAppearanceStyle communitySingle() {

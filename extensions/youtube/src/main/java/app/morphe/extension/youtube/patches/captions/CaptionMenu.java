@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.captions;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -16,9 +17,11 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.text.SpannableStringBuilder;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
@@ -39,11 +42,14 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceActivity;
 
 /**
- * Adds the bilingual captions toggle to the captions menu, if a secondary language is selected.
+ * Adds supported Morphe controls to the native captions menu.
  */
 @SuppressWarnings("unused")
 public final class CaptionMenu {
@@ -54,18 +60,109 @@ public final class CaptionMenu {
     private static volatile boolean pendingSheet;
     private static volatile WeakReference<TextView> statusView = new WeakReference<>(null);
 
+    private static final Set<TextView> communityRows = Collections.newSetFromMap(new WeakHashMap<>());
+
+    private static final Set<ListView> directAppearanceRows = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<ViewGroup> styledLists = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final WeakHashMap<ViewGroup, Drawable> appearanceArrows = new WeakHashMap<>();
+    private static final WeakHashMap<ImageView, Float> hiddenOffMarks = new WeakHashMap<>();
+
+    public interface WatchEntry {
+        void patch_refreshCommunityCaptionEntry();
+    }
+
+    private static WeakReference<WatchEntry> watchEntry = new WeakReference<>(null);
+
+    public static void bindWatchEntry(WatchEntry entry) {
+        watchEntry = new WeakReference<>(entry);
+        entry.patch_refreshCommunityCaptionEntry();
+    }
+
+    public static boolean nativeCaptionEntryDisabled(boolean nativeAvailable) {
+        return !nativeAvailable && !canOpenCommunity();
+    }
+
+    /** Routes the native captions menu action through the existing Morphe settings editor. */
+    public static void redirectAppearanceIntent(Context context, @Nullable Intent intent) {
+        if (intent != null && android.provider.Settings.ACTION_CAPTIONING_SETTINGS.equals(intent.getAction())) {
+            intent.setAction(null).setClass(context, CaptionAppearanceActivity.class);
+        }
+    }
+
+    /** YouTube's caption sheet supplies this explanatory text through Litho. */
+    public static CharSequence onCaptionMenuText(@Nullable ContextInterface context, CharSequence text) {
+        if (context == null || text == null || !Utils.startsWith(context.patch_getPathBuilder(), CAPTIONS_SHEET_PATH)) {
+            return text;
+        }
+        return switch (text.toString()) {
+            case "Change in device settings", "Change in your device settings" ->
+                    new SpannableStringBuilder(text).replace(0, text.length(),
+                            StringRef.str("morphe_caption_menu_appearance_summary"));
+            default -> text;
+        };
+    }
+
     private CaptionMenu() {}
+
+    /** Called by the native Watch captions menu action before it requests the track list. */
+    public static boolean openCommunityWithoutNativeTracks(boolean nativeAvailable, Context context) {
+        if (nativeAvailable || !canOpenCommunity()) return false;
+        if (!NekoCapActivity.openCommunity(context)) return false;
+        Dialog dialog = activeDialog.get();
+        if (dialog != null && dialog.isShowing()) dialog.dismiss();
+        return true;
+    }
+
+    static boolean canOpenCommunity() {
+        var session = NekoCapPlayback.session();
+        return session != null && (NekoCapPlayback.isActive(session)
+                || !NekoCap.tracks(session.video()).isEmpty());
+    }
+
+    @Nullable
+    public static String communityMenuSummary(@Nullable String nativeSummary) {
+        var track = NekoCapPlayback.currentTrack(NekoCapPlayback.session());
+        return track == null ? nativeSummary : StringRef.str("morphe_community_captions_active",
+                NekoCapActivity.trackLanguage(track));
+    }
+
+    static void refreshCommunityRow() {
+        Utils.runOnMainThread(() -> {
+            WatchEntry entry = watchEntry.get();
+            if (entry != null) entry.patch_refreshCommunityCaptionEntry();
+            boolean found = canOpenCommunity();
+            var track = NekoCapPlayback.currentTrack(NekoCapPlayback.session());
+            String title = communityMenuSummary(StringRef.str("morphe_community_captions_provider"));
+            for (TextView row : communityRows) {
+                row.setText(title);
+                updateCommunitySelection(row, track != null);
+                row.setVisibility(found ? View.VISIBLE : View.GONE);
+            }
+            if (track == null) {
+                hiddenOffMarks.forEach((view, alpha) -> view.setAlpha(alpha));
+                hiddenOffMarks.clear();
+            }
+        });
+    }
+
+    private static boolean hasControls() {
+        return CaptionTracks.hasSecondaryLanguage() || NekoCapPlayback.isSupported();
+    }
 
     /**
      * Injection point.
      * Called with the list of the old captions bottom sheet, before its footer is added.
      */
     public static void addToggle(ListView list) {
-        if (!CaptionTracks.hasSecondaryLanguage() || menus.contains(list)) return;
+        if (!hasControls() || menus.contains(list)) return;
+        if (menuPresentationPatched() && directAppearanceRows.add(list)) {
+            // Register before YouTube adds its explanatory footer and binds the native adapter.
+            list.addFooterView(createAppearanceRow(list), null, false);
+        }
         // Wait for native sheet construction to finish before wrapping its list.
         list.post(() -> {
             try {
-                addControlsAboveList(list);
+                addControlsAboveList(list, () -> dismissListDialog(list));
             } catch (Exception ex) {
                 Logger.printException(() -> "addToggle failure", ex);
             }
@@ -77,7 +174,7 @@ public final class CaptionMenu {
      * Called for each loaded Litho component.
      */
     public static void onCaptionSheet(CharSequence path, List<Object> ignored) {
-        if (!CaptionTracks.hasSecondaryLanguage() || !Utils.startsWith(path, CAPTIONS_SHEET_PATH)) return;
+        if (!hasControls() || !Utils.startsWith(path, CAPTIONS_SHEET_PATH)) return;
 
         pendingSheet = true;
         Utils.runOnMainThread(() -> decorate(activeDialog.get()));
@@ -88,7 +185,7 @@ public final class CaptionMenu {
      * Called with each created bottom sheet dialog.
      */
     public static void onDialog(@Nullable Dialog dialog) {
-        if (dialog == null || !CaptionTracks.hasSecondaryLanguage()) return;
+        if (dialog == null || !hasControls()) return;
         try {
             activeDialog = new WeakReference<>(dialog);
             Objects.requireNonNull(dialog.getWindow()).getDecorView().getViewTreeObserver()
@@ -111,13 +208,29 @@ public final class CaptionMenu {
             pendingSheet = false;
             if (list instanceof ListView) return;
 
-            addControlsAboveList(list);
+            if (canOpenCommunity() && nativeButtonReportsUnavailable()
+                    && openCommunityWithoutNativeTracks(false, list.getContext())) return;
+
+            addControlsAboveList(list, dialog::dismiss);
         } catch (Exception ex) {
             Logger.printException(() -> "decorate failure", ex);
         }
     }
 
-    private static void addControlsAboveList(ViewGroup list) {
+    private static boolean nativeButtonReportsUnavailable() {
+        View player = NekoCapPlayback.currentPlayer();
+        if (player == null) return false;
+
+        int buttonId = ResourceUtils.getIdentifier(ResourceType.ID, "player_subtitle_button");
+        int labelId = ResourceUtils.getIdentifier(ResourceType.STRING, "accessibility_captions_unavailable");
+        if (buttonId == 0 || labelId == 0) return false;
+
+        View button = player.getRootView().findViewById(buttonId);
+        return button != null && android.text.TextUtils.equals(button.getContentDescription(),
+                button.getResources().getText(labelId));
+    }
+
+    private static void addControlsAboveList(ViewGroup list, Runnable dismiss) {
         if (!(list.getParent() instanceof ViewGroup parent)) return;
         if (menus.contains(list)) {
             if (parent instanceof LinearLayout wrapper) moveHeaderInset(list, wrapper);
@@ -130,7 +243,7 @@ public final class CaptionMenu {
         wrapper.setOrientation(LinearLayout.VERTICAL);
         moveHeaderInset(list, wrapper);
         parent.removeView(list);
-        wrapper.addView(createControls(list.getContext()), new LinearLayout.LayoutParams(
+        wrapper.addView(createControls(list.getContext(), dismiss), new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         wrapper.addView(list, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
@@ -145,9 +258,105 @@ public final class CaptionMenu {
             scroll.addView(wrapper, new ScrollView.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             parent.addView(scroll, index, params);
+            if (wrapper.getChildAt(0) instanceof ViewGroup controls && controls.getChildCount() > 0) {
+                expandCaptionSheet(scroll);
+            }
         }
         menus.add(list);
+        if (menuPresentationPatched() && styledLists.add(list)) {
+            list.getViewTreeObserver().addOnGlobalLayoutListener(() -> styleNativeSelection(list));
+        }
     }
+
+    private static boolean menuPresentationPatched() { return false; }
+
+    /** Keep the native hit targets and track state. Only adjust their presentation. */
+    private static void styleNativeSelection(ViewGroup list) {
+        if (!list.isShown()) return;
+        boolean communitySelected = NekoCapPlayback.currentTrack(NekoCapPlayback.session()) != null;
+        if (list instanceof ListView direct) {
+            if (!communitySelected || direct.getFirstVisiblePosition() != 0 || direct.getChildCount() == 0) return;
+            View off = direct.getChildAt(0);
+            int labelId = ResourceUtils.getIdentifier(ResourceType.ID, "list_item_text");
+            int iconId = ResourceUtils.getIdentifier(ResourceType.ID, "list_item_icon_primary");
+            int offLabel = ResourceUtils.getIdentifier(ResourceType.STRING, "turn_off_subtitles");
+            if (labelId != 0 && iconId != 0 && offLabel != 0
+                    && off.findViewById(labelId) instanceof TextView label
+                    && android.text.TextUtils.equals(label.getText(), label.getResources().getText(offLabel))
+                    && off.findViewById(iconId) instanceof ImageView mark) {
+                hideOffMark(mark);
+            }
+            return;
+        }
+
+        // In the native Litho sheet a single mounted group contains Off, tracks and the
+        // appearance action. Require its two-icon ending before changing any native glyph.
+        if (list.getChildCount() != 1 || !(list.getChildAt(0) instanceof ViewGroup entries)) return;
+        ViewGroup first = null;
+        ViewGroup last = null;
+        for (int i = 0; i < entries.getChildCount(); i++) {
+            if (entries.getChildAt(i) instanceof ViewGroup row && row.isClickable()) {
+                if (first == null) first = row;
+                last = row;
+            }
+        }
+        if (first == null || last == first || last == null) return;
+        ImageView chevronSlot = null;
+        int iconCount = 0;
+        boolean rtl = last.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        for (int i = 0; i < last.getChildCount(); i++) {
+            if (last.getChildAt(i) instanceof ImageView icon) {
+                ++iconCount;
+                if ((icon.getLeft() > last.getWidth() / 2) != rtl) chevronSlot = icon;
+            }
+        }
+        if (iconCount != 2 || chevronSlot == null) return;
+        showAppearanceChevron(last, chevronSlot);
+        if (communitySelected) {
+            // Off's checkmark is the only image in the first native option when it is selected.
+            for (int i = 0; i < first.getChildCount(); i++) {
+                if (first.getChildAt(i) instanceof ImageView mark) hideOffMark(mark);
+            }
+        }
+    }
+
+    private static void showAppearanceChevron(ViewGroup row, ImageView slot) {
+        Drawable chevron = appearanceArrows.get(row);
+        if (chevron == null) {
+            chevron = appearanceChevron(row);
+            if (chevron == null) return;
+            appearanceArrows.put(row, chevron);
+            row.getOverlay().add(chevron);
+        }
+        // Litho can rebind the original image after layout. Keep its space and draw the
+        // replacement in the row's own overlay so rebinding does not restore the outbound arrow.
+        if (slot.getAlpha() != 0) slot.setAlpha(0);
+        int size = Dim.dp(18);
+        int left = slot.getLeft() + (slot.getWidth() - size) / 2;
+        int top = slot.getTop() + (slot.getHeight() - size) / 2;
+        chevron.setBounds(left, top, left + size, top + size);
+    }
+
+    private static void hideOffMark(ImageView mark) {
+        if (hiddenOffMarks.putIfAbsent(mark, mark.getAlpha()) == null) mark.setAlpha(0);
+    }
+
+    private static void expandCaptionSheet(ScrollView scroll) {
+        int sheetId = ResourceUtils.getIdentifier(ResourceType.ID, "design_bottom_sheet");
+        View sheet = sheetId == 0 ? null : scroll.getRootView().findViewById(sheetId);
+        if (sheet == null) return;
+        sheet.post(() -> {
+            if (!sheet.isAttachedToWindow()) return;
+            try {
+                expandNativeSheet(sheet, 3);
+            } catch (IllegalArgumentException ex) {
+                Logger.printException(() -> "Unable to expand native captions sheet", ex);
+            }
+        });
+    }
+
+    // Body supplied by the stock-version-specific menu patch.
+    private static void expandNativeSheet(View sheet, int state) {}
 
     /**
      * The native list reserves space underneath the overlaid header of the sheet.
@@ -173,12 +382,104 @@ public final class CaptionMenu {
         return shape;
     }
 
-    /**
-     * @return The bilingual captions toggle and the status of the secondary language.
-     */
-    private static View createControls(Context context) {
+    private static void dismissListDialog(ListView list) {
+        Dialog dialog = activeDialog.get();
+        if (dialog != null && dialog.getWindow() != null
+                && list.getRootView() == dialog.getWindow().getDecorView()) dialog.dismiss();
+    }
+
+    private static View createControls(Context context, Runnable closeMenu) {
         LinearLayout controls = new LinearLayout(context);
         controls.setOrientation(LinearLayout.VERTICAL);
+        if (CaptionTracks.hasSecondaryLanguage()) addBilingualControls(controls);
+        if (NekoCapPlayback.isSupported()) {
+            NekoCap.observe(VideoInformation.getVideoId());
+            TextView community = new TextView(context);
+            styleMenuLabel(community);
+            community.setText(StringRef.str("morphe_community_captions_provider"));
+            community.setGravity(Gravity.CENTER_VERTICAL);
+            community.setMinHeight(Dim.dp48);
+            community.setPaddingRelative(Dim.dp16, 0, Dim.dp20, 0);
+            community.setCompoundDrawablePadding(Dim.dp12);
+            community.setBackgroundResource(ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground));
+            community.setOnClickListener(view -> {
+                if (NekoCapActivity.openCommunity(context)) closeMenu.run();
+            });
+            community.setVisibility(View.GONE);
+            communityRows.add(community);
+            controls.addView(community);
+            refreshCommunityRow();
+        }
+        return controls;
+    }
+
+    private static void updateCommunitySelection(TextView row, boolean selected) {
+        if (row.getCompoundDrawablesRelative()[0] != null && row.isSelected() == selected) return;
+        row.setSelected(selected);
+        row.setCompoundDrawablesRelative(
+                menuIcon(row.getContext(), "yt_outline_people_black_24", 24), null,
+                selected ? menuIcon(row.getContext(), "quantum_ic_done_white_24", 20) : null, null);
+    }
+
+    private static View createAppearanceRow(ListView list) {
+        Context context = list.getContext();
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Dim.dp48);
+        row.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp20, Dim.dp8);
+        row.setBackgroundResource(ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground));
+
+        ImageView icon = new ImageView(context);
+        icon.setImageDrawable(menuIcon(context, "yt_outline_experimental_font_square_black_24", 24));
+        var iconParams = new LinearLayout.LayoutParams(Dim.dp(24), Dim.dp(24));
+        iconParams.setMarginEnd(Dim.dp12);
+        row.addView(icon, iconParams);
+
+        LinearLayout labels = new LinearLayout(context);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        TextView title = new TextView(context);
+        title.setText(StringRef.str("morphe_caption_menu_appearance_title"));
+        styleMenuLabel(title);
+        labels.addView(title);
+        TextView summary = new TextView(context);
+        ThemeUtils.setThemeTextStyle(summary, android.R.attr.textAppearanceSmall,
+                android.R.attr.textColorSecondary);
+        summary.setText(StringRef.str("morphe_caption_menu_appearance_summary"));
+        labels.addView(summary);
+        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+
+        ImageView end = new ImageView(context);
+        end.setImageDrawable(appearanceChevron(row));
+        row.addView(end, new LinearLayout.LayoutParams(Dim.dp(24), Dim.dp(24)));
+        row.setContentDescription(title.getText() + ", " + summary.getText());
+        labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        row.setOnClickListener(view -> {
+            context.startActivity(new Intent(context, CaptionAppearanceActivity.class));
+            dismissListDialog(list);
+        });
+        return row;
+    }
+
+    @Nullable
+    private static Drawable appearanceChevron(View view) {
+        boolean rtl = view.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        return menuIcon(view.getContext(),
+                rtl ? "yt_outline_chevron_left_grey600_24" : "yt_outline_chevron_right_black_24", 18);
+    }
+
+    @Nullable
+    private static Drawable menuIcon(Context context, String name, int size) {
+        int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, name);
+        Drawable icon = id == 0 ? null : context.getDrawable(id);
+        if (icon == null) return null;
+        icon = icon.mutate();
+        icon.setTint(ThemeUtils.getAppForegroundColor());
+        icon.setBounds(0, 0, Dim.dp(size), Dim.dp(size));
+        return icon;
+    }
+
+    private static void addBilingualControls(LinearLayout controls) {
+        Context context = controls.getContext();
         controls.addView(createToggle(context));
         TextView status = new TextView(context);
         ThemeUtils.setThemeTextStyle(status, android.R.attr.textAppearanceSmall,
@@ -198,7 +499,6 @@ public final class CaptionMenu {
                 if (statusView.get() == status) statusView.clear();
             }
         });
-        return controls;
     }
 
     static void requestStatusRefresh() {
