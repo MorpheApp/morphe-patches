@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.captions;
 import android.text.Spanned;
 import android.text.style.CharacterStyle;
 import android.text.style.ParagraphStyle;
+import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -39,6 +40,8 @@ public final class CaptionPosition {
     }
 
     private static boolean hasPublisherFormatting(StableCaptionBlocks.Cue cue) {
+        if (NativeCaptionFormatting.hasPublisherPlacement(cue) || cue.patch_hasAuthoredCaptionBackground() || NativeCaptionFormatting.hasSegmentBackgrounds(cue)
+                || NativeCaptionFormatting.hasVisibleWindowStyle(cue)) return true;
         CharSequence text = cue.patch_getOriginalCaptionFull();
         return text instanceof Spanned spans && (spans.getSpans(0, text.length(), CharacterStyle.class).length != 0
                 || spans.getSpans(0, text.length(), ParagraphStyle.class).length != 0);
@@ -54,6 +57,24 @@ public final class CaptionPosition {
         if (clip == null) return new VerticalBounds(0, 0);
         return CaptionViewportPolicy.verticalBounds(height, parent.getPaddingTop(), parent.getPaddingBottom(),
                 inset, safeHeight).intersect(clip);
+    }
+
+    /** Uses the active cue rather than the cue last bound to a reused window. */
+    public static void applyAlternatePublisherPositions(ViewGroup parent, SparseArray<?> cues, SparseArray<?> windows) {
+        int width = parent.getWidth();
+        if (width <= 0) return;
+
+        for (int i = 0; i < cues.size(); i++) {
+            if (!(cues.valueAt(i) instanceof NativeCaptionFormatting.Cue cue) || !cue.patch_hasPublisherPlacement()
+                    || !(windows.get(cues.keyAt(i)) instanceof View window)
+                    || window.getParent() != parent || window.getVisibility() != View.VISIBLE
+                    || window.isLayoutRequested()) continue;
+
+            int current = window.getLeft();
+            int left = CaptionViewportPolicy.publisherWindowLeft(width, window.getWidth(),
+                    cue.patch_getPublisherAnchor(), cue.patch_getPublisherHorizontalPercent(), current);
+            if (left != current) window.offsetLeftAndRight(left - current);
+        }
     }
 
     static void alignHorizontally(ViewGroup parent) {

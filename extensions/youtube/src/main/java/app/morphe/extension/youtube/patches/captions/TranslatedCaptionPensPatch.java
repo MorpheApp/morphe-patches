@@ -90,8 +90,20 @@ public class TranslatedCaptionPensPatch {
      * <p>Called before a caption track file is decoded.
      */
     public static InputStream repairInput(@Nullable InputStream input) throws IOException {
-        boolean repair = Boolean.TRUE.equals(isTranslatedAutomaticTrack.get());
-        if (input == null || (!repair && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
+        return repairInput(input, false);
+    }
+
+    /** Parser behavior follows the native hooks that were actually installed. */
+    public static InputStream repairPublisherInput(@Nullable InputStream input) throws IOException {
+        return repairInput(input, CaptionAppearanceStyle.isPatchIncluded()
+                        && Boolean.TRUE.equals(isTranslatedPublisherTrack.get()));
+    }
+
+    private static InputStream repairInput(@Nullable InputStream input, boolean publisher) throws IOException {
+        visiblePublisherPens.remove();
+        boolean repair = isAutoTranslated() && isParsedAutomatic();
+        if (input == null || (!publisher && !repair
+                && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
         CaptionInputReplay.Copy copy = CaptionInputReplay.copy(input, CaptionXml.MAX_BYTES);
         if (!copy.complete) return copy.input;
         Document document = CaptionXml.read(copy.bytes);

@@ -16,6 +16,12 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS =
@@ -75,7 +81,7 @@ internal val translatedCaptionPensPatch = patch(
         CaptionFileParserFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
             0,
             """
-                invoke-static { p1 }, $EXTENSION_CLASS->repairInput(Ljava/io/InputStream;)Ljava/io/InputStream;
+                invoke-static { p1 }, $EXTENSION_CLASS->repairPublisherInput(Ljava/io/InputStream;)Ljava/io/InputStream;
                 move-result-object p1
             """
         )
@@ -88,5 +94,53 @@ internal val translatedCaptionPensPatch = patch(
                 move-result p1
             """
         )
+        val penEdits = mutableListOf<() -> Unit>()
+        try {
+            val parser = TimedTextPenDefinitionFingerprint
+            val fields = parser.instructionMatches
+            val offset = fields[1].fieldReference
+            check(offset.definingClass == penLookup.returnType)
+            val color = fields[5].getInstruction<OneRegisterInstruction>().registerA
+            val attributes = fields[4].getInstruction<FiveRegisterInstruction>().registerC
+
+            val spans = Fingerprint(
+                definingClass = penLookup.definingClass,
+                returnType = "Ljava/lang/CharSequence;",
+                parameters = listOf("Ljava/lang/String;", penLookup.returnType),
+                filters = listOf(
+                    methodCall(smali = "Landroid/text/style/RelativeSizeSpan;-><init>(F)V"),
+                    methodCall(parameters = listOf("Landroid/text/SpannableStringBuilder;", "Ljava/lang/Object;"),
+                        returnType = "V", location = MatchAfterImmediately()),
+                    methodCall(parameters = listOf(penLookup.returnType), returnType = "I",
+                        location = MatchAfterImmediately()),
+                    opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+                ),
+            )
+            val spanFields = spans.instructionMatches
+            val builder = spanFields[1].getInstruction<FiveRegisterInstruction>().registerC
+            val pen = spanFields[2].getInstruction<FiveRegisterInstruction>().registerC
+            val scratch = spanFields[3].getInstruction<OneRegisterInstruction>().registerA
+            check(scratch != pen && scratch != builder && builder != pen)
+            penEdits.add {
+                parser.method.addInstructions(
+                    fields[6].index,
+                    """
+                        invoke-static { v$color, v$attributes }, $EXTENSION_CLASS->explicitForegroundColor(Ljava/lang/String;Lorg/xml/sax/Attributes;)Ljava/lang/String;
+                        move-result-object v$color
+                    """,
+                )
+                spans.method.addInstructionsAtControlFlowLabel(
+                    spanFields[2].index,
+                    """
+                        iget v$scratch, v$pen, $offset
+                        invoke-static { v$builder, v$scratch }, $EXTENSION_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V
+                    """,
+                )
+            }
+        } catch (e: Exception) {
+            penEdits.clear()
+            println("Caption pen restoration capability unavailable: ${e.message}")
+        }
+        penEdits.forEach { it() }
     }
 }
