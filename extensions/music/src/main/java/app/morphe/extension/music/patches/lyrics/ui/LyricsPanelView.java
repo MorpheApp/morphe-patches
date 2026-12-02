@@ -80,6 +80,7 @@ import java.util.function.IntConsumer;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
+import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.SkipSegments;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsRomanizer;
@@ -88,6 +89,7 @@ import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.patches.lyrics.derive.QuickLRCClient;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
+import app.morphe.extension.music.patches.lyrics.model.CreditLink;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
@@ -558,6 +560,7 @@ public final class LyricsPanelView extends FrameLayout
 
         creditView = new TextView(context);
         creditView.setTextSize(TypedValue.COMPLEX_UNIT_SP, FOOTER_TEXT_SIZE_SP);
+        creditView.setMovementMethod(LinkMovementMethod.getInstance());
         creditView.setTextColor(LyricsColors.lineTextColor());
         creditView.setTypeface(LyricsFontManager.regularOrMainTypeface());
         creditView.setIncludeFontPadding(false);
@@ -3034,7 +3037,7 @@ public final class LyricsPanelView extends FrameLayout
         }
 
         if (!lines.isEmpty()) {
-            creditView.setText(buildFooterSpannable(lines));
+            creditView.setText(buildFooterSpannable(lines, this::openCreditLink));
             creditView.setVisibility(Settings.LYRICS_HIDE_INFO.get() ? GONE : VISIBLE);
         } else {
             creditView.setText("");
@@ -4025,15 +4028,24 @@ public final class LyricsPanelView extends FrameLayout
      * Opens the lyrics source URL in a browser.
      */
     private void onSourceClicked() {
+        openUrl(currentSourceUrl);
+    }
+
+    /** Opens a URL carried by a credit line (e.g. the Unison submitter profile). */
+    private void openCreditLink(String url) {
+        openUrl(url);
+    }
+
+    private void openUrl(String url) {
         try {
-            if (currentSourceUrl == null || currentSourceUrl.isEmpty()) {
+            if (url == null || url.isEmpty()) {
                 return;
             }
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(currentSourceUrl));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             getContext().startActivity(intent);
         } catch (Exception ex) {
-            Logger.printDebug(() -> "onSourceClicked failure", ex);
+            Logger.printDebug(() -> "openUrl failure", ex);
         }
     }
 
@@ -4099,6 +4111,11 @@ public final class LyricsPanelView extends FrameLayout
             }
             Lyrics current = lyrics;
             if (current == null) {
+                return;
+            }
+            // SpicyLyrics' terms forbid offering community syncs as a downloadable file.
+            if (LyricsMatch.isSpicyLyricsName(current.providerName())) {
+                Utils.showToastShort(str("morphe_music_lyrics_save_not_allowed"));
                 return;
             }
             TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
@@ -7543,15 +7560,26 @@ public final class LyricsPanelView extends FrameLayout
         }
     }
 
-    private static SpannableString buildFooterSpannable(List<String> lines) {
+    private static SpannableString buildFooterSpannable(List<String> lines,
+                                                        java.util.function.Consumer<String> onLinkClicked) {
         StringBuilder fullText = new StringBuilder();
         List<int[]> boldRanges = new ArrayList<>();
+        List<int[]> linkRanges = new ArrayList<>();
+        List<String> linkUrls = new ArrayList<>();
 
         for (int i = 0; i < lines.size(); i++) {
             if (i > 0) fullText.append('\n');
-            String line = lines.get(i);
+            CreditLink.Decoded decoded = CreditLink.decode(lines.get(i));
+            String line = decoded == null ? lines.get(i) : decoded.text();
             int lineStart = fullText.length();
             fullText.append(line);
+
+            if (decoded != null) {
+                linkRanges.add(new int[]{lineStart, lineStart + line.length()});
+                linkUrls.add(decoded.url());
+                continue;
+            }
+
             int colonIdx = line.indexOf(':');
             if (colonIdx < 0) colonIdx = line.indexOf('：');
             if (colonIdx >= 0 && colonIdx + 1 < line.length()) {
@@ -7568,6 +7596,21 @@ public final class LyricsPanelView extends FrameLayout
         SpannableString spannable = new SpannableString(fullText.toString());
         for (int[] range : boldRanges) {
             spannable.setSpan(new LyricsBoldSpan(), range[0], range[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        for (int i = 0; i < linkRanges.size(); i++) {
+            final int[] range = linkRanges.get(i);
+            final String url = linkUrls.get(i);
+            spannable.setSpan(new android.text.style.ClickableSpan() {
+                @Override
+                public void onClick(android.view.View widget) {
+                    onLinkClicked.accept(url);
+                }
+
+                @Override
+                public void updateDrawState(android.text.TextPaint ds) {
+                    ds.setUnderlineText(false);
+                }
+            }, range[0], range[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return spannable;
     }

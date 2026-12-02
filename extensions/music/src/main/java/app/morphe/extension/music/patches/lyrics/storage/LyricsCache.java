@@ -27,6 +27,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
+import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
@@ -57,6 +58,7 @@ public final class LyricsCache {
 
     private static final int TRIM_EVERY_WRITES = 64;
     private static final String HEADER_PROVIDER = "#provider=";
+    private static final String HEADER_FETCHED = "#fetched=";
     private static final String HEADER_SYNCED = "#synced=";
     private static final String HEADER_SOURCE_URL = "#sourceUrl=";
     private static final String HEADER_FORMAT_TYPE = "#formatType=";
@@ -74,6 +76,8 @@ public final class LyricsCache {
     private static final String RAW_SUFFIX = ".raw";
     /** Story background facts go stale; expire them after seven days. */
     private static final long STORY_TTL_MS = 7L * 24 * 60 * 60 * 1000;
+    /** Community lyrics licences require cached responses to be refetched or dropped in 30 days. */
+    private static final long PROVIDER_TTL_MS = 30L * 24 * 60 * 60 * 1000;
     private static final Map<String, Lyrics> memoryCache = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(MEMORY_MAX_ENTRIES, true));
     /**
@@ -81,6 +85,9 @@ public final class LyricsCache {
      * means the entry was written without one and stays valid for whatever plays next.
      */
     private static final Map<String, String> videoIdByKey =
+            Collections.synchronizedMap(new HashMap<>());
+    /** When the cached entry was fetched, for providers whose licence caps cache lifetime. */
+    private static final Map<String, Long> fetchedAtByKey =
             Collections.synchronizedMap(new HashMap<>());
     private static int writesSinceTrim;
 
@@ -90,6 +97,18 @@ public final class LyricsCache {
     @Nullable
     public static Lyrics get(TrackInfo track, String source, @Nullable String videoId) {
         final String key = key(track, source);
+        if (needsProviderTtl(source)) {
+            final Long fetchedAt = fetchedAtByKey.get(key);
+            if (fetchedAt != null && System.currentTimeMillis() - fetchedAt > PROVIDER_TTL_MS) {
+                memoryCache.remove(key);
+                fetchedAtByKey.remove(key);
+                File file = cacheFile(key);
+                if (file != null && !file.delete()) {
+                    Logger.printDebug(() -> "Could not drop expired lyrics cache entry: " + file);
+                }
+                return null;
+            }
+        }
         Lyrics lyrics = memoryCache.get(key);
         if (lyrics == null) {
             lyrics = readFromDisk(key);
@@ -109,9 +128,15 @@ public final class LyricsCache {
             videoIdByKey.remove(key);
         }
         memoryCache.put(key, lyrics);
+        fetchedAtByKey.put(key, System.currentTimeMillis());
         writeToDisk(key, lyrics);
         discardEmbedded(key);
         writeEmbedded(key, lyrics);
+    }
+
+    /** Only SpicyLyrics' terms cap how long a fetched response may be kept (30 days). */
+    private static boolean needsProviderTtl(@Nullable String provider) {
+        return LyricsMatch.isSpicyLyricsName(provider);
     }
 
     /**
@@ -328,6 +353,7 @@ public final class LyricsCache {
                                      @Nullable String videoId) {
         appendVideoId(fileLines, videoId);
         fileLines.add(HEADER_PROVIDER + lyrics.providerName());
+        fileLines.add(HEADER_FETCHED + System.currentTimeMillis());
         fileLines.add(HEADER_SYNCED + lyrics.synced());
         if (lyrics.sourceUrl() != null) {
             fileLines.add(HEADER_SOURCE_URL + lyrics.sourceUrl());
@@ -939,6 +965,15 @@ public final class LyricsCache {
             }
 
             Header header = parseHeaders(lines, 0);
+            if (header.fetchedAt() > 0) {
+                fetchedAtByKey.put(key, header.fetchedAt());
+                if (needsProviderTtl(header.provider())
+                        && System.currentTimeMillis() - header.fetchedAt() > PROVIDER_TTL_MS) {
+                    discard(file);
+                    fetchedAtByKey.remove(key);
+                    return null;
+                }
+            }
             if (header.videoId() != null) {
                 videoIdByKey.put(key, header.videoId());
             }
@@ -1005,6 +1040,7 @@ public final class LyricsCache {
         List<String> credits = null;
         String about = null;
         String videoId = null;
+        long fetchedAt = -1;
         int contentStart = from;
         boolean notFound = false;
 
@@ -1017,6 +1053,12 @@ public final class LyricsCache {
             }
             if (line.startsWith(HEADER_PROVIDER)) {
                 provider = line.substring(HEADER_PROVIDER.length());
+            } else if (line.startsWith(HEADER_FETCHED)) {
+                try {
+                    fetchedAt = Long.parseLong(line.substring(HEADER_FETCHED.length()).trim());
+                } catch (NumberFormatException ignored) {
+                    // An unreadable timestamp means the entry predates TTL bookkeeping.
+                }
             } else if (line.startsWith(HEADER_SYNCED)) {
                 synced = Boolean.parseBoolean(line.substring(HEADER_SYNCED.length()));
             } else if (line.startsWith(HEADER_VIDEO_ID)) {
@@ -1041,7 +1083,7 @@ public final class LyricsCache {
             contentStart = i + 1;
         }
         return new Header(notFound, provider, synced, sourceUrl, formatType, songwriters, credits,
-                about, videoId, contentStart);
+                about, videoId, fetchedAt, contentStart);
     }
 
     @Nullable
@@ -1573,6 +1615,7 @@ public final class LyricsCache {
     private record Header(boolean notFound, String provider, boolean synced,
                           @Nullable String sourceUrl, @Nullable String formatType,
                           @Nullable List<String> songwriters, @Nullable List<String> credits,
-                          @Nullable String about, @Nullable String videoId, int contentStart) {
+                          @Nullable String about, @Nullable String videoId,
+                          long fetchedAt, int contentStart) {
     }
 }
