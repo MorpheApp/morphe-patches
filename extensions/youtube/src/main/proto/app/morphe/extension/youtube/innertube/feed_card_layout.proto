@@ -10,6 +10,7 @@ option java_outer_classname = "FeedCardLayoutOuterClass";
 message Element {
     ElementType type = 1;
     ElementProperties properties = 2;
+    repeated Element children = 3;
 }
 
 message ElementProperties {

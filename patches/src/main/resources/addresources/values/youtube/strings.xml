@@ -1226,6 +1226,29 @@ Keywords can be any text shown in video titles. @UserName keyword hides all cont
     <string name="morphe_hide_stats_hidden_all_title">Videos hidden, all time</string>
     <string name="morphe_hide_stats_hidden_all_reset_title">Reset all time counter?</string>
 
+    <string name="morphe_unwatched_videos_screen_title">Unwatched videos</string>
+    <string name="morphe_unwatched_videos_screen_summary">Filter watched videos and choose where to show the toolbar toggle</string>
+    <string name="morphe_hide_watched_videos_title">Hide watched videos</string>
+    <string name="morphe_hide_watched_videos_summary">Hide videos whose watch progress reaches the selected percentage</string>
+    <string name="morphe_watched_video_percentage_title">Watched percentage</string>
+    <string name="morphe_watched_video_percentage_summary">Minimum watch progress for a video to count as watched</string>
+    <string name="morphe_unwatched_videos_button_title">Show toolbar toggle</string>
+    <string name="morphe_unwatched_videos_button_summary">Switch between all videos and unwatched videos from the toolbar</string>
+    <string name="morphe_unwatched_videos_screens_title">Show the toggle and filter on</string>
+    <string name="morphe_unwatched_videos_home_title">Home</string>
+    <string name="morphe_unwatched_videos_subscriptions_title">Subscriptions</string>
+    <string name="morphe_unwatched_videos_search_title">Search results</string>
+    <string name="morphe_unwatched_videos_channels_title">Channel pages</string>
+    <string name="morphe_unwatched_videos_about_category_title">About unwatched videos</string>
+    <string name="morphe_unwatched_videos_about_summary">"The filter uses the watch progress YouTube supplies for each video thumbnail
+Videos without known progress remain visible. Shorts, playlists and mixes are not filtered
+The selected screens control both filtering and toolbar toggle visibility
+Refresh or reopen the page if its current videos do not change after switching the filter"</string>
+    <string name="morphe_unwatched_videos_show_all">Show all videos</string>
+    <string name="morphe_unwatched_videos_chip">Unwatched</string>
+    <string name="morphe_unwatched_videos_show_unwatched">Show unwatched videos</string>
+    <string name="morphe_unwatched_videos_refresh">Refresh or reopen this page to apply the video filter</string>
+
     <string name="morphe_hide_videos_by_duration_screen_title">Duration filter</string>
     <string name="morphe_hide_videos_by_duration_screen_summary">Hide videos in feeds and search that are too short or too long</string>
     <string name="morphe_hide_videos_by_duration_about_summary">"Home / Subscriptions / Search are filtered to hide videos by their duration
