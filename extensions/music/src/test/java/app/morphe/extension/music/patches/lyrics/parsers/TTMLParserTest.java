@@ -15,6 +15,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.List;
+
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 
 public class TTMLParserTest {
@@ -365,5 +367,112 @@ public class TTMLParserTest {
         for (app.morphe.extension.music.patches.lyrics.model.Word w : lyrics.lines().get(0).words()) {
             assertNull(w.romaji());
         }
+    }
+
+    private static String ttmlWithHead(String headInner) {
+        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\">"
+                + "<head>" + headInner + "</head>"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:02.000\">Hello</p>"
+                + "</div></body></tt>";
+    }
+
+    @Test
+    public void parsesStandardHeadMetadataIntoCredits() {
+        String ttml = ttmlWithHead(
+                "<metadata>"
+                        + "<title>Bohemian Rhapsody</title>"
+                        + "<artist>Queen</artist>"
+                        + "<album>A Night at the Opera</album>"
+                        + "</metadata>");
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "Unison", null);
+        assertNotNull(lyrics);
+        assertNotNull(lyrics.credits());
+        assertTrue(lyrics.credits().contains("Title: Bohemian Rhapsody"));
+        assertTrue(lyrics.credits().contains("Artist: Queen"));
+        assertTrue(lyrics.credits().contains("Album: A Night at the Opera"));
+    }
+
+    @Test
+    public void parsesInlineAgentWithoutXmlIdAsCredit() {
+        // An inline agent has no xml:id to key a line tag by, but must still surface.
+        String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\">"
+                + "<head><ttm:agent type=\"person\">Queen</ttm:agent></head>"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:02.000\">Hello</p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "Unison", null);
+        assertNotNull(lyrics);
+        assertNotNull(lyrics.credits());
+        assertTrue(lyrics.credits().contains("Queen"));
+    }
+
+    @Test
+    public void parsesMorpheMetadataInCanonicalNamespace() {
+        String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:morphe=\"https://morphe.software/ttml\">"
+                + "<head><morphe:source>LRCLIB</morphe:source>"
+                + "<morphe:credits>Submitted by Alice</morphe:credits></head>"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:02.000\">Hello</p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "", null);
+        assertNotNull(lyrics);
+        assertEquals("LRCLIB", lyrics.providerName());
+        assertNotNull(lyrics.credits());
+        assertTrue(lyrics.credits().contains("Submitted by Alice"));
+    }
+
+    @Test
+    public void parsesMorpheMetadataInLegacyNamespace() {
+        String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:morphe=\"http://morphe.app/lyrics\">"
+                + "<head><morphe:source>LRCLIB</morphe:source>"
+                + "<morphe:credits>Submitted by Alice</morphe:credits></head>"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:02.000\">Hello</p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "", null);
+        assertNotNull(lyrics);
+        assertEquals("LRCLIB", lyrics.providerName());
+        assertNotNull(lyrics.credits());
+        assertTrue(lyrics.credits().contains("Submitted by Alice"));
+    }
+
+    @Test
+    public void standardAndMetaCreditsForSameFieldAreNotDuplicated() {
+        String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:amll=\"http://www.example.com/ns/amll\">"
+                + "<head>"
+                + "<metadata><title>Test Song</title><artist>Solo Artist</artist>"
+                + "<album>Test Album (Deluxe)</album></metadata>"
+                + "<amll:meta key=\"title\" value=\"Test Song\"/>"
+                + "<amll:meta key=\"artists\" value=\"Solo Artist, Guest Artist\"/>"
+                + "<amll:meta key=\"album\" value=\"Test Album (Deluxe)\"/>"
+                + "<morphe:credits xmlns:morphe=\"https://morphe.software/ttml\">"
+                + "Submitted by tester</morphe:credits>"
+                + "</head>"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:02.000\">Hello</p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "Unison", null);
+        assertNotNull(lyrics);
+        assertNotNull(lyrics.credits());
+        List<String> credits = lyrics.credits();
+        // Each field appears exactly once, ignoring label case and singular/plural.
+        int titles = 0, albums = 0, artists = 0;
+        for (String credit : credits) {
+            String lower = credit.toLowerCase();
+            if (lower.startsWith("title:")) titles++;
+            if (lower.startsWith("album:")) albums++;
+            if (lower.startsWith("artist")) artists++;
+        }
+        assertEquals(1, titles);
+        assertEquals(1, albums);
+        assertEquals(1, artists);
+        // The richer artists value survives; the unrelated lines remain.
+        assertTrue(credits.contains("artists: Solo Artist, Guest Artist"));
+        assertTrue(credits.contains("Submitted by tester"));
     }
 }

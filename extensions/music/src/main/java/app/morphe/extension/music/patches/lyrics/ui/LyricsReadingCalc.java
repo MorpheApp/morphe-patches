@@ -72,7 +72,8 @@ final class LyricsReadingCalc {
                     Word word = words.get(wIdx);
                     // The line's own spacing tells a word handed over in pieces from one written whole; an
                     // unplaced word keeps the gap.
-                    String own = (secondary ? LyricsBracketSplitter.stripAllBrackets(word.text()) : word.text()).trim();
+                    String own = LyricsTextUtils.stripBidiControls(
+                            secondary ? LyricsBracketSplitter.stripAllBrackets(word.text()) : word.text()).trim();
                     String reading;
                     if (word.romaji() != null && !word.romaji().trim().isEmpty()) {
                         reading = word.romaji();
@@ -82,7 +83,8 @@ final class LyricsReadingCalc {
                     if (secondary) {
                         reading = LyricsBracketSplitter.stripAllBrackets(reading);
                     }
-                    reading = reading.trim();
+                    // Strip bidi controls so a Latin reading keeps its direction.
+                    reading = LyricsTextUtils.stripBidiControls(reading).trim();
                     if (reading.isEmpty()) {
                         continue;
                     }

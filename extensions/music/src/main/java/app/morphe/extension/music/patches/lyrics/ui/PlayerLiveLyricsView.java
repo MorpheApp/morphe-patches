@@ -1699,7 +1699,7 @@ public final class PlayerLiveLyricsView extends View
                 : canvas.save();
         canvas.clipRect(0, 0, viewportWidth, layerHeight);
 
-        final boolean smoothSweep = Settings.LYRICS_WORD_SMOOTH_SWEEP.get();
+        final boolean smoothSweep = Settings.isWordAnimSmooth();
         final boolean anyGlow = stepWordMotions(positionMs, now, smoothSweep);
 
         canvas.save();
