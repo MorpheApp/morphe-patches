@@ -126,6 +126,7 @@ internal object MiniplayerDragAndDropFingerprint : Fingerprint(
  * 21.38+ also read the animated expand feature flag here, 21.30 to 21.35 do not.
  */
 internal object MiniplayerAnimatedExpandFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("I"),

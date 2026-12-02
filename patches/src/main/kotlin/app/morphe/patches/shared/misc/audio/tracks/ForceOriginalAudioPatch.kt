@@ -175,8 +175,7 @@ internal fun forceOriginalAudioPatch(
                 CurrentAudioFormatConstructorFingerprint.instructionMatches.last().fieldReference
 
             getSetVideoQualityListFingerprint(
-                audioVideoFormatClass = audioTrackRecordArrayField.definingClass,
-                playerControllerClass = playerControllerClass
+                audioVideoFormatClass = audioTrackRecordArrayField.definingClass
             ).let {
                 it.method.apply {
                     val playerControllerField = it.classDef.fields.single { field ->

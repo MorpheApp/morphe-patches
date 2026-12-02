@@ -480,6 +480,12 @@ internal object SampleHolderDiscardBufferBeforeSegmentLegacyFingerprint : Finger
  * with the parameters: time, playback time and size of the media kept before the playback time.
  */
 internal object SampleHolderDiscardBufferBeforeSegmentFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        strings = listOf(
+            "SampleHolder: timestamp regression on incoming segment push: " +
+                    "incomingStartUs=%d, lastBufferedEndTimeUs=%d"
+        )
+    ),
     returnType = "V",
     parameters = listOf("J", "J", "J"),
     filters = listOf(

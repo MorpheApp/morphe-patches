@@ -77,13 +77,13 @@ internal object HideSubscribedChannelsBarConstructorFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "parent_container"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterWithin(3)),
-        newInstance($$"Landroid/widget/LinearLayout$LayoutParams;", location = MatchAfterWithin(5))
-    ),
-    custom = { _, classDef ->
-        classDef.fields.any { field ->
-            field.type == "Landroid/support/v7/widget/RecyclerView;"
-        }
-    }
+        newInstance($$"Landroid/widget/LinearLayout$LayoutParams;", location = MatchAfterWithin(5)),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Landroid/support/v7/widget/RecyclerView;"
+        )
+    )
 )
 
 internal object HideSubscribedChannelsBarLandscapeFingerprint : Fingerprint(

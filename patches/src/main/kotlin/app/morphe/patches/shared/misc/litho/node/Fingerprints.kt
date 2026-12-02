@@ -16,8 +16,6 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private object ComponentContextParserFingerprint : Fingerprint(
     returnType = "L",
@@ -87,26 +85,16 @@ internal object TreeNodeListHelperParentFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_DIRECT,
             smali = "Ljava/util/ArrayList;-><init>()V"
         ),
-        methodCall(opcode = Opcode.INVOKE_VIRTUAL_RANGE),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL_RANGE,
+            parameters = listOf("L", "L", "L", "L", "L", "I", "L", "Z")
+        ),
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             returnType = "V",
             parameters = listOf("L", "L")
         )
-    ),
-    custom = custom@{ method, _ ->
-        val instructions = method.implementation?.instructions ?: return@custom false
-        val rangeInvoke = instructions.find { it.opcode == Opcode.INVOKE_VIRTUAL_RANGE }
-                as? ReferenceInstruction ?: return@custom false
-        val methodRef = rangeInvoke.reference as? MethodReference ?: return@custom false
-        val params = methodRef.parameterTypes
-
-        if (params.size != 8) return@custom false
-        if (params[5].toString() != "I") return@custom false
-        if (params[7].toString() != "Z") return@custom false
-
-        true
-    }
+    )
 )
 
 internal object TreeNodeListHelperConstructorFingerprint : Fingerprint(

@@ -13,6 +13,7 @@ package app.morphe.patches.music.layout.buttons.navigation
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
@@ -200,13 +201,11 @@ internal object HistoryMenuItemFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/view/Menu;"),
     filters = listOf(
-        resourceLiteral(ResourceType.ID, "history_menu_item"),
+        // Another method first looks up other menu items.
+        resourceLiteral(ResourceType.ID, "history_menu_item", location = MatchFirst()),
         methodCall(smali = "Landroid/view/MenuItem;->setVisible(Z)Landroid/view/MenuItem;"),
         opcode(Opcode.RETURN_VOID, MatchAfterImmediately()),
-    ),
-    custom = { _, classDef ->
-        classDef.methods.count() == 4 || classDef.methods.count() == 5
-    }
+    )
 )
 
 internal object HistoryMenuItemOfflineTabFingerprint : Fingerprint(

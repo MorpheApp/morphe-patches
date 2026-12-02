@@ -11,6 +11,7 @@
 package app.morphe.patches.youtube.layout.returnyoutubedislike
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -18,9 +19,7 @@ internal object TextComponentDataFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     parameters = listOf("L", "L"),
     filters = listOf(
-        string("text")
-    ),
-    custom = { _, classDef ->
-        classDef.fields.find { it.type == "Ljava/util/BitSet;" } != null
-    }
+        string("text"),
+        newInstance("Ljava/util/BitSet;")
+    )
 )

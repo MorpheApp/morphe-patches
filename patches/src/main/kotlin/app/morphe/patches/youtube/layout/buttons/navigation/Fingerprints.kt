@@ -168,6 +168,13 @@ internal object SetBottomUiHeightFingerprint : Fingerprint(
  * Before 21.23 the method of the navigation bar for this drag is empty.
  */
 internal object AutoHideNavigationBarOnDismissMiniplayerFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+        filters = listOf(
+            resourceLiteral(ResourceType.DIMEN, "pivot_bar_cairo_height"),
+            resourceLiteral(ResourceType.ATTR, "actionBarSize")
+        )
+    ),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("F"),

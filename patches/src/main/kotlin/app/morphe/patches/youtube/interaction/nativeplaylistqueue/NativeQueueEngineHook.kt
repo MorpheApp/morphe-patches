@@ -16,6 +16,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
+import app.morphe.patches.youtube.layout.playlistautoplay.NavigationRequestFingerprint
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -470,7 +471,7 @@ internal fun installNativeQueueEngine(
     )
 
     // Local row loads must be JUMP within the native queue, rather than new ordinary playback.
-    val requestConstructor = playlistNavigationRequestFingerprint(enumType).originalMethod
+    val requestConstructor = NavigationRequestFingerprint.originalMethod
     val jump = playlistNavigationIntentFingerprint(enumType, "JUMP")
         .instructionMatches.last().fieldReference
     mutableClassDefBy(mutableType).addMethod(
