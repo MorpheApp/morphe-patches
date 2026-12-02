@@ -11,6 +11,10 @@
 package app.morphe.extension.youtube.patches.playback.quality;
 
 import android.app.Activity;
+import android.content.res.Resources;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.LinearLayout;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
@@ -20,6 +24,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -67,6 +73,11 @@ public final class AdvancedVideoQualityMenuPatch {
      * A field that the app does not have, see {@link #replaceQuickQualityMenu(List)}.
      */
     private static final int REPLACED_COMMAND_FIELD = 1;
+    /**
+     * Style of the list of the qualities that shows the current quality above the qualities.
+     * The server gives it only to some accounts, the other styles show the qualities alone.
+     */
+    private static final int QUALITY_LIST_WITH_CURRENT_QUALITY_STYLE = 3;
 
     /**
      * Injection point.
@@ -96,7 +107,8 @@ public final class AdvancedVideoQualityMenuPatch {
     /**
      * Replaces the innermost commands that show the quick quality menu, as a command can also show
      * a player menu with the quality item. The replaced command is kept in the new command,
-     * as the quality item is found by the quick quality menu in its buffer.
+     * as the quality item is found by the quick quality menu in its buffer. Only the command that shows
+     * the menu is replaced, as the commands that hold it close the player menu of regular videos.
      *
      * @return If a command was replaced.
      */
@@ -108,7 +120,7 @@ public final class AdvancedVideoQualityMenuPatch {
             }
             if (replaceQuickQualityMenu(node.children)) {
                 replaced = true;
-            } else if (node.getFieldNumber() == INNERTUBE_COMMAND_FIELD && showsQuickQualityMenu(node.children)) {
+            } else if (showsQuickQualityMenu(node.children)) {
                 ProtoNode tracking = ProtoNode.field(node.children, COMMAND_TRACKING_FIELD);
                 byte[] openMenu = ProtoNode.encodeMessage(INNERTUBE_COMMAND_FIELD,
                         ProtoNode.encodeMessage(VIDEO_QUALITY_PICKER_ENDPOINT_FIELD,
@@ -129,16 +141,13 @@ public final class AdvancedVideoQualityMenuPatch {
         return replaced;
     }
 
-    private static boolean showsQuickQualityMenu(List<ProtoNode> message) {
-        for (ProtoNode node : message) {
-            if (node.children == null) {
-                continue;
-            }
-            if (node.getFieldNumber() == SHOW_SHEET_COMMAND_FIELD) {
-                if (new String(node.getPayload(), StandardCharsets.ISO_8859_1).contains(QUICK_QUALITY_MENU_TEMPLATE)) {
-                    return true;
-                }
-            } else if (showsQuickQualityMenu(node.children)) {
+    /**
+     * @return If the command shows the quick quality menu itself.
+     */
+    private static boolean showsQuickQualityMenu(List<ProtoNode> command) {
+        for (ProtoNode node : command) {
+            if (node.children != null && node.getFieldNumber() == SHOW_SHEET_COMMAND_FIELD
+                    && new String(node.getPayload(), StandardCharsets.ISO_8859_1).contains(QUICK_QUALITY_MENU_TEMPLATE)) {
                 return true;
             }
         }
@@ -193,5 +202,46 @@ public final class AdvancedVideoQualityMenuPatch {
      */
     public static boolean openAdvancedQualityMenu(boolean original) {
         return original || Settings.ADVANCED_VIDEO_QUALITY_MENU.get();
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param style Style of the list of the qualities, from the server.
+     */
+    public static int getQualityListStyle(int style) {
+        return Settings.ADVANCED_VIDEO_QUALITY_MENU.get() ? QUALITY_LIST_WITH_CURRENT_QUALITY_STYLE : style;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The list of the qualities has no drag handle, unlike the other sheets of the player.
+     * The handle is the one of the sheets of YouTube, with its drawable and sizes.
+     *
+     * @param view The view of the list of the qualities.
+     */
+    public static void addDragHandle(View view) {
+        try {
+            if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get() || !(view instanceof LinearLayout list)) {
+                return;
+            }
+
+            Resources resources = view.getResources();
+            View handle = new View(view.getContext());
+            handle.setBackgroundResource(ResourceUtils.getIdentifierOrThrow(
+                    ResourceType.DRAWABLE, "bottom_panel_gripper"));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    resources.getDimensionPixelSize(ResourceUtils.getIdentifierOrThrow(
+                            ResourceType.DIMEN, "yt_sys_measurement_size_hero")),
+                    resources.getDimensionPixelSize(ResourceUtils.getIdentifierOrThrow(
+                            ResourceType.DIMEN, "yt_sys_measurement_size_min")));
+            params.gravity = Gravity.CENTER_HORIZONTAL;
+            params.topMargin = resources.getDimensionPixelSize(ResourceUtils.getIdentifierOrThrow(
+                    ResourceType.DIMEN, "yt_sys_measurement_size_mini"));
+            list.addView(handle, 0, params);
+        } catch (Exception ex) {
+            Logger.printException(() -> "addDragHandle failure", ex);
+        }
     }
 }

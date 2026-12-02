@@ -718,3 +718,51 @@ internal object QualityMenuConstructorFingerprint : Fingerprint(
         methodCall(smali = "Ljava/lang/Object;-><init>()V")
     )
 )
+
+/**
+ * Shows the list of the qualities, the quality menu that has all the qualities.
+ */
+internal object QualityListMenuFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        string("VIDEO_QUALITIES_MENU_BOTTOM_SHEET_FRAGMENT")
+    )
+)
+
+/**
+ * Creates the view of the list of the qualities ([QualityListMenuFingerprint]) with the view of its style.
+ */
+internal object QualityListMenuViewFingerprint : Fingerprint(
+    classFingerprint = QualityListMenuFingerprint,
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Landroid/view/View;",
+            parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;")
+        )
+    )
+)
+
+/**
+ * Sets the style of the list of the qualities ([QualityListMenuFingerprint]), which comes from the server,
+ * and creates the view of that style: with the current quality above the qualities, or without it.
+ */
+internal object QualityListStyleFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("[L", "I", "Z"),
+    filters = listOf(
+        string("menu_item_video_quality"),
+        fieldAccess( // Style of the list.
+            opcode = Opcode.IPUT,
+            definingClass = { QualityListMenuFingerprint.originalClassDef.type },
+            type = "I"
+        ),
+        opcode(Opcode.IF_NE, location = MatchAfterImmediately()),
+        opcode(Opcode.NEW_INSTANCE, location = MatchAfterImmediately()),
+        opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(4))
+    )
+)

@@ -11,7 +11,9 @@
 package app.morphe.patches.youtube.video.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.proto.hookElement
@@ -19,6 +21,8 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/quality/AdvancedVideoQualityMenuPatch;"
@@ -84,5 +88,31 @@ internal val advancedVideoQualityMenuPatch = patch {
 
         // The quality item of the player menu opens the quality menu of the player instead of the quick menu.
         hookElement("$EXTENSION_CLASS->openQualityMenuOfPlayer")
+
+        // The list of the qualities shows the current quality above the qualities,
+        // which the server gives only to some accounts.
+        QualityListStyleFingerprint.let {
+            val styleIndex = it.instructionMatches[1].index
+            val styleRegister = it.method.getInstruction<TwoRegisterInstruction>(styleIndex).registerA
+
+            it.method.addInstructions(
+                styleIndex + 1,
+                """
+                    invoke-static { v$styleRegister }, $EXTENSION_CLASS->getQualityListStyle(I)I
+                    move-result v$styleRegister
+                """
+            )
+        }
+
+        // The list of the qualities has the drag handle of the other sheets.
+        QualityListMenuViewFingerprint.let {
+            val viewIndex = it.instructionMatches.first().index + 1
+            val viewRegister = it.method.getInstruction<OneRegisterInstruction>(viewIndex).registerA
+
+            it.method.addInstruction(
+                viewIndex + 1,
+                "invoke-static { v$viewRegister }, $EXTENSION_CLASS->addDragHandle(Landroid/view/View;)V"
+            )
+        }
     }
 }
