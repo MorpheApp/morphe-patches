@@ -537,6 +537,22 @@ internal object HomeTabBarHeightCallerFingerprint : Fingerprint(
     custom = { _, classDef -> classDef.type != HomeTabBarFingerprint.originalClassDef.type }
 )
 
+/**
+ * Uses the height of the home feed tab row header inside [HomeTabBarFingerprint] itself.
+ */
+internal object HomeTabBarOwnHeightFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        methodCall(reference = { HomeTabBarHeightFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    ),
+    custom = { method, classDef ->
+        classDef.type == HomeTabBarFingerprint.originalClassDef.type &&
+            method.name == HomeTabBarFingerprint.originalMethod.name &&
+            method.parameterTypes == HomeTabBarFingerprint.originalMethod.parameterTypes
+    }
+)
+
 internal object NewRoundedCornerShapeFingerprint : Fingerprint(
     definingClass = "Lapp/morphe/extension/reddit/patches/GlassNavigationBarTopTabs;",
     name = "newRoundedCornerShape",

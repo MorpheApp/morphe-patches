@@ -185,7 +185,7 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * Draws a soft pill behind the selected bottom navigation bar button.
+     * Draws a soft pill behind the selected bottom navigation bar button or side rail button.
      */
     private static final class BarPillDraw implements Function1<ContentDrawScope, Object> {
         private static final BarPillDraw INSTANCE = new BarPillDraw();
@@ -198,6 +198,8 @@ public final class GlassNavigationBarPatch {
             try {
                 if (isBarPillActive()) {
                     drawNavPill(scope);
+                } else if (isRailPillActive()) {
+                    drawRailPill(scope);
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "BarPillDraw failure", ex);
@@ -365,6 +367,7 @@ public final class GlassNavigationBarPatch {
      * Full glass height of the top bar buttons, in pixels.
      */
     private static float topBarButtonGlassHeightPx;
+    private static float railWidthPx;
 
     @Nullable
     private static Object barButtonShape;
@@ -622,7 +625,16 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     public static Object getBarButtonModifier(boolean selected, @Nullable Modifier modifier) {
-        if (modifier == null || !isBarPillActive()) {
+        if (modifier == null) {
+            return null;
+        }
+
+        if (isRailPillActive()) {
+            // Do not clip rail items because each item spans the rail width and clipping would cut the ripple.
+            return selected ? modifier.patch_drawWithContent(BarPillDraw.INSTANCE) : modifier;
+        }
+
+        if (!isBarPillActive()) {
             return modifier;
         }
 
@@ -930,11 +942,10 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * @return If search is a button next to the bottom navigation bar.
+     * @return If search is a round button next to the navigation bar or under the side rail.
      */
     static boolean isSearchButtonActive() {
-        // The window width is checked too, because the top of Home can be shown before the side rail.
-        return SEARCH_BUTTON_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+        return SEARCH_BUTTON_ENABLED;
     }
 
     static boolean isSearchButtonEnabled() {
@@ -950,6 +961,10 @@ public final class GlassNavigationBarPatch {
 
     private static boolean isBarPillActive() {
         return GLASS_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+    }
+
+    private static boolean isRailPillActive() {
+        return GLASS_ENABLED && (isRailShown || getScreenWidthDp() >= SIDE_RAIL_MIN_WIDTH_DP);
     }
 
     private static boolean isLabelBesideIconActive() {
@@ -1002,6 +1017,10 @@ public final class GlassNavigationBarPatch {
 
     static float getTopBarButtonGlassHeightPx() {
         return topBarButtonGlassHeightPx;
+    }
+
+    static float getRailWidthPx() {
+        return railWidthPx;
     }
 
     private static void setRailShown(boolean shown) {
@@ -1122,11 +1141,21 @@ public final class GlassNavigationBarPatch {
         // If not centered then the buttons use all space below the header.
         final float verticalGap = isRailCentered ? gap : 0;
 
+        railWidthPx = unpackFirst(size);
+        final float capsuleWidth = railWidthPx - 2 * gap;
+        if (isSearchButtonShown()) {
+            // The circle is as wide as the rail capsule and starts where the capsule starts.
+            GlassNavigationBarSearchButton.setRailBounds(
+                    Math.round(capsuleWidth),
+                    Math.round(gap)
+            );
+        }
+
         drawCapsule(
                 scope,
                 gap,
                 -verticalGap,
-                unpackFirst(size) - 2 * gap,
+                capsuleWidth,
                 unpackSecond(size) + 2 * verticalGap,
                 density,
                 false
@@ -1248,6 +1277,30 @@ public final class GlassNavigationBarPatch {
                 : (CORNER_RADIUS_DP - BAR_PILL_INSET_DP) * density;
 
         drawPill(scope, left, top, pillWidth, pillHeight, radius);
+    }
+
+    private static void drawRailPill(ContentDrawScope scope) {
+        final long size = scope.patch_getSize();
+        final float width = unpackFirst(size);
+        final float height = unpackSecond(size);
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+
+        final float density = getDensity();
+        final float inset = BAR_PILL_INSET_DP * density;
+        final float sideInset = (RAIL_GAP_DP + BAR_PILL_INSET_DP) * density;
+        final float pillWidth = width - 2 * sideInset;
+        final float pillHeight = height - 2 * inset;
+        if (pillWidth <= 0 || pillHeight <= 0) {
+            return;
+        }
+
+        final float radius = Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get()
+                ? Math.min(pillWidth, pillHeight) / 2
+                : (CORNER_RADIUS_DP - BAR_PILL_INSET_DP) * density;
+
+        drawPill(scope, sideInset, inset, pillWidth, pillHeight, radius);
     }
 
     /**
