@@ -69,22 +69,28 @@ public final class LegacyCaptionPen {
         int end = PREFIX.length() + PAYLOAD_LENGTH;
         boolean packed = tag.length() > end && tag.charAt(end) == '1';
         int sizeStart = end + (packed ? 1 : 0);
-        boolean hasSize = tag.length() > sizeStart;
-        int split = PREFIX.length() + BACKGROUND_LENGTH;
-        long background = Long.parseLong(tag.substring(PREFIX.length(), split), 16);
-        long foreground = Long.parseLong(tag.substring(split, end), 16);
-        long rgb = (background >>> 9) - 1;
-        int bgOpacity = ((int) background & 0x1FF) - 1;
-        int opacity = ((int) foreground & 0x1FF) - 1;
-        int offset = ((int) foreground >>> 12) & 3;
-        int edge = ((int) foreground >>> 14) & 7;
-        int ruby = (int) (foreground >>> RUBY_SHIFT);
-        long size = hasSize ? Long.parseLong(tag.substring(sizeStart + 1), 16) : 100;
-        if (size > Integer.MAX_VALUE || rgb > 0xFFFFFF || bgOpacity > 255 || opacity > 255
-                || offset > 2 || edge > 4 || (ruby != 0 && !NativeCaptionRuby.isPart(ruby))) return null;
-        SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
-        return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
-                offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, (int) size);
+        boolean hasSize = tag.length() == sizeStart + 9 && tag.charAt(sizeStart) == 'z';
+        if (tag.length() != sizeStart && !hasSize) return null;
+        try {
+            int split = PREFIX.length() + BACKGROUND_LENGTH;
+            long background = Long.parseLong(tag.substring(PREFIX.length(), split), 16);
+            long foreground = Long.parseLong(tag.substring(split, end), 16);
+            long rgb = (background >>> 9) - 1;
+            int bgOpacity = ((int) background & 0x1FF) - 1;
+            int opacity = ((int) foreground & 0x1FF) - 1;
+            int offset = ((int) foreground >>> 12) & 3;
+            int edge = ((int) foreground >>> 14) & 7;
+            int ruby = (int) (foreground >>> RUBY_SHIFT);
+            int size = hasSize ? Integer.parseInt(tag.substring(sizeStart + 1), 16) : 100;
+            if (size < 0 || rgb > 0xFFFFFF || bgOpacity > 255 || opacity > 255
+                    || offset > 2 || edge > 4 || (ruby != 0 && !NativeCaptionRuby.isPart(ruby))) return null;
+            SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
+            return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
+                    offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size);
+        } catch (NumberFormatException ignored) {
+            // Leave unrelated tags to the existing decoders.
+        }
+        return null;
     }
 
     /**

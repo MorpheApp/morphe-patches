@@ -188,7 +188,15 @@ public class TranslatedCaptionPensPatchTest {
 
     private static void assertPublisherInputUnchanged(String xml) throws Exception {
         byte[] source = xml.getBytes(StandardCharsets.UTF_8);
-        try (var stream = TranslatedCaptionPensPatch.repairInput(new ByteArrayInputStream(source))) {
+        // The JVM has no patch-installed capability flag. Exercise the installed parser path explicitly.
+        var repair = TranslatedCaptionPensPatch.class.getDeclaredMethod(
+                "repairInput", java.io.InputStream.class, boolean.class, boolean.class);
+        repair.setAccessible(true);
+        var publisher = TranslatedCaptionPensPatch.class.getDeclaredField("isTranslatedPublisherTrack");
+        publisher.setAccessible(true);
+        boolean preservePublisher = Boolean.TRUE.equals(((ThreadLocal<?>) publisher.get(null)).get());
+        try (var stream = (java.io.InputStream) repair.invoke(
+                null, new ByteArrayInputStream(source), preservePublisher, false)) {
             assertArrayEquals(source, stream.readAllBytes());
         }
     }
