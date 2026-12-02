@@ -77,8 +77,8 @@ import app.morphe.extension.shared.ui.Dim;
  * Only the content behind the menu is blurred ({@link BlurRegion}), and the menu is a translucent tint of the app
  * background with a light rim, so the blurred content shows through it. The rest of the screen is only dimmed, as
  * without the glass. The system turns the blur off when the device does not support it or while the battery saver
- * is on. On Android 14 and later the menu then blurs the app behind it itself ({@link AppBackdropDrawable}),
- * otherwise the menu is nearly opaque, so it stays readable.
+ * is on. The menu then blurs the app behind it itself ({@link AppBackdropDrawable}); if that is unavailable,
+ * the menu is nearly opaque, so it stays readable.
  * <p>
  * The content of the menu keeps its views. Backgrounds inside the menu that have the color of the menu are removed,
  * so they do not hide the glass. Items keep their ripples and their selected state.
@@ -539,9 +539,8 @@ public final class GlassMenusPatch {
         @Nullable
         private Drawable blur;
         /**
-         * Blurs the app behind the menu while the system does not. Android 14 and later only.
+         * Blurs the app behind the menu while the system does not.
          */
-        @Nullable
         private final AppBackdropDrawable appBackdrop;
         @Nullable
         private WindowManager windowManager;
@@ -585,9 +584,7 @@ public final class GlassMenusPatch {
 
             originalBackground = background;
             tint = new GlassDrawable(corners == CORNERS_NONE ? 0 : cornerRadiusOf(originalBackground));
-            appBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-                    ? new AppBackdropDrawable(view, blurRadiusPx())
-                    : null;
+            appBackdrop = new AppBackdropDrawable(view, blurRadiusPx());
             updateOpacity();
 
             menuColors.addAll(menuColors(view.getContext()));
@@ -668,9 +665,7 @@ public final class GlassMenusPatch {
                     blurEnabled = false;
                     setBackgroundLayers();
                 }
-                if (appBackdrop != null) {
-                    appBackdrop.setShown(false);
-                }
+                appBackdrop.setShown(false);
                 updateOpacity();
                 windowManager = null;
             } catch (Throwable ex) {
@@ -684,7 +679,7 @@ public final class GlassMenusPatch {
         private void setBackgroundLayers() {
             List<Drawable> drawables = new ArrayList<>(3);
             if (blur != null) drawables.add(blur);
-            if (appBackdrop != null) drawables.add(appBackdrop);
+            drawables.add(appBackdrop);
             drawables.add(tint);
             layers = new LayerDrawable(drawables.toArray(new Drawable[0]));
             setLayerInsets();
@@ -783,9 +778,7 @@ public final class GlassMenusPatch {
             if (blur != null) {
                 BlurRegion.setBlurRadius(blur, enabled ? blurRadiusPx() : 0);
             }
-            if (appBackdrop != null) {
-                appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
-            }
+            appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
             updateOpacity();
         }
 
@@ -794,7 +787,7 @@ public final class GlassMenusPatch {
         }
 
         private void updateOpacity() {
-            final boolean blurred = isSystemBlurred() || (appBackdrop != null && appBackdrop.isShown());
+            final boolean blurred = isSystemBlurred() || appBackdrop.isShown();
             tint.setOpacityPercent(blurred
                     ? opacityPercent()
                     : Math.max(opacityPercent(), MIN_OPACITY_WITHOUT_BLUR));
@@ -821,7 +814,7 @@ public final class GlassMenusPatch {
                 removeMenuBackgrounds(anyColor ? view.getRootView() : view);
                 if (scanLitho) hideLithoFills();
                 updatePanel();
-                if (appBackdrop != null) appBackdrop.invalidateIfMoved();
+                appBackdrop.invalidateIfMoved();
             } catch (Throwable ex) {
                 Logger.printException(() -> "GlassSurface onPreDraw failure", ex);
             }

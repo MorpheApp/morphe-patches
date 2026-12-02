@@ -319,8 +319,8 @@ public final class GlassNavigationBarPatch {
     private static final boolean SEARCH_TAB_ADDED = SEARCH_BUTTON_ENABLED
             && HideNavigationButtonsPatch.isSearchTabAdded();
 
-    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             && GLASS_ENABLED
             && Settings.GLASS_NAVIGATION_BAR_STYLE.get() == GlassStyle.FROSTED
             && BLUR_PERCENT > 0;

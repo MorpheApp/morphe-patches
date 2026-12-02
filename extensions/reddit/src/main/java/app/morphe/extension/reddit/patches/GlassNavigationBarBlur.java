@@ -33,11 +33,8 @@ import kotlin.jvm.functions.Function1;
  * Frosted glass of the navigation bar. The page is recorded into a render node, which the bar
  * draws again blurred. The render nodes of the page are shared and not copied, so the blur
  * stays up to date if the page scrolls and the bar itself is not drawn again.
- * <p>
- * Used only on Android 14 and later: on Android 12 and 13 a blur render effect redrawn
- * every frame can crash the app.
  */
-@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+@RequiresApi(Build.VERSION_CODES.S)
 final class GlassNavigationBarBlur {
 
     /**
@@ -140,6 +137,8 @@ final class GlassNavigationBarBlur {
     private static final Matrix SHAPE_MATRIX = new Matrix();
     private static final float[] MATRIX_VALUES = new float[9];
 
+    private static final float BLUR_RADIUS;
+
     /**
      * Extra size on each side of the blurred area, so the page next to the capsule blurs into it.
      */
@@ -174,18 +173,22 @@ final class GlassNavigationBarBlur {
         FEED_NODE.setClipToBounds(false);
 
         final float density = getDensity();
-        final float radius = GlassNavigationBarPatch.BLUR_PERCENT * MAX_BLUR_RADIUS_DP * density / 100;
-        BLUR_MARGIN = (int) Math.ceil(radius);
+        BLUR_RADIUS = GlassNavigationBarPatch.BLUR_PERCENT * MAX_BLUR_RADIUS_DP * density / 100;
+        BLUR_MARGIN = (int) Math.ceil(BLUR_RADIUS);
 
-        ColorMatrix colors = new ColorMatrix();
-        colors.setSaturation(SATURATION);
-        RenderEffect effect = RenderEffect.createChainEffect(
-                RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP),
-                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors))
-        );
+        RenderEffect effect = createRenderEffect();
         BLUR_NODE.setRenderEffect(effect);
         BUTTON_BLUR_NODE.setRenderEffect(effect);
         TOP_BAR_BLUR_NODE.setRenderEffect(effect);
+    }
+
+    private static RenderEffect createRenderEffect() {
+        ColorMatrix colors = new ColorMatrix();
+        colors.setSaturation(SATURATION);
+        return RenderEffect.createChainEffect(
+                RenderEffect.createBlurEffect(BLUR_RADIUS, BLUR_RADIUS, Shader.TileMode.CLAMP),
+                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors))
+        );
     }
 
     private GlassNavigationBarBlur() {
@@ -365,6 +368,10 @@ final class GlassNavigationBarBlur {
             recording.drawRenderNode(source);
         } finally {
             target.endRecording();
+        }
+        // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
+            target.setRenderEffect(createRenderEffect());
         }
     }
 }
