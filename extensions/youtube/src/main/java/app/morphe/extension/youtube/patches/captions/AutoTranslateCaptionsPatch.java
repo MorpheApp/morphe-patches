@@ -285,9 +285,11 @@ public final class AutoTranslateCaptionsPatch {
         return parameters != null && parameters.containsKey("tlang");
     }
 
-    /** Keep YouTube URL validation shared by original and native translated tracks. */
+    /**
+     * @return The url if it is a YouTube timed text url, otherwise null.
+     */
     @Nullable
-    static Map<String, String> captionParameters(@Nullable String url) {
+    static URI timedTextUri(@Nullable String url) {
         if (url == null) return null;
         try {
             URI uri = URI.create(url);
@@ -296,7 +298,20 @@ public final class AutoTranslateCaptionsPatch {
                     || !("youtube.com".equalsIgnoreCase(host)
                     || host.toLowerCase(Locale.ROOT).endsWith(".youtube.com"))
                     || uri.getUserInfo() != null || (uri.getPort() != -1 && uri.getPort() != 443)
-                    || !"/api/timedtext".equals(uri.getRawPath()) || uri.getRawQuery() == null) return null;
+                    || !"/api/timedtext".equals(uri.getRawPath())) return null;
+            return uri;
+        } catch (IllegalArgumentException ex) {
+            Logger.printDebug(() -> "Invalid caption url", ex);
+            return null;
+        }
+    }
+
+    /** Keep YouTube URL validation shared by original and native translated tracks. */
+    @Nullable
+    static Map<String, String> captionParameters(@Nullable String url) {
+        URI uri = timedTextUri(url);
+        if (uri == null || uri.getRawQuery() == null) return null;
+        try {
             Map<String, String> fields = new HashMap<>();
             for (String part : uri.getRawQuery().split("&", -1)) {
                 int split = part.indexOf('=');
@@ -310,7 +325,7 @@ public final class AutoTranslateCaptionsPatch {
             }
             return fields;
         } catch (IllegalArgumentException | UnsupportedEncodingException ex) {
-            Logger.printDebug(() -> "Invalid caption url", ex);
+            Logger.printDebug(() -> "Invalid caption url parameters", ex);
             return null;
         }
     }

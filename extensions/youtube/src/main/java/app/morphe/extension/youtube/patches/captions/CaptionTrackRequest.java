@@ -7,13 +7,18 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,8 +36,11 @@ public final class CaptionTrackRequest {
 
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 10_000;
     private static final int READ_TIMEOUT_MILLISECONDS = 15_000;
+    private static final int MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
     private static final String PLAYER_URL = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false";
     private static final String CLIENT_VERSION = "20.10.38";
+    private static final String USER_AGENT =
+            "com.google.android.youtube/" + CLIENT_VERSION + " (Linux; U; Android 11) gzip";
     /**
      * Display time of a caption event without a duration.
      */
@@ -87,24 +95,21 @@ public final class CaptionTrackRequest {
         connection.setRequestMethod("POST");
         connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
         connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
+        connection.setInstanceFollowRedirects(false);
         connection.setRequestProperty("Content-Type", "application/json");
-        connection.setRequestProperty("User-Agent",
-                "com.google.android.youtube/" + CLIENT_VERSION + " (Linux; U; Android 11) gzip");
+        connection.setRequestProperty("User-Agent", USER_AGENT);
         connection.setRequestProperty("X-YouTube-Client-Name", "3");
         connection.setRequestProperty("X-YouTube-Client-Version", CLIENT_VERSION);
         connection.setDoOutput(true);
-        try (OutputStream output = connection.getOutputStream()) {
-            output.write(body.toString().getBytes(StandardCharsets.UTF_8));
-        }
-
-        final int responseCode = connection.getResponseCode();
-        if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
+        JSONObject renderer;
+        try {
+            try (OutputStream output = connection.getOutputStream()) {
+                output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            renderer = readJson(connection).optJSONObject("captions");
+        } finally {
             connection.disconnect();
-            throw new IOException("Player response code: " + responseCode);
         }
-
-        JSONObject renderer = Requester.parseJSONObjectAndDisconnect(connection)
-                .optJSONObject("captions");
         if (renderer != null) {
             renderer = renderer.optJSONObject("playerCaptionsTracklistRenderer");
         }
@@ -147,38 +152,36 @@ public final class CaptionTrackRequest {
     public static List<Line> fetchLines(String trackUrl) throws IOException, JSONException {
         Utils.verifyOffMainThread();
 
-        String url = trackUrl.replaceAll("&fmt=[^&]*", "") + "&fmt=json3";
-        HttpURLConnection connection = Requester.openConnection(url);
-        connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
-        connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
-        connection.setRequestProperty("User-Agent", CaptionCookiesPatch.getUserAgent());
-        String cookies = CaptionCookiesPatch.getCookies();
-        if (Settings.SET_CAPTION_COOKIES.get() && !cookies.isEmpty()) {
-            connection.setRequestProperty("Cookie", cookies);
-        }
-        for (Map.Entry<String, String> header : AuthUtils.getRequestHeader().entrySet()) {
-            if (!header.getValue().isEmpty()) {
-                connection.setRequestProperty(header.getKey(), header.getValue());
+        HttpURLConnection connection = openTimedText(trackUrl);
+        JSONArray events;
+        try {
+            connection.setRequestProperty("User-Agent", CaptionCookiesPatch.getUserAgent());
+            String cookies = CaptionCookiesPatch.getCookies();
+            if (Settings.SET_CAPTION_COOKIES.get() && !cookies.isEmpty()) {
+                connection.setRequestProperty("Cookie", cookies);
             }
-        }
-
-        final int responseCode = connection.getResponseCode();
-        if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            for (Map.Entry<String, String> header : AuthUtils.getRequestHeader().entrySet()) {
+                if (!header.getValue().isEmpty()) {
+                    connection.setRequestProperty(header.getKey(), header.getValue());
+                }
+            }
+            events = readJson(connection).optJSONArray("events");
+        } finally {
             connection.disconnect();
-            throw new IOException("Caption response code: " + responseCode);
         }
 
+        return parseLines(events);
+    }
+
+    static List<Line> parseLines(@Nullable JSONArray events) {
         List<Line> lines = new ArrayList<>();
-        JSONArray events = Requester.parseJSONObjectAndDisconnect(connection).optJSONArray("events");
         if (events == null) {
             return lines;
         }
 
         for (int i = 0, length = events.length(); i < length; i++) {
-            JSONObject event = events.getJSONObject(i);
-            // Auto-generated tracks have append events that only add a line break to scroll
-            // the caption window, with the timing of the line before.
-            if (event.optInt("aAppend") == 1) continue;
+            JSONObject event = events.optJSONObject(i);
+            if (event == null) continue;
 
             JSONArray segments = event.optJSONArray("segs");
             final long startMs = event.optLong("tStartMs", -1);
@@ -186,14 +189,54 @@ public final class CaptionTrackRequest {
 
             StringBuilder text = new StringBuilder();
             for (int j = 0, segmentsLength = segments.length(); j < segmentsLength; j++) {
-                text.append(segments.getJSONObject(j).optString("utf8"));
+                JSONObject segment = segments.optJSONObject(j);
+                if (segment != null) text.append(segment.optString("utf8"));
             }
-            String line = text.toString().replace('\n', ' ').trim();
-            if (!line.isEmpty()) {
-                lines.add(new Line(startMs,
-                        event.optLong("dDurationMs", DEFAULT_EVENT_DURATION_MILLISECONDS), line));
-            }
+            // Auto-generated tracks have append events that only add a line break to scroll
+            // the caption window. Append events with text still carry speech.
+            String line = text.toString().replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ').trim();
+            if (line.isEmpty()) continue;
+
+            long durationMs = event.optLong("dDurationMs", DEFAULT_EVENT_DURATION_MILLISECONDS);
+            if (durationMs <= 0) durationMs = DEFAULT_EVENT_DURATION_MILLISECONDS;
+            lines.add(new Line(startMs, durationMs, line));
         }
         return lines;
+    }
+
+    static HttpURLConnection openTimedText(String trackUrl) throws IOException {
+        URI uri = AutoTranslateCaptionsPatch.timedTextUri(trackUrl);
+        if (uri == null || uri.getRawFragment() != null) throw new IOException("Unverified timed text destination");
+
+        // Keep the signed query bytes intact except for the output format.
+        StringBuilder url = new StringBuilder(trackUrl.split("\\?", 2)[0]).append('?');
+        String query = uri.getRawQuery();
+        if (query != null && !query.isEmpty()) {
+            for (String parameter : query.split("&")) {
+                if (!parameter.startsWith("fmt=")) url.append(parameter).append('&');
+            }
+        }
+        HttpURLConnection connection = Requester.openConnection(url.append("fmt=json3").toString());
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
+        connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
+        connection.setInstanceFollowRedirects(false);
+        return connection;
+    }
+
+    private static JSONObject readJson(HttpURLConnection connection) throws IOException, JSONException {
+        final int status = connection.getResponseCode();
+        if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            throw new IOException("Caption response code: " + status);
+        }
+        try (InputStream input = connection.getInputStream();
+             ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                if (bytes.size() + count > MAX_RESPONSE_BYTES) throw new IOException("Caption response too large");
+                bytes.write(buffer, 0, count);
+            }
+            return new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
+        }
     }
 }
