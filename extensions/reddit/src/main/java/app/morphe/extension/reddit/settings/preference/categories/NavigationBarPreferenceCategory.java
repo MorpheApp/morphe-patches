@@ -25,6 +25,7 @@ import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
+import app.morphe.extension.reddit.patches.SwipeBottomBarPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.GlassNavigationBarPresetPreference;
@@ -217,6 +218,12 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE
+            ));
+        }
+        if (SwipeBottomBarPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.SWIPE_BOTTOM_BAR
             ));
         }
     }
