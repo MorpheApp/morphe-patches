@@ -14,6 +14,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.drawable.Icon;
@@ -26,7 +27,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 
 /**
- * Foreground service that keeps a full-screen video playing in the background when PiP does not open.
+ * Foreground service that keeps the app running while a video plays in the background.
+ * Declared in the manifest during patching.
  */
 @SuppressWarnings("unused")
 public final class VideoBackgroundService extends Service {
@@ -34,6 +36,37 @@ public final class VideoBackgroundService extends Service {
     private static final String ACTION_PAUSE = "app.morphe.VIDEO_BACKGROUND_PAUSE";
     private static final String CHANNEL_ID = "morphe_video_background";
     private static final int NOTIFICATION_ID = 0x4D564247;
+
+    private static final int SMALL_ICON_ID = getDrawableId(
+            "exo_notification_small_icon", android.R.drawable.ic_media_play);
+    private static final int PAUSE_ICON_ID = getDrawableId(
+            "exo_notification_pause", android.R.drawable.ic_media_pause);
+
+    /**
+     * Service that is in the foreground, or null if there is none.
+     */
+    @Nullable
+    private static VideoBackgroundService foregroundService;
+
+    static void start(Context context) {
+        context.startForegroundService(new Intent(context, VideoBackgroundService.class));
+    }
+
+    /**
+     * Stopping a service that was started but is not yet in the foreground crashes the app.
+     * Such a service instead stops itself once it is in the foreground.
+     */
+    static void stop() {
+        if (foregroundService != null) {
+            foregroundService.stopSelf();
+            foregroundService = null;
+        }
+    }
+
+    private static int getDrawableId(String name, int fallback) {
+        final int id = ResourceUtils.getDrawableIdentifier(name);
+        return id != 0 ? id : fallback;
+    }
 
     @Override
     public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
@@ -46,12 +79,17 @@ public final class VideoBackgroundService extends Service {
 
             Notification notification = buildNotification();
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(
-                        NOTIFICATION_ID,
-                        notification,
+                startForeground(NOTIFICATION_ID, notification,
                         ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
             } else {
                 startForeground(NOTIFICATION_ID, notification);
+            }
+
+            if (VideoPipPatch.isInBackground()) {
+                foregroundService = this;
+            } else {
+                // The user returned to the app before the service started.
+                stopSelf();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onStartCommand failure", ex);
@@ -61,78 +99,65 @@ public final class VideoBackgroundService extends Service {
         return START_NOT_STICKY;
     }
 
+    @Override
+    public void onTaskRemoved(@Nullable Intent rootIntent) {
+        try {
+            VideoPipPatch.stopBackground();
+            stopSelf();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onTaskRemoved failure", ex);
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        if (foregroundService == this) {
+            foregroundService = null;
+        }
+        super.onDestroy();
+    }
+
     @Nullable
     @Override
     public IBinder onBind(@Nullable Intent intent) {
         return null;
     }
 
-    @SuppressWarnings("deprecation")
     private Notification buildNotification() {
-        ensureNotificationChannel();
+        // Creating a channel that already exists does nothing.
+        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(
+                CHANNEL_ID,
+                str("morphe_video_background_channel"),
+                NotificationManager.IMPORTANCE_LOW));
 
-        final int smallIcon = getDrawableId("exo_notification_small_icon", android.R.drawable.ic_media_play);
-        final int pauseIcon = getDrawableId("exo_notification_pause", android.R.drawable.ic_media_pause);
-        String title = str("morphe_video_background_title");
-        String text = str("morphe_video_background_text");
-        String pauseLabel = str("morphe_video_background_pause");
-
-        Intent launchIntent = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        PendingIntent contentIntent = launchIntent != null
-                ? PendingIntent.getActivity(
-                        this,
-                        0,
-                        launchIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)
-                : null;
-
-        Intent pauseIntent = new Intent(this, VideoBackgroundService.class).setAction(ACTION_PAUSE);
-        PendingIntent pausePendingIntent = PendingIntent.getService(
+        PendingIntent pauseIntent = PendingIntent.getService(
                 this,
                 0,
-                pauseIntent,
+                new Intent(this, VideoBackgroundService.class).setAction(ACTION_PAUSE),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        Notification.Action pauseAction = new Notification.Action.Builder(
-                Icon.createWithResource(this, pauseIcon),
-                pauseLabel,
-                pausePendingIntent)
-                .build();
-
-        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                ? new Notification.Builder(this, CHANNEL_ID)
-                : new Notification.Builder(this);
-
-        builder.setSmallIcon(smallIcon)
-                .setContentTitle(title)
-                .setContentText(text)
+        Notification.Builder builder = new Notification.Builder(this, CHANNEL_ID)
+                .setSmallIcon(SMALL_ICON_ID)
+                .setContentTitle(str("morphe_video_background_title"))
+                .setContentText(str("morphe_video_background_text"))
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .addAction(pauseAction);
+                .addAction(new Notification.Action.Builder(
+                        Icon.createWithResource(this, PAUSE_ICON_ID),
+                        str("morphe_video_background_pause"),
+                        pauseIntent
+                ).build());
 
-        if (contentIntent != null) {
-            builder.setContentIntent(contentIntent);
+        // Launching the app brings its task, with the video, back to the front.
+        Intent launchIntent = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if (launchIntent != null) {
+            builder.setContentIntent(PendingIntent.getActivity(
+                    this,
+                    0,
+                    launchIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
 
         return builder.build();
-    }
-
-    private void ensureNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return;
-        }
-        NotificationManager manager = getSystemService(NotificationManager.class);
-        if (manager != null && manager.getNotificationChannel(CHANNEL_ID) == null) {
-            NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID,
-                    str("morphe_video_background_channel"),
-                    NotificationManager.IMPORTANCE_LOW);
-            manager.createNotificationChannel(channel);
-        }
-    }
-
-    private static int getDrawableId(String name, int fallback) {
-        final int resId = ResourceUtils.getDrawableIdentifier(name);
-        return resId != 0 ? resId : fallback;
     }
 }

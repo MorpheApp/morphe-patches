@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.videopip
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -17,11 +18,14 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-internal const val FULL_BLEED_VIEW_MODEL_CLASS = "Lcom/reddit/fullbleedplayer/ui/FullBleedViewModel;"
-internal const val FULL_BLEED_CHROME_STATE_CLASS = "Lcom/reddit/fullbleedplayer/ui/FullBleedChromeState;"
-internal const val CHROME_PRODUCER_TYPE = "Lcom/reddit/fullbleedplayer/data/viewstateproducers/f;"
+private const val FULL_BLEED_VIEW_MODEL_CLASS = "Lcom/reddit/fullbleedplayer/ui/FullBleedViewModel;"
+private const val FULL_BLEED_CHROME_STATE_CLASS = "Lcom/reddit/fullbleedplayer/ui/FullBleedChromeState;"
 
+/**
+ * Base activity of the app, which the full screen video player activity extends.
+ */
 internal object UserLeaveHintFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/legacyactivity/",
     name = "onUserLeaveHint",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -34,12 +38,19 @@ internal object UserLeaveHintFingerprint : Fingerprint(
     )
 )
 
+/**
+ * AndroidX ComponentActivity, whose method is final and cannot be overridden by the player activity.
+ */
 internal object PictureInPictureModeChangedFingerprint : Fingerprint(
+    definingClass = "Landroidx/activity/",
     name = "onPictureInPictureModeChanged",
     returnType = "V",
     parameters = listOf("Z", "Landroid/content/res/Configuration;")
 )
 
+/**
+ * Combines the conditions for the player to be active, and plays or pauses it.
+ */
 internal object FullBleedUpdateActiveFingerprint : Fingerprint(
     definingClass = FULL_BLEED_VIEW_MODEL_CLASS,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -63,7 +74,7 @@ internal object FullBleedCurrentPageFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
-            type = CHROME_PRODUCER_TYPE
+            type = { ToggleChromeFingerprint.instructionMatches.last().methodReference.definingClass }
         )
     )
 )
@@ -90,21 +101,15 @@ internal object VideoPageToStringFingerprint : Fingerprint(
     )
 )
 
-internal object ChromeStateToStringFingerprint : Fingerprint(
+internal object ChromeStateNsfwFingerprint : Fingerprint(
     definingClass = FULL_BLEED_CHROME_STATE_CLASS,
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
     filters = listOf(
-        string(", isVisible="),
-        fieldAccess(
-            opcode = Opcode.IGET_BOOLEAN,
-            definingClass = "this",
-            type = "Z",
-            location = MatchAfterWithin(3)
-        ),
         string(", isNsfw="),
-        // Outlined helper appends the second boolean after ", isNsfw=".
+        // An outlined helper appends both strings with the two booleans loaded after them,
+        // and the second boolean is the one appended after ", isNsfw=".
         string(", isSpoiler=", location = MatchAfterImmediately()),
         fieldAccess(
             opcode = Opcode.IGET_BOOLEAN,
@@ -117,6 +122,45 @@ internal object ChromeStateToStringFingerprint : Fingerprint(
             definingClass = "this",
             type = "Z",
             location = MatchAfterImmediately()
+        )
+    )
+)
+
+internal object VideoMetadataToStringFingerprint : Fingerprint(
+    definingClass = { VideoPageToStringFingerprint.instructionMatches[2].fieldReference.type },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string(", dimensions="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+internal object VideoDimensionsToStringFingerprint : Fingerprint(
+    definingClass = { VideoMetadataToStringFingerprint.instructionMatches.last().fieldReference.type },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("VideoDimensions(width="),
+        // Width.
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = "this",
+            type = "I",
+            location = MatchAfterWithin(5)
+        ),
+        // Height.
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = "this",
+            type = "I",
+            location = MatchAfterWithin(5)
         )
     )
 )
@@ -147,6 +191,9 @@ internal object ChromeStateModificationToStringFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Handles a tap on the video, which shows or hides the buttons drawn over it.
+ */
 internal object ToggleChromeFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(
@@ -154,23 +201,31 @@ internal object ToggleChromeFingerprint : Fingerprint(
             definingClass = "Lcom/reddit/screen/configurationchange/ScreenOrientation;",
             name = "LANDSCAPE"
         ),
+        // ChromeStateModification.
         opcode(Opcode.NEW_INSTANCE),
+        // Modifier lambda, which is a class shared by many lambdas and selected by a number.
         opcode(Opcode.NEW_INSTANCE, location = MatchAfterImmediately()),
+        anyInstruction(
+            opcode(Opcode.CONST_4),
+            opcode(Opcode.CONST_16),
+            location = MatchAfterImmediately()
+        ),
         methodCall(
             name = "<init>",
             parameters = listOf("I"),
             returnType = "V",
-            location = MatchAfterWithin(1)
+            location = MatchAfterImmediately()
         ),
         methodCall(
-            definingClass = { ChromeStateModificationToStringFingerprint.originalClassDef },
+            definingClass = { ChromeStateModificationToStringFingerprint.originalClassDef.type },
             name = "<init>",
             parameters = listOf("Lkotlin/jvm/functions/Function1;"),
             returnType = "V",
             location = MatchAfterImmediately()
         ),
+        // Applies the modification.
         methodCall(
-            definingClass = CHROME_PRODUCER_TYPE,
+            opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf("L"),
             returnType = "V",
             location = MatchAfterImmediately()

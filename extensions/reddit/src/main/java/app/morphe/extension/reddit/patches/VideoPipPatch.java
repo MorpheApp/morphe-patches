@@ -10,46 +10,47 @@ package app.morphe.extension.reddit.patches;
 import android.app.Activity;
 import android.app.Application;
 import android.app.PictureInPictureParams;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Rational;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
 /**
- * Continues a playing full-screen video in picture-in-picture or background playback when leaving the app.
+ * Continues a playing full screen video in picture-in-picture or in the background when leaving the app.
  * <p>
- * Tracks the active player view model and video playback state, enters PiP or starts a foreground
- * service from {@code onUserLeaveHint}, and keeps the player active while in PiP or background mode.
+ * The app pauses the video player when its activity pauses. While the video continues,
+ * the player is kept active. All methods are called on the main thread,
+ * except {@link #onVideoMediaState(Object, Object)}.
  */
 @SuppressWarnings("unused")
 public final class VideoPipPatch {
 
     /**
-     * Full-screen video player view model. Interface added during patching.
+     * View model of the full screen video player. Interface added during patching.
      */
     public interface Player {
+        /**
+         * Updates whether the player is active, which plays or pauses the video.
+         */
         void patch_refreshActive();
 
         @Nullable
         Object patch_getCurrentPage();
 
+        /**
+         * Shows or hides the buttons drawn over the video.
+         */
         void patch_toggleChrome();
     }
 
     /**
-     * Video page item in the full-screen player. Interface added during patching.
+     * Video page of the full screen player. Interface added during patching.
      */
     public interface VideoPage {
         @Nullable
@@ -60,7 +61,24 @@ public final class VideoPipPatch {
     }
 
     /**
-     * Chrome overlay state of a media viewer page. Interface added during patching.
+     * Metadata of a video. Interface added during patching.
+     */
+    public interface VideoMetadata {
+        @Nullable
+        Object patch_getDimensions();
+    }
+
+    /**
+     * Size of a video. Interface added during patching.
+     */
+    public interface VideoDimensions {
+        int patch_getWidth();
+
+        int patch_getHeight();
+    }
+
+    /**
+     * State of the buttons drawn over a page of the full screen player. Interface added during patching.
      */
     public interface ChromeState {
         boolean patch_isVisible();
@@ -69,25 +87,35 @@ public final class VideoPipPatch {
     }
 
     private static final String PLAYER_ACTIVITY_CLASS = "com.reddit.fullbleedplayer.common.FbpActivity";
-    private static final Pattern DIMENSIONS_PATTERN = Pattern.compile("width=(\\d+), height=(\\d+)");
-    private static final double MIN_ASPECT_RATIO = 1.0 / 2.39;
-    private static final double MAX_ASPECT_RATIO = 2.39;
-    private static final int RATIONAL_SCALE = 100;
-    private static final int CLAMPED_BOUND = 239;
+    private static final String PLAYING_STATE = "Playing";
 
+    private static final Rational DEFAULT_ASPECT_RATIO = new Rational(16, 9);
+    /**
+     * Android rejects picture-in-picture aspect ratios outside of these limits.
+     */
+    private static final Rational MIN_ASPECT_RATIO = new Rational(100, 239);
+    private static final Rational MAX_ASPECT_RATIO = new Rational(239, 100);
+
+    /**
+     * Playback key of the video that last started playing, or null if it no longer plays.
+     */
     @Nullable
-    private static Object playingKey;
-    @Nullable
-    private static WeakReference<Player> currentPlayer;
-    @Nullable
-    private static WeakReference<Activity> pipActivity;
-    @Nullable
-    private static Context appContext;
-    private static boolean currentActive;
+    private static volatile Object playingKey;
+
+    private static WeakReference<Player> activePlayer = new WeakReference<>(null);
+    /**
+     * If the app considers {@link #activePlayer} to be active.
+     */
+    private static boolean appActive;
+
+    /**
+     * Activity that last entered picture-in-picture or background playback.
+     */
+    private static WeakReference<Activity> playbackActivity = new WeakReference<>(null);
+    private static boolean playbackActivityStopped;
     private static boolean inPip;
     private static boolean inBackground;
-    private static boolean hidChrome;
-    private static boolean pipActivityStopped;
+    private static boolean chromeHidden;
     private static boolean lifecycleRegistered;
 
     private VideoPipPatch() {
@@ -101,15 +129,19 @@ public final class VideoPipPatch {
         return false; // Modified during patching.
     }
 
+    private static boolean isEnabled() {
+        return Settings.VIDEO_PIP.get() || Settings.VIDEO_BACKGROUND_PLAYBACK.get();
+    }
+
     /**
-     * Injection point.
+     * Injection point. Called when the playback state of any video changes.
      */
     public static void onVideoMediaState(@Nullable Object key, @Nullable Object state) {
         try {
-            if (key == null || (!Settings.VIDEO_PIP.get() && !Settings.VIDEO_BACKGROUND_PLAYBACK.get())) {
+            if (key == null || !isEnabled()) {
                 return;
             }
-            if ("Playing".equals(String.valueOf(state))) {
+            if (PLAYING_STATE.equals(String.valueOf(state))) {
                 playingKey = key;
             } else if (key.equals(playingKey)) {
                 playingKey = null;
@@ -119,30 +151,21 @@ public final class VideoPipPatch {
         }
     }
 
-    private static boolean isPlaying() {
-        return playingKey != null;
-    }
-
     /**
-     * Injection point.
+     * Injection point. Called when the full screen player updates whether it is active.
      */
-    public static boolean resolveActive(@Nullable Object vm, boolean active) {
+    public static boolean resolveActive(Player player, boolean active) {
         try {
-            if (!inPip && !inBackground
-                    && !Settings.VIDEO_PIP.get()
-                    && !Settings.VIDEO_BACKGROUND_PLAYBACK.get()) {
+            if (!inPip && !inBackground && !isEnabled()) {
                 return active;
             }
-            Player current = currentPlayer != null ? currentPlayer.get() : null;
             if (active) {
-                if (vm instanceof Player player) {
-                    currentPlayer = new WeakReference<>(player);
+                if (activePlayer.get() != player) {
+                    activePlayer = new WeakReference<>(player);
                 }
-                currentActive = true;
-                return true;
-            }
-            if (vm != null && vm == current) {
-                currentActive = false;
+                appActive = true;
+            } else if (activePlayer.get() == player) {
+                appActive = false;
                 return inPip || inBackground;
             }
         } catch (Exception ex) {
@@ -152,38 +175,37 @@ public final class VideoPipPatch {
     }
 
     /**
-     * Injection point.
+     * Injection point. Called when the user leaves any activity.
      */
-    public static void onUserLeaveHint(@Nullable Activity activity) {
+    public static void onUserLeaveHint(Activity activity) {
         try {
-            if (activity == null
-                    || Build.VERSION.SDK_INT < Build.VERSION_CODES.O
-                    || !PLAYER_ACTIVITY_CLASS.equals(activity.getClass().getName())) {
+            if (!isEnabled() || !PLAYER_ACTIVITY_CLASS.equals(activity.getClass().getName())) {
                 return;
             }
-            final boolean pipEnabled = Settings.VIDEO_PIP.get();
-            final boolean backgroundEnabled = Settings.VIDEO_BACKGROUND_PLAYBACK.get();
-            if (!pipEnabled && !backgroundEnabled) {
+            Player player = activePlayer.get();
+            if (player == null || !appActive || playingKey == null
+                    || inPip || inBackground
+                    || activity.isInPictureInPictureMode() || activity.isFinishing()) {
                 return;
             }
-            Player player = currentPlayer != null ? currentPlayer.get() : null;
-            if (player == null || !currentActive || !isPlaying()) {
+            if (!(player.patch_getCurrentPage() instanceof VideoPage page)) {
                 return;
             }
-            Object currentPage = player.patch_getCurrentPage();
-            if (!(currentPage instanceof VideoPage videoPage)) {
+            ChromeState chrome = page.patch_getChromeState() instanceof ChromeState state ? state : null;
+            if (Settings.VIDEO_PIP_SKIP_NSFW.get() && chrome != null && chrome.patch_isNsfw()) {
                 return;
             }
-            if (Settings.VIDEO_PIP_SKIP_NSFW.get() && isNsfw(videoPage)) {
-                return;
-            }
-            if (activity.isInPictureInPictureMode() || activity.isFinishing()) {
-                return;
-            }
-            if (pipEnabled && tryEnterPip(activity, player, videoPage)) {
-                return;
-            }
-            if (backgroundEnabled) {
+
+            registerLifecycleCallbacks(activity.getApplication());
+            playbackActivity = new WeakReference<>(activity);
+            playbackActivityStopped = false;
+
+            if (Settings.VIDEO_PIP.get() && enterPip(activity, page)) {
+                if (chrome != null && chrome.patch_isVisible()) {
+                    player.patch_toggleChrome();
+                    chromeHidden = true;
+                }
+            } else if (Settings.VIDEO_BACKGROUND_PLAYBACK.get()) {
                 startBackground(activity);
             }
         } catch (Exception ex) {
@@ -191,152 +213,108 @@ public final class VideoPipPatch {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
-    private static boolean tryEnterPip(Activity activity, Player player, VideoPage page) {
-        PictureInPictureParams params = buildPipParams(page);
-        pipActivity = new WeakReference<>(activity);
-        // Set before entering PiP because pause/active callbacks can run synchronously.
+    private static boolean enterPip(Activity activity, VideoPage page) {
+        PictureInPictureParams params = new PictureInPictureParams.Builder()
+                .setAspectRatio(getAspectRatio(page))
+                .build();
+
+        // Set before entering, because the player can update its active state while entering.
         inPip = true;
+        boolean entered = false;
         try {
-            final boolean entered = activity.enterPictureInPictureMode(params);
-            if (!entered) {
-                inPip = false;
-                return false;
-            }
-            pipActivityStopped = false;
-            registerLifecycleCallbacks(activity);
-            if (isChromeVisible(page)) {
-                player.patch_toggleChrome();
-                hidChrome = true;
-            }
-            return true;
-        } catch (IllegalStateException | IllegalArgumentException | SecurityException ex) {
-            Logger.printDebug(() -> "Failed to enter PiP mode: " + ex.getMessage());
-            inPip = false;
-            return false;
+            entered = activity.enterPictureInPictureMode(params);
+        } catch (IllegalStateException ex) {
+            // Thrown if the device does not support picture-in-picture.
+            Logger.printInfo(() -> "Could not enter picture-in-picture", ex);
+        } finally {
+            inPip = entered;
         }
+        return entered;
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+    private static Rational getAspectRatio(VideoPage page) {
+        if (page.patch_getVideoMetadata() instanceof VideoMetadata metadata
+                && metadata.patch_getDimensions() instanceof VideoDimensions dimensions) {
+            final int width = dimensions.patch_getWidth();
+            final int height = dimensions.patch_getHeight();
+            if (width > 0 && height > 0) {
+                Rational ratio = new Rational(width, height);
+                if (ratio.compareTo(MIN_ASPECT_RATIO) < 0) return MIN_ASPECT_RATIO;
+                if (ratio.compareTo(MAX_ASPECT_RATIO) > 0) return MAX_ASPECT_RATIO;
+                return ratio;
+            }
+        }
+        return DEFAULT_ASPECT_RATIO;
+    }
+
     private static void startBackground(Activity activity) {
-        Application app = activity.getApplication();
-        appContext = app != null ? app : activity.getApplicationContext();
-        pipActivity = new WeakReference<>(activity);
         inBackground = true;
-        registerLifecycleCallbacks(activity);
         try {
-            activity.startForegroundService(new Intent(activity, VideoBackgroundService.class));
+            VideoBackgroundService.start(activity);
         } catch (Exception ex) {
-            Logger.printException(() -> "startBackground failure", ex);
             inBackground = false;
+            Logger.printException(() -> "startBackground failure", ex);
         }
     }
 
-    private static void registerLifecycleCallbacks(Activity activity) {
-        if (lifecycleRegistered) {
-            return;
-        }
-        Application app = activity.getApplication();
-        if (app != null) {
-            lifecycleRegistered = true;
-            app.registerActivityLifecycleCallbacks(new LifecycleCallbacks());
-        }
+    static boolean isInBackground() {
+        return inBackground;
     }
 
+    /**
+     * Ends background playback, and pauses the video if the app is not in the foreground.
+     */
     static void stopBackground() {
         try {
             if (!inBackground) {
                 return;
             }
             inBackground = false;
-            Player current = currentPlayer != null ? currentPlayer.get() : null;
-            if (current != null) {
-                current.patch_refreshActive();
-            }
-            stopBackgroundService();
+            VideoBackgroundService.stop();
+            refreshPlayer();
         } catch (Exception ex) {
             Logger.printException(() -> "stopBackground failure", ex);
         }
     }
 
-    private static void stopBackgroundService() {
-        if (appContext != null) {
-            appContext.stopService(new Intent(appContext, VideoBackgroundService.class));
+    private static void refreshPlayer() {
+        Player player = activePlayer.get();
+        if (player != null) {
+            player.patch_refreshActive();
         }
     }
 
     /**
-     * Injection point.
+     * Injection point. Called when any activity enters or leaves picture-in-picture.
      */
-    public static void onPictureInPictureModeChanged(@Nullable Activity activity, boolean pip) {
+    public static void onPictureInPictureModeChanged(Activity activity, boolean pip) {
         try {
-            if (activity == null || !PLAYER_ACTIVITY_CLASS.equals(activity.getClass().getName())) {
+            if (pip || !inPip || playbackActivity.get() != activity) {
                 return;
             }
-            if (!inPip && !hidChrome && !pipActivityStopped && !Settings.VIDEO_PIP.get()) {
-                return;
+            inPip = false;
+            if (chromeHidden) {
+                chromeHidden = false;
+                Player player = activePlayer.get();
+                if (player != null) {
+                    player.patch_toggleChrome();
+                }
             }
-            inPip = pip;
-            pipActivity = new WeakReference<>(activity);
-            if (!pip) {
-                Player current = currentPlayer != null ? currentPlayer.get() : null;
-                if (hidChrome) {
-                    hidChrome = false;
-                    if (current != null) {
-                        current.patch_toggleChrome();
-                    }
-                }
-                if (pipActivityStopped && current != null) {
-                    current.patch_refreshActive();
-                }
+            // The window was closed if the activity is stopped, otherwise it was expanded.
+            // If it is closed but not yet stopped, then the player is updated when it stops.
+            if (playbackActivityStopped) {
+                refreshPlayer();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onPictureInPictureModeChanged failure", ex);
         }
     }
 
-    private static boolean isNsfw(VideoPage page) {
-        return page.patch_getChromeState() instanceof ChromeState chromeState
-                && chromeState.patch_isNsfw();
-    }
-
-    private static boolean isChromeVisible(VideoPage page) {
-        return page.patch_getChromeState() instanceof ChromeState chromeState
-                && chromeState.patch_isVisible();
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    private static PictureInPictureParams buildPipParams(VideoPage page) {
-        int width = 0;
-        int height = 0;
-        Object metadata = page.patch_getVideoMetadata();
-        if (metadata != null) {
-            Matcher matcher = DIMENSIONS_PATTERN.matcher(String.valueOf(metadata));
-            if (matcher.find()) {
-                String widthGroup = matcher.group(1);
-                String heightGroup = matcher.group(2);
-                if (widthGroup != null && heightGroup != null) {
-                    width = Integer.parseInt(widthGroup);
-                    height = Integer.parseInt(heightGroup);
-                }
-            }
+    private static void registerLifecycleCallbacks(Application application) {
+        if (!lifecycleRegistered) {
+            lifecycleRegistered = true;
+            application.registerActivityLifecycleCallbacks(new LifecycleCallbacks());
         }
-
-        Rational aspectRatio = new Rational(16, 9);
-        if (width > 0 && height > 0) {
-            final double ratio = (double) width / height;
-            if (ratio < MIN_ASPECT_RATIO) {
-                aspectRatio = new Rational(RATIONAL_SCALE, CLAMPED_BOUND);
-            } else if (ratio > MAX_ASPECT_RATIO) {
-                aspectRatio = new Rational(CLAMPED_BOUND, RATIONAL_SCALE);
-            } else {
-                aspectRatio = new Rational(width, height);
-            }
-        }
-
-        return new PictureInPictureParams.Builder()
-                .setAspectRatio(aspectRatio)
-                .build();
     }
 
     private static final class LifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
@@ -346,22 +324,30 @@ public final class VideoPipPatch {
 
         @Override
         public void onActivityStarted(@NonNull Activity activity) {
-            try {
-                Activity target = pipActivity != null ? pipActivity.get() : null;
-                if (target != null && target == activity) {
-                    pipActivityStopped = false;
-                    if (inBackground) {
-                        inBackground = false;
-                        stopBackgroundService();
-                    }
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "onActivityStarted failure", ex);
+            if (playbackActivity.get() == activity) {
+                playbackActivityStopped = false;
             }
         }
 
         @Override
         public void onActivityResumed(@NonNull Activity activity) {
+            // Resumed and not only started, because the activity is not stopped
+            // if the user left it for something that only partially covers it.
+            try {
+                if (!inBackground) {
+                    return;
+                }
+                if (playbackActivity.get() == activity) {
+                    // The player is updated by the app as the video is visible again.
+                    inBackground = false;
+                    VideoBackgroundService.stop();
+                } else {
+                    // The user is back in the app, but not at the video.
+                    stopBackground();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onActivityResumed failure", ex);
+            }
         }
 
         @Override
@@ -371,19 +357,12 @@ public final class VideoPipPatch {
         @Override
         public void onActivityStopped(@NonNull Activity activity) {
             try {
-                Activity target = pipActivity != null ? pipActivity.get() : null;
-                if (target != null && target != activity) {
+                if (playbackActivity.get() != activity) {
                     return;
                 }
-                if (target == activity) {
-                    pipActivityStopped = true;
-                }
-                if (inPip || inBackground) {
-                    return;
-                }
-                Player current = currentPlayer != null ? currentPlayer.get() : null;
-                if (current != null) {
-                    current.patch_refreshActive();
+                playbackActivityStopped = true;
+                if (!inPip && !inBackground) {
+                    refreshPlayer();
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "onActivityStopped failure", ex);
@@ -397,14 +376,14 @@ public final class VideoPipPatch {
         @Override
         public void onActivityDestroyed(@NonNull Activity activity) {
             try {
-                Activity target = pipActivity != null ? pipActivity.get() : null;
-                if (target == activity) {
-                    if (inBackground) {
-                        stopBackground();
-                    }
-                    pipActivity = null;
-                    pipActivityStopped = false;
+                if (playbackActivity.get() != activity) {
+                    return;
                 }
+                // No picture-in-picture change is reported if the activity is destroyed in the window.
+                inPip = false;
+                chromeHidden = false;
+                stopBackground();
+                playbackActivity.clear();
             } catch (Exception ex) {
                 Logger.printException(() -> "onActivityDestroyed failure", ex);
             }
