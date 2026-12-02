@@ -198,7 +198,7 @@ public final class GlassNavigationBarPatch {
             try {
                 if (isBarPillActive()) {
                     drawNavPill(scope);
-                } else if (isRailPillActive()) {
+                } else {
                     drawRailPill(scope);
                 }
             } catch (Exception ex) {
@@ -294,7 +294,7 @@ public final class GlassNavigationBarPatch {
     /**
      * Narrower windows show the bottom navigation bar instead of the side rail.
      */
-    static final int SIDE_RAIL_MIN_WIDTH_DP = 600;
+    private static final int SIDE_RAIL_MIN_WIDTH_DP = 600;
     private static final float SEARCH_BUTTON_GAP_DP = 10;
 
     /**
@@ -625,22 +625,17 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     public static Object getBarButtonModifier(boolean selected, @Nullable Modifier modifier) {
-        if (modifier == null) {
-            return null;
-        }
-
-        if (isRailPillActive()) {
-            // Do not clip rail items because each item spans the rail width and clipping would cut the ripple.
-            return selected ? modifier.patch_drawWithContent(BarPillDraw.INSTANCE) : modifier;
-        }
-
-        if (!isBarPillActive()) {
+        if (modifier == null || !GLASS_ENABLED) {
             return modifier;
         }
 
         final Object drawn = selected
                 ? modifier.patch_drawWithContent(BarPillDraw.INSTANCE)
                 : modifier;
+        if (!isBarPillActive()) {
+            // Side rail buttons span the width of the rail, so clipping them would cut the ripple.
+            return drawn;
+        }
 
         try {
             if (barButtonShape == null) {
@@ -960,11 +955,7 @@ public final class GlassNavigationBarPatch {
     }
 
     private static boolean isBarPillActive() {
-        return GLASS_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
-    }
-
-    private static boolean isRailPillActive() {
-        return GLASS_ENABLED && (isRailShown || getScreenWidthDp() >= SIDE_RAIL_MIN_WIDTH_DP);
+        return GLASS_ENABLED && !isRailShown && !isWideWindow();
     }
 
     private static boolean isLabelBesideIconActive() {
@@ -1024,10 +1015,19 @@ public final class GlassNavigationBarPatch {
     }
 
     private static void setRailShown(boolean shown) {
-        if (SEARCH_BUTTON_ENABLED && isRailShown != shown) {
+        if (isRailShown != shown) {
             isRailShown = shown;
-            GlassNavigationBarSearchButton.update();
+            if (SEARCH_BUTTON_ENABLED) {
+                GlassNavigationBarSearchButton.update();
+            }
         }
+    }
+
+    /**
+     * @return If the window is wide enough for the side rail instead of the bottom navigation bar.
+     */
+    static boolean isWideWindow() {
+        return getScreenWidthDp() >= SIDE_RAIL_MIN_WIDTH_DP;
     }
 
     static int getScreenWidthDp() {
@@ -1287,9 +1287,10 @@ public final class GlassNavigationBarPatch {
             return;
         }
 
+        // The pill is inset from the rail capsule, which is inset from the rail.
         final float density = getDensity();
         final float inset = BAR_PILL_INSET_DP * density;
-        final float sideInset = (RAIL_GAP_DP + BAR_PILL_INSET_DP) * density;
+        final float sideInset = RAIL_GAP_DP * density + inset;
         final float pillWidth = width - 2 * sideInset;
         final float pillHeight = height - 2 * inset;
         if (pillWidth <= 0 || pillHeight <= 0) {

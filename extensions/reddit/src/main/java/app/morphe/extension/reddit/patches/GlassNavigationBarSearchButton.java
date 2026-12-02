@@ -57,8 +57,15 @@ final class GlassNavigationBarSearchButton extends View {
 
     private static final String BUTTON_TAG = "morphe_glass_navigation_bar_search_button";
 
+    private static final String SEARCH_LINK = "reddit://reddit/search";
+
     private static final int RIPPLE_COLOR = 0x33888888;
     private static final int ICON_COLOR_LIGHT = 0xFF1C1C1E;
+
+    /**
+     * Space between the button under the side rail and the bottom of the screen.
+     */
+    private static final int RAIL_BOTTOM_MARGIN = Dim.dp16;
 
     /**
      * Space around the circle for its shadow, in pixels.
@@ -219,35 +226,23 @@ final class GlassNavigationBarSearchButton extends View {
 
     /**
      * Opens search, the same as the search field at the top of Home.
-     * Opens Reddit's search screen if Home was not shown yet.
+     * Before Home was shown, opens the search screen with its deep link instead.
      */
     static void openSearch() {
         if (searchAction != null) {
             searchAction.invoke();
-        } else {
-            openSearchScreen();
+            return;
         }
-    }
 
-    private static void openSearchScreen() {
-        try {
-            Context context = Utils.getActivity();
-            if (context == null) {
-                context = Utils.getContext();
-                if (context == null) {
-                    return;
-                }
-            }
-
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("reddit://reddit/search"));
-            intent.setPackage(context.getPackageName());
-            if (!(context instanceof Activity)) {
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            }
-            context.startActivity(intent);
-        } catch (Exception ex) {
-            Logger.printException(() -> "openSearchScreen failure", ex);
+        Activity activity = Utils.getActivity();
+        if (activity == null) {
+            Logger.printDebug(() -> "Cannot open search, no activity");
+            return;
         }
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(SEARCH_LINK));
+        intent.setPackage(activity.getPackageName());
+        activity.startActivity(intent);
     }
 
     /**
@@ -381,7 +376,7 @@ final class GlassNavigationBarSearchButton extends View {
             gravity = Gravity.BOTTOM | Gravity.START;
             viewStartMargin = startMargin - SHADOW_MARGIN;
             viewEndMargin = 0;
-            viewBottomMargin = getNavigationBarInset(button) + Dim.dp16 - SHADOW_MARGIN;
+            viewBottomMargin = getNavigationBarInset(button) + RAIL_BOTTOM_MARGIN - SHADOW_MARGIN;
         } else {
             gravity = Gravity.BOTTOM | Gravity.END;
             viewStartMargin = 0;

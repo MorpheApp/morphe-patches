@@ -187,10 +187,6 @@ public final class GlassNavigationBarTopTabs {
         return ENABLED && GlassNavigationBarPatch.isSearchButtonActive();
     }
 
-    private static boolean isWide() {
-        return GlassNavigationBarPatch.getScreenWidthDp() >= GlassNavigationBarPatch.SIDE_RAIL_MIN_WIDTH_DP;
-    }
-
     private static boolean isCapsuleActive() {
         return isActive() && GLASS_TABS;
     }
@@ -346,7 +342,7 @@ public final class GlassNavigationBarTopTabs {
             if (tabsModifier == null) {
                 Modifier weight = (Modifier) ComposeUtils.newWeightModifier(TABS_WEIGHT, true);
                 final float extraDp;
-                if (isWide()) {
+                if (GlassNavigationBarPatch.isWideWindow()) {
                     final float railWidthPx = GlassNavigationBarPatch.getRailWidthPx();
                     final float railDp = railWidthPx > 0
                             ? railWidthPx / getDensity()
@@ -403,15 +399,19 @@ public final class GlassNavigationBarTopTabs {
         if (!isActive()) {
             return height;
         }
-        return isWide() ? 0 : HEADER_HEIGHT_DP;
+        return GlassNavigationBarPatch.isWideWindow() ? 0 : HEADER_HEIGHT_DP;
     }
 
     /**
      * Injection point.
-     * Reddit's tablet tab bar leaves the label only 12dp, too short for the glass label.
+     * On wide windows the Home tab bar leaves the labels only 12dp, too short for the glass labels.
+     *
+     * @param height Height of the Home tab bar, in dp.
      */
     public static float getTabBarHeight(float height) {
-        return isActive() && isWide() ? height + TABLET_TAB_BAR_EXTRA_HEIGHT_DP : height;
+        return isActive() && GlassNavigationBarPatch.isWideWindow()
+                ? height + TABLET_TAB_BAR_EXTRA_HEIGHT_DP
+                : height;
     }
 
     /**
