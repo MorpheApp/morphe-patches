@@ -28,7 +28,10 @@ import androidx.annotation.Nullable;
 import com.reddit.launch.bottomnav.BottomNavScreen;
 import com.reddit.screen.ComposeBottomSheetScreen;
 
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 
 import app.morphe.extension.reddit.settings.Settings;
@@ -219,6 +222,16 @@ public final class GlassNavigationBarPatch {
         }
     }
 
+    private static final class BarSelection {
+        final WeakReference<Object> bar;
+        String label;
+
+        BarSelection(Object bar, String label) {
+            this.bar = new WeakReference<>(bar);
+            this.label = label;
+        }
+    }
+
     /**
      * Mask of everything except the alpha of a packed Compose sRGB color.
      */
@@ -351,10 +364,15 @@ public final class GlassNavigationBarPatch {
     @Nullable
     private static Object barButtonShape;
     /**
-     * Label of the selected bottom bar button, used by label beside icon.
+     * Invalidation signal for label beside icon, and fallback before a bar is measured.
      */
     @Nullable
     private static MutableState selectedBarLabel;
+    // Track selection per bar instance because multiple MainActivity bars can be alive at once.
+    private static final List<BarSelection> barSelections = new ArrayList<>();
+    @Nullable
+    private static Object measuringBar;
+    private static boolean measureSawSelected;
     @Nullable
     private static Object barButtonRowPolicy;
     /**
@@ -555,13 +573,32 @@ public final class GlassNavigationBarPatch {
      */
     public static boolean showBarButtonLabel(BarLabel label, boolean selected) {
         if (!selected) {
+            if (isLabelBesideIconActive() && measuringBar == null) {
+                try {
+                    invalidateBars();
+                } catch (Exception ex) {
+                    Logger.printException(() -> "showBarButtonLabel failure", ex);
+                }
+            }
             return !SELECTED_LABEL_ONLY;
         }
 
         if (isLabelBesideIconActive()) {
             try {
-                // The bar reads this while measuring, so it measures again when the selection changes.
-                getSelectedBarLabel().patch_setValue(label.patch_getLabel());
+                final String labelText = label.patch_getLabel();
+                if (measuringBar != null) {
+                    measureSawSelected = true;
+                    final BarSelection entry = findBarSelection(measuringBar);
+                    if (entry == null) {
+                        barSelections.add(new BarSelection(measuringBar, labelText));
+                        setSelectedBarLabel(labelText);
+                    } else if (!labelText.equals(entry.label)) {
+                        entry.label = labelText;
+                        setSelectedBarLabel(labelText);
+                    }
+                } else {
+                    setSelectedBarLabel(labelText);
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "showBarButtonLabel failure", ex);
             }
@@ -671,12 +708,25 @@ public final class GlassNavigationBarPatch {
             return;
         }
 
+        measuringBar = items;
+        measureSawSelected = false;
+
         try {
-            final Object selectedLabel = getSelectedBarLabel().patch_getValue();
+            final Object stateValue = getSelectedBarLabel().patch_getValue();
             final int count = items.size();
+            if (count == 0) {
+                measuringBar = null;
+                return;
+            }
+
+            final BarSelection entry = findBarSelection(items);
+            final Object selectedLabel = entry != null ? entry.label : stateValue;
+            if (!(selectedLabel instanceof String label) || label.isEmpty()) {
+                return;
+            }
 
             for (int i = 0; i < count; i++) {
-                if (((BarLabel) items.get(i)).patch_getLabel().equals(selectedLabel)) {
+                if (label.equals(((BarLabel) items.get(i)).patch_getLabel())) {
                     // The selected button gets two shares of the width.
                     final int width = total / (count + 1);
                     Arrays.fill(widths, width);
@@ -697,6 +747,27 @@ public final class GlassNavigationBarPatch {
      * @param measured Bottom bar buttons that are already measured.
      */
     public static int getBarItemWidth(int original, List<?> measured) {
+        if (measured.size() == 0 && measuringBar != null) {
+            try {
+                if (!measureSawSelected) {
+                    final BarSelection entry = findBarSelection(measuringBar);
+                    if (entry == null) {
+                        barSelections.add(new BarSelection(measuringBar, ""));
+                        if (barItemWidths != null) {
+                            invalidateBars();
+                        }
+                    } else if (!entry.label.isEmpty()) {
+                        entry.label = "";
+                        invalidateBars();
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getBarItemWidth failure", ex);
+            } finally {
+                measuringBar = null;
+            }
+        }
+
         final int[] widths = barItemWidths;
         return widths == null ? original : widths[measured.size()];
     }
@@ -885,6 +956,41 @@ public final class GlassNavigationBarPatch {
             selectedBarLabel = (MutableState) ComposeUtils.newMutableState(null);
         }
         return selectedBarLabel;
+    }
+
+    private static void invalidateBars() {
+        final MutableState state = getSelectedBarLabel();
+        final Object value = state.patch_getValue();
+        if (value instanceof String) {
+            state.patch_setValue(null);
+            state.patch_setValue(value);
+        } else {
+            state.patch_setValue(new Object());
+        }
+    }
+
+    private static void setSelectedBarLabel(String label) {
+        final MutableState state = getSelectedBarLabel();
+        if (label.equals(state.patch_getValue())) {
+            state.patch_setValue(null);
+        }
+        state.patch_setValue(label);
+    }
+
+    @Nullable
+    private static BarSelection findBarSelection(Object bar) {
+        BarSelection found = null;
+        final Iterator<BarSelection> it = barSelections.iterator();
+        while (it.hasNext()) {
+            final BarSelection entry = it.next();
+            final Object entryBar = entry.bar.get();
+            if (entryBar == null) {
+                it.remove();
+            } else if (entryBar == bar) {
+                found = entry;
+            }
+        }
+        return found;
     }
 
     static float getTopBarButtonGlassHeightPx() {
