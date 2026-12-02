@@ -26,6 +26,7 @@ jobs:
     outputs:
       triage: ${{ steps.check.outputs.triage }}
       version_problems: ${{ steps.check.outputs.version_problems }}
+      experimental: ${{ steps.check.outputs.experimental }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -98,6 +99,7 @@ jobs:
         env:
           DECISION: ${{ needs.analyze.outputs.decision }}
           VERSION_PROBLEMS: ${{ needs.check-template.outputs.version_problems }}
+          EXPERIMENTAL: ${{ needs.check-template.outputs.experimental }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           # Changes are only applied when this repository variable is "live".
           # Otherwise, the planned changes are only written to the job summary.

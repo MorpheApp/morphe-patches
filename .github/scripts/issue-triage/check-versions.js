@@ -1,6 +1,7 @@
 // Checks the patches version and app version of a bug report.
 // Bug reports for outdated patches, for an app version that the patches do not list as compatible,
 // or with a missing or invalid version are closed with a comment by apply.js, after the duplicate check.
+// Bug reports for an app version that the patches list as experimental get the experimental label.
 
 const { parseForm } = require('./common.js');
 
@@ -112,14 +113,33 @@ function patchesVersionStatus(version, patchesVersions) {
   return 'invalid';
 }
 
-function parseCompatibleVersions(kotlinSource) {
-  return [...kotlinSource.matchAll(/\bversion\s*=\s*"([^"]+)"/g)].map((match) => match[1]);
+/**
+ * Returns the app targets of a Constants.kt file, as a list of { version, experimental }.
+ * Each AppTarget ends at the first line that starts with a closing parenthesis.
+ */
+function parseAppTargets(kotlinSource) {
+  return kotlinSource
+    .split(/\bAppTarget\s*\(/)
+    .slice(1)
+    .map((part) => part.split(/\n\s*\)/)[0])
+    .map((target) => ({
+      version: (/\bversion\s*=\s*"([^"]+)"/.exec(target) || [])[1],
+      experimental: /\bisExperimental\s*=\s*true\b/.test(target),
+    }))
+    .filter((target) => target.version);
 }
 
+/**
+ * Returns the compatible app versions of each app, and the versions that are experimental.
+ * A version is experimental if a branch lists it as experimental and no branch lists it as stable.
+ */
 async function compatibleAppVersions(github, owner, repo, core) {
   const versions = {};
+  const experimental = {};
   for (const [app, path] of Object.entries(APP_CONSTANTS)) {
     versions[app] = new Set();
+    const experimentalVersions = new Set();
+    const stableVersions = new Set();
     for (const ref of BRANCHES) {
       let content;
       try {
@@ -130,13 +150,17 @@ async function compatibleAppVersions(github, owner, repo, core) {
         core.warning(`${path} was not found on ${ref}`);
         continue;
       }
-      parseCompatibleVersions(content).forEach((version) => versions[app].add(version));
+      for (const target of parseAppTargets(content)) {
+        versions[app].add(target.version);
+        (target.experimental ? experimentalVersions : stableVersions).add(target.version);
+      }
     }
+    experimental[app] = new Set([...experimentalVersions].filter((version) => !stableVersions.has(version)));
     if (versions[app].size === 0) {
       core.warning(`No compatible versions found for ${app}, its app versions are not checked`);
     }
   }
-  return versions;
+  return { versions, experimental };
 }
 
 /**
@@ -205,6 +229,16 @@ function findVersionProblems(fields, patchesVersions, appVersions) {
 }
 
 /**
+ * Returns true if the app version of a bug report is an experimental version of the selected app.
+ */
+function isExperimentalAppVersion(fields, experimentalVersions) {
+  const selected = SELECTED_APPS[fields['App']];
+  const appVersion = parseAppVersion(fields['App version']);
+  if (!selected || !appVersion) return false;
+  return selected.some((app) => experimentalVersions[app] && experimentalVersions[app].has(appVersion));
+}
+
+/**
  * Returns true if the issue body is a bug report with version fields.
  */
 function hasVersionFields(body) {
@@ -213,25 +247,32 @@ function hasVersionFields(body) {
 }
 
 /**
- * Returns the problems found with the versions of the issue, as comment lines.
- * The list is empty if the versions are supported, or if the issue is not a bug report.
+ * Returns the problems found with the versions of the issue, as comment lines, and whether the app version
+ * is experimental. The list is empty if the versions are supported, or if the issue is not a bug report.
  */
 async function checkVersions({ github, core, owner, repo, issue }) {
   // Only bug reports have version fields.
-  if (!hasVersionFields(issue.body)) return [];
+  if (!hasVersionFields(issue.body)) return { problems: [], experimental: false };
   const fields = parseForm(issue.body);
 
   const releases = (await github.rest.repos.listReleases({ owner, repo, per_page: 50 })).data;
   const patchesVersions = acceptedPatchesVersions(releases, Date.now());
-  const appVersions = await compatibleAppVersions(github, owner, repo, core);
+  const { versions: appVersions, experimental: experimentalVersions } = await compatibleAppVersions(
+    github,
+    owner,
+    repo,
+    core
+  );
 
   const problems = findVersionProblems(fields, patchesVersions, appVersions);
+  const experimental = isExperimentalAppVersion(fields, experimentalVersions);
+  if (experimental) core.info(`#${issue.number} is for an experimental app version`);
   if (problems.length === 0) {
     core.info(`#${issue.number} versions are supported`);
   } else {
     core.info(`#${issue.number}: ${problems.join(', ')}`);
   }
-  return problems;
+  return { problems, experimental };
 }
 
 module.exports = {
@@ -243,5 +284,6 @@ module.exports = {
   patchesVersionStatus,
   compareVersions,
   parseAppVersion,
-  parseCompatibleVersions,
+  parseAppTargets,
+  isExperimentalAppVersion,
 };
