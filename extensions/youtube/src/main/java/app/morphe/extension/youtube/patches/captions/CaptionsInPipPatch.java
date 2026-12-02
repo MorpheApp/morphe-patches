@@ -7,9 +7,15 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import android.app.Activity;
+import android.os.Build;
+import android.view.View;
+
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public class CaptionsInPipPatch {
@@ -29,7 +35,23 @@ public class CaptionsInPipPatch {
      * @return If the overlay must be shown, even though the player type hides it.
      */
     public static boolean showInPip(String overlayName, Enum<?> playerType) {
-        return !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(playerType.name());
+        boolean show = !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(playerType.name());
+        if (CaptionPlaybackTrace.enabled() && CAPTIONS_OVERLAY.equals(overlayName)) {
+            CaptionPlaybackTrace.legacyGate(playerType, show);
+        }
+        return show;
+    }
+
+    /** Called only for the native captions view at the watch player's attachment gate. */
+    public static boolean allowMiniplayerCaptions(View overlay, boolean nativeAllowed) {
+        boolean allowed = nativeAllowed;
+        if (!allowed && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
+            Activity activity = Utils.getActivity();
+            allowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
+                    || activity != null && !activity.isInPictureInPictureMode();
+        }
+        CaptionPlaybackTrace.miniplayerGate(overlay, nativeAllowed, allowed);
+        return allowed;
     }
 
     /**

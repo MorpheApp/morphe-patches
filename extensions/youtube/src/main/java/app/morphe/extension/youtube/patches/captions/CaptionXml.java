@@ -88,7 +88,7 @@ final class CaptionXml {
                     ? document
                     : null;
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Unsupported caption document", ex);
+            Logger.printInfo(() -> "Unsupported caption document" + ": " + ex.getClass().getSimpleName());
             return null;
         }
     }

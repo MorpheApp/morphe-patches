@@ -4,18 +4,29 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3891
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ *
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
 
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.SubscriptSpan;
+import android.text.style.SuperscriptSpan;
+
 import androidx.annotation.Nullable;
 
 import org.w3c.dom.Document;
+import org.xml.sax.Attributes;
 
 import java.io.ByteArrayInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 
@@ -49,9 +60,20 @@ public class TranslatedCaptionPensPatch {
     private static final ThreadLocal<Boolean> isAutoTranslatedTrack = new ThreadLocal<>();
 
     /**
-     * If the caption track parsed on the current thread is an auto-translated automatic caption track.
+     * If the caption track parsed on the current thread is an automatic caption track.
      */
-    private static final ThreadLocal<Boolean> isTranslatedAutomaticTrack = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> isParsedAutomaticTrack = new ThreadLocal<>();
+
+    private static final ThreadLocal<Boolean> isTranslatedPublisherTrack = new ThreadLocal<>();
+    private static final ThreadLocal<Set<Integer>> visiblePublisherPens = new ThreadLocal<>();
+
+    static boolean isParsedAutomatic() {
+        return Boolean.TRUE.equals(isParsedAutomaticTrack.get());
+    }
+
+    static boolean isAutoTranslated() {
+        return Boolean.TRUE.equals(isAutoTranslatedTrack.get());
+    }
 
     /**
      * Injection point.
@@ -61,9 +83,18 @@ public class TranslatedCaptionPensPatch {
      * @param request Caption request, or any other request handled by the same code.
      */
     public static void setParsedRequest(@Nullable Object request) {
+        setParsedRequest(request, "file-cache");
+    }
+
+    public static void setResponseParsedRequest(@Nullable Object request) {
+        setParsedRequest(request, "response");
+    }
+
+    private static void setParsedRequest(@Nullable Object request, String path) {
         boolean translated = false;
         boolean automatic = false;
-        Object parsedTrack = null;
+        boolean publisher = false;
+        PreferredCaptionLanguagePatch.CaptionTrackInterface parsedTrack = null;
         try {
             if (request instanceof CaptionRequestInterface captionRequest
                     && captionRequest.patch_getCaptionTrack() instanceof PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
@@ -73,15 +104,23 @@ public class TranslatedCaptionPensPatch {
                 translated = vssId.startsWith("t");
                 automatic = track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface autoTrack
                         && AutoTranslateCaptionsPatch.isAutomaticCaption(vssId, autoTrack.patch_getUrl());
+                publisher = translated && !automatic && vssId.startsWith("t.");
             }
         } catch (RuntimeException | LinkageError ex) {
             Logger.printException(() -> "setParsedRequest failure", ex);
         }
         // A failed native getter must not leave the previous track state enabled.
+        visiblePublisherPens.remove();
+        isTranslatedPublisherTrack.set(publisher);
         isAutoTranslatedTrack.set(translated);
-        isTranslatedAutomaticTrack.set(translated && automatic);
+        isParsedAutomaticTrack.set(automatic);
         CaptionTracks.setTrack(parsedTrack);
         StableCaptionBlocks.setAutomaticTrack(automatic);
+        if (CaptionWidthTrace.enabled()) {
+            CaptionWidthTrace.parser(request, path, parsedTrack);
+            CaptionWidthTrace.log("track", "hasTrack=" + (parsedTrack != null)
+                    + " automatic=" + automatic + " translated=" + translated);
+        }
     }
 
     /**
@@ -90,13 +129,32 @@ public class TranslatedCaptionPensPatch {
      * <p>Called before a caption track file is decoded.
      */
     public static InputStream repairInput(@Nullable InputStream input) throws IOException {
-        boolean repair = Boolean.TRUE.equals(isTranslatedAutomaticTrack.get());
-        if (input == null || (!repair && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
+        return repairInput(input, false);
+    }
+
+    /** The existing native publisher bridge is installed on this YouTube version. */
+    public static InputStream repairPublisherInput(@Nullable InputStream input) throws IOException {
+        return repairInput(input, Boolean.TRUE.equals(isTranslatedPublisherTrack.get()));
+    }
+
+    private static InputStream repairInput(@Nullable InputStream input, boolean publisher) throws IOException {
+        visiblePublisherPens.remove();
+        boolean repair = isAutoTranslated() && isParsedAutomatic();
+        if (input == null || (!publisher && !repair
+                && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
         CaptionInputReplay.Copy copy = CaptionInputReplay.copy(input, CaptionXml.MAX_BYTES);
-        if (!copy.complete) return copy.input;
+        if (!copy.complete) {
+            if (CaptionWidthTrace.enabled()) CaptionWidthTrace.log("diag-input",
+                    "request=" + CaptionWidthTrace.parserRequest() + " status=incomplete");
+            return copy.input;
+        }
         Document document = CaptionXml.read(copy.bytes);
         // Capture the source captions before the repair removes events from the document.
         StableCaptionBlocks.capture(document);
+        if (publisher) {
+            Set<Integer> pens = TranslatedPublisherPenPolicy.visiblePens(document);
+            if (!pens.isEmpty()) visiblePublisherPens.set(pens);
+        }
         byte[] repaired = repair
                 ? TranslatedRollingCaptionPolicy.repair(copy.bytes, document)
                 : copy.bytes;
@@ -113,6 +171,36 @@ public class TranslatedCaptionPensPatch {
         };
     }
 
+    static boolean preservesPublisherPens() {
+        return visiblePublisherPens.get() != null;
+    }
+
+    /** The legacy pen treats uppercase white as an unset color. Keep explicitly authored white. */
+    public static String explicitForegroundColor(String color, Attributes attributes) {
+        if (!"#FFFFFF".equals(color) || !"#FFFFFF".equals(attributes.getValue("fc"))) return color;
+        if (!isAutoTranslated()) return "#ffffff";
+        Set<Integer> pens = visiblePublisherPens.get();
+        if (pens != null) {
+            try {
+                if (pens.contains(Integer.parseInt(attributes.getValue("id")))) return "#ffffff";
+            } catch (NumberFormatException ignored) {
+                // Leave the native default in place for an undefined pen.
+            }
+        }
+        return color;
+    }
+
+    /** Apply the parsed script offset using the same styled text passed to the native row. */
+    public static void applyScriptOffset(SpannableStringBuilder text, int offset) {
+        if (!isAutoTranslated()) applyScriptOffsetToRange(text, 0, text.length(), offset);
+    }
+
+    static void applyScriptOffsetToRange(Spannable text, int start, int end, int offset) {
+        if ((offset != 0 && offset != 2) || start == end) return;
+        text.setSpan(offset == 0 ? new SubscriptSpan() : new SuperscriptSpan(),
+                start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
+
     /**
      * Injection point.
      *
@@ -125,8 +213,8 @@ public class TranslatedCaptionPensPatch {
      * @return The pen id to use.
      */
     public static int getPenId(int penId) {
-        return Boolean.TRUE.equals(isAutoTranslatedTrack.get())
-                ? DEFAULT_PEN_ID
-                : penId;
+        if (!isAutoTranslated()) return penId;
+        Set<Integer> pens = visiblePublisherPens.get();
+        return pens != null && pens.contains(penId) ? penId : DEFAULT_PEN_ID;
     }
 }

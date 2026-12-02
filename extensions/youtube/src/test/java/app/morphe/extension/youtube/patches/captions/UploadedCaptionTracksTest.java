@@ -11,11 +11,74 @@ import static org.junit.Assert.*;
 
 import org.junit.Test;
 
+import java.lang.ref.Reference;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class UploadedCaptionTracksTest {
+    @Test
+    public void callbackMustBelongToTheExactHandlerRequestAndPlaybackCatalog() {
+        Object handler = new Object(), catalog = new Object();
+        // The native request can compare equal across two loads of the same track.
+        Object request = new String("same track");
+        Object repeated = new String("same track");
+        assertEquals(request, repeated);
+        var origin = new CaptionTracks.NativeRequest(new WeakReference<>(handler),
+                new WeakReference<>(request), new WeakReference<>(catalog));
+        assertTrue(origin.matches(handler, request, catalog));
+        assertFalse(origin.matches(handler, repeated, catalog));
+        assertFalse(origin.matches(new Object(), request, catalog));
+        assertFalse(origin.matches(handler, request, new Object()));
+        assertFalse(origin.matches(handler, request, null));
+        var auth = app.morphe.extension.shared.innertube.utils.AuthUtils.isIncognito();
+        try {
+            app.morphe.extension.shared.innertube.utils.AuthUtils.setIncognitoStatus(!auth);
+            assertFalse(origin.matches(handler, request, catalog));
+        } finally {
+            app.morphe.extension.shared.innertube.utils.AuthUtils.setIncognitoStatus(auth);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    public void capturingSelectedSingleAsrKeepsTheMeasuredBlockPath() throws Exception {
+        var type = Class.forName(CaptionTracks.class.getName() + "$Track");
+        var constructor = type.getDeclaredConstructor(
+                String.class, String.class, String.class, String.class, boolean.class, boolean.class);
+        constructor.setAccessible(true);
+        String id = "26P1KyvrmjI";
+        Object track = constructor.newInstance("source", "en", null, id, true, false);
+        var parsingField = CaptionTracks.class.getDeclaredField("parsing");
+        var videoField = CaptionTracks.class.getDeclaredField("video");
+        var sessionField = CaptionTracks.class.getDeclaredField("translatedSession");
+        for (var field : List.of(parsingField, videoField, sessionField)) field.setAccessible(true);
+        var parsing = (ThreadLocal<Object>) parsingField.get(null);
+        Object oldVideo = videoField.get(null);
+        Object oldSession = sessionField.get(null);
+        try {
+            videoField.set(null, id);
+            sessionField.set(null, null);
+            parsing.set(track);
+            var state = new StableCaptionBlocks.State(true);
+            state.policy = StableCaptionBlockPolicy.parse(CaptionXml.read("""
+                    <timedtext format='3'><body><w t='0' id='1'/>
+                    <p w='1' t='1000' d='2000'>Stable text</p></body></timedtext>
+                    """.getBytes(StandardCharsets.UTF_8)));
+            assertNotNull(state.policy);
+            CaptionTracks.observe(null, state);
+            assertNotNull(state.captured);
+            assertNull("a single source needs a measured plan, not a translation session", state.translation);
+        } finally {
+            sessionField.set(null, oldSession);
+            videoField.set(null, oldVideo);
+            parsing.remove();
+        }
+    }
+
     @SuppressWarnings("unchecked")
     @Test
     public void prefetchedNativeTrackKeepsMetadataWithoutReplacingSelectedSession() throws Exception {
@@ -44,7 +107,7 @@ public class UploadedCaptionTracksTest {
                         .getBytes(StandardCharsets.UTF_8)),
                 state);
             assertNotNull("cached prefetch must remain capturable when selected later", state.captured);
-            assertNotNull(state.policy);
+            assertNull("provider metadata cannot enable measured Stable Blocks", state.policy);
             assertNull("prefetch cannot become the active output", state.translation);
             assertSame(oldSession, sessionField.get(null));
         } finally {
@@ -90,6 +153,47 @@ public class UploadedCaptionTracksTest {
         var translated = new Track(
             "tr", "t.en.tr", "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=en&tlang=tr");
         assertNull(CaptionTracks.findUploadedTrack(List.of(asr, translated), "tr"));
+    }
+
+    @Test
+    public void originalSecondaryUsesAnAsrTrackBeforeTranslation() {
+        var asr = new Track("ja", "a.ja",
+                "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=ja&kind=asr");
+        var translated = new Track("ja", "t.en.ja",
+                "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=en&tlang=ja");
+        var authored = authored("ja");
+        var regionalAsr = new Track("ja-JP", "a.ja-JP", asr.url().replace("lang=ja", "lang=ja-JP"));
+        var otherVideo = new Track("ja", ".ja", authored.url().replace("26P1KyvrmjI", "P6pcTK0wTYA"));
+        assertSame(asr, track(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(translated, otherVideo, asr), "26P1KyvrmjI", "ja", "en")));
+        assertSame(authored, track(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(regionalAsr, authored), "26P1KyvrmjI", "ja-JP", "en")));
+        assertSame(regionalAsr, PreferredCaptionLanguagePatch.findOriginalTrack(
+                List.of(authored, regionalAsr), "26P1KyvrmjI", "ja-JP"));
+        assertNull(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(translated, otherVideo), "26P1KyvrmjI", "ja", "en"));
+        assertNull(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(authored, asr), "26P1KyvrmjI", "ja-JP", "ja"));
+    }
+
+    @Test
+    public void originalSecondaryDoesNotRepeatTheResolvedDirectTrackLanguage() {
+        var generic = authored("pt");
+        assertNull(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(generic), "26P1KyvrmjI", "pt-PT", "pt"));
+        var european = authored("pt-PT");
+        assertSame(european, track(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(european, generic), "26P1KyvrmjI", "pt-PT", "pt-BR")));
+    }
+
+    @Test
+    public void originalSecondaryCanKeepADirectTrackInALanguageWithoutTranslationSupport() {
+        var uncommon = authored("qaa");
+        assertSame(uncommon, track(CaptionTracks.findOriginalSecondaryTrack(
+                List.of(uncommon), "26P1KyvrmjI", "qaa", "en")));
+        assertEquals("qaa", CaptionTracks.originalSecondaryOutput("qaa", "en", "en", true, true));
+        assertNull(CaptionTracks.originalSecondaryOutput("qaa", "en", "en", false, true));
+        assertEquals("qaa", CaptionTracks.originalSecondaryOutput("qaa", "qaa", "en", false, true));
     }
     @Test
     public void regionsAndScriptsDoNotCollapse() {
@@ -145,6 +249,71 @@ public class UploadedCaptionTracksTest {
             disabled.set(null, oldDisabled);
         }
     }
+
+    @Test
+    public void lateUploadedResultOnlyReloadsWhileCaptionsAreEnabled() throws Exception {
+        var type = CaptionTracks.class;
+        var disabled = type.getDeclaredField("selectionDisabled");
+        var uploadedHandler = type.getDeclaredField("uploadedHandler");
+        var selectedHandler = type.getDeclaredField("selectedHandler");
+        var uploadedCatalog = type.getDeclaredField("uploadedCatalog");
+        var reload = type.getDeclaredMethod("reloadUploaded");
+        disabled.setAccessible(true);
+        uploadedHandler.setAccessible(true);
+        selectedHandler.setAccessible(true);
+        uploadedCatalog.setAccessible(true);
+        reload.setAccessible(true);
+        final boolean oldDisabled = disabled.getBoolean(null);
+        Object oldHandler = uploadedHandler.get(null);
+        Object oldSelectedHandler = selectedHandler.get(null);
+        Object oldCatalog = uploadedCatalog.get(null);
+
+        AtomicInteger reloads = new AtomicInteger();
+        Object catalog = new Object();
+        Object[] currentCatalog = { catalog };
+        var manager = (PreferredCaptionLanguagePatch.SubtitleManagerInterface) Proxy.newProxyInstance(
+                getClass().getClassLoader(), new Class<?>[]{PreferredCaptionLanguagePatch.SubtitleManagerInterface.class},
+                (proxy, method, args) -> currentCatalog[0]);
+        var handler = new CaptionTracks.CaptionTrackHandlerInterface() {
+            @Override public PreferredCaptionLanguagePatch.SubtitleManagerInterface patch_getCaptionManager() { return manager; }
+            @Override
+            public void patch_fetchCaption(Object track, CaptionTracks.UploadedCaptionCallback callback) {
+                fail("Reload must use the selected native track");
+            }
+
+            @Override
+            public void patch_reloadCaption() {
+                reloads.incrementAndGet();
+            }
+
+            @Override
+            public void patch_updateCaption(long time, float speed) {
+                fail("Reload must not advance the playback clock");
+            }
+        };
+        try {
+            uploadedHandler.set(null, new WeakReference<>(handler));
+            selectedHandler.set(null, new WeakReference<>(handler));
+            uploadedCatalog.set(null, new WeakReference<>(catalog));
+            disabled.setBoolean(null, false);
+            reload.invoke(null);
+            assertEquals(1, reloads.get());
+            disabled.setBoolean(null, false);
+            currentCatalog[0] = new Object();
+            reload.invoke(null);
+            assertEquals(1, reloads.get());
+            disabled.setBoolean(null, true);
+            reload.invoke(null);
+            assertEquals(1, reloads.get());
+        } finally {
+            disabled.setBoolean(null, oldDisabled);
+            uploadedHandler.set(null, oldHandler);
+            selectedHandler.set(null, oldSelectedHandler);
+            uploadedCatalog.set(null, oldCatalog);
+            Reference.reachabilityFence(handler);
+        }
+    }
+
     @Test
     public void appDefaultCanUseGenericUploadedLanguage() {
         var english = authored("en");

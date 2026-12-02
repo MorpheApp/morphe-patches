@@ -124,6 +124,23 @@ internal object TimedTextSegmentElementFingerprint : Fingerprint(
     )
 )
 
+/** Native <pen> handler, locating the script-offset field and the authored foreground assignment. */
+internal object TimedTextPenDefinitionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/util/Deque;", "Lorg/xml/sax/Attributes;", "Ljava/lang/String;"),
+    filters = listOf(
+        string("of"),
+        fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterWithin(7)),
+        string("fc"),
+        string("#FFFFFF", location = MatchAfterWithin(5)),
+        methodCall(parameters = listOf("Lorg/xml/sax/Attributes;", "Ljava/lang/String;", "[Ljava/lang/String;"),
+            returnType = "Ljava/lang/String;", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/String;", location = MatchAfterImmediately()),
+        string("fo"),
+    ),
+)
+
 /**
  * Parses a cached caption track file.
  */
@@ -354,18 +371,9 @@ internal object CaptionTracksManagerTranslationSourceFingerprint : Fingerprint(
     )
 )
 
-/**
- * Audio track change of the subtitle manager. Finds the new audio track in the caption metadata,
- * then selects the caption track of the new audio track that matches the selected caption track.
- *
- * @param metadataField Caption metadata field of the caption tracks manager.
- * @param audioTrackField Current audio track field of the caption tracks manager.
- * @param trackType Caption track class.
- */
-internal class CaptionAudioTrackChangeFingerprint(
-    metadataField: FieldReference,
-    audioTrackField: FieldReference,
-    trackType: String
+/** Identifies the audio list checked by the direct-caption getter. */
+internal class CaptionAudioCatalogFingerprint(
+    metadata: FieldReference, captions: FieldReference, selectedAudio: FieldReference,
 ) : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;"),
@@ -981,12 +989,16 @@ private val captionCueType
  * Caption window visibility is independent of its nonempty styled text.
  * The class is the settings of a caption cue.
  */
-internal object CaptionSettingsVisibilityFingerprint : Fingerprint(
+internal object CaptionSettingsPlacementFingerprint : Fingerprint(
     definingClass = { captionSettingsType },
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
     filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
         fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
         string("ap=%d, ah=%d, av=%d, vs=%b, sd=%b")
     )
@@ -1003,6 +1015,23 @@ internal object CaptionDefaultSettingsFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", type = { captionSettingsType })
     )
 )
+
+/** The fields the native row uses before falling back to Android's background. */
+internal fun getCaptionAuthoredBackgroundFingerprint(cueType: String, settingsType: String) = object : Fingerprint(
+    classFingerprint = CaptionWindowBackgroundColorFingerprint,
+    returnType = "I",
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = cueType),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = cueType, type = settingsType),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = settingsType, type = "L",
+            location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
+        methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
+        methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
+    ),
+) {}
 
 /**
  * Returns the caption cues shown at a video time. The cues are of [CaptionCueToStringFingerprint].
@@ -1100,7 +1129,7 @@ internal object CaptionWindowMeasureFingerprint : Fingerprint(
 
 /** Final font size setter shared by the native caption renderers. */
 internal object CaptionWindowFontSizeFingerprint : Fingerprint(
-    classFingerprint = CaptionWindowMeasureFingerprint,
+    definingClass = SUBTITLE_WINDOW_VIEW_CLASS,
     returnType = "V",
     parameters = listOf("F"),
     filters = listOf(
@@ -1112,7 +1141,7 @@ internal object CaptionWindowFontSizeFingerprint : Fingerprint(
 
 /** Resolves the window's effective row background, including native cue overrides. */
 internal object CaptionWindowBackgroundColorFingerprint : Fingerprint(
-    classFingerprint = CaptionWindowMeasureFingerprint,
+    definingClass = SUBTITLE_WINDOW_VIEW_CLASS,
     returnType = "I",
     parameters = listOf(),
     filters = listOf(
@@ -1138,6 +1167,29 @@ internal object CaptionRowSetTextFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Ljava/lang/CharSequence;")
+)
+
+/** The native text-width calculation subtracts row padding only on its padded layout path. */
+internal object CaptionRowTextWidthFingerprint : Fingerprint(
+    classFingerprint = CaptionRowLayoutFingerprint,
+    returnType = "I",
+    parameters = listOf("Ljava/lang/CharSequence;", "I"),
+    filters = listOf(
+        string("Edge type %d is not supported."),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
+        methodCall(smali = "Ljava/lang/Math;->ceil(D)D"),
+        methodCall(smali = "Ljava/lang/Math;->min(II)I")
+    )
+)
+
+/** Width of the longest drawn line, used to size a native caption row. */
+internal object CaptionRowMeasuredWidthFingerprint : Fingerprint(
+    classFingerprint = CaptionRowLayoutFingerprint,
+    returnType = "I",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/text/StaticLayout;->getLineMax(I)F")
+    )
 )
 
 internal const val CAPTION_STATIC_LAYOUT_PARAMETERS =
@@ -1182,7 +1234,13 @@ internal fun getCaptionOverlayLayoutFingerprint(cueType: String) = object : Fing
     classFingerprint = getCaptionOverlayPresenterFingerprint(cueType),
     name = "onLayout",
     returnType = "V",
-    parameters = listOf("Z", "I", "I", "I", "I")
+    parameters = listOf("Z", "I", "I", "I", "I"),
+    filters = List(4) { methodCall(definingClass = "this", parameters = listOf("I"), returnType = "I") } +
+            methodCall(
+                definingClass = "this",
+                parameters = listOf(SUBTITLE_WINDOW_VIEW_CLASS, cueType, "I", "I", "I", "I"),
+                returnType = "V"
+            )
 ) {}
 
 /**

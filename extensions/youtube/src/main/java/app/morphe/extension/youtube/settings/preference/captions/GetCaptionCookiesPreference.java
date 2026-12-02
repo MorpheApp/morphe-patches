@@ -16,10 +16,10 @@ import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -32,7 +32,18 @@ public class GetCaptionCookiesPreference extends Preference implements Preferenc
     {
         setSelectable(true);
         setOnPreferenceClickListener(this);
-        setEnabled(Settings.SET_CAPTION_COOKIES.get());
+    }
+
+    private boolean loading;
+
+    @Override
+    public boolean isEnabled() {
+        return !loading && super.isEnabled();
+    }
+
+    @Override
+    public CharSequence getSummary() {
+        return loading ? str("morphe_get_caption_cookies_loading") : super.getSummary();
     }
 
     private final List<String> COOKIES_HEADER_KEYS = Arrays.asList(
@@ -66,12 +77,25 @@ public class GetCaptionCookiesPreference extends Preference implements Preferenc
 
     @Override
     public boolean onPreferenceClick(Preference preference) {
-        String newValue = fetchCookieString();
+        if (!isEnabled() || !Settings.SET_CAPTION_COOKIES.get()) return true;
+        loading = true;
+        notifyChanged();
+        String previous = Settings.CAPTION_COOKIES.get();
+        Utils.runOnBackgroundThread(() -> {
+            String newValue = fetchCookieString();
+            Utils.runOnMainThread(() -> finishFetch(newValue, previous));
+        });
+        return true;
+    }
 
+    private void finishFetch(String newValue, String previous) {
+        loading = false;
+        notifyChanged();
+        if (!Settings.SET_CAPTION_COOKIES.get() || !previous.equals(Settings.CAPTION_COOKIES.get())) return;
         if (Utils.isNotEmpty(newValue)) {
             String cookieString = Settings.CAPTION_COOKIES.get();
             if (!newValue.equals(cookieString)) {
-                Logger.printDebug(() -> "new Cookies loaded: " + newValue);
+                Logger.printDebug(() -> "Loaded new caption cookies");
 
                 Settings.CAPTION_COOKIES.save(newValue);
                 AbstractPreferenceFragment.setRestartNeeded();
@@ -83,8 +107,6 @@ public class GetCaptionCookiesPreference extends Preference implements Preferenc
         } else {
             Utils.showSnackbarShort(str("morphe_get_caption_cookies_failed"));
         }
-
-        return true;
     }
 
     private String fetchCookieString() {
@@ -92,9 +114,9 @@ public class GetCaptionCookiesPreference extends Preference implements Preferenc
 
         try {
             final long start = System.currentTimeMillis();
-            setCookies = Utils.submitOnBackgroundThread(() -> {
-                final int connectionTimeoutMillis = 5000;
-                HttpURLConnection connection = Requester.openConnection(YOUTUBE_SERVICE_WORKER_URL);
+            final int connectionTimeoutMillis = 5000;
+            HttpURLConnection connection = Requester.openConnection(YOUTUBE_SERVICE_WORKER_URL);
+            try {
                 connection.setRequestMethod("GET");
                 connection.setRequestProperty("User-Agent", USER_AGENT);
                 connection.setRequestProperty("Referer", YOUTUBE_URL);
@@ -103,21 +125,19 @@ public class GetCaptionCookiesPreference extends Preference implements Preferenc
                 connection.setInstanceFollowRedirects(true);
                 connection.setConnectTimeout(connectionTimeoutMillis);
                 connection.setReadTimeout(connectionTimeoutMillis);
-                final int responseCode = connection.getResponseCode();
-                if (responseCode == HttpURLConnection.HTTP_OK) {
-                    List<String> cookies = connection.getHeaderFields().get("Set-Cookie");
-                    connection.disconnect();
-                    return cookies;
+                if (connection.getResponseCode() == HttpURLConnection.HTTP_OK) {
+                    setCookies = connection.getHeaderFields().get("Set-Cookie");
                 }
+            } finally {
                 connection.disconnect();
-                return null;
-            }).get();
+            }
             Logger.printDebug(() -> "Fetch took " + (System.currentTimeMillis() - start) + "ms");
-        } catch (ExecutionException | InterruptedException ex) {
+            return parseSetCookieToCookieString(setCookies);
+        } catch (IOException | RuntimeException ex) {
             Logger.printException(() -> "Could not fetch cookie string", ex);
         }
 
-        return parseSetCookieToCookieString(setCookies);
+        return "";
     }
 
     private String parseSetCookieToCookieString(List<String> setCookies) {

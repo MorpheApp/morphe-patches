@@ -102,6 +102,11 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
         }
     }
 
+    @Nullable
+    protected CharSequence confirmationButtonText() {
+        return null;
+    }
+
     @Override
     protected void showDialog(Bundle state) {
         try {
@@ -120,7 +125,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
                     getTitle() != null ? getTitle().toString() : "", // Title.
                     null,     // Message is replaced by EditText.
                     editText, // Pass the EditText.
-                    null,     // OK button text.
+                    confirmationButtonText(),
                     () -> {
                         // OK button action. Persist the EditText value when OK is clicked.
                         String newValue = editText.getText().toString();

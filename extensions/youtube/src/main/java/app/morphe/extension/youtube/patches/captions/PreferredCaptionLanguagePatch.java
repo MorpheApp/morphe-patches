@@ -209,7 +209,8 @@ public class PreferredCaptionLanguagePatch {
                 if (original != null) return recordProgrammaticSelection(original);
             }
 
-            boolean dual = CaptionTracks.dualCaptionEnabled();
+            CaptionOriginalLanguage.observeSecondaryAsr(subtitleManager, originalTrack);
+            boolean dual = CaptionTracks.dualCaptionEnabledForTrack(originalTrack);
             if (!dual && ("off".equalsIgnoreCase(prefLang) || userSelectedTrack.get())) return originalTrack;
             Locale appLocale = Requester.getAppLocale();
             List<String> targets = CaptionLanguage.orderedTargets(appLocale, CaptionLanguage.preferredOrder());
@@ -388,7 +389,8 @@ public class PreferredCaptionLanguagePatch {
                 String recent = CaptionLanguageMenu.remember(previous, track.patch_getLanguageCode());
                 if (!previous.equals(recent)) Settings.CAPTION_RECENT_LANGUAGES.save(recent);
             }
-            final boolean dual = CaptionTracks.dualCaptionEnabled();
+            CaptionOriginalLanguage.observeSecondaryAsr(subtitleManager, track);
+            final boolean dual = CaptionTracks.dualCaptionEnabledForTrack(track);
             if (userSelection && dual
                     && track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
                     && CaptionTracks.sourceIdentity(original) != null) userSelectedTrack.set(true);
@@ -405,7 +407,7 @@ public class PreferredCaptionLanguagePatch {
                 return track;
             }
             if (StableCaptionBlocks.isEnabled() && (track == null || isExplicitlyDisabled(track))) {
-                CaptionTracks.onSelectedTrack(null);
+                CaptionTracks.onSelectionCleared(subtitleManager);
                 return track;
             }
             Logger.printDebug(() -> "onSetSubtitleTrack track: " + track

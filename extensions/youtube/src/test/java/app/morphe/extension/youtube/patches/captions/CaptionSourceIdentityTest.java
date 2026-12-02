@@ -33,4 +33,20 @@ public class CaptionSourceIdentityTest {
         assertFalse(AutoTranslateCaptionsPatch.isTranslationTrack(track("en","https://example.com/","a.en")));
         assertFalse(AutoTranslateCaptionsPatch.isTranslationTrack(track("en",null,"a.en")));
     }
+
+    @Test public void sourceIdentityDoesNotCollapseDistinctRegionsScriptsOrAsrVariants() {
+        String english = URL.replace("lang=en", "lang=en-GB");
+        assertNotNull(CaptionTracks.sourceIdentity(track("en-GB", english, "a.en-GB")));
+        assertNull(CaptionTracks.sourceIdentity(track("en-US", english, "a.en-GB")));
+        assertNull(CaptionTracks.sourceIdentity(track("en-GB", english, "a.en-US")));
+        String cyrillic = URL.replace("lang=en", "lang=sr-Cyrl");
+        assertNull(CaptionTracks.sourceIdentity(track("sr-Latn", cyrillic, "a.sr-Cyrl")));
+        String regular = CaptionTracks.sourceIdentity(track("en", URL, "a.en"));
+        String enhanced = CaptionTracks.sourceIdentity(track("en", URL + "&variant=gemini", "a.en"));
+        assertNotNull(enhanced);
+        assertNotEquals(regular, enhanced);
+        assertNotEquals(regular, CaptionTracks.sourceIdentity(track("en", URL + "&name=null", "a.en")));
+        assertEquals(enhanced, CaptionTracks.sourceIdentity(
+                track("de", URL + "&variant=gemini&tlang=de", "ta.en.de")));
+    }
 }

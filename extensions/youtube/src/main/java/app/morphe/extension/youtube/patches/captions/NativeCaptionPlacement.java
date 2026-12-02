@@ -3,6 +3,9 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4376
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ *
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -35,7 +38,7 @@ final class NativeCaptionPlacement {
 
     record Placement(int[] offsets, float scale, int[] primaryOffsets) {}
 
-    static void afterLayout(ViewGroup parent) {
+    static void afterLayout(ViewGroup parent, boolean compact) {
         List<Bounds> primary = new ArrayList<>(), secondary = new ArrayList<>();
         List<View> firstViews = new ArrayList<>(), views = new ArrayList<>();
         View translation = null;
@@ -68,9 +71,17 @@ final class NativeCaptionPlacement {
                 firstViews.add(view);
             }
         }
-        Placement placement = fit(primary, secondary, primaryTranslation, secondaryTranslation,
-                parent.getPaddingTop(), parent.getHeight() - parent.getPaddingBottom(),
-                Math.max(1, Math.round(2 * parent.getResources().getDisplayMetrics().density)));
+        int top = parent.getPaddingTop();
+        int bottom = parent.getHeight() - parent.getPaddingBottom();
+        float density = parent.getResources().getDisplayMetrics().density;
+        int gap = Math.max(1, Math.round(2 * density));
+        boolean active = !primary.isEmpty() && !secondary.isEmpty()
+                && BilingualCaptionAppearance.independent()
+                && firstViews.stream().allMatch(CaptionPosition::hasDefaultPlacement)
+                && views.stream().allMatch(CaptionPosition::hasDefaultPlacement);
+        if (active) gap = BilingualCaptionAppearance.gapPixels(BilingualCaptionAppearance.gap(), density, gap);
+        Placement placement = fitLanguages(primary, secondary, primaryTranslation, secondaryTranslation,
+                top, bottom, gap, compact, active && BilingualCaptionAppearance.primaryBelow());
         if (translation != null) {
             if (placement.scale < 1) {
                 Scale original = new Scale(translation.getScaleX(), translation.getScaleY());
@@ -81,6 +92,29 @@ final class NativeCaptionPlacement {
         }
         for (int i = 0; i < firstViews.size(); i++) firstViews.get(i).offsetTopAndBottom(placement.primaryOffsets[i]);
         for (int i = 0; i < views.size(); i++) views.get(i).offsetTopAndBottom(placement.offsets[i]);
+    }
+
+    static Placement fitLanguages(List<Bounds> primary, List<Bounds> secondary,
+            int primaryTranslation, int secondaryTranslation, int top, int bottom, int gap,
+            boolean compact, boolean primaryBelow) {
+        List<Bounds> upper = primaryBelow ? secondary : primary;
+        List<Bounds> lower = primaryBelow ? primary : secondary;
+        Placement placed = compact ? fitCompact(upper, lower, top, bottom, gap)
+                : fit(upper, lower, primaryBelow ? secondaryTranslation : primaryTranslation,
+                        primaryBelow ? primaryTranslation : secondaryTranslation, top, bottom, gap);
+        return primaryBelow ? new Placement(placed.primaryOffsets, placed.scale, placed.offsets) : placed;
+    }
+
+    /** Arrange both languages at full size for the later, uniform viewport fit. */
+    static Placement fitCompact(List<Bounds> primary, List<Bounds> secondary, int top, int bottom, int gap) {
+        Placement placed = ordered(primary, secondary, top, bottom, gap);
+        if (placed != null) return placed;
+        int extra = 0;
+        for (List<Bounds> language : List.of(primary, secondary)) {
+            for (Bounds window : language) extra += window.bottom - window.top + gap;
+        }
+        placed = ordered(primary, secondary, Math.min(top, bottom - extra), bottom, gap);
+        return placed != null ? placed : new Placement(new int[secondary.size()], 1, new int[primary.size()]);
     }
 
     /** Keep the first language above the second; only unstyled translation may shrink. */
