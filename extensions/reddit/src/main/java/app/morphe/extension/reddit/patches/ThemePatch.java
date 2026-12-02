@@ -48,6 +48,7 @@ public final class ThemePatch {
     private static final long LIGHT_WEAK_BACKGROUND = toComposeColor(0xFFF6F8F9);
     private static final long DARK_WEAK_BACKGROUND = toComposeColor(0xFF000000);
     private static final long BLACK = toComposeColor(Color.BLACK);
+    private static final long WHITE = toComposeColor(Color.WHITE);
     private static final long TRANSPARENT = toComposeColor(Color.TRANSPARENT);
 
     // Stock fills of the secondary palette.
@@ -133,6 +134,9 @@ public final class ThemePatch {
     private static final double PRIMARY_LIGHT_THRESHOLD_L = 85.0;
     private static final double PRIMARY_DARK_TARGET_L = 40.0;
     private static final double PRIMARY_LIGHT_TARGET_L = 80.0;
+
+    private static final int PILL_ALPHA_LIGHT = 0x33;
+    private static final int PILL_ALPHA_DARK = 0x47;
 
     public enum ThemeBackground {
         APP_DEFAULT(0xFFFFFFFF, 0xFF0E1113),
@@ -801,6 +805,55 @@ public final class ThemePatch {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "primaryColor failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static long getMenuIconTint(long original) {
+        try {
+            if (accentLab != null) {
+                return primaryColor(isDarkTheme ? WHITE : BLACK);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getMenuIconTint failure", ex);
+        }
+
+        return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getMenuIconDefaults(int mask) {
+        try {
+            if (accentLab != null) {
+                // Bit 8 marks the tint parameter as defaulted so LocalContentColor is used instead.
+                return mask & ~8;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getMenuIconDefaults failure", ex);
+        }
+
+        return mask;
+    }
+
+    /**
+     * @return The pill color behind the selected bottom navigation button, using the theme accent if set.
+     */
+    static long getPillColor(long original) {
+        try {
+            if (accentLab != null) {
+                final boolean dark = isDarkTheme;
+                final int accent = toColor(primaryColor(dark ? WHITE : BLACK));
+                return toComposeColor(ColorUtils.setAlphaComponent(accent,
+                        dark ? PILL_ALPHA_DARK : PILL_ALPHA_LIGHT));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getPillColor failure", ex);
         }
 
         return original;

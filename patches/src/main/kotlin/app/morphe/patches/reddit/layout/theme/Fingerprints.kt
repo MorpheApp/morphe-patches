@@ -322,3 +322,28 @@ internal object PrimaryColorsToStringFingerprint : Fingerprint(
         string("Primary(background=")
     )
 )
+
+internal object TabIndicatorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "L", "L", "Z"),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J"),
+        literal(1.0f),
+        literal(2.0f)
+    )
+)
+
+internal object TopAppBarNavigationIconFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("main_top_app_bar_navigation_icon"),
+        resourceLiteral(ResourceType.STRING, "community_menu_icon_content_description"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            parameters = listOf("L", "Ljava/lang/String;", "L", "J", "Z", "L", "I", "I"),
+            returnType = "V"
+        )
+    )
+)
