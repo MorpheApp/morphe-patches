@@ -73,6 +73,18 @@ public class SpoofVideoStreamsPatch {
         }
     }
 
+    public static final class WebsiteClientAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get() && preferredClient.isWebClient();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(SharedYouTubeSettings.SPOOF_VIDEO_STREAMS);
+        }
+    }
+
     private static final boolean SPOOF_VIDEO_STREAMS = isPatchIncluded()
             && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get();
 

@@ -8,10 +8,14 @@
 
 package app.morphe.extension.shared.spoof.js.nsigsolver.impl;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.javascriptengine.EvaluationFailedException;
 import androidx.javascriptengine.IsolateStartupParameters;
 import androidx.javascriptengine.JavaScriptIsolate;
 import androidx.javascriptengine.JavaScriptSandbox;
+
+import com.google.gson.Gson;
 
 import java.util.Arrays;
 import java.util.List;
@@ -21,6 +25,7 @@ import java.util.concurrent.Executors;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.js.JavaScriptEngineSupport;
 import app.morphe.extension.shared.spoof.js.nsigsolver.common.CacheError;
 import app.morphe.extension.shared.spoof.js.nsigsolver.common.ScriptUtils;
@@ -40,6 +45,29 @@ public class JsEngineChallengeProvider extends JsRuntimeChalBaseJCP {
             LIB_PREFIX + "astring-1.9.0.min.js"
     );
 
+    /**
+     * JavaScript code of the user, run in the global scope of the isolate.
+     */
+    private static final String SCRIPTLETS =
+            SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_PLAYER_JS_SCRIPTLETS.get().trim();
+
+    private static final String SCRIPTLETS_DONE = "done";
+
+    /**
+     * An error of the scriptlets is returned instead of thrown, so it is never taken as an error of the engine,
+     * which turns the engine off for the session.
+     */
+    private static final String SCRIPTLETS_STDIN = """
+            (function () {
+              try {
+                (0, eval)(%1$s);
+                return %2$s;
+              } catch (error) {
+                return String(error);
+              }
+            })();
+            """;
+
     private ExecutorService jsExecutor = Executors.newSingleThreadExecutor();
     private JavaScriptSandbox jsSandbox;
     private JavaScriptIsolate jsIsolate;
@@ -49,6 +77,17 @@ public class JsEngineChallengeProvider extends JsRuntimeChalBaseJCP {
 
     public static JsEngineChallengeProvider getInstance() {
         return INSTANCE;
+    }
+
+    /**
+     * The scriptlets can change the player before it is preprocessed, so the preprocessed player is saved
+     * for the scriptlets it was made with, and made again once they change.
+     */
+    @Override
+    public void setPlayerJS(String jsCode, String playerJSHash) {
+        super.setPlayerJS(jsCode, SCRIPTLETS.isEmpty()
+                ? playerJSHash
+                : playerJSHash + "_" + Integer.toHexString(SCRIPTLETS.hashCode()));
     }
 
     // Override builtinSource to inject JS specific logic
@@ -168,6 +207,18 @@ public class JsEngineChallengeProvider extends JsRuntimeChalBaseJCP {
 
                 // Declare a global function
                 runJS(commonStdin, true);
+
+                // Once in every new isolate, after the solver scripts and before the player JavaScript is loaded,
+                // so the scriptlets can change the globals and functions the player finds when it runs.
+                if (!SCRIPTLETS.isEmpty()) {
+                    Gson gson = new Gson();
+                    String result = runJS(String.format(SCRIPTLETS_STDIN,
+                            gson.toJson(SCRIPTLETS), gson.toJson(SCRIPTLETS_DONE)), false);
+                    if (!SCRIPTLETS_DONE.equals(result)) {
+                        Logger.printInfo(() -> "JavaScript engine scriptlets failed: " + result);
+                        Utils.showToastLong(str("morphe_spoof_video_streams_player_js_scriptlets_failed", result));
+                    }
+                }
             } catch (Exception e) {
                 // The challenges run the script again.
                 Logger.printDebug(() -> "JavaScript warm up failure", e);

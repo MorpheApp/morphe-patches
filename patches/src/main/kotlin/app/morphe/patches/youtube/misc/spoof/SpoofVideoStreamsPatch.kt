@@ -10,10 +10,12 @@
 
 package app.morphe.patches.youtube.misc.spoof
 
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.youtube.misc.extension.hooks.YouTubeApplicationInitFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -91,6 +93,16 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                     SwitchPreference("morphe_spoof_video_streams_av1", summary = true),
                     SwitchPreference("morphe_spoof_video_streams_player_js_quack", summary = true),
                     ListPreference("morphe_spoof_video_streams_player_js_variant"),
+                    TextPreference(
+                        "morphe_spoof_video_streams_player_js_scriptlets",
+                        inputType = InputType.TEXT_MULTI_LINE,
+                        hintKey = "morphe_spoof_video_streams_player_js_scriptlets_hint"
+                    ),
+                    TextPreference(
+                        "morphe_spoof_video_streams_website_scriptlets",
+                        inputType = InputType.TEXT_MULTI_LINE,
+                        hintKey = "morphe_spoof_video_streams_website_scriptlets_hint"
+                    ),
                     SwitchPreference("morphe_spoof_video_streams_stats_for_nerds"),
                 )
             )

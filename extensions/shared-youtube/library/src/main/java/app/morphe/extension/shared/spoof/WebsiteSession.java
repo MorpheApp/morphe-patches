@@ -8,6 +8,8 @@
 
 package app.morphe.extension.shared.spoof;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Bitmap;
@@ -46,12 +48,14 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
  * The streaming session of a video made by the official website of a web client:
@@ -389,6 +393,30 @@ public final class WebsiteSession {
             + "return os.apply(this,arguments);};"
             + JS_INTERFACE + ".onLog('hook installed');"
             + "})();";
+
+    /**
+     * JavaScript code of the user, run in each page after {@link #HOOK_SCRIPT}.
+     */
+    private static final String SCRIPTLETS =
+            SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBSITE_SCRIPTLETS.get().trim();
+
+    private static final String SCRIPTLETS_DONE = "done";
+
+    /**
+     * Runs {@link #SCRIPTLETS} once in a page, as the hook script runs more than once. The code is part of the
+     * script and not given to eval, which the content security policy of the page can refuse.
+     * The script gives {@link #SCRIPTLETS_DONE}, the error the code threw in the page, also when it runs again,
+     * or null if the code cannot be parsed.
+     */
+    private static final String SCRIPTLETS_SCRIPT = "if(!window.__morpheScriptlets){window.__morpheScriptlets=1;try{\n"
+            + SCRIPTLETS
+            + "\n}catch(e){window.__morpheScriptletError=String(e);}}"
+            + "window.__morpheScriptletError||'" + SCRIPTLETS_DONE + "';";
+
+    /**
+     * The scriptlets are the same in every page, so their error is shown once.
+     */
+    private static final AtomicBoolean scriptletsFailureShown = new AtomicBoolean();
 
     /**
      * Runs before {@link #HOOK_SCRIPT} in the pages of the desktop website. Their player requests ask for no ads
@@ -1122,11 +1150,13 @@ public final class WebsiteSession {
                     Uri uri = Uri.parse(url);
                     Logger.printDebug(() -> "Website session: page " + uri.getHost() + uri.getPath());
                     v.evaluateJavascript(hookScript, null);
+                    runScriptlets(v, false);
                 }
 
                 @Override
                 public void onPageCommitVisible(WebView v, String url) {
                     v.evaluateJavascript(hookScript, null);
+                    runScriptlets(v, true);
                 }
 
                 @Override
@@ -1196,6 +1226,28 @@ public final class WebsiteSession {
                     }
                     return null;
                 }
+            });
+        }
+
+        /**
+         * @param showFailure If the script runs in the new page for sure. When the page starts to load,
+         *                    the script can still run in the page it replaces, and give no result.
+         */
+        private void runScriptlets(WebView view, boolean showFailure) {
+            if (SCRIPTLETS.isEmpty()) {
+                return;
+            }
+            view.evaluateJavascript(SCRIPTLETS_SCRIPT, result -> {
+                // The result is JSON.
+                if (!showFailure || ("\"" + SCRIPTLETS_DONE + "\"").equals(result)
+                        || !scriptletsFailureShown.compareAndSet(false, true)) {
+                    return;
+                }
+                String error = "null".equals(result) || result.length() < 2
+                        ? "the code cannot be parsed"
+                        : result.substring(1, result.length() - 1);
+                Logger.printInfo(() -> "Website session: scriptlets failed: " + error);
+                Utils.showToastLong(str("morphe_spoof_video_streams_website_scriptlets_failed", error));
             });
         }
 
