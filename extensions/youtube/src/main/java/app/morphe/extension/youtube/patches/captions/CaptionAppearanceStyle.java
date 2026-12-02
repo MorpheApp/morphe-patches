@@ -1,16 +1,11 @@
 /*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5737
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.declaredCaptionStyle;
-import static app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.hasUserBackgroundPreference;
-import static app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.hasUserEdgePreference;
-
+import android.content.ContentResolver;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -324,6 +319,32 @@ public final class CaptionAppearanceStyle {
                     && !(span instanceof NativeCaptionFormatting.RichOutline)) return false;
         }
         return true;
+    }
+
+    static boolean hasDeclaredStylePreference(int preset, boolean customFieldPresent) {
+        return preset >= 0 || (preset == -1 && customFieldPresent);
+    }
+
+    static boolean hasUserBackgroundPreference(Context context, boolean row) {
+        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, row
+                ? "accessibility_captioning_background_color" : "accessibility_captioning_window_color");
+        return style != null && (row ? style.hasBackgroundColor() : style.hasWindowColor());
+    }
+
+    @Nullable
+    static CaptioningManager.CaptionStyle declaredCaptionStyle(Context context, String field) {
+        ContentResolver settings = context.getContentResolver();
+        // Android uses preset 0 when absent and stores -1 for the custom preset.
+        int preset = android.provider.Settings.Secure.getInt(settings, "accessibility_captioning_preset", Integer.MIN_VALUE);
+        boolean customFieldPresent = preset == -1 && android.provider.Settings.Secure.getString(settings, field) != null;
+        if (!hasDeclaredStylePreference(preset, customFieldPresent)) return null;
+        CaptioningManager manager = context.getSystemService(CaptioningManager.class);
+        return manager == null ? null : manager.getUserStyle();
+    }
+
+    static boolean hasUserEdgePreference(Context context) {
+        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_edge_type");
+        return style != null && style.hasEdgeType();
     }
 
     final class TextStyle extends MetricAffectingSpan {

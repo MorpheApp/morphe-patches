@@ -1,8 +1,6 @@
 /*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5737
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.settings.preference.captions;
@@ -181,7 +179,7 @@ public final class CaptionAppearanceActivity extends Activity {
         return dual ? Settings.BILINGUAL_CAPTION_WIDTH_MODE : Settings.CAPTION_WIDTH_MODE;
     }
 
-    private boolean automaticWidth() { return number(widthMode()) != 0; }
+    private boolean automaticWidth() { return Settings.automaticCaptionWidth(dual, number(widthMode())); }
 
     private IntegerSetting position() { return dual ? Settings.BILINGUAL_CAPTION_POSITION : Settings.CAPTION_POSITION; }
     private StringSetting style() { return dual ? Settings.BILINGUAL_CAPTION_STYLE : Settings.CAPTION_STYLE; }

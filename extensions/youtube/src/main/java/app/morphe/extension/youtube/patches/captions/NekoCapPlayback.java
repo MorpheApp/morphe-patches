@@ -1,8 +1,6 @@
 /*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5740
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -23,6 +21,7 @@ import java.lang.ref.WeakReference;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
@@ -40,7 +39,7 @@ final class NekoCapPlayback {
     private static NekoCapAssLayer assLayer;
     private static int lastCue = Integer.MIN_VALUE;
 
-    record Session(String video, Object epoch) {}
+    record Session(String video, Object epoch, Object account) {}
     private record Active(Session session, NekoCap.Track track, @Nullable TimedCaptionCues.Timeline cues,
                           @Nullable NekoCapAssLayer.Script ass) {}
 
@@ -58,7 +57,7 @@ final class NekoCapPlayback {
         Object epoch = VideoInformation.captionPlaybackEpoch();
         String video = VideoInformation.getLoadedVideoId();
         return video.isEmpty() || epoch != VideoInformation.captionPlaybackEpoch() ? null
-                : new Session(video, epoch);
+                : new Session(video, epoch, AuthUtils.getAccountEpoch());
     }
 
     static boolean owns(@Nullable Session session) {
@@ -237,7 +236,7 @@ final class NekoCapPlayback {
                 true, false);
         row.setBackgroundColor(appearance.overlayWindowColor(context,
                 accessibility && style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT));
-        boolean automatic = Settings.CAPTION_WIDTH_MODE.get() != 0;
+        boolean automatic = Settings.automaticCaptionWidth(false, Settings.CAPTION_WIDTH_MODE.get());
         row.setAutomaticWidth(automatic);
         int width = automatic ? row.automaticBoxWidth(cap) : cap;
         row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
