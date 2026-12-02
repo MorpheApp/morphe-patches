@@ -48,6 +48,7 @@ internal val captionViewportPatch = patch(
         )
         if (is_21_15_or_greater) {
             hookWatchPlayerViewLayout(EXTENSION_CLASS)
+            setExtensionIsPatchIncluded("Lapp/morphe/extension/youtube/patches/captions/NekoCapPlayback;")
             setExtensionIsPatchIncluded(
                 "Lapp/morphe/extension/youtube/settings/preference/captions/CaptionAppearancePreference;"
             )
