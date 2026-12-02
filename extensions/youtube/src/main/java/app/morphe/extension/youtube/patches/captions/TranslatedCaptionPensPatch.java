@@ -131,13 +131,22 @@ public class TranslatedCaptionPensPatch {
      * <p>Called before a caption track file is decoded.
      */
     public static InputStream repairInput(@Nullable InputStream input) throws IOException {
+        return repairInput(input, false, false);
+    }
+
+    /** Parser behavior follows the native hooks that were actually installed. */
+    public static InputStream repairPublisherInput(@Nullable InputStream input) throws IOException {
+        return repairInput(input, CaptionAppearanceStyle.isPatchIncluded()
+                        && Boolean.TRUE.equals(isTranslatedPublisherTrack.get()),
+                DarkTextCaptionPair.isPatchIncluded());
+    }
+
+    private static InputStream repairInput(@Nullable InputStream input, boolean publisher, boolean darkPairBridge) throws IOException {
         visiblePublisherPens.remove();
-        boolean repair = Boolean.TRUE.equals(isTranslatedAutomaticTrack.get());
-        boolean publisher = Boolean.TRUE.equals(isTranslatedPublisherTrack.get());
-        boolean darkPairIncluded = DarkTextCaptionPair.isPatchIncluded();
-        boolean darkPair = darkPairIncluded && !isAutoTranslated();
-        if (darkPairIncluded) DarkTextCaptionPair.finish();
-        if (input == null || (!repair && !publisher && !darkPair
+        boolean repair = isAutoTranslated() && isParsedAutomatic();
+        boolean darkPair = darkPairBridge && !isAutoTranslated();
+        if (darkPairBridge) DarkTextCaptionPair.finish();
+        if (input == null || (!publisher && !repair && !darkPair
                 && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
         CaptionInputReplay.Copy copy = CaptionInputReplay.copy(input, CaptionXml.MAX_BYTES);
         if (!copy.complete) return copy.input;

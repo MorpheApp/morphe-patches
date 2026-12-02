@@ -33,7 +33,7 @@ public class NativeCaptionRubyTest {
 
     @Test
     public void legacyPenPreservesRolesFromTheYtSubConverterRubyGolden() {
-        // Ruby.ytt: Ru with a one character ruby with rb=4 and the ytruby2 example with rb=5.
+        // Ruby.ytt: Ru(ル) with rb=4 and the ytruby2 example with rb=5.
         for (int readingRole : new int[]{4, 5}) {
             int[] roles = {1, 2, readingRole, 2};
             for (int i = 0; i < roles.length; i++) {
