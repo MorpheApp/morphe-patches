@@ -2432,17 +2432,17 @@ public final class RestoreOriginalTitlesPatch {
     }
 
     /**
-     * Fetches again the other titles of a text that failed to fetch, after the requests to the server
-     * are no longer paused and only if the text is shown, so the elements scrolled off-screen do not
-     * fetch at the same time. The text is shown as loading until the title is verified.
-     * After the maximum number of retries, the text shows the title of the app, and the titles are
-     * fetched again only when the element is loaded again.
+     * Fetches again the other titles of a text that failed to fetch, only if the text is shown,
+     * so the elements scrolled off-screen do not fetch at the same time. The text is shown as loading
+     * until the title is verified. After the maximum number of retries, or while the requests to the server
+     * are paused for longer than a retry, such as after too many requests, the text shows the title of the app,
+     * and the titles are fetched again only when the element is loaded again after the pause.
      */
     private static void retryCandidateTitle(String videoId, Set<String> texts, String candidate, int retries,
                                             Map<String, CompletableFuture<String>> requests,
                                             CompletableFuture<String> failedRequest) {
         final long delay = Math.max(CANDIDATE_RETRY_MILLISECONDS, RequestBackoff.pauseRemainingMilliseconds());
-        if (retries >= MAX_CANDIDATE_RETRIES) {
+        if (retries >= MAX_CANDIDATE_RETRIES || delay > CANDIDATE_RETRY_MILLISECONDS) {
             Utils.runOnMainThreadDelayed(() -> requests.remove(candidate, failedRequest), delay);
             return;
         }
@@ -2474,7 +2474,6 @@ public final class RestoreOriginalTitlesPatch {
         if (checkTime == Long.MAX_VALUE) {
             return;
         }
-        checkTime = Math.max(checkTime, System.currentTimeMillis() + RequestBackoff.pauseRemainingMilliseconds());
         if (retryCheckTime != 0 && retryCheckTime <= checkTime) {
             return;
         }
@@ -2485,13 +2484,19 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Fetches again the other titles of the texts that can be fetched again and are shown,
-     * and keeps the others until they are shown again.
+     * and keeps the others until they are shown again. While the requests to the server are paused,
+     * which is longer than a retry, the texts are no longer shown as loading and show the title of the app.
      * Must be called on the main thread.
      */
     private static void checkPendingRetries() {
         retryCheckTime = 0;
         try {
             if (RequestBackoff.isPaused()) {
+                List<CandidateRetry> cancelledRetries = new ArrayList<>(pendingRetries);
+                pendingRetries.clear();
+                for (CandidateRetry retry : cancelledRetries) {
+                    cancelRetry(retry);
+                }
                 return;
             }
             final long now = System.currentTimeMillis();
@@ -2597,7 +2602,7 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Fetches again the other titles of the hidden texts that are shown again.
-     * While the requests are paused, they are fetched again when no longer paused.
+     * While the requests are paused, the texts shown again show the title of the app.
      * Must be called on the main thread.
      */
     private static void checkHiddenRetries() {
@@ -2624,12 +2629,9 @@ public final class RestoreOriginalTitlesPatch {
                 return;
             }
             if (RequestBackoff.isPaused()) {
-                final long retryTime = System.currentTimeMillis() + RequestBackoff.pauseRemainingMilliseconds();
                 for (CandidateRetry retry : shownRetries) {
-                    retry.retryTime = retryTime;
-                    pendingRetries.add(retry);
+                    cancelRetry(retry);
                 }
-                scheduleRetryCheck();
             } else {
                 for (CandidateRetry retry : shownRetries) {
                     Logger.printDebug(() -> "Title of: " + retry.videoId + " is shown again, fetching again");
