@@ -10,6 +10,8 @@ package app.morphe.patches.reddit.layout.sidebar
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -20,6 +22,7 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.Method
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
@@ -84,15 +87,42 @@ val settingsInSidebarPatch = patch(
             val screenField = it.instructionMatches[0].fieldReference
             val closeSidebarMethod = it.instructionMatches[2].methodReference
 
-            it.classDef.addPatchInterface(
-                EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
-                "patch_closeSidebar",
-                """
-                    iget-object v0, p0, $screenField
-                    invoke-virtual { v0 }, $closeSidebarMethod
-                    return-void
-                """
-            )
+            var activityGetter: Method? = null
+            var type: String? = screenField.type
+            while (activityGetter == null && type != null) {
+                val classDef = classDefByOrNull(type) ?: break
+                activityGetter = classDef.methods.firstOrNull { method ->
+                    method.returnType == "Landroid/app/Activity;" &&
+                        method.parameterTypes.isEmpty() &&
+                        !AccessFlags.STATIC.isSet(method.accessFlags)
+                }
+                type = classDef.superclass
+            }
+            if (activityGetter == null) {
+                throw PatchException("Could not find the activity getter of the sidebar screen")
+            }
+
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
+                    "patch_closeSidebar",
+                    """
+                        iget-object v0, p0, $screenField
+                        invoke-virtual { v0 }, $closeSidebarMethod
+                        return-void
+                    """
+                )
+                addPatchInterface(
+                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
+                    "patch_getActivity",
+                    """
+                        iget-object v0, p0, $screenField
+                        invoke-virtual { v0 }, ${activityGetter.definingClass}->${activityGetter.name}()Landroid/app/Activity;
+                        move-result-object v0
+                        return-object v0
+                    """
+                )
+            }
 
             it.method.apply {
                 val checkCastIndex = it.instructionMatches[1].index

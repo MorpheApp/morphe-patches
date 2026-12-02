@@ -320,7 +320,17 @@ public class RedditActivityHook {
      * Opens the Morphe settings from app code that has no activity.
      */
     public static void openSettings() {
-        Activity activity = Utils.getActivity();
+        openSettings(null);
+    }
+
+    /**
+     * Opens the Morphe settings on the given activity, or on the last created activity if it is gone.
+     */
+    public static void openSettings(@Nullable Activity preferred) {
+        Activity activity = preferred;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            activity = Utils.getActivity();
+        }
         if (RedditSettingsStyle.isModernStyle()) {
             showSettingsDialog(activity);
         } else if (activity != null) { // 2026.24.0 and older.
