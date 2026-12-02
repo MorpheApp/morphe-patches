@@ -580,6 +580,9 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
     <!-- 'Connect' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_connect_button_title">Hide Connect button</string>
+    <!-- 'Comments' should be translated using the same localized wording YouTube displays for the Comments button under a video. -->
+    <string name="morphe_hide_disabled_comments_button_title">Hide disabled Comments button</string>
+    <string name="morphe_hide_disabled_comments_button_summary">Hides the Comments button that does nothing, such as of the videos that cannot have comments</string>
     <!-- 'Download' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_download_button_title">Hide Download button</string>
     <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
