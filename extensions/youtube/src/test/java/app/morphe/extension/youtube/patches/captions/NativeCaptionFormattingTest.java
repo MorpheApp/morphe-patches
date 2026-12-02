@@ -382,7 +382,7 @@ public class NativeCaptionFormattingTest {
     public void legacySizeMarkerRoundTripsAndMatchesRichScale() {
         for (int packed : new int[]{0, 1}) {
             for (int size : new int[]{0, 30, 100, 300, Integer.MAX_VALUE}) {
-                var style = new LegacyCaptionPen.Style(null, 0, 3, 2, 3, 0xFFABCDEF, 0, packed, size);
+                var style = new LegacyCaptionPen.Style(null, 0, 3, 2, 3, 0xFFABCDEF, 1, packed, size);
                 assertEquals(style, LegacyCaptionPen.parse(LegacyCaptionPen.tag(style)));
             }
         }

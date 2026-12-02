@@ -81,7 +81,7 @@ public final class LegacyCaptionPen {
         int ruby = (int) (foreground >>> RUBY_SHIFT);
         long size = hasSize ? Long.parseLong(tag.substring(sizeStart + 1), 16) : 100;
         if (size > Integer.MAX_VALUE || rgb > 0xFFFFFF || bgOpacity > 255 || opacity > 255
-                || offset > 2 || edge > 4 || ruby != 0) return null;
+                || offset > 2 || edge > 4 || (ruby != 0 && !NativeCaptionRuby.isPart(ruby))) return null;
         SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
         return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
                 offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, (int) size);
