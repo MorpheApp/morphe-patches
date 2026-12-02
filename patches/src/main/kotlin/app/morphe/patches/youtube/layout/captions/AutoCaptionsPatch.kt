@@ -26,7 +26,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/AutoCaptionsPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
 
 internal val autoCaptionsPatch = patch(
     description = "Adds an option to disable captions from being automatically enabled.",

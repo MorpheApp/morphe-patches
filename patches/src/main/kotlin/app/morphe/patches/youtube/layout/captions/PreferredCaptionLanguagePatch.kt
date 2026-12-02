@@ -29,11 +29,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/PreferredCaptionLanguagePatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch;"
 private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_CAPTION_TRACK_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
 
 internal val preferredCaptionLanguagePatch = patch(
     description = "Adds an option to automatically select captions in your preferred language " +
@@ -51,7 +51,7 @@ internal val preferredCaptionLanguagePatch = patch(
         settingsMenuCaptionGroup.add(
             ListPreference(
                 "morphe_preferred_caption_language",
-                tag = "app.morphe.extension.youtube.settings.preference.CaptionLanguagePreference",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionLanguagePreference",
                 entriesKey = null,
                 entryValuesKey = null,
             )

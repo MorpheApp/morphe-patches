@@ -15,7 +15,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionCookiesPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionCookiesPatch;"
 
 internal val captionCookiesPatch = patch(
     description = "Adds an option to set cookies in Timed Text API (Caption Data API) requests.",
@@ -34,7 +34,7 @@ internal val captionCookiesPatch = patch(
             ),
             NonInteractivePreference(
                 key = "morphe_get_caption_cookies",
-                tag = "app.morphe.extension.youtube.settings.preference.GetCaptionCookiesPreference",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.GetCaptionCookiesPreference",
             )
         ))
 

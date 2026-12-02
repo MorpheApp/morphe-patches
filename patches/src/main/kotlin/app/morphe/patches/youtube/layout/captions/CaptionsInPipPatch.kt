@@ -31,7 +31,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionsInPipPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionsInPipPatch;"
 
 internal val captionsInPipPatch = patch(
     description = "Adds an option to show captions in picture-in-picture mode.",

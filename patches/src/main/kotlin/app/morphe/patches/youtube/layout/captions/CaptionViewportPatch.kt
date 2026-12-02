@@ -19,7 +19,7 @@ import app.morphe.patches.youtube.video.videoid.hookVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionViewportPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPatch;"
 
 internal val captionViewportPatch = patch(
     description = "Keeps fullscreen captions proportional to the fitted video on near-square screens.",

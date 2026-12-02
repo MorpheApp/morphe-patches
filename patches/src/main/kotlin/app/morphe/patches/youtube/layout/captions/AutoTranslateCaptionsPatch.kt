@@ -28,11 +28,11 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/AutoTranslateCaptionsPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/AutoTranslateCaptionsPatch;"
 private const val EXTENSION_CAPTION_TRACK_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/AutoTranslateCaptionsPatch$CaptionTrackInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/AutoTranslateCaptionsPatch$CaptionTrackInterface;"
 private const val PREFERRED_CAPTION_TRACK_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$CaptionTrackInterface;"
 
 internal val autoTranslateCaptionsPatch = patch(
     description = "Adds an option to add more auto-translate languages and sort the languages by name."

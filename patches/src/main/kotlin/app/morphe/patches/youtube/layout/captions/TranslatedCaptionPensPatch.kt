@@ -19,9 +19,9 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/TranslatedCaptionPensPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/TranslatedCaptionPensPatch;"
 private const val EXTENSION_CAPTION_REQUEST_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/TranslatedCaptionPensPatch$CaptionRequestInterface;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/TranslatedCaptionPensPatch$CaptionRequestInterface;"
 
 /**
  * Auto-translated captions keep the pen (text style) ids of the original track, but the translated
