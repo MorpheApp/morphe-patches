@@ -377,7 +377,10 @@ public final class GlassNavigationBarPatch {
     @Nullable
     private static MutableState barMeasureState;
     private static int barMeasureCount;
-    private static boolean barMeasurePosted;
+    /**
+     * If a change of the measure state is posted to the main thread and not done yet.
+     */
+    private static boolean barMeasureChangePosted;
     /**
      * Selected button of each bottom bar, since each activity has its own bar.
      * A bar is identified by its list of tab items.
@@ -388,6 +391,9 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     private static Object measuringBar;
+    /**
+     * If the measuring bar composed its buttons. A bar that only measures again keeps its buttons.
+     */
     private static boolean measuringBarComposed;
     private static boolean measuringBarHasSelection;
     /**
@@ -772,7 +778,8 @@ public final class GlassNavigationBarPatch {
         // All buttons are composed before the first one is measured.
         if (measuringBar != null && measured.isEmpty()) {
             try {
-                // Keep the stored selection if the buttons did not compose in this measure pass.
+                // Buttons that did not compose in this pass did not report the selected button,
+                // so the bar keeps its selection.
                 if (measuringBarComposed && !measuringBarHasSelection) {
                     // A bar that never had a selected button only needs to measure again
                     // if it used the label of another bar.
@@ -980,18 +987,23 @@ public final class GlassNavigationBarPatch {
 
     private static void measureBarsAgain() {
         if (measuringBar == null) {
-            getBarMeasureState().patch_setValue(++barMeasureCount);
+            changeBarMeasureState();
             return;
         }
 
-        // State writes during a measure pass are ignored by the current pass; post for the next frame.
-        if (!barMeasurePosted) {
-            barMeasurePosted = true;
+        // A bar does not measure again for a state change made while it measures,
+        // so the state is changed after the measure pass.
+        if (!barMeasureChangePosted) {
+            barMeasureChangePosted = true;
             Utils.runOnMainThread(() -> {
-                barMeasurePosted = false;
-                getBarMeasureState().patch_setValue(++barMeasureCount);
+                barMeasureChangePosted = false;
+                changeBarMeasureState();
             });
         }
+    }
+
+    private static void changeBarMeasureState() {
+        getBarMeasureState().patch_setValue(++barMeasureCount);
     }
 
     /**
