@@ -36,6 +36,8 @@ public final class LocalRomanizer {
     private static final String PINYIN = "UniDict, pinyin-pro";
     private static final String RULE = "Built-in Romanization";
     private static final String JAPANESE = "SudachiDict";
+    private static final String THAI_DICT = "PyThaiNLP words_th + RTGS";
+    private static final String THAI_RULE = "Built-in Thai RTGS";
     /** No syllables at all, and a word said with none of them. */
     private static final int[][] NO_TOKENS = new int[0][];
     private static final int[] NO_SYLLABLES = {0, 0};
@@ -901,6 +903,13 @@ public final class LocalRomanizer {
             case ARABIC -> new Read(transliterate(text, "arabic"), RULE);
             case ETHIOPIC -> new Read(transliterate(text, "amharic"), RULE);
             case SYRIAC -> new Read(transliterate(text, "syriac"), RULE);
+            case THAI -> {
+                // Local dictionary segmentation + RTGS, emitted per syllable so one short
+                // reading lands on each syllable display slot (no horizontal overlap).
+                final String reading = ThaiRomanizer.romanize(text);
+                yield new Read(reading.isEmpty() ? text : reading,
+                        ThaiDictionaryStore.isReady() ? THAI_DICT : THAI_RULE);
+            }
             default -> new Read(text, null);
         };
     }
@@ -910,6 +919,9 @@ public final class LocalRomanizer {
      * it needs are still being fetched.
      */
     private static String transliterate(String text, String script) {
+        // Prefer the full contextual + `::`-chained CLDR engine; fall back to literal + passthrough.
+        String rich = CldrTransforms.transliterate(script, text);
+        if (rich != null) return rich;
         AlphabetRomanizer reader = CldrTransforms.reader(script);
         return reader != null ? reader.romanize(text) : text;
     }

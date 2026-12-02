@@ -62,6 +62,8 @@ public final class ScriptDetector {
                 if (isHiragana(c)) found[HIRAGANA]++;
             } else if (isHangul(c)) {
                 found[Script.KOREAN.ordinal()]++;
+            } else if (isThai(c)) {
+                found[Script.THAI.ordinal()]++;
             } else if (isCyrillic(c)) {
                 found[Script.CYRILLIC.ordinal()]++;
             } else if (isGeorgian(c)) {
@@ -93,6 +95,7 @@ public final class ScriptDetector {
         int han = found[Script.HAN.ordinal()];
         int kana = found[Script.JAPANESE.ordinal()];
         int hangul = found[Script.KOREAN.ordinal()];
+        int thai = found[Script.THAI.ordinal()];
         int cyrillic = found[Script.CYRILLIC.ordinal()];
         int georgian = found[Script.GEORGIAN.ordinal()];
         int armenian = found[Script.ARMENIAN.ordinal()];
@@ -112,6 +115,7 @@ public final class ScriptDetector {
         }
         if (han > 0) return Script.HAN;
         // Each of these is a block of its own, so none of them can crowd the others out.
+        if (thai > 0) return Script.THAI;
         if (cyrillic > 0) return Script.CYRILLIC;
         if (georgian > 0) return Script.GEORGIAN;
         if (armenian > 0) return Script.ARMENIAN;
@@ -314,6 +318,8 @@ public final class ScriptDetector {
         ARABIC,
         ETHIOPIC,
         SYRIAC,
+        /** Thai script, written without spaces between words: dictionary segmentation + RTGS. */
+        THAI,
         /** Latin script, digits or punctuation only: nothing here needs a romanizer. */
         OTHER
     }

@@ -584,6 +584,11 @@ public final class LyricsOrderedListPreference extends Preference {
         properNouns.setChecked(chosen[LyricsLocalRomanizationDownloads.PROPER_NOUNS]);
         styleCheckBox(properNouns, fg);
 
+        final CheckBox thai = new CheckBox(context);
+        thai.setText(str("morphe_music_lyrics_local_romanization_dict_thai"));
+        thai.setChecked(chosen[LyricsLocalRomanizationDownloads.THAI]);
+        styleCheckBox(thai, fg);
+
         final LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.addView(hint);
@@ -594,6 +599,7 @@ public final class LyricsOrderedListPreference extends Preference {
         content.addView(cldr);
         content.addView(stopwordsIso);
         content.addView(properNouns);
+        content.addView(thai);
 
         // Attached here rather than on the dialog so a close in any way detaches it. A watched
         // sink also survives a rebuild: only detach takes it away.
@@ -645,7 +651,7 @@ public final class LyricsOrderedListPreference extends Preference {
             LyricsLocalRomanizationDownloads.saveChoice(
                     saveKuromoji, saveSudachi, zhOn && unidict.isChecked(),
                     zhOn && chinese.isChecked(), cldr.isChecked(), zhOn && jieba.isChecked(),
-                    stopwordsIso.isChecked(), properNouns.isChecked());
+                    stopwordsIso.isChecked(), properNouns.isChecked(), thai.isChecked());
             accepted[0] = true;
             if (switchV == null) {
                 // Opened from the name, so only a row that is already on fetches what is missing.
