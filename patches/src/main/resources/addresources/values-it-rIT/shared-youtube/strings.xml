@@ -24,14 +24,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Colorato</string>
   <string name="morphe_splash_screen_style_entry_4">Monocromatico</string>
   <string name="morphe_splash_screen_style_entry_5">Morphe Monocromatico</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_new_indicator_days_title">Evidenzia nuove impostazioni</string>
-  <string name="morphe_settings_new_indicator_days_summary">Numero di giorni in cui viene mostrato un punto accanto alle impostazioni e opzioni aggiunte tramite un aggiornamento</string>
-  <string name="morphe_settings_new_indicator_days_off">Spento</string>
-  <string name="morphe_settings_new_indicator_clear_title">Segna tutte le impostazioni come viste</string>
-  <string name="morphe_settings_new_indicator_clear_summary">Rimuove il punto da tutte le nuove impostazioni e opzioni</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_title">Segnare tutte le impostazioni come viste?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Il punto viene rimosso da tutte le nuove impostazioni e opzioni. Le impostazioni aggiunte da futuri aggiornamenti rimarranno comunque evidenziate.</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Riavvia per completare la configurazione</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -114,7 +106,7 @@ Per cambiare l'icona ovunque, esegui di nuovo la patch e modifica l'opzione dell
 Se sei un utente YouTube Premium, questa impostazione potrebbe non essere necessaria."</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Impossibile recuperare il flusso da qualsiasi client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Client predefinito non funziona</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Il client predefinito non funziona</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s non ha funzionato diverse volte di seguito, mentre %2$s sì.
 
 Vuoi rendere %2$s il client predefinito?"</string>

@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • የ Shorts መደርደሪያዎች አሁንም የተጫነበትን ጊዜ ሊያሳዩ ይችላሉ
 • ከአውቶሞቲቭ አቀማመጥ ጋር አይሰራም"</string>
   <string name="morphe_hide_video_thumbnail_title">የቪዲዮ ምስልን ደብቅ</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">የቪዲዮ ምልክቶችን ደብቅ</string>
-  <string name="morphe_hide_video_labels_summary">እንደ \'በራስ-ሰር የተተረጎመ\' / \'የተተረጎመ\'፣ \'ኮሚሽን ያገኛል\'፣ \'የተጋነነ\'፣ \'ሰዎች እነዚህንም አይተዋል\'፣ \'ምርት(ዎች)\' እና \'ሊወዱዎት የሚችሉ\' ያሉ ምልክቶችን ይደብቃል</string>
+  <string name="morphe_hide_video_labels_summary">እንደ \'Auto-dubbed\' / \'Dubbed\'፣ \'Earns commission\'፣ \'Hyped\'፣ \'New\'፣ \'People also watched\'፣ \'product(s)\' እና \'You might also like\' ያሉ ሌብሎችን ይደብቃል</string>
   <string name="morphe_hide_view_count_title">የዕይታ ብዛትን ደብቅ</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"ገደቦች፦
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • ሁሉንም ንጥሎች መደበቅ ሙሉውን የአስተያየቶች ክፍል ይደብቃል"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">የአስተያየቶች ካሩሴል ማጣሪያ</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">ለመለየት የሚፈልጓቸውን የአስተያየቶች ካሩሰል ስሞች በአዳዲስ መስመሮች በመለየት ያስገቡ</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">የAI የውይይት ማጠቃለያን ደብቅ</string>
   <string name="morphe_hide_comments_channel_guidelines_title">የቻናሉን መመሪያዎች ደብቅ</string>
   <string name="morphe_hide_comments_contexts_title">የሁኔታ መልእክቶችን ደብቅ</string>
   <string name="morphe_hide_comments_by_members_header_title">\'በአባላት የተደረጉ አስተያየቶች\' የሚለውን ርዕስ ደብቅ</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\'አጭር ቪዲዮ ፍጠር\' የሚለውን ቁልፍ ደብቅ</string>
   <string name="morphe_hide_comments_filter_bar_options_title">የማጣሪያ አሞሌ አማራጮችን ደብቅ</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\'ከፍተኛ\' እና \'አዲስ\' ካሉ በስተቀር ሁሉንም የማጣሪያ አሞሌ አማራጮች ይደብቃል</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">የስጦታ አኒሜሽን እና ካርዶችን ደብቅ</string>
-  <string name="morphe_hide_comments_gift_button_title">የስጦታ ቁልፍን ደብቅ</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">የቀጥታ ስርጭት ለጋሾች ባርን ደብቅ</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">የቀጥታ መልዕክት ወደ ታች ማሸብለያ ቁልፍን ደብቅ</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">የቀጥታ ስርጭት ውይይት ፍንጮችን ደብቅ</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">ከውይይት ማስገቢያው አጠገብ የሚታዩ የቲፕቶል ፖፕአፖችን ይደብቃል ለምሳሌ የደንበኞች ብቻ የውይይት ማሳሰቢያ</string>
   <string name="morphe_hide_comments_menu_button_title">የሜኑ አዝራሩን ደብቅ</string>
   <string name="morphe_hide_comments_menu_button_summary">የእያንዳንዱን አስተያየት የ3-ነጥብ ሜኑ አዝራር ይደብቃል</string>
   <string name="morphe_hide_comments_none_yet_title">\'እስካሁን ምንም አስተያየት የለም\' የሚለውን ቅድመእይታ ደብቅ</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">አስተያየቱ በ Morphe ተደብቋል…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">የቅድመ እይታ አስተያየት ካርዶችን ደብቅ</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">በአስተያየቶች ቁልፍ ላይ የሚታዩትን ተንሸራታች ካርዶች እና የገጽ አመላካቹን ይደብቃል</string>
-  <string name="morphe_hide_comments_timed_reactions_title">ጊዜ የተመደበላቸውን ምላሾች ደብቅ</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">ተጠቃሚዎች በአስተያየት መስጫው እና በቀጥታ የውይይት ክፍሉ ውስጥ በኢሞጂዎች ምላሽ እንዲሰጡ የሚያስችለውን ባህሪ ይደብቃል</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\'Top fans\' ቁልፍን ደብቅ</string>
   <string name="morphe_hide_comments_topics_title">\'ርዕሶችን\' ደብቅ</string>
   <string name="morphe_hide_comments_topics_summary">የ\'ርዕሶች\' ማጣሪያ ባር አማራጭን እና ከቪዲዮው በታች ያሉትን የ\'ርዕስ\' አስተያየት ቅድመ እይታዎችን ይደብቃል</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'ማህበረሰቡን ይጎብኙ\' የሚለውን ክፍል ደብቅ</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">የተደመቁ የፍለጋ ሊንኮችን አጽዳ</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">የተደመቁ የፍለጋ ሊንኮችን ያጸዳል፣ ዋናውን ተራ ጽሑፍ ብቻ ትቶ</string>
+  <string name="morphe_live_chat_screen_title">ቀጥታ የውይይት መስመር</string>
+  <string name="morphe_live_chat_screen_summary">በቀጥታ የውይይት መስመር ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">የ AI ውይይት ማጠቃለያን ደብቅ</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">የለጋሾች ባርን ደብቅ</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">የስጦታ አኒሜሽን እና ካርዶችን ደብቅ</string>
+  <string name="morphe_hide_live_chat_gift_button_title">የስጦታ ቁልፍን ደብቅ</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">ወደ ታች የሚሸጋገር ቁልፍን ደብቅ</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">የተወሰነ ጊዜ የሚቆዩ ስሜቶችን ደብቅ</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">ተጠቃሚዎች በቀጥታ የውይይት ክፍል ውስጥ በኢሞጂዎች ስሜታቸውን እንዲገልጹ የሚያስችለውን ቁልፍ ይደብቃል</string>
+  <string name="morphe_hide_live_chat_tooltips_title">የመጠቆሚያ ጽሁፎችን ደብቅ</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">በውይይት ግብአት አሞላል አጠገብ የሚታዩ የመጠቆሚያ ጽሁፍ ፖፕ-አፖችን ይደብቃል፣ ለምሳሌ ለደንበኞች ብቻ የተከፈተ የውይይት ማሳሰቢያን</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'Top fans\' ቁልፍን ደብቅ</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">በተንሳፋፊው ሜኑ ውስጥ የትኞቹ ክፍሎች እንዲታዩ እንደሚፈልጉ ይምረጡ</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_fullscreen_large_seekbar_title">ትልቅ የሙሉ ስክሪን ሲክባርን አግብር</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts ደብቅ</string>
+  <string name="morphe_shorts_feed_category_title">የShorts ፊድ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">በመነሻ ፊድ እና ተዛማጅ ቪዲዮዎች ውስጥ ደብቅ</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_shorts_player_screen_summary">በShorts ፕሌየር ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">ለመውደድ የሁለት ጊዜ ንክኪን አጥፋ</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">አግድም ስዊፒንግን አጥፋ</string>
+  <string name="morphe_hide_shorts_posts_title">ፖስቶችን ደብቅ</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">የድርጊት ቁልፍ ሌብሎችን ደብቅ</string>
   <string name="morphe_hide_shorts_ai_button_title">የAI ቁልፍን ደብቅ</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'በራስ-ሰር የተተረጎመ\' የሚለውን ምልክት ደብቅ</string>
   <string name="morphe_hide_shorts_effect_button_title">የተፅዕኖ ቁልፍን ደብቅ</string>
@@ -1241,7 +1246,6 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_hide_shorts_info_panel_title">የመረጃ ፓነልን ደብቅ</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">የላይክ ቁልፍ የፏፏቴ አኒሜሽንን ደብቅ</string>
-  <string name="morphe_hide_shorts_live_preview_title">ቀጥታ ቅድመእይታን ደብቅ</string>
   <string name="morphe_hide_shorts_location_label_title">የቦታ ምልክቱን ደብቅ</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'አዳዲስ ፖስቶችን\' ቁልፍ ደብቅ</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">የቆመ የላይኛው ንብርብር ቁልፎችን ደብቅ</string>
@@ -1419,6 +1423,9 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_change_start_page_entry_your_clips">የእርስዎ ክሊፖች</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">ሲጀመር መቀጠልን አግድ</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">በማይታወቅ ሁኔታ ውስጥ ስክሮሊንግን ያብሩ</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">የተመለከቱትን ታሪክ ሳይጠቀሙ፣ በማይታወቅ ሁኔታ ውስጥ being ሲሆኑ የሚመከሩ Shorts ያሳያል</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shortsን በሚከተለው ይክፈቱ</string>
   <string name="morphe_shorts_player_type_shorts">የShorts ማጫወቻ</string>
@@ -1435,17 +1442,11 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts በራሱ እንዲጫወት ማድረግ · ጠፍቷል</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">የ Shorts አውቶፕሌይ በርቷል</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">የ Shorts አውቶፕሌይ ጠፍቷል</string>
-  <string name="morphe_skip_live_shorts_title">ቀጥታ Shortsን ዝለል</string>
-  <string name="morphe_skip_live_shorts_summary">በ Shorts ፊድ ውስጥ የሚታዩ የቀጥታ ስርጭቶችን ይዘላል</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">ስክሪን የማጽያ ቁልፍን አሳይ</string>
-  <string name="morphe_shorts_clear_screen_button_summary">በ Shorts ተጫዋች የሜኑ ቁልፍ ስር በ Shorts ላይ ያሉትን ነገሮች ሁሉ የሚደብቅ ቁልፍን ያሳያል፤ ይህም በሜኑ ውስጥ እንዳለው ስክሪን ማጽያ ነው</string>
-  <string name="morphe_shorts_clear_screen_button_label">አጽዳ</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">የድርጊት ቁልፍ ሌብሎችን ደብቅ</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">የ Shorts የድርጊት ቁልፍ ሌብሎች ተደብቀዋል፣ የላይክ እና የኮሜንት ብዛት ይታያል</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">የ Shorts የድርጊት ቁልፍ ሌብሎች ይታያሉ</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'ስክሪኑን አጽዳ\' የሚለውን ቁልፍ አሳይ</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">ስክሪኑን አጽዳ</string>
   <string name="morphe_shorts_download_action_button_title">የማውረጃ ቁልፍን አሳይ</string>
-  <string name="morphe_shorts_download_action_button_summary">ከShorts ተጫዋች የሜኑ ቁልፍ በታች የማውረጃ ቁልፍን ያሳያል</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">በፊዶች ውስጥ መልሶ ማጫወት</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ሁልጊዜ በርቷል</string>

@@ -22,7 +22,10 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -39,7 +42,7 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     private static final int LABEL_TEXT_SIZE_SP = 10;
     private static final int LABEL_BACKGROUND_COLOR = 0xE6212121;
 
-    @Nullable private static volatile RestoredMiniplayerLabel current;
+    private static volatile WeakReference<RestoredMiniplayerLabel> currentRef = new WeakReference<>(null);
 
     private final ViewGroup decor;
     private final ViewTreeObserver observer;
@@ -72,18 +75,22 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
     }
 
     static void refresh() {
-        if (current == null && !PlaybackSessionPatch.showRestoredMiniplayer(PlayerType.getCurrent())) return;
+        if (currentRef.get() == null && !PlaybackSessionPatch.showRestoredMiniplayer(PlayerType.getCurrent())) return;
         Utils.runOnMainThreadNowOrLater(() -> {
             View decor = PlaybackSessionPatch.restoredMiniplayerDecor();
-            if (current != null && current.decor != decor) current.stop();
-            if (current != null || !(decor instanceof ViewGroup root) || !root.isAttachedToWindow()) return;
+            RestoredMiniplayerLabel active = currentRef.get();
+            if (active != null) {
+                if (active.decor == decor) return;
+                active.stop();
+            }
+            if (!(decor instanceof ViewGroup root) || !root.isAttachedToWindow()) return;
 
             var type = MiniplayerPatch.getCurrentMiniplayerType();
             if (type == MiniplayerPatch.MiniplayerType.MINIMAL_BAR
                     || type == MiniplayerPatch.MiniplayerType.MINIMAL_BAR_2) return;
 
             var presenter = new RestoredMiniplayerLabel(root);
-            current = presenter;
+            currentRef = new WeakReference<>(presenter);
             root.addOnAttachStateChangeListener(presenter);
             presenter.observer.addOnPreDrawListener(presenter);
             root.invalidate();
@@ -113,13 +120,10 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
             return true;
         }
 
-        View player = watchPlayerId == 0 ? null : decor.findViewById(watchPlayerId);
-        if (!getPlayerBounds(player)) {
-            player = PlaybackSessionPatch.observedWatchPlayer();
-            if (!getPlayerBounds(player)) {
-                removeLabel();
-                return true;
-            }
+        View player = findVisiblePlayer();
+        if (player == null) {
+            removeLabel();
+            return true;
         }
 
         int margin = Dim.dp6;
@@ -169,7 +173,17 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
         badge.setBounds(left, bottom - height, left + width, bottom);
     }
 
-    private boolean getPlayerBounds(@Nullable View player) {
+    @Nullable
+    private View findVisiblePlayer() {
+        View player = watchPlayerId == 0 ? null : decor.findViewById(watchPlayerId);
+        if (isVisiblePlayer(player)) {
+            return player;
+        }
+        player = PlaybackSessionPatch.observedWatchPlayer();
+        return isVisiblePlayer(player) ? player : null;
+    }
+
+    private boolean isVisiblePlayer(@Nullable View player) {
         return player != null && player.getRootView() == decor && player.isShown()
                 && player.getGlobalVisibleRect(playerBounds);
     }
@@ -184,11 +198,11 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
         removeLabel();
         if (observer.isAlive()) observer.removeOnPreDrawListener(this);
         decor.removeOnAttachStateChangeListener(this);
-        if (current == this) current = null;
+        if (currentRef.get() == this) currentRef = new WeakReference<>(null);
     }
 
-    @Override public void onViewAttachedToWindow(View view) { }
-    @Override public void onViewDetachedFromWindow(View view) { stop(); }
+    @Override public void onViewAttachedToWindow(@NonNull View view) { }
+    @Override public void onViewDetachedFromWindow(@NonNull View view) { stop(); }
 
     private static final class LabelDrawable extends Drawable {
         private final TextView label;
@@ -206,7 +220,7 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
 
         @Override public void setAlpha(int alpha) { label.setAlpha(alpha / 255f); }
         @Override public void setColorFilter(@Nullable ColorFilter colorFilter) { }
-        @SuppressWarnings("deprecation")
+        @Deprecated
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 }

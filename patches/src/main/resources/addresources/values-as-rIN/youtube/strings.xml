@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts শ্বেল্ফবোৰত possibly আপলোডৰ সময় দেখুৱাব পাৰে
 • অটোমেটিভ লেআউটৰ সৈতে কাম নকৰে"</string>
   <string name="morphe_hide_video_thumbnail_title">ভিডিঅ’ থাম্বনেইল লুকুৱাওক</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">ভিডিঅ’ লেবেলসমূহ লুকুৱাওক</string>
-  <string name="morphe_hide_video_labels_summary">\'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'People also watched\', \'product(s)\' আৰু \'You might also like\' ৰ দৰে লেবেলসমূহ লুকুৱায়</string>
+  <string name="morphe_hide_video_labels_summary">\'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'New\', \'People also watched\', \'product(s)\' আৰু \'You might also like\' ৰ দৰে লেবেলসমূহ লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_view_count_title">ভিউ কাউন্ট লুকুৱাওক</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"সীমাবদ্ধতা:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • সকলো আইটেম লুকুৱালে গোটেই মন্তব্যৰ অংশটো লুকাই যাব"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">মন্তব্য কাৰৌচেল ফিল্টাৰ</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">ফিল্টাৰ কৰিবলৈ মন্তব্য কাৰৌচেলৰ নামবোৰ লিখক, যিবোৰ নতুন লাইনৰ দ্বাৰা পৃথক কৰা থাকিব</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI চেট সাৰাংশ লুকুৱাওক</string>
   <string name="morphe_hide_comments_channel_guidelines_title">চেনেলৰ নিৰ্দেশাৱলী লুকুৱাওক</string>
   <string name="morphe_hide_comments_contexts_title">প্ৰেক্ষাপটৰ বাৰ্তাসমূহ লুকুৱাওক</string>
   <string name="morphe_hide_comments_by_members_header_title">\'মেম্বাৰৰ দ্বাৰা কৰা মন্তব্য\' হেডাৰটো লুকুৱাওক</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">\'Create a Short\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_comments_filter_bar_options_title">ফিল্টাৰ বাৰৰ বিকল্পসমূহ লুকুৱাওক</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\'Top\' আৰু \'Newest\'ৰ বাহিৰে সকলো ফিল্টাৰ বাৰৰ বিকল্পসমূহ লুকুৱায়</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">উপহাৰৰ এনিমেশ্বন আৰু কাৰ্ডবোৰ লুকুৱাওক</string>
-  <string name="morphe_hide_comments_gift_button_title">উপহাৰ বুটামটো লুকুৱাওক</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">লাইভ চ্যাট দানকাৰীৰ বাৰটো লুকুৱাই ৰাখক</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">লাইভ চেটৰ তললৈ স্ক্ৰোল কৰা বুটামটো লুকুৱাওক</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">লাইভ চ্যাট টুলটিপসমূহ লুকুৱাওক</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">চ্যাট ইনপুট বাৰৰ কাষত দেখুওৱা টুলটিপ পপআপবোৰ লুকুৱাই ৰাখে, যেনে কেৱল সাবস্ক্ৰাইবাৰৰ বাবে চ্যাটৰ জাননী</string>
   <string name="morphe_hide_comments_menu_button_title">মেনু বুটাম লুকুৱাওক</string>
   <string name="morphe_hide_comments_menu_button_summary">প্ৰতিটো মন্তব্যৰ ৩-ডট মেনু বুটামটো লুকুৱায়</string>
   <string name="morphe_hide_comments_none_yet_title">\'এতিয়াও কোনো মন্তব্য নাই\' প্ৰিভিউ লুকুৱাওক</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">Morphe ৰ দ্বাৰা মন্তব্যটো লুকাই ৰখা হৈছে…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">প্ৰিভিউ কমেন্ট কাৰ্ডবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">কমেন্ট বুটামত প্ৰদৰ্শিত স্লাইডিং কাৰ্ড আৰু পেজ ইনডিকেটৰটো লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_comments_timed_reactions_title">সময় নিৰ্ধাৰিত ৰিয়েকচনবোৰ লুকুৱাওক</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">মন্তব্য অংশ আৰু লাইভ চ্যাটত ইমোজীৰ সৈতে প্ৰতিক্ৰিয়া জনোৱাৰ সুবিধাটো লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\'শীৰ্ষ সমৰ্থক\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_comments_topics_title">\'Topics\' লুকুৱাও</string>
   <string name="morphe_hide_comments_topics_summary">\'Topics\' ফিল্টাৰ বাৰ বিকল্প আৰু ভিডিঅ\'ৰ তলত থকা \'Topic\' কমেণ্ট প্ৰিভিউসমূহ লুকুৱায়</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'কমিউনিটি ভিজিট কৰক\' অংশটো লুকুৱাওক</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">হাইলাইট কৰা সন্ধান লিংকসমূহ স্যানিটাইজ কৰক</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">হাইলাইট কৰা সন্ধান লিংকসমূহ স্যানিটাইজ কৰে, কেৱল মূল প্লেইন টেক্সটটো ৰাখি</string>
+  <string name="morphe_live_chat_screen_title">লাইভ চ্যাট</string>
+  <string name="morphe_live_chat_screen_summary">লাইভ চ্যাটত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI চ্যাট সাৰাংশ লুকুৱাওক</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">দানকাৰীৰ বাৰটো লুকুৱাই ৰাখক</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">উপহাৰ এনিমেশ্যন আৰু কাৰ্ডবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_live_chat_gift_button_title">উপহাৰ বুটামটো লুকুৱাই ৰাখক</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">তললৈ স্ক্ৰোল কৰা বুটামটো লুকুৱাওক</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">সময়সীমাযুক্ত প্ৰতিক্ৰিয়াবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">লাইভ চেটত ইমোজীৰ সৈতে প্ৰতিক্ৰিয়া জনোৱাৰ সুবিধাpৰ বুটামটো লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_live_chat_tooltips_title">টুলটিপসমূহ লুকুৱাওক</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">চ্যাট ইনপুট বাৰৰ ওচৰত দেখুওৱা টুলটিপ পপ-আপসমূহ লুকুৱায়, যেনে কেৱল চাবস্ক্ৰাইব কৰা লোকৰ বাবেহে চ্যাটৰ জাননী</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'শীৰ্ষ সমৰ্থক\' বুটামটো লুকুৱাওক</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">ফ্লাইআউট মেনুত কোনবোৰ উপাদান দেখা যাব তাৰ বাবে বাছনি কৰক</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_fullscreen_large_seekbar_title">ফুলস্ক্ৰীন ডাঙৰ seekbar সক্ৰিয় কৰক</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts লুকুৱাওক</string>
+  <string name="morphe_shorts_feed_category_title">Shorts ফিড</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">হোম ফিড আৰু সংলগ্ন ভিডিঅ’ত লুকুৱাওক</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়াৰত কোনবোৰ উপাদান দেখা যাব সেইটো বাছনি কৰক</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">লাইক কৰিবলৈ ডবল-ট্যাপ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">অনুভূমিক সোয়াইপিং নিষ্ক্ৰিয় কৰক</string>
+  <string name="morphe_hide_shorts_posts_title">পোষ্টসমূহ লুকুৱাওক</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">একচন বুটামৰ লেবেলবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_shorts_ai_button_title">AI বুটামটো লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'অটো-ডাবড\' লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_effect_button_title">ইফেক্ট বুটামটো লুকুৱাওক</string>
@@ -1241,7 +1246,6 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_hide_shorts_info_panel_title">তথ্য প্যানেল লুকুৱাওক</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Like বুটামৰ ফাউন্টেন এনিমেচনটো লুকুৱাওক</string>
-  <string name="morphe_hide_shorts_live_preview_title">লাইভ প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_shorts_location_label_title">স্থান লেবেলটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_new_posts_button_title">\'নতুন পোষ্ট\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">পজ কৰা অভাৰলে বুটামবোৰ লুকুৱাওক</string>
@@ -1419,6 +1423,9 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_change_start_page_entry_your_clips">আপোনাৰ ক্লিপসমূহ</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">ষ্টাৰ্টআপত ৰিজিউম কৰাটো নিষ্ক্ৰীয় কৰক</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Incognito মোডত স্ক্ৰলিং সক্ৰিয় কৰক</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">আপোনাৰ ৱাচ হিষ্টৰী ব্যৱহাৰ নকৰাকৈ, Incognito মোডত থাকোঁতে পৰামৰ্শ কৰা Shorts দেখুৱায়</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts খোলক ইয়াৰ সৈতে</string>
   <string name="morphe_shorts_player_type_shorts">Shorts প্লেয়াৰ</string>
@@ -1435,17 +1442,11 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">Autoplay Shorts · অফ</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts Autoplay অন কৰা হৈছে</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts Autoplay অফ কৰা হৈছে</string>
-  <string name="morphe_skip_live_shorts_title">লাইভ Shorts স্কিপ কৰক</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts ফিডত দেখা দিয়া লাইভ ষ্ট্ৰিমসমূহ স্কিপ কৰে</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">স্ক্ৰীন পৰিষ্কাৰ কৰা বুটামটো দেখুৱাওক</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts প্লেয়াৰৰ মেনু বুটামটোৰ তলত এটা বুটাম দেখুৱায় যিয়ে Short-ৰ ওপৰত থকা সকলোবোৰ লুকুৱাই দিয়ে, মেনুৰ Clear screen ৰ দৰেই</string>
-  <string name="morphe_shorts_clear_screen_button_label">পৰিষ্কাৰ কৰক</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">একশ্যন বুটামৰ লেবেলবোৰ লুকুৱাওক</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts একশ্যন বুটামৰ লেবেলবোৰ লুকুৱাই ৰখা হৈছে, লাইক আৰু কমেণ্টৰ সংখ্যা দেখুওৱা হৈছে</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts একশ্যন বুটামৰ লেবেলবোৰ দেখুওৱা হৈছে</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'স্ক্ৰীন পৰিষ্কাৰ কৰক\' বুটামটো দেখুৱাওক</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">স্ক্ৰীন পৰিষ্কাৰ কৰক</string>
   <string name="morphe_shorts_download_action_button_title">ডাউনলোড বুটামটো দেখুৱাওক</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts প্লেয়াৰৰ মেনু বুটামটোৰ তলত এটা ডাউনলোড বুটাম দেখুৱায়</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">ফীডত প্লেবেকে</string>
   <string name="morphe_playback_in_feeds_entry_always_on">সদায় অন</string>

@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">오디오/동영상 스위치 활성화하기</string>
   <string name="morphe_music_enable_audio_video_switch_summary">오디오 트랙 버전과 공식 뮤직비디오를 서로 전환할 수 있습니다</string>
+  <string name="morphe_music_audio_video_switch_no_video">이 곡에 대한 뮤직 비디오를 찾을 수 없습니다</string>
+  <string name="morphe_music_audio_video_switch_no_audio">이 뮤직 비디오에 대한 곡을 찾을 수 없습니다</string>
   <string name="morphe_music_auto_song_version_title">항상 곡 버전으로 재생</string>
   <string name="morphe_music_auto_song_version_summary">대기열의 공식 뮤직비디오를 일치하는 곡으로 바꿉니다. 앱 설정의 \'뮤직비디오 재생 안 함\'이 켜져 있어야 합니다. 정확히 일치하는 곡이 없는 트랙은 그대로 유지됨</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"스크로블링은 YouTube Music의 사용 기록을 Last.fm 또는 ListenBrainz 프로필과 자동으로 동기화합니다
 
 백그라운드 재생 중에도 스크로블링이 동기화되도록 하려면 YouTube Music의 앱 배터리 사용 설정을 '제한 없음'으로 설정하세요"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Discord 프로필에 재생 중인 트랙 표시</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence 활성화</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord 계정</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s(으)로 로그인됨</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">로그인되어 있지 않습니다. 로그인하려면 탭하세요</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">이 기기의 Discord 앱에서 트랙을 표시하므로 필요하지 않습니다. 그래도 로그인하려면 탭하세요</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord에 로그인할 수 없습니다: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">설치된 웹 브라우저가 없어 Discord에 로그인할 수 없습니다</string>
+  <string name="morphe_music_discord_rpc_display_category_title">디스플레이</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">타임스탬프 표시</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">트랙의 경과 시간 및 남은 시간 표시</string>
+  <string name="morphe_music_discord_rpc_show_album_title">앨범 이름 표시</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">앨범 아트와 함께 앨범 이름 표시</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">버튼 표시</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music에서 트랙을 여는 버튼 표시</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">일시 중지 시 숨기기</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">재생이 일시 중지된 동안 프로필에서 트랙 제거</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">메타데이터 정리</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" 및 \"- Topic\"과 같은 불필요한 텍스트 제거</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">텍스트</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">활동 이름</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">아티스트</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">노래 제목</string>
+  <string name="morphe_music_discord_rpc_details_template_title">첫 번째 줄</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">두 번째 줄</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">버튼 레이블</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">트랙을 여는 버튼의 텍스트</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 현재 재생 중인 트랙을 표시합니다
+
+이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙이 표시됩니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
+
+트랙이 표시되지 않는 경우, Discord의 활동 개인정보 보호 설정에서 \"감지된 활동을 다른 사용자와 공유하기\"를 켜세요
+
+백그라운드 재생 중에도 계속 작동하게 하려면 YouTube Music의 배터리 사용량을 \"제한 없음\"으로 설정하세요"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">커뮤니티에서 AI로 신고한 아티스트의 트랙 건너뛰기</string>
@@ -771,6 +815,21 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_mediasession_summary">잠금 화면, Android Auto 및 블루투스에서 현재 재생 중인 가사를 표시합니다</string>
   <string name="morphe_music_lyrics_miniplayer_title">미니 플레이어 가사 표시하기</string>
   <string name="morphe_music_lyrics_miniplayer_summary">미니 플레이어에 현재 가사 줄을 표시하고, 노래 정보를 제목 하단으로 이동합니다</string>
+  <string name="morphe_music_lyrics_player_live_title">트랙 제목 아래에 실시간 가사 표시</string>
+  <string name="morphe_music_lyrics_player_live_summary">곡 제목과 아티스트 아래에 동기화된 한 줄 가라오케 미리보기를 표시합니다. 활성 번역만, 로마자 표기만 또는 듀얼 모드를 따름</string>
+  <string name="morphe_music_lyrics_player_live_fetching">가사를 가져오는 중</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">곡이 시작되는 중</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">음악 시작 중</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">인트로</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">곧 시작됩니다</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">연주곡</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">간주</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">음악 휴지기</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">간주</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">가사 종료</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">가사 끝</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">연주곡 아웃트로</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">아웃트로</string>
   <string name="morphe_music_lyrics_mini_track_format_title">노래 제목/아티스트 형식</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">미니 플레이어와 MediaSession에서 가사와 함께 표시되는 트랙의 형식입니다. {t}는 노래 제목, {a}는 아티스트, {v}는 가사 소스에서 정보를 제공하는 경우 Acoustic과 같은 버전을 의미합니다. 두 개의 콜론 사이의 텍스트는 그 안에 있는 모든 변수가 값을 가지고 있을 때만 표시됩니다. 일반 콜론을 표시하려면 \\:를 입력하세요. 각 줄은 차례대로 표시되며, 가사가 바뀔 때마다 다음 줄로 넘어갑니다</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">가사 줄 형식</string>

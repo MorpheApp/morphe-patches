@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.interaction.playlist
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.QueueSaveEditErrorFingerprint
 import com.android.tools.smali.dexlib2.Opcode
@@ -50,5 +51,14 @@ internal object PlaylistEditCallbackConstructorFingerprint : Fingerprint(
             type = "Ljava/util/List;",
             location = MatchAfterImmediately()
         )
+    )
+)
+
+/**
+ * If the playlist below the player is opened with a round button, instead of a bar.
+ */
+internal object PlaylistRoundButtonFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45798642L)
     )
 )

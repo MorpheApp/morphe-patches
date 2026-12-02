@@ -119,9 +119,9 @@ Changes include:
 • As prateleiras de Shorts ainda podem mostrar os tempos de upload
 • Não funciona com o layout automotivo"</string>
   <string name="morphe_hide_video_thumbnail_title">Ocultar thumbnails dos vídeos</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Ocultar rótulos de vídeo</string>
-  <string name="morphe_hide_video_labels_summary">Oculta rótulos como \'Dublado automaticamente\' / \'Dublado\', \'Ganha comissão\', \'Em alta\', \'Pessoas também assistiram\', \'produto(s)\' e \'Você também pode gostar\'</string>
+  <string name="morphe_hide_video_labels_summary">Oculta rótulos como \"Dublado automaticamente\" / \"Dublado\", \"Ganha comissão\", \"Hype\", \"Novo\", \"As pessoas também assistiram\", \"produto(s)\" e \"Você também pode gostar\"</string>
   <string name="morphe_hide_view_count_title">Ocultar contagem de visualizações</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Limitações:
@@ -408,7 +408,6 @@ Limitações:
 • Ocultar todos os itens oculta a seção de comentários inteira"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filtro no carrossel de comentários</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Escreva os nomes do carrossel de comentários para filtrar, separados por novas linhas</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Ocultar resumo de chat de IA</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Ocultar diretrizes do canal</string>
   <string name="morphe_hide_comments_contexts_title">Ocultar mensagens de contexto</string>
   <string name="morphe_hide_comments_by_members_header_title">Ocultar cabeçalho \'Comentários por membros\'</string>
@@ -417,12 +416,6 @@ Limitações:
   <string name="morphe_hide_comments_create_a_short_button_title">Ocultar botão \'Criar um Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Ocultar opções da barra de filtros</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Oculta todas as opções da barra de filtros, exceto \'Principais\' e \'Mais recentes\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Ocultar animação e cartões de presente</string>
-  <string name="morphe_hide_comments_gift_button_title">Ocultar botão Presente</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Ocultar barra de doadores do chat ao vivo</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Ocultar botão de rolagem para o final do chat ao vivo</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Ocultar dicas flutuantes do chat ao vivo</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Oculta pop-ups de dicas exibidos perto da barra de digitação do chat, como o aviso de chat exclusivo para inscritos</string>
   <string name="morphe_hide_comments_menu_button_title">Ocultar botão do menu</string>
   <string name="morphe_hide_comments_menu_button_summary">Oculta o botão de menu de 3 pontos de cada comentário</string>
   <string name="morphe_hide_comments_none_yet_title">Ocultar prévia de \"Ainda não há comentários\"</string>
@@ -431,14 +424,23 @@ Limitações:
   <string name="morphe_hide_comments_preview_comment_hidden">Comentário oculto por Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ocultar cartões de pré-visualização de comentários</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Oculta os cartões deslizantes e o indicador de página exibidos no botão de comentários</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Ocultar reações temporizadas</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Oculta o recurso que permite usuários reagirem com emojis na seção de comentários e no chat ao vivo</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Ocultar o botão \'Top fãs\'</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Tópicos\"</string>
   <string name="morphe_hide_comments_topics_summary">Oculta a opção de barra de filtro \"Tópicos\" e as prévias de comentários de \"Tópico\" abaixo do vídeo</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Ocultar seção \"Visite a Comunidade\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Sanitiza links de pesquisa destacados</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Sanitiza links de pesquisa destacados, deixando apenas o texto original</string>
+  <string name="morphe_live_chat_screen_title">Chat ao vivo</string>
+  <string name="morphe_live_chat_screen_summary">Escolha quais componentes aparecem no chat ao vivo</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Ocultar resumo de chat por IA</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Ocultar barra de doadores</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ocultar animação e cartões de presente</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Ocultar botão de Presente</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ocultar botão de rolar para baixo</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Ocultar reações temporizadas</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Oculta o botão que permite que os usuários reajam com emojis no chat ao vivo</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Ocultar dicas de ferramenta</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Oculta popups de dicas exibidos perto da barra de digitação do chat, como o aviso de chat exclusivo para inscritos</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Ocultar botão \'Principais Fãs\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Escolha quais componentes aparecem no menu flutuante</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Para acessar as Configurações, ative o botão Configurações via Geral → Ba
   <string name="morphe_fullscreen_large_seekbar_title">Ativar barra de progresso larga em tela cheia</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Ocultar Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Feed de Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ocultar na aba Início e nos vídeos recomendados</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Para acessar as Configurações, ative o botão Configurações via Geral → Ba
   <string name="morphe_shorts_player_screen_summary">Escolha quais componentes aparecem no player dos Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desativar o toque duplo para marcar como \'Gostei\'</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desativar deslize horizontal</string>
+  <string name="morphe_hide_shorts_posts_title">Ocultar publicações</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Ocultar rótulos do botão de ação</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botão IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ocultar rótulo \'Dublagem automática\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ocultar botão de Efeito</string>
@@ -1241,7 +1246,6 @@ Para acessar as Configurações, ative o botão Configurações via Geral → Ba
   <string name="morphe_hide_shorts_info_panel_title">Ocultar painel de informações</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ocultar animação de fonte do botão Gostei</string>
-  <string name="morphe_hide_shorts_live_preview_title">Ocultar prévia ao vivo</string>
   <string name="morphe_hide_shorts_location_label_title">Ocultar rótulo de localização</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ocultar botão \'Novas postagens\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ocultar botões de sobreposição pausados</string>
@@ -1418,6 +1422,9 @@ Layout automotivo
   <string name="morphe_change_start_page_entry_your_clips">Seus clipes</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Desativar retomada na inicialização</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Ativar rolagem no modo anônimo</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Mostra Shorts recomendados no modo anônimo, sem usar seu histórico de exibição</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Abrir Shorts com</string>
   <string name="morphe_shorts_player_type_shorts">Player dos Shorts</string>
@@ -1434,17 +1441,11 @@ Layout automotivo
   <string name="morphe_shorts_autoplay_flyout_title_off">Reprodução automática nos Shorts · Desativada</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Reprodução automática de Shorts ativada</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Reprodução automática de Shorts desativada</string>
-  <string name="morphe_skip_live_shorts_title">Pular Shorts ao vivo</string>
-  <string name="morphe_skip_live_shorts_summary">Ignora streams ao vivo que aparecem no feed de Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Mostrar botão de limpar tela</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Exibe um botão abaixo do botão de menu do player do Shorts que oculta tudo sobre o Short, da mesma forma que o Limpar tela no menu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Limpar</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Ocultar rótulos dos botões de ação</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Os rótulos dos botões de ação do Shorts ficam ocultos, e as contagens de curtidas e comentários são exibidas</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Os rótulos dos botões de ação do Shorts são exibidos</string>
-  <string name="morphe_shorts_download_action_button_title">Mostrar botão de download</string>
-  <string name="morphe_shorts_download_action_button_summary">Exibe um botão de download abaixo do botão de menu do player do Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">Mostrar botão \'Limpar Tela\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Limpar tela</string>
+  <string name="morphe_shorts_download_action_button_title">Mostrar botão de Download</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Reprodução nos feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sempre ligado</string>

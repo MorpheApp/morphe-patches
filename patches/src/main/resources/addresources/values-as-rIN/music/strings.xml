@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">অডিঅ\'ভিডিঅ\'ৰ সুইচ সক্ৰিয় কৰক</string>
   <string name="morphe_music_enable_audio_video_switch_summary">অডিঅ’ ট্ৰেক সংস্কৰণ আৰু অফিচিয়েল মিউজিক ভিডিঅ’ৰ মাজত পৰিৱৰ্তন কৰিবলৈ চেষ্টা কৰক</string>
+  <string name="morphe_music_audio_video_switch_no_video">এই গানটোৰ বাবে কোনো সংগীত ভিডিঅ\' বিচাৰি পোৱা নগ\'ল</string>
+  <string name="morphe_music_audio_video_switch_no_audio">এই সংগীত ভিডিঅ\'টোৰ বাবে কোনো গান বিচাৰি পোৱা নগ\'ল</string>
   <string name="morphe_music_auto_song_version_title">সদায় গানৰ সংস্কৰণটো বজাওক</string>
   <string name="morphe_music_auto_song_version_summary">কিউৰ অফিচিয়েল মিউজিক ভিডিঅ\'বোৰক відповідি গানটোৰে সলনি কৰে। ইয়াৰ বাবে অ্যাপ ছেটিংছৰ \'Don\'t play music videos\' অন থাকিব লাগিব। যিবোৰৰ সঠিক মিল নাই তেনে ট্ৰেকবোৰ সলনি নহয়</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"scrobbling-এ আপোনাৰ YouTube Music ব্যৱহাৰক আপোনাৰ Last.fm বা ListenBrainz প্ৰফাইলৰ সৈতে স্বয়ংক্ৰিয়ভাৱে সংলগ্ন কৰে
 
 বেকগ্ৰাউণ্ড প্লেবেকৰ সময়ত scrobbling সংলগ্ন হৈ আছে বুলি নিশ্চিত কৰিবলৈ, YouTube Music এপৰ বেটাৰী ব্যৱহাৰ \"Unrestricted\"ত ছেট কৰা আছে নে নাই সেয়া নিশ্চিত কৰক"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">আপোনাৰ Discord প্ৰফাইলত চলি থকা গানটো দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence সক্ৰিয় কৰক</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord একাউণ্ট</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s হিচাপে লগ ইন কৰা হৈছে</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">লগ ইন কৰা হোৱা নাই। লগ ইন কৰিবলৈ ট্যাপ কৰক</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">প্ৰয়োজন নাই, এই ডিভাইচত থকা Discord এপৰ দ্বাৰা ট্ৰেকটো দেখুৱাইছে। তথাপিও লগ ইন কৰিবলৈ ট্যাপ কৰক</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord-ত লগ ইন কৰিব নোৱাৰিল: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord-ত লগ ইন কৰিব নোৱাৰিল, কোনো ৱেব ব্ৰাউজাৰ ইন্সটল কৰা নাই</string>
+  <string name="morphe_music_discord_rpc_display_category_title">প্ৰদৰ্শন</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">টাইমষ্টেম্প দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">ট্ৰেকটোৰ অতিবাহিত আৰু বাকী থকা সময় দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_show_album_title">এলবামৰ নাম দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Artwork ৰ সৈতে এলবামৰ নামটো দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">বুটাম দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music ত ট্ৰেকটো খোলা এটা বুটাম দেখুৱাওক</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Pause কৰিলে লুকুৱাওক</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">প্লেবাৰ paused হৈ থকাৰ সময়ত আপোনাৰ প্ৰফাইলৰ পৰা ট্ৰেকটো আঁতৰাওক</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">মেটাডেটা পৰিষ্কাৰ কৰক</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" আৰু \"- Topic\" ৰ দৰে অপ্রয়োজনীয় কথাখিনি আঁতৰাওক</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">পাঠ</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">কাৰ্যকলাপৰ নাম</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">শিল্পী</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">গানৰ শিৰোনাম</string>
+  <string name="morphe_music_discord_rpc_details_template_title">প্ৰথম শাৰী</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">প্লেচহোল্ডাৰসমূহ: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">দ্বিতীয় শাৰী</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">প্লেচহোল্ডাৰসমূহ: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">বাটন লেবেল</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">ট্ৰেকটো খোলাৰ বাটনৰ পাঠ</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence-এ আপোনাৰ Discord প্ৰফাইলত চলি থকা ট্ৰেকটো দেখুৱায়
+
+যদি এই ডিভাইচত Discord এপটো সংস্থাপন কৰা থাকে, তেন্তে ই লগ-ইন কৰা একাউণ্টত ট্ৰেকটো দেখুৱাব। অন্যথা, আপোনাৰ Discord একাউণ্টৰ সৈতে লগ-ইন কৰক
+
+যদি ট্ৰেকটো দেখা নাযায়, তেন্তে Discord-ৰ Activity Privacy ছেটিংছত \"Share your detected activities with others\" অন কৰক
+
+বেকগ্ৰাউণ্ড প্লেবেকৰ সময়ত ইয়াক সক্ৰিয় কৰি ৰাখিবলৈ, YouTube Music-ৰ বেটাৰী ব্যৱহাৰ \"Unrestricted\"ত ছেট কৰক"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">কমিউনিটিৰ দ্বাৰা AI বুলি ৰিপৰ্ট কৰা শিল্পীসকলৰ ট্ৰেকসমূহ স্কিপ কৰক</string>
@@ -769,6 +813,21 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_mediasession_summary">লক স্ক্ৰীন, Android Auto আৰু Bluetooth-ত বৰ্তমানৰ শাৰীটো দেখুৱায়</string>
   <string name="morphe_music_lyrics_miniplayer_title">মিনিপ্লেয়াৰৰ লৰিকছ দেখুৱাওক</string>
   <string name="morphe_music_lyrics_miniplayer_summary">মিনিপ্লেয়াৰত বৰ্তমানৰ শাৰীটো দেখুৱায়, য\'ত ট্ৰেকটো চাবটাইটললৈ স্থানান্তৰ কৰা হয়</string>
+  <string name="morphe_music_lyrics_player_live_title">ট্ৰেকৰ শিৰোনামৰ তলত লাইভ লিপিৰিক দেখুৱাওক</string>
+  <string name="morphe_music_lyrics_player_live_summary">গীতৰ শিৰোনাম আৰু শিল্পীৰ তলত এটা সিংক কৰা একক-ৰেখা কাৰাঅ’কে প্ৰিভিউ দেখুৱায়। কেৱল সক্ৰিয় অনুবাদ, কেৱল ৰোমানাইজেশ্যন, বা দ্বৈত মোড অনুসৰণ কৰে</string>
+  <string name="morphe_music_lyrics_player_live_fetching">লিপিৰিক সংগ্ৰহ কৰা হৈছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">গীতটো আৰম্ভ হৈছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">সংগীত আৰম্ভ হৈছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">আৰম্ভণি</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">শীঘ্রই আৰম্ভ হ\'ব</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">বাদ্যযন্ত্ৰৰ সংগীত</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">বাদ্যযন্ত্ৰৰ বিৰতি</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">সংগীতৰ বিৰতি</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">মধ্যান্তৰ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">গীতৰ কথা শেষ হৈছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">গীতৰ কথাৰ শেষ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">ইনষ্ট্ৰুমেণ্টেল আউট্ৰো</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">আউট্ৰো</string>
   <string name="morphe_music_lyrics_mini_track_format_title">গানৰ শিৰোনাম/শিল্পীৰ ফৰ্মেট</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Miniplayer আৰু MediaSession-ত লৰিকচৰ সৈতে দেখুওৱা ট্ৰেকৰ ফৰ্মেট। {t} হৈছে শিৰোনাম, {a} হৈছে শিল্পী আৰু {v} হৈছে সংস্কৰণ, যেনে Acoustic, যেতিয়া লৰিকচৰ উৎসই এটা প্ৰদান কৰে। দুটা কলোনৰ মাজৰ পাঠ কেৱল তেতিয়াই দেখুওৱা হয় যেতিয়া ইয়াৰ ভিতৰত থকা প্ৰতিটো চলকৰ এটা মান থাকে; এক সাধারণ কলোনৰ বাবে \\: লিখক। লৰিকচ পৰিবৰ্তন হোৱাৰ লগে লগে প্ৰতিটো শাৰী পাল্টে পাল্টে দেখুওৱা হয়</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">লৰিকচ শাৰীৰ ফৰ্মেট</string>

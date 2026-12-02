@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">অডিও/ভিডিও সুইচ সক্ষম করুন</string>
   <string name="morphe_music_enable_audio_video_switch_summary">অডিও ট্র্যাক সংস্করণ এবং অফিসিয়াল মিউজিক ভিডিও স্যুইচ করার চেষ্টা করুন</string>
+  <string name="morphe_music_audio_video_switch_no_video">এই গানটির জন্য কোনো মিউজিক ভিডিও পাওয়া যায়নি</string>
+  <string name="morphe_music_audio_video_switch_no_audio">এই মিউজিক ভিডিওটির জন্য কোনো গান পাওয়া যায়নি</string>
   <string name="morphe_music_auto_song_version_title">সবসময় গানের সংস্করণটি চালান</string>
   <string name="morphe_music_auto_song_version_summary">কিউ-তে থাকা অফিসিয়াল মিউজিক ভিডিওগুলিকে মিল থাকা গান দিয়ে প্রতিস্থাপন করে। এর জন্য অ্যাপ সেটিংসে \'মিউজিক ভিডিও চালাবেন না\' অপশনটি চালু থাকা প্রয়োজন। সঠিক মিল নেই এমন ট্র্যাকগুলো অপরিবর্তিত থাকে</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"স্ক্রবলিং স্বয়ংক্রিয়ভাবে আপনার YouTube Music ব্যবহার আপনার Last.fm বা ListenBrainz প্রোফাইলের সাথে সিঙ্ক করে।
 
 ব্যাকগ্রাউন্ড প্লেব্যাকের সময় স্ক্রবলিং সিঙ্ক করা হয়েছে কিনা তা নিশ্চিত করতে, নিশ্চিত করুন যে YouTube Music-এর অ্যাপ ব্যাটারি ব্যবহার \"Unrestricted\" তে সেট করা আছে।"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">আপনার Discord প্রোফাইলে বর্তমানে বাজানো ট্র্যাকটি দেখান</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence সক্রিয় করুন</string>
+  <string name="morphe_music_discord_rpc_account_title">ডিসকর্ড অ্যাকাউন্ট</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s হিসেবে লগ ইন করা হয়েছে</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">লগ ইন করা নেই। লগ ইন করতে ট্যাপ করুন</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">প্রয়োজন নেই, এই ডিভাইসের ডিসকর্ড অ্যাপটি ট্র্যাকটি দেখায়। তবুও লগ ইন করতে ট্যাপ করুন</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">ডিসকর্ড-এ লগ ইন করা সম্ভব হয়নি: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">ডিসকর্ড-এ লগ ইন করা সম্ভব হয়নি, কোনো ওয়েব ব্রাউজার ইনস্টল করা নেই</string>
+  <string name="morphe_music_discord_rpc_display_category_title">প্রদর্শন</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">টাইমস্ট্যাম্প দেখান</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">ট্র্যাকের অতিক্রান্ত এবং অবশিষ্ট সময় দেখান</string>
+  <string name="morphe_music_discord_rpc_show_album_title">অ্যালবামের নাম দেখান</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">আর্টওয়ার্কের সাথে অ্যালবামের নাম দেখান</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">বোতাম দেখান</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">একটি বোতাম দেখান যা YouTube Music-এ ট্র্যাকটি খোলে</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">পজ করা থাকলে হাইড করুন</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">প্লেব্যাক পজ থাকা অবস্থায় আপনার প্রোফাইল থেকে ট্র্যাকটি সরিয়ে ফেলুন</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">মেটাডেটা পরিষ্কার করুন</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" এবং \"- Topic\" এর মতো অপ্রয়োজনীয় অংশগুলো সরিয়ে ফেলুন</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">টেক্সট</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">অ্যাক্টিভিটির নাম</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">শিল্পী</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">গানের শিরোনাম</string>
+  <string name="morphe_music_discord_rpc_details_template_title">প্রথম লাইন</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">প্লেসহোল্ডারস: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">দ্বিতীয় লাইন</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">প্লেসহোল্ডারস: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">বাটন লেবেল</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">ট্র্যাকটি ওপেন করে এমন বাটনের টেক্সট</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence আপনার Discord প্রোফাইলে বর্তমানে বাজানো ট্র্যাকটি দেখায়
+
+যদি এই ডিভাইসে Discord অ্যাপটি ইনস্টল করা থাকে, তবে এটি যে অ্যাকাউন্টে লগ ইন করা আছে সেখানে ট্র্যাকটি দেখাবে। অন্যথায়, আপনার Discord অ্যাকাউন্ট দিয়ে লগ ইন করুন
+
+যদি ট্র্যাকটি প্রদর্শিত না হয়, তবে Discord-এর Activity Privacy সেটিংসে গিয়ে \"Share your detected activities with others\" অপশনটি চালু করুন
+
+ব্যাকগ্রাউন্ড প্লেব্যাক চলাকালীন এটি কার্যকর রাখতে, YouTube Music-এর ব্যাটারি ব্যবহার \"Unrestricted\" হিসেবে সেট করুন"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">কমিউনিটি যাদের AI হিসেবে রিপোর্ট করেছে সেইসব শিল্পীদের ট্র্যাকগুলি স্কিপ করুন</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">লক স্ক্রিন, অ্যান্ড্রয়েড অটো এবং ব্লুটুথে বর্তমান লাইনটি দেখায়</string>
   <string name="morphe_music_lyrics_miniplayer_title">মিনিপ্লেয়ার লিরিক্স দেখান</string>
   <string name="morphe_music_lyrics_miniplayer_summary">মিনিপ্লেয়ারে চলমান লিরিক্স দেখায়, ট্র্যাকটি সাবটাইটেলে সরানো হয়</string>
+  <string name="morphe_music_lyrics_player_live_title">ট্র্যাক টাইটেলের নিচে লাইভ লিরিক্স দেখান</string>
+  <string name="morphe_music_lyrics_player_live_summary">গান এবং শিল্পীর নামের নিচে একটি সিঙ্কড একক-লাইনের কারাওকে প্রিভিউ দেখায়। এটি শুধুমাত্র সক্রিয় অনুবাদ, শুধুমাত্র রোমানাইজেশন, অথবা ডুয়াল মোড অনুসরণ করে</string>
+  <string name="morphe_music_lyrics_player_live_fetching">লিরিক্স আনা হচ্ছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">গান শুরু হচ্ছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">গান শুরু হচ্ছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">ভূমিকা</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">শীঘ্রই শুরু হবে</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">ইনস্ট্রুমেন্টাল</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">ইনস্ট্রুমেন্টাল বিরতি</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">মিউজিক বিরতি</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">ইন্টারলিউড</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">লিরিক্স শেষ হয়েছে</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">লিরিক্সের সমাপ্তি</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">ইনস্ট্রুমেন্টাল আউটরো</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">আউটরো</string>
   <string name="morphe_music_lyrics_mini_track_format_title">গানের শিরোনাম/শিল্পী ফরম্যাট</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">মিনিপ্লেয়ার এবং MediaSession-এ লিরিক্সের সাথে দেখানো ট্র্যাকের ফরম্যাট। {t} হলো শিরোনাম, {a} হলো শিল্পী এবং {v} হলো ভার্সন, যেমন Acoustic, যখন লিরিক্স সোর্স এটি প্রদান করে। দুটি কোলনের মধ্যবর্তী টেক্সট শুধুমাত্র তখনই দেখানো হয় যখন এর ভিতরের প্রতিটি ভেরিয়েবলের মান থাকে; সাধারণ কোলনের জন্য \\: লিখুন। প্রতিটি লাইন পর্যায়ক্রমে দেখানো হয়, লিরিক্স পরিবর্তনের সাথে সাথে পরবর্তী লাইনে চলে যায়</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">লিরিক্স লাইনের ফরম্যাট</string>

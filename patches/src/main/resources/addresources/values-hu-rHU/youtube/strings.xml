@@ -119,9 +119,9 @@ A változások ezeket tartalmazzák:
 • A Shorts-polcok továbbra is megjeleníthetik a feltöltési időket
 • Nem működik az autós elrendezéssel"</string>
   <string name="morphe_hide_video_thumbnail_title">Videó bélyegkép elrejtése</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Videócímkék elrejtése</string>
-  <string name="morphe_hide_video_labels_summary">Elrejti az olyan címkéket, mint az \"Automatikusan szinkronizálva\" / \"Szinkronizált\", \"Jutalékot keres\", \"Felkapott\", \"Ezt mások is nézték\", \"termék(ek)\" és \"Ez is érdekelhet\"</string>
+  <string name="morphe_hide_video_labels_summary">Elrejti olyan címkéket, mint az \"Auto-dubbed\" / \"Dubbed\", \"Earns commission\", \"Hyped\", \"New\", \"People also watched\", \"product(s)\" és \"You might also like\"</string>
   <string name="morphe_hide_view_count_title">Megtekintések számának elrejtése</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Korlátozások:
@@ -408,7 +408,6 @@ Korlátozások:
 • Az összes elem elrejtésével a teljes kommentszekció el lesz rejtve"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Kiemelt megjegyzések szűrője</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Add meg a szűrni kívánt gördíthető hozzászólásszűrők nevét, új sorokkal elválasztva</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI-csevegésösszefoglaló elrejtése</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Csatornaszabályzat elrejtése</string>
   <string name="morphe_hide_comments_contexts_title">Kontextusüzenetek elrejtése</string>
   <string name="morphe_hide_comments_by_members_header_title">„Tagok megjegyzései” fejléc elrejtése</string>
@@ -417,12 +416,6 @@ Korlátozások:
   <string name="morphe_hide_comments_create_a_short_button_title">Shorts létrehozása gomb elrejtése</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Szűrőpanel-opciók elrejtése</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">A „Legnépszerűbb” és „Legújabb előre” opciókon kívüli összes rendezési mód elrejtése</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Elrejti az ajándék animációt és kártyákat</string>
-  <string name="morphe_hide_comments_gift_button_title">Ajándék gomb elrejtése</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Élő csevegés támogatói sávjának elrejtése</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Élő chat görgetés gomb elrejtése az aljára</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Élő csevegés tooltippjeinek elrejtése</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Elrejti a csevegési beviteli sáv közelében megjelenő tooltipp popupokat, például a csak feliratkozottakra vonatkozó csevegési értesítést</string>
   <string name="morphe_hide_comments_menu_button_title">Menü gomb elrejtése</string>
   <string name="morphe_hide_comments_menu_button_summary">Elrejti minden hozzászólás 3-pontos menü gombját</string>
   <string name="morphe_hide_comments_none_yet_title">„Még nincsenek hozzászólások” előnézet elrejtése</string>
@@ -431,14 +424,23 @@ Korlátozások:
   <string name="morphe_hide_comments_preview_comment_hidden">A megjegyzést Morphe… elrejtette</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Előnézeti megjegyzéskártyák elrejtése</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Elrejti a megjegyzések gombon megjelenő csúszó kártyákat és az oldaljelzőt</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Időzített reakciók elrejtése</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Kikapcsolja az emojikkal való reagálást a kommenteknél és az élő chaten</string>
-  <string name="morphe_hide_comments_top_fans_button_title">A \'Top fans\' gomb elrejtése</string>
   <string name="morphe_hide_comments_topics_title">\'Témák\' elrejtése</string>
   <string name="morphe_hide_comments_topics_summary">Elrejti a \'Témák\' szűrési sáv opcióját és a videó alatti \'Téma\' hozzászólási előnézeteket</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">„Látogassa meg a Közösséget” szakasz elrejtése</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">A kiemelt keresési hivatkozások higiénikusabbá tétele</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">A kiemelt keresési hivatkozások higiénikusabbá tétele, csak az eredeti szöveget hagyva</string>
+  <string name="morphe_live_chat_screen_title">Élő chat</string>
+  <string name="morphe_live_chat_screen_summary">Válassza ki, mely komponensek jelenjenek meg az élő chatben</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI-csevegésösszefoglaló elrejtése</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Adományozósáv elrejtése</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ajándékanimációk és kártyák elrejtése</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Ajándék gomb elrejtése</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Lelapító gomb elrejtése</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Időzített reakciók elrejtése</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Elrejti azt a gombot, amely lehetővé teszi a felhasználók számára, hogy emojikkal reagáljanak az élő chaten</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Súgók elrejtése</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Elrejti a csevegő beviteli sáv közelében megjelenő súgó buborékokat, például a csak feliratkozottaknak szóló csevegési értesítést</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Rejtsd el a „Legjobb rajongók” gombot</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Válassza ki, mely komponenseket rejtsen el a lejátszó felugró ablakban</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
   <string name="morphe_fullscreen_large_seekbar_title">Teljes képernyős, nagy méretű keresősáv engedélyezése</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts elrejtése</string>
+  <string name="morphe_shorts_feed_category_title">Shorts hírfolyam</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Elrejtés a Kezdőlapon és a Kapcsolódó videók között</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
   <string name="morphe_shorts_player_screen_summary">Válassza ki, mely elemek jelenjenek meg a Shorts lejátszón</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">A dupla koppintásos lájkolás letiltása</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Vízszintes görgetés letiltása</string>
+  <string name="morphe_hide_shorts_posts_title">Bejegyzések elrejtése</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Az akciógombok címkéinek elrejtése</string>
   <string name="morphe_hide_shorts_ai_button_title">AI gomb elrejtése</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Rejtsd el az „Automatikus szinkronizálás” címkét</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt gomb elrejtése</string>
@@ -1241,7 +1246,6 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
   <string name="morphe_hide_shorts_info_panel_title">Infó panel elrejtése</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Tetszik gomb szökőkút animációjának elrejtése</string>
-  <string name="morphe_hide_shorts_live_preview_title">Élő előnézet elrejtése</string>
   <string name="morphe_hide_shorts_location_label_title">Helycímke elrejtése</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Rejtsd el az „Új bejegyzések” gombot</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Szüneteltetett fedő gombok elrejtése</string>
@@ -1419,6 +1423,9 @@ Autós elrendezés
   <string name="morphe_change_start_page_entry_your_clips">A saját klipjeid</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">A Shorts lejátszás folytatásának letiltása</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Görgetés engedélyezése inkognitó módban</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Ajánlott Shorts videók megjelenítése inkognitó módban, a nézési előzmények használata nélkül</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts megnyitása ezzel:</string>
   <string name="morphe_shorts_player_type_shorts">Shorts lejátszó</string>
@@ -1435,17 +1442,11 @@ Autós elrendezés
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts automatikus lejátszása · Ki</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">A Shorts automatikus lejátszása bekapcsolva</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">A Shorts automatikus lejátszása kikapcsolva</string>
-  <string name="morphe_skip_live_shorts_title">Élő Shorts átugrása</string>
-  <string name="morphe_skip_live_shorts_summary">Átugorja a Shorts hírfolyamban megjelenő élő közvetítéseket</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Képernyő törlés gombjának megjelenítése</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Egy gombot jelenít meg a Shorts lejátszó menügombja alatt, amely mindencondensationt elrejti a Short felett, hasonlóan a menüben található Képernyő törlés funkcióhoz</string>
-  <string name="morphe_shorts_clear_screen_button_label">Törlés</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">A műveleti gombok címkéinek elrejtése</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">A Shorts műveleti gombok címkéi elrejtve vannak, a kedvelések és hozzászólások száma megjelenik</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">A Shorts műveleti gombok címkéi megjelennek</string>
+  <string name="morphe_shorts_clear_screen_button_title">„Képernyő törlése” gomb megjelenítése</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Képernyő törlése</string>
   <string name="morphe_shorts_download_action_button_title">Letöltés gomb megjelenítése</string>
-  <string name="morphe_shorts_download_action_button_summary">Letöltési gombot jelenít meg a Shorts lejátszó menügombja alatt</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lejátszás a hírfolyamokban</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Mindig bekapcsolva</string>

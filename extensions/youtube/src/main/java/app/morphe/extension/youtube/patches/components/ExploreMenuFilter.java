@@ -23,9 +23,9 @@ public final class ExploreMenuFilter extends Filter {
     private final StringFilterGroup divider;
     private final StringFilterGroup exploreMenu;
     private final ByteArrayFilterGroupList exploreMenuGroupList = new ByteArrayFilterGroupList();
-    private final StringFilterGroup moreTabItem;
     private final StringFilterGroup incognitoExploreButton;
     private final ByteArrayFilterGroup incognitoExploreButtonBuffer;
+    private final StringFilterGroup moreTabItem;
     private final StringFilterGroup searchBarMicrophoneButton;
     private final ByteArrayFilterGroup searchBarMicrophoneButtonBuffer;
 
@@ -142,13 +142,6 @@ public final class ExploreMenuFilter extends Filter {
                 )
         );
 
-        // The A/B layout with tabs at the top of Home has the items of the explore menu in its "More" tab.
-        // Each item is an element of its own, with the icon and the destination of the item.
-        moreTabItem = new StringFilterGroup(
-                null,
-                "list_item.e"
-        );
-
         incognitoExploreButton = new StringFilterGroup(
                 Settings.HIDE_EXPLORE_BUTTON,
                 "|CellType|ContainerType|ContainerType|ContainerType|"
@@ -157,6 +150,24 @@ public final class ExploreMenuFilter extends Filter {
         incognitoExploreButtonBuffer = new ByteArrayFilterGroup(
                 null,
                 "more_drawer"
+        );
+
+        final var legalDisclosureAndPrivacyToS = new StringFilterGroup(
+                Settings.HIDE_PRIVACY_TOS_FOOTER,
+                "legal_disclosure.e",
+                "privacy_tos.e"
+        );
+
+        final var moreDrawerButton = new StringFilterGroup(
+                Settings.HIDE_EXPLORE_BUTTON,
+                "more_drawer_button.e"
+        );
+
+        // The A/B layout with tabs at the top of Home has the items of the explore menu in its "More" tab.
+        // Each item is an element of its own, with the icon and the destination of the item.
+        moreTabItem = new StringFilterGroup(
+                null,
+                "list_item.e"
         );
 
         // Search bar at the top of the Home feed in incognito mode and for some accounts.
@@ -173,25 +184,14 @@ public final class ExploreMenuFilter extends Filter {
                 new byte[]{(byte) 0xEA, (byte) 0xA5, (byte) 0xDD, (byte) 0xB9, 0x01, 0x02, 0x58, 0x01}
         );
 
-        final var moreDrawerButton = new StringFilterGroup(
-                Settings.HIDE_EXPLORE_BUTTON,
-                "more_drawer_button.e"
-        );
-
-        final var legalDisclosureAndPrivacyToS = new StringFilterGroup(
-                Settings.HIDE_PRIVACY_TOS_FOOTER,
-                "legal_disclosure.e",
-                "privacy_tos.e"
-        );
-
         addPathCallbacks(
                 divider,
                 exploreMenu,
-                moreTabItem,
-                legalDisclosureAndPrivacyToS,
                 incognitoExploreButton,
-                searchBarMicrophoneButton,
-                moreDrawerButton
+                legalDisclosureAndPrivacyToS,
+                moreDrawerButton,
+                moreTabItem,
+                searchBarMicrophoneButton
         );
     }
 
@@ -214,14 +214,14 @@ public final class ExploreMenuFilter extends Filter {
             return Utils.startsWith(path, "more_drawer.e") && exploreMenuGroupList.check(buffer).isFiltered();
         }
 
+        if (matchedGroup == incognitoExploreButton) {
+            return Utils.startsWith(path, "search_bar_entry_point.e") && incognitoExploreButtonBuffer.check(buffer).isFiltered();
+        }
+
         if (matchedGroup == moreTabItem) {
             return Utils.startsWith(path, "list_item.e")
                     && ClassicSubscriptionsLayoutPatch.HOME_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
                     && exploreMenuGroupList.check(buffer).isFiltered();
-        }
-
-        if (matchedGroup == incognitoExploreButton) {
-            return Utils.startsWith(path, "search_bar_entry_point.e") && incognitoExploreButtonBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == searchBarMicrophoneButton) {

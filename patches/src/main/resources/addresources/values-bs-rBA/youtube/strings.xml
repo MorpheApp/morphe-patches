@@ -119,9 +119,9 @@ Promjene uključuju:
 • Shorts police i dalje mogu prikazivati vrijeme učitavanja
 • Ne radi sa automobilskim izgledom"</string>
   <string name="morphe_hide_video_thumbnail_title">Sakrij sličicu videozapisa</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Sakrij oznake videa</string>
-  <string name="morphe_hide_video_labels_summary">Sakriva oznake kao što su \'Automatski prevedeno\' / \'Prevedeno\', \'Zarađuje proviziju\', \'Hype\', \'Ljudi su gledali i\', \'proizvod(i)\' i \'Možda će vam se svidjeti\'</string>
+  <string name="morphe_hide_video_labels_summary">Skriva oznake kao što su \"Automatski sinkronizirano\" / \"Sinkronizirano\", \"Zarađuje proviziju\", \"Hyped\", \"Novo\", \"Ljudi su također gledali\", \"proizvod(i)\" i \"Možda će vam se svidjeti\"</string>
   <string name="morphe_hide_view_count_title">Sakrij broj pregleda</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Ograničenja:
@@ -408,7 +408,6 @@ Ograničenja:
 • Sakrivanje svih stavki sakriva cijeli odjeljak s komentarima"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filter vrtuljka komentara</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Unesite nazive vrtuljaka komentara po kojima želite filtrirati, razdvojene novim redovima</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Sakrij AI sažetak chata</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Sakrij smjernice kanala</string>
   <string name="morphe_hide_comments_contexts_title">Sakrij kontekstualne poruke</string>
   <string name="morphe_hide_comments_by_members_header_title">Sakrij zaglavlje \"Komentari članova\"</string>
@@ -417,12 +416,6 @@ Ograničenja:
   <string name="morphe_hide_comments_create_a_short_button_title">Sakrij dugme \"Kreiraj Short\"</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Sakrij opcije trake za filtriranje</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Sakriva sve opcije trake za filtriranje osim \'Najpopularnije\' i \'Najnovije\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Sakrij animaciju poklona i kartice</string>
-  <string name="morphe_hide_comments_gift_button_title">Sakrij dugme za poklon</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Sakrij traku donatora u chatu uživo</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Sakrij dugme za pomjeranje na dno live chata</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Sakrij tooltipove za live chat</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Sakriva tooltip prozore koji se prikazuju pored trake za unos chata, kao što je obavještenje o chatu samo za pretplatnike</string>
   <string name="morphe_hide_comments_menu_button_title">Sakrij gumb Meni</string>
   <string name="morphe_hide_comments_menu_button_summary">Sakriva gumb izbornika s 3 točke za svaki komentar</string>
   <string name="morphe_hide_comments_none_yet_title">Sakrij pregled \"Još nema komentara\"</string>
@@ -431,14 +424,23 @@ Ograničenja:
   <string name="morphe_hide_comments_preview_comment_hidden">Komentar je sakrio Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sakrij kartice za pregled komentara</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Sakriva klizne kartice i indikator stranice koji se prikazuju na dugmetu za komentare</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Sakrij vremenski ograničene reakcije</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Skriva funkciju koja korisnicima omogućava reagovanje s emojijima u odjeljku za komentare i live chatu</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Sakrij dugme \"Top fans\"</string>
   <string name="morphe_hide_comments_topics_title">Sakrij \"Teme\"</string>
   <string name="morphe_hide_comments_topics_summary">Sakriva opciju trake filtera \"Teme\" i preglede komentara po \"Temama\" ispod videa</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Sakrij odjeljak \"Posjetite zajednicu\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Očisti istaknute poveznice pretraživanja</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Čisti istaknute poveznice pretraživanja, ostavljajući samo originalni obični tekst</string>
+  <string name="morphe_live_chat_screen_title">Live chat</string>
+  <string name="morphe_live_chat_screen_summary">Odaberite koje komponente se pojavljuju u live chatu</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Sakrij AI sažetak chata</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Sakrij traku donatora</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Sakrij animacije i kartice poklona</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Sakrij dugme Poklon</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Sakrij dugme za pomicanje na dno</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Sakrij vremenske reakcije</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Sakriva dugme koje korisnicima omogućava da reaguju s emojijima u live chatu</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Sakrij savjete</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Sakriva iskačuće prozore sa savjetima koji se prikazuju pored trake za unos chata, kao što je obavijest o chatu samo za pretplatnike</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Sakrij dugme \"Top fans\"</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Odaberite koje komponente se pojavljuju u flyout meniju</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem Opće → Traka 
   <string name="morphe_fullscreen_large_seekbar_title">Omogući veliku traku za traženje u punom ekranu</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Sakrij Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts feed</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Sakrij u Home feedu &amp; povezanim videima</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem Opće → Traka 
   <string name="morphe_shorts_player_screen_summary">Odaberite koje komponente se pojavljuju u Shorts playeru</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Onemogući dvostruki dodir za označavanje sviđanja</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Onemogući horizontalno prevlačenje</string>
+  <string name="morphe_hide_shorts_posts_title">Sakrij objave</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Sakrij oznake dugmadi za akcije</string>
   <string name="morphe_hide_shorts_ai_button_title">Sakrij AI dugme</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sakrij oznaku \"Automatski sinhronizovano\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Sakrij dugme Efekt</string>
@@ -1241,7 +1246,6 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem Opće → Traka 
   <string name="morphe_hide_shorts_info_panel_title">Sakrij info panel</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Sakrij animaciju fontane dugmeta Sviđa mi se</string>
-  <string name="morphe_hide_shorts_live_preview_title">Sakrij pregled uživo</string>
   <string name="morphe_hide_shorts_location_label_title">Sakrij oznaku lokacije</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Sakrij dugme \"Nove objave\"</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Sakrij dugmad za pauzirani prikaz</string>
@@ -1419,6 +1423,9 @@ Automobilski izgled
   <string name="morphe_change_start_page_entry_your_clips">Vaši isječci</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Onemogući nastavak pri pokretanju</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Omogući pomicanje u inkognito modu</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Prikazuje preporučene Shorts videe u inkognito modu, bez korištenja vaše historije gledanja</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Otvori Shorts pomoću</string>
   <string name="morphe_shorts_player_type_shorts">Shorts player</string>
@@ -1435,17 +1442,11 @@ Automobilski izgled
   <string name="morphe_shorts_autoplay_flyout_title_off">Automatsko puštanje Shorts videa · Isključeno</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Automatsko puštanje Shorts videa je uključeno</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatsko puštanje Shorts videa je isključeno</string>
-  <string name="morphe_skip_live_shorts_title">Preskoči live Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Preskače live streamove koji se pojavljuju u Shorts feedu</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Prikaži dugme za brisanje ekrana</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Prikazuje dugme ispod dugmeta za meni u Shorts plejeru koje skriva sve preko Shortsa, isto kao opcija Brisanje ekrana u meniju</string>
-  <string name="morphe_shorts_clear_screen_button_label">Obriši</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Sakrij oznake akcionih dugmadi</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Oznake akcionih dugmadi za Shorts su skrivene, prikazani su brojevi lajkova i komentara</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Oznake akcionih dugmadi za Shorts su prikazane</string>
-  <string name="morphe_shorts_download_action_button_title">Prikaži dugme za preuzimanje</string>
-  <string name="morphe_shorts_download_action_button_summary">Prikazuje dugme za preuzimanje ispod dugmeta za meni u Shorts plejeru</string>
+  <string name="morphe_shorts_clear_screen_button_title">Prikaži dugme \"Očisti ekran\"</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Očisti ekran</string>
+  <string name="morphe_shorts_download_action_button_title">Prikaži dugme Preuzmi</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Reprodukcija u feedovima</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Uvijek uključeno</string>

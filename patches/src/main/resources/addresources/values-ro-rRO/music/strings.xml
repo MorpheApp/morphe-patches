@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activează comutarea audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Încearcă să comute între versiunea audio și videoclipul muzical oficial</string>
+  <string name="morphe_music_audio_video_switch_no_video">Nu a fost găsit niciun videoclip muzical pentru această piesă</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Nu a fost găsită nicio piesă pentru acest videoclip muzical</string>
   <string name="morphe_music_auto_song_version_title">Redu întotdeauna versiunea melodiei</string>
   <string name="morphe_music_auto_song_version_summary">Înlocuiește videoclipurile muzicale oficiale din coadă cu melodia corespunzătoare. Necesită ca setarea aplicației „Nu reda videoclipuri muzicale” să fie activată. Piesele fără o potrivire exactă rămân neschimbate</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling sincronizează automat utilizarea YouTube Music cu profilul dvs. Last.fm sau ListenBrainz.
 
 Pentru a vă asigura că scrobbling-ul este sincronizat în timpul redării în fundal, verificați ca utilizarea bateriei aplicației YouTube Music să fie setată la \"Nerestrictivă\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Afișează piesa redată pe profilul tău de Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Activează Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Cont Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Autentificat ca %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Neautentificat. Apasă pentru a te autentifica</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nu este necesar, aplicația Discord de pe acest dispozitiv afișează piesa. Apasă pentru a te autentifica oricum</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Nu s-a putut realiza autentificarea în Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Nu s-a putut realiza autentificarea în Discord, nu este instalat niciun browser web</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Afișare</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Arată marcatoarele temporale</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Afișează timpul scurs și timpul rămas al piesei</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Arată numele albumului</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Afișează numele albumului împreună cu coperta</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Afișează butonul</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Afișează un buton care deschide piesa în YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ascunde când este în pauză</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Elimină piesa din profilul tău în timp ce redarea este în pauză</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Curăță metadatele</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimină elementele inutile precum \"Official Video\", \"Remastered\" și \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Numele activității</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titlul piesei</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Prima linie</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Placeholder-e: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">A doua linie</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Placeholder-e: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Eticheta butonului</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Textul butonului care deschide piesa</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence afișează piesa redată pe profilul tău de Discord
+
+ Dacă aplicația Discord este instalată pe acest dispozitiv, aceasta afișează piesa pe contul în care este autentificată. În caz contrar, autentifică-te cu contul tău de Discord
+
+ Dacă piesa nu apare, activează \"Share your detected activities with others\" în setările de Confidențialitate a Activității din Discord
+
+ Pentru a menține funcționarea în timpul redării în fundal, setează utilizarea bateriei pentru YouTube Music la \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Omite piesele artiștilor raportați de comunitate ca fiind AI</string>
@@ -764,6 +808,21 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mediasession_summary">Afișează linia curentă pe ecranul de blocare, Android Auto și Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Afișați versurile în miniplayer.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Afișează linia curentă în miniplayer, cu piesa mutată în subtitlu</string>
+  <string name="morphe_music_lyrics_player_live_title">Afișează versurile în timp real sub titlul piesei</string>
+  <string name="morphe_music_lyrics_player_live_summary">Afișează o previzualizare karaoke sincronizată pe un singur rând sub titlul piesei și artist. Urmează doar traducerea activă, doar romanizarea sau modul dual</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Se preiau versurile</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Piesa începe</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Muzica începe</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Intro</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Începe curând</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Pauză instrumentală</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Pauză muzicală</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interludiu</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Versurile s-au încheiat</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Sfârșitul versurilor</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Outro instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Outro</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Format titlu piesă/artist</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Formatul piesei afișate împreună cu versurile în miniplayer și MediaSession. {t} este titlul, {a} este artistul și {v} este versiunea, cum ar fi Acoustic, atunci când sursa versurilor furnizează una. Textul dintre două puncte este afișat doar atunci când fiecare variabilă din interiorul acestuia are o valoare; scrieți \\: pentru două puncte simple. Fiecare linie este afișată pe rând, trecând mai departe ori de câte ori versul se schimbă</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Format linie vers</string>

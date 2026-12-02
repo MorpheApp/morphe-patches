@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Virkja hljóð-/myndskipti</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Reyna að skipta á milli hljóðútgáfu og opinbers tónlistarmyndbands</string>
+  <string name="morphe_music_audio_video_switch_no_video">Enginn tónlistvídeó fannst fyrir þessari lögn</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Engin lög fundust fyrir þennan tónlistvídeó</string>
   <string name="morphe_music_auto_song_version_title">Spila alltaf útgáfu lagsins</string>
   <string name="morphe_music_auto_song_version_summary">Kemur í stað opinberra tónlistmyndbanda í raðgreiningu með viðeigandi laguðu útgáfu. Krefst þess að stillingin „Ekki spila tónlistmyndbönd“ sé virk í forritinu. Lög án nákvæmrar samsvarandi útgáfur verða óbreytt</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_scrobbling_about_summary">"Skrobbun samstillir sjálfkrafa notkun þína á YouTube Music við prófílinn þinn á Last.fm eða ListenBrainz
 
 Til að tryggja að skrobbun samstillist við spilun í bakgrunni skaltu ganga úr skugga um að rafhlöðunotkun YouTube Music sé stillt á \"Ótakmarkað\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Sýna núverandi lag á Discord-prófílnum þínum</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Virkja Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-reikningur</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Innskráð sem %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Ekki innskráð. Ýttu til að skrá þig inn</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ekki þörf á því, Discord-appið á þessu tæki sýnir lágnumérið. Ýttu til að skrá þig samt inn</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Gat ekki skráð sig inn á Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Gat ekki skráð sig inn á Discord, enginn vefupplýsingabrautari er uppsettur</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Sýning</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Sýna tíðni</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma lagsins</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Sýna albúmsheiti</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Sýna albúmsheiti með albúmsmynd</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Sýna hnapp</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar lagið í YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Fela þegar fryst</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Fjarlægja lagið af prófílnum þegar spilunin er fryst</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Hreinsa lýsigögn</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Hreinsa óþarfa upplýsingar eins og \"Official Video\", \"Remastered\" og \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Texti</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Hefni starfseminnar</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Listamaður</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titill lagsins</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Fyrsta lína</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Staðgötvari: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Önnur lína</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Gildi: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Merging hnappa</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Texti á hnappanum sem opnar lagið</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence sýnir lagið sem spilar á Discord-prófílnum þínum
+
+Ef Discord-appið er uppsett á þessu tæki sýnir það lagið á þeirri aðgerð sem skráð er inn. Að annan vegna, skráðu þig inn með Discord-aðgerð þinni
+
+Ef lagið birtist ekki, sláðu á \"Share your detected activities with others\" í Activity Privacy stillingum Discord
+
+Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouTube Music á \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Hoppa yfir lög eftir listamenn sem samfélagið hefur tilkynnt sem gervigreind</string>
@@ -769,6 +813,21 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_mediasession_summary">Sýnir núverandi línuna á lásaðum skjá, Android Auto og Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Sýna texta í smáspilara</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Sýnir núverandi línu í smaspilara, með lagi flyttri í undirtexta</string>
+  <string name="morphe_music_lyrics_player_live_title">Sýna texta í rauntíma undir titli lagsins</string>
+  <string name="morphe_music_lyrics_player_live_summary">Sýnir samstillta einlínu karaoke-foryfirview undir titli lagsins og listamann. Fylgir að sameiginlegri þýðingu, rómönum stófum eða dual-tilgangi</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Sæki texta</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Lag er að hefjast</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Tónlist hefst</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Inngangur</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Hefst fljótlega</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Hljóðlög</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Hljóðlagshlutur</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Tónlistahlutur</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Millihlutur</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Textinn lýkur</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Lok textans</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Hljóðlát lokalög</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Lokalög</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Snið á lagatitli/listamanni</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Snið lagsins sem sýnt er með textanum í smáspilaranum og MediaSession. {t} er titillinn, {a} er listamaðurinn og {v} er útgáfan, eins og Acoustic, ef textaveitan gefur hana upp. Texti á milli tveggja tvípunkta er aðeins sýndur þegar hver breyta í honum hefur gildi; skrifaðu \\: fyrir venjulegan tvípunkt. Hver lína er sýnd í röð og færist áfram þegar textinn breytist</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Snið á textalínu</string>

@@ -324,3 +324,108 @@ internal object IsSearchTabSupportedFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf()
 )
+
+/**
+ * Static initializer of the map of Reddit icon names to icons. The app discards the map.
+ */
+internal object IconRegistryFingerprint : Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    filters = listOf(
+        string("accessibility"),
+        string("settings-fill"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("[Lkotlin/Pair;"),
+            returnType = "Ljava/util/Map;"
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Draws a Reddit icon inside a Compose slot.
+ */
+internal object DrawIconFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/String;", "L", "J", "Z", "L", "I", "I")
+)
+
+/**
+ * Constructor of the Compose lambda the tab UI model uses for its icon.
+ */
+internal object ComposableLambdaConstructorFingerprint : Fingerprint(
+    definingClass = COMPOSABLE_LAMBDA_TYPE,
+    name = "<init>",
+    parameters = listOf("I", "Z", "L")
+)
+
+/**
+ * Composable that renders a navigation bar button's label.
+ * Each switch case reads the label of the tab UI model.
+ */
+internal object BottomNavButtonLabelFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        string("bottom_nav_button_label")
+    )
+)
+
+/**
+ * Builds the label text and content of a navigation bar tab. Matches more than one class.
+ */
+internal object BottomNavTabContentFingerprint : Fingerprint(
+    returnType = "L",
+    parameters = listOf("L", "L", "L", "L"),
+    filters = listOf(
+        fieldAccess(
+            reference = { BottomNavTabUiModelToStringFingerprint.instructionMatches[2].fieldReference },
+            opcode = Opcode.IGET
+        ),
+        methodCall(
+            smali = "Landroid/content/Context;->getString(I)Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Repository method loading all custom feeds for the signed-in user.
+ */
+internal object MyCustomFeedsListFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Lkotlin/coroutines/jvm/internal/ContinuationImpl;",
+        "Z"
+    ),
+    filters = listOf(
+        string("GraphQL response missing 'allMultireddits' field for MyMultiredditsQuery"),
+        methodCall(
+            definingClass = "Lcom/reddit/domain/model/listing/Listing;",
+            name = "<init>"
+        )
+    )
+)
+
+/**
+ * Repository method loading authored custom feeds for the signed-in user.
+ */
+internal object MyAuthoredCustomFeedsListFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Lkotlin/coroutines/jvm/internal/ContinuationImpl;",
+        "Z"
+    ),
+    filters = listOf(
+        string("GraphQL response missing 'authoredMultireddits' field for MyAuthoredMultiredditsQuery"),
+        methodCall(
+            definingClass = "Lcom/reddit/domain/model/listing/Listing;",
+            name = "<init>"
+        )
+    )
+)

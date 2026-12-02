@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Audio/video-omschakeling inschakelen</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Probeer over te schakelen tussen audiotrackversie en officiële muziekvideo</string>
+  <string name="morphe_music_audio_video_switch_no_video">Geen muziekvideo gevonden voor dit nummer</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Geen nummer gevonden voor deze muziekvideo</string>
   <string name="morphe_music_auto_song_version_title">Altijd de songversie afspelen</string>
   <string name="morphe_music_auto_song_version_summary">Vervangt officiële muziekvideo\'s in de wachtrij door het bijbehorende nummer. Vereist dat de app-instelling \'Muziekvideo\'s niet afspelen\' is ingeschakeld. Nummers zonder exacte match blijven ongewijzigd</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling synchroniseert automatisch jouw YouTube Music gebruik met je Last.fm of ListenBrainz profiel
 
 Om ervoor te zorgen dat scrobbling tijdens het afspelen op de achtergrond wordt gesynchroniseerd, zorg er dan voor dat de batterijgebruik van YouTube Music is ingesteld op \"Onbeperkt\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Toon het afgespeelde nummer op je Discord-profiel</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence inschakelen</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-account</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Ingelogd als %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Niet ingelogd. Tik om in te loggen</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Niet nodig, de Discord-app op dit apparaat toont het nummer. Tik om toch in te loggen</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Kon niet inloggen bij Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Kon niet inloggen bij Discord, er is geen webbrowser geïnstalleerd</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Weergave</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Tijdstempels tonen</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Toon de verstreken en resterende tijd van het nummer</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Albumnaam tonen</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Toon de albumnaam met de artwork</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Knop tonen</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Toon een knop die het nummer opent in YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Verbergen bij pauzeren</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Verwijder het nummer uit je profiel terwijl het afspelen is gepauzeerd</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata opschonen</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwijder onnodige tekst zoals \"Official Video\", \"Remastered\" en \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Activiteitsnaam</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artiest</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titel van nummer</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Eerste regel</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Tweede regel</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Knoplabel</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Tekst van de knop die het nummer opent</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence toont het afgespeelde nummer op je Discord-profiel
+
+Als de Discord-app op dit apparaat is geïnstalleerd, wordt het nummer getoond op het account waarmee is ingelogd. Log anders in met je Discord-account
+
+Als het nummer niet wordt getoond, schakel dan \"Deel je gedetecteerde activiteiten met anderen\" in onder de privacyinstellingen voor activiteiten van Discord
+
+Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterijgebruik van YouTube Music worden ingesteld op \"Onbeperkt\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Sla tracks over van artiesten die door de community als AI zijn gerapporteerd</string>
@@ -769,6 +813,21 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mediasession_summary">Toont de huidige regel op het vergrendelscherm, Android Auto en Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Toon miniplayer-songteksten</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Toont de huidige regel in de minispeler, waarbij het nummer naar de ondertiteling is verplaatst</string>
+  <string name="morphe_music_lyrics_player_live_title">Toon live songteksten onder de tracktitel</string>
+  <string name="morphe_music_lyrics_player_live_summary">Toont een gesynchroniseerde karaoke-preview van één regel onder de songtitel en artiest. Volgt alleen de actieve vertaling, alleen romanisatie of de dubbele modus</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Songteksten ophalen</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Nummer start op</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Muziek start</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Intro</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Begint binnenkort</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentaal</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentaal intermezzo</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Muzikale pauze</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interlude</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Songtekst beëindigd</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Einde songtekst</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentale outro</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Outro</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Formaat songtitel/artiest</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Formaat van het nummer dat samen met de songtekst wordt getoond in de miniplayer en MediaSession. {t} is de titel, {a} is de artiest en {v} is de versie, zoals Akoestisch, wanneer de bron van de songtekst deze biedt. Tekst tussen twee dubbele punten wordt alleen getoond wanneer elke variabele daarin een waarde heeft; gebruik \\: voor een gewone dubbele punt. Elke regel wordt op beurt getoond en verandert zodra de songtekst wijzigt</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formaat songtekstregel</string>

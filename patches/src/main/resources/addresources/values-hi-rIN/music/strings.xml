@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">ऑडियो/वीडियो स्विच चालू करें</string>
   <string name="morphe_music_enable_audio_video_switch_summary">ऑडियो ट्रैक और ऑफ़िशियल म्यूज़िक वीडियो के बीच स्विच करने की कोशिश करें</string>
+  <string name="morphe_music_audio_video_switch_no_video">इस गाने के लिए कोई संगीत वीडियो नहीं मिला</string>
+  <string name="morphe_music_audio_video_switch_no_audio">इस संगीत वीडियो के लिए कोई गाना नहीं मिला</string>
   <string name="morphe_music_auto_song_version_title">हमेशा गाने का वर्शन चलाएं</string>
   <string name="morphe_music_auto_song_version_summary">कतार में आधिकारिक संगीत वीडियो को मिलते-जुलते गाने से बदल देता है। इसके लिए ऐप सेटिंग \'संगीत वीडियो न चलाएं\' का चालू होना आवश्यक है। बिना सटीक मिलान वाले ट्रैक अपरिवर्तित रहते हैं</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"स्क्रोबलिंग स्वचालित रूप से आपके YouTube Music उपयोग को आपके Last.fm या ListenBrainz प्रोफ़ाइल के साथ सिंक करता है
 
 यह सुनिश्चित करने के लिए कि बैकग्राउंड प्लेबैक के दौरान स्क्रोबलिंग सिंक हो, सुनिश्चित करें कि YouTube Music के ऐप बैटरी उपयोग को \"अनियंत्रित\" पर सेट किया गया है।"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">अपने Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाएं</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence सक्षम करें</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord अकाउंट</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s के रूप में लॉग इन किया गया</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">लॉग इन नहीं है। लॉग इन करने के लिए टैप करें</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">ज़रूरी नहीं है, इस डिवाइस पर Discord ऐप ट्रैक दिखाता है। फिर भी लॉग इन करने के लिए टैप करें</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord में लॉग इन नहीं किया जा सका: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord में लॉग इन नहीं किया जा सका, कोई वेब ब्राउज़र इंस्टॉल नहीं है</string>
+  <string name="morphe_music_discord_rpc_display_category_title">डिस्प्ले</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">टाइमस्टैम्प दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">ट्रैक का बीता हुआ और शेष समय दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_album_title">एल्बम का नाम दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">बटन दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">एक ऐसा बटन दिखाएं जो ट्रैक को YouTube Music में खोलता है</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">पॉज़ होने पर छुपाएं</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपनी प्रोफ़ाइल से ट्रैक हटा दें</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">टेक्स्ट</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">गतिविधि का नाम</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">आर्टिस्ट</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">गाने का नाम</string>
+  <string name="morphe_music_discord_rpc_details_template_title">पहली पंक्ति</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">दूसरी पंक्ति</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">बटन लेबल</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">उस बटन का टेक्स्ट जो ट्रैक खोलता है</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence आपके Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाता है
+
+यदि इस डिवाइस पर Discord ऐप इंस्टॉल है, तो यह उस अकाउंट पर ट्रैक दिखाता है जिसमें लॉग इन किया गया है। अन्यथा, अपने Discord अकाउंट से लॉग इन करें
+
+यदि ट्रैक दिखाई नहीं देता है, तो Discord की Activity Privacy सेटिंग्स में \"Share your detected activities with others\" को चालू करें
+
+बैकग्राउंड प्लेबैक के दौरान इसे चालू रखने के लिए, YouTube Music के बैटरी उपयोग को \"Unrestricted\" पर सेट करें"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">उन कलाकारों के ट्रैक छोड़ें जिन्हें समुदाय ने AI के रूप में रिपोर्ट किया है</string>
@@ -764,6 +808,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">लॉक स्क्रीन, Android Auto और ब्लूटूथ पर वर्तमान पंक्ति दिखाता है</string>
   <string name="morphe_music_lyrics_miniplayer_title">मिनीप्लेयर गीत दिखाएँ</string>
   <string name="morphe_music_lyrics_miniplayer_summary">मिनीप्लेयर में वर्तमान पंक्ति दिखाता है, और ट्रैक उपशीर्षक में चला जाता है</string>
+  <string name="morphe_music_lyrics_player_live_title">ट्रैक शीर्षक के नीचे लाइव लिरिक्स दिखाएं</string>
+  <string name="morphe_music_lyrics_player_live_summary">गाने के शीर्षक और कलाकार के नीचे एक सिंक किया हुआ सिंगल-लाइन कराओके प्रीव्यू दिखाता है। यह केवल सक्रिय अनुवाद, केवल रोमनकरण, या डुअल मोड का अनुसरण करता है</string>
+  <string name="morphe_music_lyrics_player_live_fetching">लिरिक्स प्राप्त किए जा रहे हैं</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">गाना शुरू हो रहा है</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">संगीत शुरू हो रहा है</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">इंट्रो</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">जल्द ही शुरू होगा</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">इंस्ट्रुमेंटल</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">इंस्ट्रुमेंटल ब्रेक</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">म्यूजिक ब्रेक</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">इंटरल्यूड</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">लिरिक्स समाप्त</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">गीत समाप्त</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">इंस्ट्रूमेंटल आउट्रो</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">आउट्रो</string>
   <string name="morphe_music_lyrics_mini_track_format_title">गाने का शीर्षक/कलाकार प्रारूप</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Miniplayer और MediaSession में लिरिक्स के साथ दिखाए गए ट्रैक का प्रारूप। {t} शीर्षक है, {a} कलाकार है और {v} वर्शन है, जैसे कि Acoustic, जब लिरिक्स स्रोत इसे प्रदान करता है। दो कोलन के बीच का टेक्स्ट केवल तभी दिखाया जाता है जब उसके अंदर के प्रत्येक वेरिएबल का मान हो; साधारण कोलन के लिए \\: लिखें। प्रत्येक पंक्ति बारी-बारी से दिखाई देती है, और लिरिक्स बदलने पर आगे बढ़ जाती है</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">लिरिक्स लाइन प्रारूप</string>

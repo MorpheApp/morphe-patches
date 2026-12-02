@@ -27,6 +27,8 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.shared.MdxMediaRouteButtonPerformClickFingerprint
+import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -122,13 +124,17 @@ val crossfadePatch = patch(
                     SwitchPreference("morphe_music_crossfade_on_skip", summary = true),
                     SwitchPreference("morphe_music_crossfade_on_auto_advance", summary = true),
                     SwitchPreference("morphe_music_crossfade_session_control", summary = true),
+                    SwitchPreference("morphe_music_crossfade_on_seek", summary = true),
+                    ListPreference("morphe_music_crossfade_seek_duration"),
+                    SwitchPreference("morphe_music_crossfade_pause_fade", summary = true),
+                    SwitchPreference("morphe_music_crossfade_resume_fade", summary = true),
+                    ListPreference("morphe_music_crossfade_pause_fade_duration"),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_crossfade_about",
                         preferences = setOf(
                             NonInteractivePreference("morphe_music_crossfade_about_how"),
                             NonInteractivePreference("morphe_music_crossfade_about_quirks"),
-                            NonInteractivePreference("morphe_music_crossfade_about_unsupported"),
-                            NonInteractivePreference("morphe_music_crossfade_about_credit")
+                            NonInteractivePreference("morphe_music_crossfade_about_unsupported")
                         )
                     )
                 )
@@ -149,6 +155,33 @@ val crossfadePatch = patch(
             "invoke-static { }, $EXTENSION_CLASS->onQueueDismissed()V"
         )
 
+        // Range forms, so the hooks stay encodable however many registers the methods have.
+        // The seek is not held back: the native seek moves the shadow player loaded here, so the
+        // app updates its own state as usual.
+        MedialibPlayerSeekToFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->onBeforeSeekTo(Ljava/lang/Object;J)V"
+        )
+        TimeBarTouchFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+                    "onTimeBarTouch(Landroid/view/View;Landroid/view/MotionEvent;)V"
+        )
+
+        // Shows the casting disclaimer before the device picker. Returns true, the click is handled.
+        // Range form because performClick has enough locals to push p0 past v15.
+        MdxMediaRouteButtonPerformClickFingerprint.method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
+                move-result v0
+                if-eqz v0, :continue
+                return v0
+                :continue
+                nop
+            """
+        )
+
         PlayNextInQueueFingerprint.method.addReturnEarlyHook(
             "p0",
             "onBeforePlayNext(Ljava/lang/Object;)Z"
@@ -159,9 +192,10 @@ val crossfadePatch = patch(
             "shouldBlockVideoToggle(Ljava/lang/Object;)Z"
         )
 
-        PauseVideoFingerprint.method.addInstruction(
-            0,
-            "invoke-static {}, $EXTENSION_CLASS->onPauseVideo()V"
+        // Returns early while the volume fades out, the extension then calls the original pause.
+        PauseVideoFingerprint.method.addReturnEarlyHook(
+            "p0, p1",
+            "onBeforePauseVideo(Ljava/lang/Object;I)Z"
         )
 
         PlayVideoFingerprint.method.addInstruction(
@@ -424,6 +458,8 @@ val crossfadePatch = patch(
         addExoPlayerBridge("patch_setPlayWhenReady", PlayerSetPlayWhenReadyFingerprint.originalMethod)
         addExoPlayerBridge("patch_release", ExoPlayerReleaseFingerprint.originalMethod)
         addExoPlayerBridge("patch_setVideoSurface", PlayerSetVideoSurfaceFingerprint.originalMethod)
+        // Repeat-one reloads the cached load request, which can carry a resume position.
+        addExoPlayerBridge("patch_seekTo", PlayerSeekToFingerprint.originalMethod)
 
         exoPlayerImplClass.apply {
             addPatchInterface(
@@ -552,6 +588,8 @@ val crossfadePatch = patch(
             )
             // Repeat-one reloads the cached descriptor instead of advancing the queue.
             addPatchInterface(MEDIALIB_PLAYER_INTERFACE, "patch_loadVideoWith", LoadVideoFingerprint.method)
+            // The pause that was held back while the volume faded out.
+            addPatchInterface(MEDIALIB_PLAYER_INTERFACE, "patch_pauseVideo", PauseVideoFingerprint.method)
         }
 
         // Every decorator in the player chain needs DelegateAccess, or the runtime walk to the

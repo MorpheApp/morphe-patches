@@ -62,6 +62,31 @@ public class LyricsMergeTest {
     }
 
     @Test
+    public void dedupeCreditsMergesFieldsIgnoringLabelCase() {
+        List<String> credits = LyricsMerge.dedupeCredits(List.of(
+                "Title: Test Song", "title: Test Song",
+                "Artist: Solo Artist", "artists: Solo Artist, Guest Artist",
+                "album: Test Album (Live)", "Album: Test Album (Live)",
+                "Language: xx", "Submitted by tester"));
+        assertEquals(List.of(
+                "Title: Test Song", "artists: Solo Artist, Guest Artist",
+                "album: Test Album (Live)", "Language: xx", "Submitted by tester"), credits);
+    }
+
+    @Test
+    public void dedupeCreditsKeepsFirstOnEqualLengthValues() {
+        List<String> credits = LyricsMerge.dedupeCredits(List.of(
+                "Title: A", "title: B", "Submitted by x", "Submitted by x"));
+        assertEquals(List.of("Title: A", "Submitted by x"), credits);
+    }
+
+    @Test
+    public void dedupeCreditsKeepsNullAndShortLists() {
+        assertEquals(null, LyricsMerge.dedupeCredits(null));
+        assertEquals(List.of("Solo"), LyricsMerge.dedupeCredits(List.of("Solo")));
+    }
+
+    @Test
     public void textAtReturnsTextOrEmpty() {
         List<LyricsLine> lines = List.of(new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
         assertEquals("hello", LyricsMerge.textAt(lines, 0));

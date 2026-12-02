@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Luba heli/video lüliti</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Proovi vahetada heliriba versiooni ja ametlikku muusikavideot</string>
+  <string name="morphe_music_audio_video_switch_no_video">Selle laulu jaoks ei leitud muusikavideot</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Selle muusikavideo jaoks ei leitud laulu</string>
   <string name="morphe_music_auto_song_version_title">Mängi alati laulu versiooni</string>
   <string name="morphe_music_auto_song_version_summary">Asendab ametlikud muusikavideod kolejuhis vastava lauluga. Nõuab rakenduse seadet \"Ära mängi muusikavideoid\". Täpselt ühise vastuse puudumisel jäävad raidad muutmata</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling sünkroonib sinu YouTube Musicu kasutuse automaatselt sinu Last.fm-i või ListenBrainz-i profiiliga.
 
 Et tagada scrobblingi sünkroonimine taustal taasesituse ajal, veendu, et YouTube Musicu rakenduse aku kasutuse seadeks on määratud \"Piiranguteta\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Kuva mängitav lugus Discordi profiilis</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Lülita sisse Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discordi konto</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Sisse logitud kasutajana %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Pole sisse logitud. Puudutage sisse logimiseks</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Pole vaja, selle seadme Discordi rakendus kuvab lugust. Puudutage siiski sisse logimiseks</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discordi sisselogimine ebaõnnestus: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discordi sisselogimine ebaõnnestus, veebibrauser pole installitud</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Kuva</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Kuva ajatähted</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Kuva loo kulunud ja jäänud aeg</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Kuva albumi nimi</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Kuva albumi nimi koos kujaga</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Kuva nupp</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Kuva nupp, mis avab loo YouTube Musicis</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Peita pausimise ajal</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Eemalda lug profiilist, kui esitus on peatatud</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Korrasta metaandmed</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Eemalda üleliigne info nagu \"Official Video\", \"Remastered\" ja \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Tegevuse nimi</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Esitaja</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Laulu pealkiri</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Esimene rida</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Asendujad: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Teine rida</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Asendujad: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Nupu silt</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Nupu tekst, mis avab loo</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence kuvab mängivat lugu teie Discordi profiilis
+
+Kui Discordi rakendus on sellele seadmele installitud, kuvatakse lugu kontol, millega on sisse logitud. Vastasel juhul logige sisse oma Discordi kontoga
+
+Kui lugu ei kuvata, lülitage Discordi tegevuse privaatsuse seadetes sisse valik \"Jaga oma tuvastatud tegevusi teistega\"
+
+Et see töötaks ka taustal esituse ajal, määrake YouTube Musicu akukasutus Valves \"Piiranguteta\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Jäta vahele lood esitajatelt, kelle on kogukond märkinud tehisintellekti loomuteks</string>
@@ -770,6 +814,21 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mediasession_summary">Kuvab praegust rida lukustuskuval, Android Autos ja Bluetoothi kaudu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kuva minipleieri laulusõnad</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Kuvab minipleieris praegust rida, kusjuures lugu on nihutatud subtiitri kohale</string>
+  <string name="morphe_music_lyrics_player_live_title">Kuva reaalajas lüürike loo pealkirja all</string>
+  <string name="morphe_music_lyrics_player_live_summary">Kuvab sünkroniseeritud ühe rea karaoke eelvaate loo pealkirja ja esitaja all. Toetab ainult aktiivset tõlget, ainult romaniseerimist või dualrežiimi</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Lüürike hangitakse</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Laul algab</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Muusika algab</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Sissejuhatus</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Algab peagi</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentaalne</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentaalne vaheosa</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Muusikapaus</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Vaheosa</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Laulusõnad lõppesid</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Laulusõnade lõpp</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentaalne lõpp</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Lõpp</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Laulu pealkirja/esitaja vorming</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Loo vorming, mida kuvatakse koos laulusõnadega Miniplayeris ja MediaSessionis. {t} tähistab pealkirja, {a} esitajat ja {v} versiooni (näiteks \"Acoustic\"), kui laulusõnade allikas seda pakub. Kahe kooloni vahel olevat teksti kuvatakse vaid siis, kui kõik selle sees olevad muutujad on väärtustatud; tavalise kooloni märkimiseks kasutage \\:. Iga rida kuvatakse üksteise järel, liikudes edasi vastavalt sellele, kuidas laulusõnad muutuvad</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Laulusõnade rea vorming</string>

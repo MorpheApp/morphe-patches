@@ -119,9 +119,9 @@ Modificările includ:
 • Secțiunile Shorts pot afișa în continuare orele de încărcare
 • Nu funcționează cu layout-ul auto"</string>
   <string name="morphe_hide_video_thumbnail_title">Ascunde miniatura video</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Ascunde etichetele video</string>
-  <string name="morphe_hide_video_labels_summary">Ascunde etichete precum \'Auto-dublat\' / \'Dublat\', \'Primește comision\', \'Popular\', \'Vizionat și de alții\', \'produs(e)\' și \'Ți-ar putea plăcea\'</string>
+  <string name="morphe_hide_video_labels_summary">Ascunde etichete precum \"Dublat automat\" / \"Dublat\", \"Câștigă comision\", \"Promovat\", \"Nou\", \"Alții au mai vizionat\", \"produs(e)\" și \"S-ar putea să te intereseze și\"</string>
   <string name="morphe_hide_view_count_title">Ascunde numărul de vizualizări</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Limitări:
@@ -408,7 +408,6 @@ Limitări:
 • Ascunderea tuturor elementelor ascunde întreaga secțiune de comentarii"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filtru carousel comentarii</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Introduceți numele caruselurilor de comentarii pentru a filtra, separate prin linii noi</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Ascunde rezumatul chatului AI</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Ascunde ghidurile canalului</string>
   <string name="morphe_hide_comments_contexts_title">Ascunde mesajele de context</string>
   <string name="morphe_hide_comments_by_members_header_title">Ascunde antetul \"Comentarii de la membri\"</string>
@@ -417,12 +416,6 @@ Limitări:
   <string name="morphe_hide_comments_create_a_short_button_title">Ascunde butonul \'Creare Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Ascunde opțiunile barei de filtre</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Ascunde toate opțiunile din bara de filtre, cu excepția \'Top\' și \'Cele mai noi\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Ascunde animația și felicitările cadou</string>
-  <string name="morphe_hide_comments_gift_button_title">Ascunde butonul Cadou</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Ascunde bara cu donatori în chat-ul live</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Ascunde butonul „Derulare până la final” pentru chat-ul live</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Ascunde sugestiile din chatul live</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Ascunde ferestrele de sugestii afișate lângă bara de introducere a chat-ului, cum ar fi notificarea pentru chat-ul rezervat abonaților</string>
   <string name="morphe_hide_comments_menu_button_title">Ascunde butonul de meniu</string>
   <string name="morphe_hide_comments_menu_button_summary">Ascunde butonul de meniu cu 3 puncte al fiecărui comentariu</string>
   <string name="morphe_hide_comments_none_yet_title">Ascunde previzualizarea \"Nu există comentarii încă\"</string>
@@ -431,14 +424,23 @@ Limitări:
   <string name="morphe_hide_comments_preview_comment_hidden">Comentariu ascuns de Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ascunde cardurile de previzualizare a comentariilor</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ascunde cardurile glisante și indicatorul de pagină afișate pe butonul de comentarii</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Ascunde reacțiile cronologice</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Ascunde funcția care permite utilizatorilor să reacționeze cu emoji-uri în secțiunea de comentarii și în chat-ul live</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Ascunde butonul \'Top fani\'</string>
   <string name="morphe_hide_comments_topics_title">Ascunde \"Subiecte\"</string>
   <string name="morphe_hide_comments_topics_summary">Ascunde opțiunea barei de filtrare \"Subiecte\" și previzualizările comentariilor pe subiect din beneath videoclip</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Ascunde secțiunea \"Vizitați comunitatea\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Dezactivează legăturile de căutare evidențiate</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Dezactivează legăturile de căutare evidențiate, afișând doar textul original simplu</string>
+  <string name="morphe_live_chat_screen_title">Chat live</string>
+  <string name="morphe_live_chat_screen_summary">Alegeți ce componente apar în chatul live</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Ascunde rezumatul chatului AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Ascunde bara de donatori</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ascunde animația de cadou și cardurile</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Ascunde butonul de Cadou</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ascunde butonul de derulare până jos</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Ascunde reacțiile cronologice</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Ascunde butonul care permite utilizatorilor să reacționeze cu emoji-uri în chatul live</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Ascunde tooltips</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Ascunde popup-urile de tip tooltip afișate lângă bara de introducere a chat-ului, cum ar fi notificarea privind chat-ul exclusiv pentru abonați</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Ascunde butonul \'Top fans\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Alege ce componente apar în meniul flyout</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Pentru a accesa Setările, activați butonul Setări prin General → Bara de in
   <string name="morphe_fullscreen_large_seekbar_title">Activare bară de căutare mare în ecran complet</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Ascunde Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Feed Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ascunde în fluxul principal și videoclipuri similare</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Pentru a accesa Setările, activați butonul Setări prin General → Bara de in
   <string name="morphe_shorts_player_screen_summary">Alege care componente apar în playerul Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dezactivează dubla atingere pentru a aprecia</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Dezactivează glisarea orizontală</string>
+  <string name="morphe_hide_shorts_posts_title">Ascunde postările</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Ascunde etichetele butoanelor de acțiune</string>
   <string name="morphe_hide_shorts_ai_button_title">Ascunde butonul AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ascunde eticheta \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ascunde butonul Efect</string>
@@ -1241,7 +1246,6 @@ Pentru a accesa Setările, activați butonul Setări prin General → Bara de in
   <string name="morphe_hide_shorts_info_panel_title">Ascunde panoul cu informații</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ascunde animația fântână a butonului Like</string>
-  <string name="morphe_hide_shorts_live_preview_title">Ascunde previzualizarea live</string>
   <string name="morphe_hide_shorts_location_label_title">Ascunde eticheta locației</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ascunde butonul \'Postări noi\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ascunde butoanele de suprapunere din pauză</string>
@@ -1419,6 +1423,9 @@ Aspect pentru automotive
   <string name="morphe_change_start_page_entry_your_clips">Clipurile tale</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Dezactivează reluarea la pornire</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Activarea derulării în mod incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Afișează Shorts recomandate în modul incognito, fără a utiliza istoricul de vizionare</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Deschide Shorts cu</string>
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
@@ -1435,17 +1442,11 @@ Aspect pentru automotive
   <string name="morphe_shorts_autoplay_flyout_title_off">Redare automată Shorts · Dezactivat</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Redarea automată a Shorts a fost activată</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Redarea automată a Shorts a fost dezactivată</string>
-  <string name="morphe_skip_live_shorts_title">Sari peste Shorts live</string>
-  <string name="morphe_skip_live_shorts_summary">Ocolește fluxurile live care apar în feed-ul Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Afișează butonul Șterge ecranul</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Afișează un buton sub butonul de meniu al player-ului Shorts care ascunde tot ce se află peste Short, la fel ca opțiunea Șterge ecranul din meniu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Golește</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Ascunde etichetele butoanelor de acțiune</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etichetele butoanelor de acțiune ale Shorts sunt ascunse, numărul de like-uri și comentarii este afișat</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etichetele butoanelor de acțiune ale Shorts sunt afișate</string>
-  <string name="morphe_shorts_download_action_button_title">Afișează butonul de descărcare</string>
-  <string name="morphe_shorts_download_action_button_summary">Afișează un buton de descărcare sub butonul de meniu al playerului Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">Afișează butonul „Șterge ecranul”</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Șterge ecranul</string>
+  <string name="morphe_shorts_download_action_button_title">Afișează butonul Descărcare</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Redare în fluxuri</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Mereu activat</string>

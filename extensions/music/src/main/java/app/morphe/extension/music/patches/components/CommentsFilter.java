@@ -32,14 +32,14 @@ public final class CommentsFilter extends Filter {
                 "comment_composer.e"
         );
 
-        final StringFilterGroup communityGuidelines = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_COMMUNITY_GUIDELINES,
-                "community_guidelines.e"
-        );
-
         final StringFilterGroup commentsContext = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_CONTEXT,
                 "comment_filter_context.e"
+        );
+
+        final StringFilterGroup communityGuidelines = new StringFilterGroup(
+                Settings.HIDE_COMMENTS_COMMUNITY_GUIDELINES,
+                "community_guidelines.e"
         );
 
         emojiButton = new StringFilterGroup(

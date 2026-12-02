@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">เปิดใช้งานการสลับเสียง/วิดีโอ</string>
   <string name="morphe_music_enable_audio_video_switch_summary">ลองสลับเวอร์ชันแทร็กเสียงและมิวสิกวิดีโออย่างเป็นทางการ</string>
+  <string name="morphe_music_audio_video_switch_no_video">ไม่พบมิวสิกวิดีโอสำหรับเพลงนี้</string>
+  <string name="morphe_music_audio_video_switch_no_audio">ไม่พบเพลงสำหรับมิวสิกวิดีโอนี้</string>
   <string name="morphe_music_auto_song_version_title">เล่นเวอร์ชันเพลงเสมอ</string>
   <string name="morphe_music_auto_song_version_summary">แทนที่มิวสิกวิดีโออย่างเป็นทางการในคิวด้วยเพลงที่ตรงกัน จำเป็นต้องเปิดการตั้งค่าแอป \'ไม่เล่นมิวสิกวิดีโอ\' เพลงที่ไม่มีคู่ที่ตรงกันเป๊ะจะไม่มีการเปลี่ยนแปลง</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"การ scrobbling จะซิงค์การใช้งาน YouTube Music ของคุณกับโปรไฟล์ Last.fm หรือ ListenBrainz โดยอัตโนมัติ
 
 เพื่อให้แน่ใจว่าการ scrobbling จะซิงค์ระหว่างการเล่นในเบื้องหลัง ตรวจสอบให้แน่ใจว่าการใช้แบตเตอรี่ของแอป YouTube Music ถูกตั้งค่าเป็น \"ไม่จำกัด\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">แสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ</string>
+  <string name="morphe_music_discord_rpc_enabled_title">เปิดใช้งาน Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">บัญชี Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">เข้าสู่ระบบในชื่อ %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">ยังไม่ได้เข้าสู่ระบบ แตะเพื่อเข้าสู่ระบบ</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">ไม่จำเป็น เนื่องจากแอป Discord ในอุปกรณ์นี้แสดงแทร็กอยู่แล้ว แตะเพื่อเข้าสู่ระบบอยู่ดี</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">ไม่สามารถเข้าสู่ระบบ Discord ได้: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">ไม่สามารถเข้าสู่ระบบ Discord ได้ เนื่องจากไม่ได้ติดตั้งเว็บเบราว์เซอร์</string>
+  <string name="morphe_music_discord_rpc_display_category_title">การแสดงผล</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">แสดงการประทับเวลา</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของแทร็ก</string>
+  <string name="morphe_music_discord_rpc_show_album_title">แสดงชื่ออัลบั้ม</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">แสดงชื่ออัลบั้มพร้อมกับภาพหน้าปก</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">แสดงปุ่ม</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">แสดงปุ่มที่เปิดเพลงใน YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">ซ่อนเมื่อหยุดชั่วคราว</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">นำเพลงออกจากโปรไฟล์ของคุณขณะที่หยุดการเล่นชั่วคราว</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ล้างข้อมูลเมตา</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ลบส่วนเกิน เช่น \"Official Video\", \"Remastered\" และ \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">ข้อความ</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">ชื่อกิจกรรม</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">ศิลปิน</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">ชื่อเพลง</string>
+  <string name="morphe_music_discord_rpc_details_template_title">บรรทัดแรก</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">บรรทัดที่สอง</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">ป้ายกำกับปุ่ม</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">ข้อความของปุ่มที่ใช้เปิดแทร็ก</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
+
+หากมีการติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กในบัญชีที่เข้าสู่ระบบอยู่ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
+
+หากแทร็กไม่แสดง ให้เปิด \"แชร์กิจกรรมที่ตรวจพบกับผู้อื่น\" ในการตั้งค่าความเป็นส่วนตัวของกิจกรรมของ Discord
+
+เพื่อให้ทำงานได้ในระหว่างการเล่นพื้นหลัง ให้ตั้งค่าการใช้แบตเตอรี่ของ YouTube Music เป็น \"ไม่จำกัด\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">ข้ามแทร็กของศิลปินที่ชุมชนรายงานว่าเป็น AI</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">แสดงบรรทัดปัจจุบันบนหน้าจอล็อก, Android Auto และ Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">แสดงเนื้อเพลงในมินิเพลเยอร์</string>
   <string name="morphe_music_lyrics_miniplayer_summary">แสดงบรรทัดปัจจุบันในมินิเพลเยอร์ โดยย้ายแทร็กไปยังส่วนบรรยาย</string>
+  <string name="morphe_music_lyrics_player_live_title">แสดงเนื้อเพลงแบบเรียลไทม์ใต้ชื่อแทร็ก</string>
+  <string name="morphe_music_lyrics_player_live_summary">แสดงตัวอย่างคาราโอเกะบรรทัดเดียวที่ซิงค์แล้วใต้ชื่อเพลงและศิลปิน โดยเลือกได้ว่าจะเป็นการแปลที่ใช้งานอยู่เท่านั้น การถอดเสียงเท่านั้น หรือโหมดคู่</string>
+  <string name="morphe_music_lyrics_player_live_fetching">กำลังดึงเนื้อเพลง</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">เพลงกำลังจะเริ่ม</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">เพลงกำลังเริ่ม</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">อินโทร</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">กำลังจะเริ่มเร็วๆ นี้</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">ดนตรีบรรเลง</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">ช่วงพักดนตรีบรรเลง</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">ช่วงพักดนตรี</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">อินเตอร์ลูด</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">เนื้อเพลงสิ้นสุดแล้ว</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">จบเนื้อเพลง</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">ท่อนจบแบบบรรเลง</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">ท่อนจบ</string>
   <string name="morphe_music_lyrics_mini_track_format_title">รูปแบบชื่อเพลง/ศิลปิน</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">รูปแบบของแทร็กที่แสดงพร้อมกับเนื้อเพลงใน Miniplayer และ MediaSession โดย {t} คือชื่อเพลง, {a} คือศิลปิน และ {v} คือเวอร์ชัน เช่น Acoustic เมื่อแหล่งที่มาของเนื้อเพลงมีระบุไว้ ข้อความที่อยู่ระหว่างเครื่องหมายโคลอนสองตัวจะแสดงก็ต่อเมื่อตัวแปรทุกตัวภายในนั้นมีค่า ให้ใช้ \\: สำหรับเครื่องหมายโคลอนทั่วไป แต่ละบรรทัดจะแสดงผลสลับกันไปเมื่อเนื้อเพลงเปลี่ยน</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">รูปแบบบรรทัดเนื้อเพลง</string>

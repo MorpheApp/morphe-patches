@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Cumasaigh athrú fuaime/físe</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Féach le haistriú idir Leagan an Rian Fuaime agus an Físeán Ceoil Oifigiúil</string>
+  <string name="morphe_music_audio_video_switch_no_video">Níl físeán ceoil aimsithe don amhrán seo</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Níl amhrán aimsithe don físeán ceoil seo</string>
   <string name="morphe_music_auto_song_version_title">Seinn leagan an amhráin i gcónaí</string>
   <string name="morphe_music_auto_song_version_summary">Cuireann sé an t-amhrán comhfhreagrach in áit físeáin cheoil oifigiúla sa scuaine. Éilíonn sé go mbeadh an socrú aip \'Ná seinn físeáin cheoil\' curtha ar siúl. Ní dhéantar aon athrú ar rianta nach bhfuil comhoiriúnach go díreach leo.</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_scrobbling_about_summary">"Déanann 'scrobbling' sioncronú uathoibríoch ar an úsáid a bhaineann tú as YouTube Music le do phróifíl Last.fm nó ListenBrainz.
 
 Chun a chinntiú go ndéantar sioncronú le linn athsheinm sa chúlra, cinntigh go bhfuil úsáid ceallraí aip YouTube Music socraithe ar \"Gan srian\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Taispeáin an rian atá ag seinn ar do phróifíl Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Cuir Discord Rich Presence i bhfeidhm</string>
+  <string name="morphe_music_discord_rpc_account_title">Cuntas Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Logáilte isteach mar %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Níl tú logáilte isteach. Tapáil chun logáil isteach</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Níl sé riachtanach, taispeánann an app Discord ar an nghlanad seo an rian. Tapáil chun logáil isteach ar aon chóis</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Ní féidir logáil isteach i Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Ní féidir logáil isteach i Discord, níl aon bhráusear gréasáin suite</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Taispeántas</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Taispeáin stampaí ama</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Taispeáin an t-am atá imithe agus an t-am atá fágtha den rian</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Taispeáin ainm an albums</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Taispeáin ainm an albums leis an obair ealaíne</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Taispeáin cnaipe</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Taispeáin cnaipe a osclaíonn an rian i YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Cuir i bhfolach nuair a stopadh</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Bair an rian as do phróifíl nuair a stopadh an seinn</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Glan suas meiteashonraí</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Bair cluiche as, cosúil le \"Official Video\", \"Remastered\" agus \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Téacs</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Ainm an gníomhaireachta</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Ealaíontóir</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Teideal an amhráin</string>
+  <string name="morphe_music_discord_rpc_details_template_title">An chéad líne</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Áitchoimeádáin: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Dara líne</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Áitchoimeádáin: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title"> Lé soon cnaipe</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Téacs an chnaipe a osclaíonn an rian</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Taispeánann Discord Rich Presence an rian atá ag seinm ar do phróifíl Discord
+
+Má tá an app Discord suiteáilte ar an ggleacaire seo, taispeánann sé an rian ar an gcuntas a bhfuil sé logáilte isteach ann. In aithreachadh sin, logáil isteach le do chuntas Discord
+
+Má ní thaispeánann an rian, cuir \"Roinn do ghníomhaireachtaí a d'aimsigh le daoine eile\" ar siúl sna socruithe Príobháideas Gníomhaireachta i Discord
+
+Chun é a choinneáil ag obair le linn seinnadh sa chúlra, socraigh úsáid an bhaileora do YouTube Music mar \"Gan sriantail\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Scipeáil rianta d’ealaíontóirí a thuairiscigh an pobal mar AI</string>
@@ -769,6 +813,21 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mediasession_summary">Taispeánann sé an líne reatha ar an scáileán glasála, ar Android Auto agus trí Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Taispeáin liricí an mhionimreora</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Taispeánann sé an líne reatha sa mhionsheinnteoir, agus an rian bogtha go dtí an fotheideal</string>
+  <string name="morphe_music_lyrics_player_live_title">Taispeáin liricí beo faoi bhun theideal an riain</string>
+  <string name="morphe_music_lyrics_player_live_summary">Taispeánann sé réamhamharc karaoke aonlíne, sioncronaithe, faoi bhun theideal an amhráin agus an ealaíontóra. Tacaíonn sé leis an aistriúchán gníomhach amháin, leis an rómhánú amháin, nó leis an mód déach.</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Ag fáil lirics</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Tá an t-amhrán ag tosú</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Ceol ag tosú</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Réamhrá</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Ag tosú go luath</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Uirlise</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Sos uirlise</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Sos ceoil</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Eatramh</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Críoch leis an téacs</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Deireadh na liricí</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Deireadh uirlise</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Críoch</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Formáid teideal an amhráin/an ealaíontóra</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Format an riana a thaispeántar leis na liricí sa Miniplayer agus sa MediaSession. Is é {t} an teideal, is é {a} an t-artist agus is é {v} an leagan, mar shampla Acoustic, nuair a sholáthraíonn an t-uairceann liricí é. Ní thaispeántar téacs idir beirt gcolóin ach amháin nuair a bhíonn luach ag gach hathraí istigh ann; scríobh \\: le haghaidh colóin shimplí. Taispeántar gach líne in aice lena chéile, ag bogadh air gach uair a athraíonn an liric</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formáid líne lirice</string>

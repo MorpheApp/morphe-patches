@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Omogoči preklop med zvokom in videom</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Poskusi preklopiti med zvočno različico in uradnim glasbenim videom</string>
+  <string name="morphe_music_audio_video_switch_no_video">Za to pesem ni bilo najdeno glasbenega videa</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Za ta glasbeni video ni bilo najdene pesmi</string>
   <string name="morphe_music_auto_song_version_title">Vedno predvajaj različico pesmi</string>
   <string name="morphe_music_auto_song_version_summary">Uradne glasbene videoposname v vrstici predvajanja nadomesti z ujemajočo pesmjo. Za to mora biti v nastavitvah aplikacije vklopljena možnost »Ne predvajaj glasbenih videoposnam«. Skladbe brez natančnega ujemanja ostanejo spremenjene</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Začasna ustavitev crossfadea za ogled glasbenega videoposnetka lahko pusti neka
   <string name="morphe_music_scrobbling_about_summary">"Samodejno sinhroniziranje pesmi (scrobbling) samodejno sinhronizira vašo uporabo YouTube Music z vašim profilom Last.fm ali ListenBrainz.
 
 Za zagotovitev sinhronizacije med predvajanjem v ozadju poskrbite, da je uporaba baterije za YouTube Music nastavljena na \"Neomejeno\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Prikaži predvajalno skladbo na tvojem Discord profilu</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Omogoči Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord račun</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Prijavljen kot %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Niste prijavljeni. Dotaknite se za prijavo</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ni potrebno, aplikacija Discord na tej napravi prikazuje skladbo. Dotaknite se, da se vseeno prijavite</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Ni bilo mogoče prijave v Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Ni bilo mogoče prijave v Discord, saj ni nameščenega spletnega brskalnika</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Prikaževanje</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Pokaži časovne žigove</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Pokaži preteklo in preostalo obdobje skladbe</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Pokaži ime albuma</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Pokaži ime albuma z umetniškim delom</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Prikaži gumb</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Prikaži gumb, ki odpre skladbo v YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skrij ob zaustavitvi</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Odstrani skladbo s svojega profila, ko je predvajanje zaustavljeno</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Očisti metapodatke</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Odstrani nepotrebne informacije, kot so \"Official Video\", \"Remastered\" in \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Besedilo</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Ime aktivnosti</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umetnik</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Naslov pesmi</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Prva vrstica</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Zastavki: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Druga vrstica</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Zastavki: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Oznaka gumba</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Besedilo gumba, ki odpre skladbo</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence prikazuje predvavajo pesmi na vašem Discord profilu
+
+Če je aplikacija Discord nameščena na to napravo, bo pesem prikazana na računu, v katerega ste prijavljeni. V nasprotnem primeru se prijavite s svojim Discord računom
+
+Če se pesem ne prikazuje, v nastavitvah zasebnosti aktivnosti v Discordu vklopite \"Share your detected activities with others\"
+
+Da bi funkcija delovala tudi med predvajanjem v ozadju, nastavite porabo baterije za YouTube Music na \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Preskakuj skladbe umetnikov, ki jih je skupnost prijavila kot AI</string>
@@ -764,6 +808,21 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mediasession_summary">Prikaže trenutno vrstico na zaklenjenem zaslonu, v Android Auto in preko Bluetootha</string>
   <string name="morphe_music_lyrics_miniplayer_title">Prikažite besedilo v mini predvajalniku.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Prikazuje trenutno vrstico v majhnem predvajalniku, pri čemer je skladba premaknjena v podnapis</string>
+  <string name="morphe_music_lyrics_player_live_title">Prikaži besedila v živo pod naslovom skladbe</string>
+  <string name="morphe_music_lyrics_player_live_summary">Prikaže sinhroniziran enovzdajni karaoke predogled pod naslovom pesmi in izvajalcem. Sledi samo aktivnemu prevodu, samo romanizaciji ali dvojnemu načinu</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Prisikavanje besedila</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Pesem se začne</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Glasba se začne</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Uvod</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Kmalu se začne</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentalni</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentalni premor</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Glasbeni premor</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interludium</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Besedilo se je končalo</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Konec besedila</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentalni zaklonek</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Zaklonek</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Format naslova pesmi/umetnika</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Format skladbe, ki se prikazuje z besedilom v mini predvajalniku in MediaSession. {t} je naslov, {a} je umetnik in {v} je različica, kot je npr. akustična, če jo vir besedila zagotavlja. Besedilo med dvema dvopisnicama se prikaže le, če ima vsaka spremenljivka znotraj nje vrednost; za običajno dvopisnico zapišite \\:. Vsaka vrstica se prikaže zaporedno in se spremeni, ko se spremeni besedilo pesmi</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Format vrstice besedila</string>

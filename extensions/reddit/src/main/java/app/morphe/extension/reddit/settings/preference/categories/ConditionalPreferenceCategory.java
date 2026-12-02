@@ -20,7 +20,10 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
+import java.util.function.Consumer;
+
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
 public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
@@ -53,6 +56,7 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
                 screen.addPreference(this);
             }
             addPreferences(context);
+            Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
         }
     }
 
@@ -70,6 +74,35 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
     public abstract boolean getSettingsStatus();
 
     public abstract void addPreferences(Context context);
+
+    /**
+     * Adds the settings of a section in a titled category on the page with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSection(Context context, String titleKey, Consumer<PreferenceGroup> populate) {
+        addSection(context, page, titleKey, populate);
+    }
+
+    /**
+     * Adds the settings of a section in a titled category on {@code targetPage} with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSection(Context context, @Nullable PreferenceGroup targetPage,
+                              String titleKey, Consumer<PreferenceGroup> populate) {
+        if (page == null || targetPage == null) {
+            populate.accept(this);
+            return;
+        }
+
+        PreferenceCategory category = new PreferenceCategory(context);
+        category.setTitle(str(titleKey));
+        // Add to the page first so PreferenceManager is attached while child preferences are added.
+        targetPage.addPreference(category);
+        populate.accept(category);
+        if (category.getPreferenceCount() == 0) {
+            targetPage.removePreference(category);
+        }
+    }
 
     /**
      * Adds a child setting of the preference above it, indented with the modern settings style.

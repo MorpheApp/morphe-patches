@@ -119,9 +119,9 @@ Wijzigingen zijn onder meer:
 • Shorts kunnen nog steeds uploadtijden tonen
 • Werkt niet met de automotive lay-out"</string>
   <string name="morphe_hide_video_thumbnail_title">Videominiatuur verbergen</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Videolabels verbergen</string>
-  <string name="morphe_hide_video_labels_summary">Verbergt labels zoals \'Automatisch nagesynchroniseerd\' / \'Nagesynchroniseerd\', \'Verdient commissie\', \'Hyped\', \'Mensen keken ook\', \'product(en)\' en \'Misschien vind je dit ook leuk\'</string>
+  <string name="morphe_hide_video_labels_summary">Verbergt labels zoals \'Automatisch nagesynchroniseerd\' / \'Nagesynchroniseerd\', \'Verdient commissie\', \'Hyped\', \'Nieuw\', \'Mensen bekeken ook\', \'product(en)\' en \'Dit vind je misschien ook leuk\'</string>
   <string name="morphe_hide_view_count_title">Aantal weergaven verbergen</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Beperkingen:
@@ -408,7 +408,6 @@ Beperkingen:
 • Het verbergen van alle items verbergt de gehele sectie met reacties"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Commenten carrousel filter</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Voer de namen van de commentaarcarrusel in om op te filteren, gescheiden door nieuwe regels</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI-chatsamenvatting verbergen</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Kanaalrichtlijnen verbergen</string>
   <string name="morphe_hide_comments_contexts_title">Verberg contextberichten</string>
   <string name="morphe_hide_comments_by_members_header_title">Verberg kop \'Comments by members\'</string>
@@ -417,12 +416,6 @@ Beperkingen:
   <string name="morphe_hide_comments_create_a_short_button_title">Verberg \'Create a Short\' knop</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Filterbalkopties verbergen</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Verbergt alle filterbalkopties, behalve \'Top\' en \'Nieuwste\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Verberg animaties voor cadeaus en kaarten</string>
-  <string name="morphe_hide_comments_gift_button_title">Verberg cadeauknop</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Verberg de donateur balk van live chat</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Knop \'Naar beneden scrollen\' voor livechat verbergen</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Verberg live chat-tooltips</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Verbergt tooltippop-ups die verschijnen bij de chat-invoerbalk, zoals de melding voor alleen abonnees</string>
   <string name="morphe_hide_comments_menu_button_title">Menu-knop verbergen</string>
   <string name="morphe_hide_comments_menu_button_summary">Verbergt de menuknop met drie puntjes van elke reactie</string>
   <string name="morphe_hide_comments_none_yet_title">Voorbeeld \'Nog geen reacties\' verbergen</string>
@@ -431,14 +424,23 @@ Beperkingen:
   <string name="morphe_hide_comments_preview_comment_hidden">Reactie verborgen door Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Voorbeeldkaarten van reacties verbergen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Verbergt de schuivende kaarten en de pagina-indicator die op de reactieknop worden weergegeven</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Verberg getimede reacties</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Verbergt de functie waarmee gebruikers met emoji\'s kunnen reageren in de sectie reacties en de livechat</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Verberg de knop \'Top fans\'</string>
   <string name="morphe_hide_comments_topics_title">Verberg \'Onderwerpen\'</string>
   <string name="morphe_hide_comments_topics_summary">Verbergt de optie \'Onderwerpen\' in de filterbalk en de voorbeelden van reacties per \'Onderwerp\' onder de video</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Sectie \'Bezoek de Community\' verbergen</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Schoon gehighlighte search URL\'s op</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Schoont gehighlighte search URL\'s op, zodat alleen de originele tekst overblijft</string>
+  <string name="morphe_live_chat_screen_title">Livechat</string>
+  <string name="morphe_live_chat_screen_summary">Kies welke componenten in de livechat verschijnen</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI-chatsamenvatting verbergen</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Donateursbalk verbergen</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Cadeau-animatie en kaarten verbergen</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Verberg Cadeau-knop</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Knop \'naar beneden scrollen\' verbergen</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Verberg getimede reacties</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Verbergt de knop waarmee gebruikers met emoji\'s kunnen reageren in de livechat</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Tooltips verbergen</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Verbergt tooltip-pop-ups die bij de chat-invoerbalk worden weergegeven, zoals de melding over chat voor abonnees</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'Topfans\' knop verbergen</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Kies welke componenten er in het uitklapmenu verschijnen</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Alge
   <string name="morphe_fullscreen_large_seekbar_title">Volledig scherm grote zoekbalk inschakelen</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Verberg Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-feed</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Verbergen in Home-feed &amp; gerelateerde video\'s</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Alge
   <string name="morphe_shorts_player_screen_summary">Kies welke componenten verschijnen in de Shorts-speler</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dubbeltikken om een like te geven uitschakelen</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Horizontaal swipen uitschakelen</string>
+  <string name="morphe_hide_shorts_posts_title">Berichten verbergen</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Actieknoppenlabels verbergen</string>
   <string name="morphe_hide_shorts_ai_button_title">AI-knop verbergen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Verberg \'Auto-vertalen\' label</string>
   <string name="morphe_hide_shorts_effect_button_title">Verberg effectknop</string>
@@ -1241,7 +1246,6 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Alge
   <string name="morphe_hide_shorts_info_panel_title">Verberg het informatiepaneel</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Verberg de fonteinanimatie van de vind-ik-leukknop</string>
-  <string name="morphe_hide_shorts_live_preview_title">Verberg live-voorbeeld</string>
   <string name="morphe_hide_shorts_location_label_title">Verberg locatie-etiket</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Verberg \'Nieuwe berichten\' knop</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Verberg knoppen van de pauze-overlay</string>
@@ -1419,6 +1423,9 @@ Auto-indeling
   <string name="morphe_change_start_page_entry_your_clips">Je clips</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Schakel het hervatten bij het opstarten uit</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Scrollen inschakelen in incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Toont aanbevolen Shorts tijdens incognito, zonder je kijkgeschiedenis te gebruiken</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts openen met</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-speler</string>
@@ -1435,17 +1442,11 @@ Auto-indeling
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts automatisch afspelen · Uit</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Automatisch afspelen van Shorts ingeschakeld</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatisch afspelen van Shorts uitgeschakeld</string>
-  <string name="morphe_skip_live_shorts_title">Live-Shorts overslaan</string>
-  <string name="morphe_skip_live_shorts_summary">Slaat live streams over die in de Shorts-feed verschijnen</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Toon knop Scherm wissen</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Toont een knop onder de menuknop van de Shorts-speler die alles over de Short verbergt, hetzelfde als Scherm wissen in het menu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Wissen</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Actieknoppenlabels verbergen</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Labels van de Shorts-actieknoppen zijn verborgen, aantallen likes en reacties worden getoond</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Labels van de Shorts-actieknoppen worden getoond</string>
-  <string name="morphe_shorts_download_action_button_title">Downloadknop tonen</string>
-  <string name="morphe_shorts_download_action_button_summary">Toont een downloadknop onder de menuknop van de Shorts-speler</string>
+  <string name="morphe_shorts_clear_screen_button_title">Toon knop \'Scherm wissen\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Scherm wissen</string>
+  <string name="morphe_shorts_download_action_button_title">Toon Downloadknop</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Weergave in feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Altijd aan</string>

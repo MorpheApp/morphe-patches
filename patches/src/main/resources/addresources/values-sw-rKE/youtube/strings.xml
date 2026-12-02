@@ -119,9 +119,9 @@ Mabadiliko ni pamoja na:
 • Rafu za Shorts bado zinaweza kuonyesha muda wa kupakia
 • Haifanyi kazi na mpangilio wa gari"</string>
   <string name="morphe_hide_video_thumbnail_title">Ficha picha ya awali ya video</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Ficha lebo za video</string>
-  <string name="morphe_hide_video_labels_summary">Huficha lebo kama \'Imetafsiriwa kiotomatiki\' / \'Imetafsiriwa\', \'Hupata kamisheni\', \'Yenye msisimko\', \'Watu pia walitazama\', \'bidhaa\' na \'Unaweza pia kupenda\'</string>
+  <string name="morphe_hide_video_labels_summary">Huficha lebo kama \'Imeongezewa sauti kiotomatiki\' / \'Imeongezewa sauti\', \'Hupata kamisheni\', \'Imetangazwa\', \'Mpya\', \'Watu pia walitazama\', \'bidhaa(s)\' na \'Unaweza pia kupenda\'</string>
   <string name="morphe_hide_view_count_title">Ficha idadi ya utazamaji</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Vikomo:
@@ -408,7 +408,6 @@ Vikwazo:
 • Kuficha vitu vyote huficha sehemu nzima ya maoni"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Kichujio cha mzunguko wa maoni</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Ingiza majina ya carousel ya maoni ya kuchuja, yakitenganishwa kwa mistari mipya</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Ficha muhtasari wa AI wa soga</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Ficha miongozo ya chaneli</string>
   <string name="morphe_hide_comments_contexts_title">Ficha jumbe za muktadha</string>
   <string name="morphe_hide_comments_by_members_header_title">Ficha kichwa cha \"Maoni ya wanachama\"</string>
@@ -417,12 +416,6 @@ Vikwazo:
   <string name="morphe_hide_comments_create_a_short_button_title">Ficha kitufe cha \"Tengeneza Short\"</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Ficha chaguo za upau wa kichujio</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Huficha chaguo zote za upau wa kichujio isipokuwa \'Top\' na \'Newest\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Ficha uhuishaji wa zawadi na kadi</string>
-  <string name="morphe_hide_comments_gift_button_title">Ficha kitufe cha Zawadi</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Ficha upau wa wafadhili wa soga ya moja kwa moja</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Ficha kitufe cha kusogeza hadi chini cha soga ya moja kwa moja</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Ficha vidokezo vya soga ya moja kwa moja</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Huficha madirisha madogo ya vidokezo yanayoonekana karibu na upau wa kuingiza soga, kama vile ilani ya soga kwa wanajisajili pekee</string>
   <string name="morphe_hide_comments_menu_button_title">Ficha kitufe cha Menyu</string>
   <string name="morphe_hide_comments_menu_button_summary">Huficha kitufe cha menyu cha nukta 3 cha kila maoni</string>
   <string name="morphe_hide_comments_none_yet_title">Ficha kionjo cha \'Hakuna maoni bado\'</string>
@@ -431,14 +424,23 @@ Vikwazo:
   <string name="morphe_hide_comments_preview_comment_hidden">Maoni yamefichwa na Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ficha kadi za muonekano wa awali wa maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Huficha kadi zinazoteleza na kiashiria cha ukurasa kinachoonyeshwa kwenye kitufe cha maoni</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Ficha miitikio ya muda</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Huficha kipengele kinachowaruhusu watumiaji kuitikia kwa emoji katika sehemu ya maoni na soga ya moja kwa moja</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Ficha kitufe cha \'Mashabiki wakuu\'</string>
   <string name="morphe_hide_comments_topics_title">Ficha \'Mada\'</string>
   <string name="morphe_hide_comments_topics_summary">Huficha chaguo la upau wa vichujio vya \'Mada\' na vionjo vya maoni ya \'Mada\' chini ya video</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Ficha sehemu ya \'Tembelea Jumuiya\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Safisha viungo vya utafutaji vilivyotiwa rangi</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Husafisha viungo vya utafutaji vilivyotiwa rangi, na kuacha maandishi ya kawaida ya asili pekee</string>
+  <string name="morphe_live_chat_screen_title">Soga ya moja kwa moja</string>
+  <string name="morphe_live_chat_screen_summary">Chagua vipengele gani vionekane kwenye soga ya moja kwa moja</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Ficha muhtasari wa soga ya AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Ficha upau wa wafadhili</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ficha uhuishaji na kadi za zawadi</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Ficha kitufe cha Zawadi</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ficha kitufe cha kusogeza hadi chini</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Ficha miitikio ya muda</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Huficha kitufe kinachowaruhusu watumiaji kuitikia kwa emoji katika soga ya moja kwa moja</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Ficha vidokezo</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Huficha popups za vidokezo zinazoonyeshwa karibu na baa ya ingizo ya soga, kama vile ilani ya soga ya wanachama pekee</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Ficha kitufe cha \'Mashabiki wakuu\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Chagua ni vipengele gani vionekane kwenye menyu ya flyout</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia General → Toolba
   <string name="morphe_fullscreen_large_seekbar_title">Wezesha seekbar kubwa ya skrini nzima</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Ficha Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Feed ya Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ficha kwenye feed ya Nyumbani &amp; video zinazohusiana</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia General → Toolba
   <string name="morphe_shorts_player_screen_summary">Chagua vipengele vinavyoonekana kwenye kichezaji cha Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zima kugusa mara mbili ili kupenda</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Zima kutelezesha kwa mlalo</string>
+  <string name="morphe_hide_shorts_posts_title">Ficha machapisho</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Ficha lebo za kitufe cha kitendo</string>
   <string name="morphe_hide_shorts_ai_button_title">Ficha kitufe cha AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ficha lebo ya \'Imeongezewa sauti kiotomatiki\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Ficha kitufe cha Athari</string>
@@ -1241,7 +1246,6 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia General → Toolba
   <string name="morphe_hide_shorts_info_panel_title">Ficha jopo la habari</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ficha uhuishaji wa chemchemi ya kitufe cha Like</string>
-  <string name="morphe_hide_shorts_live_preview_title">Ficha onyo la moja kwa moja</string>
   <string name="morphe_hide_shorts_location_label_title">Ficha lebo ya eneo</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ficha kitufe cha \'Posti mpya\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ficha vitufe vya tabaka la kusimama</string>
@@ -1419,6 +1423,9 @@ Mpangilio wa Automotive
   <string name="morphe_change_start_page_entry_your_clips">Vipande vyako</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Zima kuendelea pale programu inapoanza</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Washa usukizaji katika hali ya incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Inaonyesha Shorts zinazopendekezwa ukiwa katika hali ya incognito, bila kutumia historia yako ya kutazama</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Fungua Shorts kwa</string>
   <string name="morphe_shorts_player_type_shorts">Kicheza Shorts</string>
@@ -1435,17 +1442,11 @@ Mpangilio wa Automotive
   <string name="morphe_shorts_autoplay_flyout_title_off">Cheza Shorts kiotoma · Imezimwa</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Cheza Shorts kiotomatiki kimewashwa</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Cheza Shorts kiotomatiki kimezimwa</string>
-  <string name="morphe_skip_live_shorts_title">Ruka Shorts za moja kwa moja</string>
-  <string name="morphe_skip_live_shorts_summary">Inaruka mitiririko ya moja kwa moja inayoonekana kwenye feed ya Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Onyesha kitufe cha kufuta skrini</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Inaonyesha kitufe chini ya kitufe cha menyu ya kicheza cha Shorts ambacho huficha kila kitu juu ya Short, sawa na Futa skrini kwenye menyu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Futa</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Ficha lebo za vitufe vya utendaji</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Lebo za vitufe vya utendaji vya Shorts zimefichewa, idadi ya vipendasho na maoni zinaonyeshwa</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Lebo za vitufe vya utendaji vya Shorts zinaonyeshwa</string>
-  <string name="morphe_shorts_download_action_button_title">Onyesha kitufe cha kupakua</string>
-  <string name="morphe_shorts_download_action_button_summary">Huonyesha kitufe cha kupakua chini ya kitufe cha menyu ya kinawiri cha Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">Onyesha kitufe cha \'Safisha Skrini\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Safisha Skrini</string>
+  <string name="morphe_shorts_download_action_button_title">Onyesha kitufe cha Pakua</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Uchezaji katika feed</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Kila wakati</string>

@@ -28,7 +28,7 @@ public class HideAdsPatch {
 
     private static final ByteArrayFilterGroup LIST_ITEM_TEMPLATE = new ByteArrayFilterGroup(
             null,
-            "list_item.eml"
+            "list_item.e"
     );
 
     /**

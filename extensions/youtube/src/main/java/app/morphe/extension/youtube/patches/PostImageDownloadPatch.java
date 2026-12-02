@@ -337,7 +337,7 @@ public final class PostImageDownloadPatch {
 
     private static boolean isPostText(String text) {
         return (text.length() >= MIN_TEXT_LENGTH || isEmojiText(text))
-                && !text.contains(".eml")
+                && !FeedVideoCardsPatch.hasTemplate(text)
                 && !text.startsWith("http");
     }
 
@@ -421,7 +421,7 @@ public final class PostImageDownloadPatch {
      * of image posts is changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!ENABLED || bytes == null || (FeedVideoCardsPatch.emlTextLacks(bytes, POST)
+        if (!ENABLED || bytes == null || (FeedVideoCardsPatch.templateTextLacks(bytes, POST)
                 && !FeedVideoCardsPatch.contains(bytes, POSTS_LOCKUP_BYTES))
                 || !(FeedVideoCardsPatch.contains(bytes, GGPHT_BYTES)
                 || FeedVideoCardsPatch.contains(bytes, GOOGLE_USER_CONTENT_BYTES))) {
@@ -491,12 +491,12 @@ public final class PostImageDownloadPatch {
     }
 
     /**
-     * @return The identifier of the element, the first text that includes ".eml", or null if none.
+     * @return The identifier of the element, the first text that has a template name, or null if none.
      */
     @Nullable
     private static String findIdentifier(List<String> texts) {
         for (String text : texts) {
-            if (text.contains(".eml")) {
+            if (FeedVideoCardsPatch.hasTemplate(text)) {
                 return text;
             }
         }
@@ -522,7 +522,7 @@ public final class PostImageDownloadPatch {
             return false;
         }
         for (String text : texts) {
-            if (text.contains(".eml") && (text.contains("options_post") || text.contains("poll_post")
+            if (FeedVideoCardsPatch.hasTemplate(text) && (text.contains("options_post") || text.contains("poll_post")
                     || text.contains("videos_post") || text.contains("shared_post"))) {
                 Logger.printDebug(() -> "Not an image post: " + text);
                 return false;

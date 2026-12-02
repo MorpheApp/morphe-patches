@@ -119,9 +119,9 @@ Els canvis inclouen:
 • És possible que els prestatges de Shorts encara mostrin l'hora de pujada
 • No funciona amb la disposició d'automòbil"</string>
   <string name="morphe_hide_video_thumbnail_title">Ocultar la miniatura del vídeo</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Ocultar etiquetes de vídeo</string>
-  <string name="morphe_hide_video_labels_summary">Oculta etiquetes com \'Doblat automàticament\' / \'Doblat\', \'Guanya comissions\', \'Tendència\', \'La gent també ha vist\', \'producte(s)\' i \'Potser també us agradi\'</string>
+  <string name="morphe_hide_video_labels_summary">Amaga etiquetes com \'Doblat automàticament\' / \'Doblat\', \'Guanya comissió\', \'Promocionat\', \'Nou\', \'La gent també ha vist\', \'producte(s)\' i \'Potser també t\'agradaria\'</string>
   <string name="morphe_hide_view_count_title">Amagar el recompte de visites</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Limitacions:
@@ -408,7 +408,6 @@ Limitacions:
 • Si oculteu tots els elements, s'ocultarà tota la secció de comentaris"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filtre del carrusel de comentaris</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Introdueix els noms dels carrisels de comentaris per filtrar, separats per salts de línia</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Amagar resum del xat per IA</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Amagar directrius del canal</string>
   <string name="morphe_hide_comments_contexts_title">Amaga els missatges de context</string>
   <string name="morphe_hide_comments_by_members_header_title">Amagar l\'encapçalament \'Comentaris dels membres\'</string>
@@ -417,12 +416,6 @@ Limitacions:
   <string name="morphe_hide_comments_create_a_short_button_title">Amagar el botó \'Crea un Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Ocultar opcions de la barra de filtres</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Oculta totes les opcions de la barra de filtres exceptu \'Principals\' i \'Més recents\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Amaga l\'animació i les targetes de regal</string>
-  <string name="morphe_hide_comments_gift_button_title">Amaga el botó de Regal</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Oculta la barra de donadors del xat en directe</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Oculta el botó de desplaçament fins a baix del xat en viu</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Ocultar els avisos del xat en viu</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Oculta les finestres emergents d\'ajuda que apareixen prop de la barra d\'entrada del xat, com l\'avís de xat només per a subscriptors</string>
   <string name="morphe_hide_comments_menu_button_title">Ocultar botó de menú</string>
   <string name="morphe_hide_comments_menu_button_summary">Amaga el botó del menú de 3 punts de cada comentari</string>
   <string name="morphe_hide_comments_none_yet_title">Oculta la vista prèvia de \"Aïnés sense comentaris\"</string>
@@ -431,14 +424,23 @@ Limitacions:
   <string name="morphe_hide_comments_preview_comment_hidden">Comentari ocult per Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Amagar les targetes de vista prèvia dels comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Amaga les targetes lliscants i l\'indicador de pàgina que apareixen al botó de comentaris</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Amagar les reaccions temporitzades</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Amaga la funció que permet als usuaris reaccionar amb emojis a la secció de comentaris i al xat en viu</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Amaga el botó \"Fans principals\"</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Temes\"</string>
   <string name="morphe_hide_comments_topics_summary">Oculta l\'opció de la barra de filtres \"Temes\" i les previsualitzacions de comentaris per \"Tema\" sota el vídeo</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Oculta la secció \"Visita la Comunitat\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Netejar els enllaços de cerca ressaltats</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Neteja els enllaços de cerca ressaltats, deixant només el text pla original</string>
+  <string name="morphe_live_chat_screen_title">Xat en directe</string>
+  <string name="morphe_live_chat_screen_summary">Tria quins components apareixen al xat en directe</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Amaga el resum del xat per IA</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Amaga la barra de donadors</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Amaga l\'animació i les targetes de regal</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Amaga el botó de Regal</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Amaga el botó de desplaçar cap a sota</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Amaga les reaccions temporitzades</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Amaga el botó que permet als usuaris reaccionar amb emojis al xat en directe</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Amaga els suggeriments</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Amaga les finestres emergents de suggeriments que apareixen prop de la barra d\'entrada del xat, com l\'avís de xat només per a subscriptors</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Amaga el botó \"Fans principals\"</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Tria quins components apareixen al menú desplegable</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de G
   <string name="morphe_fullscreen_large_seekbar_title">Habilita la barra de progressió gran a pantalla completa</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Ocultar Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Feed de Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Amagar al feed de l\'Inici &amp; vídeos relacionats</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de G
   <string name="morphe_shorts_player_screen_summary">Tria quins components apareixen al reproductor de Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desactivar el toc doble per a M\'agrada</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desactivar el desplaçament horitzontal</string>
+  <string name="morphe_hide_shorts_posts_title">Amaga les publicacions</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Ocultar les etiquetes dels botons d\'acció</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botó d\'IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Amaga l\'etiqueta \"Doblat automàticament\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Amaga el botó d\'efectes</string>
@@ -1241,7 +1246,6 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de G
   <string name="morphe_hide_shorts_info_panel_title">Ocultar el panell d\'informació</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ocultar l\'animació de fontana del botó de M\'agrada</string>
-  <string name="morphe_hide_shorts_live_preview_title">Amaga la vista prèvia en directe</string>
   <string name="morphe_hide_shorts_location_label_title">Ocultar l\'etiqueta de ubicació</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Amaga el botó \"Noves publicacions\"</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ocultar els botons de la capa de pausa</string>
@@ -1419,6 +1423,9 @@ Disseny d'automoció
   <string name="morphe_change_start_page_entry_your_clips">Els teus clips</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Desactiva la represa en l\'inici</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Habilitar el desplaçament en incògnit</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Mostra Shorts recomanats mentre estàs en incògnit, sense utilitzar el teu historial de reproducció</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Obre els Shorts amb</string>
   <string name="morphe_shorts_player_type_shorts">Reproductor de Shorts</string>
@@ -1435,17 +1442,11 @@ Disseny d'automoció
   <string name="morphe_shorts_autoplay_flyout_title_off">Reproducció automàtica de Shorts · Desactivada</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">S\'ha activat la reproducció automàtica de Shorts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">S\'ha desactivat la reproducció automàtica de Shorts</string>
-  <string name="morphe_skip_live_shorts_title">Salta els Shorts en viu</string>
-  <string name="morphe_skip_live_shorts_summary">Omet les transmissions en directe que apareixen al feed de Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Mostrar botó per netejar la pantalla</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Mostra un botó sota el botó del menú del reproductor de Shorts que oculta tot el que hi ha sobre el Short, igual que l\'opció Netejar la pantalla del menú</string>
-  <string name="morphe_shorts_clear_screen_button_label">Esborra</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Ocultar les etiquetes dels botons d\'acció</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Les etiquetes dels botons d\'acció dels Shorts estan ocultes, es mostren els recomptes de m\'agrada i de comentaris</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Es mostren les etiquetes dels botons d\'acció dels Shorts</string>
-  <string name="morphe_shorts_download_action_button_title">Mostrar el botó de descàrrega</string>
-  <string name="morphe_shorts_download_action_button_summary">Mostra un botó de descàrrega sota el botó del menú del reproductor de Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">Mostrar el botó \'Netejar la pantalla\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Netejar la pantalla</string>
+  <string name="morphe_shorts_download_action_button_title">Mostrar el botó de Descàrrega</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Reproducció als feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sempre activat</string>

@@ -20,11 +20,13 @@ import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.settings.Settings;
@@ -156,7 +158,7 @@ public final class AskFlyoutMenuPatch {
     /**
      * The Elements template of the answers of the Ask chat. Only watch page responses attach it.
      */
-    private static final String CHAT_RESPONSE_TEMPLATE = "chat_response.eml";
+    private static final String CHAT_RESPONSE_TEMPLATE = "chat_response.e";
 
     /**
      * If this class gave the processor the Elements resources of a watch page with an Ask panel
@@ -164,6 +166,12 @@ public final class AskFlyoutMenuPatch {
      * throwing is not loaded again, as the same watch page would likely fail the same way.
      */
     private static volatile boolean loadedChatTemplates;
+
+    /**
+     * If the watch page of the video of the saved Ask panel has no Ask panel in this app session,
+     * such as in a country without Ask.
+     */
+    private static volatile boolean watchPageHasNoAskPanel;
 
     /**
      * If the command being executed was built by this class,
@@ -550,41 +558,50 @@ public final class AskFlyoutMenuPatch {
     }
 
     private static void openAskPanel(String videoId) {
-        final boolean needsTemplate = !AskPanelCommand.hasTemplate();
-        final boolean needsChatTemplates = !hasChatTemplates();
-        if (!needsTemplate && !needsChatTemplates) {
+        if (AskPanelCommand.hasTemplateOfSession() && hasChatTemplates()) {
             showAskPanel(videoId);
             return;
         }
 
-        // Without an Ask panel to build from, the watch page of the video is fetched for its Ask panel.
-        // The chat shows nothing until a watch page response attaches its Elements templates,
-        // so in an app session without them, a watch page with an Ask panel is fetched for them.
-        String watchPageVideoId = needsTemplate ? videoId : AskPanelCommand.getTemplateVideoId();
+        // Without an Ask panel of this app session to build from, the watch page of a video is fetched for its
+        // Ask panel, and for the Elements templates that the panel and the chat use and that only it attaches.
+        // The video of the last saved panel had an Ask panel, which only some videos have.
+        String templateVideoId = AskPanelCommand.getTemplateVideoId();
+        String watchPageVideoId = templateVideoId == null ? videoId : templateVideoId;
+        Utils.showSnackbarShort(str("morphe_ask_summarize_loading"));
         Utils.runOnBackgroundThread(() -> {
-            byte[] watchPage = AskPanelRequest.fetchWatchPage(watchPageVideoId);
-            byte[] panel = watchPage != null
-                    ? AskPanelCommand.findAskPanelInWatchPage(watchPage)
-                    : null;
-            // A watch page without an Ask panel may not attach the templates of the chat,
-            // such as when the account can no longer use Ask.
-            if (needsChatTemplates && panel != null) {
+            byte[] watchPage = watchPageHasNoAskPanel ? null : AskPanelRequest.fetchWatchPage(watchPageVideoId);
+            byte[] panel = watchPage == null ? null : AskPanelCommand.findAskPanelInWatchPage(watchPage);
+            if (panel != null) {
                 loadElementsResources(watchPage);
+                Utils.runOnMainThread(() -> {
+                    AskPanelCommand.saveTemplate(panel);
+                    showAskPanel(videoId);
+                });
+                return;
             }
 
+            // The watch page has no Ask panel in the countries without Ask, and the panel of an older app session
+            // can show nothing, so the panel is built with the summary, which is available in every country.
+            // Another video without an Ask panel is not enough, as only some videos have it.
+            if (watchPage != null && templateVideoId != null) {
+                watchPageHasNoAskPanel = true;
+            }
+            // The answer is in the language of the question otherwise.
+            String question = "Summarize the video. Answer in "
+                    + Requester.getAppLocale().getDisplayName(Locale.ENGLISH) + ".";
+            byte[] answer = AskPanelRequest.fetchAnswer(AskPanelCommand.createToken(videoId, question));
+            byte[] command = answer == null ? null
+                    : AskPanelCommand.buildAnswer(answer, str("morphe_ask_summarize_title"));
+            if (command != null) {
+                loadElementsResources(answer);
+            }
             Utils.runOnMainThread(() -> {
-                if (needsTemplate) {
-                    if (panel == null) {
-                        Utils.showSnackbarLong(str("morphe_ask_summarize_unavailable"));
-                        return;
-                    }
-                    AskPanelCommand.saveTemplate(panel);
-                    if (!AskPanelCommand.hasTemplate()) {
-                        Utils.showSnackbarLong(str("morphe_ask_summarize_failed"));
-                        return;
-                    }
+                if (command == null) {
+                    Utils.showSnackbarLong(str("morphe_ask_summarize_unavailable"));
+                } else {
+                    executePanelCommand(command);
                 }
-                showAskPanel(videoId);
             });
         });
     }
@@ -637,13 +654,6 @@ public final class AskFlyoutMenuPatch {
 
     private static void showAskPanel(String videoId) {
         try {
-            CommandExecutorAccess commandExecutor = commandExecutorRef.get();
-            if (commandExecutor == null) {
-                Logger.printDebug(() -> "No command executor");
-                Utils.showSnackbarLong(str("morphe_ask_summarize_failed"));
-                return;
-            }
-
             AskPanelCommand.Panel panel = AskPanelCommand.build(videoId);
             if (panel == null) {
                 Utils.showSnackbarLong(str("morphe_ask_summarize_failed"));
@@ -660,16 +670,32 @@ public final class AskFlyoutMenuPatch {
                 pendingTime = SystemClock.uptimeMillis();
             }
 
+            executePanelCommand(panel.command);
+        } catch (Exception ex) {
+            Logger.printException(() -> "showAskPanel failure", ex);
+            Utils.showSnackbarLong(str("morphe_ask_summarize_failed"));
+        }
+    }
+
+    private static void executePanelCommand(byte[] command) {
+        try {
+            CommandExecutorAccess commandExecutor = commandExecutorRef.get();
+            if (commandExecutor == null) {
+                Logger.printDebug(() -> "No command executor");
+                Utils.showSnackbarLong(str("morphe_ask_summarize_failed"));
+                return;
+            }
+
             isExecutingOwnCommand = true;
             try {
-                commandExecutor.patch_executeCommand(panel.command);
+                commandExecutor.patch_executeCommand(command);
             } finally {
                 isExecutingOwnCommand = false;
             }
 
             AskPanelKeyboard.handleKeyboardInsets(Utils.getActivity());
         } catch (Exception ex) {
-            Logger.printException(() -> "showAskPanel failure", ex);
+            Logger.printException(() -> "executePanelCommand failure", ex);
             Utils.showSnackbarLong(str("morphe_ask_summarize_failed"));
         }
     }

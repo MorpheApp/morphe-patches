@@ -119,9 +119,9 @@ Vissa serverbaserade layouts kanske inte återgår.
 • Shorts-hyllor kan fortfarande visa uppladdningstider
 • Fungerar inte med billayouten"</string>
   <string name="morphe_hide_video_thumbnail_title">Dölj videominiatyr</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Dölj videoetiketter</string>
-  <string name="morphe_hide_video_labels_summary">Döljer etiketter som \'Automatiskt dubbad\' / \'Dubbad\', \'Tjänar provision\', \'Hypad\', \'Andra tittade också på\', \'produkt(er)\' och \'Du kanske också gillar\'</string>
+  <string name="morphe_hide_video_labels_summary">Döljer etiketter som \"Autodubbad\" / \"Dubbad\", \"Tjänar provision\", \"Hypad\", \"Ny\", \"Andra har även tittat på\", \"produkt(er)\" och \"Detta kan du också gilla\"</string>
   <string name="morphe_hide_view_count_title">Dölj antal visningar</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Begränsningar:
@@ -408,7 +408,6 @@ Begränsningar:
 • Om alla objekt döljs döljs hela kommentarsavsnittet"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filter för kommentarsfältskarusellen</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Ange namnen på de objekt i kommentarsfältets karusell som ska filtreras bort, åtskilda av nya rader</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Dölj AI-sammanfattning av chatt</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Dölj kanalriktlinjer</string>
   <string name="morphe_hide_comments_contexts_title">Dölj kontextmeddelanden</string>
   <string name="morphe_hide_comments_by_members_header_title">Dölj rubriken Kommentarer från medlemmar</string>
@@ -417,12 +416,6 @@ Begränsningar:
   <string name="morphe_hide_comments_create_a_short_button_title">Dölj knappen Skapa en Shorts-video</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Dölj filterfältsalternativ</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Döljer alla filterfältsalternativ utom Populärast och Senaste</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Dölj presentanimation och kort</string>
-  <string name="morphe_hide_comments_gift_button_title">Dölj knappen Present</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Dölj fält för donatorer i livechatt</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Dölj knappen Scrolla till botten i livechatt</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Dölj verktygstips för livechatt</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Döljer verktygstips som visas nära chattinmatningsfältet, till exempel meddelandet om endast prenumeranter</string>
   <string name="morphe_hide_comments_menu_button_title">Dölj menyknappen</string>
   <string name="morphe_hide_comments_menu_button_summary">Döljer menyknappen med 3 punkter för varje kommentar</string>
   <string name="morphe_hide_comments_none_yet_title">Dölj förhandsgranskningen \"Inga kommentarer än\"</string>
@@ -431,14 +424,23 @@ Begränsningar:
   <string name="morphe_hide_comments_preview_comment_hidden">Kommentar dolt av Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Dölj förhandsvisningskort för kommentarer</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Döljer de glidande korten och sidindikatorn som visas på kommentarsknappen</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Dölj tidsbaserade reaktioner</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Döljer funktionen som låter användare reagera med emojis i kommentarsfältet och livechatten</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Dölj knappen \'Toppfans\'</string>
   <string name="morphe_hide_comments_topics_title">Dölj \"Ämnen\"</string>
   <string name="morphe_hide_comments_topics_summary">Döljer alternativet \"Ämnen\" i filterfältet och förhandsvisningar av kommentarer med ämnen under videon</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Dölj avsnittet \"Besök communityn\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Rensa markerade söklänkar</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Rensar markerade söklänkar och lämnar bara den ursprungliga vanliga texten</string>
+  <string name="morphe_live_chat_screen_title">Livechatt</string>
+  <string name="morphe_live_chat_screen_summary">Välj vilka komponenter som visas i livechatten</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Dölj AI-sammanfattning av chatt</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Dölj donatorfält</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Dölj gåvoanimationer och kort</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Dölj knappen Gåva</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Dölj knappen scrolla till botten</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Dölj tidsbaserade reaktioner</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Döljer knappen som låter användare reagera med emojis i livechatten</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Dölj verktygstips</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Döljer verktygstipsfönster som visas nära chattfältet, till exempel meddelandet om chatt endast för prenumeranter</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Dölj knappen \"Toppfläktar\"</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Välj vilka komponenter som visas i flyout-menyn</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Allmänt 
   <string name="morphe_fullscreen_large_seekbar_title">Aktivera stort sökreglage i helskärmsläge</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Dölj Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-flöde</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Dölj i hemflödet och liknande videor</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Allmänt 
   <string name="morphe_shorts_player_screen_summary">Välj vilka komponenter som visas i Shorts-spelaren</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Inaktivera dubbeltryck för att gilla</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Inaktivera horisontellt svepande</string>
+  <string name="morphe_hide_shorts_posts_title">Dölj inlägg</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Dölj etiketter för åtgärdsknappar</string>
   <string name="morphe_hide_shorts_ai_button_title">Dölj AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Dölj etiketten Automatiskt dubbad</string>
   <string name="morphe_hide_shorts_effect_button_title">Dölj effektknapp</string>
@@ -1241,7 +1246,6 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Allmänt 
   <string name="morphe_hide_shorts_info_panel_title">Dölj infopanel</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Dölj fontäneffekt för knappen Gilla</string>
-  <string name="morphe_hide_shorts_live_preview_title">Dölj live-förhandsgranskning</string>
   <string name="morphe_hide_shorts_location_label_title">Dölj platsetikett</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Dölj knappen Nya inlägg</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Dölj pausöverläggsknappar</string>
@@ -1419,6 +1423,9 @@ Billayout
   <string name="morphe_change_start_page_entry_your_clips">Dina klipp</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Inaktivera återupptagning vid start</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Aktivera skrollning i inkognitoläge</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Visar rekommenderade Shorts i inkognitoläge, utan att använda din visningshistorik</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Öppna Shorts-videor med</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-spelare</string>
@@ -1435,17 +1442,11 @@ Billayout
   <string name="morphe_shorts_autoplay_flyout_title_off">Automatisk uppspelning av Shorts · Av</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Automatisk uppspelning av Shorts aktiverades</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatisk uppspelning av Shorts inaktiverades</string>
-  <string name="morphe_skip_live_shorts_title">Hoppa över live-Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Hoppa över live-sändningar som visas i Shorts-feeden</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Visa knappen Rensa skärmen</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Visar en knapp under menyknappen i Shorts-spelaren som döljer allt över Shorten, på samma sätt som Rensa skärmen i menyn</string>
-  <string name="morphe_shorts_clear_screen_button_label">Rensa</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Dölj etiketter för åtgärdsknappar</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etiketterna för åtgärdsknapparna i Shorts är dolda, antal gilla-markeringar och kommentarer visas</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etiketterna för åtgärdsknapparna i Shorts visas</string>
-  <string name="morphe_shorts_download_action_button_title">Visa nedladdningsknapp</string>
-  <string name="morphe_shorts_download_action_button_summary">Visar en nedladdningsknapp under menyknappen i Shorts-spelaren</string>
+  <string name="morphe_shorts_clear_screen_button_title">Visa knappen \"Rensa skärm\"</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Rensa skärm</string>
+  <string name="morphe_shorts_download_action_button_title">Visa knappen Ladda ned</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Uppspelning i flöden</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alltid på</string>

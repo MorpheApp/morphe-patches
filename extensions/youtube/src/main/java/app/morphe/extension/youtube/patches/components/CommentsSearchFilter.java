@@ -109,8 +109,7 @@ public final class CommentsSearchFilter extends Filter {
      */
     private static volatile String searchVideoId = "";
 
-    private static final String COMMENT_THREAD_PATH = "comment_thread.eml";
-    private static final String TEMPLATE_END = ".eml";
+    private static final String COMMENT_THREAD_PATH = "comment_thread.e";
 
     /**
      * Shortest text of a buffer that is taken as an id, such as the id of a comment
@@ -281,7 +280,7 @@ public final class CommentsSearchFilter extends Filter {
         }
 
         // Only the outermost component of the comment, the component right inside the thread such as
-        // 'comment_thread.eml|ContainerType|', holds the whole comment, such as its author and its text,
+        // 'comment_thread.e|ContainerType|', holds the whole comment, such as its author and its text,
         // and it shows or hides the comment as a whole. The inner components are never hidden: Litho also
         // lays them out apart from their comment, such as the like button when its count changes or the
         // button that shows the replies, and their buffer holds only their own part of the comment.
@@ -527,7 +526,7 @@ public final class CommentsSearchFilter extends Filter {
             // The identifier of the element is the first template in the element,
             // as other elements can have a comment thread inside them.
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
-            final int templateEnd = elementText.indexOf(TEMPLATE_END) + TEMPLATE_END.length();
+            final int templateEnd = FeedVideoCardsPatch.indexOfTemplateExtension(elementText, 0) + ".e".length();
             if (!elementText.startsWith(COMMENT_THREAD_PATH, templateEnd - COMMENT_THREAD_PATH.length())
                     || !isSearchForCurrentVideo()) {
                 return bytes;

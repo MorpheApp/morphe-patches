@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">აუდიო/ვიდეო გადამრთველის ჩართვა</string>
   <string name="morphe_music_enable_audio_video_switch_summary">სცადეთ აუდიო ტრეკის ვერსიისა და ოფიციალური მუსიკალური ვიდეოს გადართვა</string>
+  <string name="morphe_music_audio_video_switch_no_video">ამ სიმღერისთვის მუსიკალური ვიდეო ვერ მოიძებნა</string>
+  <string name="morphe_music_audio_video_switch_no_audio">ამ მუსიკალური ვიდეოსთვის სიმღერა ვერ მოიძებნა</string>
   <string name="morphe_music_auto_song_version_title">სიმღერის ვერსიის მუდმივი დაკვრა</string>
   <string name="morphe_music_auto_song_version_summary">ნაცვლებს ოფიციალურ მუსიკალურ ვიდეოებს რიგში შესაბამისი სიმღერით. საჭიროებს აპლიკაციის პარამეტრის „ნუ ჩართავ მუსიკალურ ვიდეოებს“ ჩართვას. ტრეკები, რომლებსაც ზუსტი შესაბამისობა არ გააჩნიათ, უცვლელად რჩება</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_scrobbling_about_summary">"ავტომატურად სინქრონიზებს თქვენს YouTube Music-ის გამოყენებას Last.fm-ის ან ListenBrainz-ის პროფილთან
 
 იმისათვის, რომ ფონურ რეჟიმში დაკვრისას scrobbling სინქრონიზებული იყოს, დარწმუნდით, რომ YouTube Music-ის აპლიკაციის ბატარეის გამოყენება დაყენებულია როგორც \"შეზღუდვების გარეშე\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">აჩვენეთ დაკვრილი ტრეკი თქვენს Discord პროფილზე</string>
+  <string name="morphe_music_discord_rpc_enabled_title">ჩართეთ Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-ის ანგარიში</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">შესულია როგორც %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">არ ხართ ავტორიზებული. შესასვლელად შეეხებით</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">არ არის საჭირო, ამ მოწყობილობაზე დაინსტალირებული Discord-ის აპლიკაცია აჩვენებს ტრეკს. შესასვლელად მაინც შეეხებით</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord-ში შესვლა ვერ მოხერხდა: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord-ში შესვლა ვერ მოხერხდა, ვებბრაუზერი არ არის დაინსტალირებული</string>
+  <string name="morphe_music_discord_rpc_display_category_title">გამოჩენა</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">დროის აღნიშვნების ჩვენება</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">აჩვენეთ ტრეკის გასული და დარჩენილი დრო</string>
+  <string name="morphe_music_discord_rpc_show_album_title">ალბომის სახელის ჩვენება</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">აჩვენეთ ალბომის სახელი გრაფიკულ გამოსახულებასთან ერთად</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">ღილაკის ჩვენება</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">აჩვენეთ ღილაკი, რომელიც ხსნის ტრექს YouTube Music-ში</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">დამალეთ პაუზის დროს</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">წაშალეთ ტრეკი თქვენი პროფილისგან დაკვრის პაუზის დროს</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">მეტამონაცემების გასუფთავება</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">წაშალეთ ზედმეტი ინფორმაცია, როგორიცაა \"Official Video\", \"Remastered\" და \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">ტექსტი</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">აქტივობის სახელი</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">শিল্পী</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">სიმღერის სათაური</string>
+  <string name="morphe_music_discord_rpc_details_template_title">პირველი ხაზი</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">პლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">მეორე ხაზი</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">ప్ლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">ღილაკის დასახელება</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">ღილაკის ტექსტი, რომელიც ხსნის ტრეკს</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence თქვენს Discord პროფილზე აჩვენებს დაკვრილი ტრეკის შესახებ ინფორმაციას
+
+თუ ამ მოწყობილობაზე დაინსტალირებულია Discord-ის აპლიკაცია, ის აჩვენებს ტრეკს იმ ანგარიშზე, რომელზეც მომხმარებელი ავტორიზირებულია. წინააღმდეგ შემთხვევაში, გაიარეთ ავტორიზაცია თქვენი Discord ანგარიშით
+
+თუ ტრეკი არ ჩანს, ჩართეთ \"Share your detected activities with others\" Discord-ის Activity Privacy პარამეტრებში
+
+იმისათვის, რომ ფუნქცია მუშაობდეს ფონურ რეჟიმში დაკვრისას, YouTube Music-ის ელემენტის ელემენტის მოხმარება დააყენეთ როგორც \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">გამოტოვეთ იმ შემსრულებლების ტრეკები, რომლებიც საზოგადოებამ AI-დ აღნიშნა</string>
@@ -769,6 +813,21 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_lyrics_mediasession_summary">აჩვენებს მიმდინარე სტრიქონს ჩაკეტილი ეკრანის, Android Auto-ს და Bluetooth-ის რეჟიმში</string>
   <string name="morphe_music_lyrics_miniplayer_title">აჩვენეთ მინიპლეიერის ტექსტები</string>
   <string name="morphe_music_lyrics_miniplayer_summary">აჩვენებს მიმდინარე ხაზს მინი-პლეიერში, ხოლო ტრეკი გადატანილია ქვესათაურში</string>
+  <string name="morphe_music_lyrics_player_live_title">აჩვენოს სინქრონიზებული ტექსტი ტრეკის სათაურის ქვემოთ</string>
+  <string name="morphe_music_lyrics_player_live_summary">აჩვენებს სინქრონიზებულ ერთხაზიან კარაოკე პრევიუს სულის სათაურისა და შემსრულებლის ქვემოთ. მიჰყვება მხოლოდ აქტიურ თარგმანს, მხოლოდ რომანიზაციას ან ორმაგ რეჟიმს</string>
+  <string name="morphe_music_lyrics_player_live_fetching">ტექსტის ჩატვირთვა</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">სიმღერა იწყება</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">მუსიკა იწყებაonDestroy</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">ინტრო</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">მალე დაიწყება</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">ინსტრუმენტული</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">ინსტრუმენტული პაუზა</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">მუსიკალური პაუზა</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">ინტერლუდია</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">ტექსტი დასრულდა</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">ტექსტის დასასრული</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">ინსტრუმენტული დასასრული</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">დასასრული</string>
   <string name="morphe_music_lyrics_mini_track_format_title">სიმღერის სათაურის/შემსრულებლის ფორმატი</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">ტრეკის ფორმატი, რომელიც ჩანს ტექსტთან ერთად მინიპლეერში და MediaSession-ში. {t} არის სათაური, {a} არის შემსრულებელი და {v} არის ვერსია, მაგალითად Acoustic, თუ ტექსტის წყარო ამის მიწოდებას ახდენს. ორ ორწერტილს შორის მოქცეული ტექსტი ჩანს მხოლოდ მაშინ, როდესაც მასში არსებულ ყველა ცვლადს აქვს მნიშვნელობა; ჩვეულებრივი ორწერტილისთვის გამოიყენეთ \\:. თითოეული ხაზი ჩნდება რიგრიგად, ტექსტის შეცვლისთანავე</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">ტექსტის ხაზის ფორმატი</string>

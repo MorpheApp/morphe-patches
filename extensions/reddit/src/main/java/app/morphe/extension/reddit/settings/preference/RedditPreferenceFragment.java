@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.settings.preference;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
@@ -14,6 +16,7 @@ import android.content.Intent;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.view.View;
@@ -27,17 +30,19 @@ import android.widget.Toolbar;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.settings.preference.categories.AdsPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.FiltersPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.LayoutPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.CommentsPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.FeedPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.GeneralPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.MediaPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.MiscellaneousPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.NavigationBarPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.PostButtonsPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.SidebarPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.PostsPreferenceCategory;
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
+import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
@@ -63,13 +68,21 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         PreferenceScreen preferenceScreen = getPreferenceManager().createPreferenceScreen(context);
         setPreferenceScreen(preferenceScreen);
 
+        // About is at the top, like the YouTube and YouTube Music settings.
+        MorpheAboutPreference.showVancedAsPastContributor(false);
+        Preference about = new MorpheAboutPreference(context);
+        about.setTitle(str("morphe_about_screen_title"));
+        about.setSummary(str("morphe_about_summary"));
+        preferenceScreen.addPreference(about);
+
         // Custom categories reference app specific Settings class.
         new AdsPreferenceCategory(context, preferenceScreen);
-        new FiltersPreferenceCategory(context, preferenceScreen);
+        new FeedPreferenceCategory(context, preferenceScreen);
+        new PostsPreferenceCategory(context, preferenceScreen);
+        new CommentsPreferenceCategory(context, preferenceScreen);
+        new MediaPreferenceCategory(context, preferenceScreen);
         new NavigationBarPreferenceCategory(context, preferenceScreen);
-        new SidebarPreferenceCategory(context, preferenceScreen);
-        new PostButtonsPreferenceCategory(context, preferenceScreen);
-        new LayoutPreferenceCategory(context, preferenceScreen);
+        new GeneralPreferenceCategory(context, preferenceScreen);
         new MiscellaneousPreferenceCategory(context, preferenceScreen);
 
         if (RedditSettingsStyle.isModernStyle()) {

@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Включить переключение аудио/видео</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Пытаться переключать версию аудиодорожки и официальное музыкальное видео</string>
+  <string name="morphe_music_audio_video_switch_no_video">Для этой песни не найдено музыкальное видео</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Для этого музыкального видео не найдена песня</string>
   <string name="morphe_music_auto_song_version_title">Всегда воспроизводить версию песни</string>
   <string name="morphe_music_auto_song_version_summary">Заменяет официальные музыкальные видео в очереди соответствующей песней. Требуется включенная настройка приложения «Не воспроизводить музыкальные видео». Треки без точного совпадения остаются без изменений</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling автоматически синхронизирует использование YouTube Music с вашим профилем Last.fm или ListenBrainz
 
 Чтобы обеспечить синхронизацию scrobbling во время воспроизведения в фоновом режиме, убедитесь, что использование батареи приложения YouTube Music установлено в значение \"Неограниченно\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Показывать воспроизводимый трек в вашем профиле Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Включить Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Аккаунт Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Вошли как %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Вы не вошли в аккаунт. Нажмите, чтобы войти</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Это не требуется, приложение Discord на этом устройстве отображает трек. Нажмите, чтобы все равно войти</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Не удалось войти в Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Не удалось войти в Discord, веб-браузер не установлен</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Отображение</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Показывать отметки времени</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Показывать прошедшее и оставшееся время трека</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Показывать название альбома</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Показывать название альбома с обложкой</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Показать кнопку</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Показывать кнопку, которая открывает трек в YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Скрывать при паузе</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Удалять трек из вашего профиля, пока воспроизведение приостановлено</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Очистка метаданных</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Удалять лишнее, например, \"Official Video\", \"Remastered\" и \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Название активности</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Исполнитель</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Название песни</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Первая строка</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Плейсхолдеры: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Вторая строка</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Плейсхолдеры: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Название кнопки</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Текст кнопки, открывающей трек</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence отображает воспроизводимый трек в вашем профиле Discord
+
+Если приложение Discord установлено на этом устройстве, трек отображается в профиле учетной записи, в которую выполнен вход. В противном случае войдите в свою учетную запись Discord
+
+Если трек не отображается, включите опцию \"Передавать данные о ваших действиях другим пользователям\" в настройках конфиденциальности Discord
+
+Чтобы функция работала во время фонового воспроизведения, установите использование батареи для YouTube Music на \"Не ограничено\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Пропускать треки исполнителей, которых сообщество отметило как ИИ</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">Отображает текущую строку на экране блокировки, в Android Auto и при подключении по Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Показывать тексты в мини-плеере</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Отображает текущую строку в мини плеере, при этом трек перемещается к соответствующему субтитру</string>
+  <string name="morphe_music_lyrics_player_live_title">Показывать текст песни в реальном времени под названием трека</string>
+  <string name="morphe_music_lyrics_player_live_summary">Отображает синхронизированный однострочный караоке-превью под названием песни и исполнителем. Работает только для активного перевода, только для романизации или в двухрежимном режиме</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Загрузка текста песни</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Песня начинается</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Начало музыки</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Интро</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Скоро начнется</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Инструментал</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Инструментальный проигрыш</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Музыкальный перерыв</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Интерлюдия</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Текст песни закончился</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Конец текста песни</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Инструментальный аутро</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Аутро</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Формат названия песни/исполнителя</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Формат трека, отображаемого с текстом песни в миниплеере и MediaSession. {t} — название, {a} — исполнитель, а {v} — версия, например Acoustic, если она указана в источнике текста. Текст между двумя двоеточиями отображается только тогда, когда у каждой переменной внутри него есть значение; для обычного двоеточия используйте \\: Каждая строка отображается по очереди при смене строки текста песни</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Формат строки текста песни</string>

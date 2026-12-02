@@ -16,6 +16,13 @@ Second \"item\" text"</string>
 
 -->
 <resources>
+  <string name="morphe_sb_chapters_title">SponsorBlock அத்தியாயங்களைக் காட்டு</string>
+  <string name="morphe_sb_chapters_entry_1">ஒருபோதும் இல்லை</string>
+  <string name="morphe_sb_chapters_entry_2">அசல் அத்தியாயங்களை முன்னுரிமைப்படுத்து</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock அத்தியாயங்களை முன்னுரிமைப்படுத்து</string>
+  <string name="morphe_sb_chapters_entry_4">அசல் அத்தியாயங்களுடன் இணைக்கவும்</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">அத்தியாயங்கள்</string>
   <string name="morphe_sb_offline_segments_title">பதிவிறக்கம் செய்யப்பட்ட வீடியோக்களின் பகுதிகளைச் சேமிக்கவும்</string>
   <string name="morphe_sb_offline_segments_summary">ஆஃப்லைனில் இருக்கும்போது பதிவிறக்கம் செய்யப்பட்ட வீடியோக்களின் சில பகுதிகளைத் தவிர்க்க அனுமதிக்கிறது</string>
   <string name="morphe_sb_settings_morphe_export_user_id_warning">"உங்கள் அமைப்புகளில் ஒரு தனிப்பட்ட SponsorBlock பயனர் ஐடி உள்ளது.
@@ -27,9 +34,11 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_unknown_error">பகுதிக்கு வாக்களிக்க முடியவில்லை (நிலை: %1$s %2$s)</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">மதிப்பெண்: %s</string>
+  <string name="morphe_sb_vote_segment_votes">வாக்குகள் %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">பூட்டப்பட்டது</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">அத்தியாயம்: %s</string>
   <string name="morphe_sb_new_segment_disabled_category">அமைப்புகளில் வகை முடக்கப்பட்ட உள்ளது. சமர்ப்பிக்க வகையை இயக்கவும்</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
 </resources>

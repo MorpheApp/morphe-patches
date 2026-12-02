@@ -180,14 +180,16 @@ public final class ThemePatch {
 
         @ColorInt
         public int getColor(Context context, boolean darkTheme, StringSetting customColorSetting) {
-            if (!isAvailable(darkTheme)) {
-                return APP_DEFAULT.getColor(context, darkTheme, customColorSetting);
+            if (this == PURE_BLACK && !darkTheme) {
+                return APP_DEFAULT.getColor(context, false, customColorSetting);
             }
             if (this == CUSTOM) {
                 return parseCustomColor(customColorSetting);
             }
-            if (materialYou && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                return getMaterialYouColor(context, darkTheme);
+            if (materialYou) {
+                return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        ? getMaterialYouColor(context, darkTheme)
+                        : APP_DEFAULT.getColor(context, darkTheme, customColorSetting);
             }
             return darkTheme ? dark : light;
         }
@@ -228,67 +230,86 @@ public final class ThemePatch {
     }
 
     public enum ThemeAccent {
-        APP_DEFAULT(0xFF1870F4, null, 1),
-        MATERIAL_YOU_PRIMARY(android.R.color.system_accent1_500, new int[]{
-                        android.R.color.system_accent1_0, android.R.color.system_accent1_10, android.R.color.system_accent1_50,
-                        android.R.color.system_accent1_100, android.R.color.system_accent1_200, android.R.color.system_accent1_300,
-                        android.R.color.system_accent1_400, android.R.color.system_accent1_500, android.R.color.system_accent1_600,
-                        android.R.color.system_accent1_700, android.R.color.system_accent1_800, android.R.color.system_accent1_900,
-                        android.R.color.system_accent1_1000
-                }, 1),
-        MATERIAL_YOU_SECONDARY(android.R.color.system_accent2_500, new int[]{
-                        android.R.color.system_accent2_0, android.R.color.system_accent2_10, android.R.color.system_accent2_50,
-                        android.R.color.system_accent2_100, android.R.color.system_accent2_200, android.R.color.system_accent2_300,
-                        android.R.color.system_accent2_400, android.R.color.system_accent2_500, android.R.color.system_accent2_600,
-                        android.R.color.system_accent2_700, android.R.color.system_accent2_800, android.R.color.system_accent2_900,
-                        android.R.color.system_accent2_1000
-                }, 2),
-        MATERIAL_YOU_TERTIARY(android.R.color.system_accent3_500, new int[]{
-                        android.R.color.system_accent3_0, android.R.color.system_accent3_10, android.R.color.system_accent3_50,
-                        android.R.color.system_accent3_100, android.R.color.system_accent3_200, android.R.color.system_accent3_300,
-                        android.R.color.system_accent3_400, android.R.color.system_accent3_500, android.R.color.system_accent3_600,
-                        android.R.color.system_accent3_700, android.R.color.system_accent3_800, android.R.color.system_accent3_900,
-                        android.R.color.system_accent3_1000
-                }, 3),
+        APP_DEFAULT(0xFF1870F4, 1),
+        MATERIAL_YOU_PRIMARY(1),
+        MATERIAL_YOU_SECONDARY(2),
+        MATERIAL_YOU_TERTIARY(3),
         /** Uses the color of {@link Settings#THEME_ACCENT_COLOR}. */
-        CUSTOM(0, null, 1);
+        CUSTOM(0, 1);
 
         /**
-         * A color, or a system color resource for Material You.
+         * Index of the 500 swatch color in {@link #getSystemPalette()}.
+         */
+        private static final int SWATCH_COLOR_INDEX = 7;
+
+        /**
+         * Color, or 0 for presets whose color is resolved at runtime.
          */
         private final int color;
-        /**
-         * System color resources of the Material You palette, light to dark.
-         */
-        @Nullable
-        private final int[] systemPalette;
+        private final boolean materialYou;
         /**
          * Number of the generated Reddit logo set.
          */
         private final int logoPalette;
 
-        ThemeAccent(int color, @Nullable int[] systemPalette, int logoPalette) {
+        ThemeAccent(int logoPalette) {
+            this.color = 0;
+            this.materialYou = true;
+            this.logoPalette = logoPalette;
+        }
+
+        ThemeAccent(int color, int logoPalette) {
             this.color = color;
-            this.systemPalette = systemPalette;
+            this.materialYou = false;
             this.logoPalette = logoPalette;
         }
 
         /**
-         * Material You colors need Android 12.
+         * 'Material You' colors need Android 12.
          */
         public boolean isAvailable() {
-            return systemPalette == null || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+            return !materialYou || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
         }
 
         @ColorInt
         public int getColor(Context context) {
-            if (!isAvailable()) {
-                return APP_DEFAULT.color;
-            }
             if (this == CUSTOM) {
                 return parseCustomColor(Settings.THEME_ACCENT_COLOR);
             }
-            return systemPalette != null ? context.getColor(color) : color;
+            if (materialYou) {
+                return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        ? context.getColor(getSystemPalette()[SWATCH_COLOR_INDEX])
+                        : APP_DEFAULT.color;
+            }
+            return color;
+        }
+
+        @RequiresApi(Build.VERSION_CODES.S)
+        private int[] getSystemPalette() {
+            return switch (this) {
+                case MATERIAL_YOU_PRIMARY -> new int[]{
+                        android.R.color.system_accent1_0, android.R.color.system_accent1_10, android.R.color.system_accent1_50,
+                        android.R.color.system_accent1_100, android.R.color.system_accent1_200, android.R.color.system_accent1_300,
+                        android.R.color.system_accent1_400, android.R.color.system_accent1_500, android.R.color.system_accent1_600,
+                        android.R.color.system_accent1_700, android.R.color.system_accent1_800, android.R.color.system_accent1_900,
+                        android.R.color.system_accent1_1000
+                };
+                case MATERIAL_YOU_SECONDARY -> new int[]{
+                        android.R.color.system_accent2_0, android.R.color.system_accent2_10, android.R.color.system_accent2_50,
+                        android.R.color.system_accent2_100, android.R.color.system_accent2_200, android.R.color.system_accent2_300,
+                        android.R.color.system_accent2_400, android.R.color.system_accent2_500, android.R.color.system_accent2_600,
+                        android.R.color.system_accent2_700, android.R.color.system_accent2_800, android.R.color.system_accent2_900,
+                        android.R.color.system_accent2_1000
+                };
+                case MATERIAL_YOU_TERTIARY -> new int[]{
+                        android.R.color.system_accent3_0, android.R.color.system_accent3_10, android.R.color.system_accent3_50,
+                        android.R.color.system_accent3_100, android.R.color.system_accent3_200, android.R.color.system_accent3_300,
+                        android.R.color.system_accent3_400, android.R.color.system_accent3_500, android.R.color.system_accent3_600,
+                        android.R.color.system_accent3_700, android.R.color.system_accent3_800, android.R.color.system_accent3_900,
+                        android.R.color.system_accent3_1000
+                };
+                default -> throw new IllegalStateException("Not a Material You preset: " + this);
+            };
         }
     }
 
@@ -372,7 +393,7 @@ public final class ThemePatch {
     }
 
     /**
-     * @return If the app version supports Material You accents.
+     * @return If the app version supports 'Material You' accents.
      */
     @SuppressWarnings("SameReturnValue")
     public static boolean isAccentSupported() {
@@ -416,11 +437,11 @@ public final class ThemePatch {
     @Nullable
     private static double[][] readAccentLab() {
         ThemeAccent accent = Settings.THEME_ACCENT.get();
-        if (!isAccentSupported() || accent == ThemeAccent.APP_DEFAULT || !accent.isAvailable()) {
+        if (!isAccentSupported() || accent == ThemeAccent.APP_DEFAULT) {
             return null;
         }
 
-        if (accent.systemPalette == null) {
+        if (!accent.materialYou) {
             // Spread the custom color into a ramp, fading to gray towards white and black.
             double[] base = toLab(parseCustomColor(Settings.THEME_ACCENT_COLOR));
             double[][] ramp = new double[CUSTOM_ACCENT_LIGHTNESS.length][];
@@ -432,10 +453,14 @@ public final class ThemePatch {
             return ramp;
         }
 
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            return null;
+        }
         Context context = Utils.getContext();
-        double[][] ramp = new double[accent.systemPalette.length][];
+        int[] systemPalette = accent.getSystemPalette();
+        double[][] ramp = new double[systemPalette.length][];
         for (int i = 0; i < ramp.length; i++) {
-            ramp[i] = toLab(context.getColor(accent.systemPalette[i]));
+            ramp[i] = toLab(context.getColor(systemPalette[i]));
         }
         return ramp;
     }
@@ -739,7 +764,7 @@ public final class ThemePatch {
     public static long brandColor(long original) {
         try {
             double[][] ramp = accentLab;
-            if (ramp == null || !isSrgb(original)) {
+            if (ramp == null || isNotSrgb(original)) {
                 return original;
             }
 
@@ -762,7 +787,7 @@ public final class ThemePatch {
     public static long primaryColor(long original) {
         try {
             double[][] ramp = accentLab;
-            if (ramp == null || !isSrgb(original)) {
+            if (ramp == null || isNotSrgb(original)) {
                 return original;
             }
 
@@ -876,8 +901,8 @@ public final class ThemePatch {
     /**
      * Compose keeps the lower 32 bits empty for sRGB colors and uses them for other color spaces.
      */
-    private static boolean isSrgb(long composeColor) {
-        return (int) composeColor == 0;
+    private static boolean isNotSrgb(long composeColor) {
+        return (int) composeColor != 0;
     }
 
     @ColorInt

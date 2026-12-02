@@ -192,7 +192,7 @@ public final class PostTranslatePatch {
 
     private static boolean isPostText(String text) {
         return text.length() >= MIN_TEXT_LENGTH
-                && !text.contains(".eml")
+                && !FeedVideoCardsPatch.hasTemplate(text)
                 && !text.startsWith("http")
                 && LETTER_PATTERN.matcher(text).find();
     }
@@ -218,7 +218,7 @@ public final class PostTranslatePatch {
      * Called when an element is parsed. The element is not changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!ENABLED || bytes == null || FeedVideoCardsPatch.emlTextLacks(bytes, POST)) {
+        if (!ENABLED || bytes == null || FeedVideoCardsPatch.templateTextLacks(bytes, POST)) {
             return bytes;
         }
         try {
@@ -248,12 +248,12 @@ public final class PostTranslatePatch {
     }
 
     /**
-     * @return If the texts are of a post element, whose identifier, the first text with ".eml",
+     * @return If the texts are of a post element, whose identifier, the first text with a template name,
      *         includes "post".
      */
     private static boolean isPostElement(List<String> texts) {
         for (String text : texts) {
-            if (text.contains(".eml")) {
+            if (FeedVideoCardsPatch.hasTemplate(text)) {
                 return text.contains(POST);
             }
         }

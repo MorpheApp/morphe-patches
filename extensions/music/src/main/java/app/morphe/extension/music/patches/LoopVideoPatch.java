@@ -81,6 +81,14 @@ public class LoopVideoPatch {
         return rangeStartMs >= 0 && rangeEndMs > rangeStartMs;
     }
 
+    /**
+     * If an A-B loop is set. Crossfade then leaves the end of the song to the loop, since the
+     * loop checks the time about once a second and Crossfade starts the next song earlier.
+     */
+    public static boolean isLoopActive() {
+        return Settings.AB_LOOP.get() && isRangeActive();
+    }
+
     private static void clearRange() {
         rangeStartMs = -1;
         rangeEndMs = -1;

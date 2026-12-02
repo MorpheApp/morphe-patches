@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktifkan pengalih audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Coba alihkan Versi Trek Audio dan Video Musik Resmi</string>
+  <string name="morphe_music_audio_video_switch_no_video">Tidak ada video musik yang ditemukan untuk lagu ini</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Tidak ada lagu yang ditemukan untuk video musik ini</string>
   <string name="morphe_music_auto_song_version_title">Selalu putar versi lagu</string>
   <string name="morphe_music_auto_song_version_summary">Mengganti video musik resmi dalam antrean dengan lagu yang cocok. Memerlukan pengaturan aplikasi \'Jangan putar video musik\' dalam posisi aktif. Lagu tanpa kecocokan tepat tidak akan diubah</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling secara otomatis menyinkronkan penggunaan YouTube Music Anda dengan profil Last.fm atau ListenBrainz Anda.
 
 Untuk memastikan scrobbling disinkronkan selama pemutaran latar belakang, pastikan penggunaan baterai aplikasi YouTube Music diatur ke \"Tidak Dibatasi\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Tampilkan trek yang diputar di profil Discord Anda</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Aktifkan Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Akun Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Masuk sebagai %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Belum masuk. Ketuk untuk masuk</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Tidak diperlukan, aplikasi Discord di perangkat ini menampilkan trek. Ketuk untuk tetap masuk</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Tidak dapat masuk ke Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Tidak dapat masuk ke Discord, tidak ada browser web yang terinstal</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Tampilan</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Tampilkan stempel waktu</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Tampilkan waktu berlalu dan waktu tersisa dari trek</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Tampilkan nama album</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Tampilkan nama album dengan sampul album</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Tampilkan tombol</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Tampilkan tombol yang membuka trek di YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Sembunyikan saat dijeda</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Hapus trek dari profil Anda saat pemutaran dijeda</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Bersihkan metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Hapus kekacauan seperti \"Official Video\", \"Remastered\" dan \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Teks</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Nama aktivitas</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artis</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Judul lagu</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Baris pertama</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Baris kedua</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Label tombol</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Teks tombol yang membuka trek</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence menampilkan trek yang diputar di profil Discord Anda
+
+Jika aplikasi Discord terinstal di perangkat ini, aplikasi akan menampilkan trek pada akun yang sedang masuk. Jika tidak, masuklah dengan akun Discord Anda
+
+Jika trek tidak muncul, aktifkan \"Bagikan aktivitas yang terdeteksi dengan orang lain\" di pengaturan Privasi Aktivitas Discord
+
+Agar tetap berfungsi selama pemutaran latar belakang, atur penggunaan baterai YouTube Music ke \"Tidak dibatasi\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Lewati trek dari artis yang dilaporkan komunitas sebagai AI</string>
@@ -769,6 +813,21 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_mediasession_summary">Menampilkan baris saat ini pada layar kunci, Android Auto dan Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Tampilkan lirik Pemutar mini</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Menampilkan baris saat ini di pemutar mini, dengan trek dipindahkan ke subjudul</string>
+  <string name="morphe_music_lyrics_player_live_title">Tampilkan lirik langsung di bawah judul trek</string>
+  <string name="morphe_music_lyrics_player_live_summary">Menampilkan pratinjau karaoke satu baris yang tersinkronisasi di bawah judul lagu dan artis. Hanya mengikuti terjemahan aktif, romanisasi saja, atau mode ganda</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Mengambil lirik</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Lagu sedang dimulai</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Musik dimulai</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Intro</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Segera dimulai</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Jeda instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Jeda musik</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interlude</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Lirik berakhir</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Akhir lirik</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Outro instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Outro</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Format judul lagu/artis</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Format trek yang ditampilkan bersama lirik di miniplayer dan MediaSession. {t} adalah judul, {a} adalah artis, dan {v} adalah versi, seperti Akustik, jika sumber lirik menyediakannya. Teks di antara dua titik dua hanya ditampilkan jika setiap variabel di dalamnya memiliki nilai; tulis \\: untuk titik dua biasa. Setiap baris ditampilkan secara bergantian, berpindah setiap kali lirik berubah</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Format baris lirik</string>

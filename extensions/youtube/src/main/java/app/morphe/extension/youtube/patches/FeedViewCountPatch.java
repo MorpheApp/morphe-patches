@@ -208,7 +208,7 @@ public final class FeedViewCountPatch {
             .createSizeRestrictedMap(2 * MAX_VIDEO_VIEW_COUNTS, true);
 
     /**
-     * Field of the model of the videos of the classic layout (video_lockup_with_attachment.eml), its field
+     * Field of the model of the videos of the classic layout (video_lockup_with_attachment.e), its field
      * of the data, and the flag of the data of the rows of a list, whose thumbnail is beside the title,
      * such as the videos of a playlist.
      */
@@ -306,7 +306,7 @@ public final class FeedViewCountPatch {
     }
 
     /**
-     * @return The element names of the path, such as 'video_lockup_with_attachment.eml',
+     * @return The element names of the path, such as 'video_lockup_with_attachment.e',
      *         without the hashes and the types, which are the same for the same layout.
      */
     @Nullable
@@ -752,7 +752,7 @@ public final class FeedViewCountPatch {
     }
 
     /**
-     * @return If the element has the metadata of the cards (lockup.eml), such as the channel below the title.
+     * @return If the element has the metadata of the cards (lockup.e), such as the channel below the title.
      */
     private static boolean hasCardMetadata(List<ProtoNode> textNodes) {
         for (ProtoNode node : textNodes) {
