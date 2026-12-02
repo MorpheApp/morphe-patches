@@ -358,12 +358,18 @@ final class OriginalTitleRequest {
      * The original title is fetched again after the requests to the server are no longer paused.
      * The loading texts are laid out again then, which fetches the title again only for the texts
      * that are still loaded, such as the elements that are not scrolled away.
+     * While the requests are paused for longer than a retry, such as after too many requests,
+     * the title is not shown as loading for the whole pause: the translated title is shown,
+     * and the title is fetched again when loaded again after the pause.
      */
     private static void originalTitleFailed(String videoId) {
-        final long delay = Math.max(FAILED_FETCH_RETRY_MILLISECONDS, RequestBackoff.pauseRemainingMilliseconds());
+        final long pause = RequestBackoff.pauseRemainingMilliseconds();
+        final long delay = Math.max(FAILED_FETCH_RETRY_MILLISECONDS, pause);
         retryTimes.put(videoId, System.currentTimeMillis() + delay);
         NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
-        if (failedFetchCounts.merge(videoId, 1, Integer::sum) <= MAX_FAILED_FETCH_RETRIES) {
+        if (pause > FAILED_FETCH_RETRY_MILLISECONDS) {
+            failedFetchCounts.put(videoId, MAX_FAILED_FETCH_RETRIES + 1);
+        } else if (failedFetchCounts.merge(videoId, 1, Integer::sum) <= MAX_FAILED_FETCH_RETRIES) {
             Utils.runOnMainThreadDelayed(LithoRelayoutPatch::relayoutOutdatedTexts, delay);
         }
     }
