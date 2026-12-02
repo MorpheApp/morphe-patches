@@ -1421,6 +1421,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.miniplayer.miniplayerPatch -->
     <string name="morphe_miniplayer_screen_summary">Customize the appearance and behavior of the minimized video player</string>
+    <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">Disable miniplayer moving on scroll</string>
+    <string name="morphe_miniplayer_disable_auto_move_on_scroll_summary">Keeps the miniplayer at its current position while scrolling</string>
     <string name="morphe_miniplayer_disable_drag_and_drop_title">Disable drag and drop</string>
     <string name="morphe_miniplayer_disable_drag_and_drop_summary">Prevents dragging the minimized player to different corners of the screen</string>
     <string name="morphe_miniplayer_disable_horizontal_drag_title">Disable horizontal drag gesture</string>
@@ -1443,6 +1445,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_miniplayer_opacity_title">Overlay opacity</string>
     <string name="morphe_miniplayer_restore_session_title">Continue watching on startup</string>
     <string name="morphe_miniplayer_restore_session_summary">Saves your playback and queue on this device and opens it paused when YouTube starts</string>
+    <string name="morphe_miniplayer_snap_to_sides_title">Snap to nearest side</string>
+    <string name="morphe_miniplayer_snap_to_sides_summary">Keeps the miniplayer at the height it was dropped and snaps only to the left or right edge, instead of the nearest corner</string>
     <string name="morphe_miniplayer_swipe_up_expand_title">Expand with swipe up</string>
     <string name="morphe_miniplayer_swipe_up_expand_summary">Swiping the miniplayer up expands the player, instead of moving the miniplayer to the top of the screen</string>
     <string name="morphe_miniplayer_type_title">Miniplayer type</string>
