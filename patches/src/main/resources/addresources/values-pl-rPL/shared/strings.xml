@@ -56,6 +56,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item">Własna</string>
   <string name="morphe_settings_name_custom_item_hint">Wprowadź nazwę</string>
   <string name="morphe_settings_name_empty_warning">Nazwa nie może być pusta</string>
+  <string name="morphe_settings_new_indicator_days_title">Wyróżniaj nowe ustawienia</string>
+  <string name="morphe_settings_new_indicator_days_summary">Liczba dni, przez które obok ustawień i opcji dodanych w aktualizacji wyświetlana jest kropka</string>
+  <string name="morphe_settings_new_indicator_days_off">Wyłączone</string>
+  <string name="morphe_settings_new_indicator_clear_title">Oznacz wszystkie ustawienia jako wyświetlone</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Usuń kropkę ze wszystkich nowych ustawień i opcji</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Oznaczyć wszystkie ustawienia jako wyświetlone?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Kropka zostanie usunięta ze wszystkich nowych ustawień i opcji. Ustawienia dodane w przyszłych aktualizacjach nadal będą wyróżniane.</string>
   <string name="morphe_show_menu_icons_title">Pokaż ikony ustawień Morphe</string>
   <string name="morphe_settings_menu_copy_path">Skopiowano: %s</string>
   <string name="morphe_language_title">Język Morphe</string>
@@ -251,7 +258,7 @@ Jeśli zależy Ci na stabilności, &lt;b&gt;odinstaluj&lt;/b&gt; obecną aplikac
   <string name="morphe_crash_log_saved">Zapisano dziennik awarii: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
-  <string name="morphe_video_quality_default_entry_1">Automatyczny</string>
+  <string name="morphe_video_quality_default_entry_1">Automatyczna</string>
   <string name="morphe_video_quality_default_wifi_title">Domyślna jakość filmu w sieci Wi-Fi</string>
   <string name="morphe_video_quality_default_mobile_title">Domyślna jakość filmu w sieci komórkowej</string>
   <!-- Shared strings -->

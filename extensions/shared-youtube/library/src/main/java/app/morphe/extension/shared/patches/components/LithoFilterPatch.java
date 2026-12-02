@@ -225,7 +225,7 @@ public final class LithoFilterPatch {
 
     /**
      * Path of the position of an item in its grid in the element of the item, such as a Short of the grid of Shorts
-     * of the search results (shorts_video_cell.eml). The element lays the item out for the column of its position.
+     * of the search results (shorts_video_cell.e). The element lays the item out for the column of its position.
      */
     private static final int[] GRID_ITEM_POSITION_PATH = {1, 168777401, 5, 519005951, 17, 16};
 

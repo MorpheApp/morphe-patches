@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">चुनें कि अनडू नोटिफ़िकेशन कितने समय तक दिखेगा</string>
   <string name="morphe_sb_video_length_without_segments_title">सेगमेंट के बिना वीडियो की लंबाई दिखाएँ</string>
   <string name="morphe_sb_video_length_without_segments_summary">सीकबार पर दिखने वाले कुल वीडियो समय में से सभी सेगमेंट घटाता है</string>
+  <string name="morphe_sb_chapters_title">SponsorBlock अध्याय दिखाएं</string>
+  <string name="morphe_sb_chapters_entry_1">कभी नहीं</string>
+  <string name="morphe_sb_chapters_entry_2">मूल अध्यायों को प्राथमिकता दें</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock अध्यायों को प्राथमिकता दें</string>
+  <string name="morphe_sb_chapters_entry_4">मूल अध्यायों के साथ जोड़ें</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">अध्याय</string>
   <string name="morphe_sb_create_segment_category_title">नए सेगमेंट बनाना</string>
   <string name="morphe_sb_create_new_segment_title">\'नया सेगमेंट बनाएं\' बटन दिखाएं</string>
   <string name="morphe_sb_create_new_segment_summary">वीडियो प्लेयर में एक बटन जोड़ता है जिससे आप नए SponsorBlock सेगमेंट सबमिट कर सकते हैं</string>
@@ -148,9 +155,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s से %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">स्कोर: %s</string>
+  <string name="morphe_sb_vote_segment_votes">वोट %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">लॉक है</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">अध्याय: %s</string>
   <string name="morphe_sb_new_segment_choose_category">श्रेणी चुनें</string>
   <string name="morphe_sb_new_segment_disabled_category">श्रेणी सेटिंग्स में अक्षम है। सबमिट करने के लिए श्रेणी सक्षम करें</string>
   <string name="morphe_sb_new_segment_title">नया SponsorBlock खंड</string>

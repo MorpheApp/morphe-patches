@@ -65,6 +65,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
@@ -81,6 +82,7 @@ import app.morphe.util.fiveRegisters
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -150,6 +152,8 @@ val hideLayoutComponentsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        setExtensionIsPatchIncluded(LAYOUT_COMPONENTS_FILTER)
+
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_hide_description_components_screen",
@@ -194,7 +198,7 @@ val hideLayoutComponentsPatch = patch(
                             inputType = InputType.TEXT_MULTI_LINE
                         )
                     ),
-                    SwitchPreference("morphe_hide_comments_ai_chat_summary"),
+                    SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
                     SwitchPreference("morphe_hide_comments_channel_guidelines"),
                     SwitchPreference("morphe_hide_comments_by_members_header"),
                     SwitchPreference("morphe_hide_comments_section"),
@@ -207,26 +211,35 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
                     SwitchPreference("morphe_hide_comments_gif_button"),
                     SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
-                    SwitchPreference("morphe_hide_comments_gift_animation_and_cards"),
-                    SwitchPreference("morphe_hide_comments_gift_button"),
                     SwitchPreference("morphe_hide_comments_info_button"),
-                    SwitchPreference("morphe_hide_comments_live_chat_donators_bar"),
-                    SwitchPreference("morphe_hide_comments_live_chat_scroll_to_bottom_button"),
-                    SwitchPreference("morphe_hide_comments_live_chat_tooltips", summary = true),
                     SwitchPreference("morphe_hide_comments_menu_button", summary = true),
                     SwitchPreference("morphe_hide_comments_none_yet"),
                     SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
                     SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
                     SwitchPreference("morphe_hide_comments_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
-                    SwitchPreference("morphe_hide_comments_timed_reactions", summary = true),
                     SwitchPreference("morphe_hide_comments_timestamp_button"),
-                    SwitchPreference("morphe_hide_comments_top_fans_button"),
                     SwitchPreference("morphe_hide_comments_topics", summary = true),
                     SwitchPreference("morphe_hide_comments_translate_button", titleKey = "morphe_hide_translate_button_title"),
                     SwitchPreference("morphe_hide_comments_visit_the_community_section"),
                     SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true)
                 ),
                 sorting = Sorting.UNSORTED
+            ),
+            PreferenceScreenPreference(
+                "morphe_live_chat_screen",
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_live_chat_ai_chat_summary"),
+                    SwitchPreference("morphe_hide_live_chat_donators_bar"),
+                    SwitchPreference("morphe_hide_live_chat_emoji_button", titleKey = "morphe_hide_comments_emoji_button_title"),
+                    SwitchPreference("morphe_hide_live_chat_gift_animation_and_cards"),
+                    SwitchPreference("morphe_hide_live_chat_gift_button"),
+                    SwitchPreference("morphe_hide_live_chat_scroll_to_bottom_button"),
+                    SwitchPreference("morphe_hide_live_chat_shop_button", titleKey = "morphe_hide_shop_button_title"),
+                    SwitchPreference("morphe_hide_live_chat_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
+                    SwitchPreference("morphe_hide_live_chat_timed_reactions", summary = true),
+                    SwitchPreference("morphe_hide_live_chat_tooltips", summary = true),
+                    SwitchPreference("morphe_hide_live_chat_top_fans_button")
+                )
             ),
             SwitchPreference("morphe_hide_ask_gemini_button", summary = true),
             SwitchPreference("morphe_hide_auto_generated_chapters"),
@@ -682,7 +695,7 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
-        // region hide comments carousel and Topics
+        // region hide comments carousel and Topics, and disable collapsing of the replies
 
         hookElement("$COMMENTS_FILTER->onCommentsLoaded")
 
@@ -708,6 +721,12 @@ val hideLayoutComponentsPatch = patch(
         // region hide guidelines sheet shown before commenting
 
         hookEntityPayload("$COMMENTS_FILTER->hideGuidelinesSheet")
+
+        // endregion
+
+        // region disable opening the replies page of a comment
+
+        hookEntityPayload("$COMMENTS_FILTER->removeRepliesPageCommands")
 
         // endregion
 
@@ -1482,6 +1501,33 @@ val hideLayoutComponentsPatch = patch(
                     )
                 }
             }
+        }
+
+        // 21.46+ can show the button as an overlay above a placeholder, and the placeholder
+        // keeps its space in the chat input bar. Use the inline button container instead.
+        if (is_21_46_or_greater) {
+            LiveChatJewelsButtonOverlayFeatureFlagFingerprint.let {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$COMMENTS_FILTER->useLiveChatGiftButtonOverlay(Z)Z"
+                )
+            }
+        }
+
+        // endregion
+
+        // region hide live chat shop button
+
+        EngagementPanelHeaderButtonFingerprint.let {
+            val iconTypeMatch = it.instructionMatches[1]
+            val iconTypeRegister = iconTypeMatch.instruction.registersUsed.last()
+            val imageViewRegister = it.instructionMatches[2].instruction.registersUsed[0]
+
+            it.method.addInstructionsAtControlFlowLabel(
+                iconTypeMatch.index,
+                "invoke-static { v$imageViewRegister, v$iconTypeRegister }, " +
+                        "$COMMENTS_FILTER->hideLiveChatShopButton(Landroid/widget/ImageView;Ljava/lang/Enum;)V"
+            )
         }
 
         // endregion

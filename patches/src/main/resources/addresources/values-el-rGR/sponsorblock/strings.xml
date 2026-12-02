@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Ορίστε τη διάρκεια εμφάνισης της ειδοποίησης αναίρεσης</string>
   <string name="morphe_sb_video_length_without_segments_title">Εμφάνιση μήκους βίντεο χωρίς τα τμήματα</string>
   <string name="morphe_sb_video_length_without_segments_summary">Αφαιρεί όλα τα τμήματα από τη συνολική διάρκεια του βίντεο που εμφανίζεται στη γραμμή αναζήτησης</string>
+  <string name="morphe_sb_chapters_title">Εμφάνιση κεφαλαίων SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_1">Ποτέ</string>
+  <string name="morphe_sb_chapters_entry_2">Προτίμηση στα αρχικά κεφάλαια</string>
+  <string name="morphe_sb_chapters_entry_3">Προτίμηση στα κεφάλαια SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">Συνδυασμός με τα αρχικά κεφάλαια</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Κεφάλαια</string>
   <string name="morphe_sb_create_segment_category_title">Δημιουργία νέων τμημάτων</string>
   <string name="morphe_sb_create_new_segment_title">Εμφάνιση κουμπιού \"Δημιουργία νέου τμήματος\"</string>
   <string name="morphe_sb_create_new_segment_summary">Προσθέτει ένα κουμπί στον media player που σας επιτρέπει να υποβάλετε νέα τμήματα SponsorBlock</string>
@@ -148,9 +155,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s έως %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Σκορ: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Ψήφοι %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Κλειδωμένο</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Κεφάλαιο: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Επιλέξτε την κατηγορία του τμήματος</string>
   <string name="morphe_sb_new_segment_disabled_category">Η κατηγορία είναι απενεργοποιημένη στις ρυθμίσεις. Ενεργοποιήστε την κατηγορία για υποβολή</string>
   <string name="morphe_sb_new_segment_title">Νέο τμήμα SponsorBlock</string>

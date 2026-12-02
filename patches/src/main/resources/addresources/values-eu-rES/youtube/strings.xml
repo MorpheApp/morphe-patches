@@ -119,9 +119,9 @@ Aldaketen artean daude:
 • Shorts estanteek oraindik igotze-denborak erakutsi ditzakete
 • Ez dabil automotive diseinuarekin"</string>
   <string name="morphe_hide_video_thumbnail_title">Ezkutatu bideoaren miniatura</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Ezkutatu bideo etiketak</string>
-  <string name="morphe_hide_video_labels_summary">\'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'People also watched\', \'product(s)\' eta \'You might also like\' etiketak ezkutatzen ditu</string>
+  <string name="morphe_hide_video_labels_summary">Ezagutu \'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'New\', \'People also watched\', \'product(s)\' eta \'You might also like\' etiketak</string>
   <string name="morphe_hide_view_count_title">Ezkutatu ikustaldien kopurua</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Mugak:
@@ -408,7 +408,6 @@ Muga these:
 • Elementu guztiak ezkutatzeak iruzkinen atal osoa ezkutatzen du"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Iruzkinen karusel iragazkia</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Sartu iruzkinen karrusel izenak iragazteko, lerro berriz bereiziak</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI txat laburpena ezkutatu</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Ezkutatu kanalaren gidalerroak</string>
   <string name="morphe_hide_comments_contexts_title">Ezkutatu testuinguru mezuak</string>
   <string name="morphe_hide_comments_by_members_header_title">\"Kideen iruzkinak\" goiburua ezkutatu</string>
@@ -417,12 +416,6 @@ Muga these:
   <string name="morphe_hide_comments_create_a_short_button_title">Ezkutatu \'Short bat sortu\' botoia</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Ezkutatu iragazki barraren aukerak</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\'Goikoak\' eta \'Berrienak\' izan ezik, iragazki barraren aukera guztiak ezkutatzen ditu</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Ezkutatu opari animazioa eta txartelak</string>
-  <string name="morphe_hide_comments_gift_button_title">Ezkutatu Opari botoia</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Ezkutatu live chat-eko dohaintzaileen barra</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Ezkutatu txat zuzenekoaren beheko aldea ikusteko botoia</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Ezkutatu live chat-eko tresna-aholkuak</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Txat sarrera barraren ondoan agertzen diren tresna-aholku gainjarriak ezkutatzen ditu, adibidez harpidedunentzako txat oharra</string>
   <string name="morphe_hide_comments_menu_button_title">Ezkutatu Menu botoia</string>
   <string name="morphe_hide_comments_menu_button_summary">Komentari bakoitzaren 3-puntu botoiko menua ezkutatzen du</string>
   <string name="morphe_hide_comments_none_yet_title">Ezkutatu \"Oraindik iruzkinik ez\" aurikupena</string>
@@ -431,14 +424,23 @@ Muga these:
   <string name="morphe_hide_comments_preview_comment_hidden">Morphe-k ezkutatutako iruzkina…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ezkutatu iruzkin aurrebista txartelak</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ezkutatzen ditu iruzkin-botoian agertzen diren txartel mugikorrak eta haien orrialde-hautatzailea</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Ezkutatu denbora zehatzako erreakzioak</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Iruzkinen atalean eta zuzeneko txatean emotikonoekin erreakzionatzeko aukera ezkutatzen du</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Ezkutatu \'Fan nagusiak\' botoia</string>
   <string name="morphe_hide_comments_topics_title">Ezkutatu \'Gaiak\'</string>
   <string name="morphe_hide_comments_topics_summary">Ezkutatzen du \'Gaiak\' filter-barraren aukera eta bideoaren gaineko \'Gaia\' iruzkin-aurbistuek</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Ezkutatu \"Bisitatu Komunitatea\" atala</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Garbitu bilaketa estekak nabarmenduta</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Bilaketa-estekak nabarmenduak garbitzen ditu, testu soil originala bakarrik utziz</string>
+  <string name="morphe_live_chat_screen_title">Zirbitzari zuzena</string>
+  <string name="morphe_live_chat_screen_summary">Aukeratu zein osagai agertzen diren zirbitzari zuzenean</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Ezkutatu AI txatren laburpena</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Ezkutatu dohainaileen barra</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ezkutatu opari animazioa eta txartelak</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Ezkutatu Opari botoia</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ezkutatu behera scroll egiteko botoia</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Ezkutatu denborizatutako erreakzioak</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Zuzeneko txatean emotikonoekin erreakzionatzeko aukera ematen duen botoia ezkutatzen du</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Ezkutatu aholku-txotelak</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Txat sarrera barraren ondoan agertzen diren tresna-aholku gainjarriak ezkutatzen ditu, adibidez harpidedunentzako txat oharra</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Ezkutatu \'Fan nagusiak\' botoia</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Aukeratu zein osagai agertzen diren hegaleko menuan</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Orokorra → Tresna-barra →
   <string name="morphe_fullscreen_large_seekbar_title">Aktibatu pantaila osoko bilatzaile handia</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Ezkutatu Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts fluxua</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ezkutatu Hasierako feed-ean eta bideo erlazionatuetan</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Orokorra → Tresna-barra →
   <string name="morphe_shorts_player_screen_summary">Aukeratu zein osagai agertzen diren Shorts erreproduktorean</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desaktibatu bi-sakatzea gustuko izateko</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desaktibatu irraspen horizontala</string>
+  <string name="morphe_hide_shorts_posts_title">Ezkutatu postak</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Ezkutatu ekintza botoien etiketak</string>
   <string name="morphe_hide_shorts_ai_button_title">Ezkutatu AI botoia</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ezkutatu \'Automatikoki doblatua\' etiketa</string>
   <string name="morphe_hide_shorts_effect_button_title">Ezkutatu Efektu botoia</string>
@@ -1241,7 +1246,6 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Orokorra → Tresna-barra →
   <string name="morphe_hide_shorts_info_panel_title">Ezkutatu informazio panela</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ezkutatu Gustatzen zait botoiaren iturri animazioa</string>
-  <string name="morphe_hide_shorts_live_preview_title">Ezkutatu zuzeneko aurrebista</string>
   <string name="morphe_hide_shorts_location_label_title">Ezkutatu kokapen etiketa</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ezkutatu \'Bidalketa berriak\' botoia</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ezkutatu pausa gainjarritako botoiak</string>
@@ -1419,6 +1423,9 @@ Automobilen diseinua
   <string name="morphe_change_start_page_entry_your_clips">Zure klipak</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Desaktibatu hasieran berrekitea</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Gaitu inkognito moduko scroll-ak</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Inkognito moduan egon behin, zure ikus-historia erabili gabe, Shorts gomendatuak erakusten ditu</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Ireki Shorts-ekin</string>
   <string name="morphe_shorts_player_type_shorts">Shorts erreproduktorea</string>
@@ -1435,17 +1442,11 @@ Automobilen diseinua
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts automatikoki erreproduzitu · Desaktibatu</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts automatikoen erreprodukzioa aktibatuta</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts automatikoen erreprodukzioa desaktibatuta</string>
-  <string name="morphe_skip_live_shorts_title">Saltatu Shorts zuzenekoak</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts feed-ean agertzen diren zuzeneko emisioak saltatzen ditu</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Erakutsi pantaila garbitzeko botoia</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shortsatzailearen menu-botoiaren underneath botoi bat erakutsi, Short-aren gainean dagoen guztia ezagutzeko, menuetako Pantaila garbitu botoiaren moduan</string>
-  <string name="morphe_shorts_clear_screen_button_label">Garbitu</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Ezkutatu ekintza-botoien etiketak</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts ekintza-botoien etiketak ezkututa daude, gustukoen eta komentarioen kopuruak erakutsiko dira</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts ekintza-botoien etiketak erakutsiko dira</string>
-  <string name="morphe_shorts_download_action_button_title">Erakutsi deskarga-botoia</string>
-  <string name="morphe_shorts_download_action_button_summary">Deskarga botoi bat erakusten du Shorts erreproduzigailuaren menu botoiaren azpian</string>
+  <string name="morphe_shorts_clear_screen_button_title">Erakutsi \'Pantaila garbitu\' botoia</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Pantaila garbitu</string>
+  <string name="morphe_shorts_download_action_button_title">Erakutsi Deskargatu botoia</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Erreprodukzioa feed-etan</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Beti aktibatuta</string>

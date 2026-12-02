@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">הפעל החלפת אודיו/וידאו</string>
   <string name="morphe_music_enable_audio_video_switch_summary">נסה להחליף בין גרסת רצועת האודיו לבין הקליפ המוזיקלי הרשמי</string>
+  <string name="morphe_music_audio_video_switch_no_video">לא נמצא וידאו קליפ לשיר זה</string>
+  <string name="morphe_music_audio_video_switch_no_audio">לא נמצא שיר לווידאו קליפ זה</string>
   <string name="morphe_music_auto_song_version_title">נגן תמיד את גרסת השיר.</string>
   <string name="morphe_music_auto_song_version_summary">מחליף סרטוני מוזיקה רשמיים בתור בשיר התואם. דורש שהגדרת האפליקציה \'אל תנגן סרטוני מוזיקה\' תהיה מופעלת. רצועות ללא התאמה מדויקת נשארות ללא שינוי.</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling מסנכרן באופן אוטומטי את השימוש שלך ב-YouTube Music עם פרופיל ה-Last.fm או ListenBrainz שלך.
 
 כדי להבטיח שה-scrobbling יסונכרן במהלך הפעלה ברקע, ודא ששימוש הסוללה של אפליקציית YouTube Music מוגדר ל\"ללא הגבלה\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">הצג את הרצועה שמתנגנת בפרופיל ה-Discord שלך</string>
+  <string name="morphe_music_discord_rpc_enabled_title">הפעל את Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">חשבון Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">מחובר כ-%s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">לא מחובר. הקש כדי להתחבר</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">אין צורך, אפליקציית Discord במכשיר זה מציגה את הרצועה. הקש כדי להתחבר בכל זאת</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">לא ניתן היה להתחבר ל-Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">לא ניתן היה להתחבר ל-Discord, לא מותקן דפדפן אינטרנט</string>
+  <string name="morphe_music_discord_rpc_display_category_title">תצוגה</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">הצג חותמות זמן</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">הצג את הזמן שחלף ואת הזמן שנותר ברצועה</string>
+  <string name="morphe_music_discord_rpc_show_album_title">הצג שם אלבום</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">הצג את שם האלבום עם עטיפת האלבום</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">הצג לחצן</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">הצג לחצן שפותח את הרצועה ב-YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">הסתר בזמן השהייה</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">הסר את הרצועה מהפרופיל שלך בזמן שהניגון מושהה</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ניקוי מטא-נתונים</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">הסר רעשים כמו \"Official Video\", \"Remastered\" ו-\"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">טקסט</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">שם הפעילות</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">אמן</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">שם השיר</string>
+  <string name="morphe_music_discord_rpc_details_template_title">שורה ראשונה</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">ממלאי מקום: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">שורה שנייה</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">ממלאי מקום: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">תווית כפתור</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">טקסט של הכפתור שפותח את הרצועה</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence מציג את הרצועה המנוגנת בפרופיל ה-Discord שלך
+
+אם אפליקציית Discord מותקנת במכשיר זה, היא תציג את הרצועה בחשבון שאליו היא מחוברת. אחרת, התחבר עם חשבון ה-Discord שלך
+
+אם הרצועה לא מוצגת, הפעל את \"שתף את הפעילויות שזוהו איתך עם אחרים\" בהגדרות פרטיות הפעילות של Discord
+
+כדי לשמור על פעילות במהלך ניגון ברקע, הגדר את שימוש הסוללה של YouTube Music ל\"ללא הגבלה\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">דלג על רצועות של אמנים שהקהילה דיווחה עליהם כ-AI</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">מציג את השורה הנוכחית במסך הנעילה, ב-Android Auto ובבלוטות\'</string>
   <string name="morphe_music_lyrics_miniplayer_title">הצג מילות שיר במיני-נגן</string>
   <string name="morphe_music_lyrics_miniplayer_summary">מציג את השורה הנוכחית במיני-נגן, עם הרצועה שהועברה לכותרת משנה</string>
+  <string name="morphe_music_lyrics_player_live_title">הצג מילות שיר בשידור חי מתחת לכותרת הרצועה</string>
+  <string name="morphe_music_lyrics_player_live_summary">מציג תצוגה מקדימה של קריוקי מסונכרן בשורה אחת מתחת לשם השיר והאמן. עוקב אחר תרגום פעיל בלבד, רומנזציה בלבד או מצב כפול</string>
+  <string name="morphe_music_lyrics_player_live_fetching">שליפת מילות השיר</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">השיר מתחיל</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">המוזיקה מתחילה</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">פתיח</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">מתחיל בקרוב</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">אינסטרומנטלי</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">קטע אינסטרומנטלי</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">הפסקת מוזיקה</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">קטע ביניים</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">המילים הסתיימו</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">סוף המילים</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">סיום אינסטרומנטלי</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">סיום</string>
   <string name="morphe_music_lyrics_mini_track_format_title">פורמט כותרת שיר/אמן</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">פורמט הרצועה המוצגת עם המילים בנגן הממוזער וב-MediaSession. {t} הוא הכותרת, {a} הוא האמן ו-{v} היא הגרסה, כגון אקוסטי, כאשר מקור המילים מספק כזו. טקסט בין שני נקודתיים יוצג רק כאשר לכל משתנה בתוכו יש ערך; כתוב \\: עבור נקודתיים רגילות. כל שורה מוצגת בתורה, ועוברת לשורה הבאה בכל פעם שהמילים משתנות</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">פורמט שורת מילים</string>

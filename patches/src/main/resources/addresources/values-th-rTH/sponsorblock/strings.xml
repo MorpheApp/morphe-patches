@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">ตั้งค่าระยะเวลาที่การแจ้งเตือนยกเลิกจะยังคงมองเห็นได้</string>
   <string name="morphe_sb_video_length_without_segments_title">แสดงความยาววิดีโอโดยไม่มีส่วนต่างๆ</string>
   <string name="morphe_sb_video_length_without_segments_summary">หักลบระยะเวลาทั้งหมดของส่วนต่างๆ ออกจากระยะเวลาวิดีโอที่แสดงบนแถบเลื่อน</string>
+  <string name="morphe_sb_chapters_title">แสดงบทของ SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_1">ไม่เลย</string>
+  <string name="morphe_sb_chapters_entry_2">เน้นบทดั้งเดิม</string>
+  <string name="morphe_sb_chapters_entry_3">เน้นบทของ SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">รวมกับบทดั้งเดิม</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">บทต่างๆ</string>
   <string name="morphe_sb_create_segment_category_title">การสร้างส่วนใหม่</string>
   <string name="morphe_sb_create_new_segment_title">แสดงปุ่ม \'สร้างส่วนใหม่\'</string>
   <string name="morphe_sb_create_new_segment_summary">เพิ่มปุ่มลงในเครื่องเล่นวิดีโอเพื่อให้คุณสามารถส่งส่วน SponsorBlock ใหม่ได้</string>
@@ -146,9 +153,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s ถึง %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">คะแนน: %s</string>
+  <string name="morphe_sb_vote_segment_votes">คะแนนโหวต %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">ล็อกแล้ว</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">บท: %s</string>
   <string name="morphe_sb_new_segment_choose_category">กรุณาเลือกหมวดหมู่ของส่วน</string>
   <string name="morphe_sb_new_segment_disabled_category">หมวดหมู่ถูกปิดใช้งานในการตั้งค่า กรุณาเปิดใช้งานหมวดหมู่เพื่อส่ง</string>
   <string name="morphe_sb_new_segment_title">SponsorBlock ส่วนใหม่</string>

@@ -119,9 +119,9 @@ Muudatused hõlmavad:
 • Shorts'i riiulitel võib üleslaadimise aeg ikka olla näidatud
 • Ei toimi auto makettidega"</string>
   <string name="morphe_hide_video_thumbnail_title">Peida video miniatuuri</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Peida video märkmed</string>
-  <string name="morphe_hide_video_labels_summary">Peidab märkmeid nagu \"Automaatselt dubleeritud\" / \"Dubleeritud\", \"Teenib komisjoni\", \"Hüpitatud\", \"Inimesed vaatasid ka\", \"toode(d)\" ja \"Teile võib meelda\"</string>
+  <string name="morphe_hide_video_labels_summary">Peidab silte nagu \"Automaatselt dubleeritud\" / \"Dubleeritud\", \"Teenib komisjoni\", \"Hype\", \"Uus\", \"Inimesed vaatasid ka\", \"toode(d)\" ja \"Teile võib meeldida\"</string>
   <string name="morphe_hide_view_count_title">Peida vaatamiskordade arvu</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Piirangud:
@@ -408,7 +408,6 @@ Piirangud:
 • Kõigi üksuste peitmine varjab kogu kommentaaride jaotise"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Kommentaaride karusselli filter</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Sisestage kommentaaride karusselli nimed filtreerimiseks, eraldades need uue rea abil</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Peida AI vestluse kokkuvõtet</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Peida kanali juhendid</string>
   <string name="morphe_hide_comments_contexts_title">Peida kontekstisõnumeid</string>
   <string name="morphe_hide_comments_by_members_header_title">Peida päis \"Liikmete kommentaarid\"</string>
@@ -417,12 +416,6 @@ Piirangud:
   <string name="morphe_hide_comments_create_a_short_button_title">Peida nuppu \"Loo Short\"</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Peida filtri riba valikuid</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Peidab kõik filtri riba valikud peale \'Top\' ja \'Uusimast\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Peida kingianimatsioonid ja kaardid</string>
-  <string name="morphe_hide_comments_gift_button_title">Peida nupp Kingitus</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Peida otsevestluse panustajate riba</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Peida otsevestluse kerimisnupp allojale</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Peida otsevestluse tooltipid</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Peidab vestluse sisendivälja juures kuvatavaid tooltipseid, näiteks teavitust ainult tellijatele avatud vestluse kohta</string>
   <string name="morphe_hide_comments_menu_button_title">Peita menüünupp</string>
   <string name="morphe_hide_comments_menu_button_summary">Peidab iga kommentaari 3-punktilise menüünupu</string>
   <string name="morphe_hide_comments_none_yet_title">Peida eelvaates tekst \"Kommentaare pole veel\"</string>
@@ -431,14 +424,23 @@ Piirangud:
   <string name="morphe_hide_comments_preview_comment_hidden">Kommentaar on Morphe poolt peidetud…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Peida kommentaaride eelvaadekaardid</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Peidab kommentaaride nupul kuvatavaid libisevaid kaarte ja leheindikaatorit</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Peida ajastatud reaktsioone</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Peidab funktsiooni, mis võimaldab kasutajatel kommentaaride sektsioonis ja reaalajas vestluses emotikonidega reageerida</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Peida nupp \"Peakfännid\"</string>
   <string name="morphe_hide_comments_topics_title">Peida \"Teemad\"</string>
   <string name="morphe_hide_comments_topics_summary">Peidab filtri riba valiku \"Teemad\" ja kommentaaride eelvaate \"Teema\" video all</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Peida jaotist \"Külasta kogukonda\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Puhasta esile tõstetud otsingulingid</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Puhastab esile tõstetud otsingulingid, jättes alles ainult algse lihtsa teksti</string>
+  <string name="morphe_live_chat_screen_title">Otsevestlus</string>
+  <string name="morphe_live_chat_screen_summary">Vali, millised komponendid kuvatakse otsevestluses</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Peida AI vestluse kokkuvõte</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Peida annetajate riba</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Peida kingituse animatsioon ja kaardid</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Peida kingituse nupp</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Peida otsevestluse kerimisnupp allojale</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Peida ajastatud reaktsioone</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Peidab nupu, mis võimaldab kasutajatel reaalajas vestluses emotikonidega reageerida</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Peida vihjed</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Peidab vestluse sisendivälja juures kuvatavaid vihjenakneid, näiteks teavitust ainult tellijatele mõeldud vestluse kohta</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Peida nuppu \"Top fans\"</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Vali, millised komponendid kuvatakse hüpikmenüüs</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Üldine → Tööriistar
   <string name="morphe_fullscreen_large_seekbar_title">Luba täisekraani suur otsimisriba</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Peida Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts voog</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Peida Avalehe voos &amp; seotud videotes</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Üldine → Tööriistar
   <string name="morphe_shorts_player_screen_summary">Valige, millised komponendid Shortsi pleieris kuvatakse</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Keela kahekordselt puudutades meeldimise märgistamine</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Keela horisontaalne pühimine</string>
+  <string name="morphe_hide_shorts_posts_title">Peida postitused</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Peida tegevusnuppude sildid</string>
   <string name="morphe_hide_shorts_ai_button_title">Peida AI nupp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Peida märget \"Automaatselt dubleeritud\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Peida efekti nupp</string>
@@ -1241,7 +1246,6 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Üldine → Tööriistar
   <string name="morphe_hide_shorts_info_panel_title">Peida infopaneel</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Peida Meeldiv-nupu fontaanianimatsioon</string>
-  <string name="morphe_hide_shorts_live_preview_title">Peida otseülekande eelvaadet</string>
   <string name="morphe_hide_shorts_location_label_title">Peida asukoha märge</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Peida nuppu \"Uued postitused\"</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Peita peatamise liidese nupud</string>
@@ -1419,6 +1423,9 @@ Auto paigutus
   <string name="morphe_change_start_page_entry_your_clips">Sinu klipid</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Keela taaskäivitamisel jätkamine</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Luba kerimine incognito režiimis</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Kuvab soovitatud Shorts-videoid incognito režiimis, ilma sinu vaatamisajalugu kasutamata</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Ava Shorts rakendusega</string>
   <string name="morphe_shorts_player_type_shorts">Shorts\'i pleier</string>
@@ -1435,17 +1442,11 @@ Auto paigutus
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts\'i automaatne esitus · Välja</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts\'i automaatne esitus on sisse lülitatud</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts\'i automaatne esitus on välja lülitatud</string>
-  <string name="morphe_skip_live_shorts_title">Jäta Shorts\'i vahele</string>
-  <string name="morphe_skip_live_shorts_summary">Jätab mööda otseülekanned, mis ilmunevad Shorts\'i voos</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Näita ekraani puhastamise nuppu</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Näitab Shorts pleieri menüünupu all nuppu, mis peidab kõik Shorts videole superimposed elemendid, samamoodi nagu menüüpunkt \"Puhasta ekraan\"</string>
-  <string name="morphe_shorts_clear_screen_button_label">Tühjenda</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Peida tegevusnuppude sildid</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts tegevusnuppude sildid on peidetud, kuvatakse meeldiste ja kommentaaride arv</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts tegevusnuppude sildid on nähtavad</string>
-  <string name="morphe_shorts_download_action_button_title">Kuva allalaadimisnupp</string>
-  <string name="morphe_shorts_download_action_button_summary">Kuvab allalaadimisnupukese Shorts-pleieri menüünupu all</string>
+  <string name="morphe_shorts_clear_screen_button_title">Näita nuppu \"Tõrge ekraan\"</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Tõrge ekraan</string>
+  <string name="morphe_shorts_download_action_button_title">Näita allalaadimisnuppu</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Taastoomine feedides</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alati sisse</string>
@@ -2073,8 +2074,8 @@ Automaatne salvestamine on valikuline. See peatub inkognito režiimis või konto
   <string name="morphe_ghost_play_external_links_entry_ghost">Ava alati Ghost-režiimis</string>
   <string name="morphe_ghost_play_external_links_open_ghost">Ava Ghost-režiimis</string>
   <string name="morphe_ghost_play_external_links_open_ghost_hint">Ei mõjuta vaatamisajalugu ega soovitusi</string>
-  <string name="morphe_ghost_play_external_links_open_normally_hint">Salvestatud vaatamishississe nagu tavaliselt</string>
-  <string name="morphe_ghost_play_external_links_remember">Male minu valik</string>
+  <string name="morphe_ghost_play_external_links_open_normally_hint">Salvestatud nagu tavaliselt sinu vaatamisajalugu</string>
+  <string name="morphe_ghost_play_external_links_remember">Mäleta minu valikut</string>
   <string name="morphe_ghost_play_external_links_remembered_toast">Salvestatud. Seda saad muuta Ghost-režiimi seadetest</string>
   <string name="morphe_ghost_play_external_links_no_details">Video üksikasju ei õnnistunud laadida</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalite automaatne Ghost-režiim</string>

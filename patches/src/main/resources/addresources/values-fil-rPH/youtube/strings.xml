@@ -119,9 +119,9 @@ Kasama sa mga pagbabago ang:
 • Maaari pa ring magpakita ng mga oras ng pag-upload ang mga Shorts shelf
 • Hindi gumagana sa automotive layout"</string>
   <string name="morphe_hide_video_thumbnail_title">Itago ang thumbnail ng video</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Itago ang mga label ng video</string>
-  <string name="morphe_hide_video_labels_summary">Itinatago ang mga label tulad ng \'Awtomatikong naka-dub\' / \'Naka-dub\', \'Kumikita ng komisyon\', \'Pinagkakaguluhan\', \'Mga napanood din\', \'produkto(s)\' at \'Maaaring magustuhan mo rin\'</string>
+  <string name="morphe_hide_video_labels_summary">Itinatago ang mga label tulad ng \'Auto-dubbed\' / \'Dubbed\', \'Earns commission\', \'Hyped\', \'New\', \'People also watched\', \'product(s)\' at \'You might also like\'</string>
   <string name="morphe_hide_view_count_title">Itago ang bilang ng panonood</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Mga Limitasyon:
@@ -408,7 +408,6 @@ Mga Limitasyon:
 • Ang pagtatago sa lahat ng item ay magtatago sa buong seksyon ng mga comment"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filter ng carousel ng komento</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Ilagay ang mga pangalan ng comments carousel na sasalain, na pinaghihiwalay ng mga bagong linya</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Itago ang buod ng AI chat</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Itago ang mga alituntunin sa channel</string>
   <string name="morphe_hide_comments_contexts_title">Itago ang mga mensahe ng konteksto</string>
   <string name="morphe_hide_comments_by_members_header_title">Itago ang \'Mga komento ng mga miyembro\' na header</string>
@@ -417,12 +416,6 @@ Mga Limitasyon:
   <string name="morphe_hide_comments_create_a_short_button_title">Itago ang button na \'Gumawa ng Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Itago ang mga opsyon ng filter bar</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Itinatago ang lahat ng mga opsyon ng filter bar maliban sa \'Pinakamahusay\' at \'Pinakabago\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Itago ang animasyon at mga card ng regalo</string>
-  <string name="morphe_hide_comments_gift_button_title">Itago ang button ng Regalo</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Itago ang live chat donators bar</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Itago ang pindutan para mag-scroll sa ibaba ng live chat</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Itago ang mga tooltip ng live chat</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Itinatago ang mga tooltip popup na ipinapakita malapit sa bar ng input ng chat, tulad ng abiso ng chat na para sa mga subscriber lamang</string>
   <string name="morphe_hide_comments_menu_button_title">Itago ang pindutan ng Menu</string>
   <string name="morphe_hide_comments_menu_button_summary">Itinatago ang pindutan ng menu na may tatlong tuldok para sa bawat komento</string>
   <string name="morphe_hide_comments_none_yet_title">Itago ang preview ng \'Wala pang mga komento\'</string>
@@ -431,14 +424,23 @@ Mga Limitasyon:
   <string name="morphe_hide_comments_preview_comment_hidden">Nakatago ang komento ni Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Itago ang mga preview comment card</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Itinatago ang mga sliding card at page indicator na naka-display sa button ng mga komento</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Itago ang mga nakatakdang reaksyon</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Itinatago ang feature na nagpapahintulot sa mga user na mag-react gamit ang mga emoji sa comments section at live chat</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Itago ang button na \'Top fans\'</string>
   <string name="morphe_hide_comments_topics_title">Itago ang \'Mga Paksa\'</string>
   <string name="morphe_hide_comments_topics_summary">Itinatago ang opsyon ng filter bar na \'Mga Paksa\' at ang mga preview ng komento ng \'Paksa\' sa ibaba ng video</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Itago ang seksyong \'Bisitahin ang Community\'</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Linisin ang mga naka-highlight na link sa paghahanap</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Nililinis ang mga naka-highlight na link sa paghahanap, at iniiwan lamang ang orihinal na simpleng teksto</string>
+  <string name="morphe_live_chat_screen_title">Live chat</string>
+  <string name="morphe_live_chat_screen_summary">Pumili kung aling mga component ang lilitaw sa live chat</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Itago ang buod ng AI chat</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Itago ang donators bar</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Itago ang gift animation at mga card</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Itago ang Gift button</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Itago ang scroll to bottom button</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Itago ang mga nakatakdang reaksyon</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Itinatago ang button na nagpapahintulot sa mga user na mag-react gamit ang mga emoji sa live chat</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Itago ang mga tooltip</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Itinatago ang mga tooltip popup na ipinapakita malapit sa chat input bar, gaya ng abiso ng subscriber-only chat</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Itago ang button na \'Top fans\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Pumili kung aling mga component ang lalabas sa flyout menu</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Gene
   <string name="morphe_fullscreen_large_seekbar_title">I-enable ang fullscreen large seekbar</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Itago ang Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Feed ng Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Itago sa Home feed &amp; related videos</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Gene
   <string name="morphe_shorts_player_screen_summary">Pumili kung aling mga component ang lalabas sa Shorts player</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">I-disable ang double-tap to like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">I-disable ang horizontal swiping</string>
+  <string name="morphe_hide_shorts_posts_title">Itago ang mga post</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Itago ang mga label ng action button</string>
   <string name="morphe_hide_shorts_ai_button_title">Itago ang button ng AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Itago ang label na \'Auto-dubbed\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Itago ang button na Effect</string>
@@ -1241,7 +1246,6 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Gene
   <string name="morphe_hide_shorts_info_panel_title">Itago ang panel ng impormasyon</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Itago ang animation ng bubble ng Like</string>
-  <string name="morphe_hide_shorts_live_preview_title">Itago ang live preview</string>
   <string name="morphe_hide_shorts_location_label_title">Itago ang tatak ng lokasyon</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Itago ang button ng \'Mga bagong post\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Itago ang mga button ng naka-pause na overlay</string>
@@ -1419,6 +1423,9 @@ Automotive layout
   <string name="morphe_change_start_page_entry_your_clips">Mga clip mo</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">I-disable ang resuming sa startup</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">I-enable ang pag-scroll sa incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Nagpapakita ng mga inirerekomendang Shorts habang naka-incognito, nang hindi ginagamit ang iyong watch history</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Buksan ang Shorts gamit ang</string>
   <string name="morphe_shorts_player_type_shorts">Shorts player</string>
@@ -1435,17 +1442,11 @@ Automotive layout
   <string name="morphe_shorts_autoplay_flyout_title_off">Autoplay Shorts · Naka-off</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Naka-on ang Autoplay Shorts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Naka-off ang Autoplay Shorts</string>
-  <string name="morphe_skip_live_shorts_title">Laktawan ang live na Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Lilaktawan ang mga live stream na lumalabas sa Shorts feed</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Ipakita ang button para linisin ang screen</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Nagpapakita ng button sa ibaba ng button ng menu ng Shorts player na nagtatago ng lahat ng nasa ibabaw ng Short, gaya ng Linisin ang screen sa menu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Alisin</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Itago ang mga label ng action button</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Nakatago ang mga label ng mga action button ng Shorts, ipinapakita ang bilang ng like at comment</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Ipinapakita ang mga label ng mga action button ng Shorts</string>
-  <string name="morphe_shorts_download_action_button_title">Ipakita ang download button</string>
-  <string name="morphe_shorts_download_action_button_summary">Nagpapakita ng download button sa ibaba ng menu button ng Shorts player</string>
+  <string name="morphe_shorts_clear_screen_button_title">Ipakita ang button na \'Linisin ang Screen\'</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Linisin ang Screen</string>
+  <string name="morphe_shorts_download_action_button_title">Ipakita ang button ng Download</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Pagpapalabas sa mga feed</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Palaging naka-on</string>

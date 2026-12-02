@@ -17,13 +17,13 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.settings.StringSetting;
 
 /**
- * Builds the gateway presence update payloads.
+ * Builds the activity of the presence, and the gateway presence update payloads.
+ * The local Discord app takes the same activity, with a few fields in another form.
  */
 final class DiscordPresence {
 
     private static final int OPCODE_PRESENCE_UPDATE = 3;
     private static final int ACTIVITY_TYPE_LISTENING = 2;
-    private static final String ACTIVITY_NAME = "YouTube Music";
     private static final String TRACK_URL = "https://music.youtube.com/watch?v=";
 
     // Field limits of Discord activities.
@@ -34,21 +34,22 @@ final class DiscordPresence {
     }
 
     /**
-     * Presence with no activity, which removes the track from the profile.
+     * @param image Artwork, or null to show no image: an asset key for the gateway,
+     *              or the image URL for the local Discord app.
+     * @param local If the activity is for the local Discord app.
      */
-    static String clear() throws JSONException {
-        return presenceUpdate(new JSONArray());
-    }
-
-    /**
-     * @param imageAsset Asset key of the artwork, or null to show no image.
-     */
-    static String listening(DiscordRpcManager.Track track, boolean playing, long startTimeMs,
-                            @Nullable String imageAsset) throws JSONException {
+    static JSONObject listening(DiscordRpcManager.Track track, boolean playing, long startTimeMs,
+                                @Nullable String image, boolean local) throws JSONException {
+        final String trackUrl = TRACK_URL + track.videoId;
         JSONObject activity = new JSONObject()
-                .put("name", ACTIVITY_NAME)
+                .put("name", truncate(Settings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track), MAX_TEXT_LENGTH))
                 .put("type", ACTIVITY_TYPE_LISTENING)
-                .put("application_id", DiscordApi.APPLICATION_ID);
+                // Makes the first line a link to the track.
+                .put("details_url", trackUrl);
+        if (!local) {
+            // The local Discord app knows the application from the connection.
+            activity.put("application_id", DiscordApi.APPLICATION_ID);
+        }
 
         putIfNotBlank(activity, "details", renderTemplate(
                 Settings.DISCORD_RPC_DETAILS_TEMPLATE, track));
@@ -63,8 +64,8 @@ final class DiscordPresence {
             activity.put("timestamps", timestamps);
         }
 
-        if (imageAsset != null) {
-            JSONObject assets = new JSONObject().put("large_image", imageAsset);
+        if (image != null) {
+            JSONObject assets = new JSONObject().put("large_image", image);
             if (Settings.DISCORD_RPC_SHOW_ALBUM.get()) {
                 putIfNotBlank(assets, "large_text", track.album);
             }
@@ -76,19 +77,34 @@ final class DiscordPresence {
             if (label.isBlank()) {
                 label = Settings.DISCORD_RPC_BUTTON_LABEL.defaultValue;
             }
-            activity.put("buttons", new JSONArray().put(truncate(label, MAX_BUTTON_LABEL_LENGTH)));
-            activity.put("metadata", new JSONObject().put("button_urls",
-                    new JSONArray().put(TRACK_URL + track.videoId)));
+            label = truncate(label, MAX_BUTTON_LABEL_LENGTH);
+            if (local) {
+                activity.put("buttons", new JSONArray().put(new JSONObject()
+                        .put("label", label)
+                        .put("url", trackUrl)));
+            } else {
+                activity.put("buttons", new JSONArray().put(label));
+                activity.put("metadata", new JSONObject().put("button_urls",
+                        new JSONArray().put(trackUrl)));
+            }
         }
 
-        return presenceUpdate(new JSONArray().put(activity));
+        return activity;
     }
 
-    private static String presenceUpdate(JSONArray activities) throws JSONException {
+    /**
+     * @param activity The activity to show, or null to remove the track from the profile.
+     * @param status   Status the user chose in Discord, so the update does not change it.
+     */
+    static String gatewayPresenceUpdate(@Nullable JSONObject activity, String status) throws JSONException {
+        JSONArray activities = new JSONArray();
+        if (activity != null) {
+            activities.put(activity);
+        }
         JSONObject data = new JSONObject()
                 .put("since", 0)
                 .put("activities", activities)
-                .put("status", "online")
+                .put("status", status)
                 .put("afk", false);
         return new JSONObject()
                 .put("op", OPCODE_PRESENCE_UPDATE)

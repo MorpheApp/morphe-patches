@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Vula ukushintsha kwe-audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Zama ukushintsha phakathi kwe-Audio Track Version ne-Official Music Video</string>
+  <string name="morphe_music_audio_video_switch_no_video">Akukho video yomculo etholakala yale ngoma</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Akukho ngoma etholakala yale video yomculo</string>
   <string name="morphe_music_auto_song_version_title">Dlala ngaso sonke isikhathi uhlobo lweingoma</string>
   <string name="morphe_music_auto_song_version_summary">Thatha izividiyo zomculo ezisemthethweni ohlelweni uzisele uhlobo lweingoma oluhambelanayo. Kudinga ukuthi isetingu sohlelo esithi \'Ungadlali izividiyo zomculo\' sikhanye. I-tracks engenayo imilinganisho ecashile ayishintshwa</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <string name="morphe_music_scrobbling_about_summary">"I-scrobbling ihlanganisa ngokuzenzakalelayo ukusetshenziswa kwakho i-YouTube Music ne-profile yakho ye-Last.fm noma i-ListenBrainz
 
 Ukuqinisekisa ukuthi i-scrobbling ihlanganiswa ngesikhathi sokudlala ngemuva, qinisekisa ukuthi ukusetshenziswa kwebhethri kwe-app ye-YouTube Music kubekwe ku- \"Unrestricted\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Khombisa iculo elidlala ku-profile yakho ye-Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Vula i-Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">I-akhawunti ye-Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Ungene njengo %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Awungenile. Thinta ukuze ungene</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Akudingeki, i-app ye-Discord kuleli device ikhombisa iculo. Thinta ukuze ungene noma kunjalo</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Kukwazekile ukungena ku-Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Kukwazekile ukungena ku-Discord, ayikho i-web browser efakwe</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Ukubonisa</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Khombisa izikhathi</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Khombisa isikhathi esidlulile nesisele se-track</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Khombisa igama le-album</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Khombisa igama le-album kanye nomfanekiso</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Khombisa ibhathoni</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Khombisa inkinobho evula iculo ku-YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Fihla lapho kumiwe</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Susa iculo eprofayilweni yakho ngenkathi ukudlala kumiwe</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Hlanza imininingwane</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Susa izinto ezingadingeki njenge \"Official Video\", \"Remastered\" kanye ne \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Umbhalo</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Igama lomsebenzi</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umculi</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Isihloko sengoma</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Umugqa wokuqala</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Izindawo ezivamile: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Umugqa wesibili</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Izindawo: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Ilabel yebhathini</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Umbhalo webhathini evula ithrekhi</string>
+  <string name="morphe_music_discord_rpc_about_summary">"I-Discord Rich Presence ikhombisa iculo elidlala ku-profile yakho yeDiscord
+
+Uma i-app yeDiscord ifakwe kuleli device, ikhombisa iculo ku-account efakwe kuyo. Ngaphandle kwalokho, ngena nge-account yakho yeDiscord
+
+Uma iculo lingakhombiseki, vula \"Share your detected activities with others\" kuzilungiselelo ze-Activity Privacy zeDiscord
+
+Ukuze kuqhubeke nokusebenza ngesikhathi kokudlala ngemuva, beka ukusetshenziswa kwebhethri kwe-YouTube Music ku-\"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Yishiye amakhodi abaculi ababikwe umphakathi ukuthi yi-AI</string>
@@ -769,6 +813,21 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_mediasession_summary">Ikhombisa umugqa wamanje esikrinini sokukhiya, ku-Android Auto nakwi-Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Khombisa amazwi eMiniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Ikhombisa umugqa wamanje ku-miniplayer, kanti iculo liyiswa esikhonkweni sezincazelo</string>
+  <string name="morphe_music_lyrics_player_live_title">Khombisa amagama engoma aphilayo ngaphansi kwesihloko somculo</string>
+  <string name="morphe_music_lyrics_player_live_summary">Ikhombisa isibonelo se-karaoke sinye somugqa esivumelaniswe ngaphansi kwesihloko sengoma nomculi. Landela ukuhunyushwa okusebenzayo kuphela, i-romanization kuphela, noma imodi enkulu</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Kutholwa amagama engoma</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Ingoma iqala</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Umculo uqala manje</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Isingeniso</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Kuza kuqala maduze</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Ikhefu lezinsimbi</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Ikhefu lezinsimbi</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Ikhefu lomculo</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Isikhalo phakathi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Amazwi aphelile</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Isiphelo samazwi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Isiphetho sezinsimbi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Isiphetho</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Ifomethi yesihloko sengoma/u-artist</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Ifomethi yomkhondo ebonakala namagama engoma ku-Miniplayer kanye ne-MediaSession. {t} isihloko, {a} umculi futhi {v} inguinguqulo, njengokuthi Acoustic, lapho umthombo wamagama engoma unikeza eyodwa. Umbhalo phakathi kwamakholoni amabili ubonakala kuphela lapho yonke imvamva ngaphakathi kuyo inenani; bhala \\: ukuze kube kholoni elijwayelekile. Umuzila ngamunye ubonakala ngokulandelana, usuka lapho noma nini lapho amagama engoma eshintsha</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Ifomethi yomugqa wamagama engoma</string>

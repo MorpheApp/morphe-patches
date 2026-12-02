@@ -119,9 +119,9 @@ Změny zahrnují:
 • V sekci Shorts se mohou časy nahrání stále zobrazovat
 • Nefunguje v rozvržení pro auta"</string>
   <string name="morphe_hide_video_thumbnail_title">Skrýt miniaturu videí</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Skrýt štítky videa</string>
-  <string name="morphe_hide_video_labels_summary">Skrývá štítky jako \'Automaticky dabováno\' / \'Dabováno\', \'Vydělává provizi\', \'Přeháněné\', \'Lidé se také dívali\', \'produkt(y)\' a \'Mohlo by se vám líbit\'</string>
+  <string name="morphe_hide_video_labels_summary">Skryje štítky jako „Automaticky dabováno“ / „Dabováno“, „Vydělává provizi“, „Propagováno“, „Nový“, „Lidé také sledovali“, „produkt(y)“ a „Mohlo by vás také zajímat“</string>
   <string name="morphe_hide_view_count_title">Skrýt počet zhlédnutí</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Omezení:
@@ -408,7 +408,6 @@ Omezení:
 • Skrytí všech položek skryje celou sekci komentářů"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Filtr karet v komentářích</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Zadejte názvy karet (každý na nový řádek) v komentářích, podle kterých chcete filtrovat</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Skrýt souhrn chatu pomocí AI</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Skrýt pravidla kanálu</string>
   <string name="morphe_hide_comments_contexts_title">Skrýt kontextové zprávy</string>
   <string name="morphe_hide_comments_by_members_header_title">Skrýt záhlaví „Komentáře od členů“</string>
@@ -417,12 +416,6 @@ Omezení:
   <string name="morphe_hide_comments_create_a_short_button_title">Skrýt tlačítko \"Vytvořit Short\"</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Skrýt možnosti lišty filtrů</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Skryje všechny možnosti lišty filtrů kromě \'Nejlepší\' a \'Nejnovější\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Skrýt animaci a karty dárku</string>
-  <string name="morphe_hide_comments_gift_button_title">Skrýt tlačítko Dárek</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Skrýt lištu dárců živého chatu</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Skrýt tlačítko přejít na konec živého chatu</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Skrýt nápovědy živého chatu</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Skryje vyskakující nápovědy zobrazované u pole pro zadávání zpráv v chatu, například oznámení o chatu pouze pro předplatitele</string>
   <string name="morphe_hide_comments_menu_button_title">Skrýt tlačítko nabídky</string>
   <string name="morphe_hide_comments_menu_button_summary">Skryje tlačítko nabídky se třemi tečkami u každého komentáře</string>
   <string name="morphe_hide_comments_none_yet_title">Skrýt náhled „Zatím žádné komentáře“</string>
@@ -431,14 +424,23 @@ Omezení:
   <string name="morphe_hide_comments_preview_comment_hidden">Komentář skrytý Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skrýt náhledové karty komentářů</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skryje posuvné karty a indikátor stran zobrazené na tlačítku komentářů</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Skrýt reakce v konkrétním čase</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Skryje funkci, která umožňuje uživatelům reagovat emotikony v komentářích a živém chatu</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Skrýt tlačítko \'Top fanoušci\'</string>
   <string name="morphe_hide_comments_topics_title">Skrýt \"Témata\"</string>
   <string name="morphe_hide_comments_topics_summary">Skryje možnost lišty filtrů \"Témata\" a náhledy komentářů s tématy pod videem</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Skrýt sekci „Navštívit komunitu“</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Vyčistí zvýrazněné odkazy ve vyhledávání</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Vyčistí zvýrazněné odkazy ve vyhledávání a ponechá pouze původní čistý text</string>
+  <string name="morphe_live_chat_screen_title">Živý chat</string>
+  <string name="morphe_live_chat_screen_summary">Vyberte, které prvky se zobrazí v živém chatu</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Skrýt souhrn chatu pomocí AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Skrýt panel darovaců</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Skrýt animace a karty dárků</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Skrýt tlačítko Dárek</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Skrýt tlačítko přejít na konec živého chatu</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Skrýt reakce v konkrétním čase</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Skryje tlačítko, které umožňuje uživatelům reagovat emotikony v živém chatu</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Skrýt popisné texty</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Skryje vyskakující nápovědy zobrazované u pole pro zadávání zpráv v chatu, například oznámení o chatu pouze pro předplatitele</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Skrýt tlačítko \'Špičkoví fanoušci\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Vyberte, které prvky se zobrazí v rozbalovací nabídce</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Obecné → Nást
   <string name="morphe_fullscreen_large_seekbar_title">Povolit velkou časovou osu na celé obrazovce</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Skrýt Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Feed Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Skrýt na domovské stránce a v souvisejících videích</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Obecné → Nást
   <string name="morphe_shorts_player_screen_summary">Výběr prvků zobrazených v přehrávači Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zakázat dvojité klepnutí pro lajk</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Zakázat horizontální posouvání</string>
+  <string name="morphe_hide_shorts_posts_title">Skrýt příspěvky</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Skrýt štítky tlačítek akcí</string>
   <string name="morphe_hide_shorts_ai_button_title">Skrýt tlačítko AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skrýt označení \'Automaticky dabován\'</string>
   <string name="morphe_hide_shorts_effect_button_title">Skrýt tlačítko efektu</string>
@@ -1241,7 +1246,6 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Obecné → Nást
   <string name="morphe_hide_shorts_info_panel_title">Skrýt informační panel</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Skrýt efekt fontány u tlačítka To se mi líbí</string>
-  <string name="morphe_hide_shorts_live_preview_title">Skrýt živý náhled</string>
   <string name="morphe_hide_shorts_location_label_title">Skrýt štítek umístění</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Skrýt tlačítko \'Nové příspěvky\'</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Skrýt tlačítka pozastaveného překrytí</string>
@@ -1419,6 +1423,9 @@ Automobilní rozvržení
   <string name="morphe_change_start_page_entry_your_clips">Vaše klipy</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Zakázat obnovení přehrávání při spuštění</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Povolit posouvání v anonymním režimu</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Zobrazuje doporučené Shorts v anonymním režimu bez použití historie zhlédnutí</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Otevřít Shorts s</string>
   <string name="morphe_shorts_player_type_shorts">Přehrávač Shorts</string>
@@ -1435,17 +1442,11 @@ Automobilní rozvržení
   <string name="morphe_shorts_autoplay_flyout_title_off">Automatické přehrávání Shorts · Vypnuto</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Automatické přehrávání Shorts zapnuto</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatické přehrávání Shorts vypnuto</string>
-  <string name="morphe_skip_live_shorts_title">Přeskočit živé Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Přeskakuje živé streamy, které se zobrazují v feedu Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Zobrazit tlačítko Vymazat obrazovku</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Zobrazí tlačítko pod tlačítkem menu v přehrávači Shorts, které skryje vše přes Short, stejně jako funkce Vymazat obrazovku v menu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Vymazat</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Skrýt štítky tlačítek akcí</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Štítky tlačítek akcí Shorts jsou skryty, zobrazují se počty Like a komentářů</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Štítky tlačítek akcí Shorts jsou zobrazeny</string>
-  <string name="morphe_shorts_download_action_button_title">Zobrazit tlačítko stahování</string>
-  <string name="morphe_shorts_download_action_button_summary">Zobrazí tlačítko stahování pod tlačítkem menu v přehrávači Shorts</string>
+  <string name="morphe_shorts_clear_screen_button_title">Zobrazit tlačítko „Vymazat obrazovku“</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Vymazat obrazovku</string>
+  <string name="morphe_shorts_download_action_button_title">Zobrazit tlačítko Stáhnout</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Přehrávání v kanálech</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Vždy zapnuto</string>

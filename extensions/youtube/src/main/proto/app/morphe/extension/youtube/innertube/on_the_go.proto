@@ -6,7 +6,7 @@ option optimize_for = LITE_RUNTIME;
 option java_package = "app.morphe.extension.youtube.innertube";
 option java_outer_classname = "OnTheGoOuterClass";
 
-// Bytes of an item of the video player flyout menu (overflow_menu_item.eml).
+// Bytes of an item of the video player flyout menu (overflow_menu_item.e).
 message MenuItemElement {
     ElementType type = 1;
 }

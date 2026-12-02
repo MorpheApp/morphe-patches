@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts 선반에서 업로드 시간이 계속 표시될 수 있습니다
 • 이 기능은 오토모티브 레이아웃에서 작동하지 않습니다"</string>
   <string name="morphe_hide_video_thumbnail_title">동영상 썸네일 숨기기</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">동영상 라벨 숨기기</string>
-  <string name="morphe_hide_video_labels_summary">다음 동영상 라벨이 숨겨집니다:\n자동 더빙 / 더빙, 수수료 지급, 하이프 관련 라벨, 제품 n개, 시청자가 이 동영상도 시청함, 내가 좋아할 만한 동영상 및 새 동영상 (Shorts 선반)</string>
+  <string name="morphe_hide_video_labels_summary">\'자동 더빙\' / \'더빙\', \'수수료 지급\', \'하이프\', \'새 동영상\', \'시청자가 이 동영상도 시청함\', \'제품(s)\' 및 \'내가 좋아할 만한 동영상\'과 같은 라벨을 숨깁니다.</string>
   <string name="morphe_hide_view_count_title">조회수 숨기기</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"제한 사항:
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • 모든 항목을 숨기면 전체 댓글 섹션이 숨겨집니다"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">댓글 좌우 슬라이드 필터</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">필터링할 댓글 좌우 슬라이드 이름을 줄바꿈으로 구분하여 설정하세요</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">AI 채팅 요약 숨기기</string>
   <string name="morphe_hide_comments_channel_guidelines_title">채널 가이드라인 숨기기</string>
   <string name="morphe_hide_comments_contexts_title">컨텍스트 메시지 숨기기</string>
   <string name="morphe_hide_comments_by_members_header_title">회원별 댓글 헤더 숨기기</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">Shorts 만들기 버튼 숨기기</string>
   <string name="morphe_hide_comments_filter_bar_options_title">필터 바 옵션 숨기기</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">\'인기순\' 및 \'최신순\'을 제외한 모든 필터 바 옵션을 숨깁니다</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">기프트 애니메이션 및 카드 숨기기</string>
-  <string name="morphe_hide_comments_gift_button_title">기프트 버튼 숨기기</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">실시간 채팅 후원자 섹션 숨기기</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">라이브 채팅에서 맨 아래로 스크롤 버튼 숨기기</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">실시간 채팅 도구 설명 숨기기</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">구독자 전용 채팅 안내와 같이 채팅 입력창 주변에 표시되는 도구 설명 팝업을 숨깁니다</string>
   <string name="morphe_hide_comments_menu_button_title">메뉴 버튼 숨기기</string>
   <string name="morphe_hide_comments_menu_button_summary">각 댓글의 3점 메뉴 버튼을 숨깁니다</string>
   <string name="morphe_hide_comments_none_yet_title">\'아직 댓글이 없습니다\' 미리보기 숨기기</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">Morphe에 의해 댓글이 숨겨졌습니다</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">댓글 미리보기 카드 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">댓글 버튼에 표시되는 슬라이딩 카드와 페이지 표시기를 숨깁니다</string>
-  <string name="morphe_hide_comments_timed_reactions_title">실시간 이모티콘 리액션 숨기기</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">댓글 섹션 및 실시간 채팅에서 이모티콘으로 반응할 수 있는 기능을 숨깁니다</string>
-  <string name="morphe_hide_comments_top_fans_button_title">\'탑 팬\' 버튼 숨기기</string>
   <string name="morphe_hide_comments_topics_title">\'주제\' 숨기기</string>
   <string name="morphe_hide_comments_topics_summary">\'주제\' 필터 막대 옵션과 동영상 아래의 \'주제\' 댓글 미리보기를 숨깁니다</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'커뮤니티 방문\' 섹션 숨기기</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">강조 표시된 검색 링크 정리하기</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">강조 표시된 검색 링크를 정리하고, 원본 일반 텍스트만 남깁니다</string>
+  <string name="morphe_live_chat_screen_title">라이브 채팅</string>
+  <string name="morphe_live_chat_screen_summary">라이브 채팅에 표시할 구성 요소를 선택하세요</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">AI 채팅 요약 숨기기</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">후원자 바 숨기기</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">기프트 애니메이션 및 카드 숨기기</string>
+  <string name="morphe_hide_live_chat_gift_button_title">기프트 버튼 숨기기</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">맨 아래로 스크롤 버튼 숨기기</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">실시간 이모티콘 리액션 숨기기</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">라이브 채팅에서 사용자가 이모티콘으로 반응할 수 있는 버튼을 숨깁니다</string>
+  <string name="morphe_hide_live_chat_tooltips_title">툴팁 숨기기</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">구독자 전용 채팅 안내와 같이 채팅 입력창 주변에 표시되는 도구 설명 팝업을 숨깁니다</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">\'탑 팬\' 버튼 숨기기</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">메뉴 구성요소에 표시할 구성 요소를 설정할 수 있습니다</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1223,6 +1225,7 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_fullscreen_large_seekbar_title">전체 화면 두꺼운 재생바 활성화하기</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Shorts 숨기기</string>
+  <string name="morphe_shorts_feed_category_title">Shorts 피드</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">홈 피드 및 관련 동영상에서 숨기기</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1233,6 +1236,8 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_shorts_player_screen_summary">Shorts 플레이어에 표시할 구성 요소를 설정할 수 있습니다</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">두 번 탭하여 좋아요 표시 비활성화하기</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">수평 스와이프 비활성화</string>
+  <string name="morphe_hide_shorts_posts_title">게시물 숨기기</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">동작 버튼 라벨 숨기기</string>
   <string name="morphe_hide_shorts_ai_button_title">AI 버튼 숨기기</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">자동 더빙 라벨 숨기기</string>
   <string name="morphe_hide_shorts_effect_button_title">효과 버튼 숨기기</string>
@@ -1243,7 +1248,6 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_hide_shorts_info_panel_title">정보 패널 숨기기</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">좋아요 버튼 분수 애니메이션 숨기기</string>
-  <string name="morphe_hide_shorts_live_preview_title">라이브 미리보기 숨기기</string>
   <string name="morphe_hide_shorts_location_label_title">위치 라벨 숨기기</string>
   <string name="morphe_hide_shorts_new_posts_button_title">새로운 게시물 버튼 숨기기</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">일시 중지 오버레이 버튼 숨기기</string>
@@ -1420,6 +1424,9 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_change_start_page_entry_your_clips">내 클립</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">앱 시작 시 이어서 재생하지 않기</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">시크릿 모드에서 스크롤 활성화</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">시청 기록을 사용하지 않고 시크릿 모드에서 추천 Shorts를 표시합니다</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts 열기 방식</string>
   <string name="morphe_shorts_player_type_shorts">Shorts 플레이어</string>
@@ -1436,17 +1443,11 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_shorts_autoplay_flyout_title_off">Shorts 자동재생 · 사용 중지됨</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Shorts 자동재생 설정됨</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Shorts 자동재생 해제됨</string>
-  <string name="morphe_skip_live_shorts_title">실시간 Shorts 건너뛰기</string>
-  <string name="morphe_skip_live_shorts_summary">Shorts 피드에 표시되는 라이브 스트림을 건너뜁니다</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">화면 지우기 버튼 표시하기</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Shorts 플레이어의 메뉴 버튼 아래에 메뉴의 \'화면 지우기\'와 동일하게 Short 위의 모든 항목을 숨기는 버튼을 표시합니다</string>
-  <string name="morphe_shorts_clear_screen_button_label">지우기</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">작업 버튼 라벨 숨기기</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Shorts 작업 버튼의 라벨이 숨겨지며, 좋아요 및 댓글 수가 표시됨</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Shorts 작업 버튼의 라벨이 표시됨</string>
-  <string name="morphe_shorts_download_action_button_title">오프라인 저장 버튼 표시</string>
-  <string name="morphe_shorts_download_action_button_summary">Shorts 플레이어 메뉴 버튼 아래에 다운로드 버튼을 표시합니다</string>
+  <string name="morphe_shorts_clear_screen_button_title">\'화면 지우기\' 버튼 표시하기</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">화면 지우기</string>
+  <string name="morphe_shorts_download_action_button_title">오프라인 저장 버튼 표시하기</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">피드에서 재생</string>
   <string name="morphe_playback_in_feeds_entry_always_on">항상 사용</string>

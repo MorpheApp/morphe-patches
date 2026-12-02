@@ -40,8 +40,8 @@ private object ReelPlaybackRepeatParentFingerprint : Fingerprint(
 )
 
 /**
- * @param reelEnumClass The loop behavior enum. 21.43+ has a sibling method that
- *                      also uses Optional, but does not look up the loop behavior.
+ * Looks up the loop behavior enum. 21.43+ has a sibling method that
+ * also uses Optional, but does not look up the loop behavior.
  */
 internal object ReelPlaybackRepeatFingerprint : Fingerprint(
     classFingerprint = ReelPlaybackRepeatParentFingerprint,
@@ -56,33 +56,7 @@ internal object ReelPlaybackRepeatFingerprint : Fingerprint(
     )
 )
 
-/**
- * 21.42+
- */
 internal object ReelPlaybackFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf("J"),
-    filters = listOf(
-        fieldAccess(
-            definingClass = "Ljava/util/concurrent/TimeUnit;",
-            name = "MILLISECONDS"
-        ),
-        methodCall(
-            name = "<init>",
-            parameters = listOf("I", "L", "L", "Z"),
-            location = MatchAfterWithin(15)
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            parameters = listOf("L"),
-            returnType = "I",
-            location = MatchAfterWithin(5)
-        )
-    )
-)
-
-internal object ReelPlaybackLegacyFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("J"),

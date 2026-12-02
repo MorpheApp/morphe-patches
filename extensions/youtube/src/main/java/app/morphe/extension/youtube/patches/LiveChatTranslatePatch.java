@@ -118,7 +118,7 @@ public final class LiveChatTranslatePatch {
             "dialog",
             "overlay",
             "button_inner",
-            "avatar.eml",
+            "avatar.e",
             "emoji_picker",
             "super_chat_item_header_subtext",
     };
@@ -127,7 +127,7 @@ public final class LiveChatTranslatePatch {
      * Inside a Super Chat card {@link #ATTRIBUTED_TEXT} holds the author name, and the message is
      * the text of the card itself.
      */
-    private static final String SUPER_CHAT_ITEM = "super_chat_item.eml";
+    private static final String SUPER_CHAT_ITEM = "super_chat_item.e";
     private static final String ATTRIBUTED_TEXT = "live_chat_attributed_text";
 
     private static final int MIN_TEXT_LENGTH = 2;

@@ -119,9 +119,9 @@ Nogle server-side layouts kan ikke vende tilbage.
 • Shorts-hylder kan stadig vise uploadtider
 • Virker ikke med bilformat"</string>
   <string name="morphe_hide_video_thumbnail_title">Skjul videominiaturebillede</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Skjul videomærkater</string>
-  <string name="morphe_hide_video_labels_summary">Skjuler mærkater som \'Automatisk dubbet\' / \'Dubbet\', \'Tjener provision\', \'Hyped\', \'Folk så også\', \'produkt(er)\' og \'Du vil måske også kunne lide\'</string>
+  <string name="morphe_hide_video_labels_summary">Skjuler mærkater som \'Autodubbet\' / \'Dubbet\', \'Tjener kommission\', \'Hyped\', \'Ny\', \'Folk så også\', \'produkt(er)\' og \'Du vil måske også kunne lide\'</string>
   <string name="morphe_hide_view_count_title">Skjul antal visninger</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Begrænsninger:
@@ -408,7 +408,6 @@ Begrænsninger:
 • Hvis alle elementer skjules, skjules hele kommentarfeltet"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Kommentarkarussel filter</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Indtast kommentar karruselnavnene, der skal filtreres efter, adskilt af nye linjer</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Skjul AI-chatsammendrag</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Skjul kanalretningslinjer</string>
   <string name="morphe_hide_comments_contexts_title">Skjul kontekstmeddelelser</string>
   <string name="morphe_hide_comments_by_members_header_title">Skjul overskriften \'Kommentarer fra medlemmer\'</string>
@@ -417,12 +416,6 @@ Begrænsninger:
   <string name="morphe_hide_comments_create_a_short_button_title">Skjul knappen \'Opret en Short\'</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Skjul filterbjælkeindstillinger</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Skjuler alle filterbjælkeindstillinger undtagen \'Top\' og \'Nyeste\'</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Skjul gaveanimation og kort</string>
-  <string name="morphe_hide_comments_gift_button_title">Skjul gave-knap</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Skjul live chat donatorbjælken</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Skjul knap til at rulle livechatten ned</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Skjul tooltips til live-chat</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Skjuler tooltip-popups, der vises nær chat-indtastningsfeltet, såsom meddelelsen om chat kun for abonnenter</string>
   <string name="morphe_hide_comments_menu_button_title">Skjul menuknap</string>
   <string name="morphe_hide_comments_menu_button_summary">Skjuler menuknappen med tre prikker for hver kommentar</string>
   <string name="morphe_hide_comments_none_yet_title">Skjul forhåndsvisning af \"Ingen kommentarer endnu\"</string>
@@ -431,14 +424,23 @@ Begrænsninger:
   <string name="morphe_hide_comments_preview_comment_hidden">Kommentar skjult af Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skjul forhåndsvisningskort for kommentarer</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skjuler de glidende kort og sideindikatoren, der vises på kommentarknappen</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Skjul tidsreaktioner</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Skjuler funktionen, der giver brugere mulighed for at reagere med emojis i kommentarfeltet og live-chatten</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Skjul \'Top fans\'-knappen</string>
   <string name="morphe_hide_comments_topics_title">Skjul \"Emner\"</string>
   <string name="morphe_hide_comments_topics_summary">Skjuler filterlinjemuligheden \"Emner\" og forhåndsvisninger af \"Emne\"-kommentarer under videoen</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Skjul sektionen \"Besøg fællesskabet\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Renser fremhævede søgelinks</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Renser fremhævede søgelinks og efterlader kun den originale tekst</string>
+  <string name="morphe_live_chat_screen_title">Live-chat</string>
+  <string name="morphe_live_chat_screen_summary">Vælg hvilke komponenter der vises i live chatten</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Skjul AI-chatsammendrag</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Skjul donatorlinje</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Skjul gaveanimation og kort</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Skjul Gave-knappen</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Skjul knap til at rulle til bunden</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Skjul tidsreaktioner</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Skjuler knappen, der gør det muligt for brugere at reagere med emojis i live chatten</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Skjul tooltips</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Skjuler tooltip-pop-up-vinduer, der vises i nærheden af chat-indtastningsfeltet, såsom meddelelsen om chat kun for abonnenter</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Skjul knappen \'Topfans\'</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Vælg, hvilke komponenter der vises i flyout-menuen</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ For at få adgang til Indstillinger skal du aktivere Indstillingsknappen via Gen
   <string name="morphe_fullscreen_large_seekbar_title">Aktivér stor søgelinje i fuldskærm</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Skjul Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts-feed</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Skjul i \'Hjem\'-feed og relaterede videoer</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1231,6 +1234,8 @@ For at få adgang til Indstillinger skal du aktivere Indstillingsknappen via Gen
   <string name="morphe_shorts_player_screen_summary">Vælg hvilke elementer der vises i Shorts-afspilleren</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Deaktiver dobbeltklik for at like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Deaktiver vandret swiping</string>
+  <string name="morphe_hide_shorts_posts_title">Skjul indlæg</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Skjul labels for handlingsknapper</string>
   <string name="morphe_hide_shorts_ai_button_title">Skjul AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skjul \'Auto-dubbed\' label</string>
   <string name="morphe_hide_shorts_effect_button_title">Skjul Effektknap</string>
@@ -1241,7 +1246,6 @@ For at få adgang til Indstillinger skal du aktivere Indstillingsknappen via Gen
   <string name="morphe_hide_shorts_info_panel_title">Skjul infopanel</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Skjul knap for springvand-animation af like-knap</string>
-  <string name="morphe_hide_shorts_live_preview_title">Skjul live forhåndsvisning</string>
   <string name="morphe_hide_shorts_location_label_title">Skjul placeringsetiket</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Skjul \'Nye indlæg\' knap</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Skjul overlay-knapper ved pause</string>
@@ -1419,6 +1423,9 @@ Automotive-layout
   <string name="morphe_change_start_page_entry_your_clips">Dine klip</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Deaktiver genoptagelse ved opstart</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Aktiver scrolling i inkognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Viser anbefalede Shorts i inkognitotilstand uden at bruge din visningshistorik</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Åben Shorts med</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-afspiller</string>
@@ -1435,17 +1442,11 @@ Automotive-layout
   <string name="morphe_shorts_autoplay_flyout_title_off">Automatisk afspilning af Shorts · Fra</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Automatisk afspilning af Shorts er slået til</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Automatisk afspilning af Shorts er slået fra</string>
-  <string name="morphe_skip_live_shorts_title">Spring live Shorts over</string>
-  <string name="morphe_skip_live_shorts_summary">Spring live-strømme over, der vises i Shorts-feedet</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">Vis knap til rydning af skærm</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Viser en knap under menuknappen i Shorts-afspilleren, der skjuler alt oven på Shorts-videoen, på samme måde som \"Ryd skærm\" i menuen</string>
-  <string name="morphe_shorts_clear_screen_button_label">Ryd</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Skjul handlingsknappers tekst</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Teksten på Shorts handlingsknapper er skjult, mens antal likes og kommentarer vises</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Teksten på Shorts handlingsknapper vises</string>
-  <string name="morphe_shorts_download_action_button_title">Vis download-knap</string>
-  <string name="morphe_shorts_download_action_button_summary">Viser en download-knap under menuknappen i Shorts-afspilleren</string>
+  <string name="morphe_shorts_clear_screen_button_title">Vis knappen \"Ryd skærm\"</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Ryd skærm</string>
+  <string name="morphe_shorts_download_action_button_title">Vis Download-knappen</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Afspilning i feeds</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Altid tændt</string>

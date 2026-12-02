@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit;
 import app.morphe.extension.shared.Logger;
 
 /**
- * Connection to the Discord gateway (API v10, JSON encoding) as the user of the token.
+ * Connection to the Discord gateway (API v10, JSON encoding), authorized with the OAuth access token.
  * <p>
  * All methods must be called on the executor, and all socket events are handled there too.
  */
@@ -31,7 +31,20 @@ final class DiscordGateway {
          * The session is ready for presence updates, after a new session or a resumed one.
          */
         void onReady();
+
+        /**
+         * Discord refused the token, such as after it expired.
+         * The gateway does not connect again until it gets another token.
+         */
+        void onAuthenticationFailed();
+
+        /**
+         * The user changed their status in Discord.
+         */
+        void onStatusChanged();
     }
+
+    private static final String DEFAULT_STATUS = "online";
 
     private static final String GATEWAY_URL = "wss://gateway.discord.gg";
     private static final String GATEWAY_QUERY = "/?v=10&encoding=json";
@@ -69,6 +82,9 @@ final class DiscordGateway {
     @Nullable
     private DiscordWebSocket socket;
     private boolean ready;
+    /**
+     * Authorization of the access token, such as "Bearer abc".
+     */
     @Nullable
     private String token;
 
@@ -77,6 +93,10 @@ final class DiscordGateway {
     @Nullable
     private String resumeUrl;
     private int sequence;
+    /**
+     * Status the user chose in Discord, which the presence updates keep.
+     */
+    private String status = DEFAULT_STATUS;
 
     @Nullable
     private ScheduledFuture<?> heartbeat;
@@ -96,6 +116,20 @@ final class DiscordGateway {
 
     boolean isReady() {
         return ready;
+    }
+
+    /**
+     * @return Status the user chose in Discord, such as "dnd". "online" if not known.
+     */
+    String getStatus() {
+        return status;
+    }
+
+    /**
+     * @return If connected, connecting or waiting to reconnect.
+     */
+    boolean isConnected() {
+        return socket != null || reconnect != null;
     }
 
     /**
@@ -139,9 +173,11 @@ final class DiscordGateway {
      */
     void disconnect() {
         cancelReconnect();
+        token = null;
         sessionId = null;
         resumeUrl = null;
         sequence = 0;
+        status = DEFAULT_STATUS;
         failedConnects = 0;
         refused = false;
         closeSocket(DiscordWebSocket.CLOSE_NORMAL);
@@ -202,14 +238,25 @@ final class DiscordGateway {
     }
 
     private void onDispatch(String type, @Nullable JSONObject data) {
+        if ("USER_SETTINGS_UPDATE".equals(type)) {
+            if (data != null && updateStatus(data)) {
+                Logger.printDebug(() -> "Discord status changed to " + status);
+                listener.onStatusChanged();
+            }
+            return;
+        }
         if ("READY".equals(type) && data != null) {
-            sessionId = data.optString("session_id", null);
-            resumeUrl = data.optString("resume_gateway_url", null);
+            sessionId = optStringOrNull(data, "session_id");
+            resumeUrl = optStringOrNull(data, "resume_gateway_url");
+            JSONObject userSettings = data.optJSONObject("user_settings");
+            if (userSettings != null) {
+                updateStatus(userSettings);
+            }
         } else if (!"RESUMED".equals(type)) {
             return;
         }
 
-        Logger.printDebug(() -> "Discord gateway session " + type);
+        Logger.printDebug(() -> "Discord gateway session " + type + " with status " + status);
         ready = true;
         failedConnects = 0;
         listener.onReady();
@@ -227,6 +274,9 @@ final class DiscordGateway {
             sessionId = null;
             resumeUrl = null;
             refused = true;
+            if (code == CLOSE_AUTHENTICATION_FAILED) {
+                listener.onAuthenticationFailed();
+            }
             return;
         }
         if (code == CLOSE_INVALID_SEQUENCE || code == CLOSE_SESSION_TIMED_OUT) {
@@ -257,7 +307,7 @@ final class DiscordGateway {
         heartbeatAcknowledged = true;
         // The first heartbeat is sent at a random point of the first interval, as the gateway asks.
         long firstDelayMs = (long) (intervalMs * ThreadLocalRandom.current().nextDouble());
-        heartbeat = executor.scheduleAtFixedRate(() -> {
+        heartbeat = executor.scheduleWithFixedDelay(() -> {
             if (!heartbeatAcknowledged) {
                 // No answer to the last heartbeat, so the connection is dead.
                 Logger.printDebug(() -> "Discord gateway heartbeat was not acknowledged");
@@ -320,5 +370,39 @@ final class DiscordGateway {
             reconnect.cancel(false);
             reconnect = null;
         }
+    }
+
+    /**
+     * @param userSettings User settings, or the changed user settings of an update.
+     * @return If the status changed.
+     */
+    private boolean updateStatus(JSONObject userSettings) {
+        String newStatus = optStringOrNull(userSettings, "status");
+        if (newStatus == null || newStatus.equals(status)) return false;
+        if (!isPresenceStatus(newStatus)) {
+            Logger.printDebug(() -> "Ignoring unknown Discord status: " + newStatus);
+            return false;
+        }
+        status = newStatus;
+        return true;
+    }
+
+    /**
+     * @return If a presence update can set the status. Offline is shown only without sessions.
+     */
+    private static boolean isPresenceStatus(String status) {
+        return switch (status) {
+            case "online", "idle", "dnd", "invisible" -> true;
+            default -> false;
+        };
+    }
+
+    @Nullable
+    private static String optStringOrNull(JSONObject data, String key) {
+        if (data.isNull(key)) {
+            return null;
+        }
+        String value = data.optString(key);
+        return value.isEmpty() ? null : value;
     }
 }

@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">فعال‌سازی تعویض صدا/ویدئو</string>
   <string name="morphe_music_enable_audio_video_switch_summary">تلاش برای جابه‌جایی بین نسخهٔ ترک صوتی و موزیک‌ویدئوی رسمی</string>
+  <string name="morphe_music_audio_video_switch_no_video">هیچ موزیک ویدئویی برای این آهنگ یافت نشد</string>
+  <string name="morphe_music_audio_video_switch_no_audio">هیچ آهنگی برای این موزیک ویدئو یافت نشد</string>
   <string name="morphe_music_auto_song_version_title">همیشه پخش نسخه آهنگ</string>
   <string name="morphe_music_auto_song_version_summary">ویدیوهای رسمی موسیقی در صف را با آهنگ متناظر جایگزین می‌کند. این قابلیت نیازمند فعال بودن تنظیمات اپلیکیشن «پخش نکردن ویدیوهای موسیقی» است. آهنگ‌هایی که تطابق دقیق ندارند، بدون تغییر باقی می‌مانند</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"اسکروبلینگ استفادهٔ شما از YouTube Music را به‌طور خودکار با نمایهٔ Last.fm یا ListenBrainz همگام می‌کند
 
 برای اطمینان از همگام‌شدن اسکروبلینگ هنگام پخش در پس‌زمینه، مصرف باتری برنامهٔ YouTube Music را روی «بدون محدودیت» تنظیم کنید"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">نمایش آهنگ در حال پخش در پروفایل دیسکورد شما</string>
+  <string name="morphe_music_discord_rpc_enabled_title">فعال‌سازی Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">حساب دیسکورد</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">ورود با نام %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">وارد نشده‌اید. برای ورود ضربه بزنید</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">نیازی نیست، اپلیکیشن دیسکورد در این دستگاه آهنگ را نمایش می‌دهد. با این حال برای ورود ضربه بزنید</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">ورود به دیسکورد امکان‌پذیر نبود: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">ورود به دیسکورد امکان‌پذیر نبود، هیچ مرورگر وب نصب نشده است</string>
+  <string name="morphe_music_discord_rpc_display_category_title">نمایش</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">نمایش برچسب‌های زمانی</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">نمایش زمان سپری شده و باقی‌مانده از قطعه</string>
+  <string name="morphe_music_discord_rpc_show_album_title">نمایش نام آلبوم</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">نمایش نام آلبوم به همراه اثر هنری</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">نمایش دکمه</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">نمایش دکمه‌ای که آهنگ را در YouTube Music باز می‌کند</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">پنهان کردن هنگام توقف</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">حذف آهنگ از پروفایل شما در زمانی که پخش متوقف شده است</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">پاک‌سازی فراداده</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">حذف موارد زائد مانند \"Official Video\"، \"Remastered\" و \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">متن</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">نام فعالیت</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">هنرمند</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">عنوان آهنگ</string>
+  <string name="morphe_music_discord_rpc_details_template_title">خط اول</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">جای‌گذاری‌ها: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">خط دوم</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">جای‌گذاری‌ها: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">برچسب دکمه</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">متن دکمه‌ای که قطعه را باز می‌کند</string>
+  <string name="morphe_music_discord_rpc_about_summary">"قابلیت Discord Rich Presence آهنگ در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
+
+اگر اپلیکیشن دیسکورد روی این دستگاه نصب باشد، آهنگ را در حسابی که وارد شده است نمایش می‌دهد. در غیر این صورت، با حساب دیسکورد خود وارد شوید
+
+اگر آهنگ نمایش داده نمی‌شود، در تنظیمات Activity Privacy دیسکورد، گزینه \"Share your detected activities with others\" را فعال کنید
+
+برای فعال ماندن این قابلیت در هنگام پخش در پس‌زمینه، مصرف باتری YouTube Music را روی \"Unrestricted\" قرار دهید"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">رد کردن قطعات هنرمندانی که جامعه به عنوان AI گزارش کرده‌اند</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">نمایش خط فعلی در صفحه قفل، اندروید اتو و بلوتوث</string>
   <string name="morphe_music_lyrics_miniplayer_title">نمایش متن ترانه در پخش‌کنندهٔ کوچک‌شده</string>
   <string name="morphe_music_lyrics_miniplayer_summary">خط فعلی را در پخش‌کننده کوچک نشان می‌دهد، با حرکت ترانه به زیرنویس</string>
+  <string name="morphe_music_lyrics_player_live_title">نمایش متن ترانه زنده در زیر عنوان آهنگ</string>
+  <string name="morphe_music_lyrics_player_live_summary">یک پیش‌نمایش کارائوکه تک‌خطی همگام‌سازی شده را در زیر عنوان آهنگ و هنرمند نمایش می‌دهد. فقط ترجمه فعال، فقط رومانیزه یا حالت دوگانه را دنبال می‌کند</string>
+  <string name="morphe_music_lyrics_player_live_fetching">در حال دریافت متن ترانه</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">آهنگ در حال شروع است</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">شروع موسیقی</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">مقدمه</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">به‌زودی شروع می‌شود</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">بی‌کلام</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">وقفه بی‌کلام</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">وقفه موسیقی</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">میان‌پرده</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">پایان متن آهنگ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">پایان متن ترانه</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">بخش انتهایی بی‌کلام</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">بخش انتهایی</string>
   <string name="morphe_music_lyrics_mini_track_format_title">قالب عنوان آهنگ/هنرمند</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">قالب قطعه‌ای که همراه با متن ترانه در پخش‌کننده کوچک‌شده و MediaSession نمایش داده می‌شود. {t} عنوان، {a} هنرمند و {v} نسخه است، مانند Acoustic، در صورتی که منبع متن ترانه آن را ارائه دهد. متن بین دو دو-نقطه تنها زمانی نمایش داده می‌شود که هر متغیر داخل آن دارای مقدار باشد؛ برای دو-نقطه معمولی از \\: استفاده کنید. هر خط به نوبت نمایش داده می‌شود و با تغییر متن ترانه، به خط بعدی می‌رود</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">قالب خط متن ترانه</string>

@@ -119,9 +119,9 @@ Second \"item\" text"</string>
 • Shorts 專區可能仍會顯示上載時間
 • 此功能不適用於汽車版面配置"</string>
   <string name="morphe_hide_video_thumbnail_title">隱藏影片縮圖</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">隱藏影片標籤</string>
-  <string name="morphe_hide_video_labels_summary">隱藏像是「自動配音」/「已配音」、「賺取佣金」、「熱門」、「其他人也觀看」、「產品(s)」和「您可能也喜歡」等標籤</string>
+  <string name="morphe_hide_video_labels_summary">隱藏如 \"自動配音\" / \"配音」、「賺取佣金」、「熱門」、「新內容」、「其他人還看了」、「產品(s)」以及 \"你可能還喜歡\" 等標籤</string>
   <string name="morphe_hide_view_count_title">隱藏觀看次數</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"限制：
@@ -408,7 +408,6 @@ Second \"item\" text"</string>
 • 若隱藏所有項目，則會隱藏整個評論區"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">評論輪播過濾器</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">輸入要篩選的評論輪播名稱，每行一個</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">隱藏 AI 聊天摘要</string>
   <string name="morphe_hide_comments_channel_guidelines_title">隱藏頻道準則</string>
   <string name="morphe_hide_comments_contexts_title">隱藏情境訊息</string>
   <string name="morphe_hide_comments_by_members_header_title">隱藏「會員留言」標題</string>
@@ -417,12 +416,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_create_a_short_button_title">隱藏「建立 Short」按鈕</string>
   <string name="morphe_hide_comments_filter_bar_options_title">隱藏篩選列選項</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">隱藏篩選列選項，僅保留「熱門」和「最新」</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">隱藏禮物動畫和卡片</string>
-  <string name="morphe_hide_comments_gift_button_title">隱藏禮物按鈕</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">隱藏直播聊天捐款者欄</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">隱藏直播聊天框「捲動到底部」按鈕</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">隱藏即時聊天工具提示</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">隱藏在聊天輸入列附近顯示的工具提示彈出視窗，例如僅限訂閱者聊天通知</string>
   <string name="morphe_hide_comments_menu_button_title">隱藏選單按鈕</string>
   <string name="morphe_hide_comments_menu_button_summary">隱藏每則留言的三點選單按鈕</string>
   <string name="morphe_hide_comments_none_yet_title">隱藏「尚無評論」預覽</string>
@@ -431,14 +424,23 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_hidden">評論已於 Morphe……隱藏</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">隱藏預覽留言卡片</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">隱藏顯示在留言按鈕上的滑動卡片和頁面指示器</string>
-  <string name="morphe_hide_comments_timed_reactions_title">隱藏直播即時反應</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">隱藏允許使用者在評論區和直播聊天中使用表情符號回應的功能</string>
-  <string name="morphe_hide_comments_top_fans_button_title">隱藏「Top fans」按鈕</string>
   <string name="morphe_hide_comments_topics_title">隱藏 \"主題\"</string>
   <string name="morphe_hide_comments_topics_summary">隱藏 \"主題\" 篩選列選項以及影片下方的 \"主題\" 留言預覽</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">隱藏「造訪社群」區塊</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">修飾醒目搜尋連結</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">修飾醒目搜尋連結，僅保留原始純文字</string>
+  <string name="morphe_live_chat_screen_title">即時聊天</string>
+  <string name="morphe_live_chat_screen_summary">選擇即時聊天中顯示的元件</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">隱藏 AI 聊天摘要</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">隱藏捐贈者列</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">隱藏禮物動畫與卡片</string>
+  <string name="morphe_hide_live_chat_gift_button_title">隱藏禮物按鈕</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">隱藏捲動到底部按鈕</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">隱藏直播即時反應</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">隱藏讓使用者在即時聊天中使用表情符號做出回應的按鈕</string>
+  <string name="morphe_hide_live_chat_tooltips_title">隱藏工具提示</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">隱藏顯示在聊天輸入欄附近的工具提示彈出視窗，例如僅限訂閱者的聊天通知</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">隱藏「頂級粉絲」按鈕</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">選擇哪些元件出現在彈出式選單中</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1219,6 +1221,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_large_seekbar_title">啟用全螢幕大型搜尋列</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">隱藏 Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Shorts 饋送</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">在首頁推薦內容和相關影片中隱藏</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1229,6 +1232,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">選擇要在 Shorts 播放器中顯示哪些元件</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">停用兩下讚</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">停用水平滑動</string>
+  <string name="morphe_hide_shorts_posts_title">隱藏貼文</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">隱藏操作按鈕標籤</string>
   <string name="morphe_hide_shorts_ai_button_title">隱藏人工智慧按鈕</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隱藏「自動配音」標籤</string>
   <string name="morphe_hide_shorts_effect_button_title">隱藏「特效」按鈕</string>
@@ -1239,7 +1244,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_info_panel_title">隱藏資訊面板</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">隱藏喜歡按鈕的噴泉動畫</string>
-  <string name="morphe_hide_shorts_live_preview_title">隱藏直播預覽</string>
   <string name="morphe_hide_shorts_location_label_title">隱藏地點標籤</string>
   <string name="morphe_hide_shorts_new_posts_button_title">隱藏「新貼文」按鈕</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">隱藏暫停時顯示的按鈕</string>
@@ -1417,6 +1421,9 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪輯</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">停用啟動時的繼續播放</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">在無痕模式中啟用捲動</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">在無痕模式中顯示推薦的 Shorts，且不使用您的觀看記錄</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Shorts 開啟方式</string>
   <string name="morphe_shorts_player_type_shorts">Shorts 播放器</string>
@@ -1433,17 +1440,11 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_off">自動播放 Shorts · 關閉</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">已開啟自動播放 Shorts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">已關閉自動播放 Shorts</string>
-  <string name="morphe_skip_live_shorts_title">跳過直播 Short</string>
-  <string name="morphe_skip_live_shorts_summary">跳過出現在 Shorts 資訊流中的直播</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">顯示清除螢幕按鈕</string>
-  <string name="morphe_shorts_clear_screen_button_summary">在 Shorts 播放器的選單按鈕下方顯示一個按鈕，用於隱藏 Short 上的所有內容，與選單中的「清除螢幕」功能相同</string>
-  <string name="morphe_shorts_clear_screen_button_label">清除</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">隱藏操作按鈕標籤</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">隱藏 Shorts 操作按鈕標籤，顯示按讚和評論數</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">顯示 Shorts 操作按鈕標籤</string>
+  <string name="morphe_shorts_clear_screen_button_title">顯示「清除螢幕」按鈕</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">清除螢幕</string>
   <string name="morphe_shorts_download_action_button_title">顯示下載按鈕</string>
-  <string name="morphe_shorts_download_action_button_summary">在 Shorts 播放器的選單按鈕下方顯示下載按鈕</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">動態消息中的播放</string>
   <string name="morphe_playback_in_feeds_entry_always_on">持續開啟</string>

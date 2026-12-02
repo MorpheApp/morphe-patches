@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activar o cambio de audio/vídeo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Tenta cambiar entre a versión da pista de audio e o vídeo musical oficial</string>
+  <string name="morphe_music_audio_video_switch_no_video">Non se atopou ningún videoclip para esta canción</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Non se atopou ningunha canción para este videoclip</string>
   <string name="morphe_music_auto_song_version_title">Reproducir sempre a versión da canción</string>
   <string name="morphe_music_auto_song_version_summary">Substitúe os videoclips oficiais na cola pola canción correspondente. Require que a configuración da aplicación \'Non reproducir videoclips\' estea activada. As pistas sen unha correspondencia exacta non se alteran</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Pausar o crossfade para ver un vídeo musical pode deixar algúns vídeos en neg
   <string name="morphe_music_scrobbling_about_summary">"O scrobbling sincroniza automaticamente o seu uso de YouTube Music co seu perfil de Last.fm ou ListenBrainz
 
 Para garantir que o scrobbling se sincronice durante a reprodución en segundo plano, asegúrate de que o uso da batería da aplicación de YouTube Music estea configurado como \"Sen restricións\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Amosar a pista que se está reproducindo no teu perfil de Discord</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Activar Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Conta de Discord</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Sesión iniciada como %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Non hai sesión iniciada. Toca para iniciar sesión</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Non é necesario, a aplicación de Discord neste dispositivo mostra a pista. Toca para iniciar sesión de todas formas</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Non foi posible iniciar sesión en Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Non foi posible iniciar sesión en Discord, non hai ningún navegador web instalado</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Amosar</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Mostrar marcas temporais</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mostrar o tempo transcorrido e o restante da pista</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Mostrar nome do álbum</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Mostrar o nome do álbum coa arte</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Amosar botón</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Amosar un botón que abre a canción en YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ocultar ao pausar</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Eliminar a canción do teu perfil mentres a reprodución está pausada</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Limpar metadatos</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Eliminar elementos superfluos como \"Official Video\", \"Remastered\" e \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Texto</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Nome da actividade</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Título da canción</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Primeira liña</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Marcadores: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Segunda liña</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Marcadores: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Etiqueta do botón</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Texto do botón que abre a pista</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence amosa a pista que se está reproducindo no teu perfil de Discord
+
+Se a aplicación de Discord está instalada neste dispositivo, amosa a pista na conta na que está iniciada a sesión. De contrario, inicia sesión coa túa conta de Discord
+
+Se a pista non se amosa, activa \"Compartir as túas actividades detectadas con outros\" nos axustes de Privacidade de Actividade de Discord
+
+Para que siga funcionando durante a reprodución en segundo plano, define o uso da batería de YouTube Music como \"Sen restricións\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Saltar as pistas de artistas que a comunidade sinalou como IA</string>
@@ -769,6 +813,21 @@ Cookies necesarias: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_mediasession_summary">Amosa a liña actual na pantalla de bloqueo, Android Auto e Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mostrar letras no miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Mostra a liña actual no reprodutor minimizado, coa pista movida ao subtítulo</string>
+  <string name="morphe_music_lyrics_player_live_title">Amosar letras en directo debaixo do título da pista</string>
+  <string name="morphe_music_lyrics_player_live_summary">Amosa unha vista previa de karaoke sincronizada dunha soa liña debaixo do título da canción e do artista. Segue só a tradución activa, só a romanización ou o modo dual</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Obtendo letras</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">A canción está empezando</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">A música comeza</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Intro</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Comeza pronto</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Interrupción instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Interrupción musical</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Interludio</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">A letra rematou</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Fin da letra</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Outro instrumental</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Outro</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Formato de título da canción/artista</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Formato da pista que se mostra coa letra no reprodutor minimizado e na MediaSession. {t} é o título, {a} é o artista e {v} é a versión, como Acústica, cando a fonte da letra proporciona unha. O texto entre dous puntos só se mostra cando cada variable dentro del ten un valor; escriba \\: para un punto normal. Cada liña móstrase a súa vez, avanzando sempre que a letra cambie</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formato da liña da letra</string>

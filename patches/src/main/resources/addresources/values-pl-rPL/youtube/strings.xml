@@ -119,9 +119,9 @@ Zmiany obejmują:
 • Sekcje Shorts mogą nadal pokazywać datę publikacji
 • Nie działa z interfejsem samochodowym"</string>
   <string name="morphe_hide_video_thumbnail_title">Ukryj miniaturkę filmu</string>
-  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
+  <!-- 'Auto-dubbed', 'Earns commission', 'Hyped', 'New', 'People also watched' and 'You might also like' should be translated using the same localized wording YouTube displays for the label. -->
   <string name="morphe_hide_video_labels_title">Ukryj etykiety filmów</string>
-  <string name="morphe_hide_video_labels_summary">Ukrywa etykiety takie jak \"Z dubbingiem automatycznym\", \"Otrzyma prowizję\", \"Podbity\", \"Ludzie też oglądali\", \"produkt(y)\" oraz \"Może Ci się spodobać\"</string>
+  <string name="morphe_hide_video_labels_summary">Ukrywa etykiety takie jak \"Z dubbingiem automatycznym\" / \"Z dubbingiem\", \"Otrzyma prowizję\", \"Podbity\", \"Nowy\", \"Ludzie też oglądali\", \"produkt(y)\" oraz \"Może Ci się spodobać\"</string>
   <string name="morphe_hide_view_count_title">Ukryj liczbę wyświetleń</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"Ograniczenia:
@@ -408,7 +408,6 @@ Ograniczenia:
 • Ukrycie wszystkich elementów spowoduje ukrycie całej sekcji komentarzy"</string>
   <string name="morphe_hide_comments_carousel_filter_strings_title">Karuzele do ukrycia</string>
   <string name="morphe_hide_comments_carousel_filter_strings_summary">Wprowadź nazwy elementów karuzeli do filtrowania, każda w nowej linii</string>
-  <string name="morphe_hide_comments_ai_chat_summary_title">Ukryj podsumowanie czatu wygenerowane przez AI</string>
   <string name="morphe_hide_comments_channel_guidelines_title">Ukryj wytyczne kanału</string>
   <string name="morphe_hide_comments_contexts_title">Ukryj komunikaty kontekstowe</string>
   <string name="morphe_hide_comments_by_members_header_title">Ukryj nagłówek \"Komentarze od wspierających\"</string>
@@ -417,12 +416,6 @@ Ograniczenia:
   <string name="morphe_hide_comments_create_a_short_button_title">Ukryj przycisk \"Utwórz Shorts\"</string>
   <string name="morphe_hide_comments_filter_bar_options_title">Ukryj opcje paska filtrów</string>
   <string name="morphe_hide_comments_filter_bar_options_summary">Ukrywa wszystkie opcje paska filtrów z wyjątkiem \"Najpopularniejsze\" i \"Najnowsze\"</string>
-  <string name="morphe_hide_comments_gift_animation_and_cards_title">Ukryj animację i karty prezentów</string>
-  <string name="morphe_hide_comments_gift_button_title">Ukryj przycisk Prezent</string>
-  <string name="morphe_hide_comments_live_chat_donators_bar_title">Ukryj pasek wspierających w czacie</string>
-  <string name="morphe_hide_comments_live_chat_scroll_to_bottom_button_title">Ukryj przycisk przewijania w dół na czacie na żywo</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_title">Ukryj podpowiedzi czatu na żywo</string>
-  <string name="morphe_hide_comments_live_chat_tooltips_summary">Ukrywa dymki z podpowiedziami wyświetlane obok pola wprowadzania czatu, takie jak powiadomienie o czacie tylko dla subskrybentów</string>
   <string name="morphe_hide_comments_menu_button_title">Ukryj przycisk Menu</string>
   <string name="morphe_hide_comments_menu_button_summary">Ukrywa przycisk menu z trzema kropkami przy każdym komentarzu</string>
   <string name="morphe_hide_comments_none_yet_title">Ukryj podgląd \"Nie ma jeszcze komentarzy\"</string>
@@ -431,14 +424,23 @@ Ograniczenia:
   <string name="morphe_hide_comments_preview_comment_hidden">Komentarz ukryty przez Morphe…</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ukryj karty podglądu komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ukrywa przesuwane karty i wskaźnik strony wyświetlane na przycisku komentarzy</string>
-  <string name="morphe_hide_comments_timed_reactions_title">Ukryj reakcje czasowe</string>
-  <string name="morphe_hide_comments_timed_reactions_summary">Ukrywa funkcję umożliwiającą reagowanie emotikonami w sekcji komentarzy i na czacie na żywo</string>
-  <string name="morphe_hide_comments_top_fans_button_title">Ukryj przycisk \"Najlepsi odbiorcy\"</string>
   <string name="morphe_hide_comments_topics_title">Ukryj \"Tematy\"</string>
   <string name="morphe_hide_comments_topics_summary">Ukrywa opcję \"Tematy\" na pasku filtrów oraz podglądy komentarzy \"Temat\" pod filmem</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">Ukryj sekcję \"Odwiedź społeczność\"</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_title">Oczyść wyróżnione frazy wyszukiwania</string>
   <string name="morphe_sanitize_comments_highlighted_search_links_summary">Oczyszcza linkowanie z wyróżnionych fraz wyszukiwania, zostawiając tylko oryginalny, zwykły tekst</string>
+  <string name="morphe_live_chat_screen_title">Czat na żywo</string>
+  <string name="morphe_live_chat_screen_summary">Zdecyduj, które elementy będą wyświetlane na czacie na żywo</string>
+  <string name="morphe_hide_live_chat_ai_chat_summary_title">Ukryj podsumowanie czatu wygenerowane przez AI</string>
+  <string name="morphe_hide_live_chat_donators_bar_title">Ukryj pasek darczyńców</string>
+  <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ukryj animację i karty prezentów</string>
+  <string name="morphe_hide_live_chat_gift_button_title">Ukryj przycisk Prezent</string>
+  <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ukryj przycisk przewijania w dół na czacie na żywo</string>
+  <string name="morphe_hide_live_chat_timed_reactions_title">Ukryj reakcje czasowe</string>
+  <string name="morphe_hide_live_chat_timed_reactions_summary">Ukrywa przycisk umożliwiający użytkownikom reagowanie emotikonami na czacie na żywo</string>
+  <string name="morphe_hide_live_chat_tooltips_title">Ukryj podpowiedzi</string>
+  <string name="morphe_hide_live_chat_tooltips_summary">Ukrywa dymki z podpowiedziami wyświetlane obok pola wprowadzania czatu, takie jak powiadomienie o czacie tylko dla subskrybentów</string>
+  <string name="morphe_hide_live_chat_top_fans_button_title">Ukryj przycisk \"Najlepsi odbiorcy\"</string>
   <!-- layout.hide.player.flyoutmenupanel.hidePlayerFlyoutMenuPatch -->
   <string name="morphe_hide_player_flyout_summary">Zdecyduj, które elementy będą wyświetlane w menu wysuwanym filmu</string>
   <!-- 'Additional settings / More' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1221,6 +1223,7 @@ Aby przejść do ustawień, włącz przycisk w menu: Ogólne → Pasek narzędzi
   <string name="morphe_fullscreen_large_seekbar_title">Włącz duży pasek postępu w trybie pełnoekranowym</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_hide_shorts_category_title">Ukryj Shorts</string>
+  <string name="morphe_shorts_feed_category_title">Strona Shorts</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_shorts_home_title">Ukryj na stronie głównej i w powiązanych filmach</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1230,7 +1233,9 @@ Aby przejść do ustawień, włącz przycisk w menu: Ogólne → Pasek narzędzi
   <string name="morphe_shorts_player_screen_title">Odtwarzacz Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Zdecyduj, które elementy będą wyświetlane w odtwarzaczu Shorts</string>
   <string name="morphe_disable_shorts_double_tap_to_like_title">Wyłącz polubienie podwójnym dotknięciem</string>
-  <string name="morphe_disable_shorts_horizontal_swiping_title">Wyłącz poziome przesuwanie</string>
+  <string name="morphe_disable_shorts_horizontal_swiping_title">Wyłącz przesuwanie w poziomie</string>
+  <string name="morphe_hide_shorts_posts_title">Ukryj posty</string>
+  <string name="morphe_hide_shorts_action_button_labels_title">Ukryj etykiety przycisków akcji</string>
   <string name="morphe_hide_shorts_ai_button_title">Ukryj przycisk AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ukryj etykietę \"Z dubbingiem automatycznym\"</string>
   <string name="morphe_hide_shorts_effect_button_title">Ukryj przycisk Efekt</string>
@@ -1241,7 +1246,6 @@ Aby przejść do ustawień, włącz przycisk w menu: Ogólne → Pasek narzędzi
   <string name="morphe_hide_shorts_info_panel_title">Ukryj panel informacyjny</string>
   <!-- YouTube may no longer use this feature and this setting may be obsolete. -->
   <string name="morphe_hide_shorts_like_fountain_title">Ukryj animację przycisku \"Podoba mi się\"</string>
-  <string name="morphe_hide_shorts_live_preview_title">Ukryj podgląd transmisji na żywo</string>
   <string name="morphe_hide_shorts_location_label_title">Ukryj etykietę lokalizacji</string>
   <string name="morphe_hide_shorts_new_posts_button_title">Ukryj przycisk \"Nowe posty\"</string>
   <string name="morphe_hide_shorts_paused_overlay_buttons_title">Ukryj przyciski w zatrzymanym odtwarzaczu</string>
@@ -1418,6 +1422,9 @@ Układ samochodowy
   <string name="morphe_change_start_page_entry_your_clips">Klipy</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Wyłącz wznawianie przy starcie aplikacji</string>
+  <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
+  <string name="morphe_enable_shorts_incognito_scrolling_title">Włącz przewijanie w trybie incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_summary">Wyświetla polecane Shorts w trybie incognito bez korzystania z historii oglądania</string>
   <!-- layout.shortsplayer.shortsPlayerTypePatch -->
   <string name="morphe_shorts_player_type_title">Otwieraj filmy Short w</string>
   <string name="morphe_shorts_player_type_shorts">Odtwarzaczu Shorts</string>
@@ -1434,17 +1441,11 @@ Układ samochodowy
   <string name="morphe_shorts_autoplay_flyout_title_off">Autoodtwarzanie Shorts · Wył.</string>
   <string name="morphe_shorts_autoplay_flyout_toast_on">Włączono autoodtwarzanie Shorts</string>
   <string name="morphe_shorts_autoplay_flyout_toast_off">Wyłączono autoodtwarzanie Shorts</string>
-  <string name="morphe_skip_live_shorts_title">Pomiń transmisje na żywo w Shorts</string>
-  <string name="morphe_skip_live_shorts_summary">Pomija transmisje na żywo pojawiające się w zakładce Shorts</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
   <string name="morphe_shorts_clear_screen_button_title">Pokaż przycisk \"Wyczyść ekran\"</string>
-  <string name="morphe_shorts_clear_screen_button_summary">Wyświetla pod przyciskiem menu odtwarzacza Shorts przycisk ukrywający wszystkie elementy nad filmem Short, tak samo jak opcja \"Wyczyść ekran\" w menu</string>
-  <string name="morphe_shorts_clear_screen_button_label">Wyczyść</string>
-  <string name="morphe_shorts_hide_action_button_labels_title">Ukryj etykiety przycisków akcji</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_on">Etykiety przycisków akcji w Shorts są ukryte, wyświetlane są liczniki polubień i komentarzy</string>
-  <string name="morphe_shorts_hide_action_button_labels_summary_off">Etykiety przycisków akcji w Shorts są wyświetlane</string>
+  <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
+  <string name="morphe_shorts_clear_screen_button_label">Wyczyść ekran</string>
   <string name="morphe_shorts_download_action_button_title">Pokaż przycisk Pobierz</string>
-  <string name="morphe_shorts_download_action_button_summary">Wyświetla przycisk pobierania pod przyciskiem menu odtwarzacza Shorts</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Odtwarzanie w kanałach</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Zawsze włączone</string>
@@ -2074,7 +2075,7 @@ Odtwarzanie filmu z użyciem AV1 może powodować zacinanie się lub gubienie kl
   <string name="morphe_ghost_play_external_links_open_ghost_hint">Nie wpływa na historię oglądania ani rekomendacje</string>
   <string name="morphe_ghost_play_external_links_open_normally_hint">Zapisywane w historii oglądania jak zwykle</string>
   <string name="morphe_ghost_play_external_links_remember">Zapamiętaj mój wybór</string>
-  <string name="morphe_ghost_play_external_links_remembered_toast">Zapisano. Możesz to zmienić w ustawieniach trybu Ghost</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Zapisano. Możesz to zmienić w ustawieniach trybu ducha</string>
   <string name="morphe_ghost_play_external_links_no_details">Nie udało się wczytać szczegółów filmu</string>
   <string name="morphe_ghost_play_manage_channels_title">Automatyczny tryb ducha dla kanałów</string>
   <string name="morphe_ghost_play_manage_channels_summary">Wyszukuj, dodawaj, przeglądaj i zarządzaj kanałami, które zawsze odtwarzają się w trybie ducha</string>

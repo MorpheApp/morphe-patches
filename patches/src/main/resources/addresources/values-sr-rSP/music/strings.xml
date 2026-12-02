@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Омогући аудио/видео пребацивање</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Покушај да пребациш аудио верзију и званични музички видео</string>
+  <string name="morphe_music_audio_video_switch_no_video">Није пронађен музички спот за ову песму</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Није пронађена песма за овај музички спот</string>
   <string name="morphe_music_auto_song_version_title">Увек пуштај верзију песме</string>
   <string name="morphe_music_auto_song_version_summary">Замењује званичне музичке спотове у реди за пуштање одговарајућом песмом. Захтева да поставка апликације „Не пуштај музичке спотове“ буде укључена. Песме без идентичног преклопа остају непромењене</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -488,6 +490,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling аутоматски синхронизује вашу употребу YouTube Music-а са вашим Last.fm или ListenBrainz профилом
 
 Да бисте осигурали синхронизацију scrobbling-а током репродукције у позадини, уверите се да је коришћење батерије за апликацију YouTube Music постављено на \"Неограничено\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Прикажи траку која се пушта на твојем Discord профилу</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Омогући Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord налог</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Пријављени сте као %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Нисте пријављени. Додирните да се пријавите</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Није потребно, Discord апликација на овом уређају приказује траку. Додирните да се ипак пријавите</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Није било могућности да се пријавите на Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Није било могућности да се пријавите на Discord, веб претраживач није инсталиран</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Приказ</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Прикажи временске ознаке</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Прикажи протекло и преостало време трајект</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Прикажи назив албума</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Прикажи назив албума са омотом</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Прикажи дугме</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Прикажи дугме које отвара траку у YouTube Music</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Сакриј када је на паузи</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Уклони траку са профила док је репродукција на паузи</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Очисти метаподатке</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Уклони сувишне податке као што су \"Official Video\", \"Remastered\" и \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Назив активности</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Уметник</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Наслов песме</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Прва линија</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Заменитељи: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Друга линија</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Заменитељи: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Натпис на дугмету</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Текст дугмета које отвара траку</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence приказује траку која се репродукује на вашем Discord профилу
+
+Ако је Discord апликација инсталирана на овом уређају, приказиваће траку на налогу на који је пријављена. У супротном, пријавите се са својим Discord налогом
+
+Ако се трака не приказује, укључите опцију \"Share your detected activities with others\" у подешавањима приватности активности (Activity Privacy) на Discord-у
+
+Да би ово наставило да ради током репродукције у позадини, поставите потрошњу батерије за YouTube Music на \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Прескочи нумере извођача за које је заједница пријавила да су AI</string>
@@ -766,6 +810,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">Приказује тренутну линију на zaključном екрану, Android Auto-у и Bluetooth-у</string>
   <string name="morphe_music_lyrics_miniplayer_title">Прикажи текстове у миниплејеру.</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Приказује текућу линију у мини-плејеру, а нумера је премештена у поднаслов</string>
+  <string name="morphe_music_lyrics_player_live_title">Прикажи текст уживо испод наслова траке</string>
+  <string name="morphe_music_lyrics_player_live_summary">Приказује синхронизован једноредни караоке преглед испод наслова песме и извођача. Прати само активни превод, само романизацију или дуални режим</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Преузивање текста</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Песма почиње</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Музика почиње</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Увод</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Убрзо почиње</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Инструментално</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Инструментална пауза</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Музичка пауза</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Интерлудиум</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Текст се завршио</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Крај текста</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Инструментални аутро</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Аутро</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Формат наслова песме/уметника</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Формат нумере која се приказује уз текст песме у миниплејеру и MediaSession-у. {t} је наслов, {a} је уметник, а {v} је верзија, као што је Acoustic, када извор текста песме то обезбеди. Текст између две двотачке приказује се само када свака променљива унутар њега има вредност; напишите \\: за обичну двотачку. Свака линија се приказује редом, прелазећи на следећу кад год се текст промени</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Формат линије текста песме</string>

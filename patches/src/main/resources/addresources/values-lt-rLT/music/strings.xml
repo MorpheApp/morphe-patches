@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Įgalinti garso / vaizdo perjungimą</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Bandyti perjungti garso takelio versiją ir oficialų muzikinį vaizdo įrašą</string>
+  <string name="morphe_music_audio_video_switch_no_video">Šiai dainai muzikinio klipo nerasta</string>
+  <string name="morphe_music_audio_video_switch_no_audio">Šiam muzikinio klipui dainos nerasta</string>
   <string name="morphe_music_auto_song_version_title">Visada groti dainos versiją</string>
   <string name="morphe_music_auto_song_version_summary">Pakeičia oficialius muzikos vaizdo įrašus eilėje atitinkama daina. Reikia, kad programos nustatymas „Negroti muzikos vaizdo įrašų“ būtų įjungtas. Takeliai be tikslaus sutapimo lieka nepakitinti</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automatiškai sinchronizuoja jūsų „YouTube Music“ naudojimą su „Last.fm“ arba „ListenBrainz“ profiliu
 
 Kad scrobbling būtų sinchronizuojamas foninio atkūrimo metu, įsitikinkite, kad „YouTube Music“ programėlės baterijos naudojimas nustatytas kaip „Neribojamas“"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Rodyti grojamą taką savo „Discord“ profilyje</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Įjungti „Discord Rich Presence“</string>
+  <string name="morphe_music_discord_rpc_account_title">\"Discord\" paskyra</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Prisijungta kaip %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Neprisijungta. Palieskite, kad prisijungtumėte</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Tai nereikia, šio įrenginio \"Discord\" programėlė rodo takelį. Vis tiek palieskite, kad prisijungtumėte</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">Nepavyko prisijungti prie \"Discord\": %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Nepavyko prisijungti prie \"Discord\", nes nėra įdiegto naršyklės</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Rodyti</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Rodyti laiką</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Rodyti praėjusį ir likusį takinio laiką</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Rodyti albumo pavadinimą</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Rodyti albumo pavadinimą kartu su viršeliu</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Rodyti mygtuką</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Rodyti mygtuką, kuris atidaro takinį „YouTube Music“</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Slėpti sustabdymo metu</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Pašalinti takinį iš savo profilio, kai grojimas yra sustabdytas</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Valyti metaduomenis</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Pašalinti nereikalingą informaciją, pavyzdžiui, „Official Video“, „Remastered“ ir „- Topic“</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Tekstas</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">Veiklos pavadinimas</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Atlikėjas</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dainos pavadinimas</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Pirma eilutė</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Vietininkai: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Antra eilutė</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Vietininkai: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Mygtuko etiketė</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Mygtuko tekstas, atidarantis takelį</string>
+  <string name="morphe_music_discord_rpc_about_summary">"\"Discord Rich Presence\" jūsų \"Discord\" profilyje rodo grojamą takelį
+
+Jei šioje įrenginyje yra įdiegta \"Discord\" programėlė, takelis bus rodomas tų paskyrų, kuriose prisijungta. Kitaip, prisijunkite prie savo \"Discord\" paskyros
+
+Jei takelis nėra rodomas, \"Discord\" privatumo nustatymuose įjunkite funkciją \"Share your detected activities with others\"
+
+Norėdami, kad funkcija veiktų grojant fone, \"YouTube Music\" baterijos naudojimą nustatykite kaip \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Praleisti takelių, kurių atlikėjus bendruomenė pažymėjo kaip DI</string>
@@ -769,6 +813,21 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mediasession_summary">Rodo dabartinę eilutę užrakinimo ekrane, „Android Auto“ ir „Bluetooth“ įrenginiuose</string>
   <string name="morphe_music_lyrics_miniplayer_title">Rodyti mini grotuvo dainų tekstus</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Rodo esamą eilutę mini grotuve, perkeliant takelį į subtitrą</string>
+  <string name="morphe_music_lyrics_player_live_title">Rodyti tiesiogines dainos žodžius po taknio pavadinimo</string>
+  <string name="morphe_music_lyrics_player_live_summary">Rodo sinchronizuotą vienos eilutės karaoke peržiūrą po dainos pavadinimo ir atlikėjo. Veikia tik aktyviam vertimui, tik romanizacijai arba dvigubam režimui</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Gaunami dainos žodžiai</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Daina prasideda</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Muzika prasidedama</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Įvadas</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Greitai prasidės</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Instrumentalinė</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Instrumentalinė pertrauka</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Muzikinė pertrauka</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Tarpinis fragmentas</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Žodžiai baigėsi</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Žodžių pabaiga</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Instrumentali pabaigimas</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Pabaigimas</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Dainos pavadinimo ir atlikėjo formatas</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Takelio formatas, rodomas kartu su dainų tekstais mini grotuve ir „MediaSession“. {t} – pavadinimas, {a} – atlikėjas, {v} – versija (pvz., Acoustic), jei dainų tekstų šaltinis ją pateikia. Tekstas tarp dviejų dvitaškių rodomas tik tada, kai kiekvienas jame esantis kintamasis turi reikšmę; paprastam dvitaškiui rašykite \\:. Kiekviena eilutė rodoma po vieną, pereinant prie kitos kiekvieną kartą, kai pasikeičia dainos tekstas</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Dainos žodžių eilutės formatas</string>

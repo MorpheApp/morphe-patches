@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Itakda kung gaano katagal mananatiling nakikita ang notification ng pag-undo</string>
   <string name="morphe_sb_video_length_without_segments_title">Ipakita ang haba ng video nang walang mga segment</string>
   <string name="morphe_sb_video_length_without_segments_summary">Binabawas ang lahat ng segment sa kabuuang haba ng video na ipinapakita sa seekbar</string>
+  <string name="morphe_sb_chapters_title">Ipakita ang mga chapter ng SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_1">Huwag kailanman</string>
+  <string name="morphe_sb_chapters_entry_2">Mas gusto ang mga orihinal na chapter</string>
+  <string name="morphe_sb_chapters_entry_3">Mas gusto ang mga chapter ng SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">Pagsamahin sa mga orihinal na chapter</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Mga Kabanata</string>
   <string name="morphe_sb_create_segment_category_title">Lumilikha ng mga bagong segment</string>
   <string name="morphe_sb_create_new_segment_title">Ipakita ang \'Lumikha ng bagong segment\' button</string>
   <string name="morphe_sb_create_new_segment_summary">Nagdaragdag ng button sa video player na nagbibigay-daan sa iyong magsumite ng mga bagong segment ng SponsorBlock</string>
@@ -148,9 +155,11 @@ Na umiiral na"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s hanggang %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Iskor: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Mga Boto %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Naka-lock</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Kabanata: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Pumili ng kategorya para sa segment</string>
   <string name="morphe_sb_new_segment_disabled_category">Ang kategorya ay hindi pinagana sa mga setting. Paganahin ang kategorya upang makapagsumite</string>
   <string name="morphe_sb_new_segment_title">Bagong segment ng SponsorBlock</string>

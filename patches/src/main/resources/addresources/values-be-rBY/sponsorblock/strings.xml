@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Усталюйце, як доўга паведамленне аб скасаванні застаецца бачным</string>
   <string name="morphe_sb_video_length_without_segments_title">Паказваць працягласць відэа без сегментаў</string>
   <string name="morphe_sb_video_length_without_segments_summary">Аднімае ўсе сегменты з агульнага часу працягласці відэа, паказанага на панэлі пракруткі</string>
+  <string name="morphe_sb_chapters_title">Паказваць раздзелы SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_1">Ніколі</string>
+  <string name="morphe_sb_chapters_entry_2">Аддаць перавагу арыгінальным раздзелам</string>
+  <string name="morphe_sb_chapters_entry_3">Аддаць перавагу раздзелам SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">Аб\'яднаць з арыгінальнымі раздзеламі</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Главы</string>
   <string name="morphe_sb_create_segment_category_title">Стварэнне новых сегментаў</string>
   <string name="morphe_sb_create_new_segment_title">Паказаць кнопку \"Стварыць новы сегмент\"</string>
   <string name="morphe_sb_create_new_segment_summary">Дадае кнопку ў відэаплеер, якая дазваляе адпраўляць новыя сегменты SponsorBlock</string>
@@ -148,9 +155,11 @@ Second \"item\" text"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">з %1$s па %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Бал: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Галасаў %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Заблакавана</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Глава: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Выберыце катэгорыю сегмента</string>
   <string name="morphe_sb_new_segment_disabled_category">Катэгорыя адключана ў наладках. Уключыце катэгорыю, каб адправіць сегмент</string>
   <string name="morphe_sb_new_segment_title">Новы сегмент SponsorBlock</string>

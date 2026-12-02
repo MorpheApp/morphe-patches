@@ -20,6 +20,33 @@ import app.morphe.extension.shared.Utils;
 public final class DiscordRpcPatch {
 
     /**
+     * Name of the activity, shown as "Listening to (name)".
+     */
+    public enum ActivityName {
+        YOUTUBE_MUSIC("YouTube Music"),
+        YOUTUBE_MUSIC_MORPHE("YouTube Music Morphe"),
+        YT_MUSIC("YT Music"),
+        YT_MUSIC_MORPHE("YT Music Morphe"),
+        ARTIST(null),
+        SONG_TITLE(null);
+
+        /**
+         * The fixed name, or null if the name is from the track.
+         */
+        @Nullable
+        private final String text;
+
+        ActivityName(@Nullable String text) {
+            this.text = text;
+        }
+
+        String getText(DiscordRpcManager.Track track) {
+            if (text != null) return text;
+            return this == ARTIST ? track.artist : track.title;
+        }
+    }
+
+    /**
      * Created the first time it is needed, so nothing runs while the patch is off. Main thread only.
      */
     @Nullable
@@ -57,9 +84,9 @@ public final class DiscordRpcPatch {
     }
 
     /**
-     * Connects with the new token, or disconnects if the token was removed.
+     * Connects with the new account, or disconnects after logging out.
      */
-    public static void onTokenChanged() {
+    public static void onLoginChanged() {
         Utils.verifyOnMainThread();
         // Without a manager nothing has played yet, and the next track connects.
         if (manager == null) return;
@@ -70,12 +97,20 @@ public final class DiscordRpcPatch {
         }
     }
 
+    /**
+     * @return If the Discord app is installed, which shows the presence without a login.
+     */
+    public static boolean isDiscordAppInstalled() {
+        return DiscordAppClient.isDiscordAppInstalled();
+    }
+
     private static boolean isEnabled() {
-        return Settings.DISCORD_RPC_ENABLED.get() && !Settings.DISCORD_RPC_TOKEN.get().isBlank();
+        return Settings.DISCORD_RPC_ENABLED.get()
+                && (DiscordAppClient.isDiscordAppInstalled() || DiscordAuth.isLoggedIn());
     }
 
     /**
-     * @return Null if Discord Rich Presence is off or has no token.
+     * @return Null if Discord Rich Presence is off, or has neither the Discord app nor a login.
      */
     @Nullable
     private static DiscordRpcManager getManager() {

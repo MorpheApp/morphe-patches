@@ -118,6 +118,8 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">启用音频/视频切换</string>
   <string name="morphe_music_enable_audio_video_switch_summary">尝试切换音轨版本和官方音乐视频</string>
+  <string name="morphe_music_audio_video_switch_no_video">未找到该歌曲的音乐视频</string>
+  <string name="morphe_music_audio_video_switch_no_audio">未找到该音乐视频的歌曲</string>
   <string name="morphe_music_auto_song_version_title">始终播放歌曲版本</string>
   <string name="morphe_music_auto_song_version_summary">将队列中的官方音乐视频替换为匹配的歌曲。需要开启应用设置中的“不播放音乐视频”。没有精确匹配的曲目将保持不变</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -489,6 +491,48 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling 会自动将您的 YouTube Music 使用情况同步到您的 Last.fm 或 ListenBrainz 个人资料。
 
 为了确保在后台播放期间同步 scrobbling，请确保 YouTube Music 的应用电池使用量设置为“无限制”。"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' must be kept untranslated -->
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">在您的 Discord 个人资料中显示正在播放的曲目</string>
+  <string name="morphe_music_discord_rpc_enabled_title">启用 Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord 账号</string>
+  <!-- %s is the Discord user name. -->
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">已登录为 %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">未登录。点击登录</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">不需要，此设备上的 Discord 应用已显示曲目。点击仍尝试登录</string>
+  <!-- %s is the error, such as 'HTTP 400'. -->
+  <string name="morphe_music_discord_rpc_account_login_failed">无法登录 Discord：%s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">无法登录 Discord，未安装网页浏览器</string>
+  <string name="morphe_music_discord_rpc_display_category_title">显示</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">显示时间戳</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">显示曲目的已用时间和剩余时间</string>
+  <string name="morphe_music_discord_rpc_show_album_title">显示专辑名称</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">与专辑封面一起显示专辑名称</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">显示按钮</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">显示一个可在 YouTube Music 中打开该曲目的按钮</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">暂停时隐藏</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">在播放暂停时从您的个人资料中移除该曲目</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元数据</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除诸如 \"Official Video\"、“Remastered”和 \"- Topic\" 之类的冗余信息</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">文本</string>
+  <!-- Placeholders such as {song.name} must be kept untranslated. -->
+  <string name="morphe_music_discord_rpc_activity_name_title">活动名称</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">艺术家</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">歌曲标题</string>
+  <string name="morphe_music_discord_rpc_details_template_title">第一行</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">占位符：{song.name}、{artist.name}、{album.name}</string>
+  <string name="morphe_music_discord_rpc_state_template_title">第二行</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">占位符：{song.name}、{artist.name}、{album.name}</string>
+  <string name="morphe_music_discord_rpc_button_label_title">按钮标签</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">打开曲目的按钮文本</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord 状态显示将在您的 Discord 个人资料上显示正在播放的曲目
+
+如果此设备上安装了 Discord 应用，它将显示在已登录的账户上。否则，请登录您的 Discord 账户
+
+如果未显示曲目，请在 Discord 的活动隐私设置中开启\"与他人共享检测到的活动\"
+
+若要使其在后台播放期间继续运行，请将 YouTube Music 的电池使用量设置为\"不受限制\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">跳过社区举报为 AI 的艺术家的曲目</string>
@@ -769,6 +813,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mediasession_summary">在锁屏、Android Auto 和蓝牙上显示当前行</string>
   <string name="morphe_music_lyrics_miniplayer_title">显示迷你播放器歌词</string>
   <string name="morphe_music_lyrics_miniplayer_summary">在小播放器中显示当前行，并将曲目移至字幕</string>
+  <string name="morphe_music_lyrics_player_live_title">在曲目标题下方显示实时歌词</string>
+  <string name="morphe_music_lyrics_player_live_summary">在歌曲标题和艺术家下方显示同步的单行卡拉OK预览。仅跟随活动翻译、仅罗马字或双语模式</string>
+  <string name="morphe_music_lyrics_player_live_fetching">正在获取歌词</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">歌曲即将开始</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">音乐开始</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">前奏</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">即将开始</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">纯音乐</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">间奏</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">音乐间歇</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">间奏</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">歌词结束</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">歌词末尾</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">器乐尾奏</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">尾奏</string>
   <string name="morphe_music_lyrics_mini_track_format_title">歌曲标题/艺术家格式</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">在迷你播放器和 MediaSession 中与歌词一起显示的曲目格式。{t} 是标题，{a} 是艺术家，{v} 是版本（例如 Acoustic），当歌词源提供时显示。两个冒号之间的文本仅在其中所有变量都有值时显示；若要显示普通冒号，请写入 \\:。每行依次显示，并在歌词更改时切换</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">歌词行格式</string>

@@ -30,14 +30,6 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings("unused")
 public final class PlayerFlyoutMenuComponentsFilter extends Filter {
 
-    private static boolean topFlyoutMenuVisible;
-    public static boolean getTopFlyoutMenuVisible() {
-        return topFlyoutMenuVisible;
-    }
-    public static void resetTopFlyoutMenuVisible() {
-        topFlyoutMenuVisible = false;
-    }
-
     public static final class HideAmbientModeFlyoutMenuAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
@@ -105,26 +97,28 @@ public final class PlayerFlyoutMenuComponentsFilter extends Filter {
         }
     }
 
-    private final ByteArrayFilterGroup videoPlayerSettingsQualityButton = new ByteArrayFilterGroup(
+    private static boolean topFlyoutMenuVisible;
+
+    private final StringFilterGroup audioTrackMenuFooter;
+    private final StringFilterGroup divider;
+    private final ByteArrayFilterGroup flyoutLoopVideoMenuBuffer;
+    private final StringFilterGroup flyoutMenu;
+    private final ByteArrayFilterGroupList flyoutMenuBufferGroupList = new ByteArrayFilterGroupList();
+    private final StringFilterGroup qualityMenuFooter;
+    private final ByteArrayFilterGroup shortsPlayerSettingsAudioTrackButton = new ByteArrayFilterGroup(
             null,
-            "quality_sheet_header",
-            "quick_quality_sheet_content"
+            "audio_track_sheet_content.e"
     );
     private final ByteArrayFilterGroup shortsPlayerSettingsCaptionsButton = new ByteArrayFilterGroup(
             null,
             "closed_captions",
             "closed_caption_" // 20.21
     );
-    private final ByteArrayFilterGroup shortsPlayerSettingsAudioTrackButton = new ByteArrayFilterGroup(
+    private final ByteArrayFilterGroup videoPlayerSettingsQualityButton = new ByteArrayFilterGroup(
             null,
-            "audio_track_sheet_content.e"
+            "quality_sheet_header",
+            "quick_quality_sheet_content"
     );
-    private final StringFilterGroup audioTrackMenuFooter;
-    private final StringFilterGroup divider;
-    private final StringFilterGroup flyoutMenu;
-    private final ByteArrayFilterGroup flyoutLoopVideoMenuBuffer;
-    private final ByteArrayFilterGroupList flyoutMenuBufferGroupList = new ByteArrayFilterGroupList();
-    private final StringFilterGroup qualityMenuFooter;
 
 
     public PlayerFlyoutMenuComponentsFilter() {
@@ -332,5 +326,13 @@ public final class PlayerFlyoutMenuComponentsFilter extends Filter {
         }
 
         return false;
+    }
+
+    public static boolean getTopFlyoutMenuVisible() {
+        return topFlyoutMenuVisible;
+    }
+
+    public static void resetTopFlyoutMenuVisible() {
+        topFlyoutMenuVisible = false;
     }
 }
