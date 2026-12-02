@@ -262,7 +262,7 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
                 try {
                     values.add(microsoftTranslation(array.getJSONObject(i), target));
                 } catch (JSONException | IOException ex) {
-                    Logger.printInfo(() -> "Invalid Microsoft caption translation" + ": " + ex.getClass().getSimpleName());
+                    Logger.printInfo(() -> "Invalid Microsoft caption translation", ex);
                     values.add(null);
                 }
             }
@@ -313,7 +313,7 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
             } catch (IOException ex) {
                 failure = failure == null ? ex : combinedFailure(failure, ex);
             } catch (JSONException ex) {
-                Logger.printInfo(() -> "Malformed Google caption response" + ": " + ex.getClass().getSimpleName());
+                Logger.printInfo(() -> "Malformed Google caption response", ex);
                 var malformed = new Failure("Malformed Google caption response", 0, false);
                 failure = failure == null ? malformed : combinedFailure(failure, malformed);
             }
@@ -434,7 +434,7 @@ final class CaptionBlockTranslator implements CaptionSession.Translator {
         try {
             error.close();
         } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not close caption error stream" + ": " + ex.getClass().getSimpleName());
+            Logger.printDebug(() -> "Could not close caption error stream", ex);
         }
     }
 

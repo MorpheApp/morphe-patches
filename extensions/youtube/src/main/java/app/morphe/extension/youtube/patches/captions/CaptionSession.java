@@ -1,9 +1,11 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ *
+ * https://github.com/MorpheApp/morphe-patches/pull/4213
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
-
-
 
 package app.morphe.extension.youtube.patches.captions;
 
@@ -61,21 +63,6 @@ final class CaptionSession {
             this.secondary = secondary;
             this.complete = complete;
         }
-    }
-
-    enum SecondaryStatus { NONE, PREPARING, UNAVAILABLE, TEMPORARY_FAILURE }
-
-    synchronized SecondaryStatus secondaryStatus() {
-        if (!active || !translateSecondary || secondaryLanguage == null
-                || secondaryLanguage.equalsIgnoreCase(sourceLanguage)) return SecondaryStatus.NONE;
-        int index = indexOfCue(position);
-        if (index < 0) return SecondaryStatus.NONE;
-
-        String value = slotValue(index, SECONDARY_SLOT, ready.get(index));
-        if (FAILED_OUTPUT.equals(value)) return SecondaryStatus.UNAVAILABLE;
-        if (value != null) return SecondaryStatus.NONE;
-        if (status[index] == STATUS_FAILED) return SecondaryStatus.TEMPORARY_FAILURE;
-        return running ? SecondaryStatus.PREPARING : SecondaryStatus.NONE;
     }
 
     private static final byte STATUS_PENDING = 0;
@@ -181,10 +168,6 @@ final class CaptionSession {
         }
     }
 
-    boolean translatesPrimary() {
-        return translatePrimary && !primaryLanguage.equalsIgnoreCase(sourceLanguage);
-    }
-
     synchronized long playbackTime() {
         return position;
     }
@@ -257,13 +240,8 @@ final class CaptionSession {
      */
     private List<Integer> nextBatch() {
         List<Integer> batch = new ArrayList<>();
-        int low = 0, high = source.size();
-        while (low < high) {
-            int mid = (low + high) >>> 1;
-            if (source.get(mid).end <= position) low = mid + 1;
-            else high = mid;
-        }
-        final int first = low;
+        int first = 0;
+        while (first < source.size() && source.get(first).end <= position) first++;
 
         final long prefetchEnd = position + (long) (PREFETCH_MS * Math.min(MAX_PREFETCH_SPEED, Math.max(1, playbackRate)));
         // Never prefetch more blocks than can remain cached, or evictions requeue completed work.
@@ -341,7 +319,7 @@ final class CaptionSession {
         try {
             output = translated(target, batch, slot);
         } catch (CaptionBlockTranslator.Failure failure) {
-            Logger.printInfo(() -> "Caption translation unavailable" + ": " + failure.getClass().getSimpleName());
+            Logger.printInfo(() -> "Caption translation unavailable", failure);
             retryDelay = failure.retryAfterMs;
             if (!failure.retryable) {
                 synchronized (this) {
@@ -354,9 +332,9 @@ final class CaptionSession {
         } catch (CancellationException ex) {
             Logger.printDebug(() -> "Caption translation cancelled");
         } catch (IOException ex) {
-            Logger.printInfo(() -> "Caption translation failed" + ": " + ex.getClass().getSimpleName());
+            Logger.printInfo(() -> "Caption translation failed", ex);
         } catch (RuntimeException ex) {
-            Logger.printException(() -> "translateSlot failure" + ": " + ex.getClass().getSimpleName());
+            Logger.printException(() -> "translateSlot failure", ex);
         }
 
         if (output != null) {
