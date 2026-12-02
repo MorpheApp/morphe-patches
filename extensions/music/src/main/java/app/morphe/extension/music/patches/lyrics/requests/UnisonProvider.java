@@ -43,7 +43,7 @@ import app.morphe.extension.shared.requests.Requester;
 
 public final class UnisonProvider implements LyricsProvider {
 
-    private static final String BASE_URL = "https://unison.boidu.dev/lyrics";
+    private static final String BASE_URL = "https://unison.betterlyrics.org/lyrics";
 
     private static String baseUrl() {
         return LyricsEndpoints.base(BASE_URL, Settings.UNISON_ENDPOINT.get());
@@ -110,12 +110,26 @@ public final class UnisonProvider implements LyricsProvider {
     }
 
     static String sourceUrl(String videoId, long lyricsId) {
-        final String url = "https://unison.boidu.dev/song/" + videoId;
+        final String url = "https://unison.betterlyrics.org/song/" + videoId;
         return lyricsId > 0 ? url + "?variantId=" + lyricsId : url;
     }
 
-    private static Lyrics withSubmitter(@Nullable Lyrics lyrics, @Nullable String submitter) {
-        return LyricsMerge.addCredit(lyrics, submitter == null ? null : "Submitted by " + submitter);
+    /**
+     * Unison requires the source and the submitter to be credited next to the lyrics, with links.
+     * The URLs are written into the credit lines so the footer can linkify them.
+     */
+    private static Lyrics withSubmitter(@Nullable Lyrics lyrics, @Nullable String submitter,
+                                        @Nullable String submitterKeyId, String videoId) {
+        Lyrics result = LyricsMerge.addCredit(lyrics,
+                "Lyrics from Unison — https://unison.betterlyrics.org/song/" + videoId);
+        if (submitter != null && !submitter.isEmpty()) {
+            String credit = "Submitted by " + submitter;
+            if (submitterKeyId != null && !submitterKeyId.isEmpty()) {
+                credit += " — https://unison.betterlyrics.org/curator/" + submitterKeyId;
+            }
+            result = LyricsMerge.addCredit(result, credit);
+        }
+        return result;
     }
 
     @Override
@@ -349,9 +363,13 @@ public final class UnisonProvider implements LyricsProvider {
         final String submitterName = submitter != null
                 ? LyricsRequests.optString(submitter, "displayName")
                 : null;
+        final String submitterKeyId = submitter != null
+                ? LyricsRequests.optString(submitter, "keyId")
+                : null;
         final long lyricsId = variant.optLong("id", 0);
         return withSubmitter(withInfo(
-                parseLyrics(format, lyrics, videoId, lyricsId), variant), submitterName);
+                parseLyrics(format, lyrics, videoId, lyricsId), variant),
+                submitterName, submitterKeyId, videoId);
     }
 
     @Nullable
