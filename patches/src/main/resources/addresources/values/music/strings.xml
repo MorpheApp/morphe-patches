@@ -727,6 +727,15 @@ Steps:
     <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc no longer works. Paste a new one in settings</string>
     <string name="morphe_music_spotify_token_toast_invalid">Spotify: invalid sp_dc - please check and try again</string>
     <string name="morphe_music_apple_token_optional_hint">Apple Music token is optional. Without it, Lyrically will be used as fallback</string>
+    <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics client key</string>
+    <string name="morphe_music_spicylyrics_key_dialog_instruction">"Add Morphe from the Spicy Lyrics app catalog, then paste the client key you receive.
+
+Use the publishable key (sl_pk_...). Never enter a secret key (sl_sk_...) - secret keys must stay on a server."</string>
+    <string name="morphe_music_spicylyrics_key_dialog_hint" translatable="false">sl_pk_...</string>
+    <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: client key saved</string>
+    <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: client key cleared</string>
+    <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: invalid client key - use a publishable key starting with sl_pk_</string>
+    <string name="morphe_music_spicylyrics_key_optional_hint">The key is optional. Without it, RMM Revival is used as fallback</string>
     <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Paste the arl cookie from Deezer.
 
@@ -1036,6 +1045,7 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_lyrics_source_advice_summary">Only enable the providers you use, or keep the default - constant requests can overwhelm small community lyrics sites</string>
     <string name="morphe_music_lyrics_hide_info_title">Hide credit line</string>
     <string name="morphe_music_lyrics_hide_info_summary">Hide the credit line shown below the lyrics</string>
+    <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics does not allow exporting lyrics to files</string>
     <string name="morphe_music_lyrics_swap_trans_roma_title">Swap translation and romanization</string>
     <string name="morphe_music_lyrics_swap_trans_roma_summary">Moves the translation above the lyrics; the reading and romanization stay below</string>
     <string name="morphe_music_lyrics_alignment_mode_title">Lyrics alignment</string>
