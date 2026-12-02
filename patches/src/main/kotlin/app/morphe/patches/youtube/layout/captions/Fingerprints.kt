@@ -1070,6 +1070,54 @@ internal object CaptionSamplerFingerprint : Fingerprint(
 )
 
 /**
+ * Same method as [CaptionSamplerFingerprint]. Matches the text reads after the second search,
+ * which is the search without scrolling. Each read is followed by a decode of the text.
+ */
+internal object CaptionSamplerTextReadsFingerprint : Fingerprint(
+    classFingerprint = CaptionWindowsConstructorFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/util/List;",
+    parameters = listOf("J"),
+    filters = listOf(
+        methodCall(parameters = listOf("J", "Z"), returnType = "I"),
+        methodCall(parameters = listOf("J", "Z"), returnType = "I"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;"),
+        methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        checkCast("Ljava/lang/CharSequence;", location = MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf("Ljava/lang/CharSequence;"),
+            returnType = "Ljava/lang/CharSequence;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(parameters = listOf("Ljava/lang/CharSequence;"), returnType = "Ljava/lang/CharSequence;"),
+    )
+)
+
+/**
+ * Constructor of the text history of a caption window. Stores the start times, end times and texts.
+ */
+internal fun captionTextHistoryConstructorFingerprint(historyType: String) = Fingerprint(
+    definingClass = historyType,
+    name = "<init>",
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+    )
+)
+
+/**
+ * Constructor of a caption window, with the window id and the text history.
+ */
+internal fun captionWindowConstructorFingerprint(historyType: String) = Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("I", historyType, "L"),
+)
+
+/**
  * Sets the cue of a subtitle window and splits its text into lines.
  * The cue is of [CaptionCueToStringFingerprint].
  */
@@ -1291,4 +1339,125 @@ internal object EngagementPanelHeaderFingerprint : Fingerprint(
         resourceLiteral(ResourceType.ID, "close_button"),
         resourceLiteral(ResourceType.ID, "panel_subheader"),
     )
+)
+
+/**
+ * Publishes the availability of the Captions item of the watch player flyout menu.
+ */
+internal object CaptionMenuItemAvailabilityFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        opcode(Opcode.CHECK_CAST),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z", location = MatchAfterImmediately()),
+        opcode(Opcode.XOR_INT_LIT8, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = emptyList(),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        string("menu_item_captions", location = MatchAfterImmediately()),
+        methodCall(
+            smali = "Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/Boolean;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+)
+
+private val captionMenuProviderType
+    get() = CaptionMenuItemAvailabilityFingerprint.instructionMatches[1].fieldReference.definingClass
+
+/**
+ * Publishes the summary of the Captions item, the selected caption language.
+ */
+internal object CaptionMenuItemSummaryFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
+    returnType = "V",
+    filters = listOf(
+        methodCall(reference = { CaptionMenuItemAvailabilityFingerprint.instructionMatches[4].methodReference }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        string("menu_item_captions", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/**
+ * Returns the row of the Captions item. The row is created once and kept in a field.
+ */
+internal object CaptionMenuItemRowFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
+    parameters = emptyList(),
+    returnType = "L",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_OBJECT),
+    )
+)
+
+/**
+ * Opens the caption track menu when the Captions item is clicked.
+ */
+internal object CaptionMenuItemClickFingerprint : Fingerprint(
+    definingClass = { captionMenuProviderType },
+    parameters = emptyList(),
+    returnType = "V",
+    filters = listOf(
+        opcode(Opcode.NEW_INSTANCE),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("Ljava/lang/Object;", "I")
+        ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("L"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
+    )
+)
+
+internal object BottomSheetBehaviorFromFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Landroid/view/View;"),
+    returnType = "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;",
+    filters = listOf(string("The view is not associated with BottomSheetBehavior")),
+)
+
+internal object BottomSheetBehaviorSetStateFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;",
+    parameters = listOf("I"),
+    returnType = "V",
+    filters = listOf(string("Cannot set state: 5")),
 )

@@ -15,6 +15,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -25,6 +26,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.FeedBottomSheetFlyoutFingerprint
 import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.cloneMutable
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -35,6 +37,8 @@ import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import java.util.logging.Logger
 
@@ -58,6 +62,10 @@ private const val EXTENSION_VIEWPORT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/CaptionPosition$Viewport;"
 private const val EXTENSION_TIMELINE_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Timeline;"
+private const val EXTENSION_DARK_PAIR_CLASS =
+    "Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair;"
+private const val EXTENSION_DARK_PAIR_HISTORY =
+    $$"Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair$TextHistory;"
 
 internal val stableCaptionBlocksPatch = patch(
     description = "Shows automatic captions in stable blocks with optional bilingual translation.",
@@ -501,6 +509,46 @@ internal val stableCaptionBlocksPatch = patch(
                         return-object v1
                     """
                 )
+                // Text history of YTSubConverter dark text pairs.
+                if (is_21_23_or_greater) {
+                    val reads = CaptionSamplerTextReadsFingerprint.instructionMatches
+                    val historyType = reads[1].methodReference.definingClass
+                    val history = captionTextHistoryConstructorFingerprint(historyType)
+                    val (starts, ends, text) = history.instructionMatches.map { it.fieldReference }
+                    check(text == reads[2].fieldReference) { "Unexpected caption text field" }
+
+                    mutableClassDefBy(historyType).apply {
+                        addPatchInterface(EXTENSION_DARK_PAIR_HISTORY, "patch_getDarkPairStarts", starts)
+                        addPatchInterface(EXTENSION_DARK_PAIR_HISTORY, "patch_getDarkPairEnds", ends)
+                        addPatchInterface(EXTENSION_DARK_PAIR_HISTORY, "patch_getDarkPairText", text)
+                    }
+                    captionWindowConstructorFingerprint(historyType).method.apply {
+                        addInstructionsAtControlFlowLabel(
+                            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+                            "invoke-static/range { p1 .. p2 }, " +
+                                    "$EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY)V"
+                        )
+                    }
+                    it.method.apply {
+                        addInstruction(
+                            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+                            "invoke-static {}, $EXTENSION_DARK_PAIR_CLASS->finish()V"
+                        )
+                    }
+                    // The second read is the last decode call, after its get, move-result and check-cast.
+                    listOf(reads[3].index, reads.last().index - 3).forEach { index ->
+                        val read = sampler.getInstruction<FiveRegisterInstruction>(index)
+                        check(read.getReference<MethodReference>() == reads[3].methodReference) {
+                            "Unexpected caption text read"
+                        }
+                        sampler.replaceInstruction(
+                            index,
+                            "invoke-static { v${read.registerC}, v${read.registerD} }, " +
+                                    "$EXTENSION_DARK_PAIR_CLASS->sampleText(Ljava/util/List;I)Ljava/lang/Object;"
+                        )
+                    }
+                    setExtensionIsPatchIncluded(EXTENSION_DARK_PAIR_CLASS)
+                }
                 methods.add(sampler.cloneMutable(name = "patch_getOriginalCaptions"))
 
                 sampler.addInstructions(
@@ -521,3 +569,4 @@ internal val stableCaptionBlocksPatch = patch(
         }
     }
 }
+
