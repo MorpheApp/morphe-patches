@@ -377,6 +377,7 @@ public final class GlassNavigationBarPatch {
     @Nullable
     private static MutableState barMeasureState;
     private static int barMeasureCount;
+    private static boolean barMeasurePosted;
     /**
      * Selected button of each bottom bar, since each activity has its own bar.
      * A bar is identified by its list of tab items.
@@ -387,6 +388,7 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     private static Object measuringBar;
+    private static boolean measuringBarComposed;
     private static boolean measuringBarHasSelection;
     /**
      * Label of the last selected button, used for a bar that has not composed its buttons yet.
@@ -601,12 +603,15 @@ public final class GlassNavigationBarPatch {
                         lastSelectedBarLabel = label.patch_getLabel();
                     }
                     measureBarsAgain();
-                } else if (selected) {
-                    measuringBarHasSelection = true;
-                    final String text = label.patch_getLabel();
-                    if (setBarSelection(measuringBar, text)) {
-                        lastSelectedBarLabel = text;
-                        measureBarsAgain();
+                } else {
+                    measuringBarComposed = true;
+                    if (selected) {
+                        measuringBarHasSelection = true;
+                        final String text = label.patch_getLabel();
+                        if (setBarSelection(measuringBar, text)) {
+                            lastSelectedBarLabel = text;
+                            measureBarsAgain();
+                        }
                     }
                 }
             } catch (Exception ex) {
@@ -733,6 +738,7 @@ public final class GlassNavigationBarPatch {
             }
 
             measuringBar = items;
+            measuringBarComposed = false;
             measuringBarHasSelection = false;
 
             final BarSelection selection = findBarSelection(items);
@@ -766,12 +772,15 @@ public final class GlassNavigationBarPatch {
         // All buttons are composed before the first one is measured.
         if (measuringBar != null && measured.isEmpty()) {
             try {
-                // A bar that never had a selected button only needs to measure again
-                // if it used the label of another bar.
-                final boolean isNewBar = findBarSelection(measuringBar) == null;
-                if (!measuringBarHasSelection && setBarSelection(measuringBar, null)
-                        && (!isNewBar || barItemWidths != null)) {
-                    measureBarsAgain();
+                // Keep the stored selection if the buttons did not compose in this measure pass.
+                if (measuringBarComposed && !measuringBarHasSelection) {
+                    // A bar that never had a selected button only needs to measure again
+                    // if it used the label of another bar.
+                    final boolean isNewBar = findBarSelection(measuringBar) == null;
+                    if (setBarSelection(measuringBar, null)
+                            && (!isNewBar || barItemWidths != null)) {
+                        measureBarsAgain();
+                    }
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "getBarItemWidth failure", ex);
@@ -970,7 +979,19 @@ public final class GlassNavigationBarPatch {
     }
 
     private static void measureBarsAgain() {
-        getBarMeasureState().patch_setValue(++barMeasureCount);
+        if (measuringBar == null) {
+            getBarMeasureState().patch_setValue(++barMeasureCount);
+            return;
+        }
+
+        // State writes during a measure pass are ignored by the current pass; post for the next frame.
+        if (!barMeasurePosted) {
+            barMeasurePosted = true;
+            Utils.runOnMainThread(() -> {
+                barMeasurePosted = false;
+                getBarMeasureState().patch_setValue(++barMeasureCount);
+            });
+        }
     }
 
     /**
