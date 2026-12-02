@@ -179,7 +179,7 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_crossfade_screen_summary">Şarkıları bi hev re kêrkirin</string>
   <string name="morphe_music_crossfade_enabled_title">Gerhezkirin çêbike</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Ji bo bikaranîna crossfade, \'Default client\' a \'Spoof video streams\' biguhere bo \'TV Simply\' an \'visionOS\'</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">Ji bo bikaranîna crossfade, \'Default client\' a \'Spoof video streams\' biguherîne bo \'TV Simply\' an \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Pêwaya girîng</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Hêz yekser</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Dûrî kêmasî</string>
@@ -208,9 +208,9 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Crossfade bi vê clienta streamê spoof re naxebite</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade gava ku casting tê kirin vekirî nayê</string>
   <string name="morphe_music_crossfade_about_how_title">Çawa dixebite</string>
-  <string name="morphe_music_crossfade_about_how_summary">"Crossfade dawiya straneke bi destpêka ya din re diguhêre, bi bikaranîna dirêjî û xaniyên we
+  <string name="morphe_music_crossfade_about_how_summary">"Crossfade dawiya ya dawîya straneke bi destpêka ya din re, bi bikaranîna dirêjî û xaniyên we
 
-Li ser pêşxistina otomatîk û li ser derbasbûna destkarî dixebite, her yek bi guhertina xwe. Di pêşxistina otomatîk de, tevliheviyê çend saniyan beriya dawiya stranê dest pê dike"</string>
+Ew li ser auto-advance û li ser skip-a destkîşî dixebite, her yek bi guhertina xwe. Li ser auto-advance, tevlihevbûn çend saniyan berî dawiya stranê dest pê dike"</string>
   <string name="morphe_music_crossfade_about_quirks_title">Sînoryet</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"Vîdyoyên muzîkê gava crossfade vekirî be tenê wekî deng lê didin. Ji bo rawestandina crossfade û temaşekirina vîdyoyê, shuffle bi dirêjî bidar xine
 
@@ -223,8 +223,8 @@ Ekranê qiflkirî an agahdariyên (notification) dikare di navbera guherînê de
 Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyoyan reş bihêle. Rawestandina crossfade berî ku tu stranê hilbijêrî, vê yekê rêdigire"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nihêr nayê kirin</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Castkirin an mirroringkirina audio (Chromecast, mirroringkirina ekranê an audio)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kreya xwedî</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Taybeta crossfade ji aliyê VazerOG ve hatî çêkirin</string>
+  <string name="morphe_music_crossfade_about_credit_title">Spasdarî</string>
+  <string name="morphe_music_crossfade_about_credit_summary">Taybetmendiya Crossfade ji aliyê VazerOG ve</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Rewindê bikin, rewşa dublêkirinê</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -399,7 +399,7 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_navigation_bar_glass_size_title">Mezîbûn û stîla şirîta navîgasyona şûşeyî</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Bilendî, width, spaceya butonan, opacity û ronahiya çarmandana şirîta navîgasyona şûşeyî bi pêşkeftneyekê régler bike. Butonên ku di widtha ekranê de nayên girtin, veşartî ne</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Bluriya şûşeyî</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Rûpela piştê şirîta navîgasyona şûşeyî çi qas blur bûye (Android 14 û piştr). Li 0 rûpel bi zelalî xuya dike, û berî Android 14 rûpel veşartî ye</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Kaç rû rûpela pişt şirîta navbeyna şûşeyî hatiye blurkirin (Android 12 û paşê). Li ser 0 rûpel bi şêweyekî zelal xuya dibe, û beriya Android 12 rûpel hatiye girtin</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Şefafiya ronahî</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Şirîta navbareyê ya şefaf li şûma tariyê spî dike, ji bo şefafiyeke ronaktir û zelaltir</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Rengê wêne ya albûmê</string>
@@ -412,7 +412,7 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_miniplayer_glass_style_title">Stîla miniplayerê şûşeyî</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Radyusa kune-yên, paddinga wêne, ronahiya çarmandanê û opacityya miniplayerê şûşeyî bi pêşkeftneyekê régler bike</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Paddinga wêne</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Rûpela piştê miniplayerê şûşeyî çi qas blur bûye (Android 14 û piştr). Li 0 rûpel bi zelalî xuya dike, û berî Android 14 rûpel veşartî ye</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Kaç rû rûpela pişt miniplayerê şûşeyî hatiye blurkirin (Android 12 û paşê). Li ser 0 rûpel bi şêweyekî zelal xuya dibe, û beriya Android 12 rûpel hatiye girtin</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Miniplayerê şûşeyî li şuweya tarî bi rengê spî dike, ji bo şûşeyek ronaktir û zelavtir</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Miniplayerê şûşeyî bi rengê wêne ya albûma stranêya ku play dibe rengîn dike</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Wêne ya zivirî</string>
@@ -491,48 +491,6 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling bi xwezayî karanîna YouTube Music ya we bi profîla we ya Last.fm an ListenBrainz re hevdeng dike.
 
 Ji bo ku bêyî astengiyê scrobbling li ser lîstikên paşnavê were hevdengkirin, pê ewle bibin ku karanîna pîlê ya YouTube Music wek \"Nerêkûkirî\" hatî destnîşankirin."</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Traka ya çalînan li ser profîla xwe ya Discord nîşan bide</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence çalak bike</string>
-  <string name="morphe_music_discord_rpc_account_title">Hesaba Discord</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Wek %s têketin</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nehatine ketin. Ji bo têketinê bitikîne</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Pêdivî nîn e, appa Discord li ser vê ampirê trackê nîşan dide. Ji her halê ve ji bo têketinê bitikîne</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Neşiyayî ketin Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Neşiyayî ketin Discord, tu browserên web tune ne</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Nîşandan</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Demîşekên wextî nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Dema derbasbûyî û ya mayî ya trackê nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Navê albûmê nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Navê albûmê bi hunera wê re nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Bişkoja nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Bişkojekê nîşan bide ku trackê di YouTube Music de veke</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Gava rawestaye veşêre</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Gava lîstina trackê rawestaye, wê ji profileya xwe rake</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata paqij bike</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Têkiliyên bêwexe wekî \"Official Video\", \"Remastered\" û \"- Topic\" rake</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Navê aktivîteyê</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Hunermend</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Sernavê stranê</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Hêla yekem</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Hêla duyem</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Navê bişkopeyê</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Nivîsa bişkopeyê ya ku trackê vedike</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence tracka ku tê lîstinkirin li ser profîla te ya Discord nîşan dide
-
-Heke appa Discord li ser vê ampirê hatibe sazkirin, ew trackê li ser hesabê ku tê de hatine têketin nîşan dide. Wesa nebe, bi hesaba xwe ya Discord têkeve
-
-Heke track nîşan nede, di mîhengên Privacy ya Activity ya Discord de \"Share your detected activities with others\" veke
-
-Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê ya YouTube Music bike \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Trackên hunermendan ku civakê wekî AI ragihandine derbas bike</string>
@@ -588,6 +546,7 @@ Database bi lisansa ODC Open Database License (ODbL) ye. Tomarên ji Soul Over A
   <string name="morphe_music_lyrics_section_font_animation_title">Font û animated</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Formatkirina nivîsê</string>
   <string name="morphe_music_lyrics_section_visibility_title">Dixuyandin</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Kart û ekrana tam</string>
   <string name="morphe_music_lyrics_section_sync_title">Senkronîzasyon</string>
   <string name="morphe_music_lyrics_section_panel_title">Panel</string>
   <string name="morphe_music_lyrics_source_all_disabled">Hemû dabinkaran hatin betalkirin - lyricên avakirî û lyricên entegre</string>
@@ -642,6 +601,10 @@ Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab 
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Cache\'a Beşa AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Cacheya Beşa AI Paqij Bike</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d setên beşan)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Cache-a AI ya Kartan</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Paqij kirina Cache-a AI ya Kartan</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d yek</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">%1$s MB (%2$d yek) ji kartên çîrok û peyvirên cache yên li ser vê amûrê werin jêbirin?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Cacheya Offset a Gegere</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Cacheya Offset a Gegere Paqij Bike</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d offsetên trackên hatine savekirin</string>
@@ -722,6 +685,9 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_show_current_button_summary">Gava tu bi dest lyrican dixeve, bişkojekê nîşan dide ku vedigere ser rêxa ku tê stran kirin</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Bişkoja tam-ekranê nîşan bide</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Gava tu gotinan bi destê xwe dixeve, bişkojekê nîşan dide ku gotinan fireh dikeye tam-ekranê</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Divoka di tam-ekranê ya horizontal</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Divoka albûmê li kêleka gotinên stranê di modê horizontal de nîşan dide; ji bo ku gotinên stranê tevahiyaleberiyê bi kar bînin, vê veguherîne</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Stîlê divokê:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Gotinên tam-ekran</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Ji tam-ekranê derkeve</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Translîterasyonê çalak bike</string>
@@ -759,7 +725,57 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Wergerîne</string>
   <string name="morphe_music_lyrics_share_layer_bg">Paşperpîş</string>
+  <string name="morphe_music_lyrics_share_layer_date">Rîkxan</string>
+  <string name="morphe_music_lyrics_share_layer_time">Saet</string>
+  <string name="morphe_music_lyrics_share_time_clock">Saeta saatekê</string>
+  <string name="morphe_music_lyrics_share_time_period">Demên rojê (piştî nîvro)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Saeta edebî</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Nîvşev</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Saetên Şevê</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Ronahiya Yekem</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Sibeya Zû</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Sibe</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Nîvroya Bilind</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Pişt nîvro</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Pişt nîvroya Dereng</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Şevbon</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Êvar</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Şeva herê</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Nîvê şevê</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Rojên hefteyê</string>
+  <string name="morphe_music_lyrics_share_guess">Binê</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Stranê binê?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Stranê binê! Pirse li vir e.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Gotinên stranê</string>
+  <string name="morphe_music_lyrics_share_mode_story">Çîrok</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Ebra Peyvan</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Peyvir</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Hêl</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Çîrok</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Hook</string>
+  <string name="morphe_music_lyrics_share_layer_source">Çavkanî</string>
+  <string name="morphe_music_lyrics_share_layer_background">Paşzemîn</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Wêne</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Derxistina peyviran...</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Nebûnele derxistina peyviran</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Avleya peyvên cloudê tê avakirin…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Tu peyv ji bo cloudê tune ne</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Stopwordsên Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Peyvên ku ji hêla word clouda lokal ve hatine paşguhkirin. Ji bo edîtkirinê lê bitikîne</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Peyvên paşguhkirî (bi virg, spasiyê an jî xeta nû veqetandî)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Navên Taybet ên Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Navên ku ji word clouda lokal hatine derxistin. Ji bo edîtkirinê lê bitikîne</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Navên taybet (bi virg, spasiyê an jî xeta nû veqetandî)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Parametrên Şêwaza Berga</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Hemû parametreyên presetên pûşdan di yek JSON&amp;da. Ji bo edîtkirinê lê bitikîne</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">JSON­ê Parametran</string>
+  <string name="morphe_music_lyrics_share_story_loading">Çîrok tê avakirin…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Çîrok nehat avakirin</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Wêneya gotinan</string>
+  <string name="morphe_music_lyrics_share_source_line">Ji %1$s hat çêkirin</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Ji hêla AI­ê ve hat çêkirin</string>
   <string name="morphe_music_lyrics_share_custom_color">Rengê taybet</string>
+  <string name="morphe_music_lyrics_share_text_color">Rengê nivîsa gotinan</string>
   <string name="morphe_music_lyrics_share_photo_failed">Wêna hatî seçkirin nehat barkirin</string>
   <string name="morphe_music_lyrics_share_card_cta">Karta parve bike</string>
   <string name="morphe_music_lyrics_copy_text_cta">Tekst kopî bike</string>
@@ -772,6 +788,8 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Peyvên Çînî (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Parçekirina peyvên Çînî (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterasyona Yewnanî, Slavî Kirîlî (bi Rusî, Ukrayînî, Bulgarî, Serbî, Belarusî, Makedonî), Gurcî, Ermenî, Îbranî, Erebî, Amharî û Suryanî (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: peyvên fonksiyonan ji bo 58 zimanan, ji hêla ewriya peyvan ve têne bikaran­în (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Navên taybet: navên kes, cih û saziyan di 400+ zimanan de, ku ji hêla ewriya peyvan ve têne bikaranîn (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Xwendina %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Bişkoja Nûkirinê nîşan bide</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Ji bo guhartina berhevê gotinên din bitapîne; ji bo lêgerîna gotinan bi navê stran û hunermend dirêj bitapîne</string>
@@ -785,8 +803,11 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_written_by">Ji rêveberê: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Peyv an heceyên senkronize kirî nîşan bide</string>
   <string name="morphe_music_lyrics_word_sync_summary">Dema ku hebin, pêşînî bide gotinên peyv bi peyv. Dema ku gotin demên peyvan hildigirin, her peyv an heceyê li gorî muzîkê nîşan dide</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Peydaniyên hevseng bi awayekî nerm animate bike</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Her peyvekî bi şûveyek nerm, ronahî û hinekî bilindkirinê nîşan dide gava ku tê stran kirin. Ji bo parastina bataryayê yan jî ji bo tijekirineke tûj li ser amûrên hêdî, vegire</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Şêwazê ronîkirina peyvan</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Veguhertina nerm û ronahî</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Veguhertina tûnd</string>
+  <string name="morphe_music_lyrics_word_anim_character">Sînorên karakteran</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Scrollinga springê bikar bîne</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Lyrican bi fîzîka springê dixeve, û her rêxê hinekî piştî ya jorîn dixeve. Ji bo parastina bataryayê li ser amûrên hêdî veguherîne</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Srolkirina aram</string>
@@ -938,6 +959,10 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliteratorê ICU</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Beşan bi AI detekte bike</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Tenê tê bikaranîn gava dabinker tuyî nivîsên beşan wekî Chorus yan Verse nafiriste, ku modela we ya li gorî OpenAI piştrast dike. Edîtkirina rêyê her wiha prompta wê vekire</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI ji bo kartên parvekirinê</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Gotinên hatine hilbijartin wek çîrok kurt bike û elementên Peyva Sere ji bo kartên Çîrokê derxe. Bi edîtkirina rêzê, endpoint-a OpenAI-compatible û her du promptên wê tên konfîgurasyon</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Prompt-a Çîrokê</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Prompta Peyvên Sereke</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL-ê endpoint-ê API (mînak: https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholder: {task}, {language}, {title}, {artist}, {count}, {lines}. Yênên nezan hatine hiştin wekî ku hatine nivîsandin</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Mîheng hate tomarkirin, lê xalê dawî yê AI hîn neyê bikaranîn</string>
@@ -981,4 +1006,71 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_rim_brightness_title">Ronahiya rim</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Tag</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 sekund</string>
+  <string name="morphe_crossfade_duration_150ms">150 mîlîsaniyeyan</string>
+  <string name="morphe_crossfade_duration_400ms">400 mîlîsaniyeyan</string>
+  <string name="morphe_crossfade_duration_600ms">600 mîlîsaniyeyan</string>
+  <string name="morphe_crossfade_duration_800ms">800 mîlîsaniyeyan</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade demê casting dikî</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Di dema castingê de crossfade nayê piştgirîkirin. Hûn dikarin hîn jî cast bikin, û stran dê bêyî crossfade biguherin heta hûn castingê rawestînin.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Crossfade li ser seek</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Dema tu seek dikî, li şûna bazidana rasterast, bi hêdî ber bi pozîsiyona nû ve tê</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Fade out di rawestandinê de</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Berî rawestandinê, deng bi hêdî kêm dike, di nav têgeha ku aplikasyonek din deng anî</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Dirêjiya fade ya rawestandin û berdewamkirinê</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Fade in di berdewamkirinê de</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Dema ku lîstik piştî rawestandinê berdewam dike, deng bi hêdî bilind dike</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Dirêjhiya crossfade ya seek</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade du stranan bi yek carê lêdide, ku streaminga niha nikare vê bikar bîne. Pêdivî ye ku 'Spoof video streams' bi klîyentê 'TV Simply' ve were veşandin.
+
+Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hûn ji mîhengan derkevin."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Veşande</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Derkêverê PoToken ê derve (PotHelper) nayê bikaran gava \'Spoof video streams\' vekirî be.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Crossfade saz bike</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Ji bo Crossfade patchê \'Spoof video streams\' pêwîst e. Appê dîsa bi wê re patch bike.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Traka ya çalînan li ser profîla xwe ya Discord nîşan bide</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence tracka ku tê lîstinkirin li ser profîla te ya Discord nîşan dide
+
+Heke appa Discord li ser vê ampirê hatibe sazkirin, ew trackê li ser hesabê ku tê de hatine têketin nîşan dide. Wesa nebe, bi hesaba xwe ya Discord têkeve
+
+Heke track nîşan nede, di mîhengên Privacy ya Activity ya Discord de \"Share your detected activities with others\" veke
+
+Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê ya YouTube Music bike \"Unrestricted\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Hesaba Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Neşiyayî ketin Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Neşiyayî ketin Discord, tu browserên web tune ne</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Pêdivî nîn e, appa Discord li ser vê ampirê trackê nîşan dide. Ji her halê ve ji bo têketinê bitikîne</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Wek %s têketin</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nehatine ketin. Ji bo têketinê bitikîne</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Navê aktivîteyê</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Hunermend</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Sernavê stranê</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Navê bişkopeyê</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Nivîsa bişkopeyê ya ku trackê vedike</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Hêla yekem</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Nîşandan</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence çalak bike</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Gava rawestaye veşêre</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Gava lîstina trackê rawestaye, wê ji profileya xwe rake</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata paqij bike</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Têkiliyên bêwexe wekî \"Official Video\", \"Remastered\" û \"- Topic\" rake</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Navê albûmê nîşan bide</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Navê albûmê bi hunera wê re nîşan bide</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Bişkoja nîşan bide</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Bişkojekê nîşan bide ku trackê di YouTube Music de veke</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Demîşekên wextî nîşan bide</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Dema derbasbûyî û ya mayî ya trackê nîşan bide</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Hêla duyem</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Peydaniyên hevseng bi awayekî nerm animate bike</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Her peyvekî bi şûveyek nerm, ronahî û hinekî bilindkirinê nîşan dide gava ku tê stran kirin. Ji bo parastina bataryayê yan jî ji bo tijekirineke tûj li ser amûrên hêdî, vegire</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">Li ser YouTube Music lê bide</string>
+  <string name="morphe_music_open_spotify_links_searching">Li YouTube Music digere</string>
+  <string name="morphe_music_open_spotify_links_not_found">Li ser YouTube Music nehat dîtin</string>
+  <string name="morphe_music_open_spotify_links_no_link">Tu lêkdanên Spotify nehatin dîtin</string>
 </resources>

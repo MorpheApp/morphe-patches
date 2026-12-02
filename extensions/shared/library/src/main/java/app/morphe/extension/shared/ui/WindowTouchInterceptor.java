@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.holdgesture;
+package app.morphe.extension.shared.ui;
 
 import android.view.ActionMode;
 import android.view.KeyEvent;
@@ -28,16 +28,16 @@ import java.util.List;
  * Sees every touch and key of a window before the views do, and can keep them from the views.
  * Everything else goes to the callback the window had before.
  */
-final class WindowTouchInterceptor implements Window.Callback {
+public final class WindowTouchInterceptor implements Window.Callback {
 
-    interface TouchHandler {
+    public interface TouchHandler {
         /**
          * @return True to keep the event from the views of the window.
          */
         boolean onWindowTouchEvent(WindowTouchInterceptor source, MotionEvent event);
     }
 
-    interface KeyHandler {
+    public interface KeyHandler {
         /**
          * @return True to keep the event from the views of the window.
          */
@@ -46,18 +46,22 @@ final class WindowTouchInterceptor implements Window.Callback {
 
     private final Window.Callback wrapped;
     private final TouchHandler handler;
+    @Nullable
     private final KeyHandler keyHandler;
 
-    private WindowTouchInterceptor(Window.Callback wrapped, TouchHandler handler, KeyHandler keyHandler) {
+    private WindowTouchInterceptor(Window.Callback wrapped, TouchHandler handler,
+                                   @Nullable KeyHandler keyHandler) {
         this.wrapped = wrapped;
         this.handler = handler;
         this.keyHandler = keyHandler;
     }
 
     /**
+     * @param keyHandler Null if keys are not handled.
      * @return The interceptor that is now the callback of the window.
      */
-    static WindowTouchInterceptor install(Window window, TouchHandler handler, KeyHandler keyHandler) {
+    public static WindowTouchInterceptor install(Window window, TouchHandler handler,
+                                                 @Nullable KeyHandler keyHandler) {
         final WindowTouchInterceptor interceptor =
                 new WindowTouchInterceptor(window.getCallback(), handler, keyHandler);
         window.setCallback(interceptor);
@@ -67,7 +71,7 @@ final class WindowTouchInterceptor implements Window.Callback {
     /**
      * Sends an event to the views of the window without asking the handler.
      */
-    void dispatchToViews(MotionEvent event) {
+    public void dispatchToViews(MotionEvent event) {
         wrapped.dispatchTouchEvent(event);
     }
 
@@ -81,7 +85,7 @@ final class WindowTouchInterceptor implements Window.Callback {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (keyHandler.onWindowKeyEvent(this, event)) {
+        if (keyHandler != null && keyHandler.onWindowKeyEvent(this, event)) {
             return true;
         }
         return wrapped.dispatchKeyEvent(event);

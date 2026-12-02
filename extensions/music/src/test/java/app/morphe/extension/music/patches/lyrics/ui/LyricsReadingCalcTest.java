@@ -31,6 +31,23 @@ public class LyricsReadingCalcTest {
         LyricsTestEnv.bootstrap();
     }
 
+    @Test
+    public void perWordReadingStripsBidiControls() {
+        LyricsLine line = new LyricsLine(0, 600, "لما شوفتها", List.of(
+                new Word(0, 300, "لما"),
+                new Word(300, 600, "شوفتها")));
+        LyricsLine romanized = new LyricsLine(0, 600, "Lma shwftha", List.of(
+                new Word(0, 300, "Lma", "\u200ELma\u200F", false),
+                new Word(300, 600, "shwftha", "shwftha", false)));
+
+        LyricsReadingCalc.Reading reading = LyricsReadingCalc.readingFor(
+                line, 0, List.of(romanized), true, null);
+
+        assertEquals("Lma shwftha", reading.text());
+        assertNotNull(reading.spans());
+        assertEquals(2, reading.spans().size());
+    }
+
     private static List<WordTiming> perCharacterTimings(String text) {
         List<WordTiming> timings = new ArrayList<>();
         for (int i = 0; i < text.length(); i++) {
@@ -567,7 +584,7 @@ public class LyricsReadingCalcTest {
                 app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector.contains(
                         shareRom, Character.UnicodeScript.HIRAGANA)
                         || app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector.contains(
-                                shareRom, Character.UnicodeScript.HAN));
+                        shareRom, Character.UnicodeScript.HAN));
         assertTrue(shareRom.toLowerCase(java.util.Locale.ROOT).contains("itsumo"));
         assertTrue(shareRom.toLowerCase(java.util.Locale.ROOT).contains("doo"));
     }

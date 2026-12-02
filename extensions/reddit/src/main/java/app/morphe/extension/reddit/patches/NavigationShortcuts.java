@@ -53,7 +53,7 @@ public final class NavigationShortcuts {
 
     private static final class Shortcut {
         final String id;
-        final String labelKey;
+        final int labelId;
         final String editorLabelKey;
         /**
          * Name of the Reddit icon.
@@ -61,13 +61,19 @@ public final class NavigationShortcuts {
         final String iconName;
         @Nullable
         final String link;
+        /**
+         * Screen classes of the opened page, if the button is selected while the page is shown.
+         */
+        final String[] screenClasses;
 
-        Shortcut(String id, String labelKey, String editorLabelKey, String iconName, @Nullable String link) {
+        Shortcut(String id, String labelKey, String editorLabelKey, String iconName, @Nullable String link,
+                 String... screenClasses) {
             this.id = id;
-            this.labelKey = labelKey;
+            this.labelId = ResourceUtils.getStringIdentifier(labelKey);
             this.editorLabelKey = editorLabelKey;
             this.iconName = iconName;
             this.link = link;
+            this.screenClasses = screenClasses;
         }
     }
 
@@ -76,7 +82,8 @@ public final class NavigationShortcuts {
                     "morphe_navigation_bar_shortcut_favorite",
                     "morphe_navigation_bar_shortcut_favorite_editor",
                     "rslash",
-                    null),
+                    null,
+                    "com.reddit.screens.pager.v2.SubredditPagerV2Screen"),
             new Shortcut("ShortcutChat",
                     "morphe_navigation_bar_shortcut_chat",
                     "morphe_navigation_bar_shortcut_chat_editor",
@@ -116,7 +123,9 @@ public final class NavigationShortcuts {
                     "morphe_navigation_bar_shortcut_custom_feed",
                     "morphe_navigation_bar_shortcut_custom_feed",
                     "customfeed",
-                    null),
+                    null,
+                    "com.reddit.screen.customfeed.customfeed.CustomFeedScreen",
+                    "com.reddit.feeds.custom.impl.screen.CustomFeedPostsScreen"),
     };
 
     /**
@@ -195,7 +204,7 @@ public final class NavigationShortcuts {
                 continue;
             }
             Object model = factory.patch_newShortcutTab(
-                    ResourceUtils.getStringIdentifier(shortcut.labelKey),
+                    shortcut.labelId,
                     ICON_COMPOSABLE_KEY + i,
                     new IconContent(shortcutIcon));
             list.add(model);
@@ -222,6 +231,11 @@ public final class NavigationShortcuts {
             return false;
         }
 
+        // The page of the shortcut is already shown.
+        if (NavigationShortcutHighlight.isSelected(shortcut.labelId)) {
+            return true;
+        }
+
         if (MORPHE_ID.equals(shortcut.id)) {
             RedditActivityHook.openSettings();
             return true;
@@ -243,9 +257,15 @@ public final class NavigationShortcuts {
             return true;
         }
 
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
-        intent.setPackage(activity.getPackageName());
-        activity.startActivity(intent);
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
+            intent.setPackage(activity.getPackageName());
+            activity.startActivity(intent);
+            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.screenClasses);
+        } catch (Exception ex) {
+            // Handled here, otherwise the app would open the tab the shortcuts use.
+            Logger.printException(() -> "Failed to open shortcut: " + shortcut.id, ex);
+        }
         return true;
     }
 

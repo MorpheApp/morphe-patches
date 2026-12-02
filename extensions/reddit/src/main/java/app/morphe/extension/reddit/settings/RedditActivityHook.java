@@ -299,7 +299,11 @@ public class RedditActivityHook {
         return null;
     }
 
-    private static Activity unwrapActivity(Object object) {
+    /**
+     * @return The activity a Context wraps, or null if the object is not a Context of an activity.
+     */
+    @Nullable
+    public static Activity unwrapActivity(@Nullable Object object) {
         Object context = object;
         while (context instanceof ContextWrapper) {
             if (context instanceof Activity) {

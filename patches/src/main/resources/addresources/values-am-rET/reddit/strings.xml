@@ -16,56 +16,159 @@ Second \"item\" text"</string>
 
 -->
 <resources>
-  <string name="reddit_privacy_policy">የReddit የግላዊነት ፖሊሲ</string>
-  <string name="morphe_google_signin_not_available_toast">የGoogle መግቢያ አይቻልም። ለመግባት ኢሜል ይጠቀሙ</string>
-  <string name="morphe_app_downgrade_dialog_title">የስሪት ዝቅ ማድረግ አይደገፍም</string>
-  <string name="morphe_app_downgrade_dialog_message">"ይህ የReddit ጭነት ከ&lt;b&gt;%1$s&lt;/b&gt; ወደ &lt;b&gt;%2$s&lt;/b&gt; ዝቅ ተደርጓል
-&lt;br/&gt;&lt;br/&gt;
-ከአዲስ ስሪት የተገኙ የመተግበሪያ መረጃዎች ከድሮ ስሪቶች ጋር አይሰሩም እና አፑ በትክክል ላይሰራ ይችላል።
-&lt;br/&gt;&lt;br/&gt;
-የድሮውን ስሪት ለመጠቀም፣ መጀመሪያ Redditን &lt;b&gt;ያራግፉ (uninstall)&lt;/b&gt; እና ከዚያ የድሮውን ስሪት ይጫኑ።"</string>
-  <string name="morphe_app_downgrade_dialog_open_app_info">የአፑን መረጃ ክፈት</string>
-  <string name="morphe_ads_screen_summary">የፊድ እና የኮሜንት ማስታወቂያዎች</string>
-  <string name="morphe_feed_screen_title">ፊድ</string>
-  <string name="morphe_feed_screen_summary">የመነሻ ገጽ ታቦች፣ ማደስ፣ ማሳያ፣ መደርደሪያዎች፣ ማጣሪያዎች እና ፍለጋ</string>
-  <string name="morphe_feed_section_tabs_title">የመነሻ ገጽ ታቦች</string>
-  <string name="morphe_feed_section_refresh_title">ማደስ እና ማሸብለል</string>
-  <string name="morphe_feed_section_display_title">ማሳያ</string>
-  <string name="morphe_feed_section_shelves_title">መደርደሪያዎች እና ዋና ዋና ነጥቦች</string>
-  <string name="morphe_feed_section_search_title">ፍለጋ</string>
-  <string name="morphe_posts_screen_title">ጽሁፎች</string>
-  <string name="morphe_posts_screen_summary">ቁልፎች፣ የእጅ ምልክቶች እና ንባብ</string>
-  <string name="morphe_posts_section_buttons_title">ቁልፎች</string>
-  <string name="morphe_posts_section_gestures_title">የእጅ ምልክቶች</string>
-  <string name="morphe_posts_section_reading_title">ንባብ</string>
-  <string name="morphe_posts_section_post_page_title">የፖስት ገጽ</string>
-  <string name="morphe_comments_screen_title">አስተያየቶች</string>
-  <string name="morphe_comments_screen_summary">ቦቶች፣ ፍሌሮች፣ ማጠፍ እና የጎን መስመሮች</string>
-  <string name="morphe_media_screen_title">ሚዲያ</string>
-  <string name="morphe_media_screen_summary">የሚዲያ ተመልካች፣ ቪዲዮ እና ውርዶች</string>
-  <string name="morphe_media_section_video_title">ቪዲዮ</string>
-  <string name="morphe_media_section_downloads_title">ውርዶች</string>
-  <string name="morphe_navigation_screen_title">ትራንስፖርት</string>
-  <string name="morphe_navigation_screen_summary">የትራንስፖርት ባር፣ የላይኛው ባር እና የጎን ባር</string>
-  <string name="morphe_general_title">ጠቅላላ</string>
-  <string name="morphe_general_screen_summary">ቲም፣ ፎንቶች፣ የአፕ አይኮን፣ ስክሪን እና ፖፕአፖች</string>
-  <string name="morphe_general_section_theme_fonts_title">ቲም እና ፎንቶች</string>
-  <string name="morphe_general_section_screen_title">ስክሪን</string>
-  <string name="morphe_general_section_popups_banners_title">ፖፕአፖች እና ባነሮች</string>
-  <string name="morphe_misc_screen_summary">ኢምፖርት/ኤክስፖርት፣ ቋንቋ፣ ሊንኮች፣ ማጋራት፣ ግላዊነት እና ዲበጊንግ</string>
-  <string name="morphe_misc_section_links_title">ሊንኮች</string>
-  <string name="morphe_misc_section_sharing_title">ማጋራት</string>
-  <string name="morphe_misc_section_privacy_title">ግላዊነት</string>
-  <string name="morphe_hide_post_ads_title">የፊድ ማስታወቂያዎችን ደብቅ</string>
+  <!-- ad.hideAdsPatch -->
   <string name="morphe_hide_comment_ads_title">የአስተያየት ማስታወቂያዎችን ደብቅ</string>
-  <string name="morphe_navigation_bar_style_screen_title">የባር ስታይል</string>
-  <string name="morphe_navigation_bar_category_behavior">ባህሪ</string>
+  <string name="morphe_hide_post_ads_title">የፊድ ማስታወቂያዎችን ደብቅ</string>
+  <!-- font.customFontPatch -->
+  <string name="morphe_custom_font_title">ብጁ ፎንት</string>
+  <string name="morphe_custom_font_summary">ከታች ካለው አድራሻ ብጁ TTF ወይም OTF የፎንት ፋይል ያጫኑ። ይህንን ማብራት የስርዓቱን ፎንት አስገድድ የሚለውን ያጠፋዋል</string>
+  <string name="morphe_custom_font_failed_to_load">ብጁ ፎንቱን ለመጫን አልተቻለም። ሌላ ፋይል ይምረጡ</string>
+  <string name="morphe_custom_font_file_path_title">የብጁ ፎንት ፋይል</string>
+  <string name="morphe_custom_font_file_path_summary">TTF ወይም OTF የፎንት ፋይል ለመምረጥ ይጫኑ</string>
+  <string name="morphe_custom_font_invalid_file">እባክዎ .ttf ወይም .otf የፎንት ፋይል ይምረጡ</string>
+  <string name="morphe_custom_font_pick_file_first">መጀመሪያ ብጁ የፎንት ፋይል ይምረጡ</string>
+  <string name="morphe_custom_font_selected_font">የተመረጠው ፎንት - %s</string>
+  <!-- font.finerTextSizePatch -->
+  <string name="morphe_finer_text_size_title">የበለጠ ዝርዝር የጽሁፍ መጠን</string>
+  <string name="morphe_finer_text_size_summary">ቅንብሮች → ተደራሽነት → የጽሁፍ መጠንን ጨምር ከ 85% እስከ 200% በዝርዝር ደረጃዎች ይሄዳል</string>
+  <!-- font.forceSystemFontPatch -->
+  <string name="morphe_force_system_font_title">የስርዓቱን ፎንት አስገድድ</string>
+  <string name="morphe_force_system_font_summary">ከ Reddit Sans ወይም Roboto ይልቅ የመሳሪያውን የስርዓት ፎንት ይጠቀሙ። ይህንን ማብራት ብጁ ፎንትንም ያጠፋዋል</string>
+  <!-- layout.answers.hideAnswersPreviewPatch -->
+  <string name="morphe_hide_answers_preview_title">የመልሶች ቅድመ እይታን ደብቅ</string>
+  <string name="morphe_hide_answers_preview_summary">በፍለጋ ውጤቶች አናት ላይ የሚገኘውን የReddit መልሶች ቅድመ እይታ ይደብቃል</string>
+  <!-- layout.ask.hideAskButtonPatch -->
+  <string name="morphe_hide_ask_button_title">የAsk ቁልፍን ደብቅ</string>
+  <string name="morphe_hide_ask_button_summary">በፍለጋ አሞሌው ውስጥ ያለውን የAsk ቁልፍን ይደብቃል</string>
+  <!-- layout.automod.autoModeratorCommentsPatch -->
+  <string name="morphe_automoderator_comments_title">AutoModerator፣ ቦት እና የተpinned አስተያየቶች</string>
+  <string name="morphe_automoderator_comments_entry_show">አሳይ</string>
+  <string name="morphe_automoderator_comments_entry_collapse">ሰብስብ</string>
+  <string name="morphe_automoderator_comments_entry_hide">ደብቅ</string>
+  <!-- layout.autoscroll.feedAutoScrollPatch -->
+  <string name="morphe_feed_auto_scroll_title">የፊድ አውቶ-ስክሮል</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ፊዶች ፊዱን በቀስታ የሚያንሸራትተው የፕሌይ ቁልፍ ያሳያሉ። ፊዱን መንካት ስክሮሉን ያቆመዋል</string>
+  <string name="morphe_feed_auto_scroll_summary_off">ፊዶች የፕሌይ ቁልፍ አያሳዩም</string>
+  <string name="morphe_feed_auto_scroll_speed_title">የአውቶ-ስክሮል ፍጥነት</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_slow">ዝግ ያለ</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_medium">መካከለኛ</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_fast">ፈጣን</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">በጣም ፈጣን</string>
+  <string name="morphe_feed_auto_scroll_start">ራስ-ሰር ዝርጋታን ጀምር</string>
+  <string name="morphe_feed_auto_scroll_stop">ራስ-ሰር ዝርጋታን አቁም</string>
+  <!-- layout.avatars.highQualityAvatarsPatch -->
+  <string name="morphe_high_quality_avatars_title">ከፍተኛ ጥራት ያላቸው አቫታሮች</string>
+  <string name="morphe_high_quality_avatars_summary">የተጠቃሚ አቫታሮችን በሙሉ ጥራት ያሳያል</string>
+  <!-- layout.backtoexit.disableRefreshOnBackPatch -->
+  <string name="morphe_disable_refresh_on_back_title">ለመውጣት ወደ ኋላ ሲመለሱ ማደስን አጥፋት</string>
+  <string name="morphe_disable_refresh_on_back_summary">በመነሻ ፊድ ላይ ወደ ኋላ መመለስ ወደ ላይ አያሸጋግርም እንዲሁም እንደገና አይጭንም። መተግበሪያውን ለመውጣት ወደ ኋላ ሁለት ጊዜ ይጫኑ</string>
+  <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">በሚንሸራተቱበት ጊዜ ባሩ እንዲታይ አድርግ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">በማሸብለል ወቅት የታችኛው የናቪጌሽን ባር እንዲታይ ያደርጋል</string>
+  <string name="morphe_swipe_bottom_bar_title">የታይነት ሁኔታውን ለመቀየር ባሩን ያንሸራትቱ</string>
+  <string name="morphe_swipe_bottom_bar_summary">ሲያሸራትቱ እንዲደበቅ ከፈለጉ የታችኛውን የናቪጌሽን ባር ወደ ታች ያንሸራትቱ፣ ወይም እንዲታይ ለማቆየት ወደ ላይ ያንሸራትቱ</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">ሲያሸራትቱ የናቪጌሽን ባሩ ይታያል</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">ሲያሸራትቱ የናቪጌሽን ባሩ ይደበቃል</string>
+  <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ከፍተኛ ኮንትራስት ያላቸው ቁልፎች</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ያልተመረጡትን የናቪጌሽን ባር ቁልፎች እና የላይኛዎቹን ታቦች ከግራ ይልቅ በብርሃን ሞድ ውስጥ በጥቁር እና በጨለማ ሞድ ውስጥ በነጭ ያሳያል</string>
+  <!-- layout.collapseall.collapseAllCommentsPatch -->
+  <string name="morphe_collapse_all_comments_title">ሁሉንም አስተያየቶች የሚደብቅ ቁልፍ</string>
+  <string name="morphe_collapse_all_comments_summary">ሁሉንም አስተያየቶች ለመደብቅ ወይም ለማስፋት ከአንድ ፖስት የአስተያየቶች ብዛት ጎን ቁልፍን ያሳያል</string>
+  <string name="morphe_collapse_all_comments_button">ሁሉንም አስተያየቶች ዝጋ ወይም ክፈት</string>
+  <string name="morphe_collapse_all_comments_scope_title">ቁልፉ የሚደብቀው ምን እንደሆነ</string>
+  <string name="morphe_collapse_all_comments_scope_entry_top_comments">ዋና ዋና አስተያየቶች (ሁሉንም ምላሾች ይደብቃል)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_replies">ምላሾች (ዋና ዋና አስተያየቶች ክፍት ይሆናሉ)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">የምላሾች ምላሾች (ቀጥተኛ ምላሾች ክፍት ይሆናሉ)</string>
+  <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_community_badges_title">የማህበረሰብ ባጆችን በኮሜንቶች ውስጥ ደብቅ</string>
+  <string name="morphe_hide_comment_community_badges_summary">በኮሜንት ጸሐፊዎች ስም አጠገብ ያለውን የማህበረሰብ ስኬት ባጅ ይደብቃል</string>
+  <string name="morphe_hide_comment_user_flairs_title">የተጠቃሚ ፍሌሮችን በኮሜንቶች ውስጥ ደብቅ</string>
+  <string name="morphe_hide_comment_user_flairs_summary">በኮሜንት ጸሐፊዎች ስም አጠገብ ያለውን ፍሌር ይደብቃል</string>
+  <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
+  <string name="morphe_colorize_comment_indent_lines_title">የአስተያየት መግቢያ መስመሮችን በቀለም ለይ</string>
+  <string name="morphe_colorize_comment_indent_lines_summary">ረጅም የውይይት ትስስሮችን በቀላሉ ለመከታተል ለእያንዳንዱ የመልስ ደረጃ የራሱ የሆነ የመስመር ቀለም ይሰጣል</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_title">የመስመር ቀለሞች</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">ቀስተ ደመና (ብሩህ)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">ፓስቴል (ለስላሳ)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">ደብዘዝ ያለ (ከገጹ ጋር የሚዋሃድ)</string>
+  <!-- layout.communities.hideCommunitiesShelfPatch -->
+  <string name="morphe_hide_communities_shelf_title">የማህበረሰቦች መደርደሪያን ደብቅ</string>
+  <string name="morphe_hide_communities_shelf_summary">በ subreddits ውስጥ ተዛማጅ ወይም የተጠቆሙ ማህበረሰቦችን መደርደሪያ ይደብቃል</string>
+  <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
+  <string name="morphe_hide_community_highlights_title">የማህበረሰብ ዋና ዋና ነጥቦችን ደብቅ</string>
+  <string name="morphe_hide_community_highlights_summary">በሰብሬዲቶች አናት ላይ የሚገኘውን የማህበረሰብ ዋና ዋና ነጥቦች ክፍል ይደብቃል</string>
+  <!-- layout.communitymenu.hideCommunityMenuBadgePatch -->
+  <string name="morphe_hide_community_menu_badge_title">የማህበረሰብ ሜኑ ባጅን ደብቅ</string>
+  <string name="morphe_hide_community_menu_badge_summary">በላይኛው በስተግራ በሚገኘው የማህበረሰብ ሜኑ ቁልፍ ላይ ያለውን ቀይ ነጥብ ይደብቃል</string>
+  <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+  <string name="morphe_content_type_filter_title">የይዘት ዓይነት ማጣሪያ</string>
+  <string name="morphe_content_type_filter_summary">በመነሻ እና በታዋቂ ፊዶች ውስጥ አንድ ዓይነት ፖስት ብቻ አሳይ። የሚዛመድ ፖስት የሌላቸው ገጾች አንድ ፖስት ይያዛሉ፣ ስለዚህ ፊዱ መጫናቱን ይቀጥላል። በክላሲክ እይታ ውስጥ ያሉ ፖስቶች ሁል ጊዜ ይታያሉ። GIF-ዎች እንደ ቪዲዮዎች ይቆጠራሉ። ለመተግበር ወደ ታች በመሳብ አድስ</string>
+  <string name="morphe_content_type_filter_entry_all">ሁሉም ፖስቶች</string>
+  <string name="morphe_content_type_filter_entry_videos">ቪዲዮዎች</string>
+  <string name="morphe_content_type_filter_entry_images">ምስሎች</string>
+  <string name="morphe_content_type_filter_entry_text">ጽሑፍ</string>
+  <string name="morphe_content_type_filter_entry_links">ሊንኮች</string>
+  <!-- layout.copytext.copyTextPatch -->
+  <string name="morphe_copy_text_title">ጽሑፍን ቅዳ</string>
+  <string name="morphe_copy_text_summary">በፖስቶች እና በኮሜንቶች ውስጥ ጽሁፎችን ለመምረጥ እና ለመቅዳት ያስችላል</string>
+  <!-- layout.doubletap.doubleTapUpvotePatch -->
+  <string name="morphe_double_tap_upvote_title">ለማድነቅ ሁለት ጊዜ ይንኩ</string>
+  <string name="morphe_double_tap_upvote_summary">በፊድ ውስጥ ያለን ጽሁፍ ለማድነቅ ሁለት ጊዜ ይንኩት። አንድ ጊዜ ሲነካ ጽሁፉ ከጥቂት ጊዜ በኋላ ይከፈታል፣ ስለዚህ ሁለቱን መለየት ይቻላል</string>
+  <!-- layout.emojireply.commentEmojiReplyPatch -->
+  <string name="morphe_comment_emoji_reply_title">በረጅም нажатие የኢሞጂ ምላሽ ስጥ</string>
+  <string name="morphe_comment_emoji_reply_summary">በኢሞጂ ለመመለስ አስተያየቱን ተጭነው ይያዙ። ኢሞጂው ወዲያውኑ ይለጠፋል። አንዳንድ ማህበረሰቦች በጣም አጫጭር ምላሾችን ያስወግዳሉ</string>
+  <string name="morphe_comment_emoji_reply_failed">ምላሹን መለጠፍ አልተቻለም</string>
+  <string name="morphe_comment_emoji_reply_more">ተጨማሪ ኢሞጂዎች</string>
+  <string name="morphe_comment_emoji_reply_sent">ለ %s ምላሽ ተሰጥቷል</string>
+  <!-- layout.feedscroll.keepFeedPositionPatch -->
+  <string name="morphe_keep_feed_position_title">የፊድ ቦታን ጠብቅ</string>
+  <string name="morphe_keep_feed_position_summary">አንድን ጽሁፍ፣ ምስል ወይም ቪዲዮ ከዘጉ በኋላ፣ የተከፈተው ጽሁፍ ወደ ላይ ከመሸጋገሩ ይልቅ የፊድ ቦታው እንዳይቀየር ያደርጋል</string>
+  <!-- layout.flair.flairFiltersPatch -->
+  <string name="morphe_flair_filters_title">የፍሌር ማጣሪያዎች</string>
+  <string name="morphe_flair_filters_summary">የማህበረሰብ ፍሌር ያላቸውን የፊድ ፅሁፎች ደብቅ። ማዛመድ የፊደላትን ትልቅ እና ትንሽነት ግምት ውስጥ አያስገባም</string>
+  <string name="morphe_flair_filters_hint">የማህበረሰብ ምልክት</string>
+  <string name="morphe_flair_filters_empty">ምንም የፍሌር ማጣሪያዎች የሉም</string>
+  <string name="morphe_flair_filters_invalid">የማህበረሰብ ስም እና ፍሌየር ያስገቡ፣ ለምሳሌ gaming::Discussion</string>
+  <string name="morphe_flair_filters_remember_seen_title">የታዩ ፍሌየሮችን አስታውስ</string>
+  <string name="morphe_flair_filters_remember_seen_summary">ከእነሱ የምልክት ማጣሪያዎችን ለመምረጥ፣ መተግበሪያው እስኪዘጋ ድረስ የፊድ ጽሁፎችን ምልክቶች ያስታውስ</string>
+  <string name="morphe_flair_filters_seen_title">የታዩ ፍሌየሮችን ምረጥ</string>
+  <string name="morphe_flair_filters_seen_summary">ከፊድ ፖስቶች ፍሌሮች ውስጥ የፍሌር ማጣሪያዎችን ይምረጡ</string>
+  <string name="morphe_flair_filters_seen_empty">እስካሁን ምንም ፍሌሮች አልታዩም። \"የታዩ ፍሌሮችን አስታውስ\" የሚለውን አብሩና ፊዱን ያስሱ</string>
+  <!-- layout.flair.showFlairsInHomeFeedPatch -->
+  <string name="morphe_show_flairs_in_home_feed_title">በመነሻ ፊድ ውስጥ ፍሌሮችን አሳይ</string>
+  <string name="morphe_show_flairs_in_home_feed_summary">በመነሻ የይዘት ፍሰት ውስጥ የጽሁፍ ፍሌር ምልክቶችን ያሳያል</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">አንዳንድ የይዘት ፍሰት ንጥሎች ፍሌር ላያሳዩ ይችላሉ</string>
+  <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <string name="morphe_full_width_feed_media_title">ሙሉ ስፋት ያለው የፊድ ሚዲያ</string>
+  <string name="morphe_full_width_feed_media_summary">በፊድ እና በፖስት ዝርዝሮች ውስጥ ምስሎችን እና ቪዲዮዎችን ያለ ጎን ክፍተት እና ያለ ክብ ማዕዘኖች ከጫፍ እስከ ጫፍ ያሳያል</string>
+  <!-- layout.glassnav.glassNavigationBarPatch -->
+  <string name="morphe_glass_navigation_bar_screen_summary_on">በርቷል</string>
+  <string name="morphe_glass_navigation_bar_screen_summary_off">ጠፍቷል</string>
+  <string name="morphe_glass_navigation_bar_category_look">እይታ</string>
+  <string name="morphe_glass_navigation_bar_category_size">መጠን እና ቦታ</string>
+  <string name="morphe_glass_navigation_bar_category_buttons">ቁልፎች</string>
+  <string name="morphe_glass_navigation_bar_category_search_tabs">ፍለጋ እና ታቦች</string>
   <string name="morphe_glass_navigation_bar_title">የተበጀ የባር ስታይል</string>
   <string name="morphe_glass_navigation_bar_summary">የናቪጌሽን ባሩን በፊድ ላይ እንደ ተንሳፋፊ ካፕሱል ያሳያል። በታብሌቶች ላይ፣ የጎን ሀዲዱ ተመሳሳይ እይታ አለው</string>
+  <string name="morphe_glass_navigation_bar_blur_title">ብዥታ</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">ተፅእኖው Frosted በሚሆንበት ጊዜ ከባሩ በስተጀርባ ያለው ገጽ ምን ያህል እንደሚደበቅ (Android 12 እና ከዚያ በኋላ)። በ 0 ላይ፣ እና ከ Android 12 በፊት፣ ባሩ ቀለም የተቀባ ነው</string>
+  <string name="morphe_glass_navigation_bar_color_title">ቀለም</string>
+  <string name="morphe_glass_navigation_bar_color_entry_auto">ራስ-ሰር</string>
+  <string name="morphe_glass_navigation_bar_color_entry_light">ብሩህ</string>
+  <string name="morphe_glass_navigation_bar_color_entry_dark">ጨለማ</string>
+  <string name="morphe_glass_navigation_bar_height_title">ከፍታ</string>
+  <string name="morphe_glass_navigation_bar_height_summary">በስልኮች ላይ የባሩ ከፍታ</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_title">መለያው ከሥዕለ-ምስሉ አጠገብ ይሁን</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">የተመረጠው ቁልፍ ሰፋ ያለ ነው፣ መለያውም ከሥዕለ-ምስሉ አጠገብ ይገኛል</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">የተመረጠው ቁልፍ መለያ ከሥዕለ-ምስሉ በታች ይገኛል</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">የተመረጠው ቁልፍ ብቻ</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">የተመረጠው ቁልፍ ብቻ ነው ምልክቱን የሚያሳየው</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">ሁሉም ቁልፎች ምልክቶቻቸውን ያሳያሉ</string>
+  <string name="morphe_glass_navigation_bar_opacity_title">ግልጽነት</string>
+  <string name="morphe_glass_navigation_bar_opacity_summary">ዝቅተኛ እሴቶች ከናቪጌሽን ባሩ በስተጀርባ ያለውን ገጽ የበለጠ ያሳያሉ</string>
+  <string name="morphe_glass_navigation_bar_position_title">ከታች ያለው ርቀት</string>
+  <string name="morphe_glass_navigation_bar_position_summary">በስልኮች ላይ የናቪጌሽን ባሩን ከስክሪኑ ግርጌ ወደ ላይ ከፍ ያደርገዋል</string>
   <string name="morphe_glass_navigation_bar_preset_title">ቅድመ-ቅንብ</string>
   <string name="morphe_glass_navigation_bar_preset_entry_custom">ብጁ</string>
   <string name="morphe_glass_navigation_bar_preset_entry_reddit">የReddit ነባር</string>
@@ -73,49 +176,23 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_on">በርቷል</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">ጠፍቷል</string>
-  <string name="morphe_glass_navigation_bar_category_look">እይታ</string>
-  <string name="morphe_glass_navigation_bar_category_size">መጠን እና ቦታ</string>
-  <string name="morphe_glass_navigation_bar_category_buttons">ቁልፎች</string>
-  <string name="morphe_glass_navigation_bar_category_search_tabs">ፍለጋ እና ታቦች</string>
-  <string name="morphe_glass_navigation_bar_color_title">ቀለም</string>
-  <string name="morphe_glass_navigation_bar_color_entry_auto">ራስ-ሰር</string>
-  <string name="morphe_glass_navigation_bar_color_entry_light">ብሩህ</string>
-  <string name="morphe_glass_navigation_bar_color_entry_dark">ጨለማ</string>
-  <string name="morphe_glass_navigation_bar_style_title">ተፅዕኖ</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">ቀለም የተቀላቀለበት</string>
-  <string name="morphe_glass_navigation_bar_style_entry_frosted">ጭጋጋማ</string>
-  <string name="morphe_glass_navigation_bar_strength_title">تباين</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_clear">ንጹህ</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_balanced">የተመጣጠነ</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_solid">ጠንካራ</string>
-  <string name="morphe_glass_navigation_bar_blur_title">ብዥታ</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">ተፅዕኖው ጭጋጋማ (Frosted) በሚሆንበት ጊዜ ከባሩ በስተጀርባ ያለው ገጽ ምን ያህል እንደሚብዥ (Android 14 እና ከዚያ በኋላ)። በ 0 ላይ፣ እና ከ Android 14 በፊት፣ ባሩ የተለከበ ቀለም ይኖረዋል</string>
-  <string name="morphe_glass_navigation_bar_opacity_title">ግልጽነት</string>
-  <string name="morphe_glass_navigation_bar_opacity_summary">ዝቅተኛ እሴቶች ከናቪጌሽን ባሩ በስተጀርባ ያለውን ገጽ የበለጠ ያሳያሉ</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">ክብ ጫፎች</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ጫፎቹ ሙሉ በሙሉ ክብ ናቸው</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ጫፎቹ ክብ ማዕዘኖች አሏቸው</string>
-  <string name="morphe_glass_navigation_bar_height_title">ከፍታ</string>
-  <string name="morphe_glass_navigation_bar_height_summary">በስልኮች ላይ የባሩ ከፍታ</string>
-  <string name="morphe_glass_navigation_bar_width_title">ስፋት</string>
-  <string name="morphe_glass_navigation_bar_width_summary">በስልኮች ላይ የናቪጌሽን ባሩ እና የቁልፎቹ ስፋት</string>
-  <string name="morphe_glass_navigation_bar_position_title">ከታች ያለው ርቀት</string>
-  <string name="morphe_glass_navigation_bar_position_summary">በስልኮች ላይ የናቪጌሽን ባሩን ከስክሪኑ ግርጌ ወደ ላይ ከፍ ያደርገዋል</string>
-  <string name="morphe_glass_navigation_bar_show_labels_title">መለያዎችን አሳይ</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_on">ቁልፎቹ መለያዎቻቸውን ያሳያሉ</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_off">አዝራሮች ምልክቶችን ብቻ ያሳያሉ</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_title">የተመረጠው ቁልፍ ብቻ</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">የተመረጠው ቁልፍ ብቻ ነው ምልክቱን የሚያሳየው</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">ሁሉም ቁልፎች ምልክቶቻቸውን ያሳያሉ</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_title">መለያው ከሥዕለ-ምስሉ አጠገብ ይሁን</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">የተመረጠው ቁልፍ ሰፋ ያለ ነው፣ መለያውም ከሥዕለ-ምስሉ አጠገብ ይገኛል</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">የተመረጠው ቁልፍ መለያ ከሥዕለ-ምስሉ በታች ይገኛል</string>
   <string name="morphe_glass_navigation_bar_search_button_title">የፍለጋ ቁልፍ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ፍለጋ በስልኮች ላይ ከናቪጌሽን ባር አጠገብ ያለ ክብ በተን ነው። በባሩ ውስጥ ለማስቀመጥ፣ \"ናቪጌሽን ባርን አርም\" ውስጥ ፍለጋን ይጨምሩ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ፍለጋ በHome አናት ላይ ይገኛል</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ፍለጋ</string>
+  <string name="morphe_glass_navigation_bar_show_labels_title">መለያዎችን አሳይ</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_on">ቁልፎቹ መለያዎቻቸውን ያሳያሉ</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_off">አዝራሮች ምልክቶችን ብቻ ያሳያሉ</string>
+  <string name="morphe_glass_navigation_bar_strength_title">تباين</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">ንጹህ</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_balanced">የተመጣጠነ</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_solid">ጠንካራ</string>
+  <string name="morphe_glass_navigation_bar_style_title">ተፅዕኖ</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">ቀለም የተቀላቀለበት</string>
+  <string name="morphe_glass_navigation_bar_style_entry_frosted">ጭጋጋማ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">በላይኛው ባር ላይ ያሉ የቤት ታቦች</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_on">የቤት የፊድ ታቦች በሜኑ እና በአቫታሩ መካከል ባለ ካፕሱል ላይ ይገኛሉ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">የመነሻ ፊድ ታቦች ከላይኛው ባር በታች ይገኛሉ</string>
@@ -126,59 +203,115 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_summary">የመነሻ ታቦችን የሚከብበው ግላስ ረጅም ወይም አጭር እንዲሆን ያደርጋል</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">የላይኛው ታቦች ስፋት</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">የመነሻ ታቦችን ወደ መሃል ያጠብባል</string>
-  <string name="morphe_navigation_bar_tabs_title">የናቪጌሽን ባርን አርትአድርግ</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">ቅደም ተከተሉን ለመቀየር ይጎትቱ። \'Home\' እና \'You\' ሊወገዱ አይችሉም። ለውጦቹ የሚተገቡት Redditን እንደገና ሲያስነሱ ነው።</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ቅደም ተከተሉን ለመቀየር ይጎትቱ። \'Home\' ሊወገድ አይችልም። \'You\'ን ማጥፋት በላዩ ባር ላይ እንደ ምልክት ያሳየዋል። ለውጦቹ የሚተገቡት Redditን እንደገና ሲያስነሱ ነው።</string>
-  <string name="morphe_navigation_bar_tabs_removed">ተወግዷል</string>
-  <string name="morphe_navigation_bar_tabs_full">ባሩ እስከ %d ቁልፎችን ይይዛል። ሌላ ለመጨመር አንዱን ያስወግዱ።</string>
+  <string name="morphe_glass_navigation_bar_width_title">ስፋት</string>
+  <string name="morphe_glass_navigation_bar_width_summary">በስልኮች ላይ የናቪጌሽን ባሩ እና የቁልፎቹ ስፋት</string>
+  <!-- layout.hidepost.alwaysShowHidePatch -->
+  <string name="morphe_always_show_hide_title">ሁልጊዜ \'ደበቅ\' የሚለውን አሳይ</string>
+  <string name="morphe_always_show_hide_summary">በፊድ ፖስቶች ሜኑ ውስጥ \' territories\' (Hide) ያሳያል፣ እንዲሁም Reddit እንደ \'እንደዚህ ያሉ ጥቂት ፖስቶችን አሳይ\' ያሉ የጥቆማ አማራጮችን ሲያሳይ ያሳያል</string>
+  <!-- layout.interactive.hideInteractivePostsPatch -->
+  <string name="morphe_hide_interactive_posts_title">ኢንተራክቲቭ ፖስቶችን ደብቅ</string>
+  <string name="morphe_hide_interactive_posts_summary">የጨዋታዎችን እና የሌሎች ኢንተራክቲቭ መተግበሪያዎችን ፖስቶች ከቤት ፊድ እና ከሌሎች የሚመከሩ ፊዶች ላይ ይደብቃል</string>
+  <!-- layout.keywordfilter.keywordFiltersPatch -->
+  <string name="morphe_keyword_filters_title">የቁልፍ ቃላት ማጣሪያዎች</string>
+  <string name="morphe_keyword_filters_summary">ከመደበኛ አገላለጽ ጋር የሚዛመድ ርዕስ ወይም ጽሑፍ ያላቸውን የፊድ ፖስቶች ደብቅ። መዛመዱ የፊደላት ስያሜን ግምት ውስጥ አያስገባም</string>
+  <string name="morphe_keyword_filters_hint">መደበኛ አገላለጽ</string>
+  <string name="morphe_keyword_filters_empty">ምንም የቁልፍ ቃላት ማጣሪያዎች የሉም</string>
+  <string name="morphe_keyword_filters_invalid">ልክ ያልሆነ መደበኛ አገላለጽ: %s</string>
+  <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
+  <string name="morphe_feed_media_max_height_title">የፊድ ሚዲያ ከፍተኛ ቁመት</string>
+  <string name="morphe_feed_media_max_height_summary">በፊድ ውስጥ ያሉ የምስሎች፣ የቪዲዮዎች እና የጋለሪዎች ከፍተኛ ቁመት፣ ከስፋታቸው ጋር ሲነጻጸር። ረጅም ሚዲያዎች ይቆረጣሉ። 1.33 የReddit መደበኛ ቁመት ነው</string>
+  <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
+  <string name="morphe_hide_join_conversation_button_title">\"ውይይቱን ይመልከቱ\" የሚለውን ቁልፍ ደብቅ</string>
+  <string name="morphe_hide_join_conversation_button_summary">በሚዲያ ተመልካቹ ግርጌ ላይ የሚገኘውን \"ውይይቱን ይመልከቱ\" የሚለውን ቁልፍ ይደብቃል</string>
+  <string name="morphe_hide_media_viewer_overlay_title">የሚዲያ ተመልካች ተደራቢውን ደብቅ</string>
+  <string name="morphe_hide_media_viewer_overlay_summary">ምስል ወይም ቪዲዮ ሲከፈት ርዕሱን፣ ቁልፎቹን እና የቪዲዮ መቆጣጠሪያዎቹን ይደብቃል። ለማሳየት ሚዲያውን ይንኩት</string>
+  <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
+  <string name="morphe_keep_media_viewer_in_subreddit_title">የሚዲያ ተመልካቹን በsubreddit ውስጥ አቆይ</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">በሙሉ ስክሪን ሚዲያ ተመልካች ውስጥ ማሸብለል የከፈቱትን ፖስት ከሚገኝበት subreddit ብቻ ፖስቶችን ያሳያል። በትንንሽ subreddits ውስጥ ዝርዝሩ ቀድሞ ያበቃል</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">በሙሉ ስክሪን ሚዲያ ተመልካች ውስጥ ማሸብለል ከሌሎች subreddits ፖስቶችን ሊያሳይ ይችላል</string>
+  <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
+  <string name="morphe_media_viewer_black_background_title">የሚዲያ ተመልካች ጥቁር የጀርባ ቀለም</string>
+  <string name="morphe_media_viewer_black_background_summary">ከጭብጡ የጀርባ ቀለም ይልቅ በሚዲያ ተመልካቹ ውስጥ ለምስሎች እና ለቪዲዮዎች ጥቁር የጀርባ ቀለምን ይጠቀማል</string>
+  <!-- layout.mediaviewer.mediaViewerFadePatch -->
+  <string name="morphe_media_viewer_fade_title">የሚዲያ ተመልካች የደበዘዘ ጥንካሬ</string>
+  <string name="morphe_media_viewer_fade_summary">ምስሎችን እና ቪዲዮዎችን በሚመለከቱበት ጊዜ ከርዕስ ጽሁፉ ጀርባ ያለውን የጥቁር ጥላ ጥንካሬ፣ ከ 0 (ያለ ጥላ) እስከ 1 (የReddit ነባሪ)</string>
+  <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
+  <string name="morphe_swipe_up_for_comments_title">ለአስተያየቶች ወደ ላይ ይሳቡ</string>
+  <string name="morphe_swipe_up_for_comments_summary">በሚዲያ እይታ ውስጥ ወደ ላይ መሳብ የሚቀጥለውን ፖስት ከመክፈት ይልቅ አስተያየቶችን ይከፍታል። ለሚቀጥለው ፖስት ወደ ጎን ይሳቡ</string>
+  <!-- layout.modern.disableModernHomePatch -->
+  <string name="morphe_disable_modern_home_title">ዘመናዊውን የቤት ገጽ UI አግድ</string>
+  <!-- layout.modern.hideHomeTabsPatch -->
+  <string name="morphe_hide_following_tab_title">የሚከተሏቸው ታብ ደብቅ</string>
+  <string name="morphe_hide_following_tab_summary">የቤት ፊዱን \"የሚከተሏቸው\" ታብ ይደብቃል</string>
+  <string name="morphe_hide_for_you_tab_title">ለእርስዎ የሚመከሩን ታብ ደብቅ</string>
+  <string name="morphe_hide_for_you_tab_summary">ዲስከቨር (Discover) ወይም ኤክስፕሎር (Explore) ተብሎ ሊጠራ የሚችለውን የቤት ፊድ \"ለእርስዎ\" ታብ ይደብቃል</string>
+  <string name="morphe_hide_popular_tab_title">የታዋቂነት ትርፍ በረታቱን ደብቅ</string>
+  <string name="morphe_hide_popular_tab_summary">የመነሻ ገጽ የፊድ የታዋቂነት ትርፍ በረታቱን ይደብቃል</string>
+  <!-- layout.modern.homeFeedTabsPatch -->
+  <string name="morphe_disable_home_feed_swipe_title">የመነሻ ፊድ ስዋይፕን አጥፋ</string>
+  <string name="morphe_disable_home_feed_swipe_summary">የመነሻ ፊድ ታቦችን በመንካት ብቻ ይቀይሩ እንጂ ወደ ጎን በመስحብ አያጥፉ</string>
+  <string name="morphe_home_feed_tabs_title">የቤት ፊድ ታቦች</string>
+  <string name="morphe_home_feed_tabs_summary">በቤት ፊድ ላይ \'ለእርስዎ\'፣ \'የሚከተሏቸው\' እና \'ታዋቂ\' ታቦችን ያሳያል፣ እና በመካከላቸው ለማሸብለል ያስችላል። \'የሚከተሏቸው\' የሚለው ክፍል በ አካውንት መግባትን ይጠይቃል</string>
+  <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">በላዩ ባር ላይ ያለ የፕሮፋይል ቁልፍ</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\'You\' ከናቪጌሽን ባሩ ተወግዷል። ለመክፈት በላዩ ባር ላይ ያለውን የፕሮፋይል ምልክት ይንኩ</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\'You\'ን ከናቪጌሽን ባሩ ያስወግዳል እና በላዩ ባር ላይ እንደ ምልክት ያሳየዋል</string>
-  <string name="morphe_navigation_bar_tab_home">መነሻ</string>
-  <string name="morphe_navigation_bar_tab_communities">ማህበረሰቦች</string>
-  <string name="morphe_navigation_bar_tab_answers">መልሶች</string>
-  <string name="morphe_navigation_bar_tab_create">ፍጠር</string>
-  <string name="morphe_navigation_bar_tab_chat">ውይይት</string>
-  <string name="morphe_navigation_bar_tab_inbox">የውስጥ መስመር መልእክት</string>
-  <string name="morphe_navigation_bar_tab_games">ጨዋታዎች</string>
-  <string name="morphe_navigation_bar_tab_profile">ፕሮፋይል</string>
-  <string name="morphe_navigation_bar_tab_search">ፈልግ</string>
-  <string name="morphe_navigation_bar_shortcut_favorite">የተመረጠ</string>
   <string name="morphe_navigation_bar_shortcut_chat">ውይይት</string>
-  <string name="morphe_navigation_bar_shortcut_settings">ቅንብሮች</string>
-  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
-  <string name="morphe_navigation_bar_shortcut_popular">ተወዳጅ</string>
-  <string name="morphe_navigation_bar_shortcut_drafts">ረቂቆች</string>
-  <string name="morphe_navigation_bar_shortcut_modqueue">የሞዴሬተር ተራ</string>
-  <string name="morphe_navigation_bar_shortcut_explore">ያስሱ</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed">ብጁ የግብረ-መልስ ፍሰት</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_editor">የተወዳጅ subreddit</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">ውይይት (አቋራጭ)</string>
-  <string name="morphe_navigation_bar_shortcut_settings_editor">የReddit ቅንብሮች</string>
-  <string name="morphe_navigation_bar_shortcut_morphe_editor">የMorphe ቅንብሮች</string>
-  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_hint">የSubreddit ስም፣ ለምሳሌ AndroidApps</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">ወይም የብጁ የፊድ ሊንክ ይለጥፉ</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed">ብጁ የግብረ-መልስ ፍሰት</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_empty">የተበጁ ፊዶች ከReddit የጎን ሜኑ ውስጥ \"Custom Feeds\"ን አንዴ ከከፈቱ በኋላ እዚህ ይታያሉ። እንዲሁም የፊድ ሊንክን መለጠፍ ይችላሉ፣ ለምሳሌ reddit.com/user/name/m/feed።</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">ከዝርዝሩ ውስጥ አስወግድ</string>
+  <string name="morphe_navigation_bar_shortcut_drafts">ረቂቆች</string>
+  <string name="morphe_navigation_bar_shortcut_explore">ያስሱ</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_hint">የSubreddit ስም፣ ለምሳሌ AndroidApps</string>
+  <string name="morphe_navigation_bar_shortcut_favorite">የተመረጠ</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_editor">የተወዳጅ subreddit</string>
+  <string name="morphe_navigation_bar_shortcut_modqueue">የሞዴሬተር ተራ</string>
+  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
+  <string name="morphe_navigation_bar_shortcut_morphe_editor">የMorphe ቅንብሮች</string>
+  <string name="morphe_navigation_bar_shortcut_popular">ተወዳጅ</string>
+  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_settings">ቅንብሮች</string>
+  <string name="morphe_navigation_bar_shortcut_settings_editor">የReddit ቅንብሮች</string>
+  <string name="morphe_navigation_bar_tab_answers">መልሶች</string>
+  <string name="morphe_navigation_bar_tab_chat">ውይይት</string>
+  <string name="morphe_navigation_bar_tab_communities">ማህበረሰቦች</string>
+  <string name="morphe_navigation_bar_tab_create">ፍጠር</string>
+  <string name="morphe_navigation_bar_tab_games">ጨዋታዎች</string>
+  <string name="morphe_navigation_bar_tab_home">መነሻ</string>
+  <string name="morphe_navigation_bar_tab_inbox">የውስጥ መስመር መልእክት</string>
+  <string name="morphe_navigation_bar_tab_profile">ፕሮፋይል</string>
+  <string name="morphe_navigation_bar_tab_search">ፈልግ</string>
+  <string name="morphe_navigation_bar_tabs_title">የናቪጌሽን ባርን አርትአድርግ</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ቅደም ተከተሉን ለመቀየር ይጎትቱ። \'Home\' ሊወገድ አይችልም። \'You\'ን ማጥፋት በላዩ ባር ላይ እንደ ምልክት ያሳየዋል። ለውጦቹ የሚተገቡት Redditን እንደገና ሲያስነሱ ነው።</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">ቅደም ተከተሉን ለመቀየር ይጎትቱ። \'Home\' እና \'You\' ሊወገዱ አይችሉም። ለውጦቹ የሚተገቡት Redditን እንደገና ሲያስነሱ ነው።</string>
+  <string name="morphe_navigation_bar_tabs_full">ባሩ እስከ %d ቁልፎችን ይይዛል። ሌላ ለመጨመር አንዱን ያስወግዱ።</string>
+  <string name="morphe_navigation_bar_tabs_removed">ተወግዷል</string>
   <string name="morphe_subreddit_create_button_title">በማህበረሰቦች ውስጥ የፈጠራ ቁልፍ</string>
   <string name="morphe_subreddit_create_button_summary">\"ፍጠር\" ከናቪጌሽን ባሩ ሲወገድ በማህበረሰቦች ውስጥ የፖስት መፍጠሪያ ቁልፍን ያሳያል</string>
   <string name="morphe_subreddit_create_button_label">ፖስት ፍጠር</string>
   <string name="morphe_subreddit_create_button_description">በ r/%s ውስጥ ፖስት ፍጠር</string>
-  <string name="morphe_screen_sidebar_title">ሳይድባር</string>
-  <string name="morphe_settings_in_sidebar_title">የMorphe ቅንብሮችን አሳይ</string>
-  <string name="morphe_settings_in_sidebar_summary">የMorphe ቅንብሮችን በጎን አሞሌው አናት ላይ ያሳያል</string>
-  <string name="morphe_custom_feeds_sidebar_row_title">የተበጁ ፊዶችን በራሳቸው ረድፍ አሳይ</string>
-  <string name="morphe_custom_feeds_sidebar_row_summary">የተበጁ ፊዶችን ከማህበረሰቦች አውጥቶ ከብልት ምርጫዎች በላይ በራሳቸው ረድፍ ያስቀምጣል</string>
-  <string name="morphe_hide_popular_shelf_title">የታዋቂውን መደርደሪያ ደብቅ</string>
-  <string name="morphe_hide_latest_shelf_title">የቅርብ ጊዜውን መደርደሪያ ደብቅ</string>
-  <string name="morphe_hide_discover_communities_shelf_title">\'ማህበረሰቦችን አግኝ\' መደርደሪያን ደብቅ</string>
-  <string name="morphe_hide_start_a_community_shelf_title">\'ማህበረሰብ ይጀምሩ\' መደርደሪያን ደብቅ</string>
-  <string name="morphe_hide_games_on_reddit_shelf_title">\'Games on Reddit\' የተራዩን ደብቅ</string>
-  <string name="morphe_hide_recently_visited_shelf_title">\'Recently Visited\' የተራዩን ደብቅ</string>
-  <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' የተራዩን ደብቅ</string>
-  <string name="morphe_hide_resources_shelf_title">የሀብቶች መደርደሪያን ደብቅ</string>
-  <string name="morphe_hide_about_shelf_title">ስለ እኛ መደርደሪያን ደብቅ</string>
+  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <string name="morphe_hide_people_also_search_for_section_title">\'ሰዎች የሚፈልጉት\' ክፍልን ደብቅ</string>
+  <string name="morphe_hide_people_also_search_for_section_summary">\'ሰዎች የሚፈልጉት\' ክፍልን ከፍለጋ ውጤቶች ውስጥ ይደብቃል</string>
+  <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
+  <string name="morphe_video_playback_speed_controls_title">የቪዲዮ ማጫወቻ ፍጥነት</string>
+  <string name="morphe_video_playback_speed_controls_summary">የReddit የማጫወቻ ፍጥነት መቆጣጠሪያዎችን (ከ 0.5× እስከ 2×) ወደ ሙሉ ስክሪን ቪዲዮ ማጫወቻ ይጨምራል</string>
+  <string name="morphe_video_playback_speed_controls_entry_default">ነባሪ</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu">ሜኑ</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">ሜኑን ይጫኑ እና በመጫን ፍጥነቱን ይጨምሩ</string>
+  <!-- layout.post.customizePostLayoutPatch -->
+  <string name="morphe_flip_post_action_bar_title">የፖስት የድርጊት አሞሌን ገልብጥ</string>
+  <string name="morphe_flip_post_action_bar_summary">የፖስቶቹን የድምጽ አሰጣጥ እና የአስተያየት ቁልፎችን ወደ ቀኝ በኩል፣ እንዲሁም የክሮስፖስት እና የማጋሪያ ቁልፎችን ወደ ግራ በኩል ያዛውራል</string>
+  <string name="morphe_swap_post_vote_comment_buttons_title">የድምጽ አሰጣጥ እና የአስተያየት ቁልፎችን ቀያይር</string>
+  <string name="morphe_swap_post_vote_comment_buttons_summary">የፖስቶቹን የአስተያየት ቁልፍ ከድምጽ አሰጣጥ ቁልፎች በፊት ያሳያል</string>
+  <string name="morphe_view_count_title">በጽሁፎች ላይ ያለ እይታ ብዛት</string>
+  <string name="morphe_view_count_summary">ገደብ፡ ማሳያ የሚሠራው የAPI ምላሹ የእይታ ብዛትን የሚያካትት ከሆነ ብቻ ነው</string>
+  <string name="morphe_view_count_entry_default">ነባሪ</string>
+  <string name="morphe_view_count_entry_show">አሳይ</string>
+  <string name="morphe_view_count_entry_hide">ደብቅ</string>
+  <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">የሽልማት ቁልፍን ደብቅ</string>
   <string name="morphe_hide_post_award_button_summary">በፖስቶች እና አስተያየቶች ላይ የሽልማት ቁልፍን ይደብቃል</string>
   <string name="morphe_hide_post_join_button_title">\'ተቀላቀል\' ቁልፍን ደብቅ</string>
@@ -191,121 +324,83 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">የላይኛው እና የታችኛው የድምፅ መስጫ ቁልፎችን ይደብቃል</string>
   <string name="morphe_hide_post_vote_count_title">የድምጽ ብዛትን ደብቅ</string>
   <string name="morphe_hide_post_vote_count_summary">በጽሁፎች እና በአስተያየቶች የላይኛው እና የታችኛው የድምጽ መስጫ ቁልፎች መካከል ያለውን ውጤት ይደብቃል</string>
-  <string name="morphe_repost_button_download_title">የRepost ቁልፍ ዳውንሎድ</string>
-  <string name="morphe_repost_button_download_summary">ከታች ያለው የRepost ቁልፍ ምስልን፣ ቪዲዮን ወይም የጋለሪ ንጥልን በአንድ ንካሽ ዳውንሎድ ያደርጋል። Repost አሁንም በShare ሜኑ ውስጥ ይገኛል</string>
-  <string name="morphe_screen_filters_title">ማጣሪያዎች</string>
-  <string name="morphe_content_type_filter_title">የይዘት ዓይነት ማጣሪያ</string>
-  <string name="morphe_content_type_filter_summary">በመነሻ እና በታዋቂ ፊዶች ውስጥ አንድ ዓይነት ፖስት ብቻ አሳይ። የሚዛመድ ፖስት የሌላቸው ገጾች አንድ ፖስት ይያዛሉ፣ ስለዚህ ፊዱ መጫናቱን ይቀጥላል። በክላሲክ እይታ ውስጥ ያሉ ፖስቶች ሁል ጊዜ ይታያሉ። GIF-ዎች እንደ ቪዲዮዎች ይቆጠራሉ። ለመተግበር ወደ ታች በመሳብ አድስ</string>
-  <string name="morphe_content_type_filter_entry_all">ሁሉም ፖስቶች</string>
-  <string name="morphe_content_type_filter_entry_videos">ቪዲዮዎች</string>
-  <string name="morphe_content_type_filter_entry_images">ምስሎች</string>
-  <string name="morphe_content_type_filter_entry_text">ጽሑፍ</string>
-  <string name="morphe_content_type_filter_entry_links">ሊንኮች</string>
-  <string name="morphe_flair_filters_title">የፍሌር ማጣሪያዎች</string>
-  <string name="morphe_flair_filters_summary">የማህበረሰብ ፍሌር ያላቸውን የፊድ ፅሁፎች ደብቅ። ማዛመድ የፊደላትን ትልቅ እና ትንሽነት ግምት ውስጥ አያስገባም</string>
-  <string name="morphe_flair_filters_empty">ምንም የፍሌር ማጣሪያዎች የሉም</string>
-  <string name="morphe_flair_filters_hint">የማህበረሰብ ምልክት</string>
-  <string name="morphe_flair_filters_invalid">የማህበረሰብ ስም እና ፍሌየር ያስገቡ፣ ለምሳሌ gaming::Discussion</string>
-  <string name="morphe_flair_filters_remember_seen_title">የታዩ ፍሌየሮችን አስታውስ</string>
-  <string name="morphe_flair_filters_remember_seen_summary">ከእነሱ የምልክት ማጣሪያዎችን ለመምረጥ፣ መተግበሪያው እስኪዘጋ ድረስ የፊድ ጽሁፎችን ምልክቶች ያስታውስ</string>
-  <string name="morphe_flair_filters_seen_title">የታዩ ፍሌየሮችን ምረጥ</string>
-  <string name="morphe_flair_filters_seen_summary">ከፊድ ፖስቶች ፍሌሮች ውስጥ የፍሌር ማጣሪያዎችን ይምረጡ</string>
-  <string name="morphe_flair_filters_seen_empty">እስካሁን ምንም ፍሌሮች አልታዩም። \"የታዩ ፍሌሮችን አስታውስ\" የሚለውን አብሩና ፊዱን ያስሱ</string>
-  <string name="morphe_keyword_filters_title">የቁልፍ ቃላት ማጣሪያዎች</string>
-  <string name="morphe_keyword_filters_summary">ከመደበኛ አገላለጽ ጋር የሚዛመድ ርዕስ ወይም ጽሑፍ ያላቸውን የፊድ ፖስቶች ደብቅ። መዛመዱ የፊደላት ስያሜን ግምት ውስጥ አያስገባም</string>
-  <string name="morphe_keyword_filters_empty">ምንም የቁልፍ ቃላት ማጣሪያዎች የሉም</string>
-  <string name="morphe_keyword_filters_hint">መደበኛ አገላለጽ</string>
-  <string name="morphe_keyword_filters_invalid">ልክ ያልሆነ መደበኛ አገላለጽ: %s</string>
-  <string name="morphe_filters_saved">ለውጦቹን ተግባራዊ ለማድረግ ፊዱን ያድሱ</string>
-  <string name="morphe_layout_media_viewer_title">የሚዲያ ተመልካች</string>
-  <string name="morphe_copy_text_title">ጽሑፍን ቅዳ</string>
-  <string name="morphe_copy_text_summary">በፖስቶች እና በኮሜንቶች ውስጥ ጽሁፎችን ለመምረጥ እና ለመቅዳት ያስችላል</string>
-  <string name="morphe_custom_font_title">ብጁ ፎንት</string>
-  <string name="morphe_custom_font_summary">ከታች ካለው አድራሻ ብጁ TTF ወይም OTF የፎንት ፋይል ያጫኑ። ይህንን ማብራት የስርዓቱን ፎንት አስገድድ የሚለውን ያጠፋዋል</string>
-  <string name="morphe_custom_font_file_path_title">የብጁ ፎንት ፋይል</string>
-  <string name="morphe_custom_font_file_path_summary">TTF ወይም OTF የፎንት ፋይል ለመምረጥ ይጫኑ</string>
-  <string name="morphe_custom_font_selected_font">የተመረጠው ፎንት - %s</string>
-  <string name="morphe_custom_font_pick_file_first">መጀመሪያ ብጁ የፎንት ፋይል ይምረጡ</string>
-  <string name="morphe_custom_font_invalid_file">እባክዎ .ttf ወይም .otf የፎንት ፋይል ይምረጡ</string>
-  <string name="morphe_custom_font_failed_to_load">ብጁ ፎንቱን ለመጫን አልተቻለም። ሌላ ፋይል ይምረጡ</string>
-  <string name="morphe_disable_modern_home_title">ዘመናዊውን የቤት ገጽ UI አግድ</string>
-  <string name="morphe_home_feed_tabs_title">የቤት ፊድ ታቦች</string>
-  <string name="morphe_home_feed_tabs_summary">በቤት ፊድ ላይ \'ለእርስዎ\'፣ \'የሚከተሏቸው\' እና \'ታዋቂ\' ታቦችን ያሳያል፣ እና በመካከላቸው ለማሸብለል ያስችላል። \'የሚከተሏቸው\' የሚለው ክፍል በ አካውንት መግባትን ይጠይቃል</string>
-  <string name="morphe_disable_home_feed_swipe_title">የመነሻ ፊድ ስዋይፕን አጥፋ</string>
-  <string name="morphe_disable_home_feed_swipe_summary">የመነሻ ፊድ ታቦችን በመንካት ብቻ ይቀይሩ እንጂ ወደ ጎን በመስحብ አያጥፉ</string>
+  <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">የፖስት ዝርዝር ስዋይፕን አጥፋ</string>
   <string name="morphe_disable_post_detail_swipe_summary">በፖስት ውስጥ ወደ ጎን ስዋይፕ ማድረግ ከእንግዲህ ቀጣዩን ወይም የቀድሞውን ፖስት አይከፍትም</string>
-  <string name="morphe_disable_refresh_on_back_title">ለመውጣት ወደ ኋላ ሲመለሱ ማደስን አጥፋት</string>
-  <string name="morphe_disable_refresh_on_back_summary">በመነሻ ፊድ ላይ ወደ ኋላ መመለስ ወደ ላይ አያሸጋግርም እንዲሁም እንደገና አይጭንም። መተግበሪያውን ለመውጣት ወደ ኋላ ሁለት ጊዜ ይጫኑ</string>
-  <string name="morphe_disable_screenshot_popup_title">የስክሪን ሾት ፖፕ-አፕ አጥፋ</string>
-  <string name="morphe_disable_screenshot_popup_summary">ስክሪን ሾት በሚነሳበት ጊዜ የሚመጣውን ፖፕ-አፕ ያጠፋል</string>
-  <string name="morphe_feed_auto_scroll_title">የፊድ አውቶ-ስክሮል</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ፊዶች ፊዱን በቀስታ የሚያንሸራትተው የፕሌይ ቁልፍ ያሳያሉ። ፊዱን መንካት ስክሮሉን ያቆመዋል</string>
-  <string name="morphe_feed_auto_scroll_summary_off">ፊዶች የፕሌይ ቁልፍ አያሳዩም</string>
-  <string name="morphe_feed_auto_scroll_speed_title">የአውቶ-ስክሮል ፍጥነት</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_slow">ዝግ ያለ</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_medium">መካከለኛ</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_fast">ፈጣን</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">በጣም ፈጣን</string>
-  <string name="morphe_feed_auto_scroll_start">ራስ-ሰር ዝርጋታን ጀምር</string>
-  <string name="morphe_feed_auto_scroll_stop">ራስ-ሰር ዝርጋታን አቁም</string>
-  <string name="morphe_force_system_font_title">የስርዓቱን ፎንት አስገድድ</string>
-  <string name="morphe_force_system_font_summary">ከ Reddit Sans ወይም Roboto ይልቅ የመሳሪያውን የስርዓት ፎንት ይጠቀሙ። ይህንን ማብራት ብጁ ፎንትንም ያጠፋዋል</string>
-  <string name="morphe_hide_answers_preview_title">የመልሶች ቅድመ እይታን ደብቅ</string>
-  <string name="morphe_hide_answers_preview_summary">በፍለጋ ውጤቶች አናት ላይ የሚገኘውን የReddit መልሶች ቅድመ እይታ ይደብቃል</string>
-  <string name="morphe_hide_ask_button_title">የAsk ቁልፍን ደብቅ</string>
-  <string name="morphe_hide_ask_button_summary">በፍለጋ አሞሌው ውስጥ ያለውን የAsk ቁልፍን ይደብቃል</string>
-  <string name="morphe_hide_communities_shelf_title">የማህበረሰቦች መደርደሪያን ደብቅ</string>
-  <string name="morphe_hide_communities_shelf_summary">በ subreddits ውስጥ ተዛማጅ ወይም የተጠቆሙ ማህበረሰቦችን መደርደሪያ ይደብቃል</string>
-  <string name="morphe_hide_community_highlights_title">የማህበረሰብ ዋና ዋና ነጥቦችን ደብቅ</string>
-  <string name="morphe_hide_community_highlights_summary">በሰብሬዲቶች አናት ላይ የሚገኘውን የማህበረሰብ ዋና ዋና ነጥቦች ክፍል ይደብቃል</string>
-  <string name="morphe_hide_community_menu_badge_title">የማህበረሰብ ሜኑ ባጅን ደብቅ</string>
-  <string name="morphe_hide_community_menu_badge_summary">በላይኛው በስተግራ በሚገኘው የማህበረሰብ ሜኑ ቁልፍ ላይ ያለውን ቀይ ነጥብ ይደብቃል</string>
-  <string name="morphe_hide_for_you_tab_title">ለእርስዎ የሚመከሩን ታብ ደብቅ</string>
-  <string name="morphe_hide_for_you_tab_summary">ዲስከቨር (Discover) ወይም ኤክስፕሎር (Explore) ተብሎ ሊጠራ የሚችለውን የቤት ፊድ \"ለእርስዎ\" ታብ ይደብቃል</string>
-  <string name="morphe_hide_following_tab_title">የሚከተሏቸው ታብ ደብቅ</string>
-  <string name="morphe_hide_following_tab_summary">የቤት ፊዱን \"የሚከተሏቸው\" ታብ ይደብቃል</string>
-  <string name="morphe_hide_popular_tab_title">የታዋቂነት ትርፍ በረታቱን ደብቅ</string>
-  <string name="morphe_hide_popular_tab_summary">የመነሻ ገጽ የፊድ የታዋቂነት ትርፍ በረታቱን ይደብቃል</string>
-  <string name="morphe_hide_interactive_posts_title">ኢንተራክቲቭ ፖስቶችን ደብቅ</string>
-  <string name="morphe_hide_interactive_posts_summary">የጨዋታዎችን እና የሌሎች ኢንተራክቲቭ መተግበሪያዎችን ፖስቶች ከቤት ፊድ እና ከሌሎች የሚመከሩ ፊዶች ላይ ይደብቃል</string>
-  <string name="morphe_hide_people_also_search_for_section_title">\'ሰዎች የሚፈልጉት\' ክፍልን ደብቅ</string>
-  <string name="morphe_hide_people_also_search_for_section_summary">\'ሰዎች የሚፈልጉት\' ክፍልን ከፍለጋ ውጤቶች ውስጥ ይደብቃል</string>
-  <string name="morphe_hide_related_posts_section_title">\'ተዛማጅ ጽሁፎች\' ክፍልን ደብቅ</string>
-  <string name="morphe_hide_related_posts_section_summary">ከጽሁፍ አስተያየቶች በታች ያለውን \'ተዛማጅ ጽሁፎች\' ክፍል ይደብቃል</string>
-  <string name="morphe_hide_suspension_banner_title">የእገዳ ባነሩን ደብቅ</string>
-  <string name="morphe_hide_suspension_banner_summary">አካውንትዎ በታገደ ወይም በታሰረ ጊዜ በቤት ገጽ እና በውስጥ መስመር መልዕክት ላይ ያለውን ባነር ይደብቃል። እገዳው ግን አሁንም ይሠራል</string>
-  <string name="morphe_hide_trending_shelves_title">ታዋቂ መደርደሪያዎችን ደብቅ</string>
-  <string name="morphe_hide_trending_shelves_summary">ታዋቂ መደርደሪያዎችን ከፊድ እና ከፍለጋ ጥቆማዎች ይደብቃል</string>
-  <string name="morphe_hide_videos_for_you_shelf_title">\'ለእርስዎ የሚሆኑ ቪዲዮዎች\' የተሰኘውን መደርደሪያ ደብቅ</string>
-  <string name="morphe_always_show_hide_title">ሁልጊዜ \'ደበቅ\' የሚለውን አሳይ</string>
-  <string name="morphe_always_show_hide_summary">በፊድ ፖስቶች ሜኑ ውስጥ \' territories\' (Hide) ያሳያል፣ እንዲሁም Reddit እንደ \'እንደዚህ ያሉ ጥቂት ፖስቶችን አሳይ\' ያሉ የጥቆማ አማራጮችን ሲያሳይ ያሳያል</string>
-  <string name="morphe_remove_notification_dialog_title">የማሳወቂያ ጥቆማ ሳጥኑን አስወግድ</string>
-  <string name="morphe_remove_notification_dialog_summary">አንድን subreddit በሚጎበኙበት ጊዜ የማሳወቂያ ጥቆማ ዲያሎጉን በራሱ ያስወግዳል</string>
-  <string name="morphe_high_quality_avatars_title">ከፍተኛ ጥራት ያላቸው አቫታሮች</string>
-  <string name="morphe_high_quality_avatars_summary">የተጠቃሚ አቫታሮችን በሙሉ ጥራት ያሳያል</string>
+  <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">የተሰወሩ ፕሮፋይሎችን ፈልግ</string>
   <string name="morphe_search_hidden_profiles_summary">የፕሮፋይል ፍለጋ ፖስቶቻቸውን ወይም አስተያየቶቻቸውን የደበቁ ፕሮፋይሎችን ፖስቶች እንዲያገኝ ያደርጋል</string>
-  <string name="morphe_show_flairs_in_home_feed_title">በመነሻ ፊድ ውስጥ ፍሌሮችን አሳይ</string>
-  <string name="morphe_show_flairs_in_home_feed_summary">በመነሻ የይዘት ፍሰት ውስጥ የጽሁፍ ፍሌር ምልክቶችን ያሳያል</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">አንዳንድ የይዘት ፍሰት ንጥሎች ፍሌር ላያሳዩ ይችላሉ</string>
-  <string name="morphe_theme_dark_title">የጥቁር ጭብጥ ዳራ</string>
-  <string name="morphe_theme_dark_color_title">ብጁ ጥቁር ዳራ</string>
-  <string name="morphe_theme_dark_color_summary">የጥቁር ጭብጥ የዳራ ቀለም</string>
-  <string name="morphe_theme_dark_secondary_title">የጥቁር ጭብጥ ሁለተኛ ደረጃ ዳራ</string>
-  <string name="morphe_theme_dark_secondary_color_title">ብጁ ጥቁር ሁለተኛ ደረጃ ዳራ</string>
-  <string name="morphe_theme_dark_secondary_color_summary">የጥቁር ጭብጥ የፍለጋ መስክ፣ ቁልፎች እና ከፍ ያሉ ሳጥኖች</string>
-  <string name="morphe_theme_light_title">የቀላጭ ጭብጥ ዳራ</string>
-  <string name="morphe_theme_light_color_title">ብጁ የቀላጭ ዳራ</string>
-  <string name="morphe_theme_light_color_summary">የቀላጭ ጭብጥ የዳራ ቀለም</string>
-  <string name="morphe_theme_light_secondary_title">የቀለል ያለ ጭብጥ ሁለተኛ ደረጃ ዳራ</string>
-  <string name="morphe_theme_light_secondary_color_title">ብጁ የቀለል ያለ ሁለተኛ ደረጃ ዳራ</string>
-  <string name="morphe_theme_light_secondary_color_summary">የቀለል ያለ ጭብጥ የፍለጋ መስክ፣ ቁልፎች እና ከፍ ያሉ ሳጥኖች</string>
-  <string name="morphe_theme_accent_title">የጎላ ቀለም</string>
-  <string name="morphe_theme_accent_color_title">ብጁ የድምቀት ቀለም</string>
-  <string name="morphe_theme_accent_color_summary">የሊንኮች፣ የድምቀቶች፣ የላይኛው ድምጽ ብርቱካናማ ቀለም እና የተሞሉ ቁልፎች ቀለም</string>
-  <string name="morphe_theme_logo_title">የReddit አርማን ቀለም ይቀይሩ</string>
-  <string name="morphe_theme_logo_summary">የReddit አርማ ከብርቱካናማ ቀለም ይልቅ የድምቀት ቀለሙን ይጠቀማል። በብጁ የድምቀት ቀለም፣ የዎልፔፐርዎን ዋና ቀለም ይጠቀማል</string>
+  <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
+  <string name="morphe_hide_related_posts_section_title">\'ተዛማጅ ጽሁፎች\' ክፍልን ደብቅ</string>
+  <string name="morphe_hide_related_posts_section_summary">ከጽሁፍ አስተያየቶች በታች ያለውን \'ተዛማጅ ጽሁፎች\' ክፍል ይደብቃል</string>
+  <!-- layout.reply.fullScreenReplyPatch -->
+  <string name="morphe_full_screen_reply_title">ሙሉ ስክሪን ምላሽ</string>
+  <string name="morphe_full_screen_reply_summary">ምላሾች የሚከፈቱት በድሮው ሙሉ-ስክሪን አርታኢ ላይ ሲሆን፣ ይህም የሚመልሱለትን አስተያየት ያሳያል። ሙሉውን አስተያየት ለመጥቀስ ከስሩ Quote የሚለውን ይጫኑ፣ ወይም የተወሰነውን ክፍል በመምረጥ ያንን ብቻ ይጠቅሱ። ምስል የመቁረጥ አገልግሎት እዚያ አይገኝም</string>
+  <!-- layout.repostdownload.repostButtonDownloadPatch -->
+  <string name="morphe_repost_button_download_title">የRepost ቁልፍ ዳውንሎድ</string>
+  <string name="morphe_repost_button_download_summary">ከታች ያለው የRepost ቁልፍ ምስልን፣ ቪዲዮን ወይም የጋለሪ ንጥልን በአንድ ንካሽ ዳውንሎድ ያደርጋል። Repost አሁንም በShare ሜኑ ውስጥ ይገኛል</string>
+  <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
+  <string name="morphe_disable_screenshot_popup_title">የስክሪን ሾት ፖፕ-አፕ አጥፋ</string>
+  <string name="morphe_disable_screenshot_popup_summary">ስክሪን ሾት በሚነሳበት ጊዜ የሚመጣውን ፖፕ-አፕ ያጠፋል</string>
+  <!-- layout.sidebar.customFeedsSidebarRowPatch -->
+  <string name="morphe_custom_feeds_sidebar_row_title">የተበጁ ፊዶችን በራሳቸው ረድፍ አሳይ</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">የተበጁ ፊዶችን ከማህበረሰቦች አውጥቶ ከብልት ምርጫዎች በላይ በራሳቸው ረድፍ ያስቀምጣል</string>
+  <!-- layout.sidebar.hideSidebarComponentsPatch -->
+  <string name="morphe_hide_about_shelf_title">ስለ እኛ መደርደሪያን ደብቅ</string>
+  <string name="morphe_hide_discover_communities_shelf_title">\'ማህበረሰቦችን አግኝ\' መደርደሪያን ደብቅ</string>
+  <string name="morphe_hide_games_on_reddit_shelf_title">\'Games on Reddit\' የተራዩን ደብቅ</string>
+  <string name="morphe_hide_latest_shelf_title">የቅርብ ጊዜውን መደርደሪያ ደብቅ</string>
+  <string name="morphe_hide_popular_shelf_title">የታዋቂውን መደርደሪያ ደብቅ</string>
+  <string name="morphe_hide_recently_visited_shelf_title">\'Recently Visited\' የተራዩን ደብቅ</string>
+  <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' የተራዩን ደብቅ</string>
+  <string name="morphe_hide_resources_shelf_title">የሀብቶች መደርደሪያን ደብቅ</string>
+  <string name="morphe_hide_start_a_community_shelf_title">\'ማህበረሰብ ይጀምሩ\' መደርደሪያን ደብቅ</string>
+  <!-- layout.sidebar.settingsInSidebarPatch -->
+  <string name="morphe_settings_in_sidebar_title">የMorphe ቅንብሮችን አሳይ</string>
+  <string name="morphe_settings_in_sidebar_summary">የMorphe ቅንብሮችን በጎን አሞሌው አናት ላይ ያሳያል</string>
+  <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_side_panel_title">የፖስት የጎን ፓነል</string>
+  <string name="morphe_post_side_panel_summary">ሰፊ በሆኑ የታብሌት ስክሪኖች ላይ ፖስቶች ከፊዱ አጠገብ ባለው ፓነል ውስጥ ይከፈታሉ</string>
+  <string name="morphe_post_side_panel_dim_title">ፊዱን ማደብዘዝ</string>
+  <string name="morphe_post_side_panel_dim_summary">ከፓነሉ በስተጀርባ ያለው ፊድ ምን ያህል እንደሚጠቁር</string>
+  <string name="morphe_post_side_panel_dim_entry_off">ጠፍቷል</string>
+  <string name="morphe_post_side_panel_dim_entry_light">ቀላል</string>
+  <string name="morphe_post_side_panel_dim_entry_medium">መካከለኛ</string>
+  <string name="morphe_post_side_panel_dim_entry_strong">ጠንካራ</string>
+  <string name="morphe_post_side_panel_remember_width_title">የተሳበውን ስፋት አስታውስ</string>
+  <string name="morphe_post_side_panel_remember_width_summary_on">የፓነሉን ስፋት እስኪመርጡ ድረስ ጽሁፎች በሳቡት ስፋት ይከፈታሉ</string>
+  <string name="morphe_post_side_panel_remember_width_summary_off">ጽሁፎች ከላይ በተጠቀሰው የፓነል ስፋት ይከፈታሉ። የፓነሉን ጠርዝ መሳብ ክፍት የሆነውን ጽሁፍ ስፋት ብቻ ይቀይረዋል</string>
+  <string name="morphe_post_side_panel_resize_handle">ፓነሉን ያስፋፉ/ያጥቡ</string>
+  <string name="morphe_post_side_panel_width_title">የፓነል ስፋት</string>
+  <string name="morphe_post_side_panel_width_entry_one_third">የፊዱ አንድ ሶስተኛ</string>
+  <string name="morphe_post_side_panel_width_entry_two_thirds">የፊዱ ሁለት ሶስተኛ</string>
+  <!-- layout.statusbar.immersiveModePatch -->
+  <string name="morphe_hide_media_viewer_status_bar_title">የሚዲያ ተመልካች ሁኔታ አሞልባሪን ደብቅ</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">የሲስተም ሁኔታ አሞልባሪውን ከርዕሱ፣ ከቁልፎቹ እና ከቪዲዮ መቆጣጠሪያዎች ጋር አብሮ እንዲጠፋና እንዲበራ ያደርጋል</string>
+  <string name="morphe_immersive_mode_title">ጠለቀ የሞዴ ሁነታ</string>
+  <string name="morphe_immersive_mode_summary">በሁሉም የReddit ገጾች ላይ የሲስተም ሁኔታ አሞልባሪውን ይደብቃል። ለጊዜው ለማየት ከላይ ወደ ታች ይሳቡ</string>
+  <!-- layout.statusbar.seeThroughStatusBarPatch -->
+  <string name="morphe_see_through_status_bar_title">የሚታይ የሁኔታ አሞልገዳ</string>
+  <string name="morphe_see_through_status_bar_summary">የመነሻ ፊድ በሁኔታ አሞልገዳው ስር ወደ ላይ ይንሸራተታል እንዲሁም ይጠፋል። ለስልክ አቀማመጥ ብቻ</string>
+  <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
+  <string name="morphe_remove_mature_post_dialog_title">የበሰሉ ፅሁፎችን ማስወገጃ የውይይት ሳጥን</string>
+  <string name="morphe_remove_mature_post_dialog_summary">የ18+ ፅሁፎችን ሲከፍቱ የበሰሉ ይዘቶች ማስጠንቀቂያን በራሱ ይቀበላል። ይህ እንዲያገለግል በReddit ቅንብሮች ውስጥ የበሰሉ ይዘቶች እንዲፈቀዱ ማድረግ ያስፈልጋል</string>
+  <string name="morphe_remove_notification_dialog_title">የማሳወቂያ ጥቆማ ሳጥኑን አስወግድ</string>
+  <string name="morphe_remove_notification_dialog_summary">አንድን subreddit በሚጎበኙበት ጊዜ የማሳወቂያ ጥቆማ ዲያሎጉን በራሱ ያስወግዳል</string>
+  <string name="morphe_remove_nsfw_dialog_title">የNSFW ማስጠንቀቂያ ሳጥኑን አስወግድ</string>
+  <string name="morphe_remove_nsfw_dialog_summary">አንድን subreddit በሚጎበኙበት ጊዜ የ NSFW ይዘት ማስጠንቀቂያን በራሱ ይቀበላል</string>
+  <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
+  <string name="morphe_hide_suspension_banner_title">የእገዳ ባነሩን ደብቅ</string>
+  <string name="morphe_hide_suspension_banner_summary">አካውንትዎ በታገደ ወይም በታሰረ ጊዜ በቤት ገጽ እና በውስጥ መስመር መልዕክት ላይ ያለውን ባነር ይደብቃል። እገዳው ግን አሁንም ይሠራል</string>
+  <!-- layout.tabletgrid.tabletGridFeedPatch -->
+  <string name="morphe_tablet_grid_columns_title">የግሪድ ዓምዶች</string>
+  <string name="morphe_tablet_grid_columns_entry_auto">ራስ-ሰር (በትናንሽ ታብሌቶች ላይ 2 ዓምዶች፣ በሰፋፊ ስክሪኖች ላይ 3)</string>
+  <string name="morphe_tablet_grid_columns_entry_two">2 ዓምዶች</string>
+  <string name="morphe_tablet_grid_columns_entry_three">3 ዓምዶች</string>
+  <string name="morphe_tablet_grid_feed_title">የታብሌት ግሪድ ፊድ</string>
+  <string name="morphe_tablet_grid_feed_summary_on">ፊዶች በታብሌቶች ላይ እንደ ግሪድ ይታያሉ። ስልኮች ምንም ለውጥ የላቸውም</string>
+  <string name="morphe_tablet_grid_feed_summary_off">ፊዶች ዝርዝር መልክ ይዘው ይታያሉ</string>
+  <!-- layout.theme.themePatch -->
   <string name="morphe_theme_entry_pure_black">ንጹህ ጥቁር</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (ገለልተኛ)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (ቀዳሚ)</string>
@@ -323,169 +418,167 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_yellow">ቀላል ቢጫ</string>
   <string name="morphe_theme_entry_light_orange">ቀላል ብርቱካናማ</string>
   <string name="morphe_theme_entry_light_red">ቀላል ቀይ</string>
-  <string name="morphe_immersive_mode_title">ጠለቀ የሞዴ ሁነታ</string>
-  <string name="morphe_immersive_mode_summary">በሁሉም የReddit ገጾች ላይ የሲስተም ሁኔታ አሞልባሪውን ይደብቃል። ለጊዜው ለማየት ከላይ ወደ ታች ይሳቡ</string>
-  <string name="morphe_see_through_status_bar_title">የሚታይ የሁኔታ አሞልገዳ</string>
-  <string name="morphe_see_through_status_bar_summary">የመነሻ ፊድ በሁኔታ አሞልገዳው ስር ወደ ላይ ይንሸራተታል እንዲሁም ይጠፋል። ለስልክ አቀማመጥ ብቻ</string>
-  <string name="morphe_finer_text_size_title">የበለጠ ዝርዝር የጽሁፍ መጠን</string>
-  <string name="morphe_finer_text_size_summary">ቅንብሮች → ተደራሽነት → የጽሁፍ መጠንን ጨምር ከ 85% እስከ 200% በዝርዝር ደረጃዎች ይሄዳል</string>
-  <string name="morphe_view_count_title">በጽሁፎች ላይ ያለ እይታ ብዛት</string>
-  <string name="morphe_view_count_summary">ገደብ፡ ማሳያ የሚሠራው የAPI ምላሹ የእይታ ብዛትን የሚያካትት ከሆነ ብቻ ነው</string>
-  <string name="morphe_view_count_entry_default">ነባሪ</string>
-  <string name="morphe_view_count_entry_show">አሳይ</string>
-  <string name="morphe_view_count_entry_hide">ደብቅ</string>
-  <string name="morphe_flip_post_action_bar_title">የፖስት የድርጊት አሞሌን ገልብጥ</string>
-  <string name="morphe_flip_post_action_bar_summary">የፖስቶቹን የድምጽ አሰጣጥ እና የአስተያየት ቁልፎችን ወደ ቀኝ በኩል፣ እንዲሁም የክሮስፖስት እና የማጋሪያ ቁልፎችን ወደ ግራ በኩል ያዛውራል</string>
-  <string name="morphe_swap_post_vote_comment_buttons_title">የድምጽ አሰጣጥ እና የአስተያየት ቁልፎችን ቀያይር</string>
-  <string name="morphe_swap_post_vote_comment_buttons_summary">የፖስቶቹን የአስተያየት ቁልፍ ከድምጽ አሰጣጥ ቁልፎች በፊት ያሳያል</string>
-  <string name="morphe_remove_nsfw_dialog_title">የNSFW ማስጠንቀቂያ ሳጥኑን አስወግድ</string>
-  <string name="morphe_remove_nsfw_dialog_summary">አንድን subreddit በሚጎበኙበት ጊዜ የ NSFW ይዘት ማስጠንቀቂያን በራሱ ይቀበላል</string>
-  <string name="morphe_remove_mature_post_dialog_title">የበሰሉ ፅሁፎችን ማስወገጃ የውይይት ሳጥን</string>
-  <string name="morphe_remove_mature_post_dialog_summary">የ18+ ፅሁፎችን ሲከፍቱ የበሰሉ ይዘቶች ማስጠንቀቂያን በራሱ ይቀበላል። ይህ እንዲያገለግል በReddit ቅንብሮች ውስጥ የበሰሉ ይዘቶች እንዲፈቀዱ ማድረግ ያስፈልጋል</string>
-  <string name="morphe_tablet_grid_columns_title">የግሪድ ዓምዶች</string>
-  <string name="morphe_tablet_grid_columns_entry_auto">ራስ-ሰር (በትናንሽ ታብሌቶች ላይ 2 ዓምዶች፣ በሰፋፊ ስክሪኖች ላይ 3)</string>
-  <string name="morphe_tablet_grid_columns_entry_two">2 ዓምዶች</string>
-  <string name="morphe_tablet_grid_columns_entry_three">3 ዓምዶች</string>
-  <string name="morphe_tablet_grid_feed_title">የታብሌት ግሪድ ፊድ</string>
-  <string name="morphe_tablet_grid_feed_summary_on">ፊዶች በታብሌቶች ላይ እንደ ግሪድ ይታያሉ። ስልኮች ምንም ለውጥ የላቸውም</string>
-  <string name="morphe_tablet_grid_feed_summary_off">ፊዶች ዝርዝር መልክ ይዘው ይታያሉ</string>
-  <string name="morphe_about_summary">የፓች ስሪት እና ይፋዊ ሊንኮች</string>
+  <string name="morphe_theme_accent_title">የጎላ ቀለም</string>
+  <string name="morphe_theme_accent_color_title">ብጁ የድምቀት ቀለም</string>
+  <string name="morphe_theme_accent_color_summary">የሊንኮች፣ የድምቀቶች፣ የላይኛው ድምጽ ብርቱካናማ ቀለም እና የተሞሉ ቁልፎች ቀለም</string>
+  <string name="morphe_theme_dark_title">የጥቁር ጭብጥ ዳራ</string>
+  <string name="morphe_theme_dark_color_title">ብጁ ጥቁር ዳራ</string>
+  <string name="morphe_theme_dark_color_summary">የጥቁር ጭብጥ የዳራ ቀለም</string>
+  <string name="morphe_theme_dark_secondary_title">የጥቁር ጭብጥ ሁለተኛ ደረጃ ዳራ</string>
+  <string name="morphe_theme_dark_secondary_color_title">ብጁ ጥቁር ሁለተኛ ደረጃ ዳራ</string>
+  <string name="morphe_theme_dark_secondary_color_summary">የጥቁር ጭብጥ የፍለጋ መስክ፣ ቁልፎች እና ከፍ ያሉ ሳጥኖች</string>
+  <string name="morphe_theme_light_title">የቀላጭ ጭብጥ ዳራ</string>
+  <string name="morphe_theme_light_color_title">ብጁ የቀላጭ ዳራ</string>
+  <string name="morphe_theme_light_color_summary">የቀላጭ ጭብጥ የዳራ ቀለም</string>
+  <string name="morphe_theme_light_secondary_title">የቀለል ያለ ጭብጥ ሁለተኛ ደረጃ ዳራ</string>
+  <string name="morphe_theme_light_secondary_color_title">ብጁ የቀለል ያለ ሁለተኛ ደረጃ ዳራ</string>
+  <string name="morphe_theme_light_secondary_color_summary">የቀለል ያለ ጭብጥ የፍለጋ መስክ፣ ቁልፎች እና ከፍ ያሉ ሳጥኖች</string>
+  <string name="morphe_theme_logo_title">የReddit አርማን ቀለም ይቀይሩ</string>
+  <string name="morphe_theme_logo_summary">የReddit አርማ ከብርቱካናማ ቀለም ይልቅ የድምቀት ቀለሙን ይጠቀማል። በብጁ የድምቀት ቀለም፣ የዎልፔፐርዎን ዋና ቀለም ይጠቀማል</string>
+  <!-- layout.trending.hideTrendingShelvesPatch -->
+  <string name="morphe_hide_trending_shelves_title">ታዋቂ መደርደሪያዎችን ደብቅ</string>
+  <string name="morphe_hide_trending_shelves_summary">ታዋቂ መደርደሪያዎችን ከፊድ እና ከፍለጋ ጥቆማዎች ይደብቃል</string>
+  <!-- layout.videopip.videoPipPatch -->
+  <string name="morphe_video_pip_title">በስዕል በስዕል ውስጥ</string>
+  <string name="morphe_video_pip_summary_on">ሙሉ ስክሪን ቪዲዮ እየተጫወተ ባለበት ጊዜ መተግበሪያውን ሲለቁ በትንሽ መስኮት ውስጥ ይከፈታል</string>
+  <string name="morphe_video_pip_summary_off">መተግበሪያውን ሲለቁ ሙሉ ስክሪን ቪዲዮዎች ይቆማሉ</string>
+  <string name="morphe_video_background_playback_title">የጀርባ መልማጃ</string>
+  <string name="morphe_video_background_playback_summary_on">ምንም ትንሽ መስኮት ካልተከፈተ፣ ሙሉ ስክሪን ቪዲዮ እየተጫወተ ባለበት ጊዜ መተግበሪያውን ቢለቁም ድምፁ ይቀጥላል። ከማሳወቂያው ላይ አቁሙት</string>
+  <string name="morphe_video_background_playback_summary_off">መተግበሪያውን ሲለቁ ሙሉ ስክሪን ቪዲዮዎች ይቆማሉ</string>
+  <string name="morphe_video_pip_skip_nsfw_title">NSFW ቪዲዮዎችን ዝለሉ</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">የNSFW ቪዲዮዎች እንደተለመደው ይቆማሉ፡ ትንሽ መስኮት የለም እና የጀርባ ንግግር የለም</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">የNSFW ቪዲዮዎችም picture-in-picture እና የጀርባ ንግግርን ይጠቀማሉ</string>
+  <string name="morphe_video_background_channel">የጀርባ ቪዲዮ</string>
+  <string name="morphe_video_background_title">በጀርባ ላይ እየተጫወተ ነው</string>
+  <string name="morphe_video_background_text">ወደ ቪዲዮው ለመመለስ ይንኩ</string>
+  <string name="morphe_video_background_pause">አቁም</string>
+  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'ለእርስዎ የሚሆኑ ቪዲዮዎች\' የተሰኘውን መደርደሪያ ደብቅ</string>
+  <!-- misc.appicon.appIconPatch -->
+  <string name="morphe_app_icon_choose_title">የመተግበሪያ ምልክት ይምረጡ</string>
+  <string name="morphe_app_icon_default">መደበኛ</string>
+  <string name="morphe_app_icon_unknown">ያልታወቀ</string>
+  <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
+  <string name="morphe_disable_home_feed_auto_refresh_title">የቤት ፊድ አውቶ-ሪፍሬሽ አቋርጥ</string>
+  <string name="morphe_disable_home_feed_auto_refresh_summary">ከተወሰነ ጊዜ በኋላ ወደ መተግበሪያው ሲመለሱ የቤት ፊዱን እንደገና አይጭነውም ወይም ወደ ላይ አያነሳውም። በመሳብ ማደስ አሁንም ይሠራል</string>
+  <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
+  <string name="morphe_remember_collapsed_comments_title">የተዘጉ አስተያየቶችን አስታውስ</string>
+  <string name="morphe_remember_collapsed_comments_summary">የዘጉዋቸው አስተያየቶች ፖስቱን እንደገና ሲከፍቱት እንደተዘጉ ይቆያሉ</string>
+  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <string name="morphe_download_all_dialog_message">እያዩት ያለውን ነገር ብቻ ያስቀምጡ ወይንስ በጋለሪው ውስጥ ያሉትን ሁሉ?</string>
+  <string name="morphe_download_all_all">ሁሉንም %s</string>
+  <string name="morphe_download_all_done">%s ነገሮች ተቀምጠዋል</string>
+  <string name="morphe_download_all_failed">ጋለሪውን ማውረድ አልተቻለም</string>
+  <string name="morphe_download_all_from_gallery_title">ሁሉንም ከጋለሪ አውርድ</string>
+  <string name="morphe_download_all_from_gallery_summary">በshare sheet ውስጥ የጋለሪ ፖስቱን Download የሚለውን ሲጫኑ፣ እያዩት ባለው ነገር እና በጋለሪው ውስጥ ባሉ ሁሉም ነገሮች መካከል ይምረጡ</string>
+  <string name="morphe_download_all_partial">ከ%2$s ነገሮች ውስጥ %1$s ተቀምጠዋል</string>
+  <string name="morphe_download_all_started">%s ነገሮች እየወረዱ ነው</string>
+  <string name="morphe_download_all_this_one">ይህንን ብቻ</string>
+  <!-- misc.downloadlocation.downloadLocationPatch -->
+  <string name="morphe_download_location_title">የማውረጃ ቦታ</string>
+  <string name="morphe_download_location_account_anonymous">ስም አልተገለጸም (ወደ ውስጥ አልገቡም ወይም በኢንኮግኒቶ ሁኔታ ላይ ናቸው)</string>
+  <string name="morphe_download_location_account_current">%s (የአሁኑ)</string>
+  <string name="morphe_download_location_account_logged_out">%s (ወደ ውስጥ አልገቡም)</string>
+  <string name="morphe_download_location_all_title">ሁሉም አካውንቶች</string>
+  <string name="morphe_download_location_browse">ያስሱ…</string>
+  <string name="morphe_download_location_default_summary">የReddit መደበኛ፡ ምስሎች በ Pictures/Reddit፣ ቪዲዮዎች በ Download ውስጥ</string>
+  <string name="morphe_download_location_delete_confirm">የ%s የዳውንሎድ ቦታ ይሰረዝ?</string>
+  <string name="morphe_download_location_example_images">ምስሎች: %s</string>
+  <string name="morphe_download_location_example_videos">ቪዲዮዎች: %s</string>
+  <string name="morphe_download_location_folder_title">አስቀምጥ በ</string>
+  <string name="morphe_download_location_folder_default">የReddit ነባሪ ፎልደሮች</string>
+  <string name="morphe_download_location_folder_default_short">ነባሪ</string>
+  <string name="morphe_download_location_folder_unavailable">የዳውንሎድ ፎልደሩ ከእንግዲህ አይገኝም። በምትኩ በReddit መደበኛ ፎልደር ውስጥ ተቀምጧል</string>
+  <string name="morphe_download_location_invalid_folder">ይህ ፎልደር ለውርዶች ሊያገለግል አይችልም</string>
+  <string name="morphe_download_location_no_picker">በዚህ መሳሪያ ላይ የፎልደር መራጭ አይገኝም</string>
+  <string name="morphe_download_location_own_title">የራስን ቦታ ይጠቀሙ</string>
+  <string name="morphe_download_location_pattern_title">የፋይሉ ስም</string>
+  <string name="morphe_download_location_pattern_hint">የReddit ፋይል ስም</string>
+  <string name="morphe_download_location_pattern_default">የReddit የፋይል ስሞች</string>
+  <string name="morphe_download_location_pattern_help">ቶከንን ለማስገባት ይንኩት። / ንዑስ ፎልደር ይፈጥራል። የማይታወቁ እሴቶች ወደ \"unknown\" ይቀየራሉ</string>
+  <string name="morphe_download_location_reset_confirm">የሁሉም አካውንቶች የዳውንሎድ ቦታ ወደ Reddit መደበኛ ቅንብር ይመለስ?</string>
+  <string name="morphe_download_location_save_failed">በዳውንሎድ ቦታው ላይ ማስቀመጥ አልተቻለም። በምትኩ በReddit መደበኛ ፎልደር ውስጥ ተቀምጧል</string>
+  <string name="morphe_download_location_subfolder_hint">ንዑስ ፎልደር</string>
+  <string name="morphe_download_location_subfolder_tree_hint">በፋይሉ ስም ውስጥ / በመጠቀም ንዑስ ፎልደሮችን ያክሉ</string>
+  <string name="morphe_download_location_summary_folder">ፎልደር: %s</string>
+  <string name="morphe_download_location_summary_pattern">የፋይል ስም: %s</string>
+  <string name="morphe_download_location_uses_all_summary">\"ሁሉንም አካውንቶች\" ይጠቀማል</string>
+  <string name="morphe_download_location_video_failed">የተወረደው ቪዲዮ ሊቀመጥ አልቻለም</string>
+  <!-- misc.openlink.openLinksDirectlyPatch -->
+  <string name="morphe_open_links_directly_title">ሊንኮችን በቀጥታ ክፈት</string>
+  <string name="morphe_open_links_directly_summary">የውጭ ሊንኮችን በሚከፍቱበት ጊዜ የድጋሚ አቅጣጫ ዩአርኤሎችን ይዘላል</string>
+  <!-- misc.openlink.openLinksExternallyPatch -->
+  <string name="morphe_open_links_externally_title">ሊንኮችን በውጭ ይክፈቱ</string>
+  <string name="morphe_open_links_externally_summary">ሊንኮችን በመተግበሪያው ውስጥ ካለው ብሮውዘር ይልቅ በብሮውዘርዎ ይከፍታል</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_share_link_custom_domain_title">ብጁ የሼር ሊንክ ዶሜይን</string>
+  <string name="morphe_share_link_custom_domain_summary">እንደ example.com ያለ ዶሜይን</string>
   <string name="morphe_share_link_domain_title">የሊንክ ማጋሪያ ዶሜይን</string>
   <string name="morphe_share_link_domain_summary">ለተጋሩ ሊንኮች ጥቅም ላይ የሚውል ዶሜይን። ለኤምቤድ ምቹ የሆኑ ዶሜኖች እንደ Discord ባሉ የቻት መተግበሪያዎች ውስጥ ቅድመ እይታን ያሳያሉ፣ እንዲሁም አጫጭር የማጋሪያ ሊንኮች በሙሉ ሊንኩ ይተካሉ</string>
   <string name="morphe_share_link_domain_entry_custom">ብጁ</string>
-  <string name="morphe_share_link_custom_domain_title">ብጁ የሼር ሊንክ ዶሜይን</string>
-  <string name="morphe_share_link_custom_domain_summary">እንደ example.com ያለ ዶሜይን</string>
-  <string name="morphe_share_post_content_title">የፖስቱን ይዘት አጋራ</string>
-  <string name="morphe_share_post_content_summary">የመተግበሪያ አቋራጮች እና በshare sheet ውስጥ ያለው \"በ... አጋራ\" የፖስቱን ሊንክ ከማስቀየር ይልቅ ምስሉን፣ ቪዲዮውን ወይም ጽሁፉን ይልካል። ሊንክን ቅዳ አሁንም ሊንኩን ይቀዳዋል</string>
-  <string name="morphe_share_post_content_preparing">ለማጋራት እየተዘጋጀ ነው…</string>
-  <string name="morphe_share_post_content_failed">ሚዲያውን ማጋራት አልተቻለም። በምትኩ ሊንኩን በማጋራት ላይ ነው</string>
-  <string name="morphe_open_links_directly_title">ሊንኮችን በቀጥታ ክፈት</string>
-  <string name="morphe_open_links_directly_summary">የውጭ ሊንኮችን በሚከፍቱበት ጊዜ የድጋሚ አቅጣጫ ዩአርኤሎችን ይዘላል</string>
+  <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">የግል ብሮውዚንግ ሞድ</string>
   <string name="morphe_private_browsing_mode_summary">የአካውንት መቀያየሪያው ማንነቱ ያልታወቀ ብሮውዚንግ ወይም ኢንኮግኒቶ ማቅረብ እንዳለበት ይወስናል</string>
   <string name="morphe_private_browsing_mode_entry_default">ነባሪ</string>
   <string name="morphe_private_browsing_mode_entry_anonymous_browsing">ማንነቱ ያልታወቀ ብሮውዚንግ</string>
   <string name="morphe_private_browsing_mode_entry_incognito">ኢንኮግኒቶ</string>
-  <string name="morphe_full_width_feed_media_title">ሙሉ ስፋት ያለው የፊድ ሚዲያ</string>
-  <string name="morphe_full_width_feed_media_summary">በፊድ እና በፖስት ዝርዝሮች ውስጥ ምስሎችን እና ቪዲዮዎችን ያለ ጎን ክፍተት እና ያለ ክብ ማዕዘኖች ከጫፍ እስከ ጫፍ ያሳያል</string>
-  <string name="morphe_media_viewer_fade_title">የሚዲያ ተመልካች የደበዘዘ ጥንካሬ</string>
-  <string name="morphe_media_viewer_fade_summary">ምስሎችን እና ቪዲዮዎችን በሚመለከቱበት ጊዜ ከርዕስ ጽሁፉ ጀርባ ያለውን የጥቁር ጥላ ጥንካሬ፣ ከ 0 (ያለ ጥላ) እስከ 1 (የReddit ነባሪ)</string>
-  <string name="morphe_keep_feed_position_title">የፊድ ቦታን ጠብቅ</string>
-  <string name="morphe_keep_feed_position_summary">አንድን ጽሁፍ፣ ምስል ወይም ቪዲዮ ከዘጉ በኋላ፣ የተከፈተው ጽሁፍ ወደ ላይ ከመሸጋገሩ ይልቅ የፊድ ቦታው እንዳይቀየር ያደርጋል</string>
-  <string name="morphe_disable_home_feed_auto_refresh_title">የቤት ፊድ አውቶ-ሪፍሬሽ አቋርጥ</string>
-  <string name="morphe_disable_home_feed_auto_refresh_summary">ከተወሰነ ጊዜ በኋላ ወደ መተግበሪያው ሲመለሱ የቤት ፊዱን እንደገና አይጭነውም ወይም ወደ ላይ አያነሳውም። በመሳብ ማደስ አሁንም ይሠራል</string>
-  <string name="morphe_post_side_panel_title">የፖስት የጎን ፓነል</string>
-  <string name="morphe_post_side_panel_summary">ሰፊ በሆኑ የታብሌት ስክሪኖች ላይ ፖስቶች ከፊዱ አጠገብ ባለው ፓነል ውስጥ ይከፈታሉ</string>
-  <string name="morphe_post_side_panel_width_title">የፓነል ስፋት</string>
-  <string name="morphe_post_side_panel_width_entry_one_third">የፊዱ አንድ ሶስተኛ</string>
-  <string name="morphe_post_side_panel_width_entry_two_thirds">የፊዱ ሁለት ሶስተኛ</string>
-  <string name="morphe_post_side_panel_remember_width_title">የተሳበውን ስፋት አስታውስ</string>
-  <string name="morphe_post_side_panel_remember_width_summary_on">የፓነሉን ስፋት እስኪመርጡ ድረስ ጽሁፎች በሳቡት ስፋት ይከፈታሉ</string>
-  <string name="morphe_post_side_panel_remember_width_summary_off">ጽሁፎች ከላይ በተጠቀሰው የፓነል ስፋት ይከፈታሉ። የፓነሉን ጠርዝ መሳብ ክፍት የሆነውን ጽሁፍ ስፋት ብቻ ይቀይረዋል</string>
-  <string name="morphe_post_side_panel_resize_handle">ፓነሉን ያስፋፉ/ያጥቡ</string>
-  <string name="morphe_post_side_panel_dim_title">ፊዱን ማደብዘዝ</string>
-  <string name="morphe_post_side_panel_dim_summary">ከፓነሉ በስተጀርባ ያለው ፊድ ምን ያህል እንደሚጠቁር</string>
-  <string name="morphe_post_side_panel_dim_entry_off">ጠፍቷል</string>
-  <string name="morphe_post_side_panel_dim_entry_light">ቀላል</string>
-  <string name="morphe_post_side_panel_dim_entry_medium">መካከለኛ</string>
-  <string name="morphe_post_side_panel_dim_entry_strong">ጠንካራ</string>
-  <string name="morphe_feed_media_max_height_title">የፊድ ሚዲያ ከፍተኛ ቁመት</string>
-  <string name="morphe_feed_media_max_height_summary">በፊድ ውስጥ ያሉ የምስሎች፣ የቪዲዮዎች እና የጋለሪዎች ከፍተኛ ቁመት፣ ከስፋታቸው ጋር ሲነጻጸር። ረጅም ሚዲያዎች ይቆረጣሉ። 1.33 የReddit መደበኛ ቁመት ነው</string>
+  <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">Redgifsን በድምፅ አጫውት</string>
   <string name="morphe_redgifs_audio_summary">ብዙውን ጊዜ ድምፅ የሌለውን የReddit ቅጂ ከመጫወት ይልቅ ዋናውን የRedgifs ቪዲዮ ያጫውታል</string>
   <string name="morphe_redgifs_hd_title">የRedgifs HD ጥራት</string>
   <string name="morphe_redgifs_hd_summary">የHD Redgifs ቪዲዮን ያጫውታል። የHD ቪዲዮዎች መጠናቸው ትልቅ ስለሆነ ለመጫን ሊቆሙ ይችላሉ</string>
-  <string name="morphe_download_all_from_gallery_title">ሁሉንም ከጋለሪ አውርድ</string>
-  <string name="morphe_download_all_from_gallery_summary">በshare sheet ውስጥ የጋለሪ ፖስቱን Download የሚለውን ሲጫኑ፣ እያዩት ባለው ነገር እና በጋለሪው ውስጥ ባሉ ሁሉም ነገሮች መካከል ይምረጡ</string>
-  <string name="morphe_download_all_dialog_message">እያዩት ያለውን ነገር ብቻ ያስቀምጡ ወይንስ በጋለሪው ውስጥ ያሉትን ሁሉ?</string>
-  <string name="morphe_download_all_this_one">ይህንን ብቻ</string>
-  <string name="morphe_download_all_all">ሁሉንም %s</string>
-  <string name="morphe_download_all_started">%s ነገሮች እየወረዱ ነው</string>
-  <string name="morphe_download_all_done">%s ነገሮች ተቀምጠዋል</string>
-  <string name="morphe_download_all_partial">ከ%2$s ነገሮች ውስጥ %1$s ተቀምጠዋል</string>
-  <string name="morphe_download_all_failed">ጋለሪውን ማውረድ አልተቻለም</string>
-  <string name="morphe_download_location_title">የማውረጃ ቦታ</string>
-  <string name="morphe_download_location_all_title">ሁሉም አካውንቶች</string>
-  <string name="morphe_download_location_default_summary">የReddit መደበኛ፡ ምስሎች በ Pictures/Reddit፣ ቪዲዮዎች በ Download ውስጥ</string>
-  <string name="morphe_download_location_summary_folder">ፎልደር: %s</string>
-  <string name="morphe_download_location_summary_pattern">የፋይል ስም: %s</string>
-  <string name="morphe_download_location_pattern_default">የReddit የፋይል ስሞች</string>
-  <string name="morphe_download_location_uses_all_summary">\"ሁሉንም አካውንቶች\" ይጠቀማል</string>
-  <string name="morphe_download_location_own_title">የራስን ቦታ ይጠቀሙ</string>
-  <string name="morphe_download_location_folder_title">አስቀምጥ በ</string>
-  <string name="morphe_download_location_folder_default">የReddit ነባሪ ፎልደሮች</string>
-  <string name="morphe_download_location_folder_default_short">ነባሪ</string>
-  <string name="morphe_download_location_subfolder_hint">ንዑስ ፎልደር</string>
-  <string name="morphe_download_location_subfolder_tree_hint">በፋይሉ ስም ውስጥ / በመጠቀም ንዑስ ፎልደሮችን ያክሉ</string>
-  <string name="morphe_download_location_browse">ያስሱ…</string>
-  <string name="morphe_download_location_no_picker">በዚህ መሳሪያ ላይ የፎልደር መራጭ አይገኝም</string>
-  <string name="morphe_download_location_pattern_title">የፋይሉ ስም</string>
-  <string name="morphe_download_location_pattern_hint">የReddit ፋይል ስም</string>
-  <string name="morphe_download_location_pattern_help">ቶከንን ለማስገባት ይንኩት። / ንዑስ ፎልደር ይፈጥራል። የማይታወቁ እሴቶች ወደ \"unknown\" ይቀየራሉ</string>
-  <string name="morphe_download_location_example_images">ምስሎች: %s</string>
-  <string name="morphe_download_location_example_videos">ቪዲዮዎች: %s</string>
-  <string name="morphe_download_location_reset_confirm">የሁሉም አካውንቶች የዳውንሎድ ቦታ ወደ Reddit መደበኛ ቅንብር ይመለስ?</string>
-  <string name="morphe_download_location_delete_confirm">የ%s የዳውንሎድ ቦታ ይሰረዝ?</string>
-  <string name="morphe_download_location_save_failed">በዳውንሎድ ቦታው ላይ ማስቀመጥ አልተቻለም። በምትኩ በReddit መደበኛ ፎልደር ውስጥ ተቀምጧል</string>
-  <string name="morphe_download_location_folder_unavailable">የዳውንሎድ ፎልደሩ ከእንግዲህ አይገኝም። በምትኩ በReddit መደበኛ ፎልደር ውስጥ ተቀምጧል</string>
-  <string name="morphe_download_location_video_failed">የተወረደው ቪዲዮ ሊቀመጥ አልቻለም</string>
-  <string name="morphe_download_location_invalid_folder">ይህ ፎልደር ለውርዶች ሊያገለግል አይችልም</string>
-  <string name="morphe_download_location_account_current">%s (የአሁኑ)</string>
-  <string name="morphe_download_location_account_logged_out">%s (ወደ ውስጥ አልገቡም)</string>
-  <string name="morphe_download_location_account_anonymous">ስም አልተገለጸም (ወደ ውስጥ አልገቡም ወይም በኢንኮግኒቶ ሁኔታ ላይ ናቸው)</string>
-  <string name="morphe_hide_media_viewer_overlay_title">የሚዲያ ተመልካች ተደራቢውን ደብቅ</string>
-  <string name="morphe_hide_media_viewer_overlay_summary">ምስል ወይም ቪዲዮ ሲከፈት ርዕሱን፣ ቁልፎቹን እና የቪዲዮ መቆጣጠሪያዎቹን ይደብቃል። ለማሳየት ሚዲያውን ይንኩት</string>
-  <string name="morphe_hide_media_viewer_status_bar_title">የሚዲያ ተመልካች ሁኔታ አሞልባሪን ደብቅ</string>
-  <string name="morphe_hide_media_viewer_status_bar_summary">የሲስተም ሁኔታ አሞልባሪውን ከርዕሱ፣ ከቁልፎቹ እና ከቪዲዮ መቆጣጠሪያዎች ጋር አብሮ እንዲጠፋና እንዲበራ ያደርጋል</string>
-  <string name="morphe_hide_join_conversation_button_title">\"ውይይቱን ይመልከቱ\" የሚለውን ቁልፍ ደብቅ</string>
-  <string name="morphe_hide_join_conversation_button_summary">በሚዲያ ተመልካቹ ግርጌ ላይ የሚገኘውን \"ውይይቱን ይመልከቱ\" የሚለውን ቁልፍ ይደብቃል</string>
-  <string name="morphe_media_viewer_black_background_title">የሚዲያ ተመልካች ጥቁር የጀርባ ቀለም</string>
-  <string name="morphe_media_viewer_black_background_summary">ከጭብጡ የጀርባ ቀለም ይልቅ በሚዲያ ተመልካቹ ውስጥ ለምስሎች እና ለቪዲዮዎች ጥቁር የጀርባ ቀለምን ይጠቀማል</string>
-  <string name="morphe_swipe_up_for_comments_title">ለአስተያየቶች ወደ ላይ ይሳቡ</string>
-  <string name="morphe_swipe_up_for_comments_summary">በሚዲያ እይታ ውስጥ ወደ ላይ መሳብ የሚቀጥለውን ፖስት ከመክፈት ይልቅ አስተያየቶችን ይከፍታል። ለሚቀጥለው ፖስት ወደ ጎን ይሳቡ</string>
-  <string name="morphe_double_tap_upvote_title">ለማድነቅ ሁለት ጊዜ ይንኩ</string>
-  <string name="morphe_double_tap_upvote_summary">በፊድ ውስጥ ያለን ጽሁፍ ለማድነቅ ሁለት ጊዜ ይንኩት። አንድ ጊዜ ሲነካ ጽሁፉ ከጥቂት ጊዜ በኋላ ይከፈታል፣ ስለዚህ ሁለቱን መለየት ይቻላል</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_title">የሚዲያ ተመልካቹን በsubreddit ውስጥ አቆይ</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">በሙሉ ስክሪን ሚዲያ ተመልካች ውስጥ ማሸብለል የከፈቱትን ፖስት ከሚገኝበት subreddit ብቻ ፖስቶችን ያሳያል። በትንንሽ subreddits ውስጥ ዝርዝሩ ቀድሞ ያበቃል</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">በሙሉ ስክሪን ሚዲያ ተመልካች ውስጥ ማሸብለል ከሌሎች subreddits ፖስቶችን ሊያሳይ ይችላል</string>
-  <string name="morphe_video_playback_speed_controls_title">የቪዲዮ ማጫወቻ ፍጥነት</string>
-  <string name="morphe_video_playback_speed_controls_summary">የReddit የማጫወቻ ፍጥነት መቆጣጠሪያዎችን (ከ 0.5× እስከ 2×) ወደ ሙሉ ስክሪን ቪዲዮ ማጫወቻ ይጨምራል</string>
-  <string name="morphe_video_playback_speed_controls_entry_default">ነባሪ</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu">ሜኑ</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">ሜኑን ይጫኑ እና በመጫን ፍጥነቱን ይጨምሩ</string>
-  <string name="morphe_open_links_externally_title">ሊንኮችን በውጭ ይክፈቱ</string>
-  <string name="morphe_open_links_externally_summary">ሊንኮችን በመተግበሪያው ውስጥ ካለው ብሮውዘር ይልቅ በብሮውዘርዎ ይከፍታል</string>
-  <string name="morphe_full_screen_reply_title">ሙሉ ስክሪን ምላሽ</string>
-  <string name="morphe_full_screen_reply_summary">ምላሾች የሚከፈቱት በድሮው ሙሉ-ስክሪን አርታኢ ላይ ሲሆን፣ ይህም የሚመልሱለትን አስተያየት ያሳያል። ሙሉውን አስተያየት ለመጥቀስ ከስሩ Quote የሚለውን ይጫኑ፣ ወይም የተወሰነውን ክፍል በመምረጥ ያንን ብቻ ይጠቅሱ። ምስል የመቁረጥ አገልግሎት እዚያ አይገኝም</string>
-  <string name="morphe_automoderator_comments_title">AutoModerator፣ ቦት እና የተpinned አስተያየቶች</string>
-  <string name="morphe_automoderator_comments_entry_show">አሳይ</string>
-  <string name="morphe_automoderator_comments_entry_collapse">ሰብስብ</string>
-  <string name="morphe_automoderator_comments_entry_hide">ደብቅ</string>
-  <string name="morphe_hide_comment_user_flairs_title">የተጠቃሚ ፍሌሮችን በኮሜንቶች ውስጥ ደብቅ</string>
-  <string name="morphe_hide_comment_user_flairs_summary">በኮሜንት ጸሐፊዎች ስም አጠገብ ያለውን ፍሌር ይደብቃል</string>
-  <string name="morphe_hide_comment_community_badges_title">የማህበረሰብ ባጆችን በኮሜንቶች ውስጥ ደብቅ</string>
-  <string name="morphe_hide_comment_community_badges_summary">በኮሜንት ጸሐፊዎች ስም አጠገብ ያለውን የማህበረሰብ ስኬት ባጅ ይደብቃል</string>
-  <string name="morphe_collapse_all_comments_title">ሁሉንም አስተያየቶች የሚደብቅ ቁልፍ</string>
-  <string name="morphe_collapse_all_comments_summary">ሁሉንም አስተያየቶች ለመደብቅ ወይም ለማስፋት ከአንድ ፖስት የአስተያየቶች ብዛት ጎን ቁልፍን ያሳያል</string>
-  <string name="morphe_collapse_all_comments_scope_title">ቁልፉ የሚደብቀው ምን እንደሆነ</string>
-  <string name="morphe_collapse_all_comments_scope_entry_top_comments">ዋና ዋና አስተያየቶች (ሁሉንም ምላሾች ይደብቃል)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_replies">ምላሾች (ዋና ዋና አስተያየቶች ክፍት ይሆናሉ)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">የምላሾች ምላሾች (ቀጥተኛ ምላሾች ክፍት ይሆናሉ)</string>
-  <string name="morphe_collapse_all_comments_button">ሁሉንም አስተያየቶች ዝጋ ወይም ክፈት</string>
-  <string name="morphe_comment_emoji_reply_title">በረጅም нажатие የኢሞጂ ምላሽ ስጥ</string>
-  <string name="morphe_comment_emoji_reply_summary">በኢሞጂ ለመመለስ አስተያየቱን ተጭነው ይያዙ። ኢሞጂው ወዲያውኑ ይለጠፋል። አንዳንድ ማህበረሰቦች በጣም አጫጭር ምላሾችን ያስወግዳሉ</string>
-  <string name="morphe_comment_emoji_reply_sent">ለ %s ምላሽ ተሰጥቷል</string>
-  <string name="morphe_comment_emoji_reply_failed">ምላሹን መለጠፍ አልተቻለም</string>
-  <string name="morphe_comment_emoji_reply_more">ተጨማሪ ኢሞጂዎች</string>
-  <string name="morphe_colorize_comment_indent_lines_title">የአስተያየት መግቢያ መስመሮችን በቀለም ለይ</string>
-  <string name="morphe_colorize_comment_indent_lines_summary">ረጅም የውይይት ትስስሮችን በቀላሉ ለመከታተል ለእያንዳንዱ የመልስ ደረጃ የራሱ የሆነ የመስመር ቀለም ይሰጣል</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_title">የመስመር ቀለሞች</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">ቀስተ ደመና (ብሩህ)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">ፓስቴል (ለስላሳ)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">ደብዘዝ ያለ (ከገጹ ጋር የሚዋሃድ)</string>
-  <string name="morphe_remember_collapsed_comments_title">የተዘጉ አስተያየቶችን አስታውስ</string>
-  <string name="morphe_remember_collapsed_comments_summary">የዘጉዋቸው አስተያየቶች ፖስቱን እንደገና ሲከፍቱት እንደተዘጉ ይቆያሉ</string>
-  <string name="morphe_app_icon_choose_title">የመተግበሪያ ምልክት ይምረጡ</string>
-  <string name="morphe_app_icon_default">መደበኛ</string>
-  <string name="morphe_app_icon_unknown">ያልታወቀ</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_screen_sidebar_title">ሳይድባር</string>
+  <string name="morphe_screen_filters_title">ማጣሪያዎች</string>
+  <string name="morphe_about_summary">የፓች ስሪት እና ይፋዊ ሊንኮች</string>
+  <string name="morphe_ads_screen_summary">የፊድ እና የኮሜንት ማስታወቂያዎች</string>
+  <string name="morphe_app_downgrade_dialog_message">"ይህ የReddit ጭነት ከ&lt;b&gt;%1$s&lt;/b&gt; ወደ &lt;b&gt;%2$s&lt;/b&gt; ዝቅ ተደርጓል
+&lt;br/&gt;&lt;br/&gt;
+ከአዲስ ስሪት የተገኙ የመተግበሪያ መረጃዎች ከድሮ ስሪቶች ጋር አይሰሩም እና አፑ በትክክል ላይሰራ ይችላል።
+&lt;br/&gt;&lt;br/&gt;
+የድሮውን ስሪት ለመጠቀም፣ መጀመሪያ Redditን &lt;b&gt;ያራግፉ (uninstall)&lt;/b&gt; እና ከዚያ የድሮውን ስሪት ይጫኑ።"</string>
+  <string name="morphe_app_downgrade_dialog_open_app_info">የአፑን መረጃ ክፈት</string>
+  <string name="morphe_app_downgrade_dialog_title">የስሪት ዝቅ ማድረግ አይደገፍም</string>
+  <string name="morphe_comments_screen_title">አስተያየቶች</string>
+  <string name="morphe_comments_screen_summary">ቦቶች፣ ፍሌሮች፣ ማጠፍ እና የጎን መስመሮች</string>
+  <string name="morphe_feed_screen_title">ፊድ</string>
+  <string name="morphe_feed_screen_summary">የመነሻ ገጽ ታቦች፣ ማደስ፣ ማሳያ፣ መደርደሪያዎች፣ ማጣሪያዎች እና ፍለጋ</string>
+  <string name="morphe_feed_section_display_title">ማሳያ</string>
+  <string name="morphe_feed_section_refresh_title">ማደስ እና ማሸብለል</string>
+  <string name="morphe_feed_section_search_title">ፍለጋ</string>
+  <string name="morphe_feed_section_shelves_title">መደርደሪያዎች እና ዋና ዋና ነጥቦች</string>
+  <string name="morphe_feed_section_tabs_title">የመነሻ ገጽ ታቦች</string>
+  <string name="morphe_general_screen_summary">ቲም፣ ፎንቶች፣ የአፕ አይኮን፣ ስክሪን እና ፖፕአፖች</string>
+  <string name="morphe_general_title">ጠቅላላ</string>
+  <string name="morphe_general_section_screen_title">ስክሪን</string>
+  <string name="morphe_general_section_popups_banners_title">ፖፕአፖች እና ባነሮች</string>
+  <string name="morphe_general_section_theme_fonts_title">ቲም እና ፎንቶች</string>
+  <string name="morphe_google_signin_not_available_toast">የGoogle መግቢያ አይቻልም። ለመግባት ኢሜል ይጠቀሙ</string>
+  <string name="morphe_layout_media_viewer_title">የሚዲያ ተመልካች</string>
+  <string name="morphe_media_screen_title">ሚዲያ</string>
+  <string name="morphe_media_screen_summary">የሚዲያ ተመልካች፣ ቪዲዮ እና ውርዶች</string>
+  <string name="morphe_media_section_downloads_title">ውርዶች</string>
+  <string name="morphe_media_section_video_title">ቪዲዮ</string>
+  <string name="morphe_misc_screen_summary">ኢምፖርት/ኤክስፖርት፣ ቋንቋ፣ ሊንኮች፣ ማጋራት፣ ግላዊነት እና ዲበጊንግ</string>
+  <string name="morphe_misc_section_links_title">ሊንኮች</string>
+  <string name="morphe_misc_section_privacy_title">ግላዊነት</string>
+  <string name="morphe_misc_section_sharing_title">ማጋራት</string>
+  <string name="morphe_navigation_screen_title">ትራንስፖርት</string>
+  <string name="morphe_navigation_screen_summary">የትራንስፖርት ባር፣ የላይኛው ባር እና የጎን ባር</string>
+  <string name="morphe_navigation_bar_category_behavior">ባህሪ</string>
+  <string name="morphe_navigation_bar_style_screen_title">የባር ስታይል</string>
+  <string name="morphe_posts_screen_title">ጽሁፎች</string>
+  <string name="morphe_posts_screen_summary">ቁልፎች፣ የእጅ ምልክቶች እና ንባብ</string>
+  <string name="morphe_posts_section_buttons_title">ቁልፎች</string>
+  <string name="morphe_posts_section_gestures_title">የእጅ ምልክቶች</string>
+  <string name="morphe_posts_section_post_page_title">የፖስት ገጽ</string>
+  <string name="morphe_posts_section_reading_title">ንባብ</string>
+  <string name="reddit_privacy_policy">የReddit የግላዊነት ፖሊሲ</string>
+  <!-- misc.sharecontent.sharePostContentPatch -->
+  <string name="morphe_share_post_content_title">የፖስቱን ይዘት አጋራ</string>
+  <string name="morphe_share_post_content_summary">የመተግበሪያ አቋራጮች እና በshare sheet ውስጥ ያለው \"በ... አጋራ\" የፖስቱን ሊንክ ከማስቀየር ይልቅ ምስሉን፣ ቪዲዮውን ወይም ጽሁፉን ይልካል። ሊንክን ቅዳ አሁንም ሊንኩን ይቀዳዋል</string>
+  <string name="morphe_share_post_content_failed">ሚዲያውን ማጋራት አልተቻለም። በምትኩ ሊንኩን በማጋራት ላይ ነው</string>
+  <string name="morphe_share_post_content_preparing">ለማጋራት እየተዘጋጀ ነው…</string>
+  <!-- Shared Reddit strings -->
+  <string name="morphe_filters_saved">ለውጦቹን ተግባራዊ ለማድረግ ፊዱን ያድሱ</string>
 </resources>

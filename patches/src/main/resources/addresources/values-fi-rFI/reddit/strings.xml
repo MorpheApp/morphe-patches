@@ -16,56 +16,159 @@ Second \"item\" text"</string>
 
 -->
 <resources>
-  <string name="reddit_privacy_policy">Redditin tietosuojakäytäntö</string>
-  <string name="morphe_google_signin_not_available_toast">Google-kirjautuminen ei ole käytettävissä. Kirjaudu sähköpostilla</string>
-  <string name="morphe_app_downgrade_dialog_title">Versionin alentamista ei tueta</string>
-  <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on alennettu versiosta &lt;b&gt;%1$s&lt;/b&gt; versioon &lt;b&gt;%2$s&lt;/b&gt;
-&lt;br/&gt;&lt;br/&gt;
-Uudemman version sovellustiedot eivät toimi vanhempien versioiden kanssa, ja sovellus ei välttämättä toimi oikein.
-&lt;br/&gt;&lt;br/&gt;
-Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Reddit ja asennettava sen jälkeen vanhempi versio."</string>
-  <string name="morphe_app_downgrade_dialog_open_app_info">Avaa sovellustiedot</string>
-  <string name="morphe_ads_screen_summary">Syötteen ja kommenttien mainokset</string>
-  <string name="morphe_feed_screen_title">Syöte</string>
-  <string name="morphe_feed_screen_summary">Koti-välilehdet, päivitys, näyttö, hyllyt, suodattimet ja haku</string>
-  <string name="morphe_feed_section_tabs_title">Koti-välilehdet</string>
-  <string name="morphe_feed_section_refresh_title">Päivitys ja vieritys</string>
-  <string name="morphe_feed_section_display_title">Näyttö</string>
-  <string name="morphe_feed_section_shelves_title">Hyllyt ja kohokohdat</string>
-  <string name="morphe_feed_section_search_title">Haku</string>
-  <string name="morphe_posts_screen_title">Postaukset</string>
-  <string name="morphe_posts_screen_summary">Painikkeet, eleet ja lukeminen</string>
-  <string name="morphe_posts_section_buttons_title">Painikkeet</string>
-  <string name="morphe_posts_section_gestures_title">Eleet</string>
-  <string name="morphe_posts_section_reading_title">Lukeminen</string>
-  <string name="morphe_posts_section_post_page_title">Postaussivu</string>
-  <string name="morphe_comments_screen_title">Kommentit</string>
-  <string name="morphe_comments_screen_summary">Botit, tunnisteet, koonkasaan ja sisennysviivat</string>
-  <string name="morphe_media_screen_title">Media</string>
-  <string name="morphe_media_screen_summary">Median katseluohjelma, videot ja lataukset</string>
-  <string name="morphe_media_section_video_title">Video</string>
-  <string name="morphe_media_section_downloads_title">Lataukset</string>
-  <string name="morphe_navigation_screen_title">Navigointi</string>
-  <string name="morphe_navigation_screen_summary">Navigointipalkki, yläpalkki ja sivupalkki</string>
-  <string name="morphe_general_title">Yleiset</string>
-  <string name="morphe_general_screen_summary">Teema, fontit, sovelluskuvake, näyttö ja ponnahdusikkunat</string>
-  <string name="morphe_general_section_theme_fonts_title">Teema ja fontit</string>
-  <string name="morphe_general_section_screen_title">Näyttö</string>
-  <string name="morphe_general_section_popups_banners_title">Ponnahdusikkunat ja bannerit</string>
-  <string name="morphe_misc_screen_summary">Tuonti/vienti, kieli, linkit, jakaminen, tietosuoja ja vianetsintä</string>
-  <string name="morphe_misc_section_links_title">Linkit</string>
-  <string name="morphe_misc_section_sharing_title">Jakaminen</string>
-  <string name="morphe_misc_section_privacy_title">Tietosuoja</string>
-  <string name="morphe_hide_post_ads_title">Piilota syötteen mainokset</string>
+  <!-- ad.hideAdsPatch -->
   <string name="morphe_hide_comment_ads_title">Piilota kommenttimainokset</string>
-  <string name="morphe_navigation_bar_style_screen_title">Palkin tyyli</string>
-  <string name="morphe_navigation_bar_category_behavior">Käyttäytyminen</string>
+  <string name="morphe_hide_post_ads_title">Piilota syötteen mainokset</string>
+  <!-- font.customFontPatch -->
+  <string name="morphe_custom_font_title">Mukautettu fontti</string>
+  <string name="morphe_custom_font_summary">Lataa mukautettu TTF- tai OTF-fonttitiedosto alla olevasta polusta. Tämän ottaminen käyttöön poistaa myös järjestelmäfontin pakottamisen</string>
+  <string name="morphe_custom_font_failed_to_load">Mukautetun fontin lataaminen epäonnistui. Valitse toinen tiedosto</string>
+  <string name="morphe_custom_font_file_path_title">Mukautetun fontin tiedosto</string>
+  <string name="morphe_custom_font_file_path_summary">Napauta valitaksesi TTF- tai OTF-fonttitiedosto</string>
+  <string name="morphe_custom_font_invalid_file">Valitse .ttf- tai .otf-fonttitiedosto</string>
+  <string name="morphe_custom_font_pick_file_first">Valitse mukautettu fonttitiedosto ensin</string>
+  <string name="morphe_custom_font_selected_font">Valittu fontti – %s</string>
+  <!-- font.finerTextSizePatch -->
+  <string name="morphe_finer_text_size_title">Hienojakoisempi tekstikoko</string>
+  <string name="morphe_finer_text_size_summary">Asetukset → Saavutettavuus → Suurenna tekstikokoa säädetään hienojakoisemmin välillä 85 % – 200 %</string>
+  <!-- font.forceSystemFontPatch -->
+  <string name="morphe_force_system_font_title">Järjestelmän fontin pakottaminen</string>
+  <string name="morphe_force_system_font_summary">Käytä laitteen järjestelmäfonttia Redditt Sansin tai Roboton sijaan. Tämän ottaminen käyttöön poistaa myös mukautetun fontin käytön.</string>
+  <!-- layout.answers.hideAnswersPreviewPatch -->
+  <string name="morphe_hide_answers_preview_title">Piilota vastausten esikatselu</string>
+  <string name="morphe_hide_answers_preview_summary">Piilottaa Reddit-vastausten esikatselun hakutulosten yläosaan</string>
+  <!-- layout.ask.hideAskButtonPatch -->
+  <string name="morphe_hide_ask_button_title">Piilota Kysy-painike</string>
+  <string name="morphe_hide_ask_button_summary">Piilottaa Kysy-painike hakupalkissa</string>
+  <!-- layout.automod.autoModeratorCommentsPatch -->
+  <string name="morphe_automoderator_comments_title">AutoModerator, botit ja kiinnitetyt kommentit</string>
+  <string name="morphe_automoderator_comments_entry_show">Näytä</string>
+  <string name="morphe_automoderator_comments_entry_collapse">Tiivistä</string>
+  <string name="morphe_automoderator_comments_entry_hide">Piilota</string>
+  <!-- layout.autoscroll.feedAutoScrollPatch -->
+  <string name="morphe_feed_auto_scroll_title">Syötteen automaattinen vieritys</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Syötteissä näkyy toistopainike, joka vierittää syötettä hitaasti. Syötteen koskettaminen pysäyttää vierityksen</string>
+  <string name="morphe_feed_auto_scroll_summary_off">Syötteissä ei näytetä toistopainiketta</string>
+  <string name="morphe_feed_auto_scroll_speed_title">Automaattisen vierityksen nopeus</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_slow">Hidas</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_medium">Keskinopea</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_fast">Nopea</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Erittäin nopea</string>
+  <string name="morphe_feed_auto_scroll_start">Käynnistä automaattinen vieritys</string>
+  <string name="morphe_feed_auto_scroll_stop">Lopeta automaattinen vieritys</string>
+  <!-- layout.avatars.highQualityAvatarsPatch -->
+  <string name="morphe_high_quality_avatars_title">Korkealaatuiset avatarit</string>
+  <string name="morphe_high_quality_avatars_summary">Näyttää käyttäjien avatarit täydellä resoluutiolla</string>
+  <!-- layout.backtoexit.disableRefreshOnBackPatch -->
+  <string name="morphe_disable_refresh_on_back_title">Poista päivitys takaisin-painikkeella poistumiseksi</string>
+  <string name="morphe_disable_refresh_on_back_summary">Takaisin-painike kotisyötteessä ei enää vieritä ylös ja lataa uudelleen. Paina takaisin kahdesti poistuaksesi sovelluksesta</string>
+  <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Pidä palkki näkyvissä vieritettäessä</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Pitää alareunan navigointipalkin näkyvillä vieritettäessä</string>
+  <string name="morphe_swipe_bottom_bar_title">Pyyhkäise palkkia muuttaaksesi näkyvyyttä</string>
+  <string name="morphe_swipe_bottom_bar_summary">Pyyhkäise alareunan navigointipalkkia alaspäin, jotta se piiloutuu vieritettäessä, tai pyyhkäise ylöspäin pitääksesi sen näkyvissä</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">Navigointipalkki pysyy näkyvissä vieritettäessä</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">Navigointipalkki piiloutuu vieritettäessä</string>
+  <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Korkean kontrastin painikkeet</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Näyttää navigointipalkin valitsemattomat painikkeet ja ylävälilehdet mustina vaaleassa tilassa ja valkoisina tummassa tilassa harmaan sijasta</string>
+  <!-- layout.collapseall.collapseAllCommentsPatch -->
+  <string name="morphe_collapse_all_comments_title">Painike kaikkien kommenttien pienentämiseen</string>
+  <string name="morphe_collapse_all_comments_summary">Näyttää julkaisun kommenttimäärän vieressä painikkeen, jolla kaikki kommentit voi pienentää tai laajentaa</string>
+  <string name="morphe_collapse_all_comments_button">Tiivistä tai laajenna kaikki kommentit</string>
+  <string name="morphe_collapse_all_comments_scope_title">Mitä painike pienentää</string>
+  <string name="morphe_collapse_all_comments_scope_entry_top_comments">Yläkommentit (piilottaa kaikki vastaukset)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_replies">Vastaukset (yläkommentit pysyvät auki)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Vastaukset vastauksiin (suorat vastaukset pysyvät auki)</string>
+  <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_community_badges_title">Piilota yhteisömerkit kommenteista</string>
+  <string name="morphe_hide_comment_community_badges_summary">Piilottaa yhteisön saavutusmerkin kommenttien kirjoittajien nimien vierestä</string>
+  <string name="morphe_hide_comment_user_flairs_title">Piilota käyttäjäflairit kommenteista</string>
+  <string name="morphe_hide_comment_user_flairs_summary">Piilottaa flairin kommenttien kirjoittajien nimien vierestä</string>
+  <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
+  <string name="morphe_colorize_comment_indent_lines_title">Värjää kommenttien sisennysviivat</string>
+  <string name="morphe_colorize_comment_indent_lines_summary">Antaa jokaiselle vastaustasolle oman viivan värin, jotta pitkiä ketjuja on helpompi seurata</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_title">Viivojen värit</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Sateenkaari (kirkas)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastelli (pehmeä)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Vaimea (sulautuu sivuun)</string>
+  <!-- layout.communities.hideCommunitiesShelfPatch -->
+  <string name="morphe_hide_communities_shelf_title">Piilota yhteisöjen hylly</string>
+  <string name="morphe_hide_communities_shelf_summary">Piilottaa ehdotetut tai samankaltaiset yhteisöjen hyllyt aliryhmissä</string>
+  <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
+  <string name="morphe_hide_community_highlights_title">Piilota yhteisön kohokohdat</string>
+  <string name="morphe_hide_community_highlights_summary">Piilottaa yhteisön kohokohtien osion subredditien yläosaan</string>
+  <!-- layout.communitymenu.hideCommunityMenuBadgePatch -->
+  <string name="morphe_hide_community_menu_badge_title">Piilota yhteisövalikon merkki</string>
+  <string name="morphe_hide_community_menu_badge_summary">Piilottaa punaisen pisteen vasemmassa yläkulmassa olevasta yhteisövalikon painikkeesta</string>
+  <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+  <string name="morphe_content_type_filter_title">Sisältötyyppisuodatin</string>
+  <string name="morphe_content_type_filter_summary">Näytä vain yksi postaustyyppi Kotisivu- ja Suositut-syötteissä. Sivut, joilla ei ole vastaavia postauksia, säilyttävät yhden postauksen, jotta syöte jatkaa lataamista. Klassisen näkymän postaukset näytetään aina. GIF-tiedostot lasketaan videoiksi. Vedä päivittääksesi ja soittaaksesi muutokset</string>
+  <string name="morphe_content_type_filter_entry_all">Kaikki postaukset</string>
+  <string name="morphe_content_type_filter_entry_videos">Videot</string>
+  <string name="morphe_content_type_filter_entry_images">Kuvat</string>
+  <string name="morphe_content_type_filter_entry_text">Teksti</string>
+  <string name="morphe_content_type_filter_entry_links">Linkit</string>
+  <!-- layout.copytext.copyTextPatch -->
+  <string name="morphe_copy_text_title">Kopioi teksti</string>
+  <string name="morphe_copy_text_summary">Sallii tekstin valitsemisen ja kopioimisen postauksista ja kommenteista</string>
+  <!-- layout.doubletap.doubleTapUpvotePatch -->
+  <string name="morphe_double_tap_upvote_title">Napauta kahdesti äänestääksesi ylöspäin</string>
+  <string name="morphe_double_tap_upvote_summary">Napauta postausta syötteessä kahdesti äänestääksesi sitä ylöspäin. Yksittäinen napautus avaa postauksen hetken kuluttua, joten nämä kaksi voidaan erottaa toisistaan</string>
+  <!-- layout.emojireply.commentEmojiReplyPatch -->
+  <string name="morphe_comment_emoji_reply_title">Emoji-vastaus pitkällä painalluksella</string>
+  <string name="morphe_comment_emoji_reply_summary">Paina kommenttia pitkään vastataksesi emojilla. Emoji lähetetään heti. Jotkin yhteisöt poistavat erittäin lyhyet vastaukset</string>
+  <string name="morphe_comment_emoji_reply_failed">Vastausta ei voitu lähettää</string>
+  <string name="morphe_comment_emoji_reply_more">Lisää emojeita</string>
+  <string name="morphe_comment_emoji_reply_sent">Vastattu %s</string>
+  <!-- layout.feedscroll.keepFeedPositionPatch -->
+  <string name="morphe_keep_feed_position_title">Säilytä syötteen sijainti</string>
+  <string name="morphe_keep_feed_position_summary">Säilyttää syötteen samassa kohdassa, kun suljet julkaisun, kuvan tai videon, sen sijaan, että siirtäisi avatun julkaisun ylös</string>
+  <!-- layout.flair.flairFiltersPatch -->
+  <string name="morphe_flair_filters_title">Flair-suodattimet</string>
+  <string name="morphe_flair_filters_summary">Piilota syötteen postaukset, joilla on yhteisön flair. Haku ei huomioi kirjainkoon eroja</string>
+  <string name="morphe_flair_filters_hint">yhteisö::tunniste</string>
+  <string name="morphe_flair_filters_empty">Ei flair-suodattimia</string>
+  <string name="morphe_flair_filters_invalid">Syötä yhteisö ja tunniste, esimerkiksi gaming::Discussion</string>
+  <string name="morphe_flair_filters_remember_seen_title">Muista nähdyt tunnisteet</string>
+  <string name="morphe_flair_filters_remember_seen_summary">Muista syötteen julkaisujen tunnisteet sovelluksen sulkemiseen asti, jotta voit valita tunnistesuodattimet niistä</string>
+  <string name="morphe_flair_filters_seen_title">Valitse nähdyt tunnisteet</string>
+  <string name="morphe_flair_filters_seen_summary">Valitse flair-suodattimia syötteen postausten flaireista</string>
+  <string name="morphe_flair_filters_seen_empty">Flaireita ei ole vielä nähty. Ota käyttöön Muista nähdyt flairit ja selaa syötettä</string>
+  <!-- layout.flair.showFlairsInHomeFeedPatch -->
+  <string name="morphe_show_flairs_in_home_feed_title">Näytä tunnisteet kotisyötteessä</string>
+  <string name="morphe_show_flairs_in_home_feed_summary">Näyttää julkaisujen tunniste-merkit kotisyötteessä</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Jotkin kotisyötteen kohteet eivät välttämättä näytä tunnisteita</string>
+  <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <string name="morphe_full_width_feed_media_title">Syötteen media täysleveänä</string>
+  <string name="morphe_full_width_feed_media_summary">Näyttää kuvat ja videot reunasta reunaan syötteessä ja julkaisunäkymässä ilman sivutäytteitä ja pyöristettyjä kulmia</string>
+  <!-- layout.glassnav.glassNavigationBarPatch -->
+  <string name="morphe_glass_navigation_bar_screen_summary_on">Päällä</string>
+  <string name="morphe_glass_navigation_bar_screen_summary_off">Pois</string>
+  <string name="morphe_glass_navigation_bar_category_look">Ulkoasu</string>
+  <string name="morphe_glass_navigation_bar_category_size">Koko ja sijainti</string>
+  <string name="morphe_glass_navigation_bar_category_buttons">Painikkeet</string>
+  <string name="morphe_glass_navigation_bar_category_search_tabs">Haku ja välilehdet</string>
   <string name="morphe_glass_navigation_bar_title">Mukautettu palkin tyyli</string>
   <string name="morphe_glass_navigation_bar_summary">Näyttää navigointipalkin kelluvana kapselina syötteen päällä. Tableteilla sivupalkilla on sama ulkoasu</string>
+  <string name="morphe_glass_navigation_bar_blur_title">Sumeus</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Kuinka paljon palkin takana oleva sivu on sumennettu, kun efekti on Huurteinen (Android 12 ja uudemmat). Arvolla 0 ja ennen Android 12 -versiota palkki on sävytetty</string>
+  <string name="morphe_glass_navigation_bar_color_title">Väri</string>
+  <string name="morphe_glass_navigation_bar_color_entry_auto">Automaattinen</string>
+  <string name="morphe_glass_navigation_bar_color_entry_light">Vaalea</string>
+  <string name="morphe_glass_navigation_bar_color_entry_dark">Tumma</string>
+  <string name="morphe_glass_navigation_bar_height_title">Korkeus</string>
+  <string name="morphe_glass_navigation_bar_height_summary">Palkin korkeus puhelimissa</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Teksti kuvakkeen vieressä</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Valittu painike on leveämpi ja sen teksti on kuvakkeen vieressä</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Valitun painikkeen teksti on kuvakkeen alapuolella</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Vain valittu painike</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Vain valittu painike näyttää tekstinsä</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Kaikki painikkeet näyttävät tekstinsä</string>
+  <string name="morphe_glass_navigation_bar_opacity_title">Peittävyys</string>
+  <string name="morphe_glass_navigation_bar_opacity_summary">Pienemmät arvot näyttävät enemmän sivusta navigointipalkin takana</string>
+  <string name="morphe_glass_navigation_bar_position_title">Etäisyys alareunasta</string>
+  <string name="morphe_glass_navigation_bar_position_summary">Nostaa navigointipalkkia näytön alareunasta puhelimissa</string>
   <string name="morphe_glass_navigation_bar_preset_title">Esiasetus</string>
   <string name="morphe_glass_navigation_bar_preset_entry_custom">Mukautettu</string>
   <string name="morphe_glass_navigation_bar_preset_entry_reddit">Redditin oletus</string>
@@ -73,49 +176,23 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Päällä</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Pois</string>
-  <string name="morphe_glass_navigation_bar_category_look">Ulkoasu</string>
-  <string name="morphe_glass_navigation_bar_category_size">Koko ja sijainti</string>
-  <string name="morphe_glass_navigation_bar_category_buttons">Painikkeet</string>
-  <string name="morphe_glass_navigation_bar_category_search_tabs">Haku ja välilehdet</string>
-  <string name="morphe_glass_navigation_bar_color_title">Väri</string>
-  <string name="morphe_glass_navigation_bar_color_entry_auto">Automaattinen</string>
-  <string name="morphe_glass_navigation_bar_color_entry_light">Vaalea</string>
-  <string name="morphe_glass_navigation_bar_color_entry_dark">Tumma</string>
-  <string name="morphe_glass_navigation_bar_style_title">Efekti</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">Sävytetty</string>
-  <string name="morphe_glass_navigation_bar_style_entry_frosted">Huurrettu</string>
-  <string name="morphe_glass_navigation_bar_strength_title">Kontrasti</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_clear">Tyhjennä</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_balanced">Tasapainoinen</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_solid">Yhtenäinen</string>
-  <string name="morphe_glass_navigation_bar_blur_title">Sumeus</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Kuinka paljon palkin takana oleva sivu sumennetaan, kun efekti on Huurrettu (Android 14 ja uudemmat). Arvolla 0 ja ennen Android 14 -versiota palkki on sävytetty</string>
-  <string name="morphe_glass_navigation_bar_opacity_title">Peittävyys</string>
-  <string name="morphe_glass_navigation_bar_opacity_summary">Pienemmät arvot näyttävät enemmän sivusta navigointipalkin takana</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Pyöreät päät</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Päät ovat täysin pyöreät</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Päissä on pyöristetyt kulmat</string>
-  <string name="morphe_glass_navigation_bar_height_title">Korkeus</string>
-  <string name="morphe_glass_navigation_bar_height_summary">Palkin korkeus puhelimissa</string>
-  <string name="morphe_glass_navigation_bar_width_title">Leveys</string>
-  <string name="morphe_glass_navigation_bar_width_summary">Navigointipalkin ja sen painikkeiden leveys puhelimissa</string>
-  <string name="morphe_glass_navigation_bar_position_title">Etäisyys alareunasta</string>
-  <string name="morphe_glass_navigation_bar_position_summary">Nostaa navigointipalkkia näytön alareunasta puhelimissa</string>
-  <string name="morphe_glass_navigation_bar_show_labels_title">Näytä selitteet</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_on">Painikkeet näyttävät selitteensä</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_off">Painikkeet näyttävät vain kuvakkeet</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Vain valittu painike</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Vain valittu painike näyttää tekstinsä</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Kaikki painikkeet näyttävät tekstinsä</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Teksti kuvakkeen vieressä</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Valittu painike on leveämpi ja sen teksti on kuvakkeen vieressä</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Valitun painikkeen teksti on kuvakkeen alapuolella</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Haku-painike</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Haku on pyöreä painike navigointipalkin vieressä puhelimissa. Jos haluat sijoittaa sen palkin sisälle, lisää Haku kohtaan Muokkaa navigointipalkkia</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Haku sijaitsee Etusivun yläosassa</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Haku</string>
+  <string name="morphe_glass_navigation_bar_show_labels_title">Näytä selitteet</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_on">Painikkeet näyttävät selitteensä</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_off">Painikkeet näyttävät vain kuvakkeet</string>
+  <string name="morphe_glass_navigation_bar_strength_title">Kontrasti</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">Tyhjennä</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_balanced">Tasapainoinen</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_solid">Yhtenäinen</string>
+  <string name="morphe_glass_navigation_bar_style_title">Efekti</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">Sävytetty</string>
+  <string name="morphe_glass_navigation_bar_style_entry_frosted">Huurrettu</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Koti-välilehdet yläpalkissa</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Koti-syötteen välilehdet ovat kapselissa valikon ja avatarin välissä</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Koti-syötteen välilehdet ovat yläpalkin alapuolella</string>
@@ -126,43 +203,115 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Muuttaa aloitusvälilehtien ympärillä olevan lasin korkeutta</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ylävälilehtien leveys</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Kaventaa aloitusvälilehtiä kohti keskustaa</string>
-  <string name="morphe_navigation_bar_tabs_title">Muokkaa navigointipalkkia</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Vedä järjestääksesi. Etusivua ja Sinua ei voi poistaa. Muutokset tulevat voimaan Redditin uudelleenkäynnistyksen jälkeen.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Vedä järjestääksesi. Etusivua ei voi poistaa. Sinun poistaminen näyttää sen kuvakkeena yläpalkissa. Muutokset tulevat voimaan Redditin uudelleenkäynnistyksen jälkeen.</string>
-  <string name="morphe_navigation_bar_tabs_removed">Poistettu</string>
-  <string name="morphe_navigation_bar_tabs_full">Palkki vetää enintään %d painiketta. Poista yksi lisätäksesi uuden.</string>
+  <string name="morphe_glass_navigation_bar_width_title">Leveys</string>
+  <string name="morphe_glass_navigation_bar_width_summary">Navigointipalkin ja sen painikkeiden leveys puhelimissa</string>
+  <!-- layout.hidepost.alwaysShowHidePatch -->
+  <string name="morphe_always_show_hide_title">Näytä aina Piilota</string>
+  <string name="morphe_always_show_hide_summary">Näyttää Piilota-vaihtoehdon syötteen postausten valikossa, myös silloin kun Reddit näyttää suositusvaihtoehtoja, kuten \"Näytä vähemmän tämän kaltaisia postauksia\"</string>
+  <!-- layout.interactive.hideInteractivePostsPatch -->
+  <string name="morphe_hide_interactive_posts_title">Piilota interaktiiviset postaukset</string>
+  <string name="morphe_hide_interactive_posts_summary">Piilottaa pelien ja muiden interaktiivisten sovellusten postaukset kotisyötteestä ja muista suositelluista syötteistä</string>
+  <!-- layout.keywordfilter.keywordFiltersPatch -->
+  <string name="morphe_keyword_filters_title">Avainsanasuodattimet</string>
+  <string name="morphe_keyword_filters_summary">Piilota syötteen julkaisut, joiden otsikko tai teksti vastaa säännöllistäilmausta. Vastaavuus ei huomioi kirjainkoon eroja</string>
+  <string name="morphe_keyword_filters_hint">Säännöllinenilmaus</string>
+  <string name="morphe_keyword_filters_empty">Ei avainsanasuodattimia</string>
+  <string name="morphe_keyword_filters_invalid">Virheellinen säännöllinenilmaus: %s</string>
+  <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
+  <string name="morphe_feed_media_max_height_title">Syötteen median enimmäiskorkeus</string>
+  <string name="morphe_feed_media_max_height_summary">Kuvien, videoiden ja gallerioiden enimmäiskorkeus syötteessä on niiden leveyden kerrannainen. Tätä korkeampi media rajataan. 1.33 on Redditin oletusarvo</string>
+  <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
+  <string name="morphe_hide_join_conversation_button_title">Piilota Katso keskustelua -painike</string>
+  <string name="morphe_hide_join_conversation_button_summary">Piilottaa \"Katso keskustelua\" -painikkeen mediakatselimen alaosasta</string>
+  <string name="morphe_hide_media_viewer_overlay_title">Piilota mediakatselimen peittokerros</string>
+  <string name="morphe_hide_media_viewer_overlay_summary">Piilottaa otsikon, painikkeet ja videosäätimet, kun avaat kuvan tai videon. Napauta mediaa näyttääksesi ne</string>
+  <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
+  <string name="morphe_keep_media_viewer_in_subreddit_title">Pidä mediaselaimesi subredditissa</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Pyyhkäiseminen koko näytön mediaselaimessa näyttää vain postauksia siitä subredditistä, josta avasit postauksen. Pienissä subredditeissä lista päättyy nopeammin</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Pyyhkäiseminen koko näytön mediaselaimessa voi näyttää postauksia muista subredditeistä</string>
+  <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
+  <string name="morphe_media_viewer_black_background_title">Mediakatselimen musta tausta</string>
+  <string name="morphe_media_viewer_black_background_summary">Käyttää mustaa taustaa kuvien ja videoiden takana mediakatselimessa teeman taustavärin sijaan</string>
+  <!-- layout.mediaviewer.mediaViewerFadePatch -->
+  <string name="morphe_media_viewer_fade_title">Mediakatselimen häivytyksen voimakkuus</string>
+  <string name="morphe_media_viewer_fade_summary">Tumman häivytyksen voimakkuus kuvatekstin takana kuvia ja videoita katseltaessa, arvosta 0 (ei häivytystä) arvoon 1 (Redditin oletusarvo)</string>
+  <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
+  <string name="morphe_swipe_up_for_comments_title">Pyyhkäise ylöspäin nähdäksesi kommentit</string>
+  <string name="morphe_swipe_up_for_comments_summary">Ylöspäin pyyhkäisy mediaselaajassa avaa kommentit seuraavan julkaisun sijaan. Pyyhkäise sivusuunnassa siirtyäksesi seuraavaan julkaisuun</string>
+  <!-- layout.modern.disableModernHomePatch -->
+  <string name="morphe_disable_modern_home_title">Poista käytöstä moderni käyttöliittymä</string>
+  <!-- layout.modern.hideHomeTabsPatch -->
+  <string name="morphe_hide_following_tab_title">Piilota Seurataan-välilehti</string>
+  <string name="morphe_hide_following_tab_summary">Piilottaa kotisyötteen Seurataan-välilehden</string>
+  <string name="morphe_hide_for_you_tab_title">Piilota \"Sinulle\"-välilehti</string>
+  <string name="morphe_hide_for_you_tab_summary">Piilottaa kotisyötteen \"Sinulle\"-välilehden, jolla voi olla myös nimi Tutki tai Selaa</string>
+  <string name="morphe_hide_popular_tab_title">Piilota Suositut-välilehti</string>
+  <string name="morphe_hide_popular_tab_summary">Piilottaa kotisyötteen Suositut-välilehden</string>
+  <!-- layout.modern.homeFeedTabsPatch -->
+  <string name="morphe_disable_home_feed_swipe_title">Poista etusivun syötteen pyyhkäisy</string>
+  <string name="morphe_disable_home_feed_swipe_summary">Vaihda etusivun syötteen välilehtiä vain napauttamalla niitä, ei pyyhkäisemällä sivusuunnassa</string>
+  <string name="morphe_home_feed_tabs_title">Kotisyötteen välilehdet</string>
+  <string name="morphe_home_feed_tabs_summary">Näyttää Sinulle, Seuraat ja Suositut -välilehdet kotisyötteessä ja mahdollistaa niiden välillä pyyhkäisyn. Seuraat-välilehti edellyttää kirjautumista</string>
+  <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">Profiilipainike yläpalkissa</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Sinu on poistettu navigointipalkista. Napauta profiilikuvaketta yläpalkissa avataksesi sen</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Poistaa Sinun navigointipalkista ja näyttää sen kuvakkeena yläpalkissa</string>
-  <string name="morphe_navigation_bar_tab_home">Etusivu</string>
-  <string name="morphe_navigation_bar_tab_communities">Yhteisöt</string>
+  <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
+  <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (pikavalinta)</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Tai liitä mukautetun syötteen linkki</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed">Mukautettu syöte</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Omat syötteesi näkyvät täällä, kun olet avannut Omat syötteet Redditin sivuvalikosta kerran. Voit myös liittää syötteen linkin, esim. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Poista listalta</string>
+  <string name="morphe_navigation_bar_shortcut_drafts">Luonnokset</string>
+  <string name="morphe_navigation_bar_shortcut_explore">Tutustu</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_hint">Subredditin nimi, esim. AndroidApps</string>
+  <string name="morphe_navigation_bar_shortcut_favorite">Suosikki</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_editor">Suosikkisubreddit</string>
+  <string name="morphe_navigation_bar_shortcut_modqueue">Moderaattorijono</string>
+  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
+  <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-asetukset</string>
+  <string name="morphe_navigation_bar_shortcut_popular">Suositut</string>
+  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_settings">Asetukset</string>
+  <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-asetukset</string>
   <string name="morphe_navigation_bar_tab_answers">Vastaukset</string>
-  <string name="morphe_navigation_bar_tab_create">Luo</string>
   <string name="morphe_navigation_bar_tab_chat">Chat</string>
-  <string name="morphe_navigation_bar_tab_inbox">Saapuneet</string>
+  <string name="morphe_navigation_bar_tab_communities">Yhteisöt</string>
+  <string name="morphe_navigation_bar_tab_create">Luo</string>
   <string name="morphe_navigation_bar_tab_games">Pelit</string>
+  <string name="morphe_navigation_bar_tab_home">Etusivu</string>
+  <string name="morphe_navigation_bar_tab_inbox">Saapuneet</string>
   <string name="morphe_navigation_bar_tab_profile">Profiili</string>
   <string name="morphe_navigation_bar_tab_search">Haku</string>
-  <string name="morphe_navigation_bar_shortcut_favorite">Suosikki</string>
-  <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
-  <string name="morphe_navigation_bar_shortcut_settings">Asetukset</string>
-  <string name="morphe_navigation_bar_shortcut_explore">Tutustu</string>
+  <string name="morphe_navigation_bar_tabs_title">Muokkaa navigointipalkkia</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Vedä järjestääksesi. Etusivua ei voi poistaa. Sinun poistaminen näyttää sen kuvakkeena yläpalkissa. Muutokset tulevat voimaan Redditin uudelleenkäynnistyksen jälkeen.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Vedä järjestääksesi. Etusivua ja Sinua ei voi poistaa. Muutokset tulevat voimaan Redditin uudelleenkäynnistyksen jälkeen.</string>
+  <string name="morphe_navigation_bar_tabs_full">Palkki vetää enintään %d painiketta. Poista yksi lisätäksesi uuden.</string>
+  <string name="morphe_navigation_bar_tabs_removed">Poistettu</string>
   <string name="morphe_subreddit_create_button_title">Luo-painike yhteisöissä</string>
   <string name="morphe_subreddit_create_button_summary">Näyttää Luo-painikkeen yhteisöissä, kun Luo on poistettu navigointipalkista</string>
   <string name="morphe_subreddit_create_button_label">Luo julkaisu</string>
   <string name="morphe_subreddit_create_button_description">Luo julkaisu r/%s-yhteisöön</string>
-  <string name="morphe_screen_sidebar_title">Sivupalkki</string>
-  <string name="morphe_settings_in_sidebar_title">Näytä Morphen asetukset</string>
-  <string name="morphe_settings_in_sidebar_summary">Näyttää Morphen asetukset sivupalkin yläreunassa</string>
-  <string name="morphe_hide_popular_shelf_title">Piilota Suositut-hylly</string>
-  <string name="morphe_hide_latest_shelf_title">Piilota Uusimmat-hylly</string>
-  <string name="morphe_hide_discover_communities_shelf_title">Piilota \"Löydä yhteisöjä\" -hylly</string>
-  <string name="morphe_hide_start_a_community_shelf_title">Piilota \"Luo yhteisö\" -hylly</string>
-  <string name="morphe_hide_games_on_reddit_shelf_title">Piilota \"Games on Reddit\" -hylly</string>
-  <string name="morphe_hide_recently_visited_shelf_title">Piilota \"Recently Visited\" -hylly</string>
-  <string name="morphe_hide_reddit_pro_shelf_title">Piilota \"Reddit Pro\" -hylly</string>
-  <string name="morphe_hide_resources_shelf_title">Piilota Resurssit-hylly</string>
-  <string name="morphe_hide_about_shelf_title">Piilota Tietoja-hylly</string>
+  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <string name="morphe_hide_people_also_search_for_section_title">Piilota \"Muut etsivät myös\" -osio</string>
+  <string name="morphe_hide_people_also_search_for_section_summary">Piilottaa \"Muut etsivät myös\" -osion hakutuloksista</string>
+  <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
+  <string name="morphe_video_playback_speed_controls_title">Videon toistonopeus</string>
+  <string name="morphe_video_playback_speed_controls_summary">Lisää Redditin toistonopeuden säädöt (0,5×–2×) koko näytön videosoittimeen</string>
+  <string name="morphe_video_playback_speed_controls_entry_default">Oletus</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu">Valikko</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Valikko ja pidä pohjassa nopeuttamiseksi</string>
+  <!-- layout.post.customizePostLayoutPatch -->
+  <string name="morphe_flip_post_action_bar_title">Käännä postauksen toimintopalkki</string>
+  <string name="morphe_flip_post_action_bar_summary">Siirtää postausten äänestys- ja kommenttipainikkeet oikealle reunalle sekä ristiinpostaus- ja jakopainikkeet vasemmalle reunalle</string>
+  <string name="morphe_swap_post_vote_comment_buttons_title">Vaihda äänestys- ja kommenttipainikkeiden paikat</string>
+  <string name="morphe_swap_post_vote_comment_buttons_summary">Näyttää postausten kommenttipainikkeen ennen äänestyspainikkeita</string>
+  <string name="morphe_view_count_title">Katselukerrat julkaisuissa</string>
+  <string name="morphe_view_count_summary">Rajoitus: Näyttäminen toimii vain, jos API-vastaus sisältää katselukerrat</string>
+  <string name="morphe_view_count_entry_default">Oletus</string>
+  <string name="morphe_view_count_entry_show">Näytä</string>
+  <string name="morphe_view_count_entry_hide">Piilota</string>
+  <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Piilota Palkinto-painike</string>
   <string name="morphe_hide_post_award_button_summary">Piilottaa palkintopainikkeen julkaisuista ja kommenteista</string>
   <string name="morphe_hide_post_join_button_title">Piilota Liity-painike</string>
@@ -175,121 +324,83 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_hide_post_vote_buttons_summary">Piilottaa ylä- ja aläänestyspainikkeet</string>
   <string name="morphe_hide_post_vote_count_title">Piilota äänten määrä</string>
   <string name="morphe_hide_post_vote_count_summary">Piilottaa pisteet julkaisujen ja kommenttien Ylös- ja Alas-painikkeiden väliltä</string>
-  <string name="morphe_repost_button_download_title">Uudelleenpostaus-painikkeen lataukset</string>
-  <string name="morphe_repost_button_download_summary">Julkaisujen alla oleva Uudelleenpostaus-painike lataa kuvan, videon tai gallerian kohteen yhdellä napautuksella. Uudelleenpostaus löytyy edelleen Jaa-valikosta</string>
-  <string name="morphe_screen_filters_title">Suodattimet</string>
-  <string name="morphe_content_type_filter_title">Sisältötyyppisuodatin</string>
-  <string name="morphe_content_type_filter_summary">Näytä vain yksi postaustyyppi Kotisivu- ja Suositut-syötteissä. Sivut, joilla ei ole vastaavia postauksia, säilyttävät yhden postauksen, jotta syöte jatkaa lataamista. Klassisen näkymän postaukset näytetään aina. GIF-tiedostot lasketaan videoiksi. Vedä päivittääksesi ja soittaaksesi muutokset</string>
-  <string name="morphe_content_type_filter_entry_all">Kaikki postaukset</string>
-  <string name="morphe_content_type_filter_entry_videos">Videot</string>
-  <string name="morphe_content_type_filter_entry_images">Kuvat</string>
-  <string name="morphe_content_type_filter_entry_text">Teksti</string>
-  <string name="morphe_content_type_filter_entry_links">Linkit</string>
-  <string name="morphe_flair_filters_title">Flair-suodattimet</string>
-  <string name="morphe_flair_filters_summary">Piilota syötteen postaukset, joilla on yhteisön flair. Haku ei huomioi kirjainkoon eroja</string>
-  <string name="morphe_flair_filters_empty">Ei flair-suodattimia</string>
-  <string name="morphe_flair_filters_hint">yhteisö::tunniste</string>
-  <string name="morphe_flair_filters_invalid">Syötä yhteisö ja tunniste, esimerkiksi gaming::Discussion</string>
-  <string name="morphe_flair_filters_remember_seen_title">Muista nähdyt tunnisteet</string>
-  <string name="morphe_flair_filters_remember_seen_summary">Muista syötteen julkaisujen tunnisteet sovelluksen sulkemiseen asti, jotta voit valita tunnistesuodattimet niistä</string>
-  <string name="morphe_flair_filters_seen_title">Valitse nähdyt tunnisteet</string>
-  <string name="morphe_flair_filters_seen_summary">Valitse flair-suodattimia syötteen postausten flaireista</string>
-  <string name="morphe_flair_filters_seen_empty">Flaireita ei ole vielä nähty. Ota käyttöön Muista nähdyt flairit ja selaa syötettä</string>
-  <string name="morphe_keyword_filters_title">Avainsanasuodattimet</string>
-  <string name="morphe_keyword_filters_summary">Piilota syötteen julkaisut, joiden otsikko tai teksti vastaa säännöllistäilmausta. Vastaavuus ei huomioi kirjainkoon eroja</string>
-  <string name="morphe_keyword_filters_empty">Ei avainsanasuodattimia</string>
-  <string name="morphe_keyword_filters_hint">Säännöllinenilmaus</string>
-  <string name="morphe_keyword_filters_invalid">Virheellinen säännöllinenilmaus: %s</string>
-  <string name="morphe_filters_saved">Päivitä syöte, jotta muutokset tulevat voimaan</string>
-  <string name="morphe_layout_media_viewer_title">Median katseluohjelma</string>
-  <string name="morphe_copy_text_title">Kopioi teksti</string>
-  <string name="morphe_copy_text_summary">Sallii tekstin valitsemisen ja kopioimisen postauksista ja kommenteista</string>
-  <string name="morphe_custom_font_title">Mukautettu fontti</string>
-  <string name="morphe_custom_font_summary">Lataa mukautettu TTF- tai OTF-fonttitiedosto alla olevasta polusta. Tämän ottaminen käyttöön poistaa myös järjestelmäfontin pakottamisen</string>
-  <string name="morphe_custom_font_file_path_title">Mukautetun fontin tiedosto</string>
-  <string name="morphe_custom_font_file_path_summary">Napauta valitaksesi TTF- tai OTF-fonttitiedosto</string>
-  <string name="morphe_custom_font_selected_font">Valittu fontti – %s</string>
-  <string name="morphe_custom_font_pick_file_first">Valitse mukautettu fonttitiedosto ensin</string>
-  <string name="morphe_custom_font_invalid_file">Valitse .ttf- tai .otf-fonttitiedosto</string>
-  <string name="morphe_custom_font_failed_to_load">Mukautetun fontin lataaminen epäonnistui. Valitse toinen tiedosto</string>
-  <string name="morphe_disable_modern_home_title">Poista käytöstä moderni käyttöliittymä</string>
-  <string name="morphe_home_feed_tabs_title">Kotisyötteen välilehdet</string>
-  <string name="morphe_home_feed_tabs_summary">Näyttää Sinulle, Seuraat ja Suositut -välilehdet kotisyötteessä ja mahdollistaa niiden välillä pyyhkäisyn. Seuraat-välilehti edellyttää kirjautumista</string>
-  <string name="morphe_disable_home_feed_swipe_title">Poista etusivun syötteen pyyhkäisy</string>
-  <string name="morphe_disable_home_feed_swipe_summary">Vaihda etusivun syötteen välilehtiä vain napauttamalla niitä, ei pyyhkäisemällä sivusuunnassa</string>
+  <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Poista julkaisun tietojen pyyhkäisy käytöstä</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sivuttaispyyhkäisy julkaisussa ei enää avaa seuraavaa tai edellistä julkaisua</string>
-  <string name="morphe_disable_refresh_on_back_title">Poista päivitys takaisin-painikkeella poistumiseksi</string>
-  <string name="morphe_disable_refresh_on_back_summary">Takaisin-painike kotisyötteessä ei enää vieritä ylös ja lataa uudelleen. Paina takaisin kahdesti poistuaksesi sovelluksesta</string>
-  <string name="morphe_disable_screenshot_popup_title">Poista näyttökuvapop-up käytöstä</string>
-  <string name="morphe_disable_screenshot_popup_summary">Poistaa näyttökuvan ottamisen yhteydessä näkyvän pop-upin käytöstä</string>
-  <string name="morphe_feed_auto_scroll_title">Syötteen automaattinen vieritys</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Syötteissä näkyy toistopainike, joka vierittää syötettä hitaasti. Syötteen koskettaminen pysäyttää vierityksen</string>
-  <string name="morphe_feed_auto_scroll_summary_off">Syötteissä ei näytetä toistopainiketta</string>
-  <string name="morphe_feed_auto_scroll_speed_title">Automaattisen vierityksen nopeus</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_slow">Hidas</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_medium">Keskinopea</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_fast">Nopea</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Erittäin nopea</string>
-  <string name="morphe_feed_auto_scroll_start">Käynnistä automaattinen vieritys</string>
-  <string name="morphe_feed_auto_scroll_stop">Lopeta automaattinen vieritys</string>
-  <string name="morphe_force_system_font_title">Järjestelmän fontin pakottaminen</string>
-  <string name="morphe_force_system_font_summary">Käytä laitteen järjestelmäfonttia Redditt Sansin tai Roboton sijaan. Tämän ottaminen käyttöön poistaa myös mukautetun fontin käytön.</string>
-  <string name="morphe_hide_answers_preview_title">Piilota vastausten esikatselu</string>
-  <string name="morphe_hide_answers_preview_summary">Piilottaa Reddit-vastausten esikatselun hakutulosten yläosaan</string>
-  <string name="morphe_hide_ask_button_title">Piilota Kysy-painike</string>
-  <string name="morphe_hide_ask_button_summary">Piilottaa Kysy-painike hakupalkissa</string>
-  <string name="morphe_hide_communities_shelf_title">Piilota yhteisöjen hylly</string>
-  <string name="morphe_hide_communities_shelf_summary">Piilottaa ehdotetut tai samankaltaiset yhteisöjen hyllyt aliryhmissä</string>
-  <string name="morphe_hide_community_highlights_title">Piilota yhteisön kohokohdat</string>
-  <string name="morphe_hide_community_highlights_summary">Piilottaa yhteisön kohokohtien osion subredditien yläosaan</string>
-  <string name="morphe_hide_community_menu_badge_title">Piilota yhteisövalikon merkki</string>
-  <string name="morphe_hide_community_menu_badge_summary">Piilottaa punaisen pisteen vasemmassa yläkulmassa olevasta yhteisövalikon painikkeesta</string>
-  <string name="morphe_hide_for_you_tab_title">Piilota \"Sinulle\"-välilehti</string>
-  <string name="morphe_hide_for_you_tab_summary">Piilottaa kotisyötteen \"Sinulle\"-välilehden, jolla voi olla myös nimi Tutki tai Selaa</string>
-  <string name="morphe_hide_following_tab_title">Piilota Seurataan-välilehti</string>
-  <string name="morphe_hide_following_tab_summary">Piilottaa kotisyötteen Seurataan-välilehden</string>
-  <string name="morphe_hide_popular_tab_title">Piilota Suositut-välilehti</string>
-  <string name="morphe_hide_popular_tab_summary">Piilottaa kotisyötteen Suositut-välilehden</string>
-  <string name="morphe_hide_interactive_posts_title">Piilota interaktiiviset postaukset</string>
-  <string name="morphe_hide_interactive_posts_summary">Piilottaa pelien ja muiden interaktiivisten sovellusten postaukset kotisyötteestä ja muista suositelluista syötteistä</string>
-  <string name="morphe_hide_people_also_search_for_section_title">Piilota \"Muut etsivät myös\" -osio</string>
-  <string name="morphe_hide_people_also_search_for_section_summary">Piilottaa \"Muut etsivät myös\" -osion hakutuloksista</string>
-  <string name="morphe_hide_related_posts_section_title">Piilota \"Aiheeseen liittyvät julkaisut\" -osio</string>
-  <string name="morphe_hide_related_posts_section_summary">Piilottaa \"Aiheeseen liittyvät julkaisut\" -osion julkaisun kommenttien alapuolelta</string>
-  <string name="morphe_hide_suspension_banner_title">Piilota tilin sulkemisbanneri</string>
-  <string name="morphe_hide_suspension_banner_summary">Piilottaa bannerin Etusivulta ja Saapuneista, kun tilisi on suljettu tai estetty. Itse sulkeminen on silti voimassa</string>
-  <string name="morphe_hide_trending_shelves_title">Piilota suositut hyllyt</string>
-  <string name="morphe_hide_trending_shelves_summary">Piilottaa suositut hyllyt syötteestä ja ehdotuksista</string>
-  <string name="morphe_hide_videos_for_you_shelf_title">Piilota \"Videot sinulle\" -hylly</string>
-  <string name="morphe_always_show_hide_title">Näytä aina Piilota</string>
-  <string name="morphe_always_show_hide_summary">Näyttää Piilota-vaihtoehdon syötteen postausten valikossa, myös silloin kun Reddit näyttää suositusvaihtoehtoja, kuten \"Näytä vähemmän tämän kaltaisia postauksia\"</string>
-  <string name="morphe_remove_notification_dialog_title">Poista ilmoituspyyntödialogi</string>
-  <string name="morphe_remove_notification_dialog_summary">Poistaa ilmoitusehdotusikkunan automaattisesti vieraillessa aliryhmässä</string>
-  <string name="morphe_high_quality_avatars_title">Korkealaatuiset avatarit</string>
-  <string name="morphe_high_quality_avatars_summary">Näyttää käyttäjien avatarit täydellä resoluutiolla</string>
+  <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Hae piilotettuja profiileja</string>
   <string name="morphe_search_hidden_profiles_summary">Tekee profiilihauista sellaisia, että ne löytävät sellaisten profiilien julkaisut, jotka piilottavat julkaisunsa tai kommenttinsa</string>
-  <string name="morphe_show_flairs_in_home_feed_title">Näytä tunnisteet kotisyötteessä</string>
-  <string name="morphe_show_flairs_in_home_feed_summary">Näyttää julkaisujen tunniste-merkit kotisyötteessä</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Jotkin kotisyötteen kohteet eivät välttämättä näytä tunnisteita</string>
-  <string name="morphe_theme_dark_title">Tumman teeman tausta</string>
-  <string name="morphe_theme_dark_color_title">Mukautettu tumma tausta</string>
-  <string name="morphe_theme_dark_color_summary">Tumman teeman taustaväri</string>
-  <string name="morphe_theme_dark_secondary_title">Tumman teeman toissijainen tausta</string>
-  <string name="morphe_theme_dark_secondary_color_title">Mukautettu tumma toissijainen tausta</string>
-  <string name="morphe_theme_dark_secondary_color_summary">Tumman teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
-  <string name="morphe_theme_light_title">Vaalean teeman tausta</string>
-  <string name="morphe_theme_light_color_title">Mukautettu vaalea tausta</string>
-  <string name="morphe_theme_light_color_summary">Vaalean teeman taustaväri</string>
-  <string name="morphe_theme_light_secondary_title">Vaalean teeman toissijainen tausta</string>
-  <string name="morphe_theme_light_secondary_color_title">Mukautettu vaalea toissijainen tausta</string>
-  <string name="morphe_theme_light_secondary_color_summary">Vaalean teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
-  <string name="morphe_theme_accent_title">Korostusväri</string>
-  <string name="morphe_theme_accent_color_title">Mukautettu korostusväri</string>
-  <string name="morphe_theme_accent_color_summary">Linkkien, korostusten, ylääänten oranssin ja täytettyjen painikkeiden väri</string>
-  <string name="morphe_theme_logo_title">Värjää Reddit-logo</string>
-  <string name="morphe_theme_logo_summary">Reddit-logo käyttää korostusväriä oranssin sijasta. Mukautetun korostusvärin kanssa se käyttää taustakuvasi pääväriä</string>
+  <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
+  <string name="morphe_hide_related_posts_section_title">Piilota \"Aiheeseen liittyvät julkaisut\" -osio</string>
+  <string name="morphe_hide_related_posts_section_summary">Piilottaa \"Aiheeseen liittyvät julkaisut\" -osion julkaisun kommenttien alapuolelta</string>
+  <!-- layout.reply.fullScreenReplyPatch -->
+  <string name="morphe_full_screen_reply_title">Koko näytön vastaus</string>
+  <string name="morphe_full_screen_reply_summary">Vastaukset avautuvat vanhaan koko näytön muokkaimeen, joka näyttää kommentin, johon vastaat. Napauta sen alla olevaa Lainaa lainataksesi koko kommentin tai valitse osa siitä lainataksesi vain kyseisen kohdan. Kuvan rajaus ei ole käytettävissä tässä muokkaimessa</string>
+  <!-- layout.repostdownload.repostButtonDownloadPatch -->
+  <string name="morphe_repost_button_download_title">Uudelleenpostaus-painikkeen lataukset</string>
+  <string name="morphe_repost_button_download_summary">Julkaisujen alla oleva Uudelleenpostaus-painike lataa kuvan, videon tai gallerian kohteen yhdellä napautuksella. Uudelleenpostaus löytyy edelleen Jaa-valikosta</string>
+  <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
+  <string name="morphe_disable_screenshot_popup_title">Poista näyttökuvapop-up käytöstä</string>
+  <string name="morphe_disable_screenshot_popup_summary">Poistaa näyttökuvan ottamisen yhteydessä näkyvän pop-upin käytöstä</string>
+  <!-- layout.sidebar.customFeedsSidebarRowPatch -->
+  <string name="morphe_custom_feeds_sidebar_row_title">Näytä Omat syötteet omana rivinään</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">Siirtää Omat syötteet pois Yhteisöistä omalle riville Suosikkien yläpuolelle</string>
+  <!-- layout.sidebar.hideSidebarComponentsPatch -->
+  <string name="morphe_hide_about_shelf_title">Piilota Tietoja-hylly</string>
+  <string name="morphe_hide_discover_communities_shelf_title">Piilota \"Löydä yhteisöjä\" -hylly</string>
+  <string name="morphe_hide_games_on_reddit_shelf_title">Piilota \"Games on Reddit\" -hylly</string>
+  <string name="morphe_hide_latest_shelf_title">Piilota Uusimmat-hylly</string>
+  <string name="morphe_hide_popular_shelf_title">Piilota Suositut-hylly</string>
+  <string name="morphe_hide_recently_visited_shelf_title">Piilota \"Recently Visited\" -hylly</string>
+  <string name="morphe_hide_reddit_pro_shelf_title">Piilota \"Reddit Pro\" -hylly</string>
+  <string name="morphe_hide_resources_shelf_title">Piilota Resurssit-hylly</string>
+  <string name="morphe_hide_start_a_community_shelf_title">Piilota \"Luo yhteisö\" -hylly</string>
+  <!-- layout.sidebar.settingsInSidebarPatch -->
+  <string name="morphe_settings_in_sidebar_title">Näytä Morphen asetukset</string>
+  <string name="morphe_settings_in_sidebar_summary">Näyttää Morphen asetukset sivupalkin yläreunassa</string>
+  <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_side_panel_title">Julkaisun sivupaneeli</string>
+  <string name="morphe_post_side_panel_summary">Leveillä tablettinäytöillä julkaisut avautuvat syötteen viereiseen paneeliin</string>
+  <string name="morphe_post_side_panel_dim_title">Syötteen himmennys</string>
+  <string name="morphe_post_side_panel_dim_summary">Kuinka pimeäksi paneelin takana oleva syöte muuttuu</string>
+  <string name="morphe_post_side_panel_dim_entry_off">Pois</string>
+  <string name="morphe_post_side_panel_dim_entry_light">Vaalea</string>
+  <string name="morphe_post_side_panel_dim_entry_medium">Keskitaso</string>
+  <string name="morphe_post_side_panel_dim_entry_strong">Vahva</string>
+  <string name="morphe_post_side_panel_remember_width_title">Muista vedetty leveys</string>
+  <string name="morphe_post_side_panel_remember_width_summary_on">Postaukset avautuvat leveydellä, johon vedit paneelin reunan viimeksi, kunnes valitset paneelin leveyden</string>
+  <string name="morphe_post_side_panel_remember_width_summary_off">Postaukset avautuvat yllä olevalla paneelin leveydellä. Paneelin reunan vetäminen muuttaa vain avoimen postauksen kokoa</string>
+  <string name="morphe_post_side_panel_resize_handle">Muuta paneelin kokoa</string>
+  <string name="morphe_post_side_panel_width_title">Paneelin leveys</string>
+  <string name="morphe_post_side_panel_width_entry_one_third">Kolmasosa syötteestä</string>
+  <string name="morphe_post_side_panel_width_entry_two_thirds">Kaksi kolmasosaa syötteestä</string>
+  <!-- layout.statusbar.immersiveModePatch -->
+  <string name="morphe_hide_media_viewer_status_bar_title">Piilota median katseluohjelman tilapalkki</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">Häivyttää järjestelmän tilapalkin sisään ja ulos otsikon, painikkeiden ja videon ohjaimien mukana</string>
+  <string name="morphe_immersive_mode_title">Immersiivinen tila</string>
+  <string name="morphe_immersive_mode_summary">Piilottaa järjestelmän tilapalkin koko Redditissä. Pyyhkäise alas näytön yläreunasta paljastaaksesi sen tilapäisesti</string>
+  <!-- layout.statusbar.seeThroughStatusBarPatch -->
+  <string name="morphe_see_through_status_bar_title">Läpinäkyvä tilapalkki</string>
+  <string name="morphe_see_through_status_bar_summary">Koti-syöte vierittyy tilapalkin alle ja häipyy siihen. Vain puhelimen asetteluissa</string>
+  <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
+  <string name="morphe_remove_mature_post_dialog_title">Poista aikuisille suunnattu sisältö -valintaikkuna</string>
+  <string name="morphe_remove_mature_post_dialog_summary">Hyväksyy automaattisesti aikuisille suunnatun sisällön varoituksen 18+ -postauksen avaamisessa. Edellyttää, että aikuisille suunnattu sisältö on sallittu Redditin asetuksissa</string>
+  <string name="morphe_remove_notification_dialog_title">Poista ilmoituspyyntödialogi</string>
+  <string name="morphe_remove_notification_dialog_summary">Poistaa ilmoitusehdotusikkunan automaattisesti vieraillessa aliryhmässä</string>
+  <string name="morphe_remove_nsfw_dialog_title">Poista NSFW-varoitusdialogi</string>
+  <string name="morphe_remove_nsfw_dialog_summary">Hyväksyy automaattisesti NSFW-sisällön varoituksen vieraillessa subredditissä.</string>
+  <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
+  <string name="morphe_hide_suspension_banner_title">Piilota tilin sulkemisbanneri</string>
+  <string name="morphe_hide_suspension_banner_summary">Piilottaa bannerin Etusivulta ja Saapuneista, kun tilisi on suljettu tai estetty. Itse sulkeminen on silti voimassa</string>
+  <!-- layout.tabletgrid.tabletGridFeedPatch -->
+  <string name="morphe_tablet_grid_columns_title">Ruudukon sarakkeet</string>
+  <string name="morphe_tablet_grid_columns_entry_auto">Automaattinen (2 saraketta pienemmillä tableteilla, 3 leveämmillä näytöillä)</string>
+  <string name="morphe_tablet_grid_columns_entry_two">2 saraketta</string>
+  <string name="morphe_tablet_grid_columns_entry_three">3 saraketta</string>
+  <string name="morphe_tablet_grid_feed_title">Tabletin ruudukko-syöte</string>
+  <string name="morphe_tablet_grid_feed_summary_on">Syötteet näytetään tableteilla ruukkona. Puhelimet pysyvät ennallaan</string>
+  <string name="morphe_tablet_grid_feed_summary_off">Syötteet näytetään luettelona</string>
+  <!-- layout.theme.themePatch -->
   <string name="morphe_theme_entry_pure_black">Täysin musta</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutraali)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Ensisijainen)</string>
@@ -307,169 +418,167 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_theme_entry_light_yellow">Vaaleankeltainen</string>
   <string name="morphe_theme_entry_light_orange">Vaalea oranssi</string>
   <string name="morphe_theme_entry_light_red">Vaalea punainen</string>
-  <string name="morphe_immersive_mode_title">Immersiivinen tila</string>
-  <string name="morphe_immersive_mode_summary">Piilottaa järjestelmän tilapalkin koko Redditissä. Pyyhkäise alas näytön yläreunasta paljastaaksesi sen tilapäisesti</string>
-  <string name="morphe_see_through_status_bar_title">Läpinäkyvä tilapalkki</string>
-  <string name="morphe_see_through_status_bar_summary">Koti-syöte vierittyy tilapalkin alle ja häipyy siihen. Vain puhelimen asetteluissa</string>
-  <string name="morphe_finer_text_size_title">Hienojakoisempi tekstikoko</string>
-  <string name="morphe_finer_text_size_summary">Asetukset → Saavutettavuus → Suurenna tekstikokoa säädetään hienojakoisemmin välillä 85 % – 200 %</string>
-  <string name="morphe_view_count_title">Katselukerrat julkaisuissa</string>
-  <string name="morphe_view_count_summary">Rajoitus: Näyttäminen toimii vain, jos API-vastaus sisältää katselukerrat</string>
-  <string name="morphe_view_count_entry_default">Oletus</string>
-  <string name="morphe_view_count_entry_show">Näytä</string>
-  <string name="morphe_view_count_entry_hide">Piilota</string>
-  <string name="morphe_flip_post_action_bar_title">Käännä postauksen toimintopalkki</string>
-  <string name="morphe_flip_post_action_bar_summary">Siirtää postausten äänestys- ja kommenttipainikkeet oikealle reunalle sekä ristiinpostaus- ja jakopainikkeet vasemmalle reunalle</string>
-  <string name="morphe_swap_post_vote_comment_buttons_title">Vaihda äänestys- ja kommenttipainikkeiden paikat</string>
-  <string name="morphe_swap_post_vote_comment_buttons_summary">Näyttää postausten kommenttipainikkeen ennen äänestyspainikkeita</string>
-  <string name="morphe_remove_nsfw_dialog_title">Poista NSFW-varoitusdialogi</string>
-  <string name="morphe_remove_nsfw_dialog_summary">Hyväksyy automaattisesti NSFW-sisällön varoituksen vieraillessa subredditissä.</string>
-  <string name="morphe_remove_mature_post_dialog_title">Poista aikuisille suunnattu sisältö -valintaikkuna</string>
-  <string name="morphe_remove_mature_post_dialog_summary">Hyväksyy automaattisesti aikuisille suunnatun sisällön varoituksen 18+ -postauksen avaamisessa. Edellyttää, että aikuisille suunnattu sisältö on sallittu Redditin asetuksissa</string>
-  <string name="morphe_tablet_grid_columns_title">Ruudukon sarakkeet</string>
-  <string name="morphe_tablet_grid_columns_entry_auto">Automaattinen (2 saraketta pienemmillä tableteilla, 3 leveämmillä näytöillä)</string>
-  <string name="morphe_tablet_grid_columns_entry_two">2 saraketta</string>
-  <string name="morphe_tablet_grid_columns_entry_three">3 saraketta</string>
-  <string name="morphe_tablet_grid_feed_title">Tabletin ruudukko-syöte</string>
-  <string name="morphe_tablet_grid_feed_summary_on">Syötteet näytetään tableteilla ruukkona. Puhelimet pysyvät ennallaan</string>
-  <string name="morphe_tablet_grid_feed_summary_off">Syötteet näytetään luettelona</string>
-  <string name="morphe_about_summary">Versio ja viralliset linkit</string>
+  <string name="morphe_theme_accent_title">Korostusväri</string>
+  <string name="morphe_theme_accent_color_title">Mukautettu korostusväri</string>
+  <string name="morphe_theme_accent_color_summary">Linkkien, korostusten, ylääänten oranssin ja täytettyjen painikkeiden väri</string>
+  <string name="morphe_theme_dark_title">Tumman teeman tausta</string>
+  <string name="morphe_theme_dark_color_title">Mukautettu tumma tausta</string>
+  <string name="morphe_theme_dark_color_summary">Tumman teeman taustaväri</string>
+  <string name="morphe_theme_dark_secondary_title">Tumman teeman toissijainen tausta</string>
+  <string name="morphe_theme_dark_secondary_color_title">Mukautettu tumma toissijainen tausta</string>
+  <string name="morphe_theme_dark_secondary_color_summary">Tumman teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
+  <string name="morphe_theme_light_title">Vaalean teeman tausta</string>
+  <string name="morphe_theme_light_color_title">Mukautettu vaalea tausta</string>
+  <string name="morphe_theme_light_color_summary">Vaalean teeman taustaväri</string>
+  <string name="morphe_theme_light_secondary_title">Vaalean teeman toissijainen tausta</string>
+  <string name="morphe_theme_light_secondary_color_title">Mukautettu vaalea toissijainen tausta</string>
+  <string name="morphe_theme_light_secondary_color_summary">Vaalean teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
+  <string name="morphe_theme_logo_title">Värjää Reddit-logo</string>
+  <string name="morphe_theme_logo_summary">Reddit-logo käyttää korostusväriä oranssin sijasta. Mukautetun korostusvärin kanssa se käyttää taustakuvasi pääväriä</string>
+  <!-- layout.trending.hideTrendingShelvesPatch -->
+  <string name="morphe_hide_trending_shelves_title">Piilota suositut hyllyt</string>
+  <string name="morphe_hide_trending_shelves_summary">Piilottaa suositut hyllyt syötteestä ja ehdotuksista</string>
+  <!-- layout.videopip.videoPipPatch -->
+  <string name="morphe_video_pip_title">Kuva kuvassa</string>
+  <string name="morphe_video_pip_summary_on">Sovelluksesta poistuminen koko näytöllä toistuvan videon aikana avaa sen pieneen ikkunaan</string>
+  <string name="morphe_video_pip_summary_off">Koko näytön videot taukoon, kun poistut sovelluksesta</string>
+  <string name="morphe_video_background_playback_title">Taustatoisto</string>
+  <string name="morphe_video_background_playback_summary_on">Kun pientä ikkunaa ei avaudu, koko näytöllä toistuva video jatkaa äänen toistoa sovelluksesta poistumisen jälkeen. Tauota se ilmoituksesta</string>
+  <string name="morphe_video_background_playback_summary_off">Koko näytön videot pysähtyvät, kun poistut sovelluksesta</string>
+  <string name="morphe_video_pip_skip_nsfw_title">Ohita NSFW-videot</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW-videot taukoon kuten tavallisestikin: ei pientä ikkunaa eikä taustatoistoa</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW-videot käyttävät myös kuva kuvassa -toimintoa ja taustatoistoa</string>
+  <string name="morphe_video_background_channel">Taustavideo</string>
+  <string name="morphe_video_background_title">Toistetaan taustalla</string>
+  <string name="morphe_video_background_text">Napauta palataksesi videoon</string>
+  <string name="morphe_video_background_pause">Tauota</string>
+  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Piilota \"Videot sinulle\" -hylly</string>
+  <!-- misc.appicon.appIconPatch -->
+  <string name="morphe_app_icon_choose_title">Valitse sovelluskuvake</string>
+  <string name="morphe_app_icon_default">Oletus</string>
+  <string name="morphe_app_icon_unknown">Tuntematon</string>
+  <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
+  <string name="morphe_disable_home_feed_auto_refresh_title">Poista kotisyötteen automaattinen päivitys</string>
+  <string name="morphe_disable_home_feed_auto_refresh_summary">Sovellukseen palaaminen hetken kuluttua ei enää lataa kotisyötettä uudelleen eikä siirrä sitä alkuun. Vedä päivittääkseen toimii edelleen</string>
+  <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
+  <string name="morphe_remember_collapsed_comments_title">Muista tiivistetyt kommentit</string>
+  <string name="morphe_remember_collapsed_comments_summary">Tiivistämäsi kommentit pysyvät tiivistettyinä, kun avaat postauksen uudelleen</string>
+  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <string name="morphe_download_all_dialog_message">Tallenna vain tarkastelemasi kohde vai kaikki gallerian kohteet?</string>
+  <string name="morphe_download_all_all">Kaikki %s</string>
+  <string name="morphe_download_all_done">%s kohdetta tallennettu</string>
+  <string name="morphe_download_all_failed">Galleriaa ei voitu ladata</string>
+  <string name="morphe_download_all_from_gallery_title">Lataa kaikki galleriasta</string>
+  <string name="morphe_download_all_from_gallery_summary">Kun napautat Lataa galleriapostauksessa jakovalikossa, voit valita joko tarkastelemasi kohteen tai kaikki gallerian kohteet</string>
+  <string name="morphe_download_all_partial">Tallennettu %1$s / %2$s kohteesta</string>
+  <string name="morphe_download_all_started">Ladataan %s kohdetta</string>
+  <string name="morphe_download_all_this_one">Tämä</string>
+  <!-- misc.downloadlocation.downloadLocationPatch -->
+  <string name="morphe_download_location_title">Latauspaikka</string>
+  <string name="morphe_download_location_account_anonymous">Nimetön (kirjautumatta tai incognito-tilassa)</string>
+  <string name="morphe_download_location_account_current">%s (nykyinen)</string>
+  <string name="morphe_download_location_account_logged_out">%s (ei kirjautunut sisään)</string>
+  <string name="morphe_download_location_all_title">Kaikki tilit</string>
+  <string name="morphe_download_location_browse">Selaa…</string>
+  <string name="morphe_download_location_default_summary">Redditin oletus: kuvat Pictures/Reddit-kansiossa, videot Download-kansiossa</string>
+  <string name="morphe_download_location_delete_confirm">Poistetaanko kohteen %s latauspaikka?</string>
+  <string name="morphe_download_location_example_images">Kuvat: %s</string>
+  <string name="morphe_download_location_example_videos">Videot: %s</string>
+  <string name="morphe_download_location_folder_title">Tallenna kohteeseen</string>
+  <string name="morphe_download_location_folder_default">Redditin oletuskansiot</string>
+  <string name="morphe_download_location_folder_default_short">Oletus</string>
+  <string name="morphe_download_location_folder_unavailable">Latauskansiota ei ole enää saatavilla. Tallennettiin silti Redditin oletuskansioon</string>
+  <string name="morphe_download_location_invalid_folder">Tätä kansiota ei voi käyttää latauksiin</string>
+  <string name="morphe_download_location_no_picker">Tällä laitteella ei ole kansiovalitsijaa käytettävissä</string>
+  <string name="morphe_download_location_own_title">Oman paikan käyttö</string>
+  <string name="morphe_download_location_pattern_title">Tiedostonimi</string>
+  <string name="morphe_download_location_pattern_hint">Redditin tiedostonimi</string>
+  <string name="morphe_download_location_pattern_default">Redditin tiedostonimet</string>
+  <string name="morphe_download_location_pattern_help">Napsauta merkkiä lisätäksesi sen. Merkki / luo alakansion. Tuntemattomat arvot korvataan tekstillä \"unknown\"</string>
+  <string name="morphe_download_location_reset_confirm">Nollataanko kaikkien tilien latauspaikat Redditin oletuksiin?</string>
+  <string name="morphe_download_location_save_failed">Tallennus latauspaikkaan epäonnistui. Tallennettiin silti Redditin oletuskansioon</string>
+  <string name="morphe_download_location_subfolder_hint">Alakansio</string>
+  <string name="morphe_download_location_subfolder_tree_hint">Lisää alakansiot /-merkillä tiedostonimessä</string>
+  <string name="morphe_download_location_summary_folder">Kansio: %s</string>
+  <string name="morphe_download_location_summary_pattern">Tiedostonimi: %s</string>
+  <string name="morphe_download_location_uses_all_summary">Käyttää asetusta \"Kaikki tilit\"</string>
+  <string name="morphe_download_location_video_failed">Ladattu videota ei voitu tallentaa</string>
+  <!-- misc.openlink.openLinksDirectlyPatch -->
+  <string name="morphe_open_links_directly_title">Avaa linkit suoraan</string>
+  <string name="morphe_open_links_directly_summary">Ohittaa uudelleenohjaus-URL:t avattaessa ulkoisia linkkejä.</string>
+  <!-- misc.openlink.openLinksExternallyPatch -->
+  <string name="morphe_open_links_externally_title">Avaa linkit ulkoisesti</string>
+  <string name="morphe_open_links_externally_summary">Avaa linkit selaimessasi sen sijaan, että ne avattaisiin sovelluksen sisäisessä selaimessa.</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_share_link_custom_domain_title">Jakolinkin mukautettu verkkotunnus</string>
+  <string name="morphe_share_link_custom_domain_summary">Verkkotunnus, kuten example.com</string>
   <string name="morphe_share_link_domain_title">Jaa-linkin verkkotunnus</string>
   <string name="morphe_share_link_domain_summary">Jaettujen linkkien käytetty verkkotunnus. Upotukseen soveltuvat verkkotunnukset näyttävät esikatselun chat-sovelluksissa, kuten Discordissa, ja lyhyet jaa-linkit korvataan koko linkillä</string>
   <string name="morphe_share_link_domain_entry_custom">Mukautettu</string>
-  <string name="morphe_share_link_custom_domain_title">Jakolinkin mukautettu verkkotunnus</string>
-  <string name="morphe_share_link_custom_domain_summary">Verkkotunnus, kuten example.com</string>
-  <string name="morphe_share_post_content_title">Jaa julkaisun sisältö</string>
-  <string name="morphe_share_post_content_summary">Sovelluksen pikanäppäimet ja jakovalikon \"Jaa kautta…\" lähettävät julkaisun kuvan, videon tai tekstin linkin sijaan. Kopioi linkki kopioi edelleen linkin</string>
-  <string name="morphe_share_post_content_preparing">Valmistellaan jakoa…</string>
-  <string name="morphe_share_post_content_failed">Mediaa ei voitu jakaa. Jaa linkki sen sijaan</string>
-  <string name="morphe_open_links_directly_title">Avaa linkit suoraan</string>
-  <string name="morphe_open_links_directly_summary">Ohittaa uudelleenohjaus-URL:t avattaessa ulkoisia linkkejä.</string>
+  <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">Yksityinen selaustila</string>
   <string name="morphe_private_browsing_mode_summary">Määrittää, tarjoaako tilanvaihtaja anonyymin selauksen vai Incognito-tilan</string>
   <string name="morphe_private_browsing_mode_entry_default">Oletus</string>
   <string name="morphe_private_browsing_mode_entry_anonymous_browsing">Anonyymi selaus</string>
   <string name="morphe_private_browsing_mode_entry_incognito">Incognito</string>
-  <string name="morphe_full_width_feed_media_title">Syötteen media täysleveänä</string>
-  <string name="morphe_full_width_feed_media_summary">Näyttää kuvat ja videot reunasta reunaan syötteessä ja julkaisunäkymässä ilman sivutäytteitä ja pyöristettyjä kulmia</string>
-  <string name="morphe_media_viewer_fade_title">Mediakatselimen häivytyksen voimakkuus</string>
-  <string name="morphe_media_viewer_fade_summary">Tumman häivytyksen voimakkuus kuvatekstin takana kuvia ja videoita katseltaessa, arvosta 0 (ei häivytystä) arvoon 1 (Redditin oletusarvo)</string>
-  <string name="morphe_keep_feed_position_title">Säilytä syötteen sijainti</string>
-  <string name="morphe_keep_feed_position_summary">Säilyttää syötteen samassa kohdassa, kun suljet julkaisun, kuvan tai videon, sen sijaan, että siirtäisi avatun julkaisun ylös</string>
-  <string name="morphe_disable_home_feed_auto_refresh_title">Poista kotisyötteen automaattinen päivitys</string>
-  <string name="morphe_disable_home_feed_auto_refresh_summary">Sovellukseen palaaminen hetken kuluttua ei enää lataa kotisyötettä uudelleen eikä siirrä sitä alkuun. Vedä päivittääkseen toimii edelleen</string>
-  <string name="morphe_post_side_panel_title">Julkaisun sivupaneeli</string>
-  <string name="morphe_post_side_panel_summary">Leveillä tablettinäytöillä julkaisut avautuvat syötteen viereiseen paneeliin</string>
-  <string name="morphe_post_side_panel_width_title">Paneelin leveys</string>
-  <string name="morphe_post_side_panel_width_entry_one_third">Kolmasosa syötteestä</string>
-  <string name="morphe_post_side_panel_width_entry_two_thirds">Kaksi kolmasosaa syötteestä</string>
-  <string name="morphe_post_side_panel_remember_width_title">Muista vedetty leveys</string>
-  <string name="morphe_post_side_panel_remember_width_summary_on">Postaukset avautuvat leveydellä, johon vedit paneelin reunan viimeksi, kunnes valitset paneelin leveyden</string>
-  <string name="morphe_post_side_panel_remember_width_summary_off">Postaukset avautuvat yllä olevalla paneelin leveydellä. Paneelin reunan vetäminen muuttaa vain avoimen postauksen kokoa</string>
-  <string name="morphe_post_side_panel_resize_handle">Muuta paneelin kokoa</string>
-  <string name="morphe_post_side_panel_dim_title">Syötteen himmennys</string>
-  <string name="morphe_post_side_panel_dim_summary">Kuinka pimeäksi paneelin takana oleva syöte muuttuu</string>
-  <string name="morphe_post_side_panel_dim_entry_off">Pois</string>
-  <string name="morphe_post_side_panel_dim_entry_light">Vaalea</string>
-  <string name="morphe_post_side_panel_dim_entry_medium">Keskitaso</string>
-  <string name="morphe_post_side_panel_dim_entry_strong">Vahva</string>
-  <string name="morphe_feed_media_max_height_title">Syötteen median enimmäiskorkeus</string>
-  <string name="morphe_feed_media_max_height_summary">Kuvien, videoiden ja gallerioiden enimmäiskorkeus syötteessä on niiden leveyden kerrannainen. Tätä korkeampi media rajataan. 1.33 on Redditin oletusarvo</string>
+  <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">Toista Redgifs-videot äänen kanssa</string>
   <string name="morphe_redgifs_audio_summary">Toistaa alkuperäisen Redgifs-videon sen sijaan, että toistaisi Redditin kopiota, jossa ei usein ole ääntä</string>
   <string name="morphe_redgifs_hd_title">Redgifs HD-laatu</string>
   <string name="morphe_redgifs_hd_summary">Toistaa Redgifs-HD-videon. HD-videot ovat suurempia ja voivat pysähtyä ladatakseen</string>
-  <string name="morphe_download_all_from_gallery_title">Lataa kaikki galleriasta</string>
-  <string name="morphe_download_all_from_gallery_summary">Kun napautat Lataa galleriapostauksessa jakovalikossa, voit valita joko tarkastelemasi kohteen tai kaikki gallerian kohteet</string>
-  <string name="morphe_download_all_dialog_message">Tallenna vain tarkastelemasi kohde vai kaikki gallerian kohteet?</string>
-  <string name="morphe_download_all_this_one">Tämä</string>
-  <string name="morphe_download_all_all">Kaikki %s</string>
-  <string name="morphe_download_all_started">Ladataan %s kohdetta</string>
-  <string name="morphe_download_all_done">%s kohdetta tallennettu</string>
-  <string name="morphe_download_all_partial">Tallennettu %1$s / %2$s kohteesta</string>
-  <string name="morphe_download_all_failed">Galleriaa ei voitu ladata</string>
-  <string name="morphe_download_location_title">Latauspaikka</string>
-  <string name="morphe_download_location_all_title">Kaikki tilit</string>
-  <string name="morphe_download_location_default_summary">Redditin oletus: kuvat Pictures/Reddit-kansiossa, videot Download-kansiossa</string>
-  <string name="morphe_download_location_summary_folder">Kansio: %s</string>
-  <string name="morphe_download_location_summary_pattern">Tiedostonimi: %s</string>
-  <string name="morphe_download_location_pattern_default">Redditin tiedostonimet</string>
-  <string name="morphe_download_location_uses_all_summary">Käyttää asetusta \"Kaikki tilit\"</string>
-  <string name="morphe_download_location_own_title">Oman paikan käyttö</string>
-  <string name="morphe_download_location_folder_title">Tallenna kohteeseen</string>
-  <string name="morphe_download_location_folder_default">Redditin oletuskansiot</string>
-  <string name="morphe_download_location_folder_default_short">Oletus</string>
-  <string name="morphe_download_location_subfolder_hint">Alakansio</string>
-  <string name="morphe_download_location_subfolder_tree_hint">Lisää alakansiot /-merkillä tiedostonimessä</string>
-  <string name="morphe_download_location_browse">Selaa…</string>
-  <string name="morphe_download_location_no_picker">Tällä laitteella ei ole kansiovalitsijaa käytettävissä</string>
-  <string name="morphe_download_location_pattern_title">Tiedostonimi</string>
-  <string name="morphe_download_location_pattern_hint">Redditin tiedostonimi</string>
-  <string name="morphe_download_location_pattern_help">Napsauta merkkiä lisätäksesi sen. Merkki / luo alakansion. Tuntemattomat arvot korvataan tekstillä \"unknown\"</string>
-  <string name="morphe_download_location_example_images">Kuvat: %s</string>
-  <string name="morphe_download_location_example_videos">Videot: %s</string>
-  <string name="morphe_download_location_reset_confirm">Nollataanko kaikkien tilien latauspaikat Redditin oletuksiin?</string>
-  <string name="morphe_download_location_delete_confirm">Poistetaanko kohteen %s latauspaikka?</string>
-  <string name="morphe_download_location_save_failed">Tallennus latauspaikkaan epäonnistui. Tallennettiin silti Redditin oletuskansioon</string>
-  <string name="morphe_download_location_folder_unavailable">Latauskansiota ei ole enää saatavilla. Tallennettiin silti Redditin oletuskansioon</string>
-  <string name="morphe_download_location_video_failed">Ladattu videota ei voitu tallentaa</string>
-  <string name="morphe_download_location_invalid_folder">Tätä kansiota ei voi käyttää latauksiin</string>
-  <string name="morphe_download_location_account_current">%s (nykyinen)</string>
-  <string name="morphe_download_location_account_logged_out">%s (ei kirjautunut sisään)</string>
-  <string name="morphe_download_location_account_anonymous">Nimetön (kirjautumatta tai incognito-tilassa)</string>
-  <string name="morphe_hide_media_viewer_overlay_title">Piilota mediakatselimen peittokerros</string>
-  <string name="morphe_hide_media_viewer_overlay_summary">Piilottaa otsikon, painikkeet ja videosäätimet, kun avaat kuvan tai videon. Napauta mediaa näyttääksesi ne</string>
-  <string name="morphe_hide_media_viewer_status_bar_title">Piilota median katseluohjelman tilapalkki</string>
-  <string name="morphe_hide_media_viewer_status_bar_summary">Häivyttää järjestelmän tilapalkin sisään ja ulos otsikon, painikkeiden ja videon ohjaimien mukana</string>
-  <string name="morphe_hide_join_conversation_button_title">Piilota Katso keskustelua -painike</string>
-  <string name="morphe_hide_join_conversation_button_summary">Piilottaa \"Katso keskustelua\" -painikkeen mediakatselimen alaosasta</string>
-  <string name="morphe_media_viewer_black_background_title">Mediakatselimen musta tausta</string>
-  <string name="morphe_media_viewer_black_background_summary">Käyttää mustaa taustaa kuvien ja videoiden takana mediakatselimessa teeman taustavärin sijaan</string>
-  <string name="morphe_swipe_up_for_comments_title">Pyyhkäise ylöspäin nähdäksesi kommentit</string>
-  <string name="morphe_swipe_up_for_comments_summary">Ylöspäin pyyhkäisy mediaselaajassa avaa kommentit seuraavan julkaisun sijaan. Pyyhkäise sivusuunnassa siirtyäksesi seuraavaan julkaisuun</string>
-  <string name="morphe_double_tap_upvote_title">Napauta kahdesti äänestääksesi ylöspäin</string>
-  <string name="morphe_double_tap_upvote_summary">Napauta postausta syötteessä kahdesti äänestääksesi sitä ylöspäin. Yksittäinen napautus avaa postauksen hetken kuluttua, joten nämä kaksi voidaan erottaa toisistaan</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_title">Pidä mediaselaimesi subredditissa</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Pyyhkäiseminen koko näytön mediaselaimessa näyttää vain postauksia siitä subredditistä, josta avasit postauksen. Pienissä subredditeissä lista päättyy nopeammin</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Pyyhkäiseminen koko näytön mediaselaimessa voi näyttää postauksia muista subredditeistä</string>
-  <string name="morphe_video_playback_speed_controls_title">Videon toistonopeus</string>
-  <string name="morphe_video_playback_speed_controls_summary">Lisää Redditin toistonopeuden säädöt (0,5×–2×) koko näytön videosoittimeen</string>
-  <string name="morphe_video_playback_speed_controls_entry_default">Oletus</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu">Valikko</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Valikko ja pidä pohjassa nopeuttamiseksi</string>
-  <string name="morphe_open_links_externally_title">Avaa linkit ulkoisesti</string>
-  <string name="morphe_open_links_externally_summary">Avaa linkit selaimessasi sen sijaan, että ne avattaisiin sovelluksen sisäisessä selaimessa.</string>
-  <string name="morphe_full_screen_reply_title">Koko näytön vastaus</string>
-  <string name="morphe_full_screen_reply_summary">Vastaukset avautuvat vanhaan koko näytön muokkaimeen, joka näyttää kommentin, johon vastaat. Napauta sen alla olevaa Lainaa lainataksesi koko kommentin tai valitse osa siitä lainataksesi vain kyseisen kohdan. Kuvan rajaus ei ole käytettävissä tässä muokkaimessa</string>
-  <string name="morphe_automoderator_comments_title">AutoModerator, botit ja kiinnitetyt kommentit</string>
-  <string name="morphe_automoderator_comments_entry_show">Näytä</string>
-  <string name="morphe_automoderator_comments_entry_collapse">Tiivistä</string>
-  <string name="morphe_automoderator_comments_entry_hide">Piilota</string>
-  <string name="morphe_hide_comment_user_flairs_title">Piilota käyttäjäflairit kommenteista</string>
-  <string name="morphe_hide_comment_user_flairs_summary">Piilottaa flairin kommenttien kirjoittajien nimien vierestä</string>
-  <string name="morphe_hide_comment_community_badges_title">Piilota yhteisömerkit kommenteista</string>
-  <string name="morphe_hide_comment_community_badges_summary">Piilottaa yhteisön saavutusmerkin kommenttien kirjoittajien nimien vierestä</string>
-  <string name="morphe_collapse_all_comments_title">Painike kaikkien kommenttien pienentämiseen</string>
-  <string name="morphe_collapse_all_comments_summary">Näyttää julkaisun kommenttimäärän vieressä painikkeen, jolla kaikki kommentit voi pienentää tai laajentaa</string>
-  <string name="morphe_collapse_all_comments_scope_title">Mitä painike pienentää</string>
-  <string name="morphe_collapse_all_comments_scope_entry_top_comments">Yläkommentit (piilottaa kaikki vastaukset)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_replies">Vastaukset (yläkommentit pysyvät auki)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Vastaukset vastauksiin (suorat vastaukset pysyvät auki)</string>
-  <string name="morphe_collapse_all_comments_button">Tiivistä tai laajenna kaikki kommentit</string>
-  <string name="morphe_comment_emoji_reply_title">Emoji-vastaus pitkällä painalluksella</string>
-  <string name="morphe_comment_emoji_reply_summary">Paina kommenttia pitkään vastataksesi emojilla. Emoji lähetetään heti. Jotkin yhteisöt poistavat erittäin lyhyet vastaukset</string>
-  <string name="morphe_comment_emoji_reply_sent">Vastattu %s</string>
-  <string name="morphe_comment_emoji_reply_failed">Vastausta ei voitu lähettää</string>
-  <string name="morphe_comment_emoji_reply_more">Lisää emojeita</string>
-  <string name="morphe_colorize_comment_indent_lines_title">Värjää kommenttien sisennysviivat</string>
-  <string name="morphe_colorize_comment_indent_lines_summary">Antaa jokaiselle vastaustasolle oman viivan värin, jotta pitkiä ketjuja on helpompi seurata</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_title">Viivojen värit</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Sateenkaari (kirkas)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastelli (pehmeä)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Vaimea (sulautuu sivuun)</string>
-  <string name="morphe_remember_collapsed_comments_title">Muista tiivistetyt kommentit</string>
-  <string name="morphe_remember_collapsed_comments_summary">Tiivistämäsi kommentit pysyvät tiivistettyinä, kun avaat postauksen uudelleen</string>
-  <string name="morphe_app_icon_choose_title">Valitse sovelluskuvake</string>
-  <string name="morphe_app_icon_default">Oletus</string>
-  <string name="morphe_app_icon_unknown">Tuntematon</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_screen_sidebar_title">Sivupalkki</string>
+  <string name="morphe_screen_filters_title">Suodattimet</string>
+  <string name="morphe_about_summary">Versio ja viralliset linkit</string>
+  <string name="morphe_ads_screen_summary">Syötteen ja kommenttien mainokset</string>
+  <string name="morphe_app_downgrade_dialog_message">"Tämä Reddit-asennus on alennettu versiosta &lt;b&gt;%1$s&lt;/b&gt; versioon &lt;b&gt;%2$s&lt;/b&gt;
+&lt;br/&gt;&lt;br/&gt;
+Uudemman version sovellustiedot eivät toimi vanhempien versioiden kanssa, ja sovellus ei välttämättä toimi oikein.
+&lt;br/&gt;&lt;br/&gt;
+Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Reddit ja asennettava sen jälkeen vanhempi versio."</string>
+  <string name="morphe_app_downgrade_dialog_open_app_info">Avaa sovellustiedot</string>
+  <string name="morphe_app_downgrade_dialog_title">Versionin alentamista ei tueta</string>
+  <string name="morphe_comments_screen_title">Kommentit</string>
+  <string name="morphe_comments_screen_summary">Botit, tunnisteet, koonkasaan ja sisennysviivat</string>
+  <string name="morphe_feed_screen_title">Syöte</string>
+  <string name="morphe_feed_screen_summary">Koti-välilehdet, päivitys, näyttö, hyllyt, suodattimet ja haku</string>
+  <string name="morphe_feed_section_display_title">Näyttö</string>
+  <string name="morphe_feed_section_refresh_title">Päivitys ja vieritys</string>
+  <string name="morphe_feed_section_search_title">Haku</string>
+  <string name="morphe_feed_section_shelves_title">Hyllyt ja kohokohdat</string>
+  <string name="morphe_feed_section_tabs_title">Koti-välilehdet</string>
+  <string name="morphe_general_screen_summary">Teema, fontit, sovelluskuvake, näyttö ja ponnahdusikkunat</string>
+  <string name="morphe_general_title">Yleiset</string>
+  <string name="morphe_general_section_screen_title">Näyttö</string>
+  <string name="morphe_general_section_popups_banners_title">Ponnahdusikkunat ja bannerit</string>
+  <string name="morphe_general_section_theme_fonts_title">Teema ja fontit</string>
+  <string name="morphe_google_signin_not_available_toast">Google-kirjautuminen ei ole käytettävissä. Kirjaudu sähköpostilla</string>
+  <string name="morphe_layout_media_viewer_title">Median katseluohjelma</string>
+  <string name="morphe_media_screen_title">Media</string>
+  <string name="morphe_media_screen_summary">Median katseluohjelma, videot ja lataukset</string>
+  <string name="morphe_media_section_downloads_title">Lataukset</string>
+  <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_misc_screen_summary">Tuonti/vienti, kieli, linkit, jakaminen, tietosuoja ja vianetsintä</string>
+  <string name="morphe_misc_section_links_title">Linkit</string>
+  <string name="morphe_misc_section_privacy_title">Tietosuoja</string>
+  <string name="morphe_misc_section_sharing_title">Jakaminen</string>
+  <string name="morphe_navigation_screen_title">Navigointi</string>
+  <string name="morphe_navigation_screen_summary">Navigointipalkki, yläpalkki ja sivupalkki</string>
+  <string name="morphe_navigation_bar_category_behavior">Käyttäytyminen</string>
+  <string name="morphe_navigation_bar_style_screen_title">Palkin tyyli</string>
+  <string name="morphe_posts_screen_title">Postaukset</string>
+  <string name="morphe_posts_screen_summary">Painikkeet, eleet ja lukeminen</string>
+  <string name="morphe_posts_section_buttons_title">Painikkeet</string>
+  <string name="morphe_posts_section_gestures_title">Eleet</string>
+  <string name="morphe_posts_section_post_page_title">Postaussivu</string>
+  <string name="morphe_posts_section_reading_title">Lukeminen</string>
+  <string name="reddit_privacy_policy">Redditin tietosuojakäytäntö</string>
+  <!-- misc.sharecontent.sharePostContentPatch -->
+  <string name="morphe_share_post_content_title">Jaa julkaisun sisältö</string>
+  <string name="morphe_share_post_content_summary">Sovelluksen pikanäppäimet ja jakovalikon \"Jaa kautta…\" lähettävät julkaisun kuvan, videon tai tekstin linkin sijaan. Kopioi linkki kopioi edelleen linkin</string>
+  <string name="morphe_share_post_content_failed">Mediaa ei voitu jakaa. Jaa linkki sen sijaan</string>
+  <string name="morphe_share_post_content_preparing">Valmistellaan jakoa…</string>
+  <!-- Shared Reddit strings -->
+  <string name="morphe_filters_saved">Päivitä syöte, jotta muutokset tulevat voimaan</string>
 </resources>

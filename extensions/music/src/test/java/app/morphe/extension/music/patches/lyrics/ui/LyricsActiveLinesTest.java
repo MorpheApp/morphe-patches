@@ -206,6 +206,28 @@ public class LyricsActiveLinesTest {
     }
 
     @Test
+    public void computeActiveLinesDoesNotRelightFinishedLineDuringPause() {
+        // Line 0 ended at 5000; line 1 starts at 6000. At 5500 the look-ahead window (5690)
+        // still only reaches the already-finished line 0, which must not be re-lit.
+        Context c = ctx(List.of(entry(0, 5000, 5000, false), entry(6000, 10000, 10000, false)),
+                new LineSecondary[]{ls(true, false, -1), ls(true, false, -1)});
+        Set<Integer> active = LyricsActiveLines.computeActiveLines(5500, c);
+        assertFalse(active.contains(0));
+        assertFalse(active.contains(1));
+    }
+
+    @Test
+    public void computeActiveLinesPreLightsUpcomingLineWithinLookAhead() {
+        // At 5850 the look-ahead window (6040) crosses line 1's start, so it pre-lights even
+        // though it has not started yet; the finished line 0 stays dark.
+        Context c = ctx(List.of(entry(0, 5000, 5000, false), entry(6000, 10000, 10000, false)),
+                new LineSecondary[]{ls(true, false, -1), ls(true, false, -1)});
+        Set<Integer> active = LyricsActiveLines.computeActiveLines(5850, c);
+        assertFalse(active.contains(0));
+        assertTrue(active.contains(1));
+    }
+
+    @Test
     public void computePrimaryActiveIndexEmptyRetimedIsMinusOne() {
         Context c = ctx(List.of(), new LineSecondary[0]);
         assertEquals(-1, LyricsActiveLines.computePrimaryActiveIndex(

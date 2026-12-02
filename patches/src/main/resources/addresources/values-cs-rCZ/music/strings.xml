@@ -179,7 +179,7 @@ Složka pro export: %s"</string>
   <string name="morphe_music_crossfade_screen_summary">Hladce prolínejte skladby do sebe</string>
   <string name="morphe_music_crossfade_enabled_title">Povolit prolínání</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Chcete-li použít plavné přechody, změňte v položce \"Spoof video streams\" \"Default client\" na \"TV Simply\" nebo \"visionOS\"</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">Pro použití plynulého přechodu změňte v položce \"Spoof video streams\" \"Default client\" na \"TV Simply\" nebo \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">Křivka prolínání</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Rovnoměrný výkon</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Jemné přidržení</string>
@@ -208,9 +208,9 @@ Složka pro export: %s"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Plavné přechody s tímto spoof klientem streamu nefungují</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade je vypnutý při castingu</string>
   <string name="morphe_music_crossfade_about_how_title">Jak to funguje</string>
-  <string name="morphe_music_crossfade_about_how_summary">"Crossfade překrývá konec jedné skladby se začátkem další, a to podle vámi nastavené délky a křivky
+  <string name="morphe_music_crossfade_about_how_summary">"Crossfade překrývá konec jedné skladby začátkem další s využitím nastavené doby a křivky
 
-Funguje při automatickém přechodu i při ručním přeskočení, každé s vlastním přepínačem. Při automatickém přechodu prolínání začíná pár sekund před koncem skladby"</string>
+Funguje při automatickém přechodu i při ručním přeskočení, přičemž každá možnost má svůj vlastní přepínač. Při automatickém přechodu začíná přechod několik sekund před koncem skladby"</string>
   <string name="morphe_music_crossfade_about_quirks_title">Omezení</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"Hudební videa se při zapnutém crossfade přehrávají pouze jako zvuk. Dlouhým stisknutím tlačítka náhodného přehrávání pozastavíte crossfade a podíváte se na video
 
@@ -223,8 +223,8 @@ Zamykací obrazovka nebo notifikace mohou během přechodu krátce zobrazit zast
 Pozastavení crossfade kvůli sledování hudebního videa může zanechat některá videa černá. Pozastavení crossfade před výběrem skladby tomu zabrání"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nepodporováno</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Vysílání nebo zrcadlení zvuku (Chromecast, zrcadlení obrazovky nebo zvuku)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Autorství</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Funkce plynulého přecházení od VazerOG</string>
+  <string name="morphe_music_crossfade_about_credit_title">Autory</string>
+  <string name="morphe_music_crossfade_about_credit_summary">Funkce Crossfade vytvořil VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Zapamatovat si stav opakování</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -399,7 +399,7 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_navigation_bar_glass_size_title">Velikost a styl skleněné navigační lišty</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Upravte výšku, šířku, rozestupy tlačítek, průhlednost a jas okrajů skleněné navigační lišty s náhledem. Tlačítka, která se nevejdou do šířky obrazovky, jsou skryta</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Rozostření skla</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Míra rozostření stránky za skleněnou navigační lištou (Android 14 a novější). Při hodnotě 0 je stránka vidět ostře a ve verzích starších než Android 14 je stránka zakryta</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Jak moc je rozostřená stránka za skleněným navigačním panelem (Android 12 a novější). Při hodnotě 0 je stránka vidět ostře a ve verzích před Androidem 12 je stránka zakryta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Světlé sklo</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Zabarví skleněnou navigační lištu bílou místo tmavé, pro lehčí a čistší vzhled skla</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Odstín obalového obrázku</string>
@@ -412,7 +412,7 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_miniplayer_glass_style_title">Styl skleněného miniplayeru</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Upravte poloměr rohů, odsazení obrázku, jas okrajů a průhlednost skleněného miniplayeru s náhledem</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Odsazení obrázku</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Míra rozostření stránky za skleněným miniplayerem (Android 14 a novější). Při hodnotě 0 je stránka vidět ostře a ve verzích starších než Android 14 je stránka zakryta</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Jak moc je rozostřená stránka za skleněným miniplayerem (Android 12 a novější). Při hodnotě 0 je stránka vidět ostře a ve verzích před Androidem 12 je stránka zakryta</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Barví skleněný miniplayer bílou místo tmavé barvy pro lehčí a čistší vzhled skla</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Barví skleněný miniplayer barvou obalového obrázku přehrávané skladby</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Točivý obrázek</string>
@@ -491,48 +491,6 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automaticky synchronizuje vaše používání YouTube Music s vaším profilem Last.fm nebo ListenBrainz.
 
 Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se ujistěte, že využití baterie aplikace YouTube Music je nastaveno na \"Neomezené\"."</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Zobrazujte přehrávanou skladbu ve svém profilu na Discordu</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Zapnout Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Účet Discord</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Přihlášeno jako %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nepřihlášeno. Klepnutím se přihlásíte</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Není potřeba, aplikace Discord v tomto zařízení skladbu zobrazuje. Klepnutím se přesto přihlásíte</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">K přihlášení k Discordu nebylo možné připojit: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">K přihlášení k Discordu nebylo možné připojit, není nainstalován žádný webový prohlížeč</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Zobrazení</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Zobrazit časová razítka</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Zobrazit uplynulý a zbývající čas skladby</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Zobrazit název alba</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Zobrazit název alba spolu s obalem</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Zobrazit tlačítko</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Zobrazit tlačítko, které otevře skladbu v YouTube Music</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skrýt při pozastavení</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Odstraní skladbu z vašeho profilu, když je přehrávání pozastaveno</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Vyčištění metadat</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Odstraní zbytečnosti jako \"Official Video\", \"Remastered“ a \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Název aktivity</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umělec</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Název skladby</string>
-  <string name="morphe_music_discord_rpc_details_template_title">První řádek</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Druhá řádka</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Štítek tlačítka</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Text tlačítka, které otevře skladbu</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávanou skladbu ve vašem profilu na Discordu
-
-Pokud je v tomto zařízení nainstalována aplikace Discord, zobrazí se skladba na účtu, na kterém je přihlášeno. V opačném případě se přihlaste svým účtem Discord
-
-Pokud se skladba nezobrazuje, zapněte v nastavení soukromí aktivit v Discordu možnost \"Sdílet detekované aktivity s ostatními\"
-
-Aby funkce fungovala i při přehrávání na pozadí, nastavte spotřebu baterie aplikace YouTube Music na \"Neomezenou\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Přeskakovat skladby interpretů, které komunita nahlásila jako AI</string>
@@ -588,6 +546,7 @@ Databáze je licencována podle licence ODC Open Database License (ODbL). Zázna
   <string name="morphe_music_lyrics_section_font_animation_title">Písmo a animace</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Formátování textu</string>
   <string name="morphe_music_lyrics_section_visibility_title">Viditelnost</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Karty a celá obrazovka</string>
   <string name="morphe_music_lyrics_section_sync_title">Synchronizace</string>
   <string name="morphe_music_lyrics_section_panel_title">Panel</string>
   <string name="morphe_music_lyrics_source_all_disabled">Všichni poskytovatelé vypnuti - vestavěné texty a vložené texty</string>
@@ -642,6 +601,10 @@ První sloupec je slovo, druhý jeho čtení; další sloupce a řádky bez tabu
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Cache sekce AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Vymazat mezipaměť AI sekcí</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB ({%2$d, plural, one{# sada sekcí} few{# sad sekcí} many{# sad sekcí} other{# sad sekcí}})</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">AI vyrovnávací paměť karty</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Vymazat AI vyrovnávací paměť karty</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d položek)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Chcete smazat %1$s MB (%2$d položek) mezipaměti karet příběhů a klíčových slov uložených na tomto zařízení?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Dočasná mezipaměť posunů</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Vymazat dočasnou mezipaměť posunů</string>
   <string name="morphe_music_lyrics_cache_offset_summary">{%2$d, plural, one{# uložený posun skladby} few{# uložených posunů skladeb} many{# uložených posunů skladeb} other{# uložených posunů skladeb}}</string>
@@ -722,6 +685,9 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_current_button_summary">Při ručním posouvání textu písně zobrazí tlačítko, které vás vrátí k aktuálně zpívané řádku</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Zobrazit tlačítko celá obrazovka</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Při ručním posouvání textu písní zobrazí tlačítko, které rozšiřuje text písní na celou obrazovku</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Obal v plné obrazovce v orientaci na výšku</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">V orientaci na výšku zobrazí obal alba vedle textu písně; vypněte, aby text písně využíval celou šířku</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Styl obalu:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Text písně na celou obrazovku</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Ukončit režim celé obrazovky</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Povolit transkripci</string>
@@ -759,7 +725,57 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Přeložit</string>
   <string name="morphe_music_lyrics_share_layer_bg">Pozadí</string>
+  <string name="morphe_music_lyrics_share_layer_date">Datum</string>
+  <string name="morphe_music_lyrics_share_layer_time">Čas</string>
+  <string name="morphe_music_lyrics_share_time_clock">Hodinový čas</string>
+  <string name="morphe_music_lyrics_share_time_period">Část dne (odpoledne)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Literární čas</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Půlnoc</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Brzké ranní hodiny</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">První světlo</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Raný ráno</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Ráno</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Poledne</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Odpoledne</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Pozdní odpoledne</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Soumrak</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Večer</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Setmění</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Hluboká noc</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Pracovní den</string>
+  <string name="morphe_music_lyrics_share_guess">Hádněte</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Hádněte, jaká je to píseň?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Hádněte píseň! Otázka je zde.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Text písně</string>
+  <string name="morphe_music_lyrics_share_mode_story">Příběh</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Oblační graf slov</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Klíčová slova</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Nálada</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Příběh</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Refrén</string>
+  <string name="morphe_music_lyrics_share_layer_source">Zdroj</string>
+  <string name="morphe_music_lyrics_share_layer_background">Pozadí</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Knihovna obrázků</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Extrahování klíčových slov…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Klíčová slova nešlo extrahovat</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Vytváření obláčku slov…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Pro obláček nejsou k dispozici žádná slova</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Stop slova obláčku slov</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Slova ignorovaná lokálním obláčkem slov. Klepnutím upravte</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Ignorovaná slova (oddělená čárkou, mezerou nebo novou řádkovou)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Vlastní jména obláčku slov</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Jména vynechaná z lokálního obláčku slov. Klepnutím upravte</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Vlastní jména (oddělená čárkou, mezerou nebo řádkem)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Parametry stylu obalového obrázku</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Všechny parametry přednastavení obalu v jednom JSONu. Klepnutím upravte</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">JSON parametrů</string>
+  <string name="morphe_music_lyrics_share_story_loading">Vytváření příběhu…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Nepodařilo se vytvořit příběh</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Vizuály textu písní</string>
+  <string name="morphe_music_lyrics_share_source_line">Vygenerováno z %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Vygenerováno pomocí AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Vlastní barva</string>
+  <string name="morphe_music_lyrics_share_text_color">Barva textu písní</string>
   <string name="morphe_music_lyrics_share_photo_failed">Nepodařilo se načíst vybraný obrázek</string>
   <string name="morphe_music_lyrics_share_card_cta">Sdílet kartu</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopírovat text</string>
@@ -772,6 +788,8 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Čínská slova (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Segmentace čínských slov (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Řecká, slovanská cyrilice (včetně ruštiny, ukrajinštiny, bulharštiny, srbštiny, běloruštiny, makedonštiny), gruzínština, arménština, hebrejština, arabština, amharština a syrská transkripce (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stop-slova ISO: funkční slova pro 58 jazyků, používaná pro word cloud (~0,2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Vlastní jména: názvy osob, míst a organizací ve 400+ jazycích, používaná pro word cloud (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Čtení %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Zobrazit tlačítko Obnovit</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Klepnutím přepněte na další kandidáta textu; dlouhým stiskem hledejte text podle názvu písně a interpreta</string>
@@ -785,8 +803,11 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_written_by">Napsal: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Zvýrazňovat synchronizovaná slova nebo slabiky</string>
   <string name="morphe_music_lyrics_word_sync_summary">Upřednostnit texty slovo po slově, pokud jsou k dispozici. Když texty obsahují načasování slov, zvýrazní každé slovo nebo slabiku v rytmu hudby.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Plynulá animace synchronizovaných slov</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Zvýrazňuje každé slovo jemným přejem, zářením a mírným zdvižením v okamžiku, kdy je zpíváno. Vypněte pro úsporu baterie nebo pro ostré vyplnění na pomalejších zařízeních</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Styl zvýraznění slov</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Hladký přechod a záře</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Ostry přechod</string>
+  <string name="morphe_music_lyrics_word_anim_character">Hranice znaků</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Použít pružné posouvání</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Posouvá text písně pomocí pružné fyziky a posouvá každý řádek mírně po tom předchozím. Vypněte pro úsporu baterie na pomalejších zařízeních</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Klidné posouvání</string>
@@ -938,6 +959,10 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Detekovat sekce pomocí AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Používá se jen tehdy, když poskytovatel nedodává popisky sekcí, jako je Refrén nebo Sloka. Sekce pak rozpozná váš kompatibilní model OpenAI. Úprava řádku také otevře jeho prompt.</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI pro sdílené karty</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Shrňte vybraný text písně do příběhu a extrahujte klíčové prvky pro karty příběhů. Úpravou řádku nakonfigurujete sdílený endpoint kompatibilní s OpenAI a dva doprovodné prompty</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Prompt pro příběh</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Prompt pro klíčová slova</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">Adresy URL koncového bodu API (např. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Zástupné symboly: {task}, {language}, {title}, {artist}, {count}, {lines}. Neznámé zůstávají tak, jak byly napsány</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nastavení uloženo, ale koncový bod AI zatím není použitelný</string>
@@ -981,4 +1006,71 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_rim_brightness_title">Jas okraje</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Štítky</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 sekund</string>
+  <string name="morphe_crossfade_duration_150ms">150 milisekund</string>
+  <string name="morphe_crossfade_duration_400ms">400 milisekund</string>
+  <string name="morphe_crossfade_duration_600ms">600 milisekund</string>
+  <string name="morphe_crossfade_duration_800ms">800 milisekund</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Prolínání během přenosu</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Prolínání není během přenosu podporováno. Přenos můžete stále používat, ale skladby se budou střídat bez prolínání, dokud přenos nezastavíte.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Prolínání při přesunu</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Při přesunu plynule přechází do nové pozice místo okamžitého skoku</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Vyfadování při pozastavení</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Hladce snižuje hlasitost před pozastavením, včetně případů, kdy jiná aplikace začne přehrávat zvuk</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Doba přechodu při pozastavení a obnovení</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Plavné zvýšení hlasitosti při obnovení</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Hladce zvyšuje hlasitost při obnovení přehrávání po pozastavení</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Délka prolínání při přesunu</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Prolínání přehrává dvě skladby současně, což současný streaming neumí. Vyžaduje zapnutí funkce \"Simulovat videostreamy\" s klientem \"TV Simply\".
+
+Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění nastavení se aplikace restartuje."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Zapnout</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Externí poskytovatel PoToken (PotHelper) se nepoužívá, když je zapnuta funkce \"Simulovat videostreamy\".</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Prolínání vyžaduje patch \"Spoof video streams\". Patch aplikaci znovu i s tímto patchem.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Zobrazujte přehrávanou skladbu ve svém profilu na Discordu</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávanou skladbu ve vašem profilu na Discordu
+
+Pokud je v tomto zařízení nainstalována aplikace Discord, zobrazí se skladba na účtu, na kterém je přihlášeno. V opačném případě se přihlaste svým účtem Discord
+
+Pokud se skladba nezobrazuje, zapněte v nastavení soukromí aktivit v Discordu možnost \"Sdílet detekované aktivity s ostatními\"
+
+Aby funkce fungovala i při přehrávání na pozadí, nastavte spotřebu baterie aplikace YouTube Music na \"Neomezenou\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Účet Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">K přihlášení k Discordu nebylo možné připojit: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">K přihlášení k Discordu nebylo možné připojit, není nainstalován žádný webový prohlížeč</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Není potřeba, aplikace Discord v tomto zařízení skladbu zobrazuje. Klepnutím se přesto přihlásíte</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Přihlášeno jako %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nepřihlášeno. Klepnutím se přihlásíte</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Název aktivity</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umělec</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Název skladby</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Štítek tlačítka</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Text tlačítka, které otevře skladbu</string>
+  <string name="morphe_music_discord_rpc_details_template_title">První řádek</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Zobrazení</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Zapnout Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skrýt při pozastavení</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Odstraní skladbu z vašeho profilu, když je přehrávání pozastaveno</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Vyčištění metadat</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Odstraní zbytečnosti jako \"Official Video\", \"Remastered“ a \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Zobrazit název alba</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Zobrazit název alba spolu s obalem</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Zobrazit tlačítko</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Zobrazit tlačítko, které otevře skladbu v YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Zobrazit časová razítka</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Zobrazit uplynulý a zbývající čas skladby</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Druhá řádka</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Plynulá animace synchronizovaných slov</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Zvýrazňuje každé slovo jemným přejem, zářením a mírným zdvižením v okamžiku, kdy je zpíváno. Vypněte pro úsporu baterie nebo pro ostré vyplnění na pomalejších zařízeních</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">Přehrát na YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">Hledání v YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">Na YouTube Music nenalezeno</string>
+  <string name="morphe_music_open_spotify_links_no_link">Nenalezen žádný odkaz na Spotify</string>
 </resources>

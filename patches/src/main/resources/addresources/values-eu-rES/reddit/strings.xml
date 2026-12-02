@@ -16,56 +16,159 @@ Second \"item\" text"</string>
 
 -->
 <resources>
-  <string name="reddit_privacy_policy">Reddit-en pribatutasun politika</string>
-  <string name="morphe_google_signin_not_available_toast">Google bidezko saioa ez dago erabilgarri. Erabili posta elektronikoa saioa hasteko</string>
-  <string name="morphe_app_downgrade_dialog_title">Bertsio zaharragoa instalatzea ez da onartzen</string>
-  <string name="morphe_app_downgrade_dialog_message">"Reddit instalazio hau &lt;b&gt;%1$s&lt;/b&gt; bertsiotik &lt;b&gt;%2$s&lt;/b&gt; bertsiora jaitsi da
-&lt;br/&gt;&lt;br/&gt;
-Bertsio berriago bateko aplikazio-datuak ez dabiltza bertsio zaharragoekin, eta aplikazioak agian ez du behar bezala funtzionatuko.
-&lt;br/&gt;&lt;br/&gt;
-Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duzu eta ondoren bertsio zaharragoa instalatu."</string>
-  <string name="morphe_app_downgrade_dialog_open_app_info">Ireki aplikazioaren informazioa</string>
-  <string name="morphe_ads_screen_summary">Feedeko eta komentarioen iragarkiak</string>
-  <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Hasierako fitxak, eguneratzea, pantaila, estanteak, iragazkiak eta bilaketa</string>
-  <string name="morphe_feed_section_tabs_title">Hasiera fitxak</string>
-  <string name="morphe_feed_section_refresh_title">Eguneratzea eta scrollatzea</string>
-  <string name="morphe_feed_section_display_title">Bistaratzea</string>
-  <string name="morphe_feed_section_shelves_title">Estanteak eta nabarmenak</string>
-  <string name="morphe_feed_section_search_title">Bilaketa</string>
-  <string name="morphe_posts_screen_title">Postak</string>
-  <string name="morphe_posts_screen_summary">Botoiak, kezkadak eta irakurtzea</string>
-  <string name="morphe_posts_section_buttons_title">Botoiak</string>
-  <string name="morphe_posts_section_gestures_title">Kezkadak</string>
-  <string name="morphe_posts_section_reading_title">Irakurtzea</string>
-  <string name="morphe_posts_section_post_page_title">Postaren orrialdea</string>
-  <string name="morphe_comments_screen_title">Iruzkinak</string>
-  <string name="morphe_comments_screen_summary">Botak, flairrak, tokatzea eta indentazio-lerroak</string>
-  <string name="morphe_media_screen_title">Multimedia</string>
-  <string name="morphe_media_screen_summary">Multimedia ikuslea, bideoa eta deskargak</string>
-  <string name="morphe_media_section_video_title">Bideoa</string>
-  <string name="morphe_media_section_downloads_title">Deskargak</string>
-  <string name="morphe_navigation_screen_title">Nabigazioa</string>
-  <string name="morphe_navigation_screen_summary">Nabigazio-barra, goiko barra eta albo-barra</string>
-  <string name="morphe_general_title">Orokorra</string>
-  <string name="morphe_general_screen_summary">Tema, letra-tipoak, aplikazioaren ikona, pantaila eta pop-upak</string>
-  <string name="morphe_general_section_theme_fonts_title">Tema eta letra-tipoak</string>
-  <string name="morphe_general_section_screen_title">Pantaila</string>
-  <string name="morphe_general_section_popups_banners_title">Popup-ak eta banner-ak</string>
-  <string name="morphe_misc_screen_summary">Inportatzea/esportatzea, hizkuntza, estekak, partekatzea, pribatutasuna eta debug-atzea</string>
-  <string name="morphe_misc_section_links_title">Estekak</string>
-  <string name="morphe_misc_section_sharing_title">Partekatzea</string>
-  <string name="morphe_misc_section_privacy_title">Pribatutasuna</string>
-  <string name="morphe_hide_post_ads_title">Ezkutatu feedeko iragarkiak</string>
+  <!-- ad.hideAdsPatch -->
   <string name="morphe_hide_comment_ads_title">Ezkutatu komentarioen iragarkiak</string>
-  <string name="morphe_navigation_bar_style_screen_title">Barraren estiloa</string>
-  <string name="morphe_navigation_bar_category_behavior">Jokonomendua</string>
+  <string name="morphe_hide_post_ads_title">Ezkutatu feedeko iragarkiak</string>
+  <!-- font.customFontPatch -->
+  <string name="morphe_custom_font_title">Letra-tipo pertsonalizatua</string>
+  <string name="morphe_custom_font_summary">Kargatu TTF edo OTF letra-tipo fitxategi pertsonalizatu bat beheko bidetik. Hau aktibatzeak Behartu sistemako letra-tipoa ere desaktibatuko du</string>
+  <string name="morphe_custom_font_failed_to_load">Letra-tipo pertsonalizatua kargatzeak huts egin du. Hautatu beste fitxategi bat</string>
+  <string name="morphe_custom_font_file_path_title">Letra-tipo fitxategi pertsonalizatua</string>
+  <string name="morphe_custom_font_file_path_summary">Sakatu TTF edo OTF letra-tipo fitxategi bat hautatzeko</string>
+  <string name="morphe_custom_font_invalid_file">Hautatu .ttf edo .otf letra-tipo fitxegu bat, mesedez</string>
+  <string name="morphe_custom_font_pick_file_first">Hautatu lehenik letra-tipo fitxategi pertsonalizatu bat</string>
+  <string name="morphe_custom_font_selected_font">Hautatutako letra-tipoa - %s</string>
+  <!-- font.finerTextSizePatch -->
+  <string name="morphe_finer_text_size_title">Testu-taman fineragoa</string>
+  <string name="morphe_finer_text_size_summary">Konfigurazioa $\rightarrow$ Accesibilitatea $\rightarrow$ Testu-tamaina handitu %85tik %200ra urrats fineragotan</string>
+  <!-- font.forceSystemFontPatch -->
+  <string name="morphe_force_system_font_title">Behartu sistemako letra-tipoa</string>
+  <string name="morphe_force_system_font_summary">Erabili gailuaren sistemako letra-tipoa Reddit Sans edo Roboto-ren ordez. Hau aktibatzeak Letra-tipo pertsonalizatua ere desaktibatuko du</string>
+  <!-- layout.answers.hideAnswersPreviewPatch -->
+  <string name="morphe_hide_answers_preview_title">Ezkutatu Erantzunen aurrebista</string>
+  <string name="morphe_hide_answers_preview_summary">Reddit Erantzunen aurrebista ezkutatzen du bilaketa emaitzen goiko aldean</string>
+  <!-- layout.ask.hideAskButtonPatch -->
+  <string name="morphe_hide_ask_button_title">Ezkutatu Galdetu botoia</string>
+  <string name="morphe_hide_ask_button_summary">Bilaketa-barran dagoen Galdetu botoia ezkutatzen du</string>
+  <!-- layout.automod.autoModeratorCommentsPatch -->
+  <string name="morphe_automoderator_comments_title">AutoModerator, bot eta finkatutako komentarioak</string>
+  <string name="morphe_automoderator_comments_entry_show">Erakutsi</string>
+  <string name="morphe_automoderator_comments_entry_collapse">Tolestu</string>
+  <string name="morphe_automoderator_comments_entry_hide">Ezkutatu</string>
+  <!-- layout.autoscroll.feedAutoScrollPatch -->
+  <string name="morphe_feed_auto_scroll_title">Feed-aren auto-scroll-a</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-ek play botoi bat erakusten dute, eta honek feed-a poliki scroll egiten du. Feed-ean ukitzeak scroll-a geldituta utzi egiten du</string>
+  <string name="morphe_feed_auto_scroll_summary_off">Feed-ek ez dute play botoiik erakusten</string>
+  <string name="morphe_feed_auto_scroll_speed_title">Auto-scroll-aren abiadura</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_slow">Motela</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_medium">Erdibidean</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_fast">Azkar</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Oso azkar</string>
+  <string name="morphe_feed_auto_scroll_start">Hasi auto-scroll-a</string>
+  <string name="morphe_feed_auto_scroll_stop">Stop auto-scroll-a</string>
+  <!-- layout.avatars.highQualityAvatarsPatch -->
+  <string name="morphe_high_quality_avatars_title">Kalitate handiko avatarrak</string>
+  <string name="morphe_high_quality_avatars_summary">Erabiltzaileen avatarrak ebazpen osoan erakusten ditu</string>
+  <!-- layout.backtoexit.disableRefreshOnBackPatch -->
+  <string name="morphe_disable_refresh_on_back_title">Desaktibu atzera itzulitzean eguneratzea</string>
+  <string name="morphe_disable_refresh_on_back_summary">Kutxa nagusiko feed-ean atzera itzulitzeak ez du gehiago goizera scroll eta karga berria egiteko eraginea. App-a utziteko, sakatu bi aldiz atzera</string>
+  <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Barra ikusgai mantendu scroll egitean</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beheko nabigazio barra ikusgai mantentzen du scroll egitean</string>
+  <string name="morphe_swipe_bottom_bar_title">Irrastu barra ikusgarritasuna aldatzeko</string>
+  <string name="morphe_swipe_bottom_bar_summary">Irrastu behera beko nabigazio barran scroll egitean ezkutatzeko, edo irrastu gora ikusgai mantentzeko</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">Nabigazio barra ikusgai geratzen da scroll egitean</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">Nabigazio barra ezkutatzen da scroll egitean</string>
+  <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kontraste altuko botoiak</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Nabigazio-barrako botoi aukeratzezinak eta goiko fitxak beltzak erakusten ditu modu argian eta zuriak modu ilunean, griseen ordez</string>
+  <!-- layout.collapseall.collapseAllCommentsPatch -->
+  <string name="morphe_collapse_all_comments_title">Komentario guztiak itziltzeko botoia</string>
+  <string name="morphe_collapse_all_comments_summary">Post bateko komentarioen zenbakiaren ondoan botoi bat erakusten du, komentario guztiak itziltzeko edo zabaltzeko</string>
+  <string name="morphe_collapse_all_comments_button">Itxi edo zabal所有的 iruzkinak</string>
+  <string name="morphe_collapse_all_comments_scope_title">Botoiak zer itziltzen duen</string>
+  <string name="morphe_collapse_all_comments_scope_entry_top_comments">Komentario nagusiak (erantzun guztiak ezkutatzen ditu)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_replies">Erantzunak (komentario nagusiak zabal geratzen dira)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Erantzunen erantzunak (erantzun zuzenak zabal geratzen dira)</string>
+  <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_community_badges_title">Ezkutatu komunitateen badgetak komentarioetan</string>
+  <string name="morphe_hide_comment_community_badges_summary">Komentarioen egileken izenen ondoan dagoen komunitatearen loralde badgea ezkutatzen du</string>
+  <string name="morphe_hide_comment_user_flairs_title">Ezkutatu erabiltzaileen flairrak komentarioetan</string>
+  <string name="morphe_hide_comment_user_flairs_summary">Komentarioen egileken izenen ondoan dagoen flairra ezkutatzen du</string>
+  <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
+  <string name="morphe_colorize_comment_indent_lines_title">Komentarioen indentazio-lerroak koloretu</string>
+  <string name="morphe_colorize_comment_indent_lines_summary">Erantzun maila bakoitzari bere kolorea ematen zaio, harrau luzeak errazago jarraitu ditzaten</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_title">Lerroen koloreak</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Ortzela (bizitz)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastel (leun)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Muted (orrialdearekin integratzen da)</string>
+  <!-- layout.communities.hideCommunitiesShelfPatch -->
+  <string name="morphe_hide_communities_shelf_title">Ezkutatu komunitateen estantea</string>
+  <string name="morphe_hide_communities_shelf_summary">Subreddit-etako erlazionatutako edo iradokitako komunitateen estantea ezkutatzen du</string>
+  <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
+  <string name="morphe_hide_community_highlights_title">Ezkutatu komunitateko nabarmenak</string>
+  <string name="morphe_hide_community_highlights_summary">Komunitateko nabarmenen atala ezkutatzen du subredditen goiko aldean</string>
+  <!-- layout.communitymenu.hideCommunityMenuBadgePatch -->
+  <string name="morphe_hide_community_menu_badge_title">Ezkutatu komunitateen menuaren badgea</string>
+  <string name="morphe_hide_community_menu_badge_summary">Goiko ezkerreko komunitateen menu botoian dagoen puntu gorria ezkutatzen du</string>
+  <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+  <string name="morphe_content_type_filter_title">Eduki-mota filterra</string>
+  <string name="morphe_content_type_filter_summary">Erakutsi post-mota bakarti bat Home eta Popular feed-etan. Postik ez duten orrialdeek post bat mantentzen dute, feed-ak kargatzen jarraitzeko. Classic bistako postak beti erakusten dira. GIF-ak bideo gisa kontatzen dira. Aplikatzeko, tira gorengora egunztatzeko</string>
+  <string name="morphe_content_type_filter_entry_all">Post guztiak</string>
+  <string name="morphe_content_type_filter_entry_videos">Bideoak</string>
+  <string name="morphe_content_type_filter_entry_images">Irudiak</string>
+  <string name="morphe_content_type_filter_entry_text">Testua</string>
+  <string name="morphe_content_type_filter_entry_links">Estekak</string>
+  <!-- layout.copytext.copyTextPatch -->
+  <string name="morphe_copy_text_title">Kopiatu testua</string>
+  <string name="morphe_copy_text_summary">Postuetan eta iruzkinetan testua hautatzea eta kopiatzea ahalbidetzen du</string>
+  <!-- layout.doubletap.doubleTapUpvotePatch -->
+  <string name="morphe_double_tap_upvote_title">Bi aldiz sakatu boto positiboa emateko</string>
+  <string name="morphe_double_tap_upvote_summary">Sakatu bi aldiz feedeko post bat boto positiboa emateko. Aldiz bakana posta irekiko du momentu bat geroago, beraz, biak elkarrekin differentiation egin daitezke</string>
+  <!-- layout.emojireply.commentEmojiReplyPatch -->
+  <string name="morphe_comment_emoji_reply_title">Emoji erantzuna sakatze luzera</string>
+  <string name="morphe_comment_emoji_reply_summary">Sakatu eta mantendu komentario bat emoji batekin erantzuteko. Emojia berehala argitaratzen da. Batzuk komunitateek erantzun motz eta laburrak ezabatzen dituzte</string>
+  <string name="morphe_comment_emoji_reply_failed">Ezin izan da erantzuna argitaratu</string>
+  <string name="morphe_comment_emoji_reply_more">Emoji gehiago</string>
+  <string name="morphe_comment_emoji_reply_sent">%s erantzuta</string>
+  <!-- layout.feedscroll.keepFeedPositionPatch -->
+  <string name="morphe_keep_feed_position_title">Feed-eko posizioa mantendu</string>
+  <string name="morphe_keep_feed_position_summary">Postu, irudi edo bideo bat itxi ondoren, feed-a leku berean mantentzen du, irekitako postua goialdera mugitu beharrean</string>
+  <!-- layout.flair.flairFiltersPatch -->
+  <string name="morphe_flair_filters_title">Flair-irako iragazkiak</string>
+  <string name="morphe_flair_filters_summary">Ezagutzaile baten flair-a duten feed-eko postak ezkutatu. Kok تطابق-ak maiuskulak eta txikulak ez ditu kontuan hartzen</string>
+  <string name="morphe_flair_filters_hint">komunitatea::markatzailea</string>
+  <string name="morphe_flair_filters_empty">Ez da flair-irako iragazkiik</string>
+  <string name="morphe_flair_filters_invalid">Sartu komunitatea eta flair bat, adibidez gaming::Discussion</string>
+  <string name="morphe_flair_filters_remember_seen_title">Gogoratu ikusitako flair-ak</string>
+  <string name="morphe_flair_filters_remember_seen_summary">Gogoratu feed-eko postuen flair-ak aplikazioa tutup------+ arte, flair-filtroak horietatik hautatzeko</string>
+  <string name="morphe_flair_filters_seen_title">Hautatu ikusitako flair-ak</string>
+  <string name="morphe_flair_filters_seen_summary">Aukeratu flair-iruzkiak feed-eko postuen flair-etatik</string>
+  <string name="morphe_flair_filters_seen_empty">Oraindik ez dauren flairik ikusi. Aktibatu \"Gogoratu ikusitako flairrak\" eta arakatu feed-a</string>
+  <!-- layout.flair.showFlairsInHomeFeedPatch -->
+  <string name="morphe_show_flairs_in_home_feed_title">Erakutsi flair-ak hasierako feed-ean</string>
+  <string name="morphe_show_flairs_in_home_feed_summary">Argitalpenen flair badge-ak erakusten ditu hasierako feed-ean</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Feed-eko elementu batzuk agian ez dute flair-ik erakutsiko</string>
+  <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <string name="morphe_full_width_feed_media_title">Feed-eko multimedia zabalera osoa</string>
+  <string name="morphe_full_width_feed_media_summary">Irudiak eta bideoak ertzetik ertzera erakusten ditu feed-ean eta argitalpenen xehetasunetan, alboko tarterik eta ertz biribilduak gabe</string>
+  <!-- layout.glassnav.glassNavigationBarPatch -->
+  <string name="morphe_glass_navigation_bar_screen_summary_on">Piztuta</string>
+  <string name="morphe_glass_navigation_bar_screen_summary_off">Itzalita</string>
+  <string name="morphe_glass_navigation_bar_category_look">Itxura</string>
+  <string name="morphe_glass_navigation_bar_category_size">Neurria eta kokapena</string>
+  <string name="morphe_glass_navigation_bar_category_buttons">Botoiak</string>
+  <string name="morphe_glass_navigation_bar_category_search_tabs">Bilaketa eta fitxak</string>
   <string name="morphe_glass_navigation_bar_title">Barraren estilo pertsonalizatua</string>
   <string name="morphe_glass_navigation_bar_summary">Nabigazio barra feed-aren gainean kapsula flotante gisa erakusten du. Tabletetan, albozko barrarekin itxura bera du</string>
+  <string name="morphe_glass_navigation_bar_blur_title">Lausotu</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Zenbat blurratzen den barraren atzealdeko orria efektoa Frosted denean (Android 12 eta berriagoak). 0an, eta Android 12 aurretik, barraa tintatuta dago</string>
+  <string name="morphe_glass_navigation_bar_color_title">Kolorea</string>
+  <string name="morphe_glass_navigation_bar_color_entry_auto">Automatikoa</string>
+  <string name="morphe_glass_navigation_bar_color_entry_light">Argia</string>
+  <string name="morphe_glass_navigation_bar_color_entry_dark">Iluna</string>
+  <string name="morphe_glass_navigation_bar_height_title">Eraikuntza</string>
+  <string name="morphe_glass_navigation_bar_height_summary">Barraren eraikuntza telefonoetan</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Labela ikonaren ondoan</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Hautatutako botoia zabagoa da, bere labela ikonaren ondoan duelako</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Hautatutako botoiaren labela ikonaren azpian dago</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Hautatutako botoia soilik</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Hautatutako botoiak soilik erakutsi bere etiketa</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Botoi guztiek erakutsi beren etiketak</string>
+  <string name="morphe_glass_navigation_bar_opacity_title">Opakutasuna</string>
+  <string name="morphe_glass_navigation_bar_opacity_summary">Balio txikiagoek nabigazio-barraren atzean dagoen orrialde gehiago erakutsi egiten dute</string>
+  <string name="morphe_glass_navigation_bar_position_title">Hondoetiko distantzia</string>
+  <string name="morphe_glass_navigation_bar_position_summary">Telefonoetan nabigazio barraa pantailaren behealdeko zatitik gora igotzen du</string>
   <string name="morphe_glass_navigation_bar_preset_title">Lehenetsia</string>
   <string name="morphe_glass_navigation_bar_preset_entry_custom">Pertsonalizatua</string>
   <string name="morphe_glass_navigation_bar_preset_entry_reddit">Reddit lehenetsia</string>
@@ -73,49 +176,23 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_on">Piztuta</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">Itzalita</string>
-  <string name="morphe_glass_navigation_bar_category_look">Itxura</string>
-  <string name="morphe_glass_navigation_bar_category_size">Neurria eta kokapena</string>
-  <string name="morphe_glass_navigation_bar_category_buttons">Botoiak</string>
-  <string name="morphe_glass_navigation_bar_category_search_tabs">Bilaketa eta fitxak</string>
-  <string name="morphe_glass_navigation_bar_color_title">Kolorea</string>
-  <string name="morphe_glass_navigation_bar_color_entry_auto">Automatikoa</string>
-  <string name="morphe_glass_navigation_bar_color_entry_light">Argia</string>
-  <string name="morphe_glass_navigation_bar_color_entry_dark">Iluna</string>
-  <string name="morphe_glass_navigation_bar_style_title">Efektua</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">Tintatua</string>
-  <string name="morphe_glass_navigation_bar_style_entry_frosted">Frostatua</string>
-  <string name="morphe_glass_navigation_bar_strength_title">Kontrastea</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_clear">Garbitu</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_balanced">Balanzatua</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_solid">Solidoa</string>
-  <string name="morphe_glass_navigation_bar_blur_title">Lausotu</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Barraren atzealdean dagoen orrialdea zenbat blurratzen den efektua Frosted denean (Android 14 eta berriago). 0an, eta Android 14 aurretik, barraa tintatuta dago</string>
-  <string name="morphe_glass_navigation_bar_opacity_title">Opakutasuna</string>
-  <string name="morphe_glass_navigation_bar_opacity_summary">Balio txikiagoek nabigazio-barraren atzean dagoen orrialde gehiago erakutsi egiten dute</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Muturrek biribildu</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Muturrek guztiz biribildu</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Muturrek ertain borobilak dituzte</string>
-  <string name="morphe_glass_navigation_bar_height_title">Eraikuntza</string>
-  <string name="morphe_glass_navigation_bar_height_summary">Barraren eraikuntza telefonoetan</string>
-  <string name="morphe_glass_navigation_bar_width_title">Zabalera</string>
-  <string name="morphe_glass_navigation_bar_width_summary">Nabigazio-barraren eta haren botoien zabalera telefonoetan</string>
-  <string name="morphe_glass_navigation_bar_position_title">Hondoetiko distantzia</string>
-  <string name="morphe_glass_navigation_bar_position_summary">Telefonoetan nabigazio barraa pantailaren behealdeko zatitik gora igotzen du</string>
-  <string name="morphe_glass_navigation_bar_show_labels_title">Labelak erakutsi</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_on">Botoiek haien labelak erakutsiko dituzte</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_off">Botoiek ikonoak bakarrik erakutsi</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Hautatutako botoia soilik</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Hautatutako botoiak soilik erakutsi bere etiketa</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Botoi guztiek erakutsi beren etiketak</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Labela ikonaren ondoan</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Hautatutako botoia zabagoa da, bere labela ikonaren ondoan duelako</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Hautatutako botoiaren labela ikonaren azpian dago</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Bilatu botoia</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Bilaketa telefonoetan nabigazio-barraren ondoan dagoen botoi zirkulartsu bat da. Barraztik sartzeko, gehitu Bilaketa Nabigazio-barra editatu atalean</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Bilaketa Home-ren goiko aldean dago</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Bilatu</string>
+  <string name="morphe_glass_navigation_bar_show_labels_title">Labelak erakutsi</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_on">Botoiek haien labelak erakutsiko dituzte</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_off">Botoiek ikonoak bakarrik erakutsi</string>
+  <string name="morphe_glass_navigation_bar_strength_title">Kontrastea</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">Garbitu</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_balanced">Balanzatua</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_solid">Solidoa</string>
+  <string name="morphe_glass_navigation_bar_style_title">Efektua</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">Tintatua</string>
+  <string name="morphe_glass_navigation_bar_style_entry_frosted">Frostatua</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Goizbatekonavbarreko fitxak</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Goizbateko feed-eko fitxak menuaren eta avatarraren arteko kapsul batean daude</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Home-ko feed-eko fitxak goiko barraren behean daude</string>
@@ -126,59 +203,115 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Home fitxen inguruko beirrotatinga altuagoa edo baxuagoa egiten du</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Goiko fitxen zabalera</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Home fitxen erdiara hurbiltzen ditu</string>
-  <string name="morphe_navigation_bar_tabs_title">Editatu nabigazio-barra</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Arrastatu ordena ezagertzeko. Ez da Nikez eta Zu kendu. Aldaketak Reddit berrestartu ondoren aplikatuko dira.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Arrastatu ordena ezagertzeko. Ez da Nikez kendu. Zu kenduz, goiko barran ikono gisa agertuko da. Aldaketak Reddit berrestartu ondoren aplikatuko dira.</string>
-  <string name="morphe_navigation_bar_tabs_removed">Kendu da</string>
-  <string name="morphe_navigation_bar_tabs_full">Barrak eta %d botoi arte sostiene. Beste bat gehituta, kentu bat.</string>
+  <string name="morphe_glass_navigation_bar_width_title">Zabalera</string>
+  <string name="morphe_glass_navigation_bar_width_summary">Nabigazio-barraren eta haren botoien zabalera telefonoetan</string>
+  <!-- layout.hidepost.alwaysShowHidePatch -->
+  <string name="morphe_always_show_hide_title">Ezkutatu beti erakutsi thanked</string>
+  <string name="morphe_always_show_hide_summary">Ezkutatu aukera erakutsi feed-eko postuen menuan, Reddit-ek \'Haren bezalako postu gutxiago erakutsi\' bezalako gomendapen aukerak erakusten dituenean ere</string>
+  <!-- layout.interactive.hideInteractivePostsPatch -->
+  <string name="morphe_hide_interactive_posts_title">Ezagutu post interaktiboak</string>
+  <string name="morphe_hide_interactive_posts_summary">Jokoen eta beste aplikazio interaktiboen postak ezabatu etxeko feed-etik eta beste gomendatuen feed-etatik</string>
+  <!-- layout.keywordfilter.keywordFiltersPatch -->
+  <string name="morphe_keyword_filters_title">Gako-hitz iragazkiak</string>
+  <string name="morphe_keyword_filters_summary">Ezkutatu feed-eko postak izenburua edo testua erregular izenburu batekin bat egiten badizue. Batzea kasu-ezaugarria ez da kontuan hartzen</string>
+  <string name="morphe_keyword_filters_hint">Erregular izenburua</string>
+  <string name="morphe_keyword_filters_empty">Ez da gako-hitz iragazkiik</string>
+  <string name="morphe_keyword_filters_invalid">Erregular izenburu okerra: %s</string>
+  <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
+  <string name="morphe_feed_media_max_height_title">Feed-eko multimedia gehienezko altuera</string>
+  <string name="morphe_feed_media_max_height_summary">Feed-eko irudi, bideo eta galerien gehienezko altuera, zabaleraren multiplo gisa. Multimedia altuagoak moztuko dira. 1,33 da Reddit-en lehenetsia</string>
+  <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
+  <string name="morphe_hide_join_conversation_button_title">Ezkutatu \"Ikusi elkarrizketa\" botoia</string>
+  <string name="morphe_hide_join_conversation_button_summary">Multimedia ikuslegailearen beheko \"Ikusi elkarrizuna\" botoia ezkutatzen du</string>
+  <string name="morphe_hide_media_viewer_overlay_title">Ezkutatu multimedia ikustailearen gainjartzea</string>
+  <string name="morphe_hide_media_viewer_overlay_summary">Irudi edo bideo bat irekitzean, izenburua, botoiak eta bideo-kontrolak ezkutatzen ditu. Multimedia sakatu erakusteko</string>
+  <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
+  <string name="morphe_keep_media_viewer_in_subreddit_title">Mantendu media ikuslea subredditen barruan</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Pantaila osoko media ikuslean irrastea egiten baduzu, irekitako postak dagoen subredditeko postak soilik agertuko dira. Subreddit txikietan, zerrenda lehenago amaituko da</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Pantaila osoko media ikuslean irrastea egiteak beste subredditetako postak erakutsi ditzake</string>
+  <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
+  <string name="morphe_media_viewer_black_background_title">Multimedia ikuslegailearen fondo beltza</string>
+  <string name="morphe_media_viewer_black_background_summary">Tema-ren fondo-kolorearen ordez, fondo beltza erabiltzen du irudien eta bideoen atzean</string>
+  <!-- layout.mediaviewer.mediaViewerFadePatch -->
+  <string name="morphe_media_viewer_fade_title">Multimedia ikustailearen iluntze-indarra</string>
+  <string name="morphe_media_viewer_fade_summary">Irudiak eta bideoak ikusten direnean, bildurraren atzean dagoen iluntzearen indarra, 0 (iluntzerik gabe) eta 1 (Reddit-en lehenetsia) artean</string>
+  <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
+  <string name="morphe_swipe_up_for_comments_title">Irrosi gora komentarioetarako</string>
+  <string name="morphe_swipe_up_for_comments_summary">Media-ikusgarrian gora irroisteak komentarioak irekitzen ditu hurrengo postuaren ordez. Irrosi albo ownitzeko hurrengo postuari joateko</string>
+  <!-- layout.modern.disableModernHomePatch -->
+  <string name="morphe_disable_modern_home_title">Desaktibatu etxeko UI moderno</string>
+  <!-- layout.modern.hideHomeTabsPatch -->
+  <string name="morphe_hide_following_tab_title">Ezkutatu Jarraitzen fitxala</string>
+  <string name="morphe_hide_following_tab_summary">Ezkutatzen du etxeko feed-eko Jarraitzen fitxala</string>
+  <string name="morphe_hide_for_you_tab_title">Ezkutatu Zuretzat fitxala</string>
+  <string name="morphe_hide_for_you_tab_summary">Ezkutatzen du etxeko feed-eko Zuretzat fitxala, Discover edo Explore izenarekin izenetsi bada ere</string>
+  <string name="morphe_hide_popular_tab_title">Ezkutatu Popular fitxa</string>
+  <string name="morphe_hide_popular_tab_summary">H homeomorphismen feed-eko Popular fitxa ezkutatzen du</string>
+  <!-- layout.modern.homeFeedTabsPatch -->
+  <string name="morphe_disable_home_feed_swipe_title">Desaktibatu home feed-eko irraspena</string>
+  <string name="morphe_disable_home_feed_swipe_summary">Aldatu home feed-eko fitxak ukituz soilik, ez alderantz irraspena erabiliz</string>
+  <string name="morphe_home_feed_tabs_title">Hasi feed-eko fitxak</string>
+  <string name="morphe_home_feed_tabs_summary">Hasi feed-ean Zuretzat, Jarraitzen eta Popular fitxak erakusten ditu, eta haien artean irrastea egiteko aukera ematen du. Jarraitzen fitxak account batean saioa hasia izatea eskatzen du</string>
+  <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">Profil botoia goiko barran</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Zu nabigazio-barratik kenduta dago. Sakatu goiko barran dagoen profil-ikonoan irekitzeko</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Zu nabigazio-barratik kendu eta goiko barran ikono gisa erakutsi</string>
-  <string name="morphe_navigation_bar_tab_home">Hasiera</string>
-  <string name="morphe_navigation_bar_tab_communities">Komunitateak</string>
-  <string name="morphe_navigation_bar_tab_answers">Erantzunak</string>
-  <string name="morphe_navigation_bar_tab_create">Sortu</string>
-  <string name="morphe_navigation_bar_tab_chat">Txatorreka</string>
-  <string name="morphe_navigation_bar_tab_inbox">Sarrera</string>
-  <string name="morphe_navigation_bar_tab_games">Jokoak</string>
-  <string name="morphe_navigation_bar_tab_profile">Profila</string>
-  <string name="morphe_navigation_bar_tab_search">Bilaketa</string>
-  <string name="morphe_navigation_bar_shortcut_favorite">Gogokoa</string>
   <string name="morphe_navigation_bar_shortcut_chat">Txata</string>
-  <string name="morphe_navigation_bar_shortcut_settings">Konfigurazioa</string>
-  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
-  <string name="morphe_navigation_bar_shortcut_popular">Popularra</string>
-  <string name="morphe_navigation_bar_shortcut_drafts">Borroiak</string>
-  <string name="morphe_navigation_bar_shortcut_modqueue">Mod ilara</string>
-  <string name="morphe_navigation_bar_shortcut_explore">Arakatu</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed">Feed pertsonalizatua</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_editor">Subreddit gogokoa</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Txata (bilduak)</string>
-  <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit ezarpenak</string>
-  <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe konfigurazioak</string>
-  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_hint">Subreddit-en izena, b.h. AndroidApps</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Etaitsu feed baten esteka pertsonalizatua</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed">Feed pertsonalizatua</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Zure feed pertsonalizatuak hemen agertuko dira Reddit-en albo-menuan behera Custom Feeds ireki ondoren. Feed baten esteka ere kutsatu dezakezu, b.h. reddit.com/user/name/m/feed.</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Kendu zerrendatik</string>
+  <string name="morphe_navigation_bar_shortcut_drafts">Borroiak</string>
+  <string name="morphe_navigation_bar_shortcut_explore">Arakatu</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_hint">Subreddit-en izena, b.h. AndroidApps</string>
+  <string name="morphe_navigation_bar_shortcut_favorite">Gogokoa</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_editor">Subreddit gogokoa</string>
+  <string name="morphe_navigation_bar_shortcut_modqueue">Mod ilara</string>
+  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
+  <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe konfigurazioak</string>
+  <string name="morphe_navigation_bar_shortcut_popular">Popularra</string>
+  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_settings">Konfigurazioa</string>
+  <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit ezarpenak</string>
+  <string name="morphe_navigation_bar_tab_answers">Erantzunak</string>
+  <string name="morphe_navigation_bar_tab_chat">Txatorreka</string>
+  <string name="morphe_navigation_bar_tab_communities">Komunitateak</string>
+  <string name="morphe_navigation_bar_tab_create">Sortu</string>
+  <string name="morphe_navigation_bar_tab_games">Jokoak</string>
+  <string name="morphe_navigation_bar_tab_home">Hasiera</string>
+  <string name="morphe_navigation_bar_tab_inbox">Sarrera</string>
+  <string name="morphe_navigation_bar_tab_profile">Profila</string>
+  <string name="morphe_navigation_bar_tab_search">Bilaketa</string>
+  <string name="morphe_navigation_bar_tabs_title">Editatu nabigazio-barra</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Arrastatu ordena ezagertzeko. Ez da Nikez kendu. Zu kenduz, goiko barran ikono gisa agertuko da. Aldaketak Reddit berrestartu ondoren aplikatuko dira.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Arrastatu ordena ezagertzeko. Ez da Nikez eta Zu kendu. Aldaketak Reddit berrestartu ondoren aplikatuko dira.</string>
+  <string name="morphe_navigation_bar_tabs_full">Barrak eta %d botoi arte sostiene. Beste bat gehituta, kentu bat.</string>
+  <string name="morphe_navigation_bar_tabs_removed">Kendu da</string>
   <string name="morphe_subreddit_create_button_title">Komunitateetako sortu botoia</string>
   <string name="morphe_subreddit_create_button_summary">Komunitateetan \"Posta sortu\" botoia erakutsi nabigazio barran \"Sortu\" ez dagoenean</string>
   <string name="morphe_subreddit_create_button_label">Sortu posta</string>
   <string name="morphe_subreddit_create_button_description">Sortu posta r/%s-en</string>
-  <string name="morphe_screen_sidebar_title">Alboko barra</string>
-  <string name="morphe_settings_in_sidebar_title">Erakutsi Morphe ezarpenak</string>
-  <string name="morphe_settings_in_sidebar_summary">Erakutsi Morphe ezarpenak barra lateralaren goialdean</string>
-  <string name="morphe_custom_feeds_sidebar_row_title">Erakutsi Feed Pertsonalizatuak lerro propio gisa</string>
-  <string name="morphe_custom_feeds_sidebar_row_summary">Feed Pertsonalizatuak Komunitateetatik Favoritesren gaineko lerro propio batera lekuko</string>
-  <string name="morphe_hide_popular_shelf_title">Ezkutatu Herenari atala</string>
-  <string name="morphe_hide_latest_shelf_title">Ezkutatu Azkenengoak atala</string>
-  <string name="morphe_hide_discover_communities_shelf_title">Ezkutatu \"Komunitateak aurkitu\" atala</string>
-  <string name="morphe_hide_start_a_community_shelf_title">Ezkutatu \"Komunitate bat hasi\" atala</string>
-  <string name="morphe_hide_games_on_reddit_shelf_title">Ezkututu \'Redditeko jokoak\' estantea</string>
-  <string name="morphe_hide_recently_visited_shelf_title">Ezkututu \'Berriki bisitatuak\' estantea</string>
-  <string name="morphe_hide_reddit_pro_shelf_title">Ezkututu \'Reddit Pro\' estantea</string>
-  <string name="morphe_hide_resources_shelf_title">Ezkutatu Baliabideak estantea</string>
-  <string name="morphe_hide_about_shelf_title">Ezkutatu About estantea</string>
+  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <string name="morphe_hide_people_also_search_for_section_title">Ezkutatu \'Jendeak honi ere bilatzen du\' atala</string>
+  <string name="morphe_hide_people_also_search_for_section_summary">Bilaketa emaitzetako \'Jendeak honi ere bilatzen du\' atala ezkutatzen du</string>
+  <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
+  <string name="morphe_video_playback_speed_controls_title">Bideoaren erreprodukzio abiadura</string>
+  <string name="morphe_video_playback_speed_controls_summary">Reddit-en erreprodukzio abiadura kontrolak (0,5x eta 2x arte) gehitzen ditu pantaila osoko bideo reproduktzaileari</string>
+  <string name="morphe_video_playback_speed_controls_entry_default">Lehenetsia</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu">Menua</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Menua eta eutsi abiadura handitzeko</string>
+  <!-- layout.post.customizePostLayoutPatch -->
+  <string name="morphe_flip_post_action_bar_title">Postuaren ekintza-barra alderantzikatu</string>
+  <string name="morphe_flip_post_action_bar_summary">Postuen boto eta iruzkin botoiak eskuineko aldera mugitzen ditu, eta crosspost eta partekatzeko botoiak ezkerrera</string>
+  <string name="morphe_swap_post_vote_comment_buttons_title">Boto eta iruzkin botoiak trukatu</string>
+  <string name="morphe_swap_post_vote_comment_buttons_summary">Postuen iruzkin botoia boto botoien aurrean erakusten du</string>
+  <string name="morphe_view_count_title">Bistaratze-kopurua argitalpenetan</string>
+  <string name="morphe_view_count_summary">Mugak: Erakutsi soilik funtzionatzen du API erantzunak bistaratze-kopurua badumoralean</string>
+  <string name="morphe_view_count_entry_default">Lehenetsia</string>
+  <string name="morphe_view_count_entry_show">Erakutsi</string>
+  <string name="morphe_view_count_entry_hide">Ezkutatu</string>
+  <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ezkutatu Saria botoia</string>
   <string name="morphe_hide_post_award_button_summary">Postak eta komentarioetan Saria botoia ezagutua utzi</string>
   <string name="morphe_hide_post_join_button_title">Ezkutatu Sartu botoia</string>
@@ -191,121 +324,83 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_hide_post_vote_buttons_summary">Upvote eta Downvote botoiak ezkutatzen ditu</string>
   <string name="morphe_hide_post_vote_count_title">Ezkutatu botoen kopurua</string>
   <string name="morphe_hide_post_vote_count_summary">Argitalpenen eta iruzkinen boto positibo eta negatibo botoien arteko puntuazioa ezkutatzen du</string>
-  <string name="morphe_repost_button_download_title">Berpostatu botoiak deskargatzen ditu</string>
-  <string name="morphe_repost_button_download_summary">Beheko Berpostatu botoiak irudia, bideoa edo galeria-elementua deskargatzen ditu ukitze bakarrekin. Berpostatua Partaitu menuan dago oraindik</string>
-  <string name="morphe_screen_filters_title">Iragazkiak</string>
-  <string name="morphe_content_type_filter_title">Eduki-mota filterra</string>
-  <string name="morphe_content_type_filter_summary">Erakutsi post-mota bakarti bat Home eta Popular feed-etan. Postik ez duten orrialdeek post bat mantentzen dute, feed-ak kargatzen jarraitzeko. Classic bistako postak beti erakusten dira. GIF-ak bideo gisa kontatzen dira. Aplikatzeko, tira gorengora egunztatzeko</string>
-  <string name="morphe_content_type_filter_entry_all">Post guztiak</string>
-  <string name="morphe_content_type_filter_entry_videos">Bideoak</string>
-  <string name="morphe_content_type_filter_entry_images">Irudiak</string>
-  <string name="morphe_content_type_filter_entry_text">Testua</string>
-  <string name="morphe_content_type_filter_entry_links">Estekak</string>
-  <string name="morphe_flair_filters_title">Flair-irako iragazkiak</string>
-  <string name="morphe_flair_filters_summary">Ezagutzaile baten flair-a duten feed-eko postak ezkutatu. Kok تطابق-ak maiuskulak eta txikulak ez ditu kontuan hartzen</string>
-  <string name="morphe_flair_filters_empty">Ez da flair-irako iragazkiik</string>
-  <string name="morphe_flair_filters_hint">komunitatea::markatzailea</string>
-  <string name="morphe_flair_filters_invalid">Sartu komunitatea eta flair bat, adibidez gaming::Discussion</string>
-  <string name="morphe_flair_filters_remember_seen_title">Gogoratu ikusitako flair-ak</string>
-  <string name="morphe_flair_filters_remember_seen_summary">Gogoratu feed-eko postuen flair-ak aplikazioa tutup------+ arte, flair-filtroak horietatik hautatzeko</string>
-  <string name="morphe_flair_filters_seen_title">Hautatu ikusitako flair-ak</string>
-  <string name="morphe_flair_filters_seen_summary">Aukeratu flair-iruzkiak feed-eko postuen flair-etatik</string>
-  <string name="morphe_flair_filters_seen_empty">Oraindik ez dauren flairik ikusi. Aktibatu \"Gogoratu ikusitako flairrak\" eta arakatu feed-a</string>
-  <string name="morphe_keyword_filters_title">Gako-hitz iragazkiak</string>
-  <string name="morphe_keyword_filters_summary">Ezkutatu feed-eko postak izenburua edo testua erregular izenburu batekin bat egiten badizue. Batzea kasu-ezaugarria ez da kontuan hartzen</string>
-  <string name="morphe_keyword_filters_empty">Ez da gako-hitz iragazkiik</string>
-  <string name="morphe_keyword_filters_hint">Erregular izenburua</string>
-  <string name="morphe_keyword_filters_invalid">Erregular izenburu okerra: %s</string>
-  <string name="morphe_filters_saved">Aktualizatu feed-a aldaketak aplikatzeko</string>
-  <string name="morphe_layout_media_viewer_title">Multimedia ikuslea</string>
-  <string name="morphe_copy_text_title">Kopiatu testua</string>
-  <string name="morphe_copy_text_summary">Postuetan eta iruzkinetan testua hautatzea eta kopiatzea ahalbidetzen du</string>
-  <string name="morphe_custom_font_title">Letra-tipo pertsonalizatua</string>
-  <string name="morphe_custom_font_summary">Kargatu TTF edo OTF letra-tipo fitxategi pertsonalizatu bat beheko bidetik. Hau aktibatzeak Behartu sistemako letra-tipoa ere desaktibatuko du</string>
-  <string name="morphe_custom_font_file_path_title">Letra-tipo fitxategi pertsonalizatua</string>
-  <string name="morphe_custom_font_file_path_summary">Sakatu TTF edo OTF letra-tipo fitxategi bat hautatzeko</string>
-  <string name="morphe_custom_font_selected_font">Hautatutako letra-tipoa - %s</string>
-  <string name="morphe_custom_font_pick_file_first">Hautatu lehenik letra-tipo fitxategi pertsonalizatu bat</string>
-  <string name="morphe_custom_font_invalid_file">Hautatu .ttf edo .otf letra-tipo fitxegu bat, mesedez</string>
-  <string name="morphe_custom_font_failed_to_load">Letra-tipo pertsonalizatua kargatzeak huts egin du. Hautatu beste fitxategi bat</string>
-  <string name="morphe_disable_modern_home_title">Desaktibatu etxeko UI moderno</string>
-  <string name="morphe_home_feed_tabs_title">Hasi feed-eko fitxak</string>
-  <string name="morphe_home_feed_tabs_summary">Hasi feed-ean Zuretzat, Jarraitzen eta Popular fitxak erakusten ditu, eta haien artean irrastea egiteko aukera ematen du. Jarraitzen fitxak account batean saioa hasia izatea eskatzen du</string>
-  <string name="morphe_disable_home_feed_swipe_title">Desaktibatu home feed-eko irraspena</string>
-  <string name="morphe_disable_home_feed_swipe_summary">Aldatu home feed-eko fitxak ukituz soilik, ez alderantz irraspena erabiliz</string>
+  <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Desaktibatu postu-detalleko irraspena</string>
   <string name="morphe_disable_post_detail_swipe_summary">Postu batean alboz irrastea ez du hurrengo edo aurreko postuaIreki</string>
-  <string name="morphe_disable_refresh_on_back_title">Desaktibu atzera itzulitzean eguneratzea</string>
-  <string name="morphe_disable_refresh_on_back_summary">Kutxa nagusiko feed-ean atzera itzulitzeak ez du gehiago goizera scroll eta karga berria egiteko eraginea. App-a utziteko, sakatu bi aldiz atzera</string>
-  <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
-  <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
-  <string name="morphe_feed_auto_scroll_title">Feed-aren auto-scroll-a</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed-ek play botoi bat erakusten dute, eta honek feed-a poliki scroll egiten du. Feed-ean ukitzeak scroll-a geldituta utzi egiten du</string>
-  <string name="morphe_feed_auto_scroll_summary_off">Feed-ek ez dute play botoiik erakusten</string>
-  <string name="morphe_feed_auto_scroll_speed_title">Auto-scroll-aren abiadura</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_slow">Motela</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_medium">Erdibidean</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_fast">Azkar</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Oso azkar</string>
-  <string name="morphe_feed_auto_scroll_start">Hasi auto-scroll-a</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop auto-scroll-a</string>
-  <string name="morphe_force_system_font_title">Behartu sistemako letra-tipoa</string>
-  <string name="morphe_force_system_font_summary">Erabili gailuaren sistemako letra-tipoa Reddit Sans edo Roboto-ren ordez. Hau aktibatzeak Letra-tipo pertsonalizatua ere desaktibatuko du</string>
-  <string name="morphe_hide_answers_preview_title">Ezkutatu Erantzunen aurrebista</string>
-  <string name="morphe_hide_answers_preview_summary">Reddit Erantzunen aurrebista ezkutatzen du bilaketa emaitzen goiko aldean</string>
-  <string name="morphe_hide_ask_button_title">Ezkutatu Galdetu botoia</string>
-  <string name="morphe_hide_ask_button_summary">Bilaketa-barran dagoen Galdetu botoia ezkutatzen du</string>
-  <string name="morphe_hide_communities_shelf_title">Ezkutatu komunitateen estantea</string>
-  <string name="morphe_hide_communities_shelf_summary">Subreddit-etako erlazionatutako edo iradokitako komunitateen estantea ezkutatzen du</string>
-  <string name="morphe_hide_community_highlights_title">Ezkutatu komunitateko nabarmenak</string>
-  <string name="morphe_hide_community_highlights_summary">Komunitateko nabarmenen atala ezkutatzen du subredditen goiko aldean</string>
-  <string name="morphe_hide_community_menu_badge_title">Ezkutatu komunitateen menuaren badgea</string>
-  <string name="morphe_hide_community_menu_badge_summary">Goiko ezkerreko komunitateen menu botoian dagoen puntu gorria ezkutatzen du</string>
-  <string name="morphe_hide_for_you_tab_title">Ezkutatu Zuretzat fitxala</string>
-  <string name="morphe_hide_for_you_tab_summary">Ezkutatzen du etxeko feed-eko Zuretzat fitxala, Discover edo Explore izenarekin izenetsi bada ere</string>
-  <string name="morphe_hide_following_tab_title">Ezkutatu Jarraitzen fitxala</string>
-  <string name="morphe_hide_following_tab_summary">Ezkutatzen du etxeko feed-eko Jarraitzen fitxala</string>
-  <string name="morphe_hide_popular_tab_title">Ezkutatu Popular fitxa</string>
-  <string name="morphe_hide_popular_tab_summary">H homeomorphismen feed-eko Popular fitxa ezkutatzen du</string>
-  <string name="morphe_hide_interactive_posts_title">Ezagutu post interaktiboak</string>
-  <string name="morphe_hide_interactive_posts_summary">Jokoen eta beste aplikazio interaktiboen postak ezabatu etxeko feed-etik eta beste gomendatuen feed-etatik</string>
-  <string name="morphe_hide_people_also_search_for_section_title">Ezkutatu \'Jendeak honi ere bilatzen du\' atala</string>
-  <string name="morphe_hide_people_also_search_for_section_summary">Bilaketa emaitzetako \'Jendeak honi ere bilatzen du\' atala ezkutatzen du</string>
-  <string name="morphe_hide_related_posts_section_title">Ezkutatu \'Post Egunkuteko\' atala</string>
-  <string name="morphe_hide_related_posts_section_summary">Ezkutatzen du post baten komentarioen beheko \'Post Egunkuteko\' atala</string>
-  <string name="morphe_hide_suspension_banner_title">Ezagutpngu euspen bannerra</string>
-  <string name="morphe_hide_suspension_banner_summary">Home eta Sarrera-ontzian bannerra ezagutten du zure kontua euspena edo debakuatua dagoen bitartean. Euspena berak indarrean jarraitzen du</string>
-  <string name="morphe_hide_trending_shelves_title">Ezkutatu Joera estanteak</string>
-  <string name="morphe_hide_trending_shelves_summary">Joera-estanteak ezkutatzen ditu feed-etik eta bilaketa-iradokizunetatik</string>
-  <string name="morphe_hide_videos_for_you_shelf_title">Ezagutu \'Zure bideoak\' estantea ezkutatu</string>
-  <string name="morphe_always_show_hide_title">Ezkutatu beti erakutsi thanked</string>
-  <string name="morphe_always_show_hide_summary">Ezkutatu aukera erakutsi feed-eko postuen menuan, Reddit-ek \'Haren bezalako postu gutxiago erakutsi\' bezalako gomendapen aukerak erakusten dituenean ere</string>
-  <string name="morphe_remove_notification_dialog_title">Kendu jakinarazpen-iradokizunaren elkarrizketa-koadroa</string>
-  <string name="morphe_remove_notification_dialog_summary">Jakinarazpen-iradokizunaren elkarrizketa automatikoki ixten du subreddit bat bisitatzean</string>
-  <string name="morphe_high_quality_avatars_title">Kalitate handiko avatarrak</string>
-  <string name="morphe_high_quality_avatars_summary">Erabiltzaileen avatarrak ebazpen osoan erakusten ditu</string>
+  <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Bilatu profil ezkutukoak</string>
   <string name="morphe_search_hidden_profiles_summary">Profilen bilaketak profilu ezarpenak edo komentarioak ezkutatzen dituztenen postak aurkitzea ahalbidetzen du</string>
-  <string name="morphe_show_flairs_in_home_feed_title">Erakutsi flair-ak hasierako feed-ean</string>
-  <string name="morphe_show_flairs_in_home_feed_summary">Argitalpenen flair badge-ak erakusten ditu hasierako feed-ean</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Feed-eko elementu batzuk agian ez dute flair-ik erakutsiko</string>
-  <string name="morphe_theme_dark_title">Gai ilunaren atzeko planoa</string>
-  <string name="morphe_theme_dark_color_title">Atzeko plano iluna pertsonalizatua</string>
-  <string name="morphe_theme_dark_color_summary">Gai ilunaren atzeko planoaren kolorea</string>
-  <string name="morphe_theme_dark_secondary_title">Gai iluneko atzeko plano segundarioa</string>
-  <string name="morphe_theme_dark_secondary_color_title">Atzeko plano ilun segundario pertsonalizatua</string>
-  <string name="morphe_theme_dark_secondary_color_summary">Gai iluneko bilaketa-erokia, botoiak eta kaxa nabarmenduak</string>
-  <string name="morphe_theme_light_title">Gai argiaren atzeko planoa</string>
-  <string name="morphe_theme_light_color_title">Atzeko plano argi pertsonalizatua</string>
-  <string name="morphe_theme_light_color_summary">Gai argiaren atzeko planoaren kolorea</string>
-  <string name="morphe_theme_light_secondary_title">Gai argiko atzeko plano segundarioa</string>
-  <string name="morphe_theme_light_secondary_color_title">Atzeko plano argi segundario pertsonalizatua</string>
-  <string name="morphe_theme_light_secondary_color_summary">Tema argiko bilatzaile-eremua, botoiak eta kaxa nabarmenak</string>
-  <string name="morphe_theme_accent_title">Azentu kolorea</string>
-  <string name="morphe_theme_accent_color_title">Azentu-kolore pertsonalizatua</string>
-  <string name="morphe_theme_accent_color_summary">Estekien, nabarmenen, botoi positiboen laranja kolorearen eta botoi betetuen kolorea</string>
-  <string name="morphe_theme_logo_title">Colorea Reddit logoa</string>
-  <string name="morphe_theme_logo_summary">Reddit logoak laranja kolorearen ordez azentu-kolorea erabiltzen du. Azentu-kolore pertsonalizatu batekin, zure hormagaldoaren kolore primarioa erabiltzen du</string>
+  <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
+  <string name="morphe_hide_related_posts_section_title">Ezkutatu \'Post Egunkuteko\' atala</string>
+  <string name="morphe_hide_related_posts_section_summary">Ezkutatzen du post baten komentarioen beheko \'Post Egunkuteko\' atala</string>
+  <!-- layout.reply.fullScreenReplyPatch -->
+  <string name="morphe_full_screen_reply_title">Erantzun pantaila osoan</string>
+  <string name="morphe_full_screen_reply_summary">Erantzunak pantaila osoko editore zaharkendutzean irekitzen dira, eta horrek erantzun ari dizuon komentaria erakusten du. Tapatu azpiako Aizpatu botoia komentario osoa aizpatzeko, edo parte bat hautatu hori aizpatzeko. Irudien mozketa ez dago horretan eskuragarri</string>
+  <!-- layout.repostdownload.repostButtonDownloadPatch -->
+  <string name="morphe_repost_button_download_title">Berpostatu botoiak deskargatzen ditu</string>
+  <string name="morphe_repost_button_download_summary">Beheko Berpostatu botoiak irudia, bideoa edo galeria-elementua deskargatzen ditu ukitze bakarrekin. Berpostatua Partaitu menuan dago oraindik</string>
+  <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
+  <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
+  <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
+  <!-- layout.sidebar.customFeedsSidebarRowPatch -->
+  <string name="morphe_custom_feeds_sidebar_row_title">Erakutsi Feed Pertsonalizatuak lerro propio gisa</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">Feed Pertsonalizatuak Komunitateetatik Favoritesren gaineko lerro propio batera lekuko</string>
+  <!-- layout.sidebar.hideSidebarComponentsPatch -->
+  <string name="morphe_hide_about_shelf_title">Ezkutatu About estantea</string>
+  <string name="morphe_hide_discover_communities_shelf_title">Ezkutatu \"Komunitateak aurkitu\" atala</string>
+  <string name="morphe_hide_games_on_reddit_shelf_title">Ezkututu \'Redditeko jokoak\' estantea</string>
+  <string name="morphe_hide_latest_shelf_title">Ezkutatu Azkenengoak atala</string>
+  <string name="morphe_hide_popular_shelf_title">Ezkutatu Herenari atala</string>
+  <string name="morphe_hide_recently_visited_shelf_title">Ezkututu \'Berriki bisitatuak\' estantea</string>
+  <string name="morphe_hide_reddit_pro_shelf_title">Ezkututu \'Reddit Pro\' estantea</string>
+  <string name="morphe_hide_resources_shelf_title">Ezkutatu Baliabideak estantea</string>
+  <string name="morphe_hide_start_a_community_shelf_title">Ezkutatu \"Komunitate bat hasi\" atala</string>
+  <!-- layout.sidebar.settingsInSidebarPatch -->
+  <string name="morphe_settings_in_sidebar_title">Erakutsi Morphe ezarpenak</string>
+  <string name="morphe_settings_in_sidebar_summary">Erakutsi Morphe ezarpenak barra lateralaren goialdean</string>
+  <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_side_panel_title">Postu panel alboa</string>
+  <string name="morphe_post_side_panel_summary">Tablet pantaila zabalean, postuak feed-aren ondoan dagoen panelean irekitzen dira</string>
+  <string name="morphe_post_side_panel_dim_title">Feed-a iluntzea</string>
+  <string name="morphe_post_side_panel_dim_summary">Panelaren atzean dagoen feed-a zenbat iluntzen den</string>
+  <string name="morphe_post_side_panel_dim_entry_off">Itzalita</string>
+  <string name="morphe_post_side_panel_dim_entry_light">Arina</string>
+  <string name="morphe_post_side_panel_dim_entry_medium">Erdietsua</string>
+  <string name="morphe_post_side_panel_dim_entry_strong">Indartsua</string>
+  <string name="morphe_post_side_panel_remember_width_title">Gogoratu arrastatutako zabalera</string>
+  <string name="morphe_post_side_panel_remember_width_summary_on">Postak azkenbehin panelaren ertza arrastatu zen zabaleran irekituko dira, panelaren zabalera bat aukeratu arte</string>
+  <string name="morphe_post_side_panel_remember_width_summary_off">Postak goikohko panel zabaleran irekituko dira. Panelaren ertza arrastatzeak irekitako posta bakarrik aldatuko du</string>
+  <string name="morphe_post_side_panel_resize_handle">Aldatu panelaren neurria</string>
+  <string name="morphe_post_side_panel_width_title">Panelaren zabalera</string>
+  <string name="morphe_post_side_panel_width_entry_one_third">Feed-aren hirutik batbazkoa</string>
+  <string name="morphe_post_side_panel_width_entry_two_thirds">Feed-aren hirutik bi bazkoa</string>
+  <!-- layout.statusbar.immersiveModePatch -->
+  <string name="morphe_hide_media_viewer_status_bar_title">Ezkutatu multimedia ikustailearen egoera-barra</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">Sistemaren egoera-barra itzaltzen eta pizaltzen du izenburua, botoiak eta bideo-kontrolak erabili ethanean</string>
+  <string name="morphe_immersive_mode_title">Modo immersive-a</string>
+  <string name="morphe_immersive_mode_summary">Ezkutatzen du sistemaren egoera-barra Reddit guztian. Goiztik behera irrastu kanggo erakutsi batera</string>
+  <!-- layout.statusbar.seeThroughStatusBarPatch -->
+  <string name="morphe_see_through_status_bar_title">Status barra transparenta</string>
+  <string name="morphe_see_through_status_bar_summary">Hemeneko feed-a status barran gora egiten da eta bertan urtzen da. Telefonoen layout-etan soilik</string>
+  <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
+  <string name="morphe_remove_mature_post_dialog_title">Post gisa helduen dialogue-a kendu</string>
+  <string name="morphe_remove_mature_post_dialog_summary">18+ post bat irekitzean helduen edukizko ohartupena automatikoki onartzen du. Reddit-en konfigurazioan helduen edukizkoa aktibatuta izatea behar du</string>
+  <string name="morphe_remove_notification_dialog_title">Kendu jakinarazpen-iradokizunaren elkarrizketa-koadroa</string>
+  <string name="morphe_remove_notification_dialog_summary">Jakinarazpen-iradokizunaren elkarrizketa automatikoki ixten du subreddit bat bisitatzean</string>
+  <string name="morphe_remove_nsfw_dialog_title">Kendu NSFW ohartarazpen elkarrizketa-koadroa</string>
+  <string name="morphe_remove_nsfw_dialog_summary">NSFW edukiaren abisua automatikoki onartzen du subreddit bat bisitatzean</string>
+  <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
+  <string name="morphe_hide_suspension_banner_title">Ezagutpngu euspen bannerra</string>
+  <string name="morphe_hide_suspension_banner_summary">Home eta Sarrera-ontzian bannerra ezagutten du zure kontua euspena edo debakuatua dagoen bitartean. Euspena berak indarrean jarraitzen du</string>
+  <!-- layout.tabletgrid.tabletGridFeedPatch -->
+  <string name="morphe_tablet_grid_columns_title">Grid zutabeak</string>
+  <string name="morphe_tablet_grid_columns_entry_auto">Automatiko (2 zutabe tablet txikiagoetan, 3 pantaila zabalagoetan)</string>
+  <string name="morphe_tablet_grid_columns_entry_two">2 zutabe</string>
+  <string name="morphe_tablet_grid_columns_entry_three">3 zutabe</string>
+  <string name="morphe_tablet_grid_feed_title">Tablet grid feed-a</string>
+  <string name="morphe_tablet_grid_feed_summary_on">Feed-ak grid gisa erakusten dira tabletetan. Telefonoak aldatu gabe dira</string>
+  <string name="morphe_tablet_grid_feed_summary_off">Feed-ak zerrenda gisa erakusten dira</string>
+  <!-- layout.theme.themePatch -->
   <string name="morphe_theme_entry_pure_black">Beltz hutsa</string>
   <string name="morphe_theme_entry_material_you_neutral">Material You (Neutrua)</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primaria)</string>
@@ -323,169 +418,167 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_theme_entry_light_yellow">Horia argia</string>
   <string name="morphe_theme_entry_light_orange">Laranja argia</string>
   <string name="morphe_theme_entry_light_red">Gorri argia</string>
-  <string name="morphe_immersive_mode_title">Modo immersive-a</string>
-  <string name="morphe_immersive_mode_summary">Ezkutatzen du sistemaren egoera-barra Reddit guztian. Goiztik behera irrastu kanggo erakutsi batera</string>
-  <string name="morphe_see_through_status_bar_title">Status barra transparenta</string>
-  <string name="morphe_see_through_status_bar_summary">Hemeneko feed-a status barran gora egiten da eta bertan urtzen da. Telefonoen layout-etan soilik</string>
-  <string name="morphe_finer_text_size_title">Testu-taman fineragoa</string>
-  <string name="morphe_finer_text_size_summary">Konfigurazioa $\rightarrow$ Accesibilitatea $\rightarrow$ Testu-tamaina handitu %85tik %200ra urrats fineragotan</string>
-  <string name="morphe_view_count_title">Bistaratze-kopurua argitalpenetan</string>
-  <string name="morphe_view_count_summary">Mugak: Erakutsi soilik funtzionatzen du API erantzunak bistaratze-kopurua badumoralean</string>
-  <string name="morphe_view_count_entry_default">Lehenetsia</string>
-  <string name="morphe_view_count_entry_show">Erakutsi</string>
-  <string name="morphe_view_count_entry_hide">Ezkutatu</string>
-  <string name="morphe_flip_post_action_bar_title">Postuaren ekintza-barra alderantzikatu</string>
-  <string name="morphe_flip_post_action_bar_summary">Postuen boto eta iruzkin botoiak eskuineko aldera mugitzen ditu, eta crosspost eta partekatzeko botoiak ezkerrera</string>
-  <string name="morphe_swap_post_vote_comment_buttons_title">Boto eta iruzkin botoiak trukatu</string>
-  <string name="morphe_swap_post_vote_comment_buttons_summary">Postuen iruzkin botoia boto botoien aurrean erakusten du</string>
-  <string name="morphe_remove_nsfw_dialog_title">Kendu NSFW ohartarazpen elkarrizketa-koadroa</string>
-  <string name="morphe_remove_nsfw_dialog_summary">NSFW edukiaren abisua automatikoki onartzen du subreddit bat bisitatzean</string>
-  <string name="morphe_remove_mature_post_dialog_title">Post gisa helduen dialogue-a kendu</string>
-  <string name="morphe_remove_mature_post_dialog_summary">18+ post bat irekitzean helduen edukizko ohartupena automatikoki onartzen du. Reddit-en konfigurazioan helduen edukizkoa aktibatuta izatea behar du</string>
-  <string name="morphe_tablet_grid_columns_title">Grid zutabeak</string>
-  <string name="morphe_tablet_grid_columns_entry_auto">Automatiko (2 zutabe tablet txikiagoetan, 3 pantaila zabalagoetan)</string>
-  <string name="morphe_tablet_grid_columns_entry_two">2 zutabe</string>
-  <string name="morphe_tablet_grid_columns_entry_three">3 zutabe</string>
-  <string name="morphe_tablet_grid_feed_title">Tablet grid feed-a</string>
-  <string name="morphe_tablet_grid_feed_summary_on">Feed-ak grid gisa erakusten dira tabletetan. Telefonoak aldatu gabe dira</string>
-  <string name="morphe_tablet_grid_feed_summary_off">Feed-ak zerrenda gisa erakusten dira</string>
-  <string name="morphe_about_summary">Patch bertsioa eta esteka ofizialak</string>
+  <string name="morphe_theme_accent_title">Azentu kolorea</string>
+  <string name="morphe_theme_accent_color_title">Azentu-kolore pertsonalizatua</string>
+  <string name="morphe_theme_accent_color_summary">Estekien, nabarmenen, botoi positiboen laranja kolorearen eta botoi betetuen kolorea</string>
+  <string name="morphe_theme_dark_title">Gai ilunaren atzeko planoa</string>
+  <string name="morphe_theme_dark_color_title">Atzeko plano iluna pertsonalizatua</string>
+  <string name="morphe_theme_dark_color_summary">Gai ilunaren atzeko planoaren kolorea</string>
+  <string name="morphe_theme_dark_secondary_title">Gai iluneko atzeko plano segundarioa</string>
+  <string name="morphe_theme_dark_secondary_color_title">Atzeko plano ilun segundario pertsonalizatua</string>
+  <string name="morphe_theme_dark_secondary_color_summary">Gai iluneko bilaketa-erokia, botoiak eta kaxa nabarmenduak</string>
+  <string name="morphe_theme_light_title">Gai argiaren atzeko planoa</string>
+  <string name="morphe_theme_light_color_title">Atzeko plano argi pertsonalizatua</string>
+  <string name="morphe_theme_light_color_summary">Gai argiaren atzeko planoaren kolorea</string>
+  <string name="morphe_theme_light_secondary_title">Gai argiko atzeko plano segundarioa</string>
+  <string name="morphe_theme_light_secondary_color_title">Atzeko plano argi segundario pertsonalizatua</string>
+  <string name="morphe_theme_light_secondary_color_summary">Tema argiko bilatzaile-eremua, botoiak eta kaxa nabarmenak</string>
+  <string name="morphe_theme_logo_title">Colorea Reddit logoa</string>
+  <string name="morphe_theme_logo_summary">Reddit logoak laranja kolorearen ordez azentu-kolorea erabiltzen du. Azentu-kolore pertsonalizatu batekin, zure hormagaldoaren kolore primarioa erabiltzen du</string>
+  <!-- layout.trending.hideTrendingShelvesPatch -->
+  <string name="morphe_hide_trending_shelves_title">Ezkutatu Joera estanteak</string>
+  <string name="morphe_hide_trending_shelves_summary">Joera-estanteak ezkutatzen ditu feed-etik eta bilaketa-iradokizunetatik</string>
+  <!-- layout.videopip.videoPipPatch -->
+  <string name="morphe_video_pip_title">Irudi-barruko-irudia</string>
+  <string name="morphe_video_pip_summary_on">Pantaila osoko bideo bat erreproduzitzen ari zaren bitartean aplikazioa utzi honek leiho txiki batean irekiko du</string>
+  <string name="morphe_video_pip_summary_off">Pantaila osoko bideoak pausedu egiten dira aplikazioa utzi zuenean</string>
+  <string name="morphe_video_background_playback_title">Atzeko planoko erreprodukzioa</string>
+  <string name="morphe_video_background_playback_summary_on">Leiho txikirik ez den irekitzen ownon, pantaila osoko bideo batek bere soinua mantentzen du aplikazioa utzi ondoren. Pausedu jak notification-tik</string>
+  <string name="morphe_video_background_playback_summary_off">Pantaila osoko bideoak gelditu egiten dira aplikazioa utzi zuenean</string>
+  <string name="morphe_video_pip_skip_nsfw_title">Saltatu NSFW bideoak</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW bideoak pausedu egiten dira ohiko moduan: ez da leiho txikirik eta ez da background-eko erreproduzkiorik</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW bideoek ere irudi-barruko-irudia eta background-eko erreproduzkioa erabiltzen dituzte</string>
+  <string name="morphe_video_background_channel">Atzeko planoko bideoa</string>
+  <string name="morphe_video_background_title">Atzeko planoan erreproduzitzen</string>
+  <string name="morphe_video_background_text">Sakatu bideoari itzultzeko</string>
+  <string name="morphe_video_background_pause">Pausatu</string>
+  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Ezagutu \'Zure bideoak\' estantea ezkutatu</string>
+  <!-- misc.appicon.appIconPatch -->
+  <string name="morphe_app_icon_choose_title">Aukeratu aplikazioaren ikonoa</string>
+  <string name="morphe_app_icon_default">Lehenagoa</string>
+  <string name="morphe_app_icon_unknown">Ezaguna ez</string>
+  <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
+  <string name="morphe_disable_home_feed_auto_refresh_title">Desaktibatu home feed-en eguneraketa automatikoa</string>
+  <string name="morphe_disable_home_feed_auto_refresh_summary">Handik gutxira aplikazioan itzultzean, home feed-a ez da berriz kargatuko eta goizera ez da mugituko. Behera tira eguneratzeko aukera oraindik funtzionatzen du</string>
+  <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
+  <string name="morphe_remember_collapsed_comments_title">Gogoratu itxitako iruzkinak</string>
+  <string name="morphe_remember_collapsed_comments_summary">Itxi dituzun iruzkinak itxita geratzen dira postua berriro irekitzean</string>
+  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <string name="morphe_download_all_dialog_message">Ikusi ari zaren elementua soilik gordetzea, ala galeriako elementu guztiak?</string>
+  <string name="morphe_download_all_all">%s guztiak</string>
+  <string name="morphe_download_all_done">%s elementuak gorde dira</string>
+  <string name="morphe_download_all_failed">Galeria deskargatzea ezin izan da</string>
+  <string name="morphe_download_all_from_gallery_title">Galeriako dena deskargatu</string>
+  <string name="morphe_download_all_from_gallery_summary">Galeria-posteko deskarga botoiak sakatu zuenean, ikusiHako elementua edo galeriako elementu guztiak aukeratu ditzakezu</string>
+  <string name="morphe_download_all_partial">%2$s elementutatik %1$s gorde dira</string>
+  <string name="morphe_download_all_started">%s elementuak deskargatzen</string>
+  <string name="morphe_download_all_this_one">Hau bakarrik</string>
+  <!-- misc.downloadlocation.downloadLocationPatch -->
+  <string name="morphe_download_location_title">Deskarga kokapena</string>
+  <string name="morphe_download_location_account_anonymous">Anonimoa (saioa itxita edo inkognitoan)</string>
+  <string name="morphe_download_location_account_current">%s (oraingoa)</string>
+  <string name="morphe_download_location_account_logged_out">%s (saioa hasi gabe)</string>
+  <string name="morphe_download_location_all_title">Kontu guztiak</string>
+  <string name="morphe_download_location_browse">Arakatu…</string>
+  <string name="morphe_download_location_default_summary">Reddit-en lehenetsua: irudiak Pictures/Reddit-en, bideoak Download-en</string>
+  <string name="morphe_download_location_delete_confirm">%s-ren deskarga-kokapena ezabatu?</string>
+  <string name="morphe_download_location_example_images">Irudiak: %s</string>
+  <string name="morphe_download_location_example_videos">Bideoak: %s</string>
+  <string name="morphe_download_location_folder_title">Gorde hemen</string>
+  <string name="morphe_download_location_folder_default">Reddit-en karpeta lehenetsuak</string>
+  <string name="morphe_download_location_folder_default_short">Lehenetsia</string>
+  <string name="morphe_download_location_folder_unavailable">Deskarga-karpeta ez dago eskuragarri. Reddit-en karpeta lehenetsian gorde da</string>
+  <string name="morphe_download_location_invalid_folder">Karpeta honek ezin du deskargetarako erabili</string>
+  <string name="morphe_download_location_no_picker">Gailu honetan ez dago karpeta-hautatzailerik eskuragarri</string>
+  <string name="morphe_download_location_own_title">Erabili kokapen propioa</string>
+  <string name="morphe_download_location_pattern_title">Fitxategiaren izena</string>
+  <string name="morphe_download_location_pattern_hint">Reddit-en fitxategi-izena</string>
+  <string name="morphe_download_location_pattern_default">Reddit-en fitxategi izenak</string>
+  <string name="morphe_download_location_pattern_help">Ukitu token bat txertatzeko. / batek azpikarpeta sortzen du. Balio ezezagunak \"unknown\" bihurtzen dira</string>
+  <string name="morphe_download_location_reset_confirm">Berrezarri kontu guztien deskarga-kokapena Reddit-en lehenetsira?</string>
+  <string name="morphe_download_location_save_failed">Ezin izan da deskarga-kokapenean gorde. Reddit-en karpeta lehenetsian gorde da</string>
+  <string name="morphe_download_location_subfolder_hint">Azpikarpeta</string>
+  <string name="morphe_download_location_subfolder_tree_hint">Gehitu azpikarpetak fitxategi-izenean / karakterearekin</string>
+  <string name="morphe_download_location_summary_folder">Karpeta: %s</string>
+  <string name="morphe_download_location_summary_pattern">Fitxategi-izena: %s</string>
+  <string name="morphe_download_location_uses_all_summary">\"Kontu guztiak\" erabiltzen du</string>
+  <string name="morphe_download_location_video_failed">Ezin izan da deskargatutako bideoa gorde</string>
+  <!-- misc.openlink.openLinksDirectlyPatch -->
+  <string name="morphe_open_links_directly_title">Ireki estekak zuzenean</string>
+  <string name="morphe_open_links_directly_summary">Kanpoko estekak irekitzean, birbideratze URLak saihesten ditu</string>
+  <!-- misc.openlink.openLinksExternallyPatch -->
+  <string name="morphe_open_links_externally_title">Ireki estekak kanpoan</string>
+  <string name="morphe_open_links_externally_summary">Estekak zure nabigatzailean irekitzen ditu aplikazioaren barneko nabigatzailearen ordez</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_share_link_custom_domain_title">Partekatzeko esteka domeinu pertsonalizatua</string>
+  <string name="morphe_share_link_custom_domain_summary">Example.com bezalako domeinu bat</string>
   <string name="morphe_share_link_domain_title">Estekak partekatzeko domeinua</string>
   <string name="morphe_share_link_domain_summary">Partekatutako esteketan erabiltzen den domeinua. Embed-ekin kompatible domeinuek aurbizkizuna erakutsiko dute Discord bezalako txat aplikazioetan, eta partekatze-esteka motzak esteka osoak ordezkatuko ditu</string>
   <string name="morphe_share_link_domain_entry_custom">Pertsonalizatua</string>
-  <string name="morphe_share_link_custom_domain_title">Partekatzeko esteka domeinu pertsonalizatua</string>
-  <string name="morphe_share_link_custom_domain_summary">Example.com bezalako domeinu bat</string>
-  <string name="morphe_share_post_content_title">Parteitu postuaren edukia</string>
-  <string name="morphe_share_post_content_summary">App-en shortcut-ak eta partekitze-paneko \"Parteitu... bidez\" aukerak postu baten irudia, bideoa edo testua bidaltzen dituzte estekaren ordez. Esteka kopiatu aukerak esteka kopiatu izaten jarraitzen du</string>
-  <string name="morphe_share_post_content_preparing">Partekitzen prestatzen...</string>
-  <string name="morphe_share_post_content_failed">Ezin izan da multimedia partekitu. Esteka partekitzen da ordez</string>
-  <string name="morphe_open_links_directly_title">Ireki estekak zuzenean</string>
-  <string name="morphe_open_links_directly_summary">Kanpoko estekak irekitzean, birbideratze URLak saihesten ditu</string>
+  <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">Aregitateko nabigazio modu pribatua</string>
   <string name="morphe_private_browsing_mode_summary">Kontu-aldatzaileak Nabigazio Anonimoa edo Inkognitoa eskaintzen duen ala ez</string>
   <string name="morphe_private_browsing_mode_entry_default">Lehenetsia</string>
   <string name="morphe_private_browsing_mode_entry_anonymous_browsing">Nabigazio Anonimoa</string>
   <string name="morphe_private_browsing_mode_entry_incognito">Inkognitoa</string>
-  <string name="morphe_full_width_feed_media_title">Feed-eko multimedia zabalera osoa</string>
-  <string name="morphe_full_width_feed_media_summary">Irudiak eta bideoak ertzetik ertzera erakusten ditu feed-ean eta argitalpenen xehetasunetan, alboko tarterik eta ertz biribilduak gabe</string>
-  <string name="morphe_media_viewer_fade_title">Multimedia ikustailearen iluntze-indarra</string>
-  <string name="morphe_media_viewer_fade_summary">Irudiak eta bideoak ikusten direnean, bildurraren atzean dagoen iluntzearen indarra, 0 (iluntzerik gabe) eta 1 (Reddit-en lehenetsia) artean</string>
-  <string name="morphe_keep_feed_position_title">Feed-eko posizioa mantendu</string>
-  <string name="morphe_keep_feed_position_summary">Postu, irudi edo bideo bat itxi ondoren, feed-a leku berean mantentzen du, irekitako postua goialdera mugitu beharrean</string>
-  <string name="morphe_disable_home_feed_auto_refresh_title">Desaktibatu home feed-en eguneraketa automatikoa</string>
-  <string name="morphe_disable_home_feed_auto_refresh_summary">Handik gutxira aplikazioan itzultzean, home feed-a ez da berriz kargatuko eta goizera ez da mugituko. Behera tira eguneratzeko aukera oraindik funtzionatzen du</string>
-  <string name="morphe_post_side_panel_title">Postu panel alboa</string>
-  <string name="morphe_post_side_panel_summary">Tablet pantaila zabalean, postuak feed-aren ondoan dagoen panelean irekitzen dira</string>
-  <string name="morphe_post_side_panel_width_title">Panelaren zabalera</string>
-  <string name="morphe_post_side_panel_width_entry_one_third">Feed-aren hirutik batbazkoa</string>
-  <string name="morphe_post_side_panel_width_entry_two_thirds">Feed-aren hirutik bi bazkoa</string>
-  <string name="morphe_post_side_panel_remember_width_title">Gogoratu arrastatutako zabalera</string>
-  <string name="morphe_post_side_panel_remember_width_summary_on">Postak azkenbehin panelaren ertza arrastatu zen zabaleran irekituko dira, panelaren zabalera bat aukeratu arte</string>
-  <string name="morphe_post_side_panel_remember_width_summary_off">Postak goikohko panel zabaleran irekituko dira. Panelaren ertza arrastatzeak irekitako posta bakarrik aldatuko du</string>
-  <string name="morphe_post_side_panel_resize_handle">Aldatu panelaren neurria</string>
-  <string name="morphe_post_side_panel_dim_title">Feed-a iluntzea</string>
-  <string name="morphe_post_side_panel_dim_summary">Panelaren atzean dagoen feed-a zenbat iluntzen den</string>
-  <string name="morphe_post_side_panel_dim_entry_off">Itzalita</string>
-  <string name="morphe_post_side_panel_dim_entry_light">Arina</string>
-  <string name="morphe_post_side_panel_dim_entry_medium">Erdietsua</string>
-  <string name="morphe_post_side_panel_dim_entry_strong">Indartsua</string>
-  <string name="morphe_feed_media_max_height_title">Feed-eko multimedia gehienezko altuera</string>
-  <string name="morphe_feed_media_max_height_summary">Feed-eko irudi, bideo eta galerien gehienezko altuera, zabaleraren multiplo gisa. Multimedia altuagoak moztuko dira. 1,33 da Reddit-en lehenetsia</string>
+  <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">Erreproduzitu Redgifs audioarekin</string>
   <string name="morphe_redgifs_audio_summary">Redgifs bideo originala erreproduzitzen du Reddit-en kopiaren ordez, askotan audiorik ez duena</string>
   <string name="morphe_redgifs_hd_title">Redgifs HD kalitatea</string>
   <string name="morphe_redgifs_hd_summary">Redgifs HD bideoa erreproduzitzen du. HD bideoak handiagoak dira eta kargatzen diren bitartean gelditu daitezke</string>
-  <string name="morphe_download_all_from_gallery_title">Galeriako dena deskargatu</string>
-  <string name="morphe_download_all_from_gallery_summary">Galeria-posteko deskarga botoiak sakatu zuenean, ikusiHako elementua edo galeriako elementu guztiak aukeratu ditzakezu</string>
-  <string name="morphe_download_all_dialog_message">Ikusi ari zaren elementua soilik gordetzea, ala galeriako elementu guztiak?</string>
-  <string name="morphe_download_all_this_one">Hau bakarrik</string>
-  <string name="morphe_download_all_all">%s guztiak</string>
-  <string name="morphe_download_all_started">%s elementuak deskargatzen</string>
-  <string name="morphe_download_all_done">%s elementuak gorde dira</string>
-  <string name="morphe_download_all_partial">%2$s elementutatik %1$s gorde dira</string>
-  <string name="morphe_download_all_failed">Galeria deskargatzea ezin izan da</string>
-  <string name="morphe_download_location_title">Deskarga kokapena</string>
-  <string name="morphe_download_location_all_title">Kontu guztiak</string>
-  <string name="morphe_download_location_default_summary">Reddit-en lehenetsua: irudiak Pictures/Reddit-en, bideoak Download-en</string>
-  <string name="morphe_download_location_summary_folder">Karpeta: %s</string>
-  <string name="morphe_download_location_summary_pattern">Fitxategi-izena: %s</string>
-  <string name="morphe_download_location_pattern_default">Reddit-en fitxategi izenak</string>
-  <string name="morphe_download_location_uses_all_summary">\"Kontu guztiak\" erabiltzen du</string>
-  <string name="morphe_download_location_own_title">Erabili kokapen propioa</string>
-  <string name="morphe_download_location_folder_title">Gorde hemen</string>
-  <string name="morphe_download_location_folder_default">Reddit-en karpeta lehenetsuak</string>
-  <string name="morphe_download_location_folder_default_short">Lehenetsia</string>
-  <string name="morphe_download_location_subfolder_hint">Azpikarpeta</string>
-  <string name="morphe_download_location_subfolder_tree_hint">Gehitu azpikarpetak fitxategi-izenean / karakterearekin</string>
-  <string name="morphe_download_location_browse">Arakatu…</string>
-  <string name="morphe_download_location_no_picker">Gailu honetan ez dago karpeta-hautatzailerik eskuragarri</string>
-  <string name="morphe_download_location_pattern_title">Fitxategiaren izena</string>
-  <string name="morphe_download_location_pattern_hint">Reddit-en fitxategi-izena</string>
-  <string name="morphe_download_location_pattern_help">Ukitu token bat txertatzeko. / batek azpikarpeta sortzen du. Balio ezezagunak \"unknown\" bihurtzen dira</string>
-  <string name="morphe_download_location_example_images">Irudiak: %s</string>
-  <string name="morphe_download_location_example_videos">Bideoak: %s</string>
-  <string name="morphe_download_location_reset_confirm">Berrezarri kontu guztien deskarga-kokapena Reddit-en lehenetsira?</string>
-  <string name="morphe_download_location_delete_confirm">%s-ren deskarga-kokapena ezabatu?</string>
-  <string name="morphe_download_location_save_failed">Ezin izan da deskarga-kokapenean gorde. Reddit-en karpeta lehenetsian gorde da</string>
-  <string name="morphe_download_location_folder_unavailable">Deskarga-karpeta ez dago eskuragarri. Reddit-en karpeta lehenetsian gorde da</string>
-  <string name="morphe_download_location_video_failed">Ezin izan da deskargatutako bideoa gorde</string>
-  <string name="morphe_download_location_invalid_folder">Karpeta honek ezin du deskargetarako erabili</string>
-  <string name="morphe_download_location_account_current">%s (oraingoa)</string>
-  <string name="morphe_download_location_account_logged_out">%s (saioa hasi gabe)</string>
-  <string name="morphe_download_location_account_anonymous">Anonimoa (saioa itxita edo inkognitoan)</string>
-  <string name="morphe_hide_media_viewer_overlay_title">Ezkutatu multimedia ikustailearen gainjartzea</string>
-  <string name="morphe_hide_media_viewer_overlay_summary">Irudi edo bideo bat irekitzean, izenburua, botoiak eta bideo-kontrolak ezkutatzen ditu. Multimedia sakatu erakusteko</string>
-  <string name="morphe_hide_media_viewer_status_bar_title">Ezkutatu multimedia ikustailearen egoera-barra</string>
-  <string name="morphe_hide_media_viewer_status_bar_summary">Sistemaren egoera-barra itzaltzen eta pizaltzen du izenburua, botoiak eta bideo-kontrolak erabili ethanean</string>
-  <string name="morphe_hide_join_conversation_button_title">Ezkutatu \"Ikusi elkarrizketa\" botoia</string>
-  <string name="morphe_hide_join_conversation_button_summary">Multimedia ikuslegailearen beheko \"Ikusi elkarrizuna\" botoia ezkutatzen du</string>
-  <string name="morphe_media_viewer_black_background_title">Multimedia ikuslegailearen fondo beltza</string>
-  <string name="morphe_media_viewer_black_background_summary">Tema-ren fondo-kolorearen ordez, fondo beltza erabiltzen du irudien eta bideoen atzean</string>
-  <string name="morphe_swipe_up_for_comments_title">Irrosi gora komentarioetarako</string>
-  <string name="morphe_swipe_up_for_comments_summary">Media-ikusgarrian gora irroisteak komentarioak irekitzen ditu hurrengo postuaren ordez. Irrosi albo ownitzeko hurrengo postuari joateko</string>
-  <string name="morphe_double_tap_upvote_title">Bi aldiz sakatu boto positiboa emateko</string>
-  <string name="morphe_double_tap_upvote_summary">Sakatu bi aldiz feedeko post bat boto positiboa emateko. Aldiz bakana posta irekiko du momentu bat geroago, beraz, biak elkarrekin differentiation egin daitezke</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_title">Mantendu media ikuslea subredditen barruan</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Pantaila osoko media ikuslean irrastea egiten baduzu, irekitako postak dagoen subredditeko postak soilik agertuko dira. Subreddit txikietan, zerrenda lehenago amaituko da</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Pantaila osoko media ikuslean irrastea egiteak beste subredditetako postak erakutsi ditzake</string>
-  <string name="morphe_video_playback_speed_controls_title">Bideoaren erreprodukzio abiadura</string>
-  <string name="morphe_video_playback_speed_controls_summary">Reddit-en erreprodukzio abiadura kontrolak (0,5x eta 2x arte) gehitzen ditu pantaila osoko bideo reproduktzaileari</string>
-  <string name="morphe_video_playback_speed_controls_entry_default">Lehenetsia</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu">Menua</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Menua eta eutsi abiadura handitzeko</string>
-  <string name="morphe_open_links_externally_title">Ireki estekak kanpoan</string>
-  <string name="morphe_open_links_externally_summary">Estekak zure nabigatzailean irekitzen ditu aplikazioaren barneko nabigatzailearen ordez</string>
-  <string name="morphe_full_screen_reply_title">Erantzun pantaila osoan</string>
-  <string name="morphe_full_screen_reply_summary">Erantzunak pantaila osoko editore zaharkendutzean irekitzen dira, eta horrek erantzun ari dizuon komentaria erakusten du. Tapatu azpiako Aizpatu botoia komentario osoa aizpatzeko, edo parte bat hautatu hori aizpatzeko. Irudien mozketa ez dago horretan eskuragarri</string>
-  <string name="morphe_automoderator_comments_title">AutoModerator, bot eta finkatutako komentarioak</string>
-  <string name="morphe_automoderator_comments_entry_show">Erakutsi</string>
-  <string name="morphe_automoderator_comments_entry_collapse">Tolestu</string>
-  <string name="morphe_automoderator_comments_entry_hide">Ezkutatu</string>
-  <string name="morphe_hide_comment_user_flairs_title">Ezkutatu erabiltzaileen flairrak komentarioetan</string>
-  <string name="morphe_hide_comment_user_flairs_summary">Komentarioen egileken izenen ondoan dagoen flairra ezkutatzen du</string>
-  <string name="morphe_hide_comment_community_badges_title">Ezkutatu komunitateen badgetak komentarioetan</string>
-  <string name="morphe_hide_comment_community_badges_summary">Komentarioen egileken izenen ondoan dagoen komunitatearen loralde badgea ezkutatzen du</string>
-  <string name="morphe_collapse_all_comments_title">Komentario guztiak itziltzeko botoia</string>
-  <string name="morphe_collapse_all_comments_summary">Post bateko komentarioen zenbakiaren ondoan botoi bat erakusten du, komentario guztiak itziltzeko edo zabaltzeko</string>
-  <string name="morphe_collapse_all_comments_scope_title">Botoiak zer itziltzen duen</string>
-  <string name="morphe_collapse_all_comments_scope_entry_top_comments">Komentario nagusiak (erantzun guztiak ezkutatzen ditu)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_replies">Erantzunak (komentario nagusiak zabal geratzen dira)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Erantzunen erantzunak (erantzun zuzenak zabal geratzen dira)</string>
-  <string name="morphe_collapse_all_comments_button">Itxi edo zabal所有的 iruzkinak</string>
-  <string name="morphe_comment_emoji_reply_title">Emoji erantzuna sakatze luzera</string>
-  <string name="morphe_comment_emoji_reply_summary">Sakatu eta mantendu komentario bat emoji batekin erantzuteko. Emojia berehala argitaratzen da. Batzuk komunitateek erantzun motz eta laburrak ezabatzen dituzte</string>
-  <string name="morphe_comment_emoji_reply_sent">%s erantzuta</string>
-  <string name="morphe_comment_emoji_reply_failed">Ezin izan da erantzuna argitaratu</string>
-  <string name="morphe_comment_emoji_reply_more">Emoji gehiago</string>
-  <string name="morphe_colorize_comment_indent_lines_title">Komentarioen indentazio-lerroak koloretu</string>
-  <string name="morphe_colorize_comment_indent_lines_summary">Erantzun maila bakoitzari bere kolorea ematen zaio, harrau luzeak errazago jarraitu ditzaten</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_title">Lerroen koloreak</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Ortzela (bizitz)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastel (leun)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Muted (orrialdearekin integratzen da)</string>
-  <string name="morphe_remember_collapsed_comments_title">Gogoratu itxitako iruzkinak</string>
-  <string name="morphe_remember_collapsed_comments_summary">Itxi dituzun iruzkinak itxita geratzen dira postua berriro irekitzean</string>
-  <string name="morphe_app_icon_choose_title">Aukeratu aplikazioaren ikonoa</string>
-  <string name="morphe_app_icon_default">Lehenagoa</string>
-  <string name="morphe_app_icon_unknown">Ezaguna ez</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_screen_sidebar_title">Alboko barra</string>
+  <string name="morphe_screen_filters_title">Iragazkiak</string>
+  <string name="morphe_about_summary">Patch bertsioa eta esteka ofizialak</string>
+  <string name="morphe_ads_screen_summary">Feedeko eta komentarioen iragarkiak</string>
+  <string name="morphe_app_downgrade_dialog_message">"Reddit instalazio hau &lt;b&gt;%1$s&lt;/b&gt; bertsiotik &lt;b&gt;%2$s&lt;/b&gt; bertsiora jaitsi da
+&lt;br/&gt;&lt;br/&gt;
+Bertsio berriago bateko aplikazio-datuak ez dabiltza bertsio zaharragoekin, eta aplikazioak agian ez du behar bezala funtzionatuko.
+&lt;br/&gt;&lt;br/&gt;
+Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duzu eta ondoren bertsio zaharragoa instalatu."</string>
+  <string name="morphe_app_downgrade_dialog_open_app_info">Ireki aplikazioaren informazioa</string>
+  <string name="morphe_app_downgrade_dialog_title">Bertsio zaharragoa instalatzea ez da onartzen</string>
+  <string name="morphe_comments_screen_title">Iruzkinak</string>
+  <string name="morphe_comments_screen_summary">Botak, flairrak, tokatzea eta indentazio-lerroak</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_feed_screen_summary">Hasierako fitxak, eguneratzea, pantaila, estanteak, iragazkiak eta bilaketa</string>
+  <string name="morphe_feed_section_display_title">Bistaratzea</string>
+  <string name="morphe_feed_section_refresh_title">Eguneratzea eta scrollatzea</string>
+  <string name="morphe_feed_section_search_title">Bilaketa</string>
+  <string name="morphe_feed_section_shelves_title">Estanteak eta nabarmenak</string>
+  <string name="morphe_feed_section_tabs_title">Hasiera fitxak</string>
+  <string name="morphe_general_screen_summary">Tema, letra-tipoak, aplikazioaren ikona, pantaila eta pop-upak</string>
+  <string name="morphe_general_title">Orokorra</string>
+  <string name="morphe_general_section_screen_title">Pantaila</string>
+  <string name="morphe_general_section_popups_banners_title">Popup-ak eta banner-ak</string>
+  <string name="morphe_general_section_theme_fonts_title">Tema eta letra-tipoak</string>
+  <string name="morphe_google_signin_not_available_toast">Google bidezko saioa ez dago erabilgarri. Erabili posta elektronikoa saioa hasteko</string>
+  <string name="morphe_layout_media_viewer_title">Multimedia ikuslea</string>
+  <string name="morphe_media_screen_title">Multimedia</string>
+  <string name="morphe_media_screen_summary">Multimedia ikuslea, bideoa eta deskargak</string>
+  <string name="morphe_media_section_downloads_title">Deskargak</string>
+  <string name="morphe_media_section_video_title">Bideoa</string>
+  <string name="morphe_misc_screen_summary">Inportatzea/esportatzea, hizkuntza, estekak, partekatzea, pribatutasuna eta debug-atzea</string>
+  <string name="morphe_misc_section_links_title">Estekak</string>
+  <string name="morphe_misc_section_privacy_title">Pribatutasuna</string>
+  <string name="morphe_misc_section_sharing_title">Partekatzea</string>
+  <string name="morphe_navigation_screen_title">Nabigazioa</string>
+  <string name="morphe_navigation_screen_summary">Nabigazio-barra, goiko barra eta albo-barra</string>
+  <string name="morphe_navigation_bar_category_behavior">Jokonomendua</string>
+  <string name="morphe_navigation_bar_style_screen_title">Barraren estiloa</string>
+  <string name="morphe_posts_screen_title">Postak</string>
+  <string name="morphe_posts_screen_summary">Botoiak, kezkadak eta irakurtzea</string>
+  <string name="morphe_posts_section_buttons_title">Botoiak</string>
+  <string name="morphe_posts_section_gestures_title">Kezkadak</string>
+  <string name="morphe_posts_section_post_page_title">Postaren orrialdea</string>
+  <string name="morphe_posts_section_reading_title">Irakurtzea</string>
+  <string name="reddit_privacy_policy">Reddit-en pribatutasun politika</string>
+  <!-- misc.sharecontent.sharePostContentPatch -->
+  <string name="morphe_share_post_content_title">Parteitu postuaren edukia</string>
+  <string name="morphe_share_post_content_summary">App-en shortcut-ak eta partekitze-paneko \"Parteitu... bidez\" aukerak postu baten irudia, bideoa edo testua bidaltzen dituzte estekaren ordez. Esteka kopiatu aukerak esteka kopiatu izaten jarraitzen du</string>
+  <string name="morphe_share_post_content_failed">Ezin izan da multimedia partekitu. Esteka partekitzen da ordez</string>
+  <string name="morphe_share_post_content_preparing">Partekitzen prestatzen...</string>
+  <!-- Shared Reddit strings -->
+  <string name="morphe_filters_saved">Aktualizatu feed-a aldaketak aplikatzeko</string>
 </resources>

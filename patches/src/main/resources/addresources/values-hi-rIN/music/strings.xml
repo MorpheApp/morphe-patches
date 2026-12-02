@@ -223,7 +223,7 @@ Second \"item\" text"</string>
 म्यूज़िक वीडियो देखने के लिए क्रॉसफ़ेड रोकने पर कुछ वीडियो काले हो सकते हैं। गाना चुनने से पहले क्रॉसफ़ेड रोकने से यह टाला जा सकता है"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">समर्थित नहीं</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">ऑडियो कास्टिंग या मिररिंग (Chromecast, स्क्रीन या ऑडियो मिररिंग)</string>
-  <string name="morphe_music_crossfade_about_credit_title">श्रेय</string>
+  <string name="morphe_music_crossfade_about_credit_title">क्रेडिट</string>
   <string name="morphe_music_crossfade_about_credit_summary">VazerOG द्वारा क्रॉसफ़ेड सुविधा</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">दोहराने की स्थिति याद रखें</string>
@@ -399,7 +399,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ग्लास नेविगेशन बार का आकार और स्टाइल</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ग्लास नेविगेशन बार की ऊंचाई, चौड़ाई, बटन स्पेसिंग, अपारदर्शिता और रिम ब्राइटनेस को प्रिव्यू के साथ एडजस्ट करें। वे बटन जो स्क्रीन की चौड़ाई में फिट नहीं होते, वे छिप जाते हैं</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">ग्लास ब्लर</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">ग्लास नेविगेशन बार के पीछे का पेज कितना धुंधला है (Android 14 और उसके बाद)। 0 पर पेज स्पष्ट दिखता है, और Android 14 से पहले पेज ढका रहता है</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">ग्लास नेविगेशन बार के पीछे का पेज कितना धुंधला है (Android 12 और उसके बाद)। 0 पर पेज स्पष्ट रूप से दिखता है, और Android 12 से पहले पेज ढका रहता है</string>
   <string name="morphe_music_navigation_bar_glass_light_title">लाइट ग्लास</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">हल्के और स्पष्ट ग्लास के लिए ग्लास नेविगेशन बार को गहरे रंग के बजाय सफेद रंग देता है</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">एल्बम आर्ट टिंट</string>
@@ -412,7 +412,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_style_title">ग्लास मिनीप्लेयर स्टाइल</string>
   <string name="morphe_music_miniplayer_glass_style_summary">ग्लास मिनीप्लेयर के कॉर्नर रेडियस, आर्टवर्क पैडिंग, रिम ब्राइटनेस और अपारदर्शिता को प्रिव्यू के साथ एडजस्ट करें</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">आर्टवर्क पैडिंग</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">ग्लास मिनीप्लेयर के पीछे का पेज कितना धुंधला है (Android 14 और उसके बाद)। 0 पर पेज स्पष्ट दिखता है, और Android 14 से पहले पेज ढका रहता है</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">ग्लास मिनीप्लेयर के पीछे का पेज कितना धुंधला है (Android 12 और उसके बाद)। 0 पर पेज स्पष्ट रूप से दिखता है, और Android 12 से पहले पेज ढका रहता है</string>
   <string name="morphe_music_miniplayer_glass_light_summary">हल्के और स्पष्ट ग्लास के लिए, ग्लास मिनीप्लेयर को डार्क के बजाय सफेद टिंट करता है</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">चल रहे गाने के एल्बम आर्ट के रंग से ग्लास मिनीप्लेयर को टिंट करता है</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">घूमता हुआ आर्टवर्क</string>
@@ -491,48 +491,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"स्क्रोबलिंग स्वचालित रूप से आपके YouTube Music उपयोग को आपके Last.fm या ListenBrainz प्रोफ़ाइल के साथ सिंक करता है
 
 यह सुनिश्चित करने के लिए कि बैकग्राउंड प्लेबैक के दौरान स्क्रोबलिंग सिंक हो, सुनिश्चित करें कि YouTube Music के ऐप बैटरी उपयोग को \"अनियंत्रित\" पर सेट किया गया है।"</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">अपने Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाएं</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence सक्षम करें</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord अकाउंट</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s के रूप में लॉग इन किया गया</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">लॉग इन नहीं है। लॉग इन करने के लिए टैप करें</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">ज़रूरी नहीं है, इस डिवाइस पर Discord ऐप ट्रैक दिखाता है। फिर भी लॉग इन करने के लिए टैप करें</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord में लॉग इन नहीं किया जा सका: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord में लॉग इन नहीं किया जा सका, कोई वेब ब्राउज़र इंस्टॉल नहीं है</string>
-  <string name="morphe_music_discord_rpc_display_category_title">डिस्प्ले</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">टाइमस्टैम्प दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">ट्रैक का बीता हुआ और शेष समय दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_album_title">एल्बम का नाम दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">बटन दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">एक ऐसा बटन दिखाएं जो ट्रैक को YouTube Music में खोलता है</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">पॉज़ होने पर छुपाएं</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपनी प्रोफ़ाइल से ट्रैक हटा दें</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">टेक्स्ट</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">गतिविधि का नाम</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">आर्टिस्ट</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">गाने का नाम</string>
-  <string name="morphe_music_discord_rpc_details_template_title">पहली पंक्ति</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">दूसरी पंक्ति</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">बटन लेबल</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">उस बटन का टेक्स्ट जो ट्रैक खोलता है</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence आपके Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाता है
-
-यदि इस डिवाइस पर Discord ऐप इंस्टॉल है, तो यह उस अकाउंट पर ट्रैक दिखाता है जिसमें लॉग इन किया गया है। अन्यथा, अपने Discord अकाउंट से लॉग इन करें
-
-यदि ट्रैक दिखाई नहीं देता है, तो Discord की Activity Privacy सेटिंग्स में \"Share your detected activities with others\" को चालू करें
-
-बैकग्राउंड प्लेबैक के दौरान इसे चालू रखने के लिए, YouTube Music के बैटरी उपयोग को \"Unrestricted\" पर सेट करें"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">उन कलाकारों के ट्रैक छोड़ें जिन्हें समुदाय ने AI के रूप में रिपोर्ट किया है</string>
@@ -588,6 +546,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_section_font_animation_title">फ़ॉन्ट और एनिमेशन</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">टेक्स्ट फॉर्मेटिंग</string>
   <string name="morphe_music_lyrics_section_visibility_title">विजिबिलिटी</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">कार्ड और फुलस्क्रीन</string>
   <string name="morphe_music_lyrics_section_sync_title">सिंक्रनाइज़ेशन</string>
   <string name="morphe_music_lyrics_section_panel_title">पैनल</string>
   <string name="morphe_music_lyrics_source_all_disabled">सभी प्रदाता अक्षम हैं - अंतर्निहित बोल और एम्बेडेड बोल</string>
@@ -642,6 +601,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI सेक्शन कैश</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">AI सेक्शन कैश साफ़ करें</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d सेक्शन सेट)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">कार्ड AI कैश</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">कार्ड AI कैश साफ़ करें</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d आइटम)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">क्या इस डिवाइस पर रखे गए %1$s MB (%2$d आइटम) कैश किए गए स्टोरी और कीवर्ड कार्ड हटा दिए जाएं?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">अस्थायी ऑफ़सेट कैश</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">अस्थायी ऑफ़सेट कैश साफ़ करें</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d सहेजे गए ट्रैक ऑफ़सेट</string>
@@ -717,6 +680,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">हाथ से लिरिक्स को स्क्रॉल करते समय, एक बटन दिखाता है जो गाई जा रही लाइन पर वापस ले जाता है</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">फुलस्क्रीन बटन दिखाएं</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">हाथ से लिरिक्स को स्क्रॉल करते समय, एक बटन दिखाता है जो लिरिक्स को फुल स्क्रीन पर विस्तृत करता है</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">लैंडस्केप फुलस्क्रीन में कवर</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">लैंडस्केप में लिरिक्स के बगल में एल्बम कवर दिखाता है; लिरिक्स को पूरी चौड़ाई का उपयोग करने देने के लिए इसे बंद करें</string>
+  <string name="morphe_music_lyrics_cover_style_toast">कवर स्टाइल:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">फुलस्क्रीन लिरिक्स</string>
   <string name="morphe_music_lyrics_fullscreen_exit">फुलस्क्रीन से बाहर निकलें</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">ट्रान्सलिटरेशन सक्षम करें</string>
@@ -754,7 +720,57 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_layer_romaji">रोमाजी</string>
   <string name="morphe_music_lyrics_share_layer_translate">अनुवाद करें</string>
   <string name="morphe_music_lyrics_share_layer_bg">BG</string>
+  <string name="morphe_music_lyrics_share_layer_date">तारीख</string>
+  <string name="morphe_music_lyrics_share_layer_time">समय</string>
+  <string name="morphe_music_lyrics_share_time_clock">घड़ी का समय</string>
+  <string name="morphe_music_lyrics_share_time_period">दिन की अवधि (दोपहर)</string>
+  <string name="morphe_music_lyrics_share_time_literary">साहित्यिक समय</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">आधी रात</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">भोर के शुरुआती घंटे</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">पहली किरण</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">तड़के सुबह</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">सुबह</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">दोपहर</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">अपराह्न</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">देर दोपहर</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">साँझ</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">शाम</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">रात का समय</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">आधी रात का सन्नाटा</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">कार्यदिवस</string>
+  <string name="morphe_music_lyrics_share_guess">अनुमान लगाएं</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">गाने का अनुमान लगाएं?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">गाने का अनुमान लगाएं! प्रश्न यहाँ है।</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">लिरिक्स</string>
+  <string name="morphe_music_lyrics_share_mode_story">कहानी</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">वर्ड क्लाउड</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">कीवर्ड्स</string>
+  <string name="morphe_music_lyrics_share_layer_mood">मूड</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">स्टोरी</string>
+  <string name="morphe_music_lyrics_share_layer_hook">हुक</string>
+  <string name="morphe_music_lyrics_share_layer_source">सोर्स</string>
+  <string name="morphe_music_lyrics_share_layer_background">बैकग्राउंड</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">इमेजरी</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">कीवर्ड निकाले जा रहे हैं…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">कीवर्ड नहीं निकाले जा सके</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">वर्ड क्लाउड बनाया जा रहा है…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">क्लाउड के लिए कोई शब्द नहीं हैं</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">वर्ड क्लाउड स्टॉपवर्ड्स</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">स्थानीय शब्द क्लाउड द्वारा अनदेखे किए गए शब्द। संपादित करने के लिए टैप करें</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">अनदेखे शब्द (अल्पविराम, स्पेस या लाइन से अलग)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">वर्ड क्लाउड संज्ञाएँ</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">स्थानीय शब्द क्लाउड से बाहर रखे गए नाम। संपादित करने के लिए टैप करें</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">संज्ञाएँ (अल्पविराम, स्पेस या लाइन से अलग)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">कवर स्टाइल पैरामीटर</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">एक ही JSON में सभी कवर प्रीसेट पैरामीटर्स। एडिट करने के लिए टैप करें</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">पैरामीटर JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">स्टोरी बनाई जा रही है…</string>
+  <string name="morphe_music_lyrics_share_story_failed">स्टोरी नहीं बनाई जा सकी</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">लिरिक्स इमेजरी</string>
+  <string name="morphe_music_lyrics_share_source_line">%1$s से जनरेट किया गया</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">AI द्वारा जनरेट किया गया</string>
   <string name="morphe_music_lyrics_share_custom_color">कस्टम रंग</string>
+  <string name="morphe_music_lyrics_share_text_color">लिरिक्स टेक्स्ट का रंग</string>
   <string name="morphe_music_lyrics_share_photo_failed">चुनी गई छवि लोड नहीं की जा सकी</string>
   <string name="morphe_music_lyrics_share_card_cta">कार्ड शेयर करें</string>
   <string name="morphe_music_lyrics_copy_text_cta">टेक्स्ट कॉपी करें</string>
@@ -767,6 +783,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">चीनी शब्द (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">चीनी शब्द विभाजन (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">यूनानी, स्लाविक सिरिलिक (इनमें रूसी, यूक्रेनी, बल्गेरियाई, सर्बियाई, बेलारूसी, मैसेडोनियाई शामिल हैं), जॉर्जियाई, आर्मेनियाई, हिब्रू, अरबी, अम्हारिक और सिरियाक ट्रान्सलिटरेशन (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: 58 भाषाओं के लिए फंक्शन शब्द, वर्ड क्लाउड द्वारा उपयोग किया जाता है (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Proper nouns: 400+ भाषाओं में व्यक्ति, स्थान और संगठन के नाम, वर्ड क्लाउड द्वारा उपयोग किया जाता है (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">पढ़ा जा रहा है %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">रिफ़्रेश बटन दिखाएँ</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">आगे के बोल उम्मीदवार पर जाने के लिए टैप करें; गाने के नाम और कलाकार से बोल खोजने के लिए देर तक दबाएं</string>
@@ -780,8 +798,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_written_by">लेखक: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">सिंक किए गए शब्दों या अक्षरों को हाइलाइट करें</string>
   <string name="morphe_music_lyrics_word_sync_summary">जब उपलब्ध हों तो शब्द-दर-शब्द गीतों को प्राथमिकता दें। जब गीतों में शब्द टाइमिंग होती है, तो संगीत के साथ समय पर प्रत्येक शब्द या अक्षर को हाइलाइट करता है</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">सिंक किए गए शब्दों को सुचारू रूप से एनिमेट करें</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">गाने के दौरान प्रत्येक शब्द को सॉफ्ट स्वीप, ग्लो और थोड़े लिफ्ट के साथ हाईलाइट करता है। बैटरी बचाने के लिए या धीमी डिवाइसों पर शार्प फिल के लिए इसे बंद करें</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">शब्द हाईलाइट स्टाइल</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">स्मूथ ट्रांज़िशन और ग्लो</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">तेज़ ट्रांज़िशन</string>
+  <string name="morphe_music_lyrics_word_anim_character">कैरेक्टर बाउंड्रीज़</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">कैरओके</string>
   <string name="morphe_music_lyrics_spring_scroll_title">स्प्रिंग स्क्रॉलिंग का उपयोग करें</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">स्प्रिंग फिजिक्स के साथ लिरिक्स को स्क्रॉल करता है, और प्रत्येक लाइन को उसके ऊपर वाली लाइन के थोड़ा बाद ले जाता है। धीमी डिवाइस पर बैटरी बचाने के लिए इसे बंद करें</string>
   <string name="morphe_music_lyrics_relax_scroll_title">रिलैक्स्ड स्क्रॉलिंग</string>
@@ -933,6 +954,10 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU ट्रांसलिटरेटर</string>
   <string name="morphe_music_lyrics_use_ai_section_title">AI के साथ अनुभागों का पता लगाएं</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">केवल तभी उपयोग किया जाता है जब प्रदाता किसी अनुभाग लेबल जैसे कि कोरस या वर्स नहीं भेजता, जिसका आपका OpenAI-अनुकूल मॉडेल तब पता लगाता है। पंक्ति को संपादित करना भी इसके प्रॉम्प्ट को खोलता है</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">शेयर कार्ड्स के लिए AI</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">चुने हुए लिरिक्स को एक कहानी में संक्षिप्त करें और स्टोरी कार्ड्स के लिए कीवर्ड एलिमेंट निकालें। पंक्ति को एडिट करने से साझा OpenAI-संगत एंडपॉइंट और इसके दो प्रॉम्प्ट कॉन्फ़िगर होते हैं</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">स्टोरी प्रॉम्प्ट</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">कीवर्ड प्रॉम्प्ट</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API endpoint URL (उदाहरण के लिए https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">प्लेसहोल्डर्स: {task}, {language}, {title}, {artist}, {count}, {lines}। अज्ञात प्लेसहोल्डर्स को वैसा ही रहने दिया गया है जैसा वे टाइप किए गए हैं</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">सेटिंग्स सहेज ली गई हैं, लेकिन AI एंडपॉइंट अभी उपयोग करने योग्य नहीं है</string>
@@ -976,4 +1001,71 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_rim_brightness_title">रिम ब्राइटनेस</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">टैग्स</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 सेकंड</string>
+  <string name="morphe_crossfade_duration_150ms">150 मिलीसेकंड</string>
+  <string name="morphe_crossfade_duration_400ms">400 मिलीसेकंड</string>
+  <string name="morphe_crossfade_duration_600ms">600 मिलीसेकंड</string>
+  <string name="morphe_crossfade_duration_800ms">800 मिलीसेकंड</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">कास्टिंग के दौरान Crossfade</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">कास्टिंग के दौरान क्रॉसफ़ेड समर्थित नहीं है। आप अभी भी कास्ट कर सकते हैं, और जब तक आप कास्टिंग बंद नहीं करते, गाने बिना क्रॉसफ़ेड के बदलेंगे।</string>
+  <string name="morphe_music_crossfade_on_seek_title">seek पर क्रॉसफ़ेड</string>
+  <string name="morphe_music_crossfade_on_seek_summary">जब आप seek करते हैं, तो यह सीधे कूदने के बजाय नई स्थिति में घुल-मिल जाता है</string>
+  <string name="morphe_music_crossfade_pause_fade_title">पॉज़ करने पर फेड आउट करें</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">पॉज़ करने से पहले वॉल्यूम को धीरे-धीरे कम करता है, जिसमें तब भी शामिल है जब कोई अन्य ऐप ऑडियो चलाना शुरू करता है</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">पॉज़ और रीज़्यूम फेड अवधि</string>
+  <string name="morphe_music_crossfade_resume_fade_title">रीज़्यूम करने पर फेड इन करें</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">पॉज़ के बाद जब प्लेबैक फिर से शुरू होता है, तो वॉल्यूम को धीरे-धीरे बढ़ाता है</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Seek crossfade की अवधि</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"क्रॉसफ़ेड एक साथ दो गाने चलाता है, जो वर्तमान स्ट्रीमिंग नहीं कर सकती। इसके लिए 'TV Simply' क्लाइंट के साथ 'Spoof video streams' चालू होना आवश्यक है।
+
+क्रॉसफ़ेड चालू करने से ये सेटिंग्स आपके लिए बदल जाती हैं। जब आप सेटिंग्स से बाहर निकलेंगे तो ऐप पुनरारंभ होगा।"</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">चालू करें</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">जब \'Spoof video streams\' चालू होता है, तब बाहरी PoToken प्रदाता (PotHelper) का उपयोग नहीं किया जाता है।</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफ़ेड सेटअप करें</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade के लिए \'Spoof video streams\' पैच की आवश्यकता है। कृपया इसे शामिल करके ऐप को फिर से पैच करें।</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">अपने Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाएं</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence आपके Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाता है
+
+यदि इस डिवाइस पर Discord ऐप इंस्टॉल है, तो यह उस अकाउंट पर ट्रैक दिखाता है जिसमें लॉग इन किया गया है। अन्यथा, अपने Discord अकाउंट से लॉग इन करें
+
+यदि ट्रैक दिखाई नहीं देता है, तो Discord की Activity Privacy सेटिंग्स में \"Share your detected activities with others\" को चालू करें
+
+बैकग्राउंड प्लेबैक के दौरान इसे चालू रखने के लिए, YouTube Music के बैटरी उपयोग को \"Unrestricted\" पर सेट करें"</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord अकाउंट</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord में लॉग इन नहीं किया जा सका: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Discord में लॉग इन नहीं किया जा सका, कोई वेब ब्राउज़र इंस्टॉल नहीं है</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">ज़रूरी नहीं है, इस डिवाइस पर Discord ऐप ट्रैक दिखाता है। फिर भी लॉग इन करने के लिए टैप करें</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s के रूप में लॉग इन किया गया</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">लॉग इन नहीं है। लॉग इन करने के लिए टैप करें</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">गतिविधि का नाम</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">आर्टिस्ट</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">गाने का नाम</string>
+  <string name="morphe_music_discord_rpc_button_label_title">बटन लेबल</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">उस बटन का टेक्स्ट जो ट्रैक खोलता है</string>
+  <string name="morphe_music_discord_rpc_details_template_title">पहली पंक्ति</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">डिस्प्ले</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence सक्षम करें</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">पॉज़ होने पर छुपाएं</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपनी प्रोफ़ाइल से ट्रैक हटा दें</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
+  <string name="morphe_music_discord_rpc_show_album_title">एल्बम का नाम दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">बटन दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">एक ऐसा बटन दिखाएं जो ट्रैक को YouTube Music में खोलता है</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">टाइमस्टैम्प दिखाएं</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">ट्रैक का बीता हुआ और शेष समय दिखाएं</string>
+  <string name="morphe_music_discord_rpc_state_template_title">दूसरी पंक्ति</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">टेक्स्ट</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">सिंक किए गए शब्दों को सुचारू रूप से एनिमेट करें</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">गाने के दौरान प्रत्येक शब्द को सॉफ्ट स्वीप, ग्लो और थोड़े लिफ्ट के साथ हाईलाइट करता है। बैटरी बचाने के लिए या धीमी डिवाइसों पर शार्प फिल के लिए इसे बंद करें</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">YouTube Music पर चलाएं</string>
+  <string name="morphe_music_open_spotify_links_searching">YouTube Music पर खोजा जा रहा है</string>
+  <string name="morphe_music_open_spotify_links_not_found">YouTube Music पर नहीं मिला</string>
+  <string name="morphe_music_open_spotify_links_no_link">कोई Spotify लिंक नहीं मिला</string>
 </resources>

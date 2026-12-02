@@ -31,6 +31,7 @@ import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
@@ -358,9 +359,25 @@ val navigationBarPatch = patch(
         // so the fixes do nothing if the flags are left to the account, as with the default navigation bar style.
 
         // The blurred background of the translucent navigation bar is drawn only if the canvas is
-        // hardware accelerated. It's always left out on Android 12 and 13, where it can crash the app
-        // while the player moves, and the transparent and opaque styles always leave it out.
+        // hardware accelerated. The transparent and opaque styles always leave it out. On Android 12
+        // and 13 the view behind the bar is drawn into the blur without the player surface, which
+        // crashes the app while the player moves.
         NavigationBarBlurDrawFingerprint.let {
+            navigationBarBlurSourceDrawFingerprint(it.originalClassDef).matchAllMethodIndicesForEach { index ->
+                val instruction = getInstruction(index)
+                val (viewRegister, canvasRegister) = instruction.registersUsed
+                val invoke = if (instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
+                    "invoke-static/range { v$viewRegister .. v$canvasRegister }"
+                } else {
+                    "invoke-static { v$viewRegister, v$canvasRegister }"
+                }
+
+                replaceInstruction(
+                    index,
+                    "$invoke, $EXTENSION_CLASS->drawNavigationBarBlurSource(Landroid/view/View;Landroid/graphics/Canvas;)V"
+                )
+            }
+
             it.method.apply {
                 val index = it.instructionMatches[1].index
                 val hardwareAcceleratedRegister = getInstruction<OneRegisterInstruction>(index).registerA

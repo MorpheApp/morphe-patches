@@ -412,6 +412,32 @@ internal object MyCustomFeedsListFingerprint : Fingerprint(
 )
 
 /**
+ * Draws a bottom navigation bar button with one of its two layouts. Its parameters start with
+ * (label item, click, label string, selected). The layout methods have one flags parameter less.
+ */
+internal object BottomNavButtonWrapperFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/widget/bottomnav/",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(
+        "L",
+        "Lkotlin/jvm/functions/Function0;",
+        "Ljava/lang/String;",
+        "Z",
+        "L",
+        "Lkotlin/jvm/functions/Function0;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Lkotlin/jvm/functions/Function2;",
+        "Lkotlin/jvm/functions/Function2;",
+        "L",
+        "L",
+        "I",
+        "I"
+    )
+)
+
+/**
  * Repository method loading authored custom feeds for the signed-in user.
  */
 internal object MyAuthoredCustomFeedsListFingerprint : Fingerprint(

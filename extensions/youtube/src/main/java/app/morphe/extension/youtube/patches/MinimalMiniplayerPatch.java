@@ -1666,7 +1666,7 @@ public final class MinimalMiniplayerPatch {
         }
 
         /**
-         * The page behind type 1 is blurred, on Android 14 and later like the glass navigation bar.
+         * The page behind type 1 is blurred, on Android 12 and later like the glass navigation bar.
          * Otherwise, the page is covered by the background of the app, or the sharp page would show through.
          */
         @Override
@@ -1675,7 +1675,7 @@ public final class MinimalMiniplayerPatch {
             if (container == null || getCurrentMiniplayerType() != MINIMAL_BAR) return;
 
             final int background = ThemeUtils.getAppBackgroundColor();
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || backdropFailed
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || backdropFailed
                     || recordingBackdrop || !canvas.isHardwareAccelerated()) {
                 canvas.drawColor(background);
                 return;
