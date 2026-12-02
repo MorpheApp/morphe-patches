@@ -421,9 +421,9 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Time before the other titles of a text that failed to fetch because of network errors
-     * are fetched again. The text is shown meanwhile, so a failing network does not keep loading.
+     * are fetched again. The text is shown as loading meanwhile, so the time is short.
      */
-    private static final long CANDIDATE_RETRY_MILLISECONDS = 30_000;
+    private static final long CANDIDATE_RETRY_MILLISECONDS = 5000;
 
     /**
      * Time after the time when an original title that failed to fetch can be fetched again,
@@ -435,7 +435,7 @@ public final class RestoreOriginalTitlesPatch {
      * Maximum number of times the other titles of a text that failed to fetch are fetched again
      * without waiting for the element to be loaded again, such as by scrolling.
      */
-    private static final int MAX_CANDIDATE_RETRIES = 3;
+    private static final int MAX_CANDIDATE_RETRIES = 5;
 
     /**
      * Time after a Litho view is measured, such as while scrolling, before the texts whose other titles

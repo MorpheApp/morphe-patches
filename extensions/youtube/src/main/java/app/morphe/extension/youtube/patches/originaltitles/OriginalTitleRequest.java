@@ -59,16 +59,23 @@ final class OriginalTitleRequest {
     private static final int CONNECTION_TIMEOUT_MILLISECONDS = 5000;
 
     /**
-     * Time before a title that failed to fetch because of network errors is fetched again.
+     * Time before an original title that failed to fetch because of network errors is fetched again.
+     * The title is shown as loading meanwhile, so the time is short.
      */
-    private static final long FAILED_FETCH_RETRY_MILLISECONDS = 30_000;
+    private static final long FAILED_FETCH_RETRY_MILLISECONDS = 5000;
+
+    /**
+     * Time before a DeArrow title that failed to fetch is fetched again. The title fetched before
+     * or the original title is shown meanwhile, so the DeArrow server is not requested again at once.
+     */
+    private static final long DEARROW_FAILED_FETCH_RETRY_MILLISECONDS = 10_000;
 
     /**
      * Maximum number of times an original title that failed to fetch because of network errors or temporary
      * errors of the server is fetched again while the title is shown as loading. After that, the translated
      * title is shown, so a failing network does not keep loading, and the title is fetched again when loaded again.
      */
-    private static final int MAX_FAILED_FETCH_RETRIES = 3;
+    private static final int MAX_FAILED_FETCH_RETRIES = 5;
 
     /**
      * Titles that can replace the title of a video.
@@ -187,7 +194,7 @@ final class OriginalTitleRequest {
                         } catch (DeArrowBrandingRequest.DeArrowException ex) {
                             // The DeArrow title is fetched again later,
                             // and the titles fetched before are used meanwhile.
-                            retryTimes.put(videoId, System.currentTimeMillis() + FAILED_FETCH_RETRY_MILLISECONDS);
+                            retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
                             NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
                         }
                     });
@@ -207,7 +214,7 @@ final class OriginalTitleRequest {
                             deArrowTitle = deArrow.titleFor(videoId, originalTitle);
                         } catch (DeArrowBrandingRequest.DeArrowException ex) {
                             // The DeArrow title is fetched again later, and the original title is used meanwhile.
-                            retryTimes.put(videoId, System.currentTimeMillis() + FAILED_FETCH_RETRY_MILLISECONDS);
+                            retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
                             NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
                         }
                     }
