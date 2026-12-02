@@ -70,6 +70,26 @@ public class AutoTranslateCaptionsPatchTest {
                 .findFirst().orElseThrow(AssertionError::new);
     }
 
+    @Test public void favoritesThenRecentsKeepOtherMenuRowsInOrder() {
+        Track deutsch = new Track("de", "German");
+        Track canadian = new Track("fr-CA", "Canadian French");
+        Track french = new Track("fr", "French");
+        Track spanish = new Track("es", "Spanish");
+        Track japanese = new Track("ja", "Japanese");
+        List<CaptionTrackInterface> tracks = List.of(deutsch, canadian, japanese, spanish, french);
+        assertEquals(List.of(french, spanish, japanese, deutsch, canadian),
+                CaptionLanguageMenu.prioritize(tracks, List.of("fr", "es", "off"), "es,ja"));
+        assertSame(tracks, CaptionLanguageMenu.prioritize(tracks, List.of("off"), "ko"));
+        assertEquals(List.of(canadian, deutsch, japanese, spanish, french),
+                CaptionLanguageMenu.prioritize(tracks, List.of("fr-CA"), ""));
+    }
+
+    @Test public void recentLanguagesAreBoundedCanonicalAndIgnoreSpecialOptions() {
+        assertEquals("he,tr,fr,en,ja", CaptionLanguageMenu.remember("tr,he,fr,en,ja,ko", "iw"));
+        assertEquals("pt-pt,pt,fr", CaptionLanguageMenu.remember("pt,fr", "pt-PT"));
+        assertEquals("fr", CaptionLanguageMenu.remember("fr", "AUTO_TRANSLATE_CAPTIONS_OPTION"));
+    }
+
     @Test public void languageCataloguePreservesSavedAliasesWithoutDuplicates() {
         String[][] aliases = {{"he", "iw"}, {"nb", "no"}, {"pt-BR", "pt"},
                 {"zh-CN", "zh-Hans"}, {"zh-TW", "zh-Hant"}};

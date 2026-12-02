@@ -3,6 +3,9 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4213
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ *
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -218,8 +221,12 @@ public final class CaptionTracks {
     @Nullable
     static String sourceIdentity(@Nullable AutoTranslateCaptionsPatch.CaptionTrackInterface track) {
         if (track == null) return null;
+        return sourceIdentity(track, AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl()));
+    }
 
-        Map<String, String> fields = AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl());
+    @Nullable
+    static String sourceIdentity(AutoTranslateCaptionsPatch.CaptionTrackInterface track,
+            @Nullable Map<String, String> fields) {
         String lang = fields == null ? null : fields.get("lang");
         if (fields == null
                 || !VideoInformation.isVideoId(fields.get("v"))
@@ -240,22 +247,33 @@ public final class CaptionTracks {
                 return null;
             }
             vss = vss.substring(1, vss.length() - translated.length() - 1);
-        } else if (!AutoTranslateCaptionsPatch.getLanguageKey(fields.get("lang"))
-                .equals(AutoTranslateCaptionsPatch.getLanguageKey(track.patch_getLanguageCode()))) {
+        } else if (!matchesSourceLanguage(lang, track.patch_getLanguageCode())) {
             return null;
         }
         if (!vss.matches("a?\\.[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*")) return null;
 
         final boolean asr = vss.startsWith("a.");
         String vssLanguage = vss.substring(asr ? 2 : 1).split("\\.", 2)[0];
-        if (!AutoTranslateCaptionsPatch.getLanguageKey(vssLanguage)
-                .equals(AutoTranslateCaptionsPatch.getLanguageKey(fields.get("lang")))) {
+        if (!matchesSourceLanguage(lang, vssLanguage)) {
             return null;
         }
         String kind = fields.get("kind");
         if (asr ? !"asr".equals(kind) : kind != null && !kind.isEmpty()) return null;
 
-        return fields.get("v") + "|" + vss + "|" + fields.get("lang") + "|" + fields.get("name");
+        String name = fields.get("name");
+        String variant = fields.get("variant");
+        return fields.get("v") + "|" + vss + "|" + AutoTranslateCaptionsPatch.normalizeLanguageCode(lang)
+                + "|" + (name == null ? "-1:" : name.length() + ":" + name)
+                + "|" + (variant == null ? "-1:" : variant.length() + ":" + variant);
+    }
+
+    private static boolean matchesSourceLanguage(String source, @Nullable String metadata) {
+        String first = AutoTranslateCaptionsPatch.normalizeLanguageCode(source);
+        String second = AutoTranslateCaptionsPatch.normalizeLanguageCode(metadata);
+        // Generic metadata may describe a qualified source, but two distinct qualified
+        // tags cannot identify the same track merely because they share a translation target.
+        return first.equals(second) || (first.indexOf('-') < 0 || second.indexOf('-') < 0)
+                && CaptionLanguage.matchRank(first, second) >= 2;
     }
 
     @Nullable

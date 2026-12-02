@@ -6,6 +6,9 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ *
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.patches.youtube.layout.captions
@@ -14,9 +17,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.information.onCreateHook
@@ -35,35 +40,53 @@ internal val autoCaptionsPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         startVideoInformerPatch,
-        videoInformationPatch
+        videoInformationPatch,
+        versionCheckPatch,
     )
 
     execute {
-        settingsMenuCaptionGroup.add(
-            ListPreference("morphe_auto_captions_style")
-        )
+        settingsMenuCaptionGroup.add(ListPreference(
+            "morphe_auto_captions_style",
+            tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionVisibilityPreference",
+        ))
+
+        if (supportedKnownCaptionLanguages()) {
+            installKnownCaptionAudioHooks()
+            settingsMenuCaptionGroup.add(NonInteractivePreference(
+                "morphe_caption_known_audio_languages",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.KnownCaptionLanguagesPreference",
+                selectable = true,
+                summaryKey = "morphe_caption_known_audio_languages_summary",
+            ))
+        }
 
         SubtitleManagerFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
 
+                val call = if (supportedKnownCaptionLanguages()) {
+                    installKnownCaptionDispatch(DefaultCaptionTrackFingerprint.originalMethod.returnType, index, register)
+                } else {
+                    "invoke-static { v$register }, $EXTENSION_CLASS->disableAutoCaptions(Z)Z"
+                }
                 addInstructions(
                     index,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->disableAutoCaptions(Z)Z
+                        $call
                         move-result v$register
                     """
                 )
 
-                // Read at the start of the method, before the hook above, so its index is not moved by it.
-                val reasonIndex = it.instructionMatches.first().index
-                val reasonRegister = getInstruction<TwoRegisterInstruction>(reasonIndex).registerA
-
-                addInstruction(
-                    reasonIndex + 1,
-                    "invoke-static { v$reasonRegister }, $EXTENSION_CLASS->setCaptionSelectionReason(I)V"
-                )
+                if (!supportedKnownCaptionLanguages()) {
+                    // Older targets still use the native selection reason recorded at method entry.
+                    val reasonIndex = it.instructionMatches.first().index
+                    val reasonRegister = getInstruction<TwoRegisterInstruction>(reasonIndex).registerA
+                    addInstruction(
+                        reasonIndex + 1,
+                        "invoke-static { v$reasonRegister }, $EXTENSION_CLASS->setCaptionSelectionReason(I)V"
+                    )
+                }
             }
         }
 

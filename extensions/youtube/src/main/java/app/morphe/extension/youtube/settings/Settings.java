@@ -96,6 +96,7 @@ import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter.HideAmbientModeFlyoutMenuAvailability;
@@ -604,7 +605,26 @@ public class Settings extends SharedYouTubeSettings {
 
     // Captions (Player)
     public static final EnumSetting<AutoCaptionsStyle> AUTO_CAPTIONS_STYLE = new EnumSetting<>("morphe_auto_captions_style", AutoCaptionsStyle.DEFAULT, false);
+    public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
+            new EnumSetting<>("morphe_shorts_auto_captions_style", AutoCaptionsStyle.INHERIT, false);
+    public static final EnumSetting<ManualVisibility> VIDEO_CAPTION_VISIBILITY =
+            new EnumSetting<>("morphe_video_caption_visibility", ManualVisibility.UNSET, false);
+    public static final EnumSetting<ManualVisibility> SHORTS_CAPTION_VISIBILITY =
+            new EnumSetting<>("morphe_shorts_caption_visibility", ManualVisibility.LEGACY, false);
+    public static final StringSetting CAPTION_KNOWN_AUDIO_LANGUAGES =
+            new StringSetting("morphe_caption_known_audio_languages", "", false);
     public static final StringSetting PREFERRED_CAPTION_LANGUAGE = new StringSetting("morphe_preferred_caption_language", "off", true);
+    public static final StringSetting CAPTION_FALLBACK_LANGUAGE_1 = new StringSetting("morphe_caption_fallback_language_1", "off", true);
+    public static final StringSetting CAPTION_FALLBACK_LANGUAGE_2 = new StringSetting("morphe_caption_fallback_language_2", "off", true);
+    public static final StringSetting CAPTION_LANGUAGE_ORDER =
+            new StringSetting("morphe_caption_language_order", "legacy", true);
+    public static final StringSetting CAPTION_FAVORITES =
+            new StringSetting("morphe_caption_favorites", "legacy");
+    public static final StringSetting CAPTION_FAVORITE_LANGUAGE_1 = new StringSetting("morphe_caption_favorite_language_1", "off", false);
+    public static final StringSetting CAPTION_FAVORITE_LANGUAGE_2 = new StringSetting("morphe_caption_favorite_language_2", "off", false);
+    public static final StringSetting CAPTION_FAVORITE_LANGUAGE_3 = new StringSetting("morphe_caption_favorite_language_3", "off", false);
+    public static final BooleanSetting CAPTION_SHOW_RECENT_LANGUAGES = new BooleanSetting("morphe_caption_show_recent_languages", FALSE);
+    public static final StringSetting CAPTION_RECENT_LANGUAGES = new StringSetting("morphe_caption_recent_languages", "", false, false);
     public static final BooleanSetting AUTO_TRANSLATE_ADDITIONAL_LANGUAGES = new BooleanSetting("morphe_auto_translate_additional_languages", FALSE);
     public static final BooleanSetting SET_CAPTION_COOKIES = new BooleanSetting("morphe_set_caption_cookies", FALSE, true);
     public static final StringSetting CAPTION_COOKIES = new StringSetting("morphe_caption_cookies", "", true, parent(SET_CAPTION_COOKIES));
@@ -621,6 +641,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SECONDARY_CAPTION_LANGUAGE = new StringSetting("morphe_secondary_caption_language", "off", true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final IntegerSetting CAPTION_SCALE = new IntegerSetting("morphe_caption_scale", 100, true);
+
+    private static final BooleanSetting CAPTION_APPEARANCE_PROFILES_MIGRATED =
+            new BooleanSetting("morphe_caption_appearance_profiles_migrated", FALSE, false, false);
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
@@ -1242,6 +1265,7 @@ public class Settings extends SharedYouTubeSettings {
             DEPRECATED_DISABLE_CONTINUE_WATCHING_PROMPT.resetToDefault();
         }
 
+        migrateAutoCaptionsDefault();
         migrateOldSettingToNew(DEPRECATED_BYPASS_URL_REDIRECTS, BYPASS_LINK_REDIRECTS);
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_WIDE_DRAG_HANDLES, PLAYLIST_WIDE_DRAG_HANDLES);
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_HIDE_REMOVAL_SNACKBAR, PLAYLIST_HIDE_REMOVAL_SNACKBAR);
@@ -1315,7 +1339,6 @@ public class Settings extends SharedYouTubeSettings {
         migrateToolbarCastButton();
         migrateCommentsVisitTheCommunity();
         migrateLiveChatButtons();
-        migrateAutoCaptionsDefault();
 
         // SponsorBlock key namespace unification (sb_* -> morphe_sb_*).
         migrateOldSettingToNew(DEPRECATED_SB_ENABLED, SB_ENABLED);
@@ -1603,8 +1626,11 @@ public class Settings extends SharedYouTubeSettings {
         if (AUTO_CAPTIONS_DEFAULT_MIGRATED.get()) {
             return;
         }
-        if (AUTO_CAPTIONS_STYLE.isSetToDefault()
-                && FIRST_TIME_APP_LAUNCHED.get() < AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED) {
+        // Recovery stored an explicit Default even when Always show was its default.
+        // Check the raw key so the migration never overwrites that choice.
+        if (!Setting.preferences.preferences.contains(AUTO_CAPTIONS_STYLE.key)
+                && (CAPTION_APPEARANCE_PROFILES_MIGRATED.get()
+                || FIRST_TIME_APP_LAUNCHED.get() < AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED)) {
             AUTO_CAPTIONS_STYLE.save(AutoCaptionsStyle.BOTH_ENABLED);
         }
         AUTO_CAPTIONS_DEFAULT_MIGRATED.save(true);

@@ -3,6 +3,9 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5226
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ *
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -149,7 +152,7 @@ public final class CopyTranscriptPatch {
 
     private static void copyTranscript(String videoId) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
-        final String language = transcriptLanguage();
+        final String language = transcriptLanguage(videoId);
 
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -183,8 +186,8 @@ public final class CopyTranscriptPatch {
      *         or null to use the default caption track.
      */
     @Nullable
-    private static String transcriptLanguage() {
-        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage();
+    private static String transcriptLanguage(String videoId) {
+        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
         if (selected != null) return selected;
 
         String preferred = Settings.PREFERRED_CAPTION_LANGUAGE.get();

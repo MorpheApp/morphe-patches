@@ -3,6 +3,9 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3566
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ *
+ * Caption system enhancements contributed by itolkien.
+ * https://github.com/itolkien
  */
 
 package app.morphe.patches.youtube.layout.captions
@@ -351,6 +354,24 @@ internal object CaptionTracksManagerTranslationSourceFingerprint : Fingerprint(
         // Converts the caption track metadata to a caption track.
         methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = "this", parameters = listOf("L"),
             location = MatchAfterWithin(2))
+    )
+)
+
+internal class CaptionAudioCatalogFingerprint(
+    metadata: FieldReference, captions: FieldReference, selectedAudio: FieldReference,
+) : Fingerprint(
+    name = CaptionTracksManagerDirectTracksFingerprint.originalMethod.name,
+    parameters = listOf(),
+    returnType = "Ljava/util/List;",
+    filters = listOf(
+        fieldAccess(reference = metadata),
+        fieldAccess(reference = captions, location = MatchAfterImmediately()),
+        methodCall(name = "size", parameters = listOf(), returnType = "I", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = metadata.type, location = MatchAfterImmediately()),
+        methodCall(name = "size", parameters = listOf(), returnType = "I", location = MatchAfterImmediately()),
+        fieldAccess(reference = selectedAudio, location = MatchAfterWithin(4)),
     )
 )
 
