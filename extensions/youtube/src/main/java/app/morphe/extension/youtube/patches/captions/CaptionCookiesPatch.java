@@ -1,8 +1,5 @@
 package app.morphe.extension.youtube.patches.captions;
 
-import androidx.annotation.Nullable;
-
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -12,12 +9,28 @@ public class CaptionCookiesPatch {
     private static final String USER_AGENT =
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-    /** Injection point, evaluated for the URL of this native request builder. */
-    @Nullable
-    public static String getCookiesForRequest(@Nullable String url) {
-        if (!SET_CAPTION_COOKIES || CAPTION_COOKIES.isEmpty() || AuthUtils.isIncognito()) return null;
-        var destination = AutoTranslateCaptionsPatch.timedTextUri(url);
-        return destination != null && destination.getRawFragment() == null ? CAPTION_COOKIES : null;
+    private static volatile boolean requireCookies = false;
+
+    /**
+     * Injection point.
+     */
+    public static boolean getRequireCookies() {
+        return requireCookies;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void setRequireCookies(String url) {
+        requireCookies = SET_CAPTION_COOKIES && !CAPTION_COOKIES.isEmpty()
+                && url != null && url.contains("api/timedtext");
+    }
+
+    /**
+     * Injection point.
+     */
+    public static String getCookies() {
+        return CAPTION_COOKIES;
     }
 
     /**

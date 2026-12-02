@@ -20,6 +20,8 @@ import java.util.TreeSet;
 public class UploadedCaptionPairTest {
     private record NativeCue(String text) implements StableCaptionBlocks.Cue {
         public boolean patch_isCaptionVisible() { return true; }
+        public boolean patch_hasDefaultCaptionHorizontalPlacement() { return false; }
+        public boolean patch_hasDefaultCaptionPlacement() { return false; }
         public int patch_getCaptionId() { return 0; }
         public CharSequence patch_getOriginalCaptionFull() { return text; }
         public CharSequence patch_getOriginalCaptionVisible() {

@@ -106,16 +106,4 @@ public class NativeCaptionPlacementTest {
         assertTrue(130+p.offsets()[1] <= 140);
     }
 
-    @Test
-    public void reversingUsesActualWindowSizesAndKeepsOffsetsInLanguageOrder() {
-        var first = List.of(b(0, 80, 40, 20));
-        var second = List.of(b(0, 68, 40, 32));
-        for (boolean compact : new boolean[]{false, true}) {
-            var placement = NativeCaptionPlacement.fitLanguages(first, second, -1, -1,
-                    0, 100, 6, compact, true);
-            assertEquals(0, placement.primaryOffsets()[0]);
-            assertEquals(-26, placement.offsets()[0]);
-            assertEquals(1f, placement.scale(), 0f);
-        }
-    }
 }

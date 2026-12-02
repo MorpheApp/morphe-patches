@@ -77,20 +77,17 @@ internal val playerVideoViewPatch = patch {
                 )
             }
         }
-
     }
 }
 
+/** Calls onPlayerViewLayout(View) of the extension class after the watch player view is laid out. */
 internal fun hookWatchPlayerViewLayout(extensionClass: String) {
-    YouTubePlayerViewOnLayoutFingerprint.apply {
-        clearMatch()
-        method.apply {
-            findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-                addInstructionsAtControlFlowLabel(
-                    index,
-                    "invoke-static/range { p0 .. p0 }, $extensionClass->onPlayerViewLayout(Landroid/view/View;)V"
-                )
-            }
+    YouTubePlayerViewOnLayoutFingerprint.method.apply {
+        findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+            addInstructionsAtControlFlowLabel(
+                index,
+                "invoke-static/range { p0 .. p0 }, $extensionClass->onPlayerViewLayout(Landroid/view/View;)V"
+            )
         }
     }
 }

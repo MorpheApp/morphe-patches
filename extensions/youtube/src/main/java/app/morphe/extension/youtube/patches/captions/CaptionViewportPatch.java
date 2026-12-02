@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4149
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -46,7 +43,6 @@ public final class CaptionViewportPatch {
     private static int viewportMeasuredWidth, viewportMeasuredHeight;
     private static double visibleVideoAspect;
     private static WeakReference<ViewGroup> pendingMeasurement = new WeakReference<>(null);
-    private static boolean lastBilingualAppearance;
     private static boolean lastFullscreen, lastRegular, lastCompact;
     private static FullscreenVideoScalePatch.VideoScaleMode lastScale;
 
@@ -65,10 +61,6 @@ public final class CaptionViewportPatch {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED || isCaptionPictureInPicture();
     }
 
-    static boolean useBilingualAppearance() {
-        return (isRegularCaptionViewport() || isCompactCaptionViewport()) && CaptionTracks.hasBilingualAppearance();
-    }
-
     /** Applied before YouTube measures both its visible row and its sample layout. */
     public static int limitWindowWidth(View window, int widthSpec) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !isRegularCaptionViewport()) return widthSpec;
@@ -80,14 +72,8 @@ public final class CaptionViewportPatch {
         }
     }
 
-    static boolean automaticWidthProfile() {
-        boolean bilingual = useBilingualAppearance();
-        return Settings.automaticCaptionWidth(bilingual,
-                (bilingual ? Settings.BILINGUAL_CAPTION_WIDTH_MODE : Settings.CAPTION_WIDTH_MODE).get());
-    }
-
     static boolean usesAutomaticWidth(View window) {
-        return isRegularCaptionViewport() && automaticWidthProfile() && eligibleForAutomaticWidth(window);
+        return isRegularCaptionViewport() && eligibleForAutomaticWidth(window);
     }
 
     private static boolean eligibleForAutomaticWidth(View window) {
@@ -99,23 +85,10 @@ public final class CaptionViewportPatch {
     }
 
     private static int limitWatchWindowWidth(View window, int widthSpec) {
-        boolean automatic = automaticWidthProfile();
-        if (automatic && !eligibleForAutomaticWidth(window)) return widthSpec;
-        int percentage = automatic ? 100 : SeekBarPreference.clampToRange(
-                useBilingualAppearance() ? Settings.BILINGUAL_CAPTION_WIDTH : Settings.CAPTION_WIDTH);
-        if (!(window.getParent() instanceof ViewGroup viewport)
-                || !(viewport instanceof CaptionPosition.Viewport)) {
-            traceWidth(window, widthSpec, widthSpec, percentage, "outside-watch-viewport");
-            return widthSpec;
-        }
-        if (!CaptionPosition.hasDefaultHorizontalPlacement(window)) {
-            traceWidth(window, widthSpec, widthSpec, percentage, "authored-or-missing-cue");
-            return widthSpec;
-        }
-        if (!(window instanceof StableCaptionBlocks.Window captionWindow)
-                || !(captionWindow.patch_getCaptionMeasureRow() instanceof View rowView)
+        if (!eligibleForAutomaticWidth(window)
+                || !(window.getParent() instanceof ViewGroup viewport)
+                || !(((StableCaptionBlocks.Window) window).patch_getCaptionMeasureRow() instanceof View rowView)
                 || !(rowView instanceof StableCaptionBlocks.Row row)) {
-            traceWidth(window, widthSpec, widthSpec, percentage, "missing-row");
             return widthSpec;
         }
 
@@ -126,26 +99,9 @@ public final class CaptionViewportPatch {
             padding += rowView.getPaddingLeft() + rowView.getPaddingRight();
         }
         Bounds video = contentBounds(viewport);
-        int reference = video == null ? 0 : video.pixelWidth();
-        int limited = CaptionViewportPolicy.limitWindowWidth(available, reference, padding, percentage);
-        int result = limited == available ? widthSpec
+        int limited = CaptionViewportPolicy.limitWindowWidth(available, video == null ? 0 : video.pixelWidth(), padding);
+        return limited == available ? widthSpec
                 : View.MeasureSpec.makeMeasureSpec(limited, View.MeasureSpec.getMode(widthSpec));
-        traceWidth(window, widthSpec, result, percentage, automatic ? "automatic" : reference > padding ? "video" : "native");
-        return result;
-    }
-
-    private static void traceWidth(View window, int nativeSpec, int effectiveSpec, int percentage, String basis) {
-        if (!CaptionWidthTrace.enabled()) return;
-        boolean bilingual = useBilingualAppearance();
-        CaptionWidthTrace.log("width", "window=" + CaptionWidthTrace.id(window) + " widthPref=" + percentage
-                + " basis=" + basis + " playerType=" + PlayerType.getCurrent()
-                + " native=" + View.MeasureSpec.getSize(nativeSpec)
-                + " effective=" + View.MeasureSpec.getSize(effectiveSpec)
-                + " video=" + (window.getParent() instanceof ViewGroup parent ? contentBounds(parent) : null)
-                + " mode=" + View.MeasureSpec.getMode(nativeSpec)
-                + " dual=" + bilingual
-                + " sizePref=" + (bilingual ? Settings.BILINGUAL_CAPTION_SCALE : Settings.CAPTION_SCALE).get()
-                + " position=" + (bilingual ? Settings.BILINGUAL_CAPTION_POSITION : Settings.CAPTION_POSITION).get());
     }
 
     /** Injection point after the watch PlayerView has laid out its video child. */
@@ -181,11 +137,6 @@ public final class CaptionViewportPatch {
             visibleVideo = null;
         }
         refreshVideoBounds(viewport);
-        boolean bilingual = useBilingualAppearance();
-        if (lastBilingualAppearance != bilingual) {
-            lastBilingualAppearance = bilingual;
-            requestViewportMeasurement(viewport);
-        }
     }
 
     static Bounds contentBounds(ViewGroup viewport) {
@@ -235,18 +186,17 @@ public final class CaptionViewportPatch {
 
     private static Bounds resolveBounds(View player, ViewGroup viewport, double aspect) {
         if (!(player instanceof FullscreenVideoScalePatch.PlayerViewInterface videoPlayer)) {
-            return unavailable("missing-watch-player");
+            return null;
         }
         Rect clip = sharedPlayerClip(player, viewport);
-        if (clip == null) return unavailable("player-viewport-do-not-overlap");
+        if (clip == null) return null;
 
         View contentView = player;
         Bounds content = transformedVideo;
-        String source = "morphe-transform";
         if (content == null) {
             View renderer = videoPlayer.patch_getVideoView();
             if (renderer == null || !renderer.isShown() || !isDescendant(renderer, player)) {
-                return unavailable("missing-video-renderer");
+                return null;
             }
             // The wrapper can be measured to the full watch player. YouTube lays out
             // the actual SurfaceView using the renderer's video dimensions inside it.
@@ -255,17 +205,15 @@ public final class CaptionViewportPatch {
             if (surfaces.size() == 1) {
                 contentView = surfaces.get(0);
                 content = new Bounds(0, 0, contentView.getWidth(), contentView.getHeight());
-                source = "video-surface";
                 Rect surfaceClip = new Rect();
                 if (!contentView.getGlobalVisibleRect(surfaceClip) || !clip.intersect(surfaceClip)) {
-                    return unavailable("video-surface-outside-viewport");
+                    return null;
                 }
             } else {
                 contentView = renderer;
                 content = CaptionViewportPolicy.fit(renderer.getWidth(), renderer.getHeight(), aspect);
-                source = "format-fit";
                 if (content == null) {
-                    return unavailable(surfaces.isEmpty() ? "no-surface-or-format" : "ambiguous-surfaces-no-format");
+                    return null;
                 }
             }
         }
@@ -275,30 +223,22 @@ public final class CaptionViewportPatch {
         if (contentView instanceof TextureView texture
                 && (!texture.getTransform(map).mapRect(pixels)
                 || !pixels.intersect(0, 0, texture.getWidth(), texture.getHeight()))) {
-            return unavailable("unsupported-texture-transform");
+            return null;
         }
         map.reset();
         contentView.transformMatrixToGlobal(map);
-        if (!map.mapRect(pixels)) return unavailable("nonrectangular-video-transform");
+        if (!map.mapRect(pixels)) return null;
         // getGlobalVisibleRect reports root-local coordinates. Bring both clips
         // into the same coordinate space as the player's transformed content.
         RectF visibleClip = new RectF(clip);
         map.reset();
         viewport.getRootView().transformMatrixToGlobal(map);
-        if (!map.mapRect(visibleClip) || !pixels.intersect(visibleClip)) return unavailable("video-clipped");
+        if (!map.mapRect(visibleClip) || !pixels.intersect(visibleClip)) return null;
         map.reset();
         viewport.transformMatrixToLocal(map);
-        if (!map.mapRect(pixels)) return unavailable("nonrectangular-caption-transform");
-        Bounds result = new Bounds(pixels.left, pixels.top, pixels.right, pixels.bottom)
+        if (!map.mapRect(pixels)) return null;
+        return new Bounds(pixels.left, pixels.top, pixels.right, pixels.bottom)
                 .intersect(new Bounds(0, 0, viewport.getWidth(), viewport.getHeight()));
-        if (CaptionWidthTrace.enabled()) {
-            CaptionWidthTrace.log("geometry", "source=" + source + " playerType=" + PlayerType.getCurrent()
-                    + " view=" + contentView.getWidth() + 'x' + contentView.getHeight() + " aspect=" + aspect
-                    + " viewport=" + viewport.getWidth() + 'x' + viewport.getHeight()
-                    + " measured=" + viewport.getMeasuredWidth() + 'x' + viewport.getMeasuredHeight()
-                    + " video=" + result);
-        }
-        return result;
     }
 
     private static boolean isDescendant(View child, View parent) {
@@ -318,13 +258,6 @@ public final class CaptionViewportPatch {
                 collectVideoSurfaces(group.getChildAt(i), surfaces);
             }
         }
-    }
-
-    private static Bounds unavailable(String reason) {
-        if (CaptionWidthTrace.enabled()) {
-            CaptionWidthTrace.log("geometry", "unavailable=" + reason + " playerType=" + PlayerType.getCurrent());
-        }
-        return null;
     }
 
     /** Maps the visible presenter and its ancestor clips into native viewport coordinates. */
@@ -356,21 +289,8 @@ public final class CaptionViewportPatch {
         return new Bounds(local.left, local.top, local.right, local.bottom);
     }
 
-    public static void onAppearanceChanged() {
-        // Let the editor finish before reapplying the installed presentation.
-        Utils.runOnMainThread(() -> {
-            try {
-                CaptionTracks.refreshAppearance();
-            } catch (Exception ex) {
-                Logger.printException(() -> "refreshAppearance failure", ex);
-            }
-            onWidthChanged();
-            remeasure();
-        });
-    }
-
-    /** The native measure specs can stay identical after a Width setting change. */
-    public static void onWidthChanged() {
+    /** The native measure specs can stay identical after the visible video changes. */
+    private static void onWidthChanged() {
         ViewGroup viewport = latestWidthViewport.get();
         if (viewport == null) return;
         for (int i = 0; i < viewport.getChildCount(); i++) {
@@ -384,9 +304,7 @@ public final class CaptionViewportPatch {
      * Injection point.
      */
     public static float scaleFontSize(float size) {
-        boolean bilingual = useBilingualAppearance();
-        return CaptionViewportPolicy.scaleFontSize(size, SeekBarPreference.clampToRange(
-                bilingual ? Settings.BILINGUAL_CAPTION_SCALE : Settings.CAPTION_SCALE));
+        return CaptionViewportPolicy.scaleFontSize(size, SeekBarPreference.clampToRange(Settings.CAPTION_SCALE));
     }
 
     private static boolean isCaptionPictureInPicture() {
@@ -456,7 +374,6 @@ public final class CaptionViewportPatch {
 
     /** A paused cue must be resized even when no new subtitle or format arrives. */
     public static synchronized void onPresentationChanged() {
-        CaptionPlaybackTrace.playerState();
         final boolean fullscreen = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN;
         final boolean regular = isRegularCaptionViewport();
         final boolean compact = isCompactCaptionViewport();

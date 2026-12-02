@@ -34,13 +34,6 @@ public class UploadedCaptionTracksTest {
         assertFalse(origin.matches(new Object(), request, catalog));
         assertFalse(origin.matches(handler, request, new Object()));
         assertFalse(origin.matches(handler, request, null));
-        var auth = app.morphe.extension.shared.innertube.utils.AuthUtils.isIncognito();
-        try {
-            app.morphe.extension.shared.innertube.utils.AuthUtils.setIncognitoStatus(!auth);
-            assertFalse(origin.matches(handler, request, catalog));
-        } finally {
-            app.morphe.extension.shared.innertube.utils.AuthUtils.setIncognitoStatus(auth);
-        }
     }
 
     @SuppressWarnings("unchecked")
@@ -155,46 +148,8 @@ public class UploadedCaptionTracksTest {
         assertNull(CaptionTracks.findUploadedTrack(List.of(asr, translated), "tr"));
     }
 
-    @Test
-    public void originalSecondaryUsesAnAsrTrackBeforeTranslation() {
-        var asr = new Track("ja", "a.ja",
-                "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=ja&kind=asr");
-        var translated = new Track("ja", "t.en.ja",
-                "https://www.youtube.com/api/timedtext?v=26P1KyvrmjI&lang=en&tlang=ja");
-        var authored = authored("ja");
-        var regionalAsr = new Track("ja-JP", "a.ja-JP", asr.url().replace("lang=ja", "lang=ja-JP"));
-        var otherVideo = new Track("ja", ".ja", authored.url().replace("26P1KyvrmjI", "P6pcTK0wTYA"));
-        assertSame(asr, track(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(translated, otherVideo, asr), "26P1KyvrmjI", "ja", "en")));
-        assertSame(authored, track(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(regionalAsr, authored), "26P1KyvrmjI", "ja-JP", "en")));
-        assertSame(regionalAsr, PreferredCaptionLanguagePatch.findOriginalTrack(
-                List.of(authored, regionalAsr), "26P1KyvrmjI", "ja-JP"));
-        assertNull(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(translated, otherVideo), "26P1KyvrmjI", "ja", "en"));
-        assertNull(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(authored, asr), "26P1KyvrmjI", "ja-JP", "ja"));
-    }
 
-    @Test
-    public void originalSecondaryDoesNotRepeatTheResolvedDirectTrackLanguage() {
-        var generic = authored("pt");
-        assertNull(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(generic), "26P1KyvrmjI", "pt-PT", "pt"));
-        var european = authored("pt-PT");
-        assertSame(european, track(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(european, generic), "26P1KyvrmjI", "pt-PT", "pt-BR")));
-    }
 
-    @Test
-    public void originalSecondaryCanKeepADirectTrackInALanguageWithoutTranslationSupport() {
-        var uncommon = authored("qaa");
-        assertSame(uncommon, track(CaptionTracks.findOriginalSecondaryTrack(
-                List.of(uncommon), "26P1KyvrmjI", "qaa", "en")));
-        assertEquals("qaa", CaptionTracks.originalSecondaryOutput("qaa", "en", "en", true, true));
-        assertNull(CaptionTracks.originalSecondaryOutput("qaa", "en", "en", false, true));
-        assertEquals("qaa", CaptionTracks.originalSecondaryOutput("qaa", "qaa", "en", false, true));
-    }
     @Test
     public void regionsAndScriptsDoNotCollapse() {
         assertNull(CaptionTracks.findUploadedTrack(List.of(authored("pt-BR")), "pt-PT"));

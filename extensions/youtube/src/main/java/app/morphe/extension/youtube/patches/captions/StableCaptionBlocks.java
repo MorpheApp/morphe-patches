@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4149
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 package app.morphe.extension.youtube.patches.captions;
 
@@ -17,7 +14,6 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -46,32 +42,18 @@ public final class StableCaptionBlocks {
     private static final ThreadLocal<State> parsing = new ThreadLocal<>();
     private static final Object FIXED_PARAGRAPH = new Object();
 
-    private static final ThreadLocal<TextPaint> metricScratch = ThreadLocal.withInitial(TextPaint::new);
-
+    /**
+     * Planned width of a block. Marked as rejected if the native layout differs from the plan.
+     */
     private static final class BlockWidth {
         final int pixels;
-        final TextPaint metrics;
-        @Nullable String rejection;
+        final TextPaint paint;
+        boolean rejected;
 
-        BlockWidth(int pixels, TextPaint metrics) {
+        BlockWidth(int pixels, TextPaint paint) {
             this.pixels = pixels;
-            this.metrics = metrics;
+            this.paint = paint;
         }
-    }
-
-    /** A stable block is plain text with at most one full-range Morphe text style. */
-    static boolean resolveBlockMetrics(CharSequence text, TextPaint base, TextPaint out) {
-        out.set(base);
-        if (text instanceof Spanned spans
-                && spans.nextSpanTransition(-1, text.length(), MetricAffectingSpan.class) < text.length()) {
-            MetricAffectingSpan[] styles = spans.getSpans(0, text.length(), MetricAffectingSpan.class);
-            if (styles.length != 1 || !(styles[0] instanceof CaptionAppearanceStyle.TextStyle)
-                    || spans.getSpanStart(styles[0]) != 0 || spans.getSpanEnd(styles[0]) != text.length()) {
-                return false;
-            }
-            styles[0].updateMeasureState(out);
-        }
-        return true;
     }
 
     static int preferredReadingWidth(int cap, TextPaint paint) {
@@ -91,7 +73,7 @@ public final class StableCaptionBlocks {
     private static final boolean ENABLED = isPatchIncluded()
             && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
             && (Settings.STABLE_CAPTION_BLOCKS.get()
-            || CaptionLanguage.hasSecondaryPreference(Settings.SECONDARY_CAPTION_LANGUAGE.get()));
+            || AutoTranslateCaptionsPatch.translationLanguage(Settings.SECONDARY_CAPTION_LANGUAGE.get()) != null);
 
     /**
      * Number of block plans kept, for the inner, outer portrait and outer landscape displays.
@@ -126,20 +108,15 @@ public final class StableCaptionBlocks {
     }
 
     public interface Cue {
-        default boolean patch_hasAuthoredCaptionBackground() { return false; }
-
         int patch_getCaptionId();
 
         @SuppressWarnings("BooleanMethodIsAlwaysInverted")
         boolean patch_isCaptionVisible();
 
-        default boolean patch_hasDefaultCaptionHorizontalPlacement() {
-            return false;
-        }
+        // Methods are added during patching.
+        boolean patch_hasDefaultCaptionHorizontalPlacement();
 
-        default boolean patch_hasDefaultCaptionPlacement() {
-            return false;
-        }
+        boolean patch_hasDefaultCaptionPlacement();
 
         // Methods are added during patching.
         CharSequence patch_getOriginalCaptionVisible();
@@ -256,7 +233,6 @@ public final class StableCaptionBlocks {
         final int width;
         final boolean automaticWidth;
         final TextPaint paint;
-        @Nullable final TextPaint blockMetrics;
         final StableCaptionBlockPolicy policy;
         volatile List<StableCaptionBlockPolicy.Block> blocks;
         volatile boolean cancelled;
@@ -266,46 +242,31 @@ public final class StableCaptionBlocks {
         @Nullable BlockWidth lastWidth;
         List<CharSequence> nativeFull, nativeVisible;
 
-        Cache(int width, TextPaint paint, @Nullable TextPaint metrics, State state, boolean automaticWidth) {
+        Cache(int width, TextPaint paint, State state, boolean automaticWidth) {
             this.policy = state.policy;
             this.width = width;
             this.automaticWidth = automaticWidth;
             this.paint = new TextPaint();
             this.paint.set(paint);
-            blockMetrics = metrics == null ? null : new TextPaint();
-            if (blockMetrics != null) blockMetrics.set(metrics);
         }
 
-        boolean matches(StaticLayout probe, @Nullable TextPaint effectiveMetrics) {
-            return width == probe.getWidth() && matchesMetrics(probe.getPaint(), effectiveMetrics);
+        boolean matches(StaticLayout probe) {
+            return width == probe.getWidth() && sameMetrics(paint, probe.getPaint());
         }
 
         boolean matches(Cache other) {
             return width == other.width && automaticWidth == other.automaticWidth
-                    && matchesMetrics(other.paint, other.blockMetrics);
-        }
-
-        private boolean matchesMetrics(TextPaint base, @Nullable TextPaint effective) {
-            if (blockMetrics == null || effective == null) {
-                return blockMetrics == effective && sameMetrics(paint, base);
-            }
-            return sameMetrics(blockMetrics, effective);
-        }
-
-        StableCaptionBlockPolicy.Lines measure(String text, int limit, boolean source) {
-            return measure(text, limit, source, false);
+                    && sameMetrics(paint, other.paint);
         }
 
         @SuppressWarnings("deprecation")
-        private StableCaptionBlockPolicy.Lines measure(String text, int limit, boolean source,
-                                                       boolean measureOverflow) {
+        StableCaptionBlockPolicy.Lines measure(String text, int limit, boolean source) {
             if (cancelled) throw new CancellationException();
-            TextPaint metrics = blockMetrics == null ? paint : blockMetrics;
             StaticLayout layout = source
-                    ? new StaticLayout(text, metrics, limit, Layout.Alignment.ALIGN_CENTER, 1, 0, true)
-                    : blockLayout(text, metrics, limit).setIncludePad(true).build();
-            int count = layout.getLineCount();
-            if (!source && !measureOverflow && count > 2) return new StableCaptionBlockPolicy.Lines(count, 0);
+                    ? new StaticLayout(text, paint, limit, Layout.Alignment.ALIGN_CENTER, 1, 0, true)
+                    : blockLayout(text, paint, limit).setIncludePad(true).build();
+            // More than two lines never fits, so the widths are not needed.
+            if (!source && layout.getLineCount() > 2) return new StableCaptionBlockPolicy.Lines(layout.getLineCount(), 0);
             return layoutLines(layout);
         }
     }
@@ -329,16 +290,7 @@ public final class StableCaptionBlocks {
         try {
             State state = parsing.get();
             if (state != null && state.automatic && Settings.STABLE_CAPTION_BLOCKS.get()) {
-                state.policy = StableCaptionBlockPolicy.parseForStableBlocks(
-                        document, "21.30.216".equals(Utils.getAppVersionName()), CaptionWidthTrace.enabled());
-            }
-            if (CaptionWidthTrace.enabled()) {
-                CaptionWidthTrace.log("capture", "request=" + CaptionWidthTrace.parserRequest()
-                        + " state=" + CaptionWidthTrace.id(state)
-                        + " automatic=" + (state != null && state.automatic)
-                        + " stableSetting=" + Settings.STABLE_CAPTION_BLOCKS.get()
-                        + " xml=" + (document == null ? "unavailable" : document.getDocumentElement().getTagName())
-                        + " " + (state == null || state.policy == null ? "noPolicy" : state.policy.traceSource()));
+                state.policy = StableCaptionBlockPolicy.parse(document);
             }
             CaptionTracks.observe(document, state);
         } catch (Exception ex) {
@@ -363,12 +315,11 @@ public final class StableCaptionBlocks {
      * Called at the end of the caption timeline constructor.
      */
     @Nullable
-    public static State takeState(Object timeline) {
-        State state = ENABLED ? parsing.get() : null;
-        if (ENABLED) parsing.remove();
-        boolean transfer = state != null && (state.policy != null || state.captured != null);
-        if (CaptionWidthTrace.enabled()) CaptionWidthTrace.timeline(timeline, state, transfer);
-        return transfer ? state : null;
+    public static State takeState() {
+        if (!ENABLED) return null;
+        State state = parsing.get();
+        parsing.remove();
+        return state != null && (state.policy != null || state.captured != null) ? state : null;
     }
 
     /** Native player stages recreate cues, but retain their styled full-text sequence. */
@@ -400,30 +351,23 @@ public final class StableCaptionBlocks {
         try {
             state = timeline.patch_getBlockState();
             if (state != null && state.unmergedPrimary != null && !CaptionTracks.isCurrentMerge(state)) {
-                traceFrame(timeline, state, "stale-merge");
                 return state.unmergedPrimary.patch_getOriginalCaptions(time);
             }
             if (state != null && state.nativePair != null) {
+                if (!CaptionTracks.isCurrentPresentation(state)) return Collections.emptyList();
                 if (state.translation != null && !state.translation.isActive()) CaptionTracks.restoreTranslation(state);
-                traceFrame(timeline, state, "native-pair");
                 return state.nativePair.at(time, state);
             }
             original = timeline.patch_getOriginalCaptions(time);
             sampled = true;
-            if (state == null || original == null || !CaptionTracks.isCurrentPresentation(state)) {
-                traceFrame(timeline, state, state == null ? "no-state" : original == null ? "no-native-sample" : "stale-owner");
-                return original;
-            }
+            if (state == null || original == null || !CaptionTracks.isCurrentPresentation(state)) return original;
             if (state.translation != null && !state.translation.isActive()) CaptionTracks.restoreTranslation(state);
             CaptionSession session = CaptionTracks.currentTranslation(state);
             boolean nativeSource = state.nativeSource && session != null;
             boolean uploaded = session != null && state.mergedTracks != null;
             var captured = state.captured;
             StableCaptionBlockPolicy policy = session != null && captured != null ? captured.policy : state.policy;
-            if (policy == null || original.size() > 1 && !uploaded && !nativeSource) {
-                traceFrame(timeline, state, policy == null ? "no-policy" : "multiple-native-cues");
-                return original;
-            }
+            if (policy == null || original.size() > 1 && !uploaded && !nativeSource) return original;
             Frame frame = new Frame(state, time, Long.MIN_VALUE);
             boolean blocks = frame.usesBlockLayout();
             // Native sampling can run ahead on a worker. Only the UI sample drives provider demand.
@@ -437,32 +381,23 @@ public final class StableCaptionBlocks {
                     CharSequence text = cue.patch_getOriginalCaptionVisible();
                     if (Utils.isNotEmpty(text)) {
                         Object copy = cue.patch_copyBlockFrame(new Frame(state, time, time));
-                        traceFrame(timeline, state, copy == null ? "copy-failed" : "overlay-frame");
                         return copy == null ? original : Collections.singletonList(copy);
                     }
                 }
-                traceFrame(timeline, state, "no-visible-overlay-cue");
                 return Collections.emptyList();
             }
             long template = blocks ? policy.templateTime(time) : time;
-            if (template < 0) {
-                traceFrame(timeline, state, "no-template");
-                return original;
-            }
+            if (template < 0) return original;
 
             List<?> source = original;
             if (blocks && (source.isEmpty() || (source.size() == 1 && source.get(0) instanceof Cue c
                             && Utils.isEmpty(c.patch_getOriginalCaptionVisible())))) {
                 source = timeline.patch_getOriginalCaptions(template);
             }
-            if (source == null || source.size() != 1 || !(source.get(0) instanceof Cue cue)) {
-                traceFrame(timeline, state, "no-single-template-cue");
-                return original;
-            }
+            if (source == null || source.size() != 1 || !(source.get(0) instanceof Cue cue)) return original;
             Object copy =
                     cue.patch_copyBlockFrame(
                             blocks ? new Frame(state, time, template) : frame);
-            traceFrame(timeline, state, copy == null ? "copy-failed" : blocks ? "stable-frame" : "plain-frame");
             return copy == null ? original : Collections.singletonList(copy);
         } catch (Exception ex) {
             Logger.printException(() -> "present failure", ex);
@@ -471,12 +406,6 @@ public final class StableCaptionBlocks {
             }
             return sampled ? original : timeline.patch_getOriginalCaptions(time);
         }
-    }
-
-    private static void traceFrame(Timeline timeline, @Nullable State state, String status) {
-        if (CaptionWidthTrace.enabled()) CaptionWidthTrace.log("diag-frame",
-                "timeline=" + CaptionWidthTrace.id(timeline) + " state=" + CaptionWidthTrace.id(state)
-                        + " status=" + status);
     }
 
     /**
@@ -492,12 +421,6 @@ public final class StableCaptionBlocks {
             Frame frame = cue.patch_getBlockFrame();
             if (frame == null || !frame.usesBlockLayout()) return original;
             Object copy = cue.patch_copyBlockFrame(frame);
-            if (CaptionWidthTrace.enabled()) {
-                CaptionWidthTrace.log("center", "state=" + CaptionWidthTrace.id(frame.state)
-                        + " incomingDefault=" + cue.patch_hasDefaultCaptionPlacement()
-                        + " resultDefault=" + (copy instanceof Cue result && result.patch_hasDefaultCaptionPlacement())
-                        + " replaced=" + (copy != null && copy != cue));
-            }
             return copy == null || copy == cue ? original : Collections.singletonList(copy);
         } catch (Exception ex) {
             Logger.printException(() -> "centerBlocks failure", ex);
@@ -515,13 +438,7 @@ public final class StableCaptionBlocks {
             if (!(view instanceof Window window)
                     || !(window.patch_getCaptionCue() instanceof Cue cue)) return;
             Frame frame = cue.patch_getBlockFrame();
-            if (frame == null || frame.nativeStyle) {
-                if (CaptionWidthTrace.enabled()) {
-                    CaptionWidthTrace.log("fallback", "window=" + CaptionWidthTrace.id(view)
-                            + " reason=" + (frame == null ? "noFrame" : "nativeStyle"));
-                }
-                return;
-            }
+            if (frame == null || frame.nativeStyle) return;
             Cache cache = frame.state.caches.get(view);
             List<CharSequence> full = window.patch_getFullCaptionLines(),
                     visible = window.patch_getVisibleCaptionLines();
@@ -556,31 +473,12 @@ public final class StableCaptionBlocks {
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             StaticLayout probe = row.patch_getCaptionLayout();
             if (probe == null || probe.getWidth() <= 0) return;
-            TextPaint effectiveMetrics = null;
-            if (session == null) {
-                effectiveMetrics = metricScratch.get();
-                if (!resolveBlockMetrics(probe.getText(), probe.getPaint(), effectiveMetrics)) {
-                    if (CaptionWidthTrace.enabled()) {
-                        CaptionWidthTrace.log("fallback", "window=" + CaptionWidthTrace.id(view)
-                                + " reason=unsupportedMetrics");
-                    }
-                    return;
-                }
-            }
-            if (CaptionWidthTrace.enabled()) {
-                CaptionWidthTrace.log("probe", "window=" + CaptionWidthTrace.id(view)
-                        + " state=" + CaptionWidthTrace.id(frame.state)
-                        + " effectiveSpec=" + View.MeasureSpec.getSize(widthSpec)
-                        + " rowSpec=" + width + " fontPx=" + Math.round(probe.getPaint().getTextSize())
-                        + " metrics=" + CaptionWidthTrace.metrics(effectiveMetrics == null ? probe.getPaint() : effectiveMetrics)
-                        + " cacheWidth=" + (cache == null ? 0 : cache.width));
-            }
             boolean automaticWidth = CaptionViewportPatch.usesAutomaticWidth(view);
             if (cache == null || cache.automaticWidth != automaticWidth
                     || cache.policy != frame.state.policy
-                    || !cache.matches(probe, effectiveMetrics)) {
+                    || !cache.matches(probe)) {
                 if (cache != null) cache.cancelled = true;
-                cache = new Cache(probe.getWidth(), probe.getPaint(), effectiveMetrics, frame.state, automaticWidth);
+                cache = new Cache(probe.getWidth(), probe.getPaint(), frame.state, automaticWidth);
                 frame.state.caches.put(view, cache);
             }
             cache.nativeFull = nativeFull;
@@ -598,30 +496,18 @@ public final class StableCaptionBlocks {
                     cache.blocks == null
                             ? null
                             : StableCaptionBlockPolicy.at(cache.blocks, frame.time);
-            if (block == null || !block.fits) {
-                if (CaptionWidthTrace.enabled()) {
-                    CaptionWidthTrace.log("fallback", "window=" + CaptionWidthTrace.id(view)
-                            + " state=" + CaptionWidthTrace.id(frame.state)
-                            + " reason=" + (cache.blocks == null ? "planPending" : block == null ? "noBlock" : "doesNotFit"));
-                    if (block != null && block.rejection != null) traceFitRejection(view, frame.time, cache, block);
-                }
-                return;
-            }
-            if (cache.blockMetrics == null) return;
+            if (block == null || !block.fits) return;
             if (cache.last != block) {
                 SpannableStringBuilder text = new SpannableStringBuilder(block.text);
                 // YouTube reuses its Editable through clear()/append(). Remove the marker
                 // with its text so it cannot affect the next block or the width probe.
                 text.setSpan(FIXED_PARAGRAPH, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                cache.lastWidth = new BlockWidth(block.layoutWidth, cache.blockMetrics);
+                cache.lastWidth = new BlockWidth(block.layoutWidth, cache.paint);
                 text.setSpan(cache.lastWidth, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 cache.text = text;
                 cache.last = block;
-                if (CaptionWidthTrace.enabled()) {
-                    traceSelected(view, cache, block);
-                }
             }
-            if (cache.lastWidth != null && cache.lastWidth.rejection != null) return;
+            if (cache.lastWidth != null && cache.lastWidth.rejected) return;
             full.clear();
             full.add(cache.text);
             visible.clear();
@@ -641,7 +527,7 @@ public final class StableCaptionBlocks {
         Frame frame = cue.patch_getBlockFrame();
         if (frame == null || frame.nativeStyle) return false;
         Cache cache = frame.state.caches.get(view);
-        if (cache == null || cache.lastWidth == null || cache.lastWidth.rejection == null
+        if (cache == null || cache.lastWidth == null || !cache.lastWidth.rejected
                 || cache.nativeFull == null || cache.nativeVisible == null) return false;
         List<CharSequence> full = window.patch_getFullCaptionLines();
         List<CharSequence> visible = window.patch_getVisibleCaptionLines();
@@ -650,42 +536,7 @@ public final class StableCaptionBlocks {
         full.addAll(cache.nativeFull);
         visible.clear();
         visible.addAll(cache.nativeVisible);
-        if (CaptionWidthTrace.enabled()) {
-            CaptionWidthTrace.log("fallback", "window=" + CaptionWidthTrace.id(view)
-                    + " state=" + CaptionWidthTrace.id(frame.state) + " reason=finalLayoutMismatch"
-                    + " detail=" + cache.lastWidth.rejection);
-        }
         return true;
-    }
-
-    private static void traceFitRejection(View view, long time, Cache cache, StableCaptionBlockPolicy.Block block) {
-        String context = "window=" + CaptionWidthTrace.id(view) + " policy=" + CaptionWidthTrace.id(cache.policy)
-                + " plan=" + CaptionWidthTrace.id(cache.blocks);
-        if (!CaptionWidthTrace.reserve("fitRejectedSample", context + " start=" + block.start)) return;
-        Utils.runOnBackgroundThread(() -> {
-            try {
-                String details = cache.policy.describeFitRejection(block, cache.width,
-                        (text, width, source) -> cache.measure(text, width, source, true));
-                CaptionWidthTrace.log("fitRejected", context + " playbackMs=" + time + " " + details);
-            } catch (CancellationException ex) {
-                CaptionWidthTrace.log("fitRejected", context + " playbackMs=" + time + " reason=cacheCancelled");
-            }
-        });
-    }
-
-    private static void traceSelected(View view, Cache cache, StableCaptionBlockPolicy.Block block) {
-        try {
-            int width = block.layoutWidth > 0 ? block.layoutWidth : cache.width;
-            StableCaptionBlockPolicy.Lines lines = cache.measure(block.text, width, false);
-            CaptionWidthTrace.log("plan", "window=" + CaptionWidthTrace.id(view)
-                    + " blockMs=" + block.start + ':' + block.end
-                    + " cap=" + cache.width + " sourceTarget=" + block.sourceTarget
-                    + (cache.automaticWidth ? " expanded="
-                            + CaptionViewportPolicy.expandedReadingWidth(block.sourceTarget, cache.width) : "")
-                    + " selected=" + block.layoutWidth + " lines=" + lines.count() + " widest=" + lines.widest());
-        } catch (RuntimeException ex) {
-            Logger.printDebug(() -> "CW plan error=" + ex.getClass().getSimpleName());
-        }
     }
 
     /**
@@ -706,7 +557,7 @@ public final class StableCaptionBlocks {
         Utils.runOnBackgroundThread(() -> {
             try {
                 int preferred = cache.automaticWidth
-                        ? preferredReadingWidth(cache.width, cache.blockMetrics == null ? cache.paint : cache.blockMetrics)
+                        ? preferredReadingWidth(cache.width, cache.paint)
                         : cache.width;
                 cache.blocks = policy.planDisplay(cache.width, preferred, cache.automaticWidth, cache::measure);
             } catch (CancellationException ex) {
@@ -835,25 +686,11 @@ public final class StableCaptionBlocks {
                     .setLineSpacing(spacingAdd, spacingMult)
                     .setIncludePad(includePad)
                     .build();
-            if (block != null && block.rejection == null) {
-                TextPaint effective = metricScratch.get();
-                boolean resolved = resolveBlockMetrics(text, paint, effective);
-                if (width < block.pixels) block.rejection = "width";
-                else if (!resolved || !sameMetrics(block.metrics, effective))
-                    block.rejection = "metrics";
-                else if (result.getLineCount() > 2) block.rejection = "lines";
-                else {
-                    for (int line = 0; line < result.getLineCount(); line++) {
-                        if (result.getLineMax(line) <= block.pixels) continue;
-                        block.rejection = "overflow";
-                        break;
-                    }
-                }
-                if (CaptionWidthTrace.enabled() && block.rejection != null) {
-                    CaptionWidthTrace.log("layoutMismatch", "planned=" + block.pixels + " input=" + width
-                            + " expected=" + CaptionWidthTrace.metrics(block.metrics)
-                            + " actual=" + CaptionWidthTrace.metrics(effective) + " detail=" + block.rejection
-                            + " " + CaptionWidthTrace.lines(result));
+            if (block != null && !block.rejected) {
+                block.rejected = width < block.pixels || !sameMetrics(block.paint, paint)
+                        || result.getLineCount() > 2;
+                for (int line = 0; !block.rejected && line < result.getLineCount(); line++) {
+                    block.rejected = result.getLineMax(line) > block.pixels;
                 }
             }
             return result;

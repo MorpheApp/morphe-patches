@@ -18,6 +18,8 @@ public class NativeCaptionPairTest {
     private record Cue(int id, CharSequence text, StableCaptionBlocks.Frame frame)
             implements StableCaptionBlocks.Cue {
         public boolean patch_isCaptionVisible() { return true; }
+        public boolean patch_hasDefaultCaptionHorizontalPlacement() { return false; }
+        public boolean patch_hasDefaultCaptionPlacement() { return false; }
         public int patch_getCaptionId() { return id; }
         public CharSequence patch_getOriginalCaptionVisible() { return text; }
         public CharSequence patch_getOriginalCaptionFull() { return text; }
@@ -167,6 +169,8 @@ public class NativeCaptionPairTest {
     @Test public void hiddenSourceWindowDoesNotBecomeAVisibleFallbackTemplate() {
         StableCaptionBlocks.Cue hidden=new StableCaptionBlocks.Cue() {
             public boolean patch_isCaptionVisible(){return false;}
+            public boolean patch_hasDefaultCaptionHorizontalPlacement(){return false;}
+            public boolean patch_hasDefaultCaptionPlacement(){return false;}
             public int patch_getCaptionId(){return 2;}
             public CharSequence patch_getOriginalCaptionVisible(){return "hidden";}
             public CharSequence patch_getOriginalCaptionFull(){return "hidden";}

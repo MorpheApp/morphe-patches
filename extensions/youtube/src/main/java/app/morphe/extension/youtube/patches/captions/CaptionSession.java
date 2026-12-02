@@ -65,6 +65,11 @@ final class CaptionSession {
         }
     }
 
+    /**
+     * Status of the secondary language of the cue at the playback position, shown in the captions menu.
+     */
+    enum SecondaryStatus { NONE, PREPARING, UNAVAILABLE, TEMPORARY_FAILURE }
+
     private static final byte STATUS_PENDING = 0;
     private static final byte STATUS_REQUESTED = 1;
     private static final byte STATUS_READY = 2;
@@ -166,6 +171,26 @@ final class CaptionSession {
             }
             previousEnd = cue.end;
         }
+    }
+
+    synchronized SecondaryStatus secondaryStatus() {
+        if (!active || !translateSecondary || secondaryLanguage == null
+                || secondaryLanguage.equalsIgnoreCase(sourceLanguage)) return SecondaryStatus.NONE;
+        int index = indexOfCue(position);
+        if (index < 0) return SecondaryStatus.NONE;
+
+        String value = slotValue(index, SECONDARY_SLOT, ready.get(index));
+        if (FAILED_OUTPUT.equals(value)) return SecondaryStatus.UNAVAILABLE;
+        if (value != null) return SecondaryStatus.NONE;
+        if (status[index] == STATUS_FAILED) return SecondaryStatus.TEMPORARY_FAILURE;
+        return running ? SecondaryStatus.PREPARING : SecondaryStatus.NONE;
+    }
+
+    /**
+     * @return If the primary language is a translation of the source.
+     */
+    boolean translatesPrimary() {
+        return translatePrimary && !primaryLanguage.equalsIgnoreCase(sourceLanguage);
     }
 
     synchronized long playbackTime() {
@@ -290,11 +315,9 @@ final class CaptionSession {
             if (value == null) missing.add(source.get(index).text);
         }
         if (missing.isEmpty()) {
-            traceProvider(target, "cache-only");
             return new TranslationBatch(result, 0, true);
         }
 
-        traceProvider(target, "dispatch");
         TranslationBatch translated = translator.translateBatch(sourceLanguage, target, missing, this::isActive);
         if (translated.values == null || translated.values.size() != missing.size()) {
             throw new CaptionBlockTranslator.Failure("Incomplete caption batch", 0, false);
@@ -317,15 +340,11 @@ final class CaptionSession {
     private long translateSlot(List<Integer> batch, int slot) {
         TranslationBatch output = null;
         String target = slot == PRIMARY_SLOT ? primaryLanguage : secondaryLanguage;
-        traceProvider(target, "start");
         long retryDelay = 0;
         try {
             output = translated(target, batch, slot);
-            if (CaptionWidthTrace.enabled()) traceProvider(target,
-                    output.values.stream().anyMatch(Objects::nonNull) ? "response-with-output" : "response-empty");
         } catch (CaptionBlockTranslator.Failure failure) {
-            traceProvider(target, failure.retryable ? "retryable-failure" : "permanent-failure");
-            Logger.printInfo(() -> "Caption translation unavailable" + ": " + failure.getClass().getSimpleName());
+            Logger.printInfo(() -> "Caption translation unavailable", failure);
             retryDelay = failure.retryAfterMs;
             if (!failure.retryable) {
                 synchronized (this) {
@@ -336,11 +355,9 @@ final class CaptionSession {
                 }
             }
         } catch (CancellationException ex) {
-            traceProvider(target, "cancelled");
             Logger.printDebug(() -> "Caption translation cancelled");
         } catch (IOException ex) {
-            traceProvider(target, "io-failure");
-            Logger.printInfo(() -> "Caption translation failed" + ": " + ex.getClass().getSimpleName());
+            Logger.printInfo(() -> "Caption translation failed", ex);
         } catch (RuntimeException ex) {
             Logger.printException(() -> "translateSlot failure", ex);
         }
@@ -349,10 +366,8 @@ final class CaptionSession {
             retryDelay = output.retryAfterMs;
             synchronized (this) {
                 if (!active) {
-                    traceProvider(target, "stale");
                     return retryDelay;
                 }
-                traceProvider(target, "accepted");
                 for (int i = 0; i < batch.size(); i++) {
                     int index = batch.get(i);
                     String value = output.values.get(i);
@@ -366,13 +381,6 @@ final class CaptionSession {
             }
         }
         return retryDelay;
-    }
-
-    private void traceProvider(String target, String status) {
-        if (CaptionWidthTrace.enabled() && !sourceLanguage.equalsIgnoreCase(target)) {
-            CaptionWidthTrace.log("diag-provider", "session=" + CaptionWidthTrace.id(this)
-                    + " target=" + CaptionPlaybackTrace.token(target) + " status=" + status);
-        }
     }
 
     /**

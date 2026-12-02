@@ -37,6 +37,13 @@ public class PreferredCaptionLanguagePatch {
         // Methods are added during patching.
 
         /**
+         * @return Tracks manager of the current video, used only to compare identity.
+         *         Null if no video is loaded.
+         */
+        @Nullable
+        Object patch_getCaptionCatalogIdentity();
+
+        /**
          * @return Direct caption tracks, including the disable and auto-translate pseudo options.
          *         Null if no video is loaded.
          */
@@ -209,8 +216,7 @@ public class PreferredCaptionLanguagePatch {
                 if (original != null) return recordProgrammaticSelection(original);
             }
 
-            CaptionOriginalLanguage.observeSecondaryAsr(subtitleManager, originalTrack);
-            boolean dual = CaptionTracks.dualCaptionEnabledForTrack(originalTrack);
+            boolean dual = CaptionTracks.dualCaptionEnabled();
             if (!dual && ("off".equalsIgnoreCase(prefLang) || userSelectedTrack.get())) return originalTrack;
             Locale appLocale = Requester.getAppLocale();
             List<String> targets = CaptionLanguage.orderedTargets(appLocale, CaptionLanguage.preferredOrder());
@@ -389,8 +395,7 @@ public class PreferredCaptionLanguagePatch {
                 String recent = CaptionLanguageMenu.remember(previous, track.patch_getLanguageCode());
                 if (!previous.equals(recent)) Settings.CAPTION_RECENT_LANGUAGES.save(recent);
             }
-            CaptionOriginalLanguage.observeSecondaryAsr(subtitleManager, track);
-            final boolean dual = CaptionTracks.dualCaptionEnabledForTrack(track);
+            final boolean dual = CaptionTracks.dualCaptionEnabled();
             if (userSelection && dual
                     && track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original
                     && CaptionTracks.sourceIdentity(original) != null) userSelectedTrack.set(true);

@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4213
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -45,9 +42,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 
-
 /**
- * Adds supported Morphe controls to the native captions menu.
+ * Adds the bilingual captions toggle to the captions menu, if a secondary language is selected.
  */
 @SuppressWarnings("unused")
 public final class CaptionMenu {
@@ -60,20 +56,16 @@ public final class CaptionMenu {
 
     private CaptionMenu() {}
 
-    private static boolean hasControls() {
-        return CaptionTracks.hasSecondaryLanguage();
-    }
-
     /**
      * Injection point.
      * Called with the list of the old captions bottom sheet, before its footer is added.
      */
     public static void addToggle(ListView list) {
-        if (!hasControls() || menus.contains(list)) return;
+        if (!CaptionTracks.hasSecondaryLanguage() || menus.contains(list)) return;
         // Wait for native sheet construction to finish before wrapping its list.
         list.post(() -> {
             try {
-                addControlsAboveList(list, () -> dismissListDialog(list));
+                addControlsAboveList(list);
             } catch (Exception ex) {
                 Logger.printException(() -> "addToggle failure", ex);
             }
@@ -85,7 +77,7 @@ public final class CaptionMenu {
      * Called for each loaded Litho component.
      */
     public static void onCaptionSheet(CharSequence path, List<Object> ignored) {
-        if (!hasControls() || !Utils.startsWith(path, CAPTIONS_SHEET_PATH)) return;
+        if (!CaptionTracks.hasSecondaryLanguage() || !Utils.startsWith(path, CAPTIONS_SHEET_PATH)) return;
 
         pendingSheet = true;
         Utils.runOnMainThread(() -> decorate(activeDialog.get()));
@@ -96,7 +88,7 @@ public final class CaptionMenu {
      * Called with each created bottom sheet dialog.
      */
     public static void onDialog(@Nullable Dialog dialog) {
-        if (dialog == null || !hasControls()) return;
+        if (dialog == null || !CaptionTracks.hasSecondaryLanguage()) return;
         try {
             activeDialog = new WeakReference<>(dialog);
             Objects.requireNonNull(dialog.getWindow()).getDecorView().getViewTreeObserver()
@@ -119,13 +111,13 @@ public final class CaptionMenu {
             pendingSheet = false;
             if (list instanceof ListView) return;
 
-            addControlsAboveList(list, dialog::dismiss);
+            addControlsAboveList(list);
         } catch (Exception ex) {
             Logger.printException(() -> "decorate failure", ex);
         }
     }
 
-    private static void addControlsAboveList(ViewGroup list, Runnable dismiss) {
+    private static void addControlsAboveList(ViewGroup list) {
         if (!(list.getParent() instanceof ViewGroup parent)) return;
         if (menus.contains(list)) {
             if (parent instanceof LinearLayout wrapper) moveHeaderInset(list, wrapper);
@@ -138,7 +130,7 @@ public final class CaptionMenu {
         wrapper.setOrientation(LinearLayout.VERTICAL);
         moveHeaderInset(list, wrapper);
         parent.removeView(list);
-        wrapper.addView(createControls(list.getContext(), dismiss), new LinearLayout.LayoutParams(
+        wrapper.addView(createControls(list.getContext()), new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         wrapper.addView(list, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
@@ -181,21 +173,12 @@ public final class CaptionMenu {
         return shape;
     }
 
-    private static void dismissListDialog(ListView list) {
-        Dialog dialog = activeDialog.get();
-        if (dialog != null && dialog.getWindow() != null
-                && list.getRootView() == dialog.getWindow().getDecorView()) dialog.dismiss();
-    }
-
-    private static View createControls(Context context, Runnable closeMenu) {
+    /**
+     * @return The bilingual captions toggle and the status of the secondary language.
+     */
+    private static View createControls(Context context) {
         LinearLayout controls = new LinearLayout(context);
         controls.setOrientation(LinearLayout.VERTICAL);
-        if (CaptionTracks.hasSecondaryLanguage()) addBilingualControls(controls);
-        return controls;
-    }
-
-    private static void addBilingualControls(LinearLayout controls) {
-        Context context = controls.getContext();
         controls.addView(createToggle(context));
         TextView status = new TextView(context);
         ThemeUtils.setThemeTextStyle(status, android.R.attr.textAppearanceSmall,
@@ -215,6 +198,7 @@ public final class CaptionMenu {
                 if (statusView.get() == status) statusView.clear();
             }
         });
+        return controls;
     }
 
     static void requestStatusRefresh() {

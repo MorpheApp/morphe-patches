@@ -7,15 +7,9 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import android.app.Activity;
-import android.os.Build;
-import android.view.View;
-
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public class CaptionsInPipPatch {
@@ -32,26 +26,16 @@ public class CaptionsInPipPatch {
     /**
      * Injection point. Used by versions before 21.41 that also give overlays the player type.
      *
+     * Newer versions already show captions in the miniplayer, so the captions overlay is
+     * also shown in the miniplayer.
+     *
      * @return If the overlay must be shown, even though the player type hides it.
      */
     public static boolean showInPip(String overlayName, Enum<?> playerType) {
-        boolean show = !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(playerType.name());
-        if (CaptionPlaybackTrace.enabled() && CAPTIONS_OVERLAY.equals(overlayName)) {
-            CaptionPlaybackTrace.legacyGate(playerType, show);
-        }
-        return show;
-    }
-
-    /** Called only for the native captions view at the watch player's attachment gate. */
-    public static boolean allowMiniplayerCaptions(View overlay, boolean nativeAllowed) {
-        boolean allowed = nativeAllowed;
-        if (!allowed && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
-            Activity activity = Utils.getActivity();
-            allowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
-                    || activity != null && !activity.isInPictureInPictureMode();
-        }
-        CaptionPlaybackTrace.miniplayerGate(overlay, nativeAllowed, allowed);
-        return allowed;
+        if (!CAPTIONS_OVERLAY.equals(overlayName)) return false;
+        String type = playerType.name();
+        if ("WATCH_WHILE_MINIMIZED".equals(type)) return true;
+        return !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(type);
     }
 
     /**

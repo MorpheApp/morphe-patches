@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4149
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -53,51 +50,12 @@ public final class CaptionViewportPolicy {
         return percentage == DEFAULT_SCALE_PERCENTAGE ? size : size * percentage / DEFAULT_SCALE_PERCENTAGE;
     }
 
-    /** Places an authored anchor inside the alternate presenter's 15% safe-area margins. */
-    static int publisherWindowLeft(int viewportWidth, int windowWidth, int anchor, int percent, int nativeLeft) {
-        if (viewportWidth <= 0 || windowWidth <= 0 || percent < 0 || percent > 100) return nativeLeft;
-        int inset = viewportWidth * 15 / 100 / 2;
-        int x = inset + (viewportWidth * 85 / 100) * percent / 100;
-        return switch (anchor & 7) {
-            case 1 -> x;
-            case 2 -> x - windowWidth / 2;
-            case 4 -> x - windowWidth;
-            default -> nativeLeft;
-        };
-    }
-
-    static int limitWindowWidth(int nativeWidth, int visibleWidth, int horizontalPadding, int percentage) {
-        int nativeTextWidth = nativeWidth - horizontalPadding;
-        if (nativeTextWidth <= 0) return nativeWidth;
-        int reference = visibleWidth > horizontalPadding ? visibleWidth : nativeWidth;
-        int textWidth = reference - horizontalPadding;
-        int limitedTextWidth = (int) ((textWidth * (long) percentage + 50) / 100);
-        return Math.min(nativeWidth, horizontalPadding + Math.max(1, limitedTextWidth));
-    }
-
-    static boolean dualPartNeedsLayout(boolean reset, boolean metricsChanged, boolean appearanceChanged,
-                                       boolean textChanged, boolean pendingChanged, boolean layoutMissing) {
-        return reset || metricsChanged || appearanceChanged || textChanged || pendingChanged || layoutMissing;
-    }
-
-    static boolean dualPartNeedsInvalidate(boolean textChanged, boolean metricsChanged, boolean appearanceChanged,
-                                           boolean styleChanged, boolean foregroundChanged,
-                                           boolean lineBackgroundChanged) {
-        return textChanged || metricsChanged || appearanceChanged || styleChanged
-                || foregroundChanged || lineBackgroundChanged;
-    }
-
-    static boolean dualOverlayNeedsForceLayout(boolean wasVisible, boolean childrenOrPlacementChanged) {
-        // A GONE -> VISIBLE transition already requests layout on the overlay's parent.
-        return wasVisible && childrenOrPlacementChanged;
-    }
-
-    static boolean dualWindowBackgroundChanged(boolean initialized, int previousColor, int nextColor) {
-        return !initialized || previousColor != nextColor;
-    }
-
-    public static boolean automaticWidthEnabled(int mode, boolean hasSavedWidth, boolean nonDefaultWidth) {
-        return mode == 1 || mode != 0 && !hasSavedWidth && !nonDefaultWidth;
+    /**
+     * @return Width of a caption window that is at most as wide as the visible video.
+     */
+    static int limitWindowWidth(int nativeWidth, int visibleWidth, int horizontalPadding) {
+        if (nativeWidth <= horizontalPadding || visibleWidth <= horizontalPadding) return nativeWidth;
+        return Math.min(nativeWidth, visibleWidth);
     }
 
     static int preferredReadingWidth(int cap, float typicalGlyphWidth) {
@@ -127,12 +85,6 @@ public final class CaptionViewportPolicy {
         int left = (int) Math.ceil(video.left());
         int right = (int) Math.floor(video.right());
         return left + (right - left - width) / 2;
-    }
-
-    /** Old percentages used the 85% placement area before fixed padding was removed. */
-    public static int migrateSafeWidth(int oldPercentage) {
-        int bounded = Math.max(60, Math.min(100, oldPercentage));
-        return (bounded * 85 + 50) / 100;
     }
 
     record VerticalBounds(int top, int bottom) {
@@ -180,18 +132,7 @@ public final class CaptionViewportPolicy {
                 Math.min(height - paddingBottom, nativeInset + nativeHeight));
     }
 
-    static float positionOffset(int percentage, float top, float bottom, int safeTop, int safeBottom) {
-        float travel = safeBottom - safeTop - (bottom - top);
-        // Retain native placement when no measured group fits.
-        if (percentage < 0 || !(top < bottom) || safeBottom <= safeTop || travel < 0) return 0;
-        return safeTop + travel * ((100 - percentage) / 100f) - top;
-    }
-
-    record VideoSize(int width, int height) {
-        double aspect() { return width / (double) height; }
-    }
-
-    private final LinkedHashMap<String, VideoSize> aspects = new LinkedHashMap<>(32, 0.75f, true);
+    private final LinkedHashMap<String, Double> aspects = new LinkedHashMap<>(32, 0.75f, true);
     private String selected;
 
     synchronized boolean select(String videoId) {
@@ -210,9 +151,9 @@ public final class CaptionViewportPolicy {
                 || height > 16384) return false;
         final double aspect = width / (double) height;
         if (aspect < 0.1 || aspect > 10) return false;
-        VideoSize previousSize = aspects.put(videoId, new VideoSize(width, height));
+        Double previous = aspects.put(videoId, aspect);
         if (aspects.size() > 32) {
-            Iterator<Map.Entry<String, VideoSize>> iterator = aspects.entrySet().iterator();
+            Iterator<Map.Entry<String, Double>> iterator = aspects.entrySet().iterator();
             while (iterator.hasNext()) {
                 if (!iterator.next().getKey().equals(selected)) {
                     iterator.remove();
@@ -220,16 +161,15 @@ public final class CaptionViewportPolicy {
                 }
             }
         }
-        return videoId.equals(selected) && (previousSize == null || previousSize.aspect() != aspect);
+        return videoId.equals(selected) && !Objects.equals(previous, aspect);
     }
 
+    /**
+     * @return Aspect ratio of the selected video, or 0 if it is not known.
+     */
     synchronized double aspect() {
-        VideoSize size = videoSize();
-        return size == null ? 0 : size.aspect();
-    }
-
-    synchronized VideoSize videoSize() {
-        return selected == null ? null : aspects.get(selected);
+        Double aspect = selected == null ? null : aspects.get(selected);
+        return aspect == null ? 0 : aspect;
     }
 
     synchronized int height(int width, int height, boolean fullscreenFit, boolean landscapeTransition) {

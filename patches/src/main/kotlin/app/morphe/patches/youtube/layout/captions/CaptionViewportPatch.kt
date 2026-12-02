@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4149
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.patches.youtube.layout.captions
@@ -34,9 +31,7 @@ internal val captionViewportPatch = patch(
 
     execute {
         if (!is_21_10_or_greater) {
-            return@execute java.util.logging.Logger.getLogger(this::class.java.name).warning(
-                "Caption viewport requires YouTube 21.10+"
-            )
+            return@execute
         }
 
         hookBackgroundPlayVideoId("$EXTENSION_CLASS->onVideoId(Ljava/lang/String;)V")

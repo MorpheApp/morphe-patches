@@ -124,23 +124,6 @@ internal object TimedTextSegmentElementFingerprint : Fingerprint(
     )
 )
 
-/** Native <pen> handler, locating the script-offset field and the authored foreground assignment. */
-internal object TimedTextPenDefinitionFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("Ljava/util/Deque;", "Lorg/xml/sax/Attributes;", "Ljava/lang/String;"),
-    filters = listOf(
-        string("of"),
-        fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterWithin(7)),
-        string("fc"),
-        string("#FFFFFF", location = MatchAfterWithin(5)),
-        methodCall(parameters = listOf("Lorg/xml/sax/Attributes;", "Ljava/lang/String;", "[Ljava/lang/String;"),
-            returnType = "Ljava/lang/String;", location = MatchAfterImmediately()),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/String;", location = MatchAfterImmediately()),
-        string("fo"),
-    ),
-)
-
 /**
  * Parses a cached caption track file.
  */
@@ -371,9 +354,18 @@ internal object CaptionTracksManagerTranslationSourceFingerprint : Fingerprint(
     )
 )
 
-/** Identifies the audio list checked by the direct-caption getter. */
-internal class CaptionAudioCatalogFingerprint(
-    metadata: FieldReference, captions: FieldReference, selectedAudio: FieldReference,
+/**
+ * Audio track change of the subtitle manager. Finds the new audio track in the caption metadata,
+ * then selects the caption track of the new audio track that matches the selected caption track.
+ *
+ * @param metadataField Caption metadata field of the caption tracks manager.
+ * @param audioTrackField Current audio track field of the caption tracks manager.
+ * @param trackType Caption track class.
+ */
+internal class CaptionAudioTrackChangeFingerprint(
+    metadataField: FieldReference,
+    audioTrackField: FieldReference,
+    trackType: String
 ) : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;"),
@@ -1015,23 +1007,6 @@ internal object CaptionDefaultSettingsFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", type = { captionSettingsType })
     )
 )
-
-/** The fields the native row uses before falling back to Android's background. */
-internal fun getCaptionAuthoredBackgroundFingerprint(cueType: String, settingsType: String) = object : Fingerprint(
-    classFingerprint = CaptionWindowBackgroundColorFingerprint,
-    returnType = "I",
-    parameters = emptyList(),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = cueType),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = cueType, type = settingsType),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = settingsType, type = "L",
-            location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
-        methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
-        methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
-    ),
-) {}
 
 /**
  * Returns the caption cues shown at a video time. The cues are of [CaptionCueToStringFingerprint].

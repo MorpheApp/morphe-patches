@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4149
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -66,33 +63,24 @@ final class StableCaptionBlockPolicy {
 
     private record SourceRow(long firstAtomTime, long lastAtomTime, String text) {}
 
-    private record ParagraphTiming(long start, long duration, int segments, int timedSegments,
-                                   int distinctStarts, int firstAtom, int lastAtom, int newAtoms) {}
-
-    record FitRejection(int from, int to, int limit, int measuredPrefixEnd, String reason) {}
-
     @SuppressWarnings("ClassCanBeRecord")
     static final class Block {
         final long start, end;
         final String text;
         final boolean fits;
+        /** Planned layout width, or 0 for the full row width. */
         final int layoutWidth;
-        final int sourceTarget;
-        @Nullable final FitRejection rejection;
 
         Block(long start, long end, String text, boolean fits) {
-            this(start, end, text, fits, 0, 0, null);
+            this(start, end, text, fits, 0);
         }
 
-        private Block(long start, long end, String text, boolean fits, int layoutWidth, int sourceTarget,
-                      @Nullable FitRejection rejection) {
+        private Block(long start, long end, String text, boolean fits, int layoutWidth) {
             this.start = start;
             this.end = end;
             this.text = text;
             this.fits = fits;
             this.layoutWidth = layoutWidth;
-            this.sourceTarget = sourceTarget;
-            this.rejection = rejection;
         }
     }
 
@@ -112,24 +100,15 @@ final class StableCaptionBlockPolicy {
 
     private final List<Atom> atoms;
     private final List<SourceRow> sourceRows;
-    private final List<ParagraphTiming> paragraphTimings;
-    final boolean preserveNativeWindow;
     private final int[] characters;
     private final boolean[] boundaries;
     @Nullable
     private List<Block> sourcePlan;
     private boolean sourcePlanCompact;
 
-    private StableCaptionBlockPolicy(List<Atom> atoms, List<SourceRow> sourceRows, boolean preserveNativeWindow) {
-        this(atoms, sourceRows, preserveNativeWindow, List.of());
-    }
-
-    private StableCaptionBlockPolicy(List<Atom> atoms, List<SourceRow> sourceRows,
-                                     boolean preserveNativeWindow, List<ParagraphTiming> paragraphTimings) {
-        this.paragraphTimings = paragraphTimings;
+    private StableCaptionBlockPolicy(List<Atom> atoms, List<SourceRow> sourceRows) {
         this.atoms = List.copyOf(atoms);
         this.sourceRows = List.copyOf(sourceRows);
-        this.preserveNativeWindow = preserveNativeWindow;
         characters = new int[atoms.size() + 1];
         boundaries = new boolean[atoms.size() + 1];
         int[] offsets = new int[atoms.size()];
@@ -229,7 +208,7 @@ final class StableCaptionBlockPolicy {
             if (atoms.size() >= MAX_ATOMS) return null;
             atoms.add(new Atom(start, end, text, true));
         }
-        return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, List.of(), false);
+        return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, List.of());
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -237,25 +216,19 @@ final class StableCaptionBlockPolicy {
         return !element.hasAttribute(name) || element.getAttribute(name).equals(value);
     }
 
+    /**
+     * Parses timed paragraphs, or a single native wrap window that renders the same as the default window.
+     */
     static StableCaptionBlockPolicy parse(Document d) {
-        return parse(d, false, false, true);
-    }
-
-    static StableCaptionBlockPolicy parseForStableBlocks(Document d, boolean verifiedWindowSchema) {
-        return parseForStableBlocks(d, verifiedWindowSchema, false);
-    }
-
-    static StableCaptionBlockPolicy parseForStableBlocks(Document d, boolean verifiedWindowSchema,
-                                                         boolean traceFit) {
-        StableCaptionBlockPolicy strict = parse(d, false, false, true, traceFit);
+        StableCaptionBlockPolicy strict = parse(d, false, false, true);
         if (strict != null || d == null) return strict;
         NodeList windows = d.getElementsByTagName("w");
         if (windows.getLength() != 1) return null;
         Element window = (Element) windows.item(0);
         if (!attributes(window, "id", "t", "wp", "ws") || !children(window).isEmpty()) return null;
         if ((window.hasAttribute("wp") || window.hasAttribute("ws"))
-                && (!verifiedWindowSchema || !compatibleWrapWindow(d, window))) return null;
-        return parse(d, true, false, true, traceFit);
+                && !compatibleWrapWindow(d, window)) return null;
+        return parse(d, true, false, true);
     }
 
     private static boolean compatibleWrapWindow(Document document, Element window) {
@@ -272,8 +245,8 @@ final class StableCaptionBlockPolicy {
         }
         if (!window.hasAttribute("ws")) return true;
         Element style = windowDefinition(document, window, "ws");
-        // The verified native WS parser only consumes the fields below plus id. Other
-        // attributes are ignored by that parser, so they cannot change the native cue.
+        // The native window style parser only reads the fields below and the id. Other
+        // attributes cannot change the native cue.
         return style != null && !style.hasAttribute("ws")
                 && (defaultValue(style, "mh", "0") || defaultValue(style, "mh", "2"))
                 && (defaultValue(style, "ju", "2") || defaultValue(style, "ju", "0"))
@@ -282,6 +255,7 @@ final class StableCaptionBlockPolicy {
                 && !style.hasAttribute("wbt") && !style.hasAttribute("wbc");
     }
 
+    @Nullable
     private static Element windowDefinition(Document document, Element window, String tag) {
         long id = number(window, tag);
         if (id <= 0 || id > Integer.MAX_VALUE || !window.getAttribute(tag).equals(Long.toString(id)))
@@ -310,11 +284,6 @@ final class StableCaptionBlockPolicy {
 
     private static StableCaptionBlockPolicy parse(Document d, boolean source, boolean manual,
                                                   boolean measureSource) {
-        return parse(d, source, manual, measureSource, false);
-    }
-
-    private static StableCaptionBlockPolicy parse(Document d, boolean source, boolean manual,
-                                                  boolean measureSource, boolean traceFit) {
         try {
             if (d == null || d.getElementsByTagName("pen").getLength() != 0) return null;
             Element root = d.getDocumentElement(), body = null;
@@ -327,17 +296,15 @@ final class StableCaptionBlockPolicy {
             String window = manual ? "" : null;
             List<Atom> atoms = new ArrayList<>();
             List<SourceRow> sourceRows = new ArrayList<>();
-            List<ParagraphTiming> timings = traceFit ? new ArrayList<>() : List.of();
             long previousParagraph = -1;
             boolean barrier = false;
-            boolean preserveNativeWindow = false;
             for (Element e : children(body)) {
                 if (e.getTagName().equals("w")) {
                     if (window != null && !window.isEmpty() || number(e, "t") != 0 || e.getAttribute("id").isEmpty())
                         return null;
                     window = e.getAttribute("id");
-                    preserveNativeWindow = source && measureSource && (e.hasAttribute("wp") || e.hasAttribute("ws"));
-                    measureSource = measureSource && (preserveNativeWindow || isCenteredSourceWindow(d, e));
+                    boolean wrapWindow = source && (e.hasAttribute("wp") || e.hasAttribute("ws"));
+                    measureSource = measureSource && (wrapWindow || isCenteredSourceWindow(d, e));
                     continue;
                 }
                 if (window == null
@@ -372,7 +339,6 @@ final class StableCaptionBlockPolicy {
                 int before = atoms.size();
                 Atom previous = before == 0 ? null : atoms.get(before - 1);
                 long previousOffset = -1;
-                int timedSegments = 0, distinctStarts = 0;
                 boolean first = true;
                 StringBuilder whitespace = new StringBuilder();
                 if (segments.isEmpty()) {
@@ -391,10 +357,6 @@ final class StableCaptionBlockPolicy {
                                 || !attributes(segment, "t", "p", "ac")) return null;
                         long offset = segment.hasAttribute("t") ? number(segment, "t") : 0;
                         if (offset < 0 || offset < previousOffset || offset >= duration) return null;
-                        if (traceFit) {
-                            if (segment.hasAttribute("t")) timedSegments++;
-                            if (offset != previousOffset) distinctStarts++;
-                        }
                         previousOffset = offset;
                         String text = segment.getTextContent();
                         if (source) text = text.replaceAll("[\\r\\n]+", " ");
@@ -415,18 +377,11 @@ final class StableCaptionBlockPolicy {
                     }
                 }
                 int firstAtom = previous != null && previous != atoms.get(before - 1) ? before - 1 : before;
-                if (traceFit && firstAtom < atoms.size()) {
-                    timings.add(new ParagraphTiming(start, duration, segments.size(), timedSegments,
-                            distinctStarts, firstAtom, atoms.size() - 1, atoms.size() - before));
-                }
-                if (measureSource) {
-                    if (firstAtom < atoms.size()) {
-                        String row = segments.isEmpty() ? e.getTextContent().strip()
-                                : sourceRowText(segments);
-                        if (!row.isEmpty()) {
-                            sourceRows.add(new SourceRow(atoms.get(firstAtom).start,
-                                    atoms.get(atoms.size() - 1).start, row));
-                        }
+                if (measureSource && firstAtom < atoms.size()) {
+                    String row = segments.isEmpty() ? e.getTextContent().strip() : sourceRowText(segments);
+                    if (!row.isEmpty()) {
+                        sourceRows.add(new SourceRow(atoms.get(firstAtom).start,
+                                atoms.get(atoms.size() - 1).start, row));
                     }
                 }
                 if (atoms.size() == before && !atoms.isEmpty()) {
@@ -441,7 +396,7 @@ final class StableCaptionBlockPolicy {
                     barrier = false;
                 }
             }
-            return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, sourceRows, preserveNativeWindow, timings);
+            return atoms.isEmpty() ? null : new StableCaptionBlockPolicy(atoms, sourceRows);
         } catch (RuntimeException ex) {
             Logger.printException(() -> "parse failure", ex);
             return null;
@@ -579,10 +534,6 @@ final class StableCaptionBlockPolicy {
         return plan(fit, false);
     }
 
-    String traceSource() {
-        return "atoms=" + atoms.size() + " sourceRows=" + sourceRows.size();
-    }
-
     /** Keep the timing plan, then lay out each block against the source rows it spans. */
     List<Block> planDisplay(int limit, Measure measure) {
         return planDisplay(limit, limit, false, measure);
@@ -602,7 +553,7 @@ final class StableCaptionBlockPolicy {
             }
             if (automatic) {
                 int width = automaticDisplayWidth(preferred, limit, w -> measure.measure(block.text, w, false));
-                display.add(new Block(block.start, block.end, block.text, true, width, preferred, null));
+                display.add(new Block(block.start, block.end, block.text, true, width));
                 continue;
             }
             while (row < sourceRows.size() && sourceRows.get(row).lastAtomTime < block.start) row++;
@@ -614,7 +565,7 @@ final class StableCaptionBlockPolicy {
                 target = Math.max(target, widths[i]);
             }
             int width = displayWidth(block.text, target == 0 ? limit : Math.min(target, limit), limit, measure);
-            display.add(new Block(block.start, block.end, block.text, true, width, target, null));
+            display.add(new Block(block.start, block.end, block.text, true, width));
         }
         return List.copyOf(display);
     }
@@ -676,7 +627,6 @@ final class StableCaptionBlockPolicy {
         int size = atoms.size();
         int[] next = new int[size];
         boolean[] supported = new boolean[size];
-        FitRejection[] rejections = !source && !paragraphTimings.isEmpty() ? new FitRejection[size] : null;
         long[] shortfall = new long[size + 1];
         double[] cost = new double[size + 1];
         for (int from = size - 1; from >= 0; from--) {
@@ -720,11 +670,6 @@ final class StableCaptionBlockPolicy {
                 while (to < size && !boundary(to) && (!source
                         || !atoms.get(to).barrierBefore
                                 && atoms.get(to).start - atoms.get(to - 1).end <= MAX_GAP_MS)) to++;
-                if (rejections != null) {
-                    String reason = best > from ? "noValidBoundaryInFittingPrefix"
-                            : bounded(from, from + 1) ? "noMeasuredFit" : "lengthLimit";
-                    rejections[from] = new FitRejection(from, to, limit, best, reason);
-                }
                 next[from] = to;
                 bestShort = durationCost(blockEnd(to) - atoms.get(from).start, readableDisplay) + shortfall[to];
                 bestCost = cost[to] + 40;
@@ -735,16 +680,7 @@ final class StableCaptionBlockPolicy {
         List<Block> out = new ArrayList<>();
         for (int from = 0; from < size; from = next[from]) {
             Block b = block(from, next[from], supported[from]);
-            if (b.fits && !fit.fits(b.text)) {
-                b = block(from, next[from], false);
-                if (rejections != null) {
-                    rejections[from] = new FitRejection(from, next[from], next[from], from, "fitRecheck");
-                }
-            }
-            if (rejections != null && rejections[from] != null) {
-                b = new Block(b.start, b.end, b.text, false, 0, 0, rejections[from]);
-            }
-            out.add(b);
+            out.add(b.fits && !fit.fits(b.text) ? block(from, next[from], false) : b);
         }
         return List.copyOf(out);
     }
@@ -773,51 +709,6 @@ final class StableCaptionBlockPolicy {
             end -= Character.charCount(ch);
         }
         return 135;
-    }
-
-    /** Format structural diagnostics for one observed rejection, without retaining source XML. */
-    String describeFitRejection(Block block, int width, Measure measure) {
-        FitRejection rejected = block.rejection;
-        if (rejected == null) return "reason=unavailable";
-        Lines measured = measure.measure(block.text, width, false);
-        StringBuilder result = new StringBuilder("reason=").append(rejected.reason)
-                .append(" candidateStartMs=").append(block.start).append(" candidateEndMs=").append(block.end)
-                .append(" rowPx=").append(width).append(" lines=").append(measured.count)
-                .append(" widestPx=").append(measured.widest)
-                .append(" exceedsLines=").append(measured.count > 2)
-                .append(" exceedsWidth=").append(measured.widest > width)
-                .append(" fittingPrefixAtoms=").append(rejected.measuredPrefixEnd - rejected.from)
-                .append(" boundaryMs=[");
-        int count = 0;
-        for (int to = rejected.from + 1; to <= rejected.limit; to++) {
-            if (!boundary(to) || !bounded(rejected.from, to)
-                    || blockEnd(to) <= block.start) continue;
-            if (count++ < 8) result.append(blockEnd(to)).append(',');
-        }
-        result.append("] boundaryCount=").append(count);
-        int low = 0, high = paragraphTimings.size();
-        while (low < high) {
-            int mid = (low + high) >>> 1;
-            if (paragraphTimings.get(mid).lastAtom < rejected.from) low = mid + 1;
-            else high = mid;
-        }
-        count = 0;
-        for (int i = low; i < paragraphTimings.size(); i++) {
-            ParagraphTiming paragraph = paragraphTimings.get(i);
-            if (paragraph.firstAtom >= rejected.to) break;
-            if (count++ == 3) {
-                result.append(" moreParagraphs=true");
-                break;
-            }
-            result.append(" p={startMs=").append(paragraph.start)
-                    .append(" durationMs=").append(paragraph.duration)
-                    .append(" segments=").append(paragraph.segments)
-                    .append(" timedSegments=").append(paragraph.timedSegments)
-                    .append(" distinctSegmentStarts=").append(paragraph.distinctStarts)
-                    .append(" atoms=").append(paragraph.lastAtom - paragraph.firstAtom + 1)
-                    .append(" newAtoms=").append(paragraph.newAtoms).append('}');
-        }
-        return result.toString();
     }
 
     /** Native timeline template used only while source text or a bounded borrowed gap is active. */

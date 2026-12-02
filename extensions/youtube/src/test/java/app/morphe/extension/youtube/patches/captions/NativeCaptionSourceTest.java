@@ -23,6 +23,8 @@ public class NativeCaptionSourceTest {
     record Cue(String visible, String full, boolean shown) implements StableCaptionBlocks.Cue {
         Cue(String visible, String full) { this(visible, full, true); }
         public boolean patch_isCaptionVisible() { return shown; }
+        public boolean patch_hasDefaultCaptionHorizontalPlacement() { return false; }
+        public boolean patch_hasDefaultCaptionPlacement() { return false; }
         public int patch_getCaptionId() { return 0; }
         public CharSequence patch_getOriginalCaptionVisible() { return visible; }
         public CharSequence patch_getOriginalCaptionFull() { return full; }
@@ -84,7 +86,6 @@ public class NativeCaptionSourceTest {
         LongFunction<List<?>> sample = time -> time % 3000 == 0 ? even : odd;
         var accepted = read(timeline(longCaptionEvents(atomLimit + 1), sample));
         assertNotNull(accepted);
-        assertTrue(accepted.traceSource().startsWith("atoms=" + atomLimit + " "));
         assertNull(read(timeline(longCaptionEvents(atomLimit + 2), sample)));
     }
 

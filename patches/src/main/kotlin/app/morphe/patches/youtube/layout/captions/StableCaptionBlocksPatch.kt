@@ -3,16 +3,10 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4149
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.patches.youtube.layout.captions
 
-import app.morphe.patches.youtube.misc.playservice.is_21_33_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
-import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -40,7 +34,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import java.util.logging.Logger
@@ -154,37 +147,6 @@ internal val stableCaptionBlocksPatch = patch(
                     return v0
                 """
             )
-
-            val authoredBackground = getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type)
-                .matchAllOrNull()?.singleOrNull()
-            if (authoredBackground != null) {
-                val background = authoredBackground.instructionMatches
-                check(background[1].fieldReference == settingsField)
-                val style = background[2].fieldReference
-                val color = background[3].fieldReference
-                val opacity = background[5].fieldReference
-                check(style.type == color.definingClass && style.type == opacity.definingClass && color != opacity)
-                addPatchInterface(
-                    EXTENSION_CUE_INTERFACE,
-                    "patch_hasAuthoredCaptionBackground",
-                    """
-                        iget-object v0, p0, $settingsField
-                        if-eqz v0, :absent
-                        iget-object v0, v0, $style
-                        if-eqz v0, :absent
-                        iget-object v1, v0, $color
-                        if-nez v1, :authored
-                        iget-object v1, v0, $opacity
-                        if-eqz v1, :absent
-                        :authored
-                        const/4 v0, 0x1
-                        return v0
-                        :absent
-                        const/4 v0, 0x0
-                        return v0
-                    """,
-                )
-            }
 
             val compareAnchors = anchorFields.joinToString("\n") { field ->
                 val read = if (field.type == "Z") "iget-boolean" else "iget"
@@ -444,24 +406,13 @@ internal val stableCaptionBlocksPatch = patch(
         // The overlay can shrink without a new layout of its caption windows,
         // such as in picture-in-picture while the video is paused.
         val viewportLayout = getCaptionOverlayLayoutFingerprint(cueType)
-        val dimensions = viewportLayout.instructionMatches.take(4)
-        val (xInset, yInset, innerWidth, innerHeight) = dimensions.map { it.methodReference }
-        val (xInsetCall, yInsetCall, widthCall, heightCall) = dimensions.map {
-            it.getInstruction<FiveRegisterInstruction>()
-        }
-        check(xInset == yInset && innerWidth == innerHeight && xInset != innerWidth &&
-                dimensions.all {
-                    it.instruction.opcode == Opcode.INVOKE_VIRTUAL &&
-                        it.getInstruction<FiveRegisterInstruction>().registerCount == 2
-                } &&
-                listOf(xInsetCall, yInsetCall, widthCall, heightCall).all {
-                    it.registerC == xInsetCall.registerC
-                } && xInsetCall.registerD == widthCall.registerD &&
-                yInsetCall.registerD == heightCall.registerD && xInsetCall.registerD != yInsetCall.registerD) {
-            "Caption viewport layout no longer applies matching inset/size calls on both axes"
+        // The overlay calls the same inset and size methods for each axis.
+        val (inset, yInset, size, ySize) = viewportLayout.instructionMatches.take(4).map { it.methodReference }
+        check(inset == yInset && size == ySize && inset != size) {
+            "Unexpected caption viewport inset and size calls"
         }
         mutableClassDefBy(viewportLayout.classDef.type).apply {
-            listOf("patch_getCaptionSafeInset" to yInset, "patch_getCaptionSafeSize" to innerHeight)
+            listOf("patch_getCaptionSafeInset" to inset, "patch_getCaptionSafeSize" to size)
                 .forEach { (name, method) ->
                     addPatchInterface(
                         EXTENSION_VIEWPORT_INTERFACE,
@@ -515,7 +466,7 @@ internal val stableCaptionBlocksPatch = patch(
                     addInstructions(
                         indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
                         """
-                            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->takeState(Ljava/lang/Object;)$EXTENSION_STATE_CLASS
+                            invoke-static {}, $EXTENSION_CLASS->takeState()$EXTENSION_STATE_CLASS
                             move-result-object v0
                             iput-object v0, p0, $stateField
                         """

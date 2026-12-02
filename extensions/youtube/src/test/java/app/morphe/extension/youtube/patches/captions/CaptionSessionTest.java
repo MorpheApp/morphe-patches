@@ -44,7 +44,7 @@ public class CaptionSessionTest {
     public void bilingualWidthUsesExistingPairSpaceWithoutRetimingOrTranslatingAgain() throws Exception {
         try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
             assertNotNull(fixture);
-            var policy = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(fixture.readAllBytes()), true);
+            var policy = StableCaptionBlockPolicy.parse(CaptionXml.read(fixture.readAllBytes()));
             assertNotNull(policy);
             String translation = "Eine kurze deutsche Übersetzung im Beispiel.";
             AtomicInteger requests = new AtomicInteger();
@@ -113,38 +113,9 @@ public class CaptionSessionTest {
         void run() { while (!queue.isEmpty()) queue.remove().run(); }
     }
 
-    @Test public void originalSecondaryWithoutDirectTrackTranslatesTheSourceOnItsExistingClock() {
-        String video = "26P1KyvrmjI";
-        try {
-            var metadata = new CaptionOriginalLanguage.Resolution("pt-pt", CaptionOriginalLanguage.Evidence.VERIFIED);
-            assertTrue(CaptionOriginalLanguage.Catalog.record(video, metadata));
-            assertFalse(CaptionOriginalLanguage.Catalog.record(video, metadata));
-            String original = CaptionOriginalLanguage.forVideo(video);
-            String secondary = CaptionTracks.originalSecondaryOutput(original, "en", "en", false, true);
-            assertEquals("pt-pt", secondary);
-            assertNull(CaptionTracks.originalSecondaryOutput(original, "en", "pt-pt", false, true));
-            assertNull(CaptionTracks.originalSecondaryOutput(null, "en", "en", false, true));
-            Jobs jobs = new Jobs();
-            List<String> requests = new ArrayList<>();
-            var session = new CaptionSession(SOURCE, "en", "en", secondary, (from, to, texts) -> {
-                requests.add(from + ":" + to);
-                return texts.stream().map(text -> to + ":" + text).toList();
-            }, jobs, () -> {}, () -> {});
-            session.demand(0);
-            jobs.run();
-            var cue = session.snapshot(100);
-            assertEquals(List.of("en:pt-pt"), requests);
-            assertEquals("first source", cue.primary);
-            assertEquals("pt-pt:first source", cue.secondary);
-            assertEquals(0L, cue.start);
-            assertNull(session.snapshot(3500));
-        } finally {
-            CaptionOriginalLanguage.Catalog.record(video, null);
-        }
-    }
 
     @Test public void audioLinkedEnglishAsrIsReusedWhenTurkishIsPrimary() {
-        String secondary = CaptionTracks.originalSecondaryOutput("en", "en", "tr", false, false);
+        String secondary = "en";
         Jobs jobs = new Jobs();
         List<String> requests = new ArrayList<>();
         var session = new CaptionSession(SOURCE, "en", "tr", secondary, (from, to, texts) -> {

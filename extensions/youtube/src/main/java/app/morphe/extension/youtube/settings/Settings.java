@@ -97,7 +97,6 @@ import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility;
-import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter.HideAmbientModeFlyoutMenuAvailability;
@@ -629,43 +628,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SECONDARY_CAPTION_LANGUAGE = new StringSetting("morphe_secondary_caption_language", "off", true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final IntegerSetting CAPTION_SCALE = new IntegerSetting("morphe_caption_scale", 100, true);
-    // Retain the old key for settings backups. Its dp value cannot be mapped to a viewport percentage.
-    private static final IntegerSetting LEGACY_CAPTION_VERTICAL_OFFSET =
-            new IntegerSetting("morphe_caption_vertical_offset", 0, true);
-    public static final IntegerSetting CAPTION_POSITION = new IntegerSetting("morphe_caption_position", -1);
-
-    private static final IntegerSetting DEPRECATED_CAPTION_WIDTH = new IntegerSetting("morphe_caption_width", 100, true);
-    private static final IntegerSetting DEPRECATED_SAFE_CAPTION_WIDTH =
-            new IntegerSetting("morphe_caption_width_percent", 55, true);
-    public static final IntegerSetting CAPTION_WIDTH = new IntegerSetting("morphe_caption_width_native_percent", 100);
-    public static final IntegerSetting BILINGUAL_CAPTION_SCALE = new IntegerSetting("morphe_bilingual_caption_scale", 100, true);
-    public static final IntegerSetting BILINGUAL_CAPTION_WIDTH = new IntegerSetting("morphe_bilingual_caption_width", 100);
-    // -1 resolves against the presence of the old key, including settings restored from backups.
-    public static final IntegerSetting CAPTION_WIDTH_MODE = new IntegerSetting("morphe_caption_width_mode", -1);
-    public static final IntegerSetting BILINGUAL_CAPTION_WIDTH_MODE =
-            new IntegerSetting("morphe_bilingual_caption_width_mode", -1);
-
-    public static boolean automaticCaptionWidth(boolean bilingual, int mode) {
-        IntegerSetting manual = bilingual ? BILINGUAL_CAPTION_WIDTH : CAPTION_WIDTH;
-        return CaptionViewportPolicy.automaticWidthEnabled(mode,
-                Setting.preferences.preferences.contains(manual.key), manual.get() != manual.defaultValue);
-    }
-
-    public static final IntegerSetting BILINGUAL_CAPTION_POSITION = new IntegerSetting("morphe_bilingual_caption_position", -1);
-    public static final StringSetting CAPTION_STYLE = new StringSetting("morphe_caption_style_profile", "", true);
-    public static final StringSetting BILINGUAL_CAPTION_STYLE = new StringSetting("morphe_bilingual_caption_style_profile", "", true);
-    public static final BooleanSetting BILINGUAL_CAPTION_INDEPENDENT =
-            new BooleanSetting("morphe_bilingual_caption_independent", FALSE);
-    public static final StringSetting BILINGUAL_SECONDARY_CAPTION_STYLE =
-            new StringSetting("morphe_bilingual_secondary_caption_style", "");
-    public static final IntegerSetting BILINGUAL_SECONDARY_CAPTION_SCALE =
-            new IntegerSetting("morphe_bilingual_secondary_caption_scale", -1);
-    public static final IntegerSetting BILINGUAL_CAPTION_GAP =
-            new IntegerSetting("morphe_bilingual_caption_gap", -1);
-    public static final BooleanSetting BILINGUAL_PRIMARY_BELOW =
-            new BooleanSetting("morphe_bilingual_primary_below", FALSE);
-    private static final BooleanSetting CAPTION_APPEARANCE_PROFILES_MIGRATED =
-            new BooleanSetting("morphe_caption_appearance_profiles_migrated", FALSE, false, false);
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
@@ -1288,28 +1250,6 @@ public class Settings extends SharedYouTubeSettings {
             DEPRECATED_DISABLE_CONTINUE_WATCHING_PROMPT.resetToDefault();
         }
 
-        // Each old key has its own native-width sentinel. Only migrate explicit limits.
-        if (!DEPRECATED_SAFE_CAPTION_WIDTH.isSetToDefault() || !DEPRECATED_CAPTION_WIDTH.isSetToDefault()) {
-            if (!Setting.preferences.preferences.contains(CAPTION_WIDTH.key) && CAPTION_WIDTH.isSetToDefault()) {
-                int safeWidth = DEPRECATED_SAFE_CAPTION_WIDTH.isSetToDefault()
-                        ? DEPRECATED_CAPTION_WIDTH.get() : DEPRECATED_SAFE_CAPTION_WIDTH.get();
-                CAPTION_WIDTH.save(CaptionViewportPolicy.migrateSafeWidth(safeWidth));
-            }
-            DEPRECATED_SAFE_CAPTION_WIDTH.resetToDefault();
-            DEPRECATED_CAPTION_WIDTH.resetToDefault();
-        }
-        migrateAutoCaptionsDefault();
-        if (!CAPTION_APPEARANCE_PROFILES_MIGRATED.get()) {
-            if (BILINGUAL_CAPTION_SCALE.isSetToDefault()) BILINGUAL_CAPTION_SCALE.save(CAPTION_SCALE.get());
-            if (!Setting.preferences.preferences.contains(BILINGUAL_CAPTION_WIDTH.key)
-                    && BILINGUAL_CAPTION_WIDTH.isSetToDefault() && BILINGUAL_CAPTION_WIDTH_MODE.get() == -1
-                    && !automaticCaptionWidth(false, CAPTION_WIDTH_MODE.get())) {
-                BILINGUAL_CAPTION_WIDTH_MODE.save(0);
-                BILINGUAL_CAPTION_WIDTH.save(CAPTION_WIDTH.get());
-            }
-            if (BILINGUAL_CAPTION_POSITION.isSetToDefault()) BILINGUAL_CAPTION_POSITION.save(CAPTION_POSITION.get());
-            CAPTION_APPEARANCE_PROFILES_MIGRATED.save(TRUE);
-        }
         migrateOldSettingToNew(DEPRECATED_BYPASS_URL_REDIRECTS, BYPASS_LINK_REDIRECTS);
         // A single preferred language is the first language of the order.
         migrateOldSettingToNew(DEPRECATED_PREFERRED_CAPTION_LANGUAGE, CAPTION_LANGUAGE_ORDER);
@@ -1738,16 +1678,6 @@ public class Settings extends SharedYouTubeSettings {
     static {
         SeekBarPreference.register(new SeekBarConfig(CAPTION_SCALE,
                 30, 150, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(CAPTION_WIDTH,
-                50, 100, 1, "%"));
-        SeekBarPreference.register(new SeekBarConfig(CAPTION_POSITION,
-                -1, 100, 1, "%", 1, StringRef.sf("morphe_caption_position_automatic"), null));
-        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_SCALE,
-                30, 150, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_WIDTH,
-                50, 100, 1, "%"));
-        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_POSITION,
-                -1, 100, 1, "%", 1, StringRef.sf("morphe_caption_position_automatic"), null));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_ZONE_WIDTH,
                 5, 50, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_OVERLAY_OPACITY,

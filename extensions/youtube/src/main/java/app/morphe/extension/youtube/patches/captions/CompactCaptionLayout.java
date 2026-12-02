@@ -1,6 +1,8 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5734
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -69,7 +71,6 @@ final class CompactCaptionLayout {
         }
         if (group == null) return;
         CompactFit fit = CaptionViewportPolicy.compactFit(group, area);
-        if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.compactFit(parent, group, area, fit);
         if (fit.scale() == 1 && fit.shiftX() == 0 && fit.shiftY() == 0) return;
         for (int i = 0; i < parent.getChildCount(); i++) {
             View child = parent.getChildAt(i);
