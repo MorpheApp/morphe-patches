@@ -274,7 +274,7 @@ public final class GlassNavigationBarPatch {
     /**
      * Narrower windows show the bottom navigation bar instead of the side rail.
      */
-    private static final int SIDE_RAIL_MIN_WIDTH_DP = 600;
+    static final int SIDE_RAIL_MIN_WIDTH_DP = 600;
     private static final float SEARCH_BUTTON_GAP_DP = 10;
 
     /**
@@ -929,7 +929,7 @@ public final class GlassNavigationBarPatch {
     /**
      * @return How far the bottom bar is lifted up, in pixels.
      */
-    private static float getLift() {
+    static float getLift() {
         return POSITION_DP * getDensity();
     }
 
@@ -1101,7 +1101,10 @@ public final class GlassNavigationBarPatch {
         GlassNavigationBarEdge.drawOutline(canvas, left, top, width, height, radius, dark);
     }
 
-    private static float getBarRowHeightPx(float density) {
+    /**
+     * @return Height of the row of buttons of the bottom bar, in pixels.
+     */
+    static float getBarRowHeightPx(float density) {
         return (BAR_ROW_HEIGHT_DP + BAR_ROW_EXTRA_HEIGHT_DP) * density;
     }
 
