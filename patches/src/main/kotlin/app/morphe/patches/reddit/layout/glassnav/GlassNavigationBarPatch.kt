@@ -438,6 +438,20 @@ val glassNavigationBarPatch = patch(
                 )
             }
 
+            // Matched after the tab bar is changed above, so the index is current.
+            HomeTabBarOwnHeightFingerprint.let {
+                val moveResultMatch = it.instructionMatches[1]
+                val heightRegister = moveResultMatch.instruction.registersUsed[0]
+
+                it.method.addInstructions(
+                    moveResultMatch.index + 1,
+                    """
+                        invoke-static/range { v$heightRegister .. v$heightRegister }, $TOP_TABS_EXTENSION_CLASS->getTabBarHeight(F)F
+                        move-result v$heightRegister
+                    """
+                )
+            }
+
             HomeTabBarWrapperFingerprint.method.addInstructions(
                 0,
                 """
