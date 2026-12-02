@@ -84,15 +84,27 @@ val settingsInSidebarPatch = patch(
             val screenField = it.instructionMatches[0].fieldReference
             val closeSidebarMethod = it.instructionMatches[2].methodReference
 
-            it.classDef.addPatchInterface(
-                EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
-                "patch_closeSidebar",
-                """
-                    iget-object v0, p0, $screenField
-                    invoke-virtual { v0 }, $closeSidebarMethod
-                    return-void
-                """
-            )
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
+                    "patch_closeSidebar",
+                    """
+                        iget-object v0, p0, $screenField
+                        invoke-virtual { v0 }, $closeSidebarMethod
+                        return-void
+                    """
+                )
+                addPatchInterface(
+                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
+                    "patch_getActivity",
+                    """
+                        iget-object v0, p0, $screenField
+                        invoke-virtual { v0 }, ${ScreenGetActivityFingerprint.originalMethod}
+                        move-result-object v0
+                        return-object v0
+                    """
+                )
+            }
 
             it.method.apply {
                 val checkCastIndex = it.instructionMatches[1].index

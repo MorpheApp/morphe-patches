@@ -7,6 +7,10 @@
 
 package app.morphe.extension.reddit.patches;
 
+import android.app.Activity;
+
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +27,9 @@ public final class SettingsInSidebarPatch {
     public interface SidebarPresenterInterface {
         // Methods are added during patching.
         void patch_closeSidebar();
+
+        @Nullable
+        Activity patch_getActivity();
     }
 
     /**
@@ -87,8 +94,9 @@ public final class SettingsInSidebarPatch {
      */
     public static void openSettings(SidebarPresenterInterface presenter) {
         try {
+            Activity activity = presenter.patch_getActivity();
             presenter.patch_closeSidebar();
-            RedditActivityHook.openSettings();
+            RedditActivityHook.openSettings(activity);
         } catch (Exception ex) {
             Logger.printException(() -> "openSettings failure", ex);
         }
