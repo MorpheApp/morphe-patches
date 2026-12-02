@@ -179,7 +179,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_summary">ผสมแทร็กต่างๆ เข้าด้วยกันอย่างราบรื่น</string>
   <string name="morphe_music_crossfade_enabled_title">เปิดใช้งาน Crossfade</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">หากต้องการใช้การเฟดข้าม ให้เปลี่ยน \'Default client\' ของ \'Spoof video streams\' เป็น \'TV Simply\' หรือ \'visionOS\'</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">หากต้องการใช้ crossfade ให้เปลี่ยน \'Default client\' ของ \'Spoof video streams\' เป็น \'TV Simply\' หรือ \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">เส้นโค้ง Fade</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">พลังงานเท่ากัน</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">การลดระดับเสียงที่ละเอียดอ่อน</string>
@@ -208,9 +208,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Crossfade ไม่ทำงานกับไคลเอนต์ spoof สตรีมนี้</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">ครอสเฟดถูกปิดขณะแคสต์</string>
   <string name="morphe_music_crossfade_about_how_title">วิธีการทำงาน</string>
-  <string name="morphe_music_crossfade_about_how_summary">"ครอสเฟดจะซ้อนทับจุดสิ้นสุดของเพลงหนึ่งกับจุดเริ่มต้นของเพลงถัดไป โดยใช้ระยะเวลาและเส้นโค้งของคุณ
+  <string name="morphe_music_crossfade_about_how_summary">"Crossfade จะทำให้ช่วงท้ายของเพลงหนึ่งซ้อนทับกับช่วงเริ่มต้นของเพลงถัดไป โดยใช้ระยะเวลาและเส้นโค้งที่คุณกำหนด
 
-มันทำงานบนการเล่นอัตโนมัติต่อเนื่องและการข้ามด้วยตนเอง โดยแต่ละแบบมีการเปิด/ปิดของตัวเอง ในการเล่นอัตโนมัติต่อเนื่อง การผสมจะเริ่มไม่กี่วินาทีก่อนที่เพลงจะจบ"</string>
+ฟีเจอร์นี้จะทำงานเมื่อเลื่อนเพลงอัตโนมัติและเมื่อกดข้ามด้วยตนเอง ซึ่งแต่ละแบบจะมีปุ่มเปิด-ปิดแยกกัน สำหรับการเลื่อนเพลงอัตโนมัติ การผสมเสียงจะเริ่มขึ้นไม่กี่วินาทีก่อนที่เพลงจะจบ"</string>
   <string name="morphe_music_crossfade_about_quirks_title">ข้อจำกัด</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"เมื่อเปิดครอสเฟด มิวสิกวิดีโอจะเล่นเป็นเสียงเท่านั้น กดปุ่มสุ่มค้างไว้เพื่อหยุดครอสเฟดชั่วคราวและดูวิดีโอ
 
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">ไม่รองรับ</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">การแคสต์หรือการสะท้อนเสียง (Chromecast, การสะท้อนหน้าจอ หรือการสะท้อนเสียง)</string>
   <string name="morphe_music_crossfade_about_credit_title">เครดิต</string>
-  <string name="morphe_music_crossfade_about_credit_summary">คุณสมบัติ Crossfade โดย VazerOG</string>
+  <string name="morphe_music_crossfade_about_credit_summary">ฟีเจอร์ Crossfade โดย VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">จำสถานะการเล่นซ้ำ</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -399,7 +399,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ขนาดและสไตล์ของแถบนำทางแบบกระจก</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ปรับความสูง ความกว้าง ระยะห่างของปุ่ม ความโปร่งใส และความสว่างของขอบแถบนำทางแบบกระจก พร้อมตัวอย่างแสดงผล ปุ่มที่ไม่พอดีกับความกว้างของหน้าจอจะถูกซ่อนไว้</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">ความเบลอของกระจก</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลังแถบนำทางแบบกระจก (Android 14 และเวอร์ชันที่ใหม่กว่า) หากตั้งเป็น 0 หน้าเพจจะแสดงผลชัดเจน และสำหรับเวอร์ชันก่อน Android 14 หน้าเพจจะถูกปกปิด</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลังแถบนำทางแบบกระจก (Android 12 และรุ่นที่ใหม่กว่า) หากตั้งค่าเป็น 0 หน้าเพจจะแสดงผลอย่างชัดเจน และสำหรับเวอร์ชันก่อน Android 12 หน้าเพจจะถูกปิดทับ</string>
   <string name="morphe_music_navigation_bar_glass_light_title">กระจกสีอ่อน</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">เปลี่ยนสีแถบนำทางแบบกระจกให้เป็นสีขาวแทนสีเข้ม เพื่อให้กระจกดูสว่างและใสขึ้น</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">การย้อมสีตามหน้าปกอัลบั้ม</string>
@@ -412,7 +412,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_style_title">สไตล์เครื่องเล่นจิ๋วแบบกระจก</string>
   <string name="morphe_music_miniplayer_glass_style_summary">ปรับรัศมีมุม ระยะห่างของรูปหน้าปก ความสว่างของขอบ และความโปร่งใสของเครื่องเล่นจิ๋วแบบกระจก พร้อมตัวอย่างแสดงผล</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">ระยะห่างของรูปหน้าปก</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลังเครื่องเล่นจิ๋วแบบกระจก (Android 14 และเวอร์ชันที่ใหม่กว่า) หากตั้งเป็น 0 หน้าเพจจะแสดงผลชัดเจน และสำหรับเวอร์ชันก่อน Android 14 หน้าเพจจะถูกปกปิด</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลัง miniplayer แบบกระจก (Android 12 และรุ่นที่ใหม่กว่า) หากตั้งค่าเป็น 0 หน้าเพจจะแสดงผลอย่างชัดเจน และสำหรับเวอร์ชันก่อน Android 12 หน้าเพจจะถูกปิดทับ</string>
   <string name="morphe_music_miniplayer_glass_light_summary">ย้อมสีเครื่องเล่นจิ๋วแบบกระจกเป็นสีขาวแทนสีเข้ม เพื่อให้ได้กระจกที่ดูสว่างและใสยิ่งขึ้น</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">ย้อมสีเครื่องเล่นจิ๋วแบบกระจกด้วยสีของหน้าปกอัลบั้มของเพลงที่กำลังเล่น</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">รูปหน้าปกหมุนได้</string>
@@ -491,48 +491,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"การ scrobbling จะซิงค์การใช้งาน YouTube Music ของคุณกับโปรไฟล์ Last.fm หรือ ListenBrainz โดยอัตโนมัติ
 
 เพื่อให้แน่ใจว่าการ scrobbling จะซิงค์ระหว่างการเล่นในเบื้องหลัง ตรวจสอบให้แน่ใจว่าการใช้แบตเตอรี่ของแอป YouTube Music ถูกตั้งค่าเป็น \"ไม่จำกัด\""</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">แสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ</string>
-  <string name="morphe_music_discord_rpc_enabled_title">เปิดใช้งาน Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">บัญชี Discord</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">เข้าสู่ระบบในชื่อ %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">ยังไม่ได้เข้าสู่ระบบ แตะเพื่อเข้าสู่ระบบ</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">ไม่จำเป็น เนื่องจากแอป Discord ในอุปกรณ์นี้แสดงแทร็กอยู่แล้ว แตะเพื่อเข้าสู่ระบบอยู่ดี</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">ไม่สามารถเข้าสู่ระบบ Discord ได้: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">ไม่สามารถเข้าสู่ระบบ Discord ได้ เนื่องจากไม่ได้ติดตั้งเว็บเบราว์เซอร์</string>
-  <string name="morphe_music_discord_rpc_display_category_title">การแสดงผล</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">แสดงการประทับเวลา</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของแทร็ก</string>
-  <string name="morphe_music_discord_rpc_show_album_title">แสดงชื่ออัลบั้ม</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">แสดงชื่ออัลบั้มพร้อมกับภาพหน้าปก</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">แสดงปุ่ม</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">แสดงปุ่มที่เปิดเพลงใน YouTube Music</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">ซ่อนเมื่อหยุดชั่วคราว</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">นำเพลงออกจากโปรไฟล์ของคุณขณะที่หยุดการเล่นชั่วคราว</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ล้างข้อมูลเมตา</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ลบส่วนเกิน เช่น \"Official Video\", \"Remastered\" และ \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">ข้อความ</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">ชื่อกิจกรรม</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">ศิลปิน</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">ชื่อเพลง</string>
-  <string name="morphe_music_discord_rpc_details_template_title">บรรทัดแรก</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">บรรทัดที่สอง</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">ป้ายกำกับปุ่ม</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">ข้อความของปุ่มที่ใช้เปิดแทร็ก</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
-
-หากมีการติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กในบัญชีที่เข้าสู่ระบบอยู่ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
-
-หากแทร็กไม่แสดง ให้เปิด \"แชร์กิจกรรมที่ตรวจพบกับผู้อื่น\" ในการตั้งค่าความเป็นส่วนตัวของกิจกรรมของ Discord
-
-เพื่อให้ทำงานได้ในระหว่างการเล่นพื้นหลัง ให้ตั้งค่าการใช้แบตเตอรี่ของ YouTube Music เป็น \"ไม่จำกัด\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">ข้ามแทร็กของศิลปินที่ชุมชนรายงานว่าเป็น AI</string>
@@ -588,6 +546,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_section_font_animation_title">แบบอักษรและภาพเคลื่อนไหว</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">การจัดรูปแบบข้อความ</string>
   <string name="morphe_music_lyrics_section_visibility_title">การมองเห็น</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">การ์ดและแบบเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_section_sync_title">การซิงโครไนซ์</string>
   <string name="morphe_music_lyrics_section_panel_title">แผง</string>
   <string name="morphe_music_lyrics_source_all_disabled">ปิดใช้งานผู้ให้บริการทั้งหมด — เนื้อเพลงในตัวและเนื้อเพลงฝังตัว</string>
@@ -642,6 +601,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">แคชส่วน AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">ล้างแคชส่วน AI</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d ชุดส่วน)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">แคช AI ของการ์ด</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">ล้างแคช AI ของการ์ด</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d รายการ)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">ลบแคชของการ์ดเรื่องราวและคำสำคัญจำนวน %1$s MB (%2$d รายการ) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">แคชออฟเซ็ตชั่วคราว</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">ล้างแคชออฟเซ็ตชั่วคราว</string>
   <string name="morphe_music_lyrics_cache_offset_summary">บันทึกออฟเซ็ตแทร็ก %2$d รายการ</string>
@@ -722,6 +685,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">แสดงปุ่มที่ใช้สำหรับกระโดดกลับไปยังบรรทัดที่กำลังร้องอยู่ ขณะเลื่อนเนื้อเพลงด้วยตนเอง</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">แสดงปุ่มเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">แสดงปุ่มสำหรับขยายเนื้อเพลงให้เต็มหน้าจอขณะเลื่อนเนื้อเพลงด้วยตนเอง</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">หน้าปกในโหมดเต็มจอแนวนอน</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">แสดงหน้าปกอัลบั้มข้างเนื้อเพลงในแนวนอน ปิดเพื่อใช้เนื้อเพลงเต็มความกว้าง</string>
+  <string name="morphe_music_lyrics_cover_style_toast">รูปแบบหน้าปก:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">เนื้อเพลงเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_fullscreen_exit">ออกจากโหมดเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">เปิดใช้การถอดรหัส</string>
@@ -759,7 +725,57 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_layer_romaji">โรมาจิ</string>
   <string name="morphe_music_lyrics_share_layer_translate">แปล</string>
   <string name="morphe_music_lyrics_share_layer_bg">พื้นหลัง</string>
+  <string name="morphe_music_lyrics_share_layer_date">วันที่</string>
+  <string name="morphe_music_lyrics_share_layer_time">เวลา</string>
+  <string name="morphe_music_lyrics_share_time_clock">เวลาตามนาฬิกา</string>
+  <string name="morphe_music_lyrics_share_time_period">ช่วงเวลาของวัน (บ่าย)</string>
+  <string name="morphe_music_lyrics_share_time_literary">เวลาเชิงวรรณกรรม</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">เที่ยงคืน</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">ช่วงเช้ามืด</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">แสงแรก</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">เช้าตรู่</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">ตอนเช้า</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">เที่ยงวัน</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">ตอนบ่าย</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">บ่ายคล้อย</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">ยามโพล้เพล้</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">ตอนเย็น</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">ยามพลบค่ำ</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">กลางดึกสงัด</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">วันธรรมดา</string>
+  <string name="morphe_music_lyrics_share_guess">ทาย</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">ทายซิว่าเพลงอะไร?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">ทายเพลงกัน! คำถามอยู่ตรงนี้</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">เนื้อเพลง</string>
+  <string name="morphe_music_lyrics_share_mode_story">สตอรี่</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Word Cloud</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">คำสำคัญ</string>
+  <string name="morphe_music_lyrics_share_layer_mood">อารมณ์</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">สตอรี่</string>
+  <string name="morphe_music_lyrics_share_layer_hook">ท่อนฮุค</string>
+  <string name="morphe_music_lyrics_share_layer_source">แหล่งที่มา</string>
+  <string name="morphe_music_lyrics_share_layer_background">พื้นหลัง</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">ภาพประกอบ</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">กำลังดึงคำสำคัญ…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">ไม่สามารถดึงคำสำคัญได้</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">กำลังสร้าง Word Cloud…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">ไม่มีคำสำหรับสร้าง Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">คำที่ยกเว้นใน Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">คำที่ถูกละเว้นโดย Word Cloud ในเครื่อง แตะเพื่อแก้ไข</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">คำที่ถูกละเว้น (แยกด้วยจุลภาค ช่องว่าง หรือขึ้นบรรทัดใหม่)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">วิสามานยนามของ Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">ชื่อที่ถูกคัดออกจาก Word Cloud ในเครื่อง แตะเพื่อแก้ไข</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">วิสามานยนาม (แยกด้วยจุลภาค ช่องว่าง หรือขึ้นบรรทัดใหม่)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">พารามิเตอร์รูปแบบหน้าปก</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">พารามิเตอร์พรีเซ็ตหน้าปกทั้งหมดใน JSON เดียว แตะเพื่อแก้ไข</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">พารามิเตอร์ JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">กำลังสร้างสตอรี่…</string>
+  <string name="morphe_music_lyrics_share_story_failed">ไม่สามารถสร้างสตอรี่ได้</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">จินตภาพของเนื้อเพลง</string>
+  <string name="morphe_music_lyrics_share_source_line">สร้างจาก %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">สร้างโดย AI</string>
   <string name="morphe_music_lyrics_share_custom_color">สีแบบกำหนดเอง</string>
+  <string name="morphe_music_lyrics_share_text_color">สีข้อความเนื้อเพลง</string>
   <string name="morphe_music_lyrics_share_photo_failed">ไม่สามารถโหลดรูปภาพที่เลือกได้</string>
   <string name="morphe_music_lyrics_share_card_cta">แชร์การ์ด</string>
   <string name="morphe_music_lyrics_copy_text_cta">คัดลอกข้อความ</string>
@@ -772,6 +788,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">คำภาษาจีน (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">การแบ่งคำภาษาจีน (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">การถอดรหัสภาษากรีก ซีริลลิกสลาฟ (รวมถึงรัสเซีย ยูเครน บัลแกเรีย เซอร์เบีย เบลารุส มาซิโดเนีย), จอร์เจีย อาร์เมเนียน ฮีบรู อาหรับ อัมฮาริก และซีรีแอค (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: คำหน้าที่สำหรับ 58 ภาษา ใช้โดย word cloud (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">คำนามเฉพาะ: ชื่อบุคคล สถานที่ และองค์กรใน 400+ ภาษา ใช้โดย word cloud (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">กำลังสร้างคำอ่าน %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">แสดงปุ่มรีเฟรช</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">แตะเพื่อสลับไปยังตัวเลือกเนื้อเพลงถัดไป; กดค้างเพื่อค้นหาเนื้อเพลงตามชื่อเพลงและศิลปิน</string>
@@ -785,8 +803,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_written_by">เขียนโดย: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">ไฮไลต์คำหรือพยางค์ที่ซิงก์</string>
   <string name="morphe_music_lyrics_word_sync_summary">ให้ความสำคัญกับเนื้อเพลงแบบคำต่อคำเมื่อมีให้บริการ เมื่อเนื้อเพลงมีข้อมูลเวลาของคำ จะไฮไลต์แต่ละคำหรือพยางค์ให้ตรงกับจังหวะเพลง</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">สร้างแอนิเมชันคำที่ซิงค์กันอย่างราบรื่น</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">ไฮไลต์แต่ละคำด้วยการกวาดที่นุ่มนวล ความเปล่งประกาย และการยกขึ้นเล็กน้อยในขณะที่ร้อง ปิดเพื่อประหยัดแบตเตอรี่หรือเพื่อให้แสดงผลแบบคมชัดในอุปกรณ์ที่ช้ากว่า</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">รูปแบบการเน้นคำ</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">การเปลี่ยนผ่านที่ราบรื่นและเรืองแสง</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">การเปลี่ยนผ่านที่ฉับไว</string>
+  <string name="morphe_music_lyrics_word_anim_character">ขอบเขตตัวอักษร</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">คาราโอเกะ</string>
   <string name="morphe_music_lyrics_spring_scroll_title">ใช้การเลื่อนแบบสปริง</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">เลื่อนเนื้อเพลงด้วยฟิสิกส์แบบสปริง และขยับแต่ละบรรทัดตามหลังบรรทัดด้านบนเล็กน้อย ปิดการใช้งานเพื่อประหยัดแบตเตอรี่สำหรับอุปกรณ์ที่ทำงานช้ากว่า</string>
   <string name="morphe_music_lyrics_relax_scroll_title">การเลื่อนแบบผ่อนคลาย</string>
@@ -938,6 +959,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ตัวแปลงอักขระ ICU</string>
   <string name="morphe_music_lyrics_use_ai_section_title">ตรวจจับส่วนด้วย AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">ใช้ก็ต่อเมื่อผู้ให้บริการไม่มีป้ายส่วน เช่น Chorus หรือ Verse ซึ่งโมเดลที่เข้ากันได้กับ OpenAI ของคุณจะตรวจจับ การแก้ไขแถวจะเปิดพรอมต์ของมันด้วย</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI สำหรับการ์ดแชร์</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">สรุปเนื้อเพลงที่เลือกให้เป็นเรื่องราวและดึงองค์ประกอบคำสำคัญสำหรับการ์ดเรื่องราว การแก้ไขแถวจะเป็นการกำหนดค่า endpoint ที่เข้ากันได้กับ OpenAI และพรอมต์สองรายการที่ใช้แชร์</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">พรอมต์เรื่องราว</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">พรอมต์คำสำคัญ</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL จุดสิ้นสุด API (เช่น https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">ตัวสำรอง: {task}, {language}, {title}, {artist}, {count}, {lines}. ส่วนที่ไม่รู้จักจะคงไว้ตามที่พิมพ์</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">บันทึกการตั้งค่าแล้ว แต่ยังไม่สามารถใช้งาน AI endpoint ได้</string>
@@ -981,4 +1006,71 @@ Second \"item\" text"</string>
   <string name="morphe_music_rim_brightness_title">ความสว่างของขอบ</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">แท็ก</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 วินาที</string>
+  <string name="morphe_crossfade_duration_150ms">150 มิลลิวินาที</string>
+  <string name="morphe_crossfade_duration_400ms">400 มิลลิวินาที</string>
+  <string name="morphe_crossfade_duration_600ms">600 มิลลิวินาที</string>
+  <string name="morphe_crossfade_duration_800ms">800 มิลลิวินาที</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">การเฟดเสียงขณะแคส</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">ไม่รองรับการเฟดเสียงขณะแคส คุณยังคงสามารถแคสได้ และเพลงจะเปลี่ยนโดยไม่มีการเฟดเสียงจนกว่าคุณจะหยุดแคส</string>
+  <string name="morphe_music_crossfade_on_seek_title">Crossfade เมื่อเลื่อนตำแหน่ง</string>
+  <string name="morphe_music_crossfade_on_seek_summary">จะค่อยๆ เปลี่ยนเสียงไปยังตำแหน่งใหม่เมื่อคุณเลื่อนหา แทนที่จะตัดเปลี่ยนทันที</string>
+  <string name="morphe_music_crossfade_pause_fade_title">เฟดออกเมื่อหยุดชั่วคราว</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">ลดระดับเสียงลงอย่างนุ่มนวลก่อนหยุดชั่วคราว รวมถึงเมื่อแอปอื่นเริ่มเล่นเสียง</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">ระยะเวลาการเฟดเมื่อหยุดชั่วคราวและเล่นต่อ</string>
+  <string name="morphe_music_crossfade_resume_fade_title">เฟดเข้าเมื่อเล่นต่อ</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">เพิ่มระดับเสียงขึ้นอย่างนุ่มนวลเมื่อเริ่มเล่นเพลงต่อหลังจากหยุดชั่วคราว</string>
+  <string name="morphe_music_crossfade_seek_duration_title">ระยะเวลาการเฟดเมื่อเลื่อนหา</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade จะเล่นเพลงสองเพลงพร้อมกัน ซึ่งการสตรีมในปัจจุบันไม่สามารถทำได้ จำเป็นต้องเปิด 'จำลองสตรีมวิดีโอ' ด้วยไคลเอนต์ 'TV Simply'
+
+การเปิด crossfade จะเปลี่ยนการตั้งค่าเหล่านี้ให้คุณ แอปจะรีสตาร์ทเมื่อคุณออกจากหน้าการตั้งค่า"</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">เปิด</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">ผู้ให้บริการ PoToken ภายนอก (PotHelper) จะไม่ถูกใช้งานในขณะที่เปิด \'จำลองสตรีมวิดีโอ\' อยู่</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">ตั้งค่า crossfade</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade จำเป็นต้องใช้แพตช์ \'Spoof video streams\' กรุณาแพตช์แอปอีกครั้งโดยรวมแพตช์นี้เข้าด้วยกัน</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">แสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
+
+หากมีการติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กในบัญชีที่เข้าสู่ระบบอยู่ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
+
+หากแทร็กไม่แสดง ให้เปิด \"แชร์กิจกรรมที่ตรวจพบกับผู้อื่น\" ในการตั้งค่าความเป็นส่วนตัวของกิจกรรมของ Discord
+
+เพื่อให้ทำงานได้ในระหว่างการเล่นพื้นหลัง ให้ตั้งค่าการใช้แบตเตอรี่ของ YouTube Music เป็น \"ไม่จำกัด\""</string>
+  <string name="morphe_music_discord_rpc_account_title">บัญชี Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">ไม่สามารถเข้าสู่ระบบ Discord ได้: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">ไม่สามารถเข้าสู่ระบบ Discord ได้ เนื่องจากไม่ได้ติดตั้งเว็บเบราว์เซอร์</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">ไม่จำเป็น เนื่องจากแอป Discord ในอุปกรณ์นี้แสดงแทร็กอยู่แล้ว แตะเพื่อเข้าสู่ระบบอยู่ดี</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">เข้าสู่ระบบในชื่อ %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">ยังไม่ได้เข้าสู่ระบบ แตะเพื่อเข้าสู่ระบบ</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">ชื่อกิจกรรม</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">ศิลปิน</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">ชื่อเพลง</string>
+  <string name="morphe_music_discord_rpc_button_label_title">ป้ายกำกับปุ่ม</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">ข้อความของปุ่มที่ใช้เปิดแทร็ก</string>
+  <string name="morphe_music_discord_rpc_details_template_title">บรรทัดแรก</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">การแสดงผล</string>
+  <string name="morphe_music_discord_rpc_enabled_title">เปิดใช้งาน Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">ซ่อนเมื่อหยุดชั่วคราว</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">นำเพลงออกจากโปรไฟล์ของคุณขณะที่หยุดการเล่นชั่วคราว</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ล้างข้อมูลเมตา</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ลบส่วนเกิน เช่น \"Official Video\", \"Remastered\" และ \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">แสดงชื่ออัลบั้ม</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">แสดงชื่ออัลบั้มพร้อมกับภาพหน้าปก</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">แสดงปุ่ม</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">แสดงปุ่มที่เปิดเพลงใน YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">แสดงการประทับเวลา</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของแทร็ก</string>
+  <string name="morphe_music_discord_rpc_state_template_title">บรรทัดที่สอง</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">ข้อความ</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">สร้างแอนิเมชันคำที่ซิงค์กันอย่างราบรื่น</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">ไฮไลต์แต่ละคำด้วยการกวาดที่นุ่มนวล ความเปล่งประกาย และการยกขึ้นเล็กน้อยในขณะที่ร้อง ปิดเพื่อประหยัดแบตเตอรี่หรือเพื่อให้แสดงผลแบบคมชัดในอุปกรณ์ที่ช้ากว่า</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">เล่นบน YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">กำลังค้นหาใน YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">ไม่พบใน YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_no_link">ไม่พบลิงก์ Spotify</string>
 </resources>

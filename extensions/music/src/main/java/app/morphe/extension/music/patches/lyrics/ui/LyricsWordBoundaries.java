@@ -131,7 +131,8 @@ final class LyricsWordBoundaries {
      */
     static List<int[]> wordBreakSpans(String text) {
         final boolean spaced = text.codePoints().anyMatch(LyricsWordBoundaries::isWhitespace);
-        final java.text.BreakIterator breaks = java.text.BreakIterator.getWordInstance(Locale.ROOT);
+        // ICU needs a Thai/Lao locale for dictionary breaks; ROOT reads the run as one word.
+        final java.text.BreakIterator breaks = java.text.BreakIterator.getWordInstance(wordLocale(text));
         breaks.setText(text);
 
         List<int[]> spans = new ArrayList<>();
@@ -162,6 +163,15 @@ final class LyricsWordBoundaries {
             }
         }
         return spans;
+    }
+
+    private static Locale wordLocale(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 0x0E00 && c <= 0x0E7F) return new Locale("th");
+            if (c >= 0x0E80 && c <= 0x0EFF) return new Locale("lo");
+        }
+        return Locale.ROOT;
     }
 
     static boolean hasCjkCodePoint(String text) {

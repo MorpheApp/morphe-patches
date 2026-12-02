@@ -26,6 +26,7 @@ import java.text.Normalizer;
 
 import app.morphe.extension.music.patches.lyrics.LyricsButtonPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
@@ -110,6 +111,7 @@ public final class LyricsPanelInstaller {
         if (settingsListenerRegistered) {
             return;
         }
+        LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(
                 SETTINGS_LISTENER);
         settingsListenerRegistered = true;
@@ -181,13 +183,26 @@ public final class LyricsPanelInstaller {
                 LockScreenLyrics.onSettingsChanged();
                 return;
             }
-            final LyricsPanelView panelView = panelReference.get();
             final boolean translateButtonOff =
                     Settings.LYRICS_SHOW_TRANSLATE_BUTTON.key.equals(key)
                             && !Settings.LYRICS_SHOW_TRANSLATE_BUTTON.get();
             final boolean romanizeButtonOff =
                     Settings.LYRICS_SHOW_ROMANIZE_BUTTON.key.equals(key)
                             && !Settings.LYRICS_SHOW_ROMANIZE_BUTTON.get();
+            final LyricsPanelView panelView = panelReference.get();
+            if (panelView == null) {
+                // A panel opened later starts from the saved flags, so clear them here too:
+                // otherwise hiding a button before any lyrics are shown keeps its modes alive.
+                if (translateButtonOff) {
+                    Settings.LYRICS_TRANSLATE_ONLY.save(false);
+                    Settings.LYRICS_TRANSLATE.save(false);
+                }
+                if (romanizeButtonOff) {
+                    Settings.LYRICS_ROMANIZE_ONLY.save(false);
+                    Settings.LYRICS_ROMANIZE.save(false);
+                }
+                return;
+            }
             if (translateButtonOff || romanizeButtonOff) {
                 releaseOnlyModesForHiddenButtons(panelView, translateButtonOff, romanizeButtonOff);
             }
@@ -203,6 +218,17 @@ public final class LyricsPanelInstaller {
                 panelView.applyCurrentButtonSetting();
             } else if (Settings.LYRICS_SHOW_FULLSCREEN_BUTTON.key.equals(key)) {
                 panelView.applyFullscreenButtonSetting();
+            } else if (Settings.LYRICS_FULLSCREEN_LANDSCAPE_COVER.key.equals(key)) {
+                panelView.applyLandscapeCoverSetting();
+            } else if (Settings.LYRICS_COVER_STYLE.key.equals(key)
+                    || Settings.LYRICS_COVER_STYLE_PARAMS.key.equals(key)) {
+                panelView.applyCoverStyleSetting();
+            } else if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
+                LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
+                panelView.applyTuningSettings();
+            } else if (Settings.LYRICS_TEXT_COLOR_SLOT.key.equals(key)
+                    || Settings.LYRICS_FULLSCREEN_TEXT_COLOR.key.equals(key)) {
+                panelView.applyFullscreenTextColorSetting();
             } else if (Settings.LYRICS_TEXT_SIZE.key.equals(key)
                     || Settings.LYRICS_LINE_SCALE.key.equals(key)) {
                 panelView.applyTextSize();
@@ -214,7 +240,7 @@ public final class LyricsPanelInstaller {
                 panelView.applyLyricLayoutSettings();
             } else if (Settings.LYRICS_WORD_SYNC.key.equals(key)) {
                 panelView.applyWordSyncSetting();
-            } else if (Settings.LYRICS_WORD_SMOOTH_SWEEP.key.equals(key)) {
+            } else if (Settings.LYRICS_WORD_ANIMATION_MODE.key.equals(key)) {
                 panelView.applyWordAnimationSettings();
             } else if (Settings.LYRICS_SPRING_SCROLL.key.equals(key)
                     || Settings.LYRICS_RELAX_SCROLL.key.equals(key)) {
@@ -243,7 +269,7 @@ public final class LyricsPanelInstaller {
     private static boolean affectsPlayerLiveLyricsDisplay(String key) {
         return Settings.LYRICS_PLAYER_LIVE.key.equals(key)
                 || Settings.LYRICS_WORD_SYNC.key.equals(key)
-                || Settings.LYRICS_WORD_SMOOTH_SWEEP.key.equals(key)
+                || Settings.LYRICS_WORD_ANIMATION_MODE.key.equals(key)
                 || Settings.LYRICS_GAP_DOTS.key.equals(key)
                 || Settings.LYRICS_OFFSET_MS.key.equals(key)
                 || Settings.LYRICS_SB_MATCHING.key.equals(key)
@@ -610,6 +636,15 @@ public final class LyricsPanelInstaller {
             panelView.setKeepScreenOn(Settings.LYRICS_KEEP_SCREEN_ON.get()
                     && content.getGlobalVisibleRect(visible)
                     && visible.height() * 2 >= content.getHeight());
+        }
+    }
+
+    /** Restores the flag a view loses when it is detached during a fullscreen reparent. */
+    static void updateKeepScreenOnAfterReparent(LyricsPanelView panelView) {
+        if (isInTab(panelView)) {
+            updateKeepScreenOnInTab(panelView);
+        } else {
+            panelView.setKeepScreenOn(Settings.LYRICS_KEEP_SCREEN_ON.get());
         }
     }
 

@@ -24,6 +24,11 @@ import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.run
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.switchInQueue;
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.videoAt;
 import static app.morphe.extension.music.patches.album.PlayAlbumSongsPatch.YOUTUBE_MUSIC_ALBUM_PREFIX;
+import static app.morphe.extension.music.shared.WebRequests.ALBUMS_FILTER;
+import static app.morphe.extension.music.shared.WebRequests.SONGS_FILTER;
+import static app.morphe.extension.music.shared.WebRequests.collectRenderers;
+import static app.morphe.extension.music.shared.WebRequests.requestWeb;
+import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
 
 import android.content.SharedPreferences;
 import android.os.SystemClock;
@@ -33,24 +38,16 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.io.OutputStream;
 import java.lang.ref.WeakReference;
-import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.TimeZone;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -67,7 +64,6 @@ import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 
 /**
@@ -92,9 +88,6 @@ public final class AutoSongVersionPatch {
 
     private static final String NEXT_URL = INNERTUBE_URL + "next" + INNERTUBE_KEY_QUERY;
     private static final String PLAYER_URL = INNERTUBE_URL + "player" + INNERTUBE_KEY_QUERY;
-    private static final String WEB_REMIX_CLIENT_NAME = "WEB_REMIX";
-    private static final String WEB_REMIX_CLIENT_VERSION_MAJOR = "1";
-    private static final String WEB_REMIX_CLIENT_VERSION = "1.20260914.01.00";
 
     /** The YouTube watch page, the only one with the card that names the album of a music video. */
     private static final String YOUTUBE_NEXT_URL = "https://www.youtube.com/youtubei/v1/next?prettyPrint=false";
@@ -102,17 +95,9 @@ public final class AutoSongVersionPatch {
     private static final String YOUTUBE_CLIENT_VERSION_MAJOR = "2";
     private static final String YOUTUBE_CLIENT_VERSION = "2.20260914.01.00";
 
-    /** Limits a search to the Albums tab. */
-    private static final String ALBUMS_FILTER = "EgWKAQIYAWoKEAkQAxAEEAkQBQ==";
     private static final int ALBUMS_TO_CHECK = 3;
     private static final int ALBUMS_TO_REMEMBER = 20;
 
-    private static final long DAY_MILLISECONDS = 86_400_000L;
-    private static final int CONNECT_TIMEOUT_MILLISECONDS = 5_000;
-    private static final int READ_TIMEOUT_MILLISECONDS = 8_000;
-
-    /** Limits a search to the Songs tab. */
-    private static final String SONGS_FILTER = "EgWKAQIIAWoKEAkQBRAKEAMQBA==";
     private static final int MAX_LENGTH_DIFFERENCE_SECONDS = 45;
     private static final String NO_SONG_VERSION = "";
 
@@ -756,72 +741,6 @@ public final class AutoSongVersionPatch {
             if (videoId.equals(track.optString("videoId", ""))) return track;
         }
         return null;
-    }
-
-    /**
-     * @return Client version from yesterday, old ones can get refused at any time.
-     */
-    private static String currentWebClientVersion(String major) {
-        SimpleDateFormat format = new SimpleDateFormat("yyyyMMdd", Locale.ROOT);
-        format.setTimeZone(TimeZone.getTimeZone("UTC"));
-        return major + "." + format.format(new Date(System.currentTimeMillis() - DAY_MILLISECONDS)) + ".01.00";
-    }
-
-    private static JSONObject requestWebRemix(String url, JSONObject body) throws Exception {
-        return requestWeb(url, body, WEB_REMIX_CLIENT_NAME, WEB_REMIX_CLIENT_VERSION_MAJOR, WEB_REMIX_CLIENT_VERSION);
-    }
-
-    private static JSONObject requestWeb(String url, JSONObject body, String clientName,
-                                         String versionMajor, String fixedVersion) throws Exception {
-        String country = Requester.getAppLocale().getCountry();
-        int status = 0;
-        // Fixed version is for devices with a wrong date, those get rejected.
-        for (String version : new String[]{currentWebClientVersion(versionMajor), fixedVersion}) {
-            byte[] payload = body
-                    .put("context", new JSONObject()
-                            .put("client", new JSONObject()
-                                    .put("clientName", clientName)
-                                    .put("clientVersion", version)
-                                    .put("hl", "en")
-                                    .put("gl", country.isEmpty() ? "US" : country)))
-                    .toString()
-                    .getBytes(StandardCharsets.UTF_8);
-
-            HttpURLConnection connection = Requester.openConnection(url);
-            connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
-            connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setRequestProperty("User-Agent", "Mozilla/5.0");
-            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(payload);
-            }
-
-            status = connection.getResponseCode();
-            if (status == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return Requester.parseJSONObjectAndDisconnect(connection);
-            }
-            connection.disconnect();
-            if (status != Requester.HTTP_STATUS_CODE_BAD_REQUEST) break;
-        }
-        throw new IOException("Request failed with status: " + status);
-    }
-
-    private static void collectRenderers(Object node, String name, List<JSONObject> out) {
-        if (node instanceof JSONObject object) {
-            Iterator<String> keys = object.keys();
-            while (keys.hasNext()) {
-                String key = keys.next();
-                Object value = object.opt(key);
-                if (name.equals(key) && value instanceof JSONObject renderer) out.add(renderer);
-                collectRenderers(value, name, out);
-            }
-        } else if (node instanceof JSONArray array) {
-            for (int i = 0; i < array.length(); i++) {
-                collectRenderers(array.opt(i), name, out);
-            }
-        }
     }
 
     private static JSONArray runs(@Nullable JSONObject text) {

@@ -25,6 +25,8 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -42,6 +44,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChannelGuid
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -55,6 +58,11 @@ public class CommentsFilter extends Filter {
     private static final String CHIP_BAR_PATH_PREFIX = "chip_bar.e";
     private static final String COMMENT_COMPOSER_PATH = "comment_composer.e";
     private static final String COMMENT_PATH = "|comment.e";
+    /**
+     * Type of the entity with the commands of a comment thread, such as the one that opens its replies on their own page.
+     */
+    private static final int COMMENT_THREAD_COMMANDS_ENTITY_TYPE = 79;
+    private static final String COMMENT_THREAD_PATH = "comment_thread.e";
     private static final int ID_LIVE_CHAT_ACTION_PANEL =
             ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "live_chat_action_panel");
     /**
@@ -63,12 +71,14 @@ public class CommentsFilter extends Filter {
     private static final List<String> SHOP_BUTTON_ICON_TYPES = List.of(
             "BAG", "OUTLINE_BAG", "SHOPPING_BAG"
     );
+    private static final String REPLIES_PAGE_BROWSE_ID = "FEcomment_watch_replies_panel";
     /**
      * The button text is localized, and the component also holds other tri-state buttons.
      */
     private static final String TRANSLATE_BUTTON_ACCESSIBILITY_ID = "id.ui.comments.translate.button";
     private static final String VIDEO_LOCKUP_WITH_ATTACHMENT_PATH = "video_lockup_with_attachment.e";
     private static final String VIDEO_METADATA_CAROUSEL_PATH = "video_metadata_carousel.e";
+    private static final String VIEW_REPLIES_BUTTON_PATH = "view_replies_button_cell.e";
 
     private static final List<String> commentsCarouselFilterStrings =
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
@@ -388,6 +398,43 @@ public class CommentsFilter extends Filter {
 
     /**
      * Injection point.
+     * <p>
+     * Tapping a comment of the comment threads changed by {@link CommentsElements#removeReplyShortening(NewElement)}
+     * opens its replies on their own page, with the commands of the thread. These commands are removed,
+     * so tapping the comment does nothing, and the replies are still shown below the comment by its replies button.
+     *
+     * @param entityType Field number of the payload in its mutation, the type of the entity.
+     */
+    public static byte[] removeRepliesPageCommands(int entityType, byte[] payload) {
+        if (entityType != COMMENT_THREAD_COMMANDS_ENTITY_TYPE || !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get()) {
+            return payload;
+        }
+
+        try {
+            List<ProtoNode> entity = ProtoNode.parse(payload);
+            if (entity == null) {
+                return payload;
+            }
+
+            List<ProtoNode> withoutCommands = new ArrayList<>(entity.size());
+            for (ProtoNode field : entity) {
+                if (field.children == null || !new String(field.getPayload(), StandardCharsets.ISO_8859_1)
+                        .contains(REPLIES_PAGE_BROWSE_ID)) {
+                    withoutCommands.add(field);
+                }
+            }
+            if (withoutCommands.size() != entity.size()) {
+                return ProtoNode.write(withoutCommands);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "removeRepliesPageCommands failure", ex);
+        }
+
+        return payload;
+    }
+
+    /**
+     * Injection point.
      */
     public static void hideInComments(View view) {
         if (view == null || !Settings.HIDE_FILTER_BAR_IN_COMMENTS.get()) {
@@ -536,19 +583,21 @@ public class CommentsFilter extends Filter {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
             final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get()
                     && !commentsCarouselFilterStrings.isEmpty();
-            if (!hideTopics && !filterCarousel) {
-                return bytes;
-            }
-
-            // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar
-            // and the carousel are also in the bytes of their element, see FeedVideoCardsPatch.getElementText().
+            // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
+            // the carousel and the replies button are also in the bytes of their element,
+            // see FeedVideoCardsPatch.getElementText().
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             NewElement newElement = null;
             if (hideTopics && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
                 newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
-            } else if (elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
+            } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
                         filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList());
+            } else if (elementText.contains(VIEW_REPLIES_BUTTON_PATH)) {
+                newElement = CommentsElements.setRepliesCollapse(NewElement.parseFrom(bytes),
+                        !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get());
+            } else if (Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get() && elementText.contains(COMMENT_THREAD_PATH)) {
+                newElement = CommentsElements.removeReplyShortening(NewElement.parseFrom(bytes));
             }
 
             if (newElement != null) {

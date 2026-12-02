@@ -179,7 +179,7 @@ Exportmapp: %s"</string>
   <string name="morphe_music_crossfade_screen_summary">Smidiga övertoningar mellan låtar</string>
   <string name="morphe_music_crossfade_enabled_title">Aktivera övertoningar</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">För att använda crossfade, ändra \'Standardklient\' för \'Spoofa videoströmmar\' till \'TV Simply\' eller \'visionOS\'</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">För att använda crossfade, ändra \'Spoof video streams\' \'Default client\' till \'TV Simply\' eller \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Övertoningskurva</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Lika effekt</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtil dröjning</string>
@@ -223,7 +223,7 @@ Låsskärmen eller aviseringen kan tillfälligt visa ett inaktuellt tillstånd m
 Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor svarta. Att pausa crossfade innan du väljer låten undviker det"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Stöds inte</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Sändning eller spegling av ljud (Chromecast, skärm- eller ljudspegling)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kredit</string>
+  <string name="morphe_music_crossfade_about_credit_title">Medverkande</string>
   <string name="morphe_music_crossfade_about_credit_summary">Crossfade-funktion av VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Kom ihåg repeat-läge</string>
@@ -399,7 +399,7 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_navigation_bar_glass_size_title">Storlek och stil på glasnavigeringsfältet</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Justera höjden, bredden, knappavståndet, opaciteten och kantens ljusstyrka för glasnavigeringsfältet, med en förhandsvisning. Knappar som inte får plats inom skärmens bredd döljs</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glasoskärpa</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Hur mycket sidan bakom glasnavigeringsfältet är suddig (Android 14 och senare). Vid 0 visas sidan skarp, och före Android 14 är sidan täckt</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Hur mycket sidan bakom det glasklara navigeringsfältet är suddig (Android 12 och senare). Vid 0 visas sidan skarpt, och före Android 12 är sidan täckt</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Ljust glas</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Gör glasnavigeringsfältet vitt istället för mörkt, för ett ljusare och klarare glas</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Albumbildstoning</string>
@@ -412,7 +412,7 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_miniplayer_glass_style_title">Stil för glasminispelare</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Justera hörnradien, utfyllnaden för albumomslaget, kantens ljusstyrka och opaciteten för glasminispelaren, med en förhandsvisning</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Utfyllnad för albumomslag</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Hur mycket sidan bakom glasminispelaren är suddig (Android 14 och senare). Vid 0 visas sidan skarp, och före Android 14 är sidan täckt</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Hur mycket sidan bakom den glasklara minispelaren är suddig (Android 12 och senare). Vid 0 visas sidan skarpt, och före Android 12 är sidan täckt</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Tonar glasminispelaren vit istället för mörk, för ett ljusare och klarare glas</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Tonar glasminispelaren med färgen från albumbilden för låten som spelas</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Sjunkande albumomslag</string>
@@ -491,48 +491,6 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling synkroniserar automatiskt din YouTube Music-användning med din Last.fm- eller ListenBrainz-profil
 
 För att säkerställa att scrobbling synkroniseras under bakgrundsuppspelning, se till att YouTube Musics appbatterianvändning är inställd på \"Unrestricted\""</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Visa det spår som spelas på din Discord-profil</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Aktivera Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-konto</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Inloggad som %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Inte inloggad. Tryck för att logga in</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Behövs inte, Discord-appen på den här enheten visar låten. Tryck för att logga in ändå</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Kunde inte logga in på Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Kunde inte logga in på Discord, ingen webbläsare är installerad</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Visning</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Visa tidsstämplar</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Visa förfluten och återstående tid för spåret</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Visa albumnamn</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Visa albumnamnet tillsammans med omslagsbilden</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Visa knapp</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Visa en knapp som öppnar spåret i YouTube Music</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Dölj vid paus</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ta bort spåret från din profil medan uppspelningen är pausad</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Rensa metadata</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ta bort onödig text som \"Official Video\", \"Remastered\" och \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktivitetsnamn</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Låttitel</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Första raden</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Andra raden</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Knappetikett</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Texten på knappen som öppnar spåret</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence visar den spelade låten på din Discord-profil
-
-Om Discord-appen är installerad på den här enheten visas låten på det konto som är inloggat. Logga annars in med ditt Discord-konto
-
-Om låten inte visas, aktivera \"Dela dina upptäckta aktiviteter med andra\" i inställningarna för aktivitetssekretess i Discord
-
-För att det ska fortsätta fungera under uppspelning i bakgrunden, ställ in batterianvändningen för YouTube Music till \"Obegränsad\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Hoppa över spår av artister som communityn har rapporterat som AI</string>
@@ -588,6 +546,7 @@ Databasen är licensierad under ODC Open Database License (ODbL). Poster från S
   <string name="morphe_music_lyrics_section_font_animation_title">Teckensnitt och animation</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Textformatering</string>
   <string name="morphe_music_lyrics_section_visibility_title">Synlighet</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Kort och helskärm</string>
   <string name="morphe_music_lyrics_section_sync_title">Synkronisering</string>
   <string name="morphe_music_lyrics_section_panel_title">Panel</string>
   <string name="morphe_music_lyrics_source_all_disabled">Alla leverantörer inaktiverade - inbyggd text och inbäddad text</string>
@@ -642,6 +601,10 @@ Den första kolumnen är ordet, den andra dess läsning; extra kolumner och rade
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI-sektionscache</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Rensa AI-sektionscache</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d sektionsset)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">AI-cache för kort</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Rensa AI-cache för kort</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d objekt)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Ta bort %1$s MB (%2$d objekt) av cachade story- och nyckelordskort som sparas på den här enheten?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Temporär offset-cache</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Rensa temporär offset-cache</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d sparade spåroffsets</string>
@@ -717,6 +680,9 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_show_current_button_summary">Visar en knapp som hoppar tillbaka till raden som sjungs när man scrollar genom texten manuellt</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Visa knapp för helskärm</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Visar en knapp som expanderar texten till helskärm när du scrollar manuellt genom texten</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag i liggande helskärm</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Visar albumomslaget bredvid texten i liggande läge; stäng av för att låta texten använda hela bredden</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Omslagsstil:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Helskärmstext</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Avsluta helskärm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktivera translitterering</string>
@@ -754,7 +720,57 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Översätt</string>
   <string name="morphe_music_lyrics_share_layer_bg">Bakgrund</string>
+  <string name="morphe_music_lyrics_share_layer_date">Datum</string>
+  <string name="morphe_music_lyrics_share_layer_time">Tid</string>
+  <string name="morphe_music_lyrics_share_time_clock">Klockslag</string>
+  <string name="morphe_music_lyrics_share_time_period">Tidsperiod (eftermiddag)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Litterär tid</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Midnatt</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">De tidiga timmarna</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Första ljuset</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Tidig morgon</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Morgon</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Högsol</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Eftermiddag</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Sen eftermiddag</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Skymning</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Kväll</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Skymning</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Mitt i natten</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Vardag</string>
+  <string name="morphe_music_lyrics_share_guess">Gissa</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Gissa låten?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Gissa låten! Frågan finns här.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Text</string>
+  <string name="morphe_music_lyrics_share_mode_story">Story</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Ordmoln</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Nyckelord</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Stämning</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Berättelse</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Hook</string>
+  <string name="morphe_music_lyrics_share_layer_source">Källa</string>
+  <string name="morphe_music_lyrics_share_layer_background">Bakgrund</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Bildspråk</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Extraherar nyckelord…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Kunde inte extrahera nyckelord</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Skapar ordmoln…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Inga ord att skapa moln av</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Stoppord för ordmoln</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Ord som ignoreras av det lokala ordmolnet. Tryck för att redigera</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Ignorerade ord (separerade med kommatecken, mellanslag eller radbrytning)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Egennamn i ordmolnet</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Namn som utelämnats från det lokala ordmolnet. Tryck för att redigera</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Egennamn (separerade med kommatecken, mellanslag eller radbrytning)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Parametrar för omslagets stil</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Alla förinställda parametrar för omslaget i en JSON. Tryck för att redigera</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Parametrar JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Skapar story...</string>
+  <string name="morphe_music_lyrics_share_story_failed">Kunde inte skapa storyn</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Lyrikbilder</string>
+  <string name="morphe_music_lyrics_share_source_line">Genererad från %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Genererad av AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Anpassad färg</string>
+  <string name="morphe_music_lyrics_share_text_color">Textfärg för lyrik</string>
   <string name="morphe_music_lyrics_share_photo_failed">Kunde inte ladda vald bild</string>
   <string name="morphe_music_lyrics_share_card_cta">Dela kort</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopiera text</string>
@@ -767,6 +783,8 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kinesiska ord (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kinesisk ordsegmentering (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grekiska, slaviska kyrilliska (inklusive ryska, ukrainska, bulgariska, serbiska, belarusiska, makedonska), georgiska, armeniska, hebreiska, arabiska, amhariska och syrisk translitterering (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stoppord ISO: funktionsord för 58 språk, används av ordmolnet (~0,2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Egennamn: namn på personer, platser och organisationer på 400+ språk, används av ordmolnet (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Läser %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Visa uppdatera-knappen</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Tryck för att växla till nästa textkandidat; långtryck för att söka text efter låttitel och artist</string>
@@ -780,8 +798,11 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_written_by">Skriven av: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Markera synkroniserade ord eller stavelser</string>
   <string name="morphe_music_lyrics_word_sync_summary">Prioritera ord-för-ord-text när det finns. När texten har ordtajming markeras varje ord eller stavelse i takt med musiken.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animera synkroniserade ord mjukt</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Markerar varje ord med en mjuk svepning, glöd och ett lätt lyft när det sjungs. Stäng av för att spara batteri eller för en skarpare fyllning på långsammare enheter</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Stil för ordmarkering</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Mjuk övergång och glöd</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Skarp övergång</string>
+  <string name="morphe_music_lyrics_word_anim_character">Teckengränser</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Använd fjädrande scrollning</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Scrollar texten med fjäderfysik och flyttar varje rad lite efter raden ovanför. Stäng av för att spara batteri på långsammare enheter</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Avslappnad rullning</string>
@@ -933,6 +954,10 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-translitterator</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Identifiera sektioner med AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Används endast när tjänsten inte levererar sektionsetiketter som Refräng eller Vers, vilket din OpenAI-kompatibla modell då identifierar. Att redigera raden öppnar också dess prompt</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI för delningskort</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Sammanfatta den valda texten till en berättelse och extrahera nyckelord för berättelsekorten. Redigering av raden konfigurerar den delade OpenAI-kompatibla slutpunkten och dess två prompter</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Prompt för berättelse</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Prompt för nyckelord</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API-slutpunkts-URL (t.ex. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Platshållare: {task}, {language}, {title}, {artist}, {count}, {lines}. Okända lämnas som de är skrivna</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Inställningarna har sparats, men AI-slutpunkten är inte användbar än</string>
@@ -976,4 +1001,71 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_rim_brightness_title">Kantljusstyrka</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Taggar</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 sekunder</string>
+  <string name="morphe_crossfade_duration_150ms">150 millisekunder</string>
+  <string name="morphe_crossfade_duration_400ms">400 millisekunder</string>
+  <string name="morphe_crossfade_duration_600ms">600 millisekunder</string>
+  <string name="morphe_crossfade_duration_800ms">800 millisekunder</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Övertoning vid casting</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Övertoning stöds inte vid casting. Du kan fortfarande casta, och låtar kommer att bytas utan övertoning tills du slutar casta.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Övertoning vid sökning</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Tonar in i den nya positionen när du söker, istället för att hoppa</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Tona ut vid paus</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Sänker volymen mjukt innan paus, inklusive när en annan app börjar spela ljud</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Tidsintervall för tona ut vid paus och tona in vid återupptagande</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Tona in vid återupptagande</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Höjer volymen mjukt när uppspelningen återupptas efter en paus</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Övertoningens längd vid sökning</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Övertoningar spelar två låtar samtidigt, vilket den nuvarande streamingen inte kan göra. Den kräver att \"Spoof video streams\" är aktiverad med klienten \"TV Simply\".
+
+Att aktivera övertoningar ändrar dessa inställningar åt dig. Appen startas om när du lämnar inställningarna."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Slå på</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Den externa PoToken-leverantören (PotHelper) används inte när \"Spoof video streams\" är aktiverad.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Konfigurera övertoningar</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Övertoning kräver patchen \'Spoof video streams\'. Patcha appen igen med denna inkluderad.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Visa det spår som spelas på din Discord-profil</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence visar den spelade låten på din Discord-profil
+
+Om Discord-appen är installerad på den här enheten visas låten på det konto som är inloggat. Logga annars in med ditt Discord-konto
+
+Om låten inte visas, aktivera \"Dela dina upptäckta aktiviteter med andra\" i inställningarna för aktivitetssekretess i Discord
+
+För att det ska fortsätta fungera under uppspelning i bakgrunden, ställ in batterianvändningen för YouTube Music till \"Obegränsad\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-konto</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Kunde inte logga in på Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Kunde inte logga in på Discord, ingen webbläsare är installerad</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Behövs inte, Discord-appen på den här enheten visar låten. Tryck för att logga in ändå</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Inloggad som %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Inte inloggad. Tryck för att logga in</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktivitetsnamn</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Låttitel</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Knappetikett</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Texten på knappen som öppnar spåret</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Första raden</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Visning</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Aktivera Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Dölj vid paus</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ta bort spåret från din profil medan uppspelningen är pausad</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Rensa metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ta bort onödig text som \"Official Video\", \"Remastered\" och \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Visa albumnamn</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Visa albumnamnet tillsammans med omslagsbilden</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Visa knapp</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Visa en knapp som öppnar spåret i YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Visa tidsstämplar</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Visa förfluten och återstående tid för spåret</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Andra raden</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Platshållare: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animera synkroniserade ord mjukt</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Markerar varje ord med en mjuk svepning, glöd och ett lätt lyft när det sjungs. Stäng av för att spara batteri eller för en skarpare fyllning på långsammare enheter</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">Spela på YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">Söker på YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">Hittades inte på YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_no_link">Ingen Spotify-länk hittades</string>
 </resources>

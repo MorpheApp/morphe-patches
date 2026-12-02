@@ -399,7 +399,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_size_title">글래스 내비게이션 바 크기 및 스타일</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">글래스 내비게이션 바의 높이, 너비, 버튼 간격, 불투명도 및 테두리 밝기를 미리보기와 함께 조정합니다. 화면 너비에 맞지 않는 버튼은 숨겨짐</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">글래스 블러</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">글래스 내비게이션 바 뒤의 페이지가 얼마나 블러 처리되는지 설정합니다(Android 14 이상). 0으로 설정하면 페이지가 선명하게 보이며, Android 14 이전 버전에서는 페이지가 가려짐</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">글래스 네비게이션 바 뒤쪽 페이지의 블러 처리 정도(Android 12 및 이후 버전). 0으로 설정하면 페이지가 선명하게 보이며, Android 12 이전 버전에서는 페이지가 가려집니다</string>
   <string name="morphe_music_navigation_bar_glass_light_title">밝은 글래스</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">더 밝고 투명한 느낌을 위해 글래스 탐색 바의 색상을 어두운 색 대신 흰색으로 설정합니다</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">앨범 아트 색조</string>
@@ -412,7 +412,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_style_title">글래스 미니 플레이어 스타일</string>
   <string name="morphe_music_miniplayer_glass_style_summary">글래스 미니 플레이어의 모서리 곡률, 아트워크 패딩, 테두리 밝기 및 불투명도를 미리보기와 함께 조정함</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">아트워크 패딩</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">글래스 미니 플레이어 뒤의 페이지가 얼마나 블러 처리되는지 설정합니다(Android 14 이상). 0으로 설정하면 페이지가 선명하게 보이며, Android 14 이전 버전에서는 페이지가 가려짐</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">글래스 미니플레이어 뒤쪽 페이지의 블러 처리 정도(Android 12 및 이후 버전). 0으로 설정하면 페이지가 선명하게 보이며, Android 12 이전 버전에서는 페이지가 가려집니다</string>
   <string name="morphe_music_miniplayer_glass_light_summary">글래스 미니 플레이어를 어두운 색 대신 흰색으로 색조를 입혀 더 밝고 투명한 글래스로 만듦</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">재생 중인 곡의 앨범 아트 색상으로 글래스 미니 플레이어에 색조를 입힘</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">회전하는 아트워크</string>
@@ -491,48 +491,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"스크로블링은 YouTube Music의 사용 기록을 Last.fm 또는 ListenBrainz 프로필과 자동으로 동기화합니다
 
 백그라운드 재생 중에도 스크로블링이 동기화되도록 하려면 YouTube Music의 앱 배터리 사용 설정을 '제한 없음'으로 설정하세요"</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Discord 프로필에 재생 중인 트랙 표시</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence 활성화</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord 계정</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s(으)로 로그인됨</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">로그인되어 있지 않습니다. 로그인하려면 탭하세요</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">이 기기의 Discord 앱에서 트랙을 표시하므로 필요하지 않습니다. 그래도 로그인하려면 탭하세요</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord에 로그인할 수 없습니다: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">설치된 웹 브라우저가 없어 Discord에 로그인할 수 없습니다</string>
-  <string name="morphe_music_discord_rpc_display_category_title">디스플레이</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">타임스탬프 표시</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">트랙의 경과 시간 및 남은 시간 표시</string>
-  <string name="morphe_music_discord_rpc_show_album_title">앨범 이름 표시</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">앨범 아트와 함께 앨범 이름 표시</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">버튼 표시</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music에서 트랙을 여는 버튼 표시</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">일시 중지 시 숨기기</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">재생이 일시 중지된 동안 프로필에서 트랙 제거</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">메타데이터 정리</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" 및 \"- Topic\"과 같은 불필요한 텍스트 제거</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">텍스트</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">활동 이름</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">아티스트</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">노래 제목</string>
-  <string name="morphe_music_discord_rpc_details_template_title">첫 번째 줄</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">두 번째 줄</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">버튼 레이블</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">트랙을 여는 버튼의 텍스트</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 현재 재생 중인 트랙을 표시합니다
-
-이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙이 표시됩니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
-
-트랙이 표시되지 않는 경우, Discord의 활동 개인정보 보호 설정에서 \"감지된 활동을 다른 사용자와 공유하기\"를 켜세요
-
-백그라운드 재생 중에도 계속 작동하게 하려면 YouTube Music의 배터리 사용량을 \"제한 없음\"으로 설정하세요"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">커뮤니티에서 AI로 신고한 아티스트의 트랙 건너뛰기</string>
@@ -588,6 +546,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_section_font_animation_title">글꼴 및 애니메이션</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">텍스트 서식</string>
   <string name="morphe_music_lyrics_section_visibility_title">가시성</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">카드 및 전체 화면</string>
   <string name="morphe_music_lyrics_section_sync_title">동기화</string>
   <string name="morphe_music_lyrics_section_panel_title">패널</string>
   <string name="morphe_music_lyrics_source_all_disabled">모든 제공자가 비활성화됨 - 내장된 가사 및 삽입된 가사</string>
@@ -642,6 +601,10 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI 섹션 캐시</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">AI 섹션 캐시 지우기</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d개 섹션 세트)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">카드 AI 캐시</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">카드 AI 캐시 지우기</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d개 항목)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">이 기기에 저장된 %1$s MB (%2$d개 항목)의 캐시된 스토리 및 키워드 카드를 삭제하시겠습니까?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">임시 오프셋 캐시</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">임시 오프셋 캐시 지우기</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d개의 저장된 트랙 오프셋</string>
@@ -724,6 +687,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">가사를 직접 스크롤하는 동안, 현재 노래하고 있는 줄로 바로 이동하는 버튼을 표시합니다</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">전체 화면 버튼 표시</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">가사를 수동으로 스크롤하는 동안 가사를 전체 화면으로 확대하는 버튼을 표시합니다</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">가로 전체 화면 커버</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">가로 모드에서 가사 옆에 앨범 커버를 표시합니다. 이 기능을 끄면 가사가 전체 너비를 사용합니다</string>
+  <string name="morphe_music_lyrics_cover_style_toast">커버 스타일:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">전체 화면 가사</string>
   <string name="morphe_music_lyrics_fullscreen_exit">전체 화면 종료</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">음역 활성화하기</string>
@@ -761,7 +727,57 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_share_layer_romaji">로마자</string>
   <string name="morphe_music_lyrics_share_layer_translate">번역</string>
   <string name="morphe_music_lyrics_share_layer_bg">배경</string>
+  <string name="morphe_music_lyrics_share_layer_date">날짜</string>
+  <string name="morphe_music_lyrics_share_layer_time">시간</string>
+  <string name="morphe_music_lyrics_share_time_clock">시계 시간</string>
+  <string name="morphe_music_lyrics_share_time_period">시간대 (오후)</string>
+  <string name="morphe_music_lyrics_share_time_literary">문학적 시간</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">자정</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">깊은 밤</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">새벽녘</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">이른 아침</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">아침</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">정오</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">오후</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">늦은 오후</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">황혼</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">저녁</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">밤녘</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">한밤중</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">요일</string>
+  <string name="morphe_music_lyrics_share_guess">맞히기</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">노래를 맞혀보세요?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">노래를 맞혀보세요! 질문이 여기 있습니다.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">가사</string>
+  <string name="morphe_music_lyrics_share_mode_story">스토리</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">워드 클라우드</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">키워드</string>
+  <string name="morphe_music_lyrics_share_layer_mood">분위기</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">스토리</string>
+  <string name="morphe_music_lyrics_share_layer_hook">훅</string>
+  <string name="morphe_music_lyrics_share_layer_source">소스</string>
+  <string name="morphe_music_lyrics_share_layer_background">배경</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">이미지</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">키워드 추출 중…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">키워드를 추출할 수 없습니다</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">워드 클라우드 생성 중…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">클라우드에 표시할 단어가 없습니다</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">워드 클라우드 불용어</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">로컬 워드 클라우드에서 무시되는 단어입니다. 편집하려면 탭하세요</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">무시할 단어 (쉼표, 공백 또는 줄 바꿈으로 구분)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">워드 클라우드 고유 명사</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">로컬 워드 클라우드에서 제외된 이름입니다. 탭하여 편집하세요</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">고유 명사(쉼표, 공백 또는 줄 바꿈으로 구분)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">커버 스타일 매개변수</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">모든 커버 프리셋 매개변수가 하나의 JSON에 포함되어 있습니다. 탭하여 편집하세요</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">매개변수 JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">스토리를 만드는 중…</string>
+  <string name="morphe_music_lyrics_share_story_failed">스토리를 만들 수 없습니다</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">가사 이미지</string>
+  <string name="morphe_music_lyrics_share_source_line">%1$s에서 생성됨</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">AI에 의해 생성됨</string>
   <string name="morphe_music_lyrics_share_custom_color">사용자 정의 색상</string>
+  <string name="morphe_music_lyrics_share_text_color">가사 텍스트 색상</string>
   <string name="morphe_music_lyrics_share_photo_failed">선택한 이미지를 불러올 수 없습니다</string>
   <string name="morphe_music_lyrics_share_card_cta">카드 공유</string>
   <string name="morphe_music_lyrics_copy_text_cta">텍스트 복사하기</string>
@@ -774,6 +790,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">중국 단어 (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">중국어 단어 분절 (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">그리스어, 슬라브어 키릴 문자 (러시아, 우크라이나, 불가리아, 세르비아, 벨라루시, 마케도니아 포함), 조지아어, 아르메니아어, 히브리어, 아랍어, 암하라어, 시리아어 음차 (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">불용어 ISO: 워드 클라우드에 사용되는 58개 언어의 기능어 (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">고유 명사: 워드 클라우드에 사용되는 400개 이상의 언어로 된 인물, 장소 및 조직 이름 (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">%1$s 읽는 중: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">새로고침 버튼 표시하기</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">버튼을 탭하여 다음 우선순위의 가사 제공자로 전환할 수 있고, 길게 탭하면 노래 제목과 아티스트로 가사를 검색할 수 있습니다</string>
@@ -787,8 +805,11 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_written_by">작성자: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">동기화된 단어 또는 음절 강조 표시하기</string>
   <string name="morphe_music_lyrics_word_sync_summary">가능한 경우 단어 단위로 표시되는 가사를 우선합니다. 가사에 단어별 타이밍 정보가 포함되어 있으면, 음악에 맞춰 각 단어 음절을 순서대로 강조 표시합니다</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">동기화된 단어를 부드럽게 애니메이션 처리</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">노래가 나올 때 각 단어를 부드러운 스윕, 글로우 및 약간의 리프트 효과로 강조합니다. 배터리를 절약하거나 성능이 낮은 기기에서 선명한 채우기를 사용하려면 이 기능을 끄십시오</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">단어 강조 스타일</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">부드러운 전환 및 글로우</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">선명한 전환</string>
+  <string name="morphe_music_lyrics_word_anim_character">글자 경계</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">가라오케</string>
   <string name="morphe_music_lyrics_spring_scroll_title">스프링 스크롤 사용</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">스프링 물리 효과를 사용하여 가사를 스크롤하며, 각 줄을 위쪽 줄보다 약간 뒤에 배치합니다. 성능이 낮은 기기에서 배터리를 절약하려면 이 기능을 끄십시오</string>
   <string name="morphe_music_lyrics_relax_scroll_title">여유로운 스크롤</string>
@@ -940,6 +961,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU 음역기</string>
   <string name="morphe_music_lyrics_use_ai_section_title">AI로 섹션 감지하기</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">제공자가 후렴이나 절과 같은 섹션 레이블을 제공하지 않는 경우에만 사용되며, 이때 OpenAI 호환 모델이 해당 구간을 자동으로 감지합니다. 해당 행을 편집하면 프롬프트도 함께 열립니다</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">공유 카드를 위한 AI</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">선택한 가사를 스토리로 요약하고 스토리 카드를 위한 키워드 요소를 추출합니다. 행을 편집하여 공유 OpenAI 호환 엔드포인트와 두 개의 프롬프트를 설정합니다</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">스토리 프롬프트</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">키워드 프롬프트</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API 엔드포인트 URL (예시: https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">자리 표시자: {task}, {language}, {title}, {artist}, {count}, {lines}. 알 수 없는 항목은 입력한 그대로 유지됩니다</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">설정이 저장되었지만, 아직 AI 엔드포인트를 사용할 수 없습니다</string>
@@ -983,4 +1008,71 @@ LOGIN_INFO"</string>
   <string name="morphe_music_rim_brightness_title">테두리 밝기</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">태그</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 초</string>
+  <string name="morphe_crossfade_duration_150ms">150 밀리초</string>
+  <string name="morphe_crossfade_duration_400ms">400 밀리초</string>
+  <string name="morphe_crossfade_duration_600ms">600 밀리초</string>
+  <string name="morphe_crossfade_duration_800ms">800 밀리초</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">캐스팅 중 크로스페이드</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">캐스팅 중에는 크로스페이드를 지원하지 않습니다. 캐스팅은 계속할 수 있으며, 캐스팅을 중단할 때까지 곡이 크로스페이드 없이 변경됩니다.</string>
+  <string name="morphe_music_crossfade_on_seek_title">탐색 시 크로스페이드</string>
+  <string name="morphe_music_crossfade_on_seek_summary">탐색 시 바로 건너뛰지 않고 새로운 위치로 부드럽게 전환됩니다</string>
+  <string name="morphe_music_crossfade_pause_fade_title">일시 중지 시 페이드 아웃</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">다른 앱에서 오디오를 재생하기 시작하는 경우를 포함하여, 일시 중지하기 전에 볼륨을 부드럽게 낮춥니다</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">일시 중지 및 재개 페이드 지속 시간</string>
+  <string name="morphe_music_crossfade_resume_fade_title">재개 시 페이드 인</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">일시 중지 후 재생이 재개될 때 볼륨을 부드럽게 높입니다</string>
+  <string name="morphe_music_crossfade_seek_duration_title">탐색 크로스페이드 지속 시간</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"크로스페이드는 두 곡을 동시에 재생하지만, 현재 스트리밍 방식으로는 불가능합니다. 이를 위해서는 'TV Simply' 클라이언트로 '비디오 스트림 스푸핑'을 켜야 합니다.
+
+크로스페이드를 켜면 이러한 설정이 자동으로 변경됩니다. 설정 화면을 나가면 앱이 재시작됩니다."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">활성화</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드에는 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치해 주세요.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Discord 프로필에 재생 중인 트랙 표시</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 현재 재생 중인 트랙을 표시합니다
+
+이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙이 표시됩니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
+
+트랙이 표시되지 않는 경우, Discord의 활동 개인정보 보호 설정에서 \"감지된 활동을 다른 사용자와 공유하기\"를 켜세요
+
+백그라운드 재생 중에도 계속 작동하게 하려면 YouTube Music의 배터리 사용량을 \"제한 없음\"으로 설정하세요"</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord 계정</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Discord에 로그인할 수 없습니다: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">설치된 웹 브라우저가 없어 Discord에 로그인할 수 없습니다</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">이 기기의 Discord 앱에서 트랙을 표시하므로 필요하지 않습니다. 그래도 로그인하려면 탭하세요</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s(으)로 로그인됨</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">로그인되어 있지 않습니다. 로그인하려면 탭하세요</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">활동 이름</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">아티스트</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">노래 제목</string>
+  <string name="morphe_music_discord_rpc_button_label_title">버튼 레이블</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">트랙을 여는 버튼의 텍스트</string>
+  <string name="morphe_music_discord_rpc_details_template_title">첫 번째 줄</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">디스플레이</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence 활성화</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">일시 중지 시 숨기기</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">재생이 일시 중지된 동안 프로필에서 트랙 제거</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">메타데이터 정리</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" 및 \"- Topic\"과 같은 불필요한 텍스트 제거</string>
+  <string name="morphe_music_discord_rpc_show_album_title">앨범 이름 표시</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">앨범 아트와 함께 앨범 이름 표시</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">버튼 표시</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music에서 트랙을 여는 버튼 표시</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">타임스탬프 표시</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">트랙의 경과 시간 및 남은 시간 표시</string>
+  <string name="morphe_music_discord_rpc_state_template_title">두 번째 줄</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">텍스트</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">동기화된 단어를 부드럽게 애니메이션 처리</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">노래가 나올 때 각 단어를 부드러운 스윕, 글로우 및 약간의 리프트 효과로 강조합니다. 배터리를 절약하거나 성능이 낮은 기기에서 선명한 채우기를 사용하려면 이 기능을 끄십시오</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">YouTube Music에서 재생</string>
+  <string name="morphe_music_open_spotify_links_searching">YouTube Music 검색 중</string>
+  <string name="morphe_music_open_spotify_links_not_found">YouTube Music에서 찾을 수 없음</string>
+  <string name="morphe_music_open_spotify_links_no_link">Spotify 링크를 찾을 수 없음</string>
 </resources>

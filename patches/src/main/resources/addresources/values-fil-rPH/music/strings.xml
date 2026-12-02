@@ -208,9 +208,9 @@ Export folder: %s"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Hindi gumagana ang Crossfade sa spoof stream client na ito</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Naka-off ang crossfade habang nag-ca-cast</string>
   <string name="morphe_music_crossfade_about_how_title">Paano ito gumagana</string>
-  <string name="morphe_music_crossfade_about_how_summary">"Ang crossfade ay nagsasapawan sa pagtatapos ng isang kanta sa simula ng susunod, gamit ang iyong tagal at kurba
+  <string name="morphe_music_crossfade_about_how_summary">"Ang Crossfade ay pinagpapatong ang dulo ng isang kanta sa simula ng susunod, gamit ang iyong duration at curve
 
-Ito ay tumatakbo sa auto-advance at sa manu-manong paglaktaw, bawat isa ay may sariling toggle. Sa auto-advance, nagsisimula ang blend ilang segundo bago matapos ang kanta"</string>
+Tumatakbo ito sa auto-advance at sa manual skip, na bawat isa ay may sariling toggle. Sa auto-advance, ang blend ay nagsisimula ilang segundo bago matapos ang kanta"</string>
   <string name="morphe_music_crossfade_about_quirks_title">Mga Limitasyon</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"Ang mga music video ay pina-play bilang audio lamang habang naka-on ang crossfade. Pindutin nang matagal ang shuffle upang i-pause ang crossfade at panoorin ang video
 
@@ -223,7 +223,7 @@ Ang lock screen o notification ay maaaring magpakita nang sandali ng isang luman
 Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng ilang video na itim. Ang pag-pause ng crossfade bago mo piliin ang kanta ay umiiwas dito"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Hindi suportado</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Pag-cast o pag-mirror ng audio (Chromecast, screen o audio mirroring)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Credit</string>
+  <string name="morphe_music_crossfade_about_credit_title">Kredito</string>
   <string name="morphe_music_crossfade_about_credit_summary">Crossfade feature ni VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Tandaan ang paulit-ulit na estado</string>
@@ -399,7 +399,7 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_navigation_bar_glass_size_title">Laki at istilo ng glass navigation bar</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">I-adjust ang taas, lapad, spacing ng button, opacity at liwanag ng rim ng glass navigation bar, na may preview. Ang mga button na hindi kasya sa lapad ng screen ay itatago</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glass blur</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Kung gaano kalabo ang page sa likod ng glass navigation bar (Android 14 at mas bago). Sa 0, ang page ay malinaw na nakikita, at bago ang Android 14, ang page ay natatakpan</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Kung gaano kalabo ang pahina sa likod ng glass navigation bar (Android 12 at mas bago). Sa 0, malinaw na nakikita ang pahina, at bago ang Android 12, natatakpan ang pahina</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Maliwanag na salamin</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Kinukulayan ang glass navigation bar ng puti sa halip na madilim, para sa mas maliwanag at mas malinaw na glass</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Tint ng album art</string>
@@ -412,7 +412,7 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_miniplayer_glass_style_title">Istilo ng glass miniplayer</string>
   <string name="morphe_music_miniplayer_glass_style_summary">I-adjust ang corner radius, padding ng artwork, liwanag ng rim at opacity ng glass miniplayer, na may preview</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding ng artwork</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Kung gaano kalabo ang page sa likod ng glass miniplayer (Android 14 at mas bago). Sa 0, ang page ay malinaw na nakikita, at bago ang Android 14, ang page ay natatakpan</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Kung gaano kalabo ang pahina sa likod ng glass miniplayer (Android 12 at mas bago). Sa 0, malinaw na nakikita ang pahina, at bago ang Android 12, natatakpan ang pahina</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Binibigyan ng tint ang glass miniplayer ng kulay puti sa halip na madilim, para sa mas maliwanag at mas malinaw na glass</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Binibigyan ng tint ang glass miniplayer gamit ang kulay ng album art ng kantang pino-play</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Umiikot na artwork</string>
@@ -491,48 +491,6 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_scrobbling_about_summary">"Awtomatikong sini-sync ng Scrobbling ang iyong paggamit ng YouTube Music sa iyong profile ng Last.fm o ListenBrainz.
 
 Para matiyak na naka-sync ang scrobbling habang nagpe-play sa background, siguraduhing ang paggamit ng baterya ng app ng YouTube Music ay nakatakda sa \"Walang Pagbabawal\"."</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Ipakita ang tinutugtog na track sa iyong Discord profile</string>
-  <string name="morphe_music_discord_rpc_enabled_title">I-enable ang Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Account ng Discord</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Naka-log in bilang %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Hindi naka-log in. I-tap para mag-log in</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Hindi kailangan, ipinapakita ng Discord app sa device na ito ang track. I-tap pa rin para mag-log in</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Hindi makapag-log in sa Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Hindi makapag-log in sa Discord, walang naka-install na web browser</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Display</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Ipakita ang mga timestamp</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng track</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Ipakita ang pangalan ng album</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Ipakita ang pangalan ng album kasama ang artwork</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Ipakita ang button</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Magpakita ng button na nagbubukas ng track sa YouTube Music</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Itago kapag naka-pause</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Alisin ang track mula sa iyong profile habang naka-pause ang playback</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Linisin ang metadata</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Alisin ang mga kalat gaya ng \"Official Video\", \"Remastered\" at \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teksto</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Pangalan ng aktibidad</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Pamagat ng kanta</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Unang linya</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Ikalawang linya</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Label ng button</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng track</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
-
-Kung nakainstal ang app ng Discord sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong account sa Discord
-
-Kung hindi lumalabas ang track, i-on ang \"Ibahagi ang iyong mga natukoy na aktibidad sa iba\" sa Activity Privacy settings ng Discord
-
-Upang mapanatili itong gumagana habang naka-playback sa background, i-set ang battery usage ng YouTube Music sa \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Laktawan ang mga track ng mga artist na iniulat ng komunidad bilang AI</string>
@@ -588,6 +546,7 @@ Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mg
   <string name="morphe_music_lyrics_section_font_animation_title">Font at animation</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Pag-format ng text</string>
   <string name="morphe_music_lyrics_section_visibility_title">Visibility</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Mga card at fullscreen</string>
   <string name="morphe_music_lyrics_section_sync_title">Synchronisasyon</string>
   <string name="morphe_music_lyrics_section_panel_title">Panel</string>
   <string name="morphe_music_lyrics_source_all_disabled">Lahat ng provider ay naka-disable - built-in lyrics at embedded lyrics</string>
@@ -642,6 +601,10 @@ Ang unang column ay ang salita, ang pangalawa ay ang pagbasa nito; ang mga karag
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI Section Cache</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Linisin ang AI Section Cache</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d na set ng seksyon)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Card AI Cache</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Linisin ang Card AI Cache</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d na item)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Burahin ang %1$s MB (%2$d na item) ng naka-cache na story at keyword card na nakaimbak sa device na ito?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Pansamantalang Offset Cache</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Linisin ang Temporary Offset Cache</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d na naka-save na track offset</string>
@@ -717,6 +680,9 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_show_current_button_summary">Habang manu-manong ini-scroll ang lyrics, nagpapakita ng button na bumabalik sa linyang kinakanta</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Ipakita ang button ng fullscreen</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Habang mano-manong ini-scroll ang lyrics, nagpapakita ng button na nagpapalawak ng lyrics sa full screen</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Cover sa landscape fullscreen</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Ipinapakita ang album cover sa tabi ng lyrics sa landscape; i-off para hayaang gamitin ng lyrics ang buong lapad</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Estilo ng cover:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Fullscreen na lyrics</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Lumabas sa fullscreen</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Paganahin ang transliteration</string>
@@ -754,7 +720,57 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Isalin</string>
   <string name="morphe_music_lyrics_share_layer_bg">BG</string>
+  <string name="morphe_music_lyrics_share_layer_date">Petsa</string>
+  <string name="morphe_music_lyrics_share_layer_time">Oras</string>
+  <string name="morphe_music_lyrics_share_time_clock">Oras sa relo</string>
+  <string name="morphe_music_lyrics_share_time_period">Panahon ng araw (hapon)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Literary na oras</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Hatinggabi</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Madaling-araw</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Unang Liwanag</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Maagang Umaga</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Umaga</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Tanghaling Tapat</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Hapon</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Hapon na</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Takipsilim</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Gabi</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Paglubog ng araw</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Hatinggabi</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Araw ng linggo</string>
+  <string name="morphe_music_lyrics_share_guess">Hulaan</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Hulaan ang kanta?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Hulaan ang kanta! Narito ang tanong.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Mga Liriko</string>
+  <string name="morphe_music_lyrics_share_mode_story">Kuwento</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Word Cloud</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Mga Keyword</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Mood</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Kuwento</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Hook</string>
+  <string name="morphe_music_lyrics_share_layer_source">Pinagmulan</string>
+  <string name="morphe_music_lyrics_share_layer_background">Background</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Imahe</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Kinukuha ang mga keyword…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Hindi makuha ang mga keyword</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Binu-buo ang word cloud…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Walang mga salita para sa cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Mga Stopword ng Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Mga salitang binabalewala ng lokal na word cloud. I-tap para i-edit</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Mga binabalewalang salita (hiwalay ng kuwit, espasyo o linya)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Mga Proper Noun ng Word Cloud</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Mga pangalang hindi kasama sa lokal na word cloud. I-tap para i-edit</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Mga proper noun (hiwalay ng kuwit, espasyo o linya)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Mga Parameter ng Estilo ng Cover</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Lahat ng cover preset parameter sa isang JSON. I-tap para i-edit</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Binu-buo ang story…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Hindi mabuo ang story</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Imagery ng lyrics</string>
+  <string name="morphe_music_lyrics_share_source_line">Nilikha mula sa %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Nilikha ng AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasadyang kulay</string>
+  <string name="morphe_music_lyrics_share_text_color">Kulay ng text ng lyrics</string>
   <string name="morphe_music_lyrics_share_photo_failed">Hindi ma-load ang napiling larawan</string>
   <string name="morphe_music_lyrics_share_card_cta">Ibahagi ang card</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopyahin ang teksto</string>
@@ -767,6 +783,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Mga salitang Chinese (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Chinese word segmentation (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliteration para sa Greek, Slavic Cyrillic (kasama ang Russian, Ukrainian, Bulgarian, Serbian, Belarusian, Macedonian), Georgian, Armenian, Hebrew, Arabic, Amharic at Syriac (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: function words para sa 58 wika, ginagamit ng word cloud (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Mga pangngalang pantangi: mga pangalan ng tao, lugar at organisasyon sa 400+ na wika, ginagamit ng word cloud (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Binabasa ang %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Ipakita ang button na Refresh</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Pindutin para lumipat sa susunod na lyrics candidate; long-press para maghanap ng lyrics gamit ang pamagat ng kanta at artist</string>
@@ -780,8 +798,11 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_written_by">Isinulat ni: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">I-highlight ang mga salita o pantig na naka-sync</string>
   <string name="morphe_music_lyrics_word_sync_summary">Unahin ang word-by-word na lyrics kung available. Kapag may word timing ang lyrics, ine-highlight ang bawat salita o pantig na kasabay ng musika.</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">I-animate nang swabe ang mga synced na salita</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Binibigyang-diin ang bawat salita gamit ang soft sweep, glow, at bahagyang pag-angat habang kinakanta. I-off para makatipid sa baterya o para sa sharp fill sa mga mas mabagal na device</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Estilo ng highlight ng salita</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Smooth na transition at glow</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Sharp na transition</string>
+  <string name="morphe_music_lyrics_word_anim_character">Mga hangganan ng karakter</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Gamitin ang spring scrolling</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Ini-scroll ang lyrics gamit ang spring physics, at ginagalaw ang bawat linya nang bahagya pagkatapos ng linyang nasa itaas nito. I-off para makatipid ng baterya sa mas mabagal na mga device</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Relaxed na pag-scroll</string>
@@ -933,6 +954,10 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Detektahin ang sections gamit ang AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Ginagamit lamang kapag ang provider ay walang label ng section tulad ng Chorus o Verse, na detektahin ng iyong OpenAI-compatible model pagkatapos. Ang pag-edit ng row ay bubukas din ng prompt nito</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI para sa mga share card</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Ibuod ang napiling lyrics bilang isang kuwento at kuhanin ang mga keyword element para sa mga Story card. Ang pag-edit sa row ay nag-aayos ng shared OpenAI-compatible endpoint at ang dalawa nitong prompt</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Story Prompt</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Keyword Prompt</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API endpoint URL (hal. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Mga Placeholder: {task}, {language}, {title}, {artist}, {count}, {lines}. Ang mga hindi kilala ay mananatili kung paano ito itinaype</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nailigtas ang mga setting, ngunit hindi pa magagamit ang AI endpoint</string>
@@ -976,4 +1001,71 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_rim_brightness_title">Liwanag ng gilid</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Mga Tag</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 segundo</string>
+  <string name="morphe_crossfade_duration_150ms">150 milliseconds</string>
+  <string name="morphe_crossfade_duration_400ms">400 milliseconds</string>
+  <string name="morphe_crossfade_duration_600ms">600 milliseconds</string>
+  <string name="morphe_crossfade_duration_800ms">800 milliseconds</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade habang nagka-cast</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Hindi suportado ang crossfade habang nag-ca-cast. Maaari ka pa ring mag-cast, at magpapalit ang mga kanta nang walang crossfade hanggang sa itigil mo ang pag-cast.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Crossfade kapag nagse-seek</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Hahalo sa bagong posisyon kapag nagse-seek ka, sa halip na biglang tumalon</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Fade out kapag naka-pause</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Dahan-dahang ibinababa ang volume bago i-pause, kabilang na kapag may ibang app na nagsimulang mag-play ng audio</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Tagal ng fade sa pause at resume</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Fade in kapag nag-resume</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Dahan-dahang itinataas ang volume kapag nag-resume ang playback pagkatapos ng pause</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Tagal ng seek crossfade</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Pinapatugtog ng crossfade ang dalawang kanta nang sabay, na hindi kayang gawin ng kasalukuyang streaming. Kailangan nito na naka-on ang 'Spoof video streams' gamit ang 'TV Simply' client.
+
+Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-restart ang app kapag lumabas ka sa settings."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">I-on</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang patch na \'Spoof video streams\'. I-patch muli ang app kasama ito.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Ipakita ang tinutugtog na track sa iyong Discord profile</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
+
+Kung nakainstal ang app ng Discord sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong account sa Discord
+
+Kung hindi lumalabas ang track, i-on ang \"Ibahagi ang iyong mga natukoy na aktibidad sa iba\" sa Activity Privacy settings ng Discord
+
+Upang mapanatili itong gumagana habang naka-playback sa background, i-set ang battery usage ng YouTube Music sa \"Unrestricted\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Account ng Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Hindi makapag-log in sa Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Hindi makapag-log in sa Discord, walang naka-install na web browser</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Hindi kailangan, ipinapakita ng Discord app sa device na ito ang track. I-tap pa rin para mag-log in</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Naka-log in bilang %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Hindi naka-log in. I-tap para mag-log in</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Pangalan ng aktibidad</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Pamagat ng kanta</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Label ng button</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng track</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Unang linya</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Display</string>
+  <string name="morphe_music_discord_rpc_enabled_title">I-enable ang Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Itago kapag naka-pause</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Alisin ang track mula sa iyong profile habang naka-pause ang playback</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Linisin ang metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Alisin ang mga kalat gaya ng \"Official Video\", \"Remastered\" at \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Ipakita ang pangalan ng album</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Ipakita ang pangalan ng album kasama ang artwork</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Ipakita ang button</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Magpakita ng button na nagbubukas ng track sa YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Ipakita ang mga timestamp</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng track</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Ikalawang linya</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Teksto</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">I-animate nang swabe ang mga synced na salita</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Binibigyang-diin ang bawat salita gamit ang soft sweep, glow, at bahagyang pag-angat habang kinakanta. I-off para makatipid sa baterya o para sa sharp fill sa mga mas mabagal na device</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">I-play sa YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">Naghahanap sa YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">Hindi nahanap sa YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_no_link">Walang nahanap na Spotify link</string>
 </resources>

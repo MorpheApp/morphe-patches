@@ -74,6 +74,27 @@ public final class LyricsSpanBuilder {
     record PresentedLine(BuildResult display, List<WordTiming> words, int originalStart) {
     }
 
+    /** Word offsets are measured from {@code originalStart}; formatting moves them with the text. */
+    @Nullable
+    private static List<WordTiming> mapWordOffsets(
+            @Nullable List<WordTiming> words, int originalStart,
+            LyricsTextFormatter.Result formatted, int base) {
+        if (words == null) {
+            return null;
+        }
+        List<WordTiming> mapped = new ArrayList<>(words.size());
+        for (WordTiming word : words) {
+            final int start = formatted.offset(word.start() + originalStart) - base;
+            final int end = formatted.offset(word.end() + originalStart) - base;
+            if (end > start) {
+                mapped.add(new WordTiming(start, end, word.startMs(), word.endMs(),
+                        word.romaji(), word.hasTrailingSpace(), word.ruby(),
+                        word.averaged(), word.wordGroup()));
+            }
+        }
+        return mapped;
+    }
+
     /**
      * Applies the lyrics text filters to a built line, and moves its spans and word offsets to
      * where they are in the filtered text.
@@ -96,17 +117,13 @@ public final class LyricsSpanBuilder {
             if (end > start) text.setSpan(span, start, end, raw.text().getSpanFlags(span));
         }
         final int base = formatted.offset(originalStart);
-        List<WordTiming> mapped = new ArrayList<>(words.size());
-        for (WordTiming word : words) {
-            final int start = formatted.offset(word.start() + originalStart) - base;
-            final int end = formatted.offset(word.end() + originalStart) - base;
-            if (end > start) mapped.add(new WordTiming(start, end, word.startMs(), word.endMs(),
-                    word.romaji(), word.hasTrailingSpace(), word.ruby(), word.averaged(), word.wordGroup()));
-        }
+        List<WordTiming> mapped = mapWordOffsets(words, originalStart, formatted, base);
+        List<WordTiming> mappedReading = mapWordOffsets(
+                raw.readingSpans(), originalStart, formatted, base);
         return new PresentedLine(new BuildResult(text, raw.unsungSpan(),
                 formatted.offset(raw.transStart()), formatted.offset(raw.transEnd()),
                 formatted.offset(raw.romaStart()), formatted.offset(raw.romaEnd()),
-                raw.readingSpans(), raw.smallRunHoldsWords(), raw.showSyllableRomanization(), base),
+                mappedReading, raw.smallRunHoldsWords(), raw.showSyllableRomanization(), base),
                 mapped, base);
     }
 

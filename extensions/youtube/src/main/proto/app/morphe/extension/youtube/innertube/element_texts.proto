@@ -248,8 +248,14 @@ message ViewModelHolder {
     LockupViewModel lockupViewModel = 8179;
     // Post that shares a post of another channel (shared_post.e).
     SharedPostViewModel sharedPostViewModel = 1965;
+    // Button that shows the replies of a comment (view_replies_button_cell.e).
+    ViewRepliesButtonViewModel viewRepliesButtonViewModel = 1708;
     // Item of a sheet, such as a channel of a collaboration video.
     ListItemViewModel listItemViewModel = 489973921;
+}
+
+message ViewRepliesButtonViewModel {
+    string commentId = 14;
 }
 
 message LockupViewModel {
@@ -325,6 +331,7 @@ message CommentData {
 }
 
 message CommentProperties {
+    string commentId = 1; // The id of a reply is the id of the comment, a dot and the id of the reply.
     AttributedText content = 3;
 }
 

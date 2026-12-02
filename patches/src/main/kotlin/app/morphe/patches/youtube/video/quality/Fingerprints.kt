@@ -696,9 +696,88 @@ internal object ShortsQualityMenuFingerprint : Fingerprint(
     parameters = listOf("Z"),
     returnType = "V",
     filters = listOf(
+        fieldAccess( // If the menu has qualities to select.
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            type = "Z"
+        ),
         resourceLiteral(
             type = ResourceType.STRING,
             name = "video_quality_unavailable_announcement"
         )
+    )
+)
+
+/**
+ * The quality menu of a player, created with the activity that shows it.
+ */
+internal object QualityMenuConstructorFingerprint : Fingerprint(
+    classFingerprint = ShortsQualityMenuFingerprint,
+    name = "<init>",
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/Object;-><init>()V")
+    )
+)
+
+/**
+ * Shows the list of the qualities, the quality menu that has all the qualities.
+ */
+internal object QualityListMenuFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        string("VIDEO_QUALITIES_MENU_BOTTOM_SHEET_FRAGMENT")
+    )
+)
+
+/**
+ * Creates the view of the list of the qualities ([QualityListMenuFingerprint]) with the view of its style.
+ */
+internal object QualityListMenuViewFingerprint : Fingerprint(
+    classFingerprint = QualityListMenuFingerprint,
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Landroid/view/View;",
+            parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;")
+        )
+    )
+)
+
+/**
+ * Sets the size of the window of a sheet, such as the list of the qualities ([QualityListMenuFingerprint]),
+ * when the sheet is shown. The class is a superclass of the sheets.
+ */
+internal object SheetWindowLayoutFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/app/Dialog;->getWindow()Landroid/view/Window;"),
+        methodCall(smali = "Landroid/content/res/TypedArray;->getDimension(IF)F"),
+        methodCall(smali = "Landroid/view/Window;->setLayout(II)V"),
+        methodCall(smali = "Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V")
+    )
+)
+
+/**
+ * Sets the style of the list of the qualities ([QualityListMenuFingerprint]), which comes from the server,
+ * and creates the view of that style: with the current quality above the qualities, or without it.
+ */
+internal object QualityListStyleFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("[L", "I", "Z"),
+    filters = listOf(
+        string("menu_item_video_quality"),
+        fieldAccess( // Style of the list.
+            opcode = Opcode.IPUT,
+            definingClass = { QualityListMenuFingerprint.originalClassDef.type },
+            type = "I"
+        ),
+        opcode(Opcode.IF_NE, location = MatchAfterImmediately()),
+        opcode(Opcode.NEW_INSTANCE, location = MatchAfterImmediately()),
+        opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(4))
     )
 )

@@ -114,9 +114,13 @@ public final class DownloadLocationPatch {
     /**
      * What is downloaded, for the tokens.
      *
-     * @param original The file name of the media url, without an extension.
+     * @param original     The file name of the media url, without an extension.
+     * @param galleryIndex 1-based index of the item in a multi-image gallery post, or 0 if not applicable.
      */
-    private record Media(@Nullable Source source, String type, @Nullable String original) {
+    private record Media(@Nullable Source source, String type, @Nullable String original, int galleryIndex) {
+    }
+
+    private record ImageInfo(String postId, int galleryIndex) {
     }
 
     private record VideoPost(Source source, boolean gif) {
@@ -129,11 +133,11 @@ public final class DownloadLocationPatch {
             Utils.createSizeRestrictedMap(MAX_VIDEO_SOURCES, true);
 
     /**
-     * Image url, and image file name without an extension, to the id of the post it's from.
+     * Image url, and image file name without an extension, to the post id and gallery index it's from.
      * The file name finds the post when a preview or resized url of the image is downloaded.
      * Urls contain a / and file names can't, so the keys don't collide.
      */
-    private static final Map<String, String> imagePostIds =
+    private static final Map<String, ImageInfo> imageInfos =
             Utils.createSizeRestrictedMap(MAX_IMAGE_SOURCES, true);
 
     /**
@@ -224,12 +228,16 @@ public final class DownloadLocationPatch {
                     ? TYPE_GIF
                     : TYPE_IMAGE;
             String imageName = getImageName(url);
-            String postId = imagePostIds.get(PostMedia.toDownloadUrl(url));
-            if (postId == null && imageName != null) {
-                postId = imagePostIds.get(imageName);
+            ImageInfo info = imageInfos.get(PostMedia.toDownloadUrl(url));
+            if (info == null && imageName != null) {
+                info = imageInfos.get(imageName);
             }
-            Source source = new Source(postId, params.patch_getSubreddit(), params.patch_getAuthor());
-            savingImage.set(new Media(source, type, imageName));
+            Source source = new Source(
+                    info == null ? null : info.postId,
+                    params.patch_getSubreddit(),
+                    params.patch_getAuthor()
+            );
+            savingImage.set(new Media(source, type, imageName, info == null ? 0 : info.galleryIndex));
         } catch (Exception ex) {
             Logger.printException(() -> "onImageSave failure", ex);
         }
@@ -247,7 +255,8 @@ public final class DownloadLocationPatch {
             pendingVideo = new Media(
                     post == null ? null : post.source,
                     post != null && post.gif ? TYPE_GIF : TYPE_VIDEO,
-                    getVideoName(uri)
+                    getVideoName(uri),
+                    0
             );
         } catch (Exception ex) {
             Logger.printException(() -> "onVideoDownload failure", ex);
@@ -306,7 +315,7 @@ public final class DownloadLocationPatch {
     public static Uri insertImage(ContentResolver resolver, Uri uri, ContentValues values) {
         Media media = savingImage.get();
         savingImage.remove();
-        return insert(resolver, uri, values, media != null ? media : new Media(null, TYPE_IMAGE, null));
+        return insert(resolver, uri, values, media != null ? media : new Media(null, TYPE_IMAGE, null, 0));
     }
 
     /**
@@ -315,7 +324,7 @@ public final class DownloadLocationPatch {
      */
     @Nullable
     public static Uri insertSharedImage(ContentResolver resolver, Uri uri, ContentValues values) {
-        return insert(resolver, uri, values, new Media(null, TYPE_IMAGE, null));
+        return insert(resolver, uri, values, new Media(null, TYPE_IMAGE, null, 0));
     }
 
     /**
@@ -328,8 +337,10 @@ public final class DownloadLocationPatch {
         String type = mimeType.startsWith("video/") ? TYPE_VIDEO
                 : mimeType.equals("image/gif") ? TYPE_GIF
                 : TYPE_IMAGE;
+        List<String> galleryUrls = PostMedia.getGalleryUrls(post);
+        final int galleryIndex = galleryUrls.size() > 1 ? galleryUrls.indexOf(url) + 1 : 0;
         return insert(resolver, uri, values,
-                new Media(new Source(post.getId(), post.getSubreddit(), post.getAuthor()), type, getImageName(url)));
+                new Media(new Source(post.getId(), post.getSubreddit(), post.getAuthor()), type, getImageName(url), galleryIndex));
     }
 
     @Nullable
@@ -421,7 +432,7 @@ public final class DownloadLocationPatch {
      * @return An example path of a downloaded image or video, for the settings.
      */
     public static String getExamplePath(String folder, String pattern, String account, boolean video) {
-        Media media = new Media(new Source("1a2b3c", "pics", "example_user"), video ? TYPE_VIDEO : TYPE_IMAGE, "abc123");
+        Media media = new Media(new Source("1a2b3c", "pics", "example_user"), video ? TYPE_VIDEO : TYPE_IMAGE, "abc123", 2);
         String redditFileName = DownloadPathPattern.getRedditFileName(LocalDateTime.now()) + (video ? ".mp4" : ".jpg");
         Destination destination = getDestination(folder, pattern, account, media, redditFileName, false);
 
@@ -565,6 +576,7 @@ public final class DownloadLocationPatch {
                 source == null ? null : source.subreddit,
                 source == null ? null : source.author,
                 source == null ? null : source.postId,
+                media == null ? 0 : media.galleryIndex,
                 media == null ? null : media.type,
                 media == null ? null : media.original,
                 LocalDateTime.now()
@@ -577,11 +589,7 @@ public final class DownloadLocationPatch {
     private static void recordImages(Link link, @Nullable String postId) {
         if (postId == null || postId.isEmpty()) return;
 
-        recordImage(link.getUrl(), postId);
-
-        for (String url : PostMedia.getGalleryUrls(link)) {
-            recordImage(url, postId);
-        }
+        recordImage(link.getUrl(), postId, 0);
 
         Preview preview = link.getPreview();
         List<Image> images = preview == null ? null : preview.getImages();
@@ -589,21 +597,28 @@ public final class DownloadLocationPatch {
             for (Image image : images) {
                 ImageResolution source = image.getSource();
                 if (source != null) {
-                    recordImage(source.getUrl(), postId);
+                    recordImage(source.getUrl(), postId, 0);
                 }
             }
         }
+
+        List<String> galleryUrls = PostMedia.getGalleryUrls(link);
+        final int galleryCount = galleryUrls.size();
+        for (int i = 0; i < galleryCount; i++) {
+            recordImage(galleryUrls.get(i), postId, galleryCount > 1 ? i + 1 : 0);
+        }
     }
 
-    private static void recordImage(@Nullable String url, String postId) {
+    private static void recordImage(@Nullable String url, String postId, int galleryIndex) {
         if (url == null || url.isEmpty()) return;
 
         String downloadUrl = PostMedia.toDownloadUrl(url);
-        imagePostIds.put(downloadUrl, postId);
+        ImageInfo info = new ImageInfo(postId, galleryIndex);
+        imageInfos.put(downloadUrl, info);
 
         String imageName = getImageName(downloadUrl);
         if (imageName != null && !imageName.isEmpty()) {
-            imagePostIds.put(imageName, postId);
+            imageInfos.put(imageName, info);
         }
     }
 

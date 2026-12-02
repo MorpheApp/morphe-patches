@@ -74,6 +74,10 @@ Second \"item\" text"</string>
     <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
     <string name="morphe_disable_bottom_bar_auto_hide_title">Keep bar visible while scrolling</string>
     <string name="morphe_disable_bottom_bar_auto_hide_summary">Keeps the bottom navigation bar visible while scrolling</string>
+    <string name="morphe_swipe_bottom_bar_title">Swipe bar to change visibility</string>
+    <string name="morphe_swipe_bottom_bar_summary">Swipe down on the bottom navigation bar to let it hide while scrolling, or swipe up to keep it visible</string>
+    <string name="morphe_swipe_bottom_bar_pinned_toast">Navigation bar stays visible while scrolling</string>
+    <string name="morphe_swipe_bottom_bar_unpinned_toast">Navigation bar hides while scrolling</string>
 
     <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
     <string name="morphe_high_contrast_navigation_buttons_title">High-contrast buttons</string>
@@ -173,7 +177,7 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_title">Custom bar style</string>
     <string name="morphe_glass_navigation_bar_summary">Shows the navigation bar as a floating capsule over the feed. On tablets, the side rail has the same look</string>
     <string name="morphe_glass_navigation_bar_blur_title">Blur</string>
-    <string name="morphe_glass_navigation_bar_blur_summary">How much the page behind the bar is blurred when the effect is Frosted (Android 14 and later). At 0, and before Android 14, the bar is tinted</string>
+    <string name="morphe_glass_navigation_bar_blur_summary">How much the page behind the bar is blurred when the effect is Frosted (Android 12 and later). At 0, and before Android 12, the bar is tinted</string>
     <string name="morphe_glass_navigation_bar_color_title">Color</string>
     <string name="morphe_glass_navigation_bar_color_entry_auto">Auto</string>
     <string name="morphe_glass_navigation_bar_color_entry_light">Light</string>
@@ -438,6 +442,13 @@ Second \"item\" text"</string>
     <string name="morphe_remove_mature_post_dialog_summary">Automatically accepts the mature content warning when opening an 18+ post. Requires mature content to be enabled in Reddit settings</string>
     <string name="morphe_remove_notification_dialog_title">Remove notification suggestion dialog</string>
     <string name="morphe_remove_notification_dialog_summary">Automatically dismisses the notification suggestion dialog when visiting a subreddit</string>
+    <string name="morphe_permanently_disable_nsfw_title">Permanently disable NSFW content</string>
+    <string name="morphe_permanently_disable_nsfw_summary">Disables NSFW content and NSFW search results for all accounts and anonymous browsing. This cannot be undone</string>
+    <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW content and NSFW search results will be disabled for all accounts and anonymous browsing.
+
+This cannot be turned off in the app. Only clearing the app data undoes it."</string>
+    <string name="morphe_nsfw_blocked_title">NSFW content is permanently disabled</string>
+    <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled.</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
     <string name="morphe_remove_nsfw_dialog_summary">Automatically accepts the NSFW content warning when visiting a subreddit</string>
 
@@ -495,6 +506,21 @@ Second \"item\" text"</string>
     <!-- layout.trending.hideTrendingShelvesPatch -->
     <string name="morphe_hide_trending_shelves_title">Hide Trending shelves</string>
     <string name="morphe_hide_trending_shelves_summary">Hides the Trending shelves from feed and search suggestions</string>
+
+    <!-- layout.videopip.videoPipPatch -->
+    <string name="morphe_video_pip_title">Picture-in-picture</string>
+    <string name="morphe_video_pip_summary_on">Leaving the app while a full screen video plays opens it in a small window</string>
+    <string name="morphe_video_pip_summary_off">Full screen videos pause when you leave the app</string>
+    <string name="morphe_video_background_playback_title">Background playback</string>
+    <string name="morphe_video_background_playback_summary_on">When no small window opens, a playing full screen video keeps its sound after you leave the app. Pause it from the notification</string>
+    <string name="morphe_video_background_playback_summary_off">Full screen videos stop when you leave the app</string>
+    <string name="morphe_video_pip_skip_nsfw_title">Skip NSFW videos</string>
+    <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW videos pause as usual: no small window and no background playback</string>
+    <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW videos also use picture-in-picture and background playback</string>
+    <string name="morphe_video_background_channel">Background video</string>
+    <string name="morphe_video_background_title">Playing in the background</string>
+    <string name="morphe_video_background_text">Tap to go back to the video</string>
+    <string name="morphe_video_background_pause">Pause</string>
 
     <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
     <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>

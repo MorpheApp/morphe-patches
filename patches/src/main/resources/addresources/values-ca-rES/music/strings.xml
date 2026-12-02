@@ -208,9 +208,9 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">El crossfade no funciona amb aquest client de flux spoof</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">El crossfade està desactivat mentre s\'està transmitent</string>
   <string name="morphe_music_crossfade_about_how_title">Com funciona</string>
-  <string name="morphe_music_crossfade_about_how_summary">"El crossfade solapa el final d'una cançó amb l'inici de la següent, utilitzant la durada i la corba seleccionades
+  <string name="morphe_music_crossfade_about_how_summary">"El fade creua la fi d'una cançó amb l'inici de la següent, utilitzant la durada i la corba escollides
 
-S'executa en l'avanç automàtic i en el salt manual, cadascun amb el seu interruptor. En l'avanç automàtic, la mescla comença uns segons abans que la cançó s'acabi"</string>
+S'executa en l'avanç automàtic i en el salt manual, cadascun amb el seu interruptor. En l'avanç automàtic, la mescla comença uns pocs segons abans que la cançó s'acabi"</string>
   <string name="morphe_music_crossfade_about_quirks_title">Limitacions</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"Els vídeos musicals es reproduen només com a àudio mentre el crossfade està activat. Mantén premut el botó de reproducció aleatòria per pausar el crossfade i veure el vídeo
 
@@ -224,7 +224,7 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_crossfade_about_unsupported_title">No suportat</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Transmissió o mirroring d\'àudio (Chromecast, mirroring de pantalla o d\'àudio)</string>
   <string name="morphe_music_crossfade_about_credit_title">Crèdits</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Funcionalitat de crossfade per VazerOG</string>
+  <string name="morphe_music_crossfade_about_credit_summary">Funcionalitat de fade per VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Recordar l\'estat de repetició</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -399,7 +399,7 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_navigation_bar_glass_size_title">Mida i estil de la barra de navegació de vidre</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Ajusta l\'alçada, l\'amplada, l\'espaiat dels botons, l\'opacitat i la brillantor del ratge de la barra de navegació de vidre, amb una vista prèvia. Els botons que no caben a l\'amplada de la pantalla s\'oculten</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Desenfocament de vidre</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Quant es desenfoca la pàgina darrere de la barra de navegació de vidre (Android 14 i versions posteriors). A 0 la pàgina es veu nítida, i abans d\'Android 14 la pàgina està coberta</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Quant es a desenfocada la pàgina darrere de la barra de navigació de vidre (Android 12 i posteriors). A 0 la pàgina es veu nítida, i abans d\'Android 12 la pàgina està coberta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Vidre clar</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Tinteja la barra de navegació de vidre de blanc en lloc de fosc, per a un vidre més clar i lluminós</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Torn de la portada de l\'àlbum</string>
@@ -412,7 +412,7 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_miniplayer_glass_style_title">Estil del minireproductor de vidre</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Ajusta el radi de la cantonada, el marge de la portada, la brillantor del ratge i l\'opacitat del minireproductor de vidre, amb una vista prèvia</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Marge de la portada</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Quant es desenfoca la pàgina darrere del minireproductor de vidre (Android 14 i versions posteriors). A 0 la pàgina es veu nítida, i abans d\'Android 14 la pàgina està coberta</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Quant es a desenfocada la pàgina darrere del miniplayer de vidre (Android 12 i posteriors). A 0 la pàgina es veu nítida, i abans d\'Android 12 la pàgina està coberta</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Omple el minireproductor de vidre de blanc en lloc de fosc, per a un vidre més clar i net</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Omple el minireproductor de vidre amb el color de la portada de l\'àlbum de la cançó que es reprodueix</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Portada giratòria</string>
@@ -491,48 +491,6 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_scrobbling_about_summary">"El scrobbling sincronitza automàticament el teu ús de YouTube Music amb el teu perfil de Last.fm o ListenBrainz
 
 Per assegurar que el scrobbling es sincronitzi durant la reproducció en segon pla, assegura't que l'ús de la bateria de l'aplicació de YouTube Music estigui configurat com a \"Sense restriccions\""</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Mostra la pista que s\'està reproduint al teu perfil de Discord</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Habilita Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Compte de Discord</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Connectat com a %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">No està connectat. Toqueu per connectar-vos</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">No és necessari, l\'aplicació de Discord en aquest dispositiu mostra la cançó. Toqueu per connectar-vos de totes maneres</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">No s\'ha pogut connectar a Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">No s\'ha pogut connectar a Discord, no hi ha cap navegador web instal·lat</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Visualització</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Mostrar marques de temps</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mostra el temps transcorregut i el restant de la pista</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Mostrar el nom de l\'àlbum</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Mostra el nom de l\'àlbum amb la portada</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Mostrar botó</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Mostra un botó que obre la cançó a YouTube Music</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ocultar quan estigui en pausa</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Elimina la cançó del teu perfil mentre la reproducció estigui en pausa</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Netejar metadades</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimina elements superfluos com \"Official Video\", \"Remastered\" i \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Nom de l\'activitat</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Títol de la cançó</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Primera línia</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Segona línia</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Etiqueta del botó</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Text del botó que obre la pista</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence mostra la cançó que s'està reproduint al teu perfil de Discord
-
-Si l'aplicació de Discord està instal·lada en aquest dispositiu, mostra la cançó al compte on s'ha iniciat la sessió. En cas contrari, inicia la sessió amb el teu compte de Discord
-
-Si la cançó no apareix, activa \"Comparteix les teves activitats detectades amb altres\" a la configuració de Privacitat de l'Activitat de Discord
-
-Perquè continuï funcionant durant la reproducció en segon pla, configura l'ús de la bateria de YouTube Music com a \"Sense restriccions\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Salta les cançons d\'artistes que la comunitat ha marcat com a IA</string>
@@ -588,6 +546,7 @@ La base de dades està llicenciada sota la llicència ODC Open Database License 
   <string name="morphe_music_lyrics_section_font_animation_title">Tipus de lletra i animació</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Format del text</string>
   <string name="morphe_music_lyrics_section_visibility_title">Visibilitat</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Tarjetes i pantalla completa</string>
   <string name="morphe_music_lyrics_section_sync_title">Sincronització</string>
   <string name="morphe_music_lyrics_section_panel_title">Panell</string>
   <string name="morphe_music_lyrics_source_all_disabled">Tots els proveïdors desactivats: lletres integrades i lletres incrustades</string>
@@ -642,6 +601,10 @@ La primera columna és la paraula i la segona la seva lectura; les columnes addi
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Memòria cau de la secció d\'IA</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Netejar la memòria cauché de la secció d\'IA</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d conjunts de seccions)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Cauché d\'IA de la targeta</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Netejar el cauché d\'IA de la targeta</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d elements)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Esborrar %1$s MB (%2$d elements) de targetes de històries i paraules clau cauxades guardades en aquest dispositiu?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Memòria cauché d\'desplaçament temporal</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Netejar la memòria cauché d\'desplaçament temporal</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d desplaçaments de pistes guardats</string>
@@ -722,6 +685,9 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_show_current_button_summary">Mentre es desplaçen les lletres manualment, mostra un botó que torna a la línia que es canta</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Mostrar botó de pantalla completa</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Mentre es desplaçen les lletres manualment, mostra un botó que expandeix les lletres a pantalla completa</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Portada en pantalla completa horitzontal</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Mostra la portada de l\'àlbum al costat de la lletra en mode horitzontal; desactiva l\'opció per permetre que la lletra ocupi tota l\'amplada</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Estil de la portada:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Lletres a pantalla completa</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Sortir de la pantalla completa</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Habilita la transliteració</string>
@@ -759,7 +725,57 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Traduir</string>
   <string name="morphe_music_lyrics_share_layer_bg">Fons</string>
+  <string name="morphe_music_lyrics_share_layer_date">Data</string>
+  <string name="morphe_music_lyrics_share_layer_time">Hora</string>
+  <string name="morphe_music_lyrics_share_time_clock">Hora del rellotge</string>
+  <string name="morphe_music_lyrics_share_time_period">Període del dia (tarda)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Hora literària</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Mitjanight</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Les hores d\'enmig de la nit</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Primera llum</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Primeres hores del matí</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Matí</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Migdia</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Tarda</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Tarda-nit</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Crepúscul</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Tarda</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Ocasió</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Plena nit</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Dia laborable</string>
+  <string name="morphe_music_lyrics_share_guess">Endevina</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Endevina la cançó?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Endevina la cançó! La pregunta és aquí.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Lletres</string>
+  <string name="morphe_music_lyrics_share_mode_story">Història</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Núvol de paraules</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Paraules clau</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Estat d\'ànim</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Història</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Ganxo</string>
+  <string name="morphe_music_lyrics_share_layer_source">Font</string>
+  <string name="morphe_music_lyrics_share_layer_background">Fons</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Imatgeries</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Extraient paraules clau…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">No s\'han pogut extreure les paraules clau</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Creant el núvol de paraules…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">No hi ha paraules per al núvol</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Paraules exventures del núvol de paraules</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Paraules ignorades pel núvol de paraules local. Toca per editar</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Paraules ignorades (separades per virgules, espais o línies)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Noms propis del núvol de paraules</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Noms exclous del núvol de paraules local. Toca per editar</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Noms propis (separats per virgules, espais o línies)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Paràmetres de l\'estil de la portada</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Tots els paràmetres de la configuració de la portada en un sol JSON. Toca per editar</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Paràmetres JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Creant la història…</string>
+  <string name="morphe_music_lyrics_share_story_failed">No s\'ha pogut crear la història</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Imatgeria de les lletres</string>
+  <string name="morphe_music_lyrics_share_source_line">Generat a partir de %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Generat per IA</string>
   <string name="morphe_music_lyrics_share_custom_color">Color personalitzat</string>
+  <string name="morphe_music_lyrics_share_text_color">Color del text de les lletres</string>
   <string name="morphe_music_lyrics_share_photo_failed">No s\'ha pogut carregar la imatge seleccionada</string>
   <string name="morphe_music_lyrics_share_card_cta">Compartir targeta</string>
   <string name="morphe_music_lyrics_copy_text_cta">Copiar text</string>
@@ -772,6 +788,8 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Paraules xineses (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Segmentació de paraules xineses (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliteració de grec, ciríl·lic eslav (inclòs rus, ucraïnès, búlgar, serbi, belarús, macedoni), georgià, armeni, hebreu, àrab, amhàric i siriac (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: paraules funcions per a 58 idiomes, utilitzades pel núvol de paraules (~0,2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Noms propis: noms de persona, lloc i organització en més de 400 idiomes, utilitzats pel núvol de paraules (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Llegint %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Mostrar botó d\'actualització</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Toca per canviar al següent candidat de lletres; manté premut per buscar lletres pel títol de la cançó i l\'artista</string>
@@ -785,8 +803,11 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_written_by">Escrit per: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Ressaltar paraules o síl·labes sincronitzades</string>
   <string name="morphe_music_lyrics_word_sync_summary">Prioritzar les lletres paraula per paraula quan estiguin disponibles. Quan les lletres tenen temporització de paraules, ressalta cada paraula o síl·laba al ritme de la música</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima les paraules sincronitzades amb suavitat</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ressalta cada paraula amb un barrid suau, un resplendor i un lleuger elevament mentre es canta. Desactiva\'ho per estalviar bateria o per a un ompliment nítid en dispositius més lentos</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Estil de ressaltat de paraules</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Transició suau i resplandor</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Transició neta</string>
+  <string name="morphe_music_lyrics_word_anim_character">Limits de caràcters</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Utilitza el desplaçament amb molla</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Desplaça les lletres amb física de molla i mou cada línia una mica després de la de dalt. Desactiva aquesta opció per estalviar bateria en dispositius més lentils</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Desplaçament relaxat</string>
@@ -938,6 +959,10 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliterador ICU</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Detectar seccions amb IA</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Només s\'utilitza quan el proveïdor no envia etiquetes de secció com Estribi o Vers, que el teu model compatible amb OpenAI detectarà. Editar la fila també obre el seu prompt</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">IA per a targetes d\'estil</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Resumeix la lletra seleccionada en una història i extreu elements clau per a les targetes d\'història. En editar la fila es configura el punt final compatible amb OpenAI compartit i els seus dos prompts</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Prompt de la història</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Indicador de paraules clau</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL de l\'endpoint de l\'API (per exemple, https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Marcadors de posició: {task}, {language}, {title}, {artist}, {count}, {lines}. Els desconeguts es deixen tal com s\'han escrit</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">S\'han desat els ajustos, però el punt final de la IA encara no s\'està utilitzant</string>
@@ -981,4 +1006,71 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_rim_brightness_title">Brillantor de la vora</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Etiquetes</string>
+  <string name="morphe_crossfade_duration_1500ms">1,5 segons</string>
+  <string name="morphe_crossfade_duration_150ms">150 mil·lisegons</string>
+  <string name="morphe_crossfade_duration_400ms">400 mil·lisegons</string>
+  <string name="morphe_crossfade_duration_600ms">600 mil·lisegons</string>
+  <string name="morphe_crossfade_duration_800ms">800 mil·lisegons</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade mentre es fa cast</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">El crossfade no és compatible mentre es fa cast. Pots continuar fent cast, i les cançons canviaran sense crossfade fins que aturis el cast.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Crossfade en la recerca</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Es fusiona amb la nova posició quan fas una recerca, en lloc de saltar</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Esvaniment en la pausa</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Baixa el volum progressivament abans de posar en pausa, incloent quan una altra aplicació comença a reproduir àudio</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Durada de l\'esvaniment en pausa i represa</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Esvaniment d\'entrada en reprendre</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Puja el volum progressivament quan la reproducció es repren després d\'una pausa</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Durada del crossfade de recerca</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"El crossfade reprodueix dues cançons alhora, cosa que l'actual streaming no pot fer. Necessita que 'Simular fluxos de vídeo' estigui activat amb el client 'TV Simply'.
+
+Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà quan surtis dels ajusts."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Activa</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">El proveïdor extern de PoToken (PotHelper) no s\'utilitza mentre \'Simular fluxos de vídeo\' està activat.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Configura el crossfade</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">El crossfade requereix el patch \'Spoof video streams\'. Torna a patchejar l\'aplicació incloent-lo.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Mostra la pista que s\'està reproduint al teu perfil de Discord</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence mostra la cançó que s'està reproduint al teu perfil de Discord
+
+Si l'aplicació de Discord està instal·lada en aquest dispositiu, mostra la cançó al compte on s'ha iniciat la sessió. En cas contrari, inicia la sessió amb el teu compte de Discord
+
+Si la cançó no apareix, activa \"Comparteix les teves activitats detectades amb altres\" a la configuració de Privacitat de l'Activitat de Discord
+
+Perquè continuï funcionant durant la reproducció en segon pla, configura l'ús de la bateria de YouTube Music com a \"Sense restriccions\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Compte de Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">No s\'ha pogut connectar a Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">No s\'ha pogut connectar a Discord, no hi ha cap navegador web instal·lat</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">No és necessari, l\'aplicació de Discord en aquest dispositiu mostra la cançó. Toqueu per connectar-vos de totes maneres</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Connectat com a %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">No està connectat. Toqueu per connectar-vos</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Nom de l\'activitat</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Títol de la cançó</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Etiqueta del botó</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Text del botó que obre la pista</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Primera línia</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Visualització</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Habilita Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ocultar quan estigui en pausa</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Elimina la cançó del teu perfil mentre la reproducció estigui en pausa</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Netejar metadades</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimina elements superfluos com \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Mostrar el nom de l\'àlbum</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Mostra el nom de l\'àlbum amb la portada</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Mostrar botó</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Mostra un botó que obre la cançó a YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Mostrar marques de temps</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mostra el temps transcorregut i el restant de la pista</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Segona línia</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima les paraules sincronitzades amb suavitat</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ressalta cada paraula amb un barrid suau, un resplendor i un lleuger elevament mentre es canta. Desactiva\'ho per estalviar bateria o per a un ompliment nítid en dispositius més lentos</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">Reproduir a YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">Cercant a YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">No s\'ha trobat a YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_no_link">No s\'ha trobat cap enllaç de Spotify</string>
 </resources>

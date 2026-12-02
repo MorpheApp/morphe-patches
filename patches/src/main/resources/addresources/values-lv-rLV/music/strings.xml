@@ -223,7 +223,7 @@ Bloķēšanas ekrānā vai paziņojumos pārejas laikā īslaicīgi var būt red
 Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu dažos video. No tā var izvairīties, apturējot pārejas pirms dziesmas izvēles"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Neatbalstīts</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Audio translācijas vai spoguļošanas (Chromecast, ekrāna vai audio spoguļošana)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kredīts</string>
+  <string name="morphe_music_crossfade_about_credit_title">Krediti</string>
   <string name="morphe_music_crossfade_about_credit_summary">Krosfeida funkciju izveidojis VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Atcerēties atkārtošanas stāvokli</string>
@@ -399,7 +399,7 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_navigation_bar_glass_size_title">Stikla navigācijas joslas izmērs un stils</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Sareguliet stikla navigācijas joslas augstumu, platumu, pogu atstarumu, caurspīdīgumu un malas spilgtumu ar priekšskatu. Pogas, kas nepieliekas ekrāna platumā, tiek slēptas</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Stikla izpludinājums</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Cik stipri ir izpludināta lapa aiz stikla navigācijas joslas (Android 14 un jaunākajās versijās). Ja vērtība ir 0, lapa ir redzama skaidri, bet versijās pirms Android 14 lapa ir pārsegta</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Cik stipri ir izplūruma efekts lapai aiz stikla navigācijas joslas (Android 12 un jaunākās versijas). Pie 0 lapa izskatās skaidri, bet versijās pirms Android 12 lapa ir pārsegta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Gaisšs stikls</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Sēroja stikla navigācijas joslu baltā, nevis tumšā krāsā, lai stikls būtu gaišāks un skaidrāks</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Albuma vārsta krāsainiņš</string>
@@ -412,7 +412,7 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_miniplayer_glass_style_title">Stikla miniatskaņotāja stils</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Saregulējiet stikla miniatskaņotāja stūru radiusu, vārsta atstarumu, malas spilgtumu un caurspīdīgumu ar priekšskatu</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Vārsta atstarums</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Cik stipri ir izpludināta lapa aiz stikla miniatskaņotāja (Android 14 un jaunākajās versijās). Ja vērtība ir 0, lapa ir redzama skaidri, bet versijās pirms Android 14 lapa ir pārsegta</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Cik stipri ir izplūruma efekts lapai aiz stikla miniplejera (Android 12 un jaunākās versijas). Pie 0 lapa izskatās skaidri, bet versijās pirms Android 12 lapa ir pārsegta</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Sapoša stikla miniatskaņotāju baltā krāsā tā vietā par tumšā, lai stikls būtu gaišāks un skaidrāks</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Sapoša stikla miniatskaņotāju ar atskaņātās dziesmas albuma vārsta krāsu</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Griezejošais vārsts</string>
@@ -491,48 +491,6 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automātiski sinhronizē jūsu YouTube Music lietojumu ar jūsu Last.fm vai ListenBrainz profilu
 
 Lai nodrošinātu, ka scrobbling tiek sinhronizēts fona atskaņošanas laikā, pārliecinieties, ka YouTube Music lietotnes akumulatora lietojums ir iestatīts uz \"Bez ierobežojumiem\""</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Rādīt atskaņotā izpildījuma informāciju savā Discord profilā</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Ienablekt Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord konts</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Pierakstīts kā %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nav pierakstīts. Pieskarieties, lai pierakstītos</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nav nepieciešams, šīs ierīces Discord lietotne rāda iz tracksuitu. Pieskarieties, lai tomēr pierakstītos</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Neizdevās pierakstīties Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Neizdevās pierakstīties Discord, nav instalēta tīmekļa pārlūka</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Rādīt</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Rādīt laika zīmes</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Rādīt trekam iztekējošo un atlikušo laiku</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Rādīt albuma nosaukumu</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Rādīt albuma nosaukumu kopā ar vāršanumu</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Rādīt pogu</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver gludņu YouTube Music</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Slēpt, kad ir uzpauzēts</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Noņemt gludņu no sava profila, kamēr atskaņošana ir uzpauzēta</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Notīrīt metadatumus</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Noņemt liekus elementus, piemēram, \"Official Video\", \"Remastered\" un \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teksts</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktīvității nosaukums</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Mākslinieks</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dziesmas nosaukums</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Pirmā rindas</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Rezervētāji: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Otrā rindā</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Rezervācijas: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Pogas apraksts</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Pogas teksts, kas atver treku</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā trekā jūsu Discord profilā
-
-Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
-
-Ja treks netiek rādīts, Discord aktivitātes privātuma iestatījumos ieslēdziet \"Kopīgot savas noteiktās aktivitātes ar citiem\"
-
-Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulatora izmantošanu iestati uz \"Bez ierobežojumiem\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Izlaist trekus, kurus kopiena ir ziņojusi kā AI mākslinieku</string>
@@ -588,6 +546,7 @@ Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over
   <string name="morphe_music_lyrics_section_font_animation_title">Fonts un animācija</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Teksta formatēšana</string>
   <string name="morphe_music_lyrics_section_visibility_title">Redzamība</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Kartes un pilnekrāna režīms</string>
   <string name="morphe_music_lyrics_section_sync_title">Sinhronizācija</string>
   <string name="morphe_music_lyrics_section_panel_title">Panelis</string>
   <string name="morphe_music_lyrics_source_all_disabled">Visi pakalpojumu sniedzēji ir deaktivēti - iebūvētie teksti un iekļautie teksti</string>
@@ -642,6 +601,10 @@ Pirmā kolonna ir vārds, otrā - tā izruna; papildu kolonnas un rindas bez tab
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI sadaļas keinšs</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Notīrīt AI sadaļas kešu</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d sadaļu kopumu)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Karte AI kešatrakšana</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Notīrīt Karte AI kešatrakšanu</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d elementi)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Dzēst %1$s MB (%2$d elementus) šajā ierīcē saglabātām stāstu un atslēgvārdu karšu kešatrakšanai?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Pagaidāmais novēluma kešs</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Notīrīt pagaidāmo novēluma kešu</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d saglabāti trekā novēlumi</string>
@@ -722,6 +685,9 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_current_button_summary">Rokas skrollēšanas laikā rāda pogu, kas atgriez ļoti ātri uz dziedātās rindas</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Rādīt pilnekrāna pogu</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Rokas skrollinga laikā rāda pogu, kas paplašina dziesmu vārdus pilnā ekrānā</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Vāks ainavas režīma pilnekrānā</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Albi tēlavārklis tiek rādīts blakus dziesmu tekstam ainavas režīmā; izslēdziet, lai teksts aizņemtu visu platumu</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Vārklis stils:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Dziesmu vārdi pilnā ekrānā</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Iziet no pilnā ekrāna</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Iespējot transliterāciju</string>
@@ -759,7 +725,57 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_layer_romaji">Romadži</string>
   <string name="morphe_music_lyrics_share_layer_translate">Tulkot</string>
   <string name="morphe_music_lyrics_share_layer_bg">Fons</string>
+  <string name="morphe_music_lyrics_share_layer_date">Datums</string>
+  <string name="morphe_music_lyrics_share_layer_time">Izpildes ilgums</string>
+  <string name="morphe_music_lyrics_share_time_clock">Pulksteņa laiks</string>
+  <string name="morphe_music_lyrics_share_time_period">Dienas periods (pēcpusdiena)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Literārs laiks</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Pusdienaktas</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Agras stundas</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Pirmie sakura</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Agrīns rīts</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Rīts</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Pusdiena</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Pēcpusdiena</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Vēls pēcpusdienas laiks</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Pamulcietums</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Vakars</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Nakts kritums</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Nakts klusums</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Darba diena</string>
+  <string name="morphe_music_lyrics_share_guess">Nomiini</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Nomini dziesmu?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Nomini dziesmu! Jautājums ir šeit.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Dziesmu vārdi</string>
+  <string name="morphe_music_lyrics_share_mode_story">Stāsts</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Vārdu mākonis</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Atslēgvārdi</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Kūsturs</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Stāsts</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Hūks</string>
+  <string name="morphe_music_lyrics_share_layer_source">Avots</string>
+  <string name="morphe_music_lyrics_share_layer_background">Fons</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Attēli</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Ekstrahē atlasvārdi…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Neizdevās ekstrahēt atlasvārdus</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Veido vārdu mākonī…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Nav vārdu mākonim</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Vārdu mākona stopvārdi</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Vārdi, kurus vietējais vārdu mākonis ignorē. Pieskarieties, lai rediģētu</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Ignorējamie vārdi (atdalīti ar komatu, iztelci vai jaunu rindu)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Vārdu mākoņa īpašvārdi</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Vārdi, kas izlaisti no vietējā vārdu mākoņa. Pieskarieties, lai rediģētu</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Īpašvārdi (atdalīti ar komatu, iztelci vai jaunu rindu)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Vāka stila parametri</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Visi vāka priekšiestatīšanās parametri vienā JSON. Pieskarieties, lai rediģētu</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Parametru JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Veido stāstu…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Neizdevās izveidot stāstu</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Dziesmu tekstu attēls</string>
+  <string name="morphe_music_lyrics_share_source_line">Ģenerēts no %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Ģenerējis AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pielāgota krāsa</string>
+  <string name="morphe_music_lyrics_share_text_color">Dziesmu tekstu krāsa</string>
   <string name="morphe_music_lyrics_share_photo_failed">Neizdevās ielādēt atlasīto attēlu</string>
   <string name="morphe_music_lyrics_share_card_cta">Kopīgot karti</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopēt tekstu</string>
@@ -772,6 +788,8 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Ķīnas vārdi (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Ķīniešu vārdu segmentācija (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grieķu, slāvu kirillu (ieskaitot krievu, ukraiņu, bulgāru, serbu, baltkrievu, maķedoniešu), gruzīnu, armēņu, ebreju, arābu, amharu un sīriešu transliterācija (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopvārdi ISO: funkcijas vārdi 58 valodās, ko izmanto vārdu mākonis (~0,2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Īpašvārdi: personu, vietu un organizāciju nāvi 400+ valodās, ko izmanto vārdu mākonis (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Lasa %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Rādīt atjaunināšanas pogu</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Kliediet, lai pārslēgtos uz nākamo dziesmu teksta variantu; aizturiet, lai meklētu dziesmu tekstu pēc dziesmas nosaukuma un izpildītāja</string>
@@ -785,8 +803,11 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_written_by">Rakstījis: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Izcelt sinhronizētos vārdus vai zilbes</string>
   <string name="morphe_music_lyrics_word_sync_summary">Priekšroka tiek dota tekstiem vārds pa vārdam, ja tie ir pieejami. Ja tekstam ir vārdu laiki, katrs vārds vai zilbe tiek izcelta atbilstoši mūzikai</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Gluds sinhronizēto vārdu animēšana</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Izceļ katru vārdu ar mīkstu pāreju, mirdzēšanu un nelielu pacelšanu dziesmā. Izslēdziet, lai ietaupītu akumulatora uzlādi vai lai nodrošinātu precīzāku attēlošanu lēnakās ierīcēs</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Vārdu izcelšanas stils</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Gluda pāreja un mirdzēšana</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Asa pāreja</string>
+  <string name="morphe_music_lyrics_word_anim_character">Rakstzīmju robežas</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Izmantot pildeņu skrollēšanu</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Skrollē dziesmas tekstu, izmantojot pildeņu fiziku, un katru rindu novaida nedaudz aiz tās, kas atrodas augšā. Izslēdziet, lai taupītu akumulatoru lēnpārāk ierīcēs</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Relaksēta ritināšana</string>
@@ -938,6 +959,10 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliterators</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Atklāt sadaļas ar AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Tiek izmantots tikai tad, ja pakalpojumu sniedzējs nenosūta sadaļu apzīmējumus, piemēram, Pants vai Piedziedājums, kurus pēc tam nosaka jūsu OpenAI saderīgais modelis. Labojot rindu, tiek atvērta arī tās uzvedne</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI kopīgošanās kartēm</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Kopsavēkt izvēlētos dziesmas vārdus stāstā un izvilkt atslēgvārdu elementus Stāstuma kartēm. Labojot rindu, tiek konfigurēts kopīgojam OpenAI saderīgam gala punktam un tā diviem uzvedumiem</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Stāstuma uzvedums</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Atslēgvārdu uzvedums</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API gala punkta URL (piem., https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Vietturi: {task}, {language}, {title}, {artist}, {count}, {lines}. Nezināmie tiek atstāti tā, kā ievadīti</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Iestatījumi saglabāti, taču AI gala punkts vēl nav izmantojams</string>
@@ -981,4 +1006,71 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_rim_brightness_title">Malas spilgtums</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Tagi</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 sekundes</string>
+  <string name="morphe_crossfade_duration_150ms">150 milisekundes</string>
+  <string name="morphe_crossfade_duration_400ms">400 milisekundes</string>
+  <string name="morphe_crossfade_duration_600ms">600 milisekundes</string>
+  <string name="morphe_crossfade_duration_800ms">800 milisekundes</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Kros-feids während straumēšanas</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Kros-feids straumēšanas laikā netiek atbalstīts. Jūs joprojām varat straumēt, un dziesmas mainīsies bez kros-feida, līdz pārtrauksiet straumēšanu.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Krosfeids pārvērtēšanas laikā</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Pārvērtēšanas laikā pāreja uz jauno pozīciju ir gluda, nevis asa</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Pakāpeniska skaļuma samazināšana pauzes laikā</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Gludi samazina skaļumu pirms pauzes, tostarp gadījumā, ja cita lietotne sāk atskaņot audio</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Pauzes un sakārtošanas efekta ilgums</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Pakāpeniska skaļuma palielināšana pēc pauzes</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Gludi palielina skaļumu, kad atskaņošana tiek sakārtota pēc pauzes</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Pārvērtēšanas krosfeida ilgums</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade atskaņo divas dziesmas vienlaicīgi, ko pašreizējā straumēšana nevar veikt. Tam ir jābūt iespējotai opcijai 'Spoof video streams' ar 'TV Simply' klientu.
+
+Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no iestatījumiem, lietotne restartēs."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Ieslēgt</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Ārējais PoToken nodrošinātājs (PotHelper) netiek izmantots, kamēr \'Spoof video streams\' ir iespējots.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Iestatīt crossfade</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Krosfeidam ir nepieciešams pats \'Spoof video streams\'. Atjaunojiet lietotnes patu, iekļaujot to.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Rādīt atskaņotā izpildījuma informāciju savā Discord profilā</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā trekā jūsu Discord profilā
+
+Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
+
+Ja treks netiek rādīts, Discord aktivitātes privātuma iestatījumos ieslēdziet \"Kopīgot savas noteiktās aktivitātes ar citiem\"
+
+Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulatora izmantošanu iestati uz \"Bez ierobežojumiem\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord konts</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Neizdevās pierakstīties Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Neizdevās pierakstīties Discord, nav instalēta tīmekļa pārlūka</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nav nepieciešams, šīs ierīces Discord lietotne rāda iz tracksuitu. Pieskarieties, lai tomēr pierakstītos</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Pierakstīts kā %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nav pierakstīts. Pieskarieties, lai pierakstītos</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktīvității nosaukums</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Mākslinieks</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dziesmas nosaukums</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Pogas apraksts</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Pogas teksts, kas atver treku</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Pirmā rindas</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Rezervētāji: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Rādīt</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Ienablekt Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Slēpt, kad ir uzpauzēts</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Noņemt gludņu no sava profila, kamēr atskaņošana ir uzpauzēta</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Notīrīt metadatumus</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Noņemt liekus elementus, piemēram, \"Official Video\", \"Remastered\" un \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Rādīt albuma nosaukumu</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Rādīt albuma nosaukumu kopā ar vāršanumu</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Rādīt pogu</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver gludņu YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Rādīt laika zīmes</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Rādīt trekam iztekējošo un atlikušo laiku</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Otrā rindā</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Rezervācijas: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Teksts</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Gluds sinhronizēto vārdu animēšana</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Izceļ katru vārdu ar mīkstu pāreju, mirdzēšanu un nelielu pacelšanu dziesmā. Izslēdziet, lai ietaupītu akumulatora uzlādi vai lai nodrošinātu precīzāku attēlošanu lēnakās ierīcēs</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">Atskaņot YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">Meklē YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">YouTube Music servisā neatrasts</string>
+  <string name="morphe_music_open_spotify_links_no_link">Spotify saite neatrasta</string>
 </resources>

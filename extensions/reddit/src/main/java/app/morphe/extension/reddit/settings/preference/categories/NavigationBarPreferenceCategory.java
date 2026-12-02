@@ -218,6 +218,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     Settings.DISABLE_BOTTOM_BAR_AUTO_HIDE
             ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.SWIPE_BOTTOM_BAR
+            ));
         }
     }
 

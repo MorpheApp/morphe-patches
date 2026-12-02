@@ -144,6 +144,24 @@ internal object CommunityDrawerItemClickFingerprint : Fingerprint(
 )
 
 /**
+ * Activity getter of the screen class that the sidebar screen extends.
+ */
+internal object ScreenGetActivityFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/navstack/",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/app/Activity;",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/app/Activity;->isDestroyed()Z"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/bluelinelabs/conductor/ScreenController;"
+        )
+    )
+)
+
+/**
  * Passes the finished sidebar list to the adapter.
  */
 internal object CommunityDrawerBindListFingerprint : Fingerprint(

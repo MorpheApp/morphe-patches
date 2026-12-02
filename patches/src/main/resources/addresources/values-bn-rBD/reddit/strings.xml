@@ -16,56 +16,159 @@ Second \"item\" text"</string>
 
 -->
 <resources>
-  <string name="reddit_privacy_policy">Reddit গোপনীয়তা নীতি</string>
-  <string name="morphe_google_signin_not_available_toast">Google লগইন উপলব্ধ নেই। ইমেইল দিয়ে লগইন করুন</string>
-  <string name="morphe_app_downgrade_dialog_title">ডাউনগ্রেড সমর্থিত নয়</string>
-  <string name="morphe_app_downgrade_dialog_message">"এই Reddit ইনস্টলেশনটি &lt;b&gt;%1$s&lt;/b&gt; থেকে &lt;b&gt;%2$s&lt;/b&gt;-এ ডাউনগ্রেড করা হয়েছে
-&lt;br/&gt;&lt;br/&gt;
-নতুন ভার্সনের অ্যাপ ডেটা পুরনো ভার্সনের সাথে কাজ করে না এবং অ্যাপটি সঠিকভাবে কাজ নাও করতে পারে।
-&lt;br/&gt;&lt;br/&gt;
-পুরনো ভার্সন ব্যবহার করতে, আপনাকে Reddit &lt;b&gt;আনইনস্টল&lt;/b&gt; করতে হবে এবং তারপরে পুরনো ভার্সনটি ইনস্টল করতে হবে।"</string>
-  <string name="morphe_app_downgrade_dialog_open_app_info">অ্যাপ ইনফো খুলুন</string>
-  <string name="morphe_ads_screen_summary">ফিড এবং কমেন্ট বিজ্ঞাপন</string>
-  <string name="morphe_feed_screen_title">ফিড</string>
-  <string name="morphe_feed_screen_summary">হোম ট্যাব, রিফ্রেশ, ডিসপ্লে, শেল্ভস, ফিল্টার এবং সার্চ</string>
-  <string name="morphe_feed_section_tabs_title">হোম ট্যাব</string>
-  <string name="morphe_feed_section_refresh_title">রিফ্রেশ এবং স্ক্রলিং</string>
-  <string name="morphe_feed_section_display_title">ডিসপ্লে</string>
-  <string name="morphe_feed_section_shelves_title">শেল্ভস এবং হাইলাইটস</string>
-  <string name="morphe_feed_section_search_title">অনুসন্ধান</string>
-  <string name="morphe_posts_screen_title">পোস্টস</string>
-  <string name="morphe_posts_screen_summary">বাটন, জেসচার এবং রিডিং</string>
-  <string name="morphe_posts_section_buttons_title">বাটন</string>
-  <string name="morphe_posts_section_gestures_title">জেসচার</string>
-  <string name="morphe_posts_section_reading_title">রিডিং</string>
-  <string name="morphe_posts_section_post_page_title">পোস্ট পৃষ্ঠা</string>
-  <string name="morphe_comments_screen_title">মন্তব্য</string>
-  <string name="morphe_comments_screen_summary">বট, ফ্লেয়ার, কলাপসিং এবং ইনডেন্ট লাইন</string>
-  <string name="morphe_media_screen_title">মিডিয়া</string>
-  <string name="morphe_media_screen_summary">মিডিয়া ভিউয়ার, ভিডিও এবং ডাউনলোড</string>
-  <string name="morphe_media_section_video_title">ভিডিও</string>
-  <string name="morphe_media_section_downloads_title">ডাউনলোড</string>
-  <string name="morphe_navigation_screen_title">নেভিগেশন</string>
-  <string name="morphe_navigation_screen_summary">নেভিগেশন বার, টপ বার এবং সাইডবার</string>
-  <string name="morphe_general_title">সাধারণ</string>
-  <string name="morphe_general_screen_summary">থিম, ফন্ট, অ্যাপ আইকন, স্ক্রিন এবং পপআপ</string>
-  <string name="morphe_general_section_theme_fonts_title">থিম এবং ফন্ট</string>
-  <string name="morphe_general_section_screen_title">স্ক্রিন</string>
-  <string name="morphe_general_section_popups_banners_title">পপআপ এবং ব্যানার</string>
-  <string name="morphe_misc_screen_summary">আমদানি/রপ্তানি, ভাষা, লিঙ্ক, শেয়ারিং, গোপনীয়তা এবং ডিবাগিং</string>
-  <string name="morphe_misc_section_links_title">লিঙ্ক</string>
-  <string name="morphe_misc_section_sharing_title">শেয়ারিং</string>
-  <string name="morphe_misc_section_privacy_title">গোপনীয়তা</string>
-  <string name="morphe_hide_post_ads_title">ফিড বিজ্ঞাপন লুকান</string>
+  <!-- ad.hideAdsPatch -->
   <string name="morphe_hide_comment_ads_title">মন্তব্য বিজ্ঞাপন লুকান</string>
-  <string name="morphe_navigation_bar_style_screen_title">বারের স্টাইল</string>
-  <string name="morphe_navigation_bar_category_behavior">আচরণ</string>
+  <string name="morphe_hide_post_ads_title">ফিড বিজ্ঞাপন লুকান</string>
+  <!-- font.customFontPatch -->
+  <string name="morphe_custom_font_title">কাস্টম ফন্ট</string>
+  <string name="morphe_custom_font_summary">নিচের পথ থেকে একটি কাস্টম TTF বা OTF ফন্ট ফাইল লোড করুন। এটি সক্রিয় করলে ফোর্স সিস্টেম ফন্টও বন্ধ হয়ে যাবে।</string>
+  <string name="morphe_custom_font_failed_to_load">কাস্টম ফন্ট লোড করতে ব্যর্থ। অন্য ফাইল নির্বাচন করুন</string>
+  <string name="morphe_custom_font_file_path_title">কাস্টম ফন্ট ফাইল</string>
+  <string name="morphe_custom_font_file_path_summary">একটি TTF বা OTF ফন্ট ফাইল নির্বাচন করতে ট্যাপ করুন</string>
+  <string name="morphe_custom_font_invalid_file">দয়া করে একটি .ttf অথবা .otf ফন্ট ফাইল নির্বাচন করুন</string>
+  <string name="morphe_custom_font_pick_file_first">প্রথমে একটি কাস্টম ফন্ট ফাইল নির্বাচন করুন</string>
+  <string name="morphe_custom_font_selected_font">নির্বাচিত ফন্ট - %s</string>
+  <!-- font.finerTextSizePatch -->
+  <string name="morphe_finer_text_size_title">আরও সূক্ষ্ম টেক্সট সাইজ</string>
+  <string name="morphe_finer_text_size_summary">সেটিংস → অ্যাক্সেসিবিলিটি → টেক্সট সাইজ বৃদ্ধি এখন ৮৫% থেকে ২০০% পর্যন্ত আরও সূক্ষ্ম ধাপে পরিবর্তিত হয়</string>
+  <!-- font.forceSystemFontPatch -->
+  <string name="morphe_force_system_font_title">সিস্টেম ফন্ট জোর করুন</string>
+  <string name="morphe_force_system_font_summary">রেডিট Sans বা Roboto-র পরিবর্তে ডিভাইসের সিস্টেম ফন্ট ব্যবহার করুন। এটি সক্রিয় করলে কাস্টম ফন্টও বন্ধ হয়ে যাবে।</string>
+  <!-- layout.answers.hideAnswersPreviewPatch -->
+  <string name="morphe_hide_answers_preview_title">Answers প্রিভিউ লুকান</string>
+  <string name="morphe_hide_answers_preview_summary">অনুসন্ধানের ফলাফলের শীর্ষে Reddit Answers প্রিভিউ লুকায়</string>
+  <!-- layout.ask.hideAskButtonPatch -->
+  <string name="morphe_hide_ask_button_title">\'Ask\' বোতাম লুকান</string>
+  <string name="morphe_hide_ask_button_summary">সার্চ বারের \'Ask\' বোতামটি লুকায়</string>
+  <!-- layout.automod.autoModeratorCommentsPatch -->
+  <string name="morphe_automoderator_comments_title">AutoModerator, বট এবং পিন করা কমেন্টসমূহ</string>
+  <string name="morphe_automoderator_comments_entry_show">দেখান</string>
+  <string name="morphe_automoderator_comments_entry_collapse">সংকুচিত করুন</string>
+  <string name="morphe_automoderator_comments_entry_hide">লুকান</string>
+  <!-- layout.autoscroll.feedAutoScrollPatch -->
+  <string name="morphe_feed_auto_scroll_title">ফিড অটো-স্ক্রল</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ফিডগুলিতে একটি প্লে বোতাম দেখায় যা ধীরে ধীরে ফিডটি স্ক্রল করে। ফিডের উপর স্পর্শ করলে স্ক্রলিং বন্ধ হয়ে যায়</string>
+  <string name="morphe_feed_auto_scroll_summary_off">ফিডগুলিতে কোনো প্লে বোতাম দেখায় না</string>
+  <string name="morphe_feed_auto_scroll_speed_title">অটো-স্ক্রল গতি</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_slow">ধীর</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_medium">মাঝারি</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_fast">দ্রুত</string>
+  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">খুব দ্রুত</string>
+  <string name="morphe_feed_auto_scroll_start">অটো-স্ক্রোল শুরু করুন</string>
+  <string name="morphe_feed_auto_scroll_stop">অটো-স্ক্রোল বন্ধ করুন</string>
+  <!-- layout.avatars.highQualityAvatarsPatch -->
+  <string name="morphe_high_quality_avatars_title">উচ্চ মানের অবতার</string>
+  <string name="morphe_high_quality_avatars_summary">ব্যবহারকারীর অবতারগুলো পূর্ণ রেজোলিউশনে দেখায়</string>
+  <!-- layout.backtoexit.disableRefreshOnBackPatch -->
+  <string name="morphe_disable_refresh_on_back_title">বেরিয়ে যাওয়ার জন্য ব্যাক করার সময় রিফ্রেশ নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_refresh_on_back_summary">হোম ফিড-এ ব্যাক করলে আর একদম উপরে স্ক্রোল করবে না এবং রিলোড হবে না। অ্যাপ থেকে বের হতে দুবার ব্যাক প্রেস করুন</string>
+  <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">স্ক্রোল করার সময় বারটি দৃশ্যমান রাখুন</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">স্ক্রোল করার সময় নিচের নেভিগেশন বারটি দৃশ্যমান রাখে</string>
+  <string name="morphe_swipe_bottom_bar_title">দৃশ্যমানতা পরিবর্তন করতে বারটি সোয়াইপ করুন</string>
+  <string name="morphe_swipe_bottom_bar_summary">স্ক্রোল করার সময় বটম নেভিগেশন বারটি লুকাতে এটি নিচের দিকে সোয়াইপ করুন, অথবা দৃশ্যমান রাখতে উপরের দিকে সোয়াইপ করুন</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">স্ক্রোল করার সময় নেভিগেশন বারটি দৃশ্যমান থাকে</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">স্ক্রোল করার সময় নেভিগেশন বারটি লুকিয়ে যায়</string>
+  <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">উচ্চ-কন্ট্রাস্ট বোতামগুলি</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ধূসর রঙের পরিবর্তে লাইট মোডে কালো এবং ডার্ক মোডে সাদা রঙের নেভিগেশন বারের অনির্বাচিত বোতাম এবং উপরের ট্যাবগুলো দেখায়</string>
+  <!-- layout.collapseall.collapseAllCommentsPatch -->
+  <string name="morphe_collapse_all_comments_title">সব মন্তব্য সংকুচিত করার বোতাম</string>
+  <string name="morphe_collapse_all_comments_summary">একটি পোস্টের মন্তব্যের সংখ্যার পাশে একটি বোতাম দেখায় যা সমস্ত মন্তব্য সংকুচিত বা প্রসারিত করে</string>
+  <string name="morphe_collapse_all_comments_button">সবগুলো কমেন্ট সংকুচিত বা প্রসারিত করুন</string>
+  <string name="morphe_collapse_all_comments_scope_title">বোতামটি কী সংকুচিত করে</string>
+  <string name="morphe_collapse_all_comments_scope_entry_top_comments">শীর্ষ মন্তব্য (সব উত্তর লুকিয়ে ফেলে)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_replies">উত্তরসমূহ (শীর্ষ মন্তব্যগুলি খোলা থাকে)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">উত্তরের উত্তরসমূহ (সরাসরি উত্তরগুলি খোলা থাকে)</string>
+  <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_community_badges_title">কমেন্টে কমিউনিটি ব্যাজ লুকান</string>
+  <string name="morphe_hide_comment_community_badges_summary">কমেন্ট লেখকদের নামের পাশের কমিউনিটি অ্যাচিভমেন্ট ব্যাজটি লুকায়</string>
+  <string name="morphe_hide_comment_user_flairs_title">কমেন্টে ব্যবহারকারীর ফ্লেয়ার লুকান</string>
+  <string name="morphe_hide_comment_user_flairs_summary">কমেন্ট লেখকদের নামের পাশের ফ্লেয়ারটি লুকায়</string>
+  <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
+  <string name="morphe_colorize_comment_indent_lines_title">কমেন্ট ইনডেন্ট লাইনগুলোর রং পরিবর্তন করুন</string>
+  <string name="morphe_colorize_comment_indent_lines_summary">প্রতিটি রিপ্লাই লেভেলকে নিজস্ব লাইনের রং দেয় যাতে দীর্ঘ থ্রেডগুলো অনুসরণ করা সহজ হয়</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_title">লাইনের রং</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">রেনবো (উজ্জ্বল)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">প্যাসটেল (মৃদু)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">মিউট করা (পৃষ্ঠার সাথে মিশে যায়)</string>
+  <!-- layout.communities.hideCommunitiesShelfPatch -->
+  <string name="morphe_hide_communities_shelf_title">কমিউনিটি শেলফ লুকিয়ে রাখুন</string>
+  <string name="morphe_hide_communities_shelf_summary">সাবরেডিটগুলোর ভেতরের সম্পর্কিত বা প্রস্তাবিত কমিউনিটি শেলফ লুকিয়ে রাখে</string>
+  <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
+  <string name="morphe_hide_community_highlights_title">কমিউনিটি হাইলাইটস লুকান</string>
+  <string name="morphe_hide_community_highlights_summary">সাবরেডিটগুলোর শীর্ষে কমিউনিটি হাইলাইটস সেকশনটি লুকায়</string>
+  <!-- layout.communitymenu.hideCommunityMenuBadgePatch -->
+  <string name="morphe_hide_community_menu_badge_title">কমিউনিটি মেনু ব্যাজ লুকান</string>
+  <string name="morphe_hide_community_menu_badge_summary">উপরে বাম দিকের কমিউনিটি মেনু বাটনের লাল ডটটি লুকায়</string>
+  <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+  <string name="morphe_content_type_filter_title">কন্টেন্ট-টাইপ ফিল্টার</string>
+  <string name="morphe_content_type_filter_summary">হোম এবং পপুলার ফিডে শুধুমাত্র এক ধরনের পোস্ট দেখান। যে সব পেজে কোনো মিল থাকা পোস্ট নেই তারা একটি পোস্ট ধরে রাখে, যাতে ফিড লোড হতে থাকে। ক্লাসিক ভিউতে পোস্টগুলি সর্বদা দেখানো হয়। GIF-গুলিকে ভিডিও হিসেবে গণ্য করা হয়। প্রয়োগ করতে পুল টু রিফ্রেশ করুন</string>
+  <string name="morphe_content_type_filter_entry_all">সব পোস্ট</string>
+  <string name="morphe_content_type_filter_entry_videos">ভিডিও</string>
+  <string name="morphe_content_type_filter_entry_images">ছবি</string>
+  <string name="morphe_content_type_filter_entry_text">টেক্সট</string>
+  <string name="morphe_content_type_filter_entry_links">লিঙ্কস</string>
+  <!-- layout.copytext.copyTextPatch -->
+  <string name="morphe_copy_text_title">টেক্সট কপি করুন</string>
+  <string name="morphe_copy_text_summary">পোস্ট এবং কমেন্ট থেকে টেক্সট সিলেক্ট এবং কপি করার অনুমতি দেয়</string>
+  <!-- layout.doubletap.doubleTapUpvotePatch -->
+  <string name="morphe_double_tap_upvote_title">আপভোট করতে ডাবল-ট্যাপ করুন</string>
+  <string name="morphe_double_tap_upvote_summary">আপভোট করতে ফিড-এর কোনো পোস্টে ডাবল-ট্যাপ করুন। একটি সিঙ্গেল ট্যাপ কিছুক্ষণ পরে পোস্টটি ওপেন করে, তাই এই দুইটির মধ্যে পার্থক্য বোঝা সম্ভব</string>
+  <!-- layout.emojireply.commentEmojiReplyPatch -->
+  <string name="morphe_comment_emoji_reply_title">লং প্রেস করে ইমোজি দিয়ে রিপ্লাই করুন</string>
+  <string name="morphe_comment_emoji_reply_summary">ইমোজি দিয়ে রিপ্লাই করতে কোনো কমেন্ট চেপে ধরে রাখুন। ইমোজিটি সাথে সাথেই পোস্ট করা হবে। কিছু কমিউনিটি খুব ছোট রিপ্লাই সরিয়ে ফেলে</string>
+  <string name="morphe_comment_emoji_reply_failed">রিপ্লাই পোস্ট করা সম্ভব হয়নি</string>
+  <string name="morphe_comment_emoji_reply_more">আরও ইমোজি</string>
+  <string name="morphe_comment_emoji_reply_sent">%s-কে রিপ্লাই দেওয়া হয়েছে</string>
+  <!-- layout.feedscroll.keepFeedPositionPatch -->
+  <string name="morphe_keep_feed_position_title">ফিডের অবস্থান বজায় রাখুন</string>
+  <string name="morphe_keep_feed_position_summary">একটি পোস্ট, ছবি বা ভিডিও বন্ধ করার পরে ফিডকে একই অবস্থানে রাখে, খোলা পোস্টটি উপরে সরানোর পরিবর্তে</string>
+  <!-- layout.flair.flairFiltersPatch -->
+  <string name="morphe_flair_filters_title">ফ্লেয়ার ফিল্টারস</string>
+  <string name="morphe_flair_filters_summary">একটি কমিউনিটির ফ্লেয়ারযুক্ত ফিড পোস্টগুলো হাইড করুন। ম্যাচিং করার সময় কেস উপেক্ষা করা হবে</string>
+  <string name="morphe_flair_filters_hint">কমিউনিটি::ফ্লেয়ার</string>
+  <string name="morphe_flair_filters_empty">কোনো ফ্লেয়ার ফিল্টার নেই</string>
+  <string name="morphe_flair_filters_invalid">একটি কমিউনিটি এবং একটি ফ্লেয়ার লিখুন, উদাহরণস্বরূপ gaming::Discussion</string>
+  <string name="morphe_flair_filters_remember_seen_title">দেখা ফ্লেয়ারগুলো মনে রাখুন</string>
+  <string name="morphe_flair_filters_remember_seen_summary">অ্যাপটি বন্ধ না হওয়া পর্যন্ত ফিড পোস্টের ফ্লেয়ারগুলো মনে রাখুন, যাতে সেগুলি থেকে ফ্লেয়ার ফিল্টার বেছে নেওয়া যায়</string>
+  <string name="morphe_flair_filters_seen_title">দেখা ফ্লেয়ারগুলো বেছে নিন</string>
+  <string name="morphe_flair_filters_seen_summary">ফিড পোস্টের ফ্লেয়ারগুলো থেকে ফ্লেয়ার ফিল্টার বেছে নিন</string>
+  <string name="morphe_flair_filters_seen_empty">এখনো কোনো ফ্লেয়ার দেখা যায়নি। দেখা ফ্লেয়ার মনে রাখুন অপশনটি চালু করুন এবং ফিড ব্রাউজ করুন</string>
+  <!-- layout.flair.showFlairsInHomeFeedPatch -->
+  <string name="morphe_show_flairs_in_home_feed_title">হোম ফিডে ফ্লেয়ার দেখান</string>
+  <string name="morphe_show_flairs_in_home_feed_summary">হোম ফিডে পোস্ট ফ্লেয়ার ব্যাজ দেখায়</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">কিছু ফিড আইটেমে ফ্লেয়ার নাও দেখাতে পারে</string>
+  <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <string name="morphe_full_width_feed_media_title">সম্পূর্ণ প্রস্থের ফিড মিডিয়া</string>
+  <string name="morphe_full_width_feed_media_summary">ফিড এবং পোস্টের বিবরণে ছবি এবং ভিডিও প্রান্ত থেকে প্রান্তে দেখায়, পাশের প্যাডিং এবং গোলাকার কোণ ছাড়া</string>
+  <!-- layout.glassnav.glassNavigationBarPatch -->
+  <string name="morphe_glass_navigation_bar_screen_summary_on">চালু</string>
+  <string name="morphe_glass_navigation_bar_screen_summary_off">বন্ধ</string>
+  <string name="morphe_glass_navigation_bar_category_look">লুক</string>
+  <string name="morphe_glass_navigation_bar_category_size">আকার এবং অবস্থান</string>
+  <string name="morphe_glass_navigation_bar_category_buttons">বাটনগুলি</string>
+  <string name="morphe_glass_navigation_bar_category_search_tabs">অনুসন্ধান এবং ট্যাব</string>
   <string name="morphe_glass_navigation_bar_title">কাস্টম বার স্টাইল</string>
   <string name="morphe_glass_navigation_bar_summary">ফিডের ওপর একটি ফ্লোটিং ক্যাপসুল হিসেবে নেভিগেশন বার দেখায়। ট্যাবলেটে, সাইড রেইলের রূপটি একই রকম হবে</string>
+  <string name="morphe_glass_navigation_bar_blur_title">ব্লার</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">যখন ইফেক্টটি Frosted থাকে, তখন বারের পেছনের পৃষ্ঠাটি কতটা ব্লার হবে (Android 12 এবং পরবর্তী সংস্করণ)। 0-এ, এবং Android 12-এর আগে, বারটি টিন্টেড থাকে</string>
+  <string name="morphe_glass_navigation_bar_color_title">রং</string>
+  <string name="morphe_glass_navigation_bar_color_entry_auto">স্বয়ংক্রিয়</string>
+  <string name="morphe_glass_navigation_bar_color_entry_light">হালকা</string>
+  <string name="morphe_glass_navigation_bar_color_entry_dark">গাঢ়</string>
+  <string name="morphe_glass_navigation_bar_height_title">উচ্চতা</string>
+  <string name="morphe_glass_navigation_bar_height_summary">ফোনে বারের উচ্চতা</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_title">আইকনের পাশে লেবেল</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">নির্বাচিত বোতামটি আরও প্রশস্ত, যার লেবেল আইকনের পাশে থাকে</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">নির্বাচিত বোতামের লেবেলটি এর আইকনের নিচে থাকে</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">শুধুমাত্র নির্বাচিত বোতাম</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">শুধুমাত্র নির্বাচিত বোতামটি তার লেবেল দেখাবে</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">সব বোতাম তাদের লেবেল দেখাবে</string>
+  <string name="morphe_glass_navigation_bar_opacity_title">স্বচ্ছতা</string>
+  <string name="morphe_glass_navigation_bar_opacity_summary">কম মান নেভিগেশন বারের পেছনের পৃষ্ঠার আরও বেশি অংশ দেখায়</string>
+  <string name="morphe_glass_navigation_bar_position_title">নিচ থেকে দূরত্ব</string>
+  <string name="morphe_glass_navigation_bar_position_summary">ফোনের স্ক্রিনের নিচ থেকে নেভিগেশন বারটি উপরে তোলে</string>
   <string name="morphe_glass_navigation_bar_preset_title">প্রিসেট</string>
   <string name="morphe_glass_navigation_bar_preset_entry_custom">কাস্টম</string>
   <string name="morphe_glass_navigation_bar_preset_entry_reddit">Reddit ডিফল্ট</string>
@@ -73,49 +176,23 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_on">চালু</string>
-  <string name="morphe_glass_navigation_bar_screen_summary_off">বন্ধ</string>
-  <string name="morphe_glass_navigation_bar_category_look">লুক</string>
-  <string name="morphe_glass_navigation_bar_category_size">আকার এবং অবস্থান</string>
-  <string name="morphe_glass_navigation_bar_category_buttons">বাটনগুলি</string>
-  <string name="morphe_glass_navigation_bar_category_search_tabs">অনুসন্ধান এবং ট্যাব</string>
-  <string name="morphe_glass_navigation_bar_color_title">রং</string>
-  <string name="morphe_glass_navigation_bar_color_entry_auto">স্বয়ংক্রিয়</string>
-  <string name="morphe_glass_navigation_bar_color_entry_light">হালকা</string>
-  <string name="morphe_glass_navigation_bar_color_entry_dark">গাঢ়</string>
-  <string name="morphe_glass_navigation_bar_style_title">ইফেক্ট</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">রঙিন</string>
-  <string name="morphe_glass_navigation_bar_style_entry_frosted">ফ্রস্টেড</string>
-  <string name="morphe_glass_navigation_bar_strength_title">কন্ট্রাস্ট</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_clear">মুছুন</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_balanced">সুষম</string>
-  <string name="morphe_glass_navigation_bar_strength_entry_solid">সলিড</string>
-  <string name="morphe_glass_navigation_bar_blur_title">ব্লার</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">ইফেক্টটি Frosted হলে বারের পেছনের পৃষ্ঠাটি কতটা ব্লার হবে (Android 14 এবং পরবর্তী সংস্করণ)। 0-এ এবং Android 14-এর আগে, বারটি টিন্টেড থাকে</string>
-  <string name="morphe_glass_navigation_bar_opacity_title">স্বচ্ছতা</string>
-  <string name="morphe_glass_navigation_bar_opacity_summary">কম মান নেভিগেশন বারের পেছনের পৃষ্ঠার আরও বেশি অংশ দেখায়</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">গোলাকার প্রান্ত</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">প্রান্তগুলো সম্পূর্ণ গোলাকার</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">প্রান্তগুলোর কোণা গোলাকার</string>
-  <string name="morphe_glass_navigation_bar_height_title">উচ্চতা</string>
-  <string name="morphe_glass_navigation_bar_height_summary">ফোনে বারের উচ্চতা</string>
-  <string name="morphe_glass_navigation_bar_width_title">প্রস্থ</string>
-  <string name="morphe_glass_navigation_bar_width_summary">ফোনে নেভিগেশন বার এবং এর বোতামগুলোর প্রস্থ</string>
-  <string name="morphe_glass_navigation_bar_position_title">নিচ থেকে দূরত্ব</string>
-  <string name="morphe_glass_navigation_bar_position_summary">ফোনের স্ক্রিনের নিচ থেকে নেভিগেশন বারটি উপরে তোলে</string>
-  <string name="morphe_glass_navigation_bar_show_labels_title">লেবেল দেখান</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_on">বাটনগুলি তাদের লেবেল দেখায়</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_off">বাটনগুলিতে শুধুমাত্র আইকন প্রদর্শিত হবে</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_title">শুধুমাত্র নির্বাচিত বোতাম</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">শুধুমাত্র নির্বাচিত বোতামটি তার লেবেল দেখাবে</string>
-  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">সব বোতাম তাদের লেবেল দেখাবে</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_title">আইকনের পাশে লেবেল</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">নির্বাচিত বোতামটি আরও প্রশস্ত, যার লেবেল আইকনের পাশে থাকে</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">নির্বাচিত বোতামের লেবেলটি এর আইকনের নিচে থাকে</string>
   <string name="morphe_glass_navigation_bar_search_button_title">অনুসন্ধান বোতাম</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ফোনের ক্ষেত্রে সার্চ হলো নেভিগেশন বারের পাশে থাকা একটি গোলাকার বোতাম। এটিকে বারের ভেতরে রাখতে, Edit navigation bar-এ Search যোগ করুন</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">অনুসন্ধান হোম-এর একদম উপরে থাকে</string>
   <string name="morphe_glass_navigation_bar_search_button_label">অনুসন্ধান</string>
+  <string name="morphe_glass_navigation_bar_show_labels_title">লেবেল দেখান</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_on">বাটনগুলি তাদের লেবেল দেখায়</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_off">বাটনগুলিতে শুধুমাত্র আইকন প্রদর্শিত হবে</string>
+  <string name="morphe_glass_navigation_bar_strength_title">কন্ট্রাস্ট</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">মুছুন</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_balanced">সুষম</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_solid">সলিড</string>
+  <string name="morphe_glass_navigation_bar_style_title">ইফেক্ট</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">রঙিন</string>
+  <string name="morphe_glass_navigation_bar_style_entry_frosted">ফ্রস্টেড</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">টপ বারে হোম ট্যাব</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_on">হোম ফিড ট্যাবগুলো মেনু এবং অবতারের মাঝখানের একটি ক্যাপসুলের মধ্যে থাকে</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">হোম ফিড ট্যাবগুলো টপ বারের নিচে থাকে</string>
@@ -126,59 +203,115 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_summary">হোম ট্যাবসের চারপাশের গ্লাসের উচ্চতা বাড়ায় বা কমায়</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">টপ ট্যাবসের প্রস্থ</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_summary">হোম ট্যাবসগুলোকে মাঝখানের দিকে সংকীর্ণ করে</string>
-  <string name="morphe_navigation_bar_tabs_title">নেভিগেশন বার সম্পাদনা করুন</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">পুনর্ക്രമ করার জন্য ড্র্যাগ করুন। Home এবং You সরানো যাবে না। Reddit রিস্টার্ট করার পর পরিবর্তনগুলি কার্যকর হবে।</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">পুনর্ക്രമ করার জন্য ড্র্যাগ করুন। Home সরানো যাবে না। You সরিয়ে ফেললে এটি টপ বারে একটি আইকন হিসেবে প্রদর্শিত হবে। Reddit রিস্টার্ট করার পর পরিবর্তনগুলি কার্যকর হবে।</string>
-  <string name="morphe_navigation_bar_tabs_removed">সরানো হয়েছে</string>
-  <string name="morphe_navigation_bar_tabs_full">এই বারে সর্বোচ্চ %dটি বোতাম রাখা সম্ভব। অন্য একটি যোগ করতে একটি সরিয়ে ফেলুন।</string>
+  <string name="morphe_glass_navigation_bar_width_title">প্রস্থ</string>
+  <string name="morphe_glass_navigation_bar_width_summary">ফোনে নেভিগেশন বার এবং এর বোতামগুলোর প্রস্থ</string>
+  <!-- layout.hidepost.alwaysShowHidePatch -->
+  <string name="morphe_always_show_hide_title">সবসময় Hide দেখান</string>
+  <string name="morphe_always_show_hide_summary">ফিড পোস্টের মেনুতে Hide দেখায়, এমনকি যখন রেডিট \'এরকম পোস্ট কম দেখান\'-এর মতো সুপারিশের বিকল্পগুলো দেখায় তখনও দেখায়</string>
+  <!-- layout.interactive.hideInteractivePostsPatch -->
+  <string name="morphe_hide_interactive_posts_title">ইন্টারঅ্যাক্টিভ পোস্ট লুকান</string>
+  <string name="morphe_hide_interactive_posts_summary">হোম ফিড এবং অন্যান্য রেকমেন্ডেড ফিড থেকে গেম এবং অন্যান্য ইন্টারঅ্যাক্টিভ অ্যাপ পোস্ট লুকায়</string>
+  <!-- layout.keywordfilter.keywordFiltersPatch -->
+  <string name="morphe_keyword_filters_title">কীওয়ার্ড ফিল্টারস</string>
+  <string name="morphe_keyword_filters_summary">একটি রেগুলার এক্সপ্রেশনের সাথে মেলে এমন শিরোনাম বা টেক্সট থাকা ফিড পোস্টগুলি হাইড করুন। ম্যাচিং করার সময় কেস উপেক্ষা করা হয়</string>
+  <string name="morphe_keyword_filters_hint">রেগুলার এক্সপ্রেশন</string>
+  <string name="morphe_keyword_filters_empty">কোনো কীওয়ার্ড ফিল্টার নেই</string>
+  <string name="morphe_keyword_filters_invalid">অকার্যকর রেগুলার এক্সপ্রেশন: %s</string>
+  <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
+  <string name="morphe_feed_media_max_height_title">ফিড মিডিয়ার সর্বোচ্চ উচ্চতা</string>
+  <string name="morphe_feed_media_max_height_summary">ফিডে ছবি, ভিডিও এবং গ্যালারির সর্বোচ্চ উচ্চতা, তাদের প্রস্থের গুণিতক হিসাবে। এর চেয়ে লম্বা মিডিয়া ক্রপ করা হয়। 1.33 হল Reddit-এর ডিফল্ট</string>
+  <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
+  <string name="morphe_hide_join_conversation_button_title">কথোপকথন দেখুন বোতামটি লুকান</string>
+  <string name="morphe_hide_join_conversation_button_summary">মিডিয়া ভিউয়ারের নীচে থাকা \"কথোপকথন দেখুন\" বোতামটি লুকিয়ে রাখে</string>
+  <string name="morphe_hide_media_viewer_overlay_title">মিডিয়া ভিউয়ার ওভারলে লুকান</string>
+  <string name="morphe_hide_media_viewer_overlay_summary">একটি ছবি বা ভিডিও খোলার সময় শিরোনাম, বোতাম এবং ভিডিও নিয়ন্ত্রণ লুকিয়ে রাখে। সেগুলি দেখাতে মিডিয়ায় আলতো চাপুন</string>
+  <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
+  <string name="morphe_keep_media_viewer_in_subreddit_title">সাবরেডিটে মিডিয়া ভিউয়ার রাখুন</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">ফুল স্ক্রিন মিডিয়া ভিউয়ারে সোয়াইপ করলে শুধুমাত্র আপনার খোলা পোস্টের সাবরেডিটের পোস্টগুলো দেখাবে। ছোট সাবরেডিটের ক্ষেত্রে তালিকাটি দ্রুত শেষ হয়ে যায়</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">ফুল স্ক্রিন মিডিয়া ভিউয়ারে সোয়াইপ করলে অন্যান্য সাবরেডিটের পোস্ট দেখাতে পারে</string>
+  <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
+  <string name="morphe_media_viewer_black_background_title">মিডিয়া ভিউয়ারে কালো পটভূমি</string>
+  <string name="morphe_media_viewer_black_background_summary">মিডিয়া ভিউয়ারে থিমের পটভূমির রঙের পরিবর্তে ছবি এবং ভিডিওর পিছনে কালো পটভূমি ব্যবহার করে</string>
+  <!-- layout.mediaviewer.mediaViewerFadePatch -->
+  <string name="morphe_media_viewer_fade_title">মিডিয়া ভিউয়ারের ফেডের তীব্রতা</string>
+  <string name="morphe_media_viewer_fade_summary">ছবি এবং ভিডিও দেখার সময় ক্যাপশনের পিছনের গাঢ় ফেডের তীব্রতা, 0 (কোনো ফেড নেই) থেকে 1 (Reddit-এর ডিফল্ট) পর্যন্ত</string>
+  <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
+  <string name="morphe_swipe_up_for_comments_title">কমেন্টের জন্য উপরের দিকে সোয়াইপ করুন</string>
+  <string name="morphe_swipe_up_for_comments_summary">মিডিয়া ভিউয়ারে উপরের দিকে সোয়াইপ করলে পরবর্তী পোস্টের পরিবর্তে কমেন্টগুলো ওপেন হয়। পরবর্তী পোস্টের জন্য পাশে সোয়াইপ করুন</string>
+  <!-- layout.modern.disableModernHomePatch -->
+  <string name="morphe_disable_modern_home_title">আধুনিক হোম ইউআই নিষ্ক্রিয় করুন</string>
+  <!-- layout.modern.hideHomeTabsPatch -->
+  <string name="morphe_hide_following_tab_title">ফলোয়িং ট্যাবটি লুকান</string>
+  <string name="morphe_hide_following_tab_summary">হোম ফিডের ফলোয়িং ট্যাবটি লুকায়</string>
+  <string name="morphe_hide_for_you_tab_title">\'আপনার জন্য\' ট্যাবটি লুকান</string>
+  <string name="morphe_hide_for_you_tab_summary">হোম ফিডের \'আপনার জন্য\' ট্যাবটি লুকায়, যার নাম ডিসকভার বা এক্সপ্লোরও হতে পারে</string>
+  <string name="morphe_hide_popular_tab_title">Popular ট্যাবটি লুকান</string>
+  <string name="morphe_hide_popular_tab_summary">হোম ফিডের Popular ট্যাবটি লুকায়</string>
+  <!-- layout.modern.homeFeedTabsPatch -->
+  <string name="morphe_disable_home_feed_swipe_title">হোম ফিড সোয়াইপ নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_home_feed_swipe_summary">হোম ফিড ট্যাবগুলো কেবল ট্যাপ করে পরিবর্তন করুন, পাশাপাশি সোয়াইপ করে নয়</string>
+  <string name="morphe_home_feed_tabs_title">হোম ফিড ট্যাবগুলি</string>
+  <string name="morphe_home_feed_tabs_summary">হোম ফিডে For You, Following এবং Popular ট্যাবগুলো দেখায় এবং সেগুলোর মধ্যে সোয়াইপ করার অনুমতি দেয়। Following-এর জন্য একটি সাইন-ইন করা অ্যাকাউন্ট প্রয়োজন</string>
+  <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">টপ বারে প্রোফাইল বোতাম</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">নেভিগেশন বার থেকে You সরানো হয়েছে। এটি খুলতে টপ বারে প্রোফাইল আইকনে ট্যাপ করুন</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">নেভিগেশন বার থেকে You সরিয়ে ফেলে এবং এটিকে টপ বারে একটি আইকন হিসেবে দেখায়</string>
-  <string name="morphe_navigation_bar_tab_home">হোম</string>
-  <string name="morphe_navigation_bar_tab_communities">কমিউনিটিসমূহ</string>
-  <string name="morphe_navigation_bar_tab_answers">উত্তরসমূহ</string>
-  <string name="morphe_navigation_bar_tab_create">তৈরি করুন</string>
-  <string name="morphe_navigation_bar_tab_chat">চ্যাট</string>
-  <string name="morphe_navigation_bar_tab_inbox">ইনবক্স</string>
-  <string name="morphe_navigation_bar_tab_games">গেমস</string>
-  <string name="morphe_navigation_bar_tab_profile">প্রোফাইল</string>
-  <string name="morphe_navigation_bar_tab_search">অনুসন্ধান</string>
-  <string name="morphe_navigation_bar_shortcut_favorite">প্রিয়</string>
   <string name="morphe_navigation_bar_shortcut_chat">চ্যাট</string>
-  <string name="morphe_navigation_bar_shortcut_settings">সেটিংস</string>
-  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
-  <string name="morphe_navigation_bar_shortcut_popular">জনপ্রিয়</string>
-  <string name="morphe_navigation_bar_shortcut_drafts">খসড়া</string>
-  <string name="morphe_navigation_bar_shortcut_modqueue">মড কিউ</string>
-  <string name="morphe_navigation_bar_shortcut_explore">ঘুরে দেখুন</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed">কাস্টম ফিড</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_editor">প্রিয় সাবরেডিট</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">চ্যাট (শর্টকাট)</string>
-  <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit সেটিংস</string>
-  <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe সেটিংস</string>
-  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_hint">Subreddit-এর নাম, যেমন AndroidApps</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">অথবা একটি কাস্টম ফিড লিঙ্ক পেস্ট করুন</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed">কাস্টম ফিড</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Reddit-এর সাইড মেনু থেকে একবার Custom Feeds খোলার পর আপনার কাস্টম ফিডগুলো এখানে প্রদর্শিত হবে। আপনি একটি ফিড লিঙ্কও পেস্ট করতে পারেন, যেমন reddit.com/user/name/m/feed।</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">তালিকা থেকে সরান</string>
+  <string name="morphe_navigation_bar_shortcut_drafts">খসড়া</string>
+  <string name="morphe_navigation_bar_shortcut_explore">ঘুরে দেখুন</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_hint">Subreddit-এর নাম, যেমন AndroidApps</string>
+  <string name="morphe_navigation_bar_shortcut_favorite">প্রিয়</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_editor">প্রিয় সাবরেডিট</string>
+  <string name="morphe_navigation_bar_shortcut_modqueue">মড কিউ</string>
+  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
+  <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe সেটিংস</string>
+  <string name="morphe_navigation_bar_shortcut_popular">জনপ্রিয়</string>
+  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_settings">সেটিংস</string>
+  <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit সেটিংস</string>
+  <string name="morphe_navigation_bar_tab_answers">উত্তরসমূহ</string>
+  <string name="morphe_navigation_bar_tab_chat">চ্যাট</string>
+  <string name="morphe_navigation_bar_tab_communities">কমিউনিটিসমূহ</string>
+  <string name="morphe_navigation_bar_tab_create">তৈরি করুন</string>
+  <string name="morphe_navigation_bar_tab_games">গেমস</string>
+  <string name="morphe_navigation_bar_tab_home">হোম</string>
+  <string name="morphe_navigation_bar_tab_inbox">ইনবক্স</string>
+  <string name="morphe_navigation_bar_tab_profile">প্রোফাইল</string>
+  <string name="morphe_navigation_bar_tab_search">অনুসন্ধান</string>
+  <string name="morphe_navigation_bar_tabs_title">নেভিগেশন বার সম্পাদনা করুন</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">পুনর্ക്രമ করার জন্য ড্র্যাগ করুন। Home সরানো যাবে না। You সরিয়ে ফেললে এটি টপ বারে একটি আইকন হিসেবে প্রদর্শিত হবে। Reddit রিস্টার্ট করার পর পরিবর্তনগুলি কার্যকর হবে।</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">পুনর্ക്രമ করার জন্য ড্র্যাগ করুন। Home এবং You সরানো যাবে না। Reddit রিস্টার্ট করার পর পরিবর্তনগুলি কার্যকর হবে।</string>
+  <string name="morphe_navigation_bar_tabs_full">এই বারে সর্বোচ্চ %dটি বোতাম রাখা সম্ভব। অন্য একটি যোগ করতে একটি সরিয়ে ফেলুন।</string>
+  <string name="morphe_navigation_bar_tabs_removed">সরানো হয়েছে</string>
   <string name="morphe_subreddit_create_button_title">কমিউনিটিতে তৈরি বোতাম</string>
   <string name="morphe_subreddit_create_button_summary">নেভিগেশন বার থেকে \'তৈরি করুন\' সরিয়ে ফেললে কমিউনিটিতে একটি পোস্ট তৈরি করার বোতাম দেখায়</string>
   <string name="morphe_subreddit_create_button_label">পোস্ট তৈরি করুন</string>
   <string name="morphe_subreddit_create_button_description">r/%s-এ পোস্ট তৈরি করুন</string>
-  <string name="morphe_screen_sidebar_title">সাইডবার</string>
-  <string name="morphe_settings_in_sidebar_title">Morphe সেটিংস দেখান</string>
-  <string name="morphe_settings_in_sidebar_summary">সাইডবারের শীর্ষে Morphe সেটিংস দেখায়</string>
-  <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds-কে আলাদা সারি হিসেবে দেখান</string>
-  <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds-কে Communities থেকে সরিয়ে Favorites-এর উপরের নিজস্ব সারিতে নিয়ে যায়</string>
-  <string name="morphe_hide_popular_shelf_title">পপুলার শেল্ফ লুকান</string>
-  <string name="morphe_hide_latest_shelf_title">লেটেস্ট শেল্ফ লুকান</string>
-  <string name="morphe_hide_discover_communities_shelf_title">\'কমিউনিটি খুঁজুন\' শেল্ফ লুকান</string>
-  <string name="morphe_hide_start_a_community_shelf_title">\'একটি কমিউনিটি শুরু করুন\' শেল্ফ লুকান</string>
-  <string name="morphe_hide_games_on_reddit_shelf_title">\'Games on Reddit\' শেল্ফ লুকান</string>
-  <string name="morphe_hide_recently_visited_shelf_title">\'Recently Visited\' শেল্ফ লুকান</string>
-  <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' শেল্ফ লুকান</string>
-  <string name="morphe_hide_resources_shelf_title">রিসোর্স শেল্ফ লুকান</string>
-  <string name="morphe_hide_about_shelf_title">অ্যাবাউট শেল্ফ লুকান</string>
+  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <string name="morphe_hide_people_also_search_for_section_title">\'People also search for\' সেকশনটি হাইড করুন</string>
+  <string name="morphe_hide_people_also_search_for_section_summary">সার্চ রেজাল্ট থেকে \'People also search for\' সেকশনটি হাইড করে</string>
+  <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
+  <string name="morphe_video_playback_speed_controls_title">ভিডিও প্লেব্যাকের গতি</string>
+  <string name="morphe_video_playback_speed_controls_summary">ফুল-স্ক্রিন ভিডিও প্লেয়ারে Reddit-এর প্লেব্যাক স্পিড কন্ট্রোল (০.৫× থেকে ২×) যোগ করে</string>
+  <string name="morphe_video_playback_speed_controls_entry_default">ডিফল্ট</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu">মেনু</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">গতি বাড়াতে মেনু এবং ধরে রাখুন</string>
+  <!-- layout.post.customizePostLayoutPatch -->
+  <string name="morphe_flip_post_action_bar_title">পোস্ট অ্যাকশন বার উল্টান</string>
+  <string name="morphe_flip_post_action_bar_summary">পোস্টের ভোট এবং মন্তব্য বোতামগুলিকে ডানদিকে এবং ক্রসপোস্ট ও শেয়ার বোতামগুলিকে বামদিকে সরায়</string>
+  <string name="morphe_swap_post_vote_comment_buttons_title">ভোট এবং মন্তব্য বোতাম অদলবদল করুন</string>
+  <string name="morphe_swap_post_vote_comment_buttons_summary">পোস্টগুলিতে ভোট বোতামগুলির আগে মন্তব্য বোতামটি দেখায়</string>
+  <string name="morphe_view_count_title">পোস্টের ভিউ সংখ্যা</string>
+  <string name="morphe_view_count_summary">সীমাবদ্ধতা: API রেসপন্সে ভিউ সংখ্যা অন্তর্ভুক্ত থাকলে তবেই \'দেখান\' কাজ করবে</string>
+  <string name="morphe_view_count_entry_default">ডিফল্ট</string>
+  <string name="morphe_view_count_entry_show">দেখান</string>
+  <string name="morphe_view_count_entry_hide">লুকান</string>
+  <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Award বোতামটি লুকান</string>
   <string name="morphe_hide_post_award_button_summary">পোস্ট এবং কমেন্ট থেকে অ্যাওয়ার্ড বোতামটি লুকিয়ে রাখে</string>
   <string name="morphe_hide_post_join_button_title">যোগদান বোতাম লুকান</string>
@@ -191,121 +324,83 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_summary">আপভোট এবং ডাউনভোট বোতামগুলো লুকিয়ে রাখে</string>
   <string name="morphe_hide_post_vote_count_title">ভোট সংখ্যা লুকান</string>
   <string name="morphe_hide_post_vote_count_summary">পোস্ট এবং কমেন্টের আপভোট এবং ডাউনভোট বাটনের মাঝের স্কোরটি লুকায়</string>
-  <string name="morphe_repost_button_download_title">রিপোস্ট বাটনের ডাউনলোডস</string>
-  <string name="morphe_repost_button_download_summary">পোস্টের নিচের রিপোস্ট বাটনটি এক ট্যাপে ইমেজ, ভিডিও বা গ্যালারি আইটেম ডাউনলোড করে। রিপোস্ট এখনও শেয়ার মেনুতে রয়েছে</string>
-  <string name="morphe_screen_filters_title">ফিল্টার</string>
-  <string name="morphe_content_type_filter_title">কন্টেন্ট-টাইপ ফিল্টার</string>
-  <string name="morphe_content_type_filter_summary">হোম এবং পপুলার ফিডে শুধুমাত্র এক ধরনের পোস্ট দেখান। যে সব পেজে কোনো মিল থাকা পোস্ট নেই তারা একটি পোস্ট ধরে রাখে, যাতে ফিড লোড হতে থাকে। ক্লাসিক ভিউতে পোস্টগুলি সর্বদা দেখানো হয়। GIF-গুলিকে ভিডিও হিসেবে গণ্য করা হয়। প্রয়োগ করতে পুল টু রিফ্রেশ করুন</string>
-  <string name="morphe_content_type_filter_entry_all">সব পোস্ট</string>
-  <string name="morphe_content_type_filter_entry_videos">ভিডিও</string>
-  <string name="morphe_content_type_filter_entry_images">ছবি</string>
-  <string name="morphe_content_type_filter_entry_text">টেক্সট</string>
-  <string name="morphe_content_type_filter_entry_links">লিঙ্কস</string>
-  <string name="morphe_flair_filters_title">ফ্লেয়ার ফিল্টারস</string>
-  <string name="morphe_flair_filters_summary">একটি কমিউনিটির ফ্লেয়ারযুক্ত ফিড পোস্টগুলো হাইড করুন। ম্যাচিং করার সময় কেস উপেক্ষা করা হবে</string>
-  <string name="morphe_flair_filters_empty">কোনো ফ্লেয়ার ফিল্টার নেই</string>
-  <string name="morphe_flair_filters_hint">কমিউনিটি::ফ্লেয়ার</string>
-  <string name="morphe_flair_filters_invalid">একটি কমিউনিটি এবং একটি ফ্লেয়ার লিখুন, উদাহরণস্বরূপ gaming::Discussion</string>
-  <string name="morphe_flair_filters_remember_seen_title">দেখা ফ্লেয়ারগুলো মনে রাখুন</string>
-  <string name="morphe_flair_filters_remember_seen_summary">অ্যাপটি বন্ধ না হওয়া পর্যন্ত ফিড পোস্টের ফ্লেয়ারগুলো মনে রাখুন, যাতে সেগুলি থেকে ফ্লেয়ার ফিল্টার বেছে নেওয়া যায়</string>
-  <string name="morphe_flair_filters_seen_title">দেখা ফ্লেয়ারগুলো বেছে নিন</string>
-  <string name="morphe_flair_filters_seen_summary">ফিড পোস্টের ফ্লেয়ারগুলো থেকে ফ্লেয়ার ফিল্টার বেছে নিন</string>
-  <string name="morphe_flair_filters_seen_empty">এখনো কোনো ফ্লেয়ার দেখা যায়নি। দেখা ফ্লেয়ার মনে রাখুন অপশনটি চালু করুন এবং ফিড ব্রাউজ করুন</string>
-  <string name="morphe_keyword_filters_title">কীওয়ার্ড ফিল্টারস</string>
-  <string name="morphe_keyword_filters_summary">একটি রেগুলার এক্সপ্রেশনের সাথে মেলে এমন শিরোনাম বা টেক্সট থাকা ফিড পোস্টগুলি হাইড করুন। ম্যাচিং করার সময় কেস উপেক্ষা করা হয়</string>
-  <string name="morphe_keyword_filters_empty">কোনো কীওয়ার্ড ফিল্টার নেই</string>
-  <string name="morphe_keyword_filters_hint">রেগুলার এক্সপ্রেশন</string>
-  <string name="morphe_keyword_filters_invalid">অকার্যকর রেগুলার এক্সপ্রেশন: %s</string>
-  <string name="morphe_filters_saved">পরিবর্তনগুলো প্রয়োগ করতে ফিডটি রিফ্রেশ করুন</string>
-  <string name="morphe_layout_media_viewer_title">মিডিয়া ভিউয়ার</string>
-  <string name="morphe_copy_text_title">টেক্সট কপি করুন</string>
-  <string name="morphe_copy_text_summary">পোস্ট এবং কমেন্ট থেকে টেক্সট সিলেক্ট এবং কপি করার অনুমতি দেয়</string>
-  <string name="morphe_custom_font_title">কাস্টম ফন্ট</string>
-  <string name="morphe_custom_font_summary">নিচের পথ থেকে একটি কাস্টম TTF বা OTF ফন্ট ফাইল লোড করুন। এটি সক্রিয় করলে ফোর্স সিস্টেম ফন্টও বন্ধ হয়ে যাবে।</string>
-  <string name="morphe_custom_font_file_path_title">কাস্টম ফন্ট ফাইল</string>
-  <string name="morphe_custom_font_file_path_summary">একটি TTF বা OTF ফন্ট ফাইল নির্বাচন করতে ট্যাপ করুন</string>
-  <string name="morphe_custom_font_selected_font">নির্বাচিত ফন্ট - %s</string>
-  <string name="morphe_custom_font_pick_file_first">প্রথমে একটি কাস্টম ফন্ট ফাইল নির্বাচন করুন</string>
-  <string name="morphe_custom_font_invalid_file">দয়া করে একটি .ttf অথবা .otf ফন্ট ফাইল নির্বাচন করুন</string>
-  <string name="morphe_custom_font_failed_to_load">কাস্টম ফন্ট লোড করতে ব্যর্থ। অন্য ফাইল নির্বাচন করুন</string>
-  <string name="morphe_disable_modern_home_title">আধুনিক হোম ইউআই নিষ্ক্রিয় করুন</string>
-  <string name="morphe_home_feed_tabs_title">হোম ফিড ট্যাবগুলি</string>
-  <string name="morphe_home_feed_tabs_summary">হোম ফিডে For You, Following এবং Popular ট্যাবগুলো দেখায় এবং সেগুলোর মধ্যে সোয়াইপ করার অনুমতি দেয়। Following-এর জন্য একটি সাইন-ইন করা অ্যাকাউন্ট প্রয়োজন</string>
-  <string name="morphe_disable_home_feed_swipe_title">হোম ফিড সোয়াইপ নিষ্ক্রিয় করুন</string>
-  <string name="morphe_disable_home_feed_swipe_summary">হোম ফিড ট্যাবগুলো কেবল ট্যাপ করে পরিবর্তন করুন, পাশাপাশি সোয়াইপ করে নয়</string>
+  <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">পোস্ট ডিটেইল সোয়াইপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_post_detail_swipe_summary">একটি পোস্টের পাশে সোয়াইপ করলে এখন আর পরবর্তী বা পূর্ববর্তী পোস্ট খুলবে না</string>
-  <string name="morphe_disable_refresh_on_back_title">বেরিয়ে যাওয়ার জন্য ব্যাক করার সময় রিফ্রেশ নিষ্ক্রিয় করুন</string>
-  <string name="morphe_disable_refresh_on_back_summary">হোম ফিড-এ ব্যাক করলে আর একদম উপরে স্ক্রোল করবে না এবং রিলোড হবে না। অ্যাপ থেকে বের হতে দুবার ব্যাক প্রেস করুন</string>
-  <string name="morphe_disable_screenshot_popup_title">স্ক্রিনশট পপআপ নিষ্ক্রিয় করুন</string>
-  <string name="morphe_disable_screenshot_popup_summary">স্ক্রিনশট নেওয়ার সময় যে পপআপটি দেখা যায় সেটি নিষ্ক্রিয় করা হয়েছে</string>
-  <string name="morphe_feed_auto_scroll_title">ফিড অটো-স্ক্রল</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ফিডগুলিতে একটি প্লে বোতাম দেখায় যা ধীরে ধীরে ফিডটি স্ক্রল করে। ফিডের উপর স্পর্শ করলে স্ক্রলিং বন্ধ হয়ে যায়</string>
-  <string name="morphe_feed_auto_scroll_summary_off">ফিডগুলিতে কোনো প্লে বোতাম দেখায় না</string>
-  <string name="morphe_feed_auto_scroll_speed_title">অটো-স্ক্রল গতি</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_slow">ধীর</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_medium">মাঝারি</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_fast">দ্রুত</string>
-  <string name="morphe_feed_auto_scroll_speed_entry_very_fast">খুব দ্রুত</string>
-  <string name="morphe_feed_auto_scroll_start">অটো-স্ক্রোল শুরু করুন</string>
-  <string name="morphe_feed_auto_scroll_stop">অটো-স্ক্রোল বন্ধ করুন</string>
-  <string name="morphe_force_system_font_title">সিস্টেম ফন্ট জোর করুন</string>
-  <string name="morphe_force_system_font_summary">রেডিট Sans বা Roboto-র পরিবর্তে ডিভাইসের সিস্টেম ফন্ট ব্যবহার করুন। এটি সক্রিয় করলে কাস্টম ফন্টও বন্ধ হয়ে যাবে।</string>
-  <string name="morphe_hide_answers_preview_title">Answers প্রিভিউ লুকান</string>
-  <string name="morphe_hide_answers_preview_summary">অনুসন্ধানের ফলাফলের শীর্ষে Reddit Answers প্রিভিউ লুকায়</string>
-  <string name="morphe_hide_ask_button_title">\'Ask\' বোতাম লুকান</string>
-  <string name="morphe_hide_ask_button_summary">সার্চ বারের \'Ask\' বোতামটি লুকায়</string>
-  <string name="morphe_hide_communities_shelf_title">কমিউনিটি শেলফ লুকিয়ে রাখুন</string>
-  <string name="morphe_hide_communities_shelf_summary">সাবরেডিটগুলোর ভেতরের সম্পর্কিত বা প্রস্তাবিত কমিউনিটি শেলফ লুকিয়ে রাখে</string>
-  <string name="morphe_hide_community_highlights_title">কমিউনিটি হাইলাইটস লুকান</string>
-  <string name="morphe_hide_community_highlights_summary">সাবরেডিটগুলোর শীর্ষে কমিউনিটি হাইলাইটস সেকশনটি লুকায়</string>
-  <string name="morphe_hide_community_menu_badge_title">কমিউনিটি মেনু ব্যাজ লুকান</string>
-  <string name="morphe_hide_community_menu_badge_summary">উপরে বাম দিকের কমিউনিটি মেনু বাটনের লাল ডটটি লুকায়</string>
-  <string name="morphe_hide_for_you_tab_title">\'আপনার জন্য\' ট্যাবটি লুকান</string>
-  <string name="morphe_hide_for_you_tab_summary">হোম ফিডের \'আপনার জন্য\' ট্যাবটি লুকায়, যার নাম ডিসকভার বা এক্সপ্লোরও হতে পারে</string>
-  <string name="morphe_hide_following_tab_title">ফলোয়িং ট্যাবটি লুকান</string>
-  <string name="morphe_hide_following_tab_summary">হোম ফিডের ফলোয়িং ট্যাবটি লুকায়</string>
-  <string name="morphe_hide_popular_tab_title">Popular ট্যাবটি লুকান</string>
-  <string name="morphe_hide_popular_tab_summary">হোম ফিডের Popular ট্যাবটি লুকায়</string>
-  <string name="morphe_hide_interactive_posts_title">ইন্টারঅ্যাক্টিভ পোস্ট লুকান</string>
-  <string name="morphe_hide_interactive_posts_summary">হোম ফিড এবং অন্যান্য রেকমেন্ডেড ফিড থেকে গেম এবং অন্যান্য ইন্টারঅ্যাক্টিভ অ্যাপ পোস্ট লুকায়</string>
-  <string name="morphe_hide_people_also_search_for_section_title">\'People also search for\' সেকশনটি হাইড করুন</string>
-  <string name="morphe_hide_people_also_search_for_section_summary">সার্চ রেজাল্ট থেকে \'People also search for\' সেকশনটি হাইড করে</string>
-  <string name="morphe_hide_related_posts_section_title">\'সম্পর্কিত পোস্ট\' সেকশনটি লুকান</string>
-  <string name="morphe_hide_related_posts_section_summary">একটি পোস্টের কমেন্টের নিচে \'সম্পর্কিত পোস্ট\' সেকশনটি লুকায়</string>
-  <string name="morphe_hide_suspension_banner_title">সাসপেনশন ব্যানার লুকান</string>
-  <string name="morphe_hide_suspension_banner_summary">আপনার অ্যাকাউন্ট সাসপেন্ড বা ব্যান থাকা অবস্থায় হোম এবং ইনবক্সের ব্যানারটি লুকায়। সাসপেনশনটি তবুও কার্যকর থাকবে</string>
-  <string name="morphe_hide_trending_shelves_title">ট্রেন্ডিং শেলফগুলো লুকিয়ে রাখুন</string>
-  <string name="morphe_hide_trending_shelves_summary">অনুসন্ধান পরামর্শ এবং ফিড থেকে \'ট্রেন্ডিং\' শেলফগুলি লুকায়</string>
-  <string name="morphe_hide_videos_for_you_shelf_title">\'আপনার জন্য ভিডিও\' শেল্ফ লুকান</string>
-  <string name="morphe_always_show_hide_title">সবসময় Hide দেখান</string>
-  <string name="morphe_always_show_hide_summary">ফিড পোস্টের মেনুতে Hide দেখায়, এমনকি যখন রেডিট \'এরকম পোস্ট কম দেখান\'-এর মতো সুপারিশের বিকল্পগুলো দেখায় তখনও দেখায়</string>
-  <string name="morphe_remove_notification_dialog_title">নোটিফিকেশন পরামর্শ ডায়ালগ সরান</string>
-  <string name="morphe_remove_notification_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে নোটিফিকেশন পরামর্শ ডায়ালগটি খারিজ করে দেয়</string>
-  <string name="morphe_high_quality_avatars_title">উচ্চ মানের অবতার</string>
-  <string name="morphe_high_quality_avatars_summary">ব্যবহারকারীর অবতারগুলো পূর্ণ রেজোলিউশনে দেখায়</string>
+  <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">লুকানো প্রোফাইল খুঁজুন</string>
   <string name="morphe_search_hidden_profiles_summary">প্রোফাইল অনুসন্ধানটিকে এমন প্রোফাইলের পোস্টগুলো খুঁজে পেতে সাহায্য করে যারা তাদের পোস্ট বা মন্তব্য লুকিয়ে রাখে</string>
-  <string name="morphe_show_flairs_in_home_feed_title">হোম ফিডে ফ্লেয়ার দেখান</string>
-  <string name="morphe_show_flairs_in_home_feed_summary">হোম ফিডে পোস্ট ফ্লেয়ার ব্যাজ দেখায়</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">কিছু ফিড আইটেমে ফ্লেয়ার নাও দেখাতে পারে</string>
-  <string name="morphe_theme_dark_title">ডার্ক থিম ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_dark_color_title">কাস্টম গাঢ় পটভূমি</string>
-  <string name="morphe_theme_dark_color_summary">ডার্ক থিমের ব্যাকগ্রাউন্ড রঙ</string>
-  <string name="morphe_theme_dark_secondary_title">ডার্ক থিমের সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_dark_secondary_color_title">কাস্টম ডার্ক সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_dark_secondary_color_summary">ডার্ক থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্স</string>
-  <string name="morphe_theme_light_title">লাইট থিম ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_light_color_title">কাস্টম হালকা পটভূমি</string>
-  <string name="morphe_theme_light_color_summary">হালকা থিমের পটভূমির রঙ</string>
-  <string name="morphe_theme_light_secondary_title">লাইট থিমের সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_light_secondary_color_title">কাস্টম লাইট সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_theme_light_secondary_color_summary">লাইট থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্সসমূহ</string>
-  <string name="morphe_theme_accent_title">অ্যাকসেন্ট রং</string>
-  <string name="morphe_theme_accent_color_title">কাস্টম এক্সেন্ট কালার</string>
-  <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অরেঞ্জ এবং ফিলড বোতামের রঙ</string>
-  <string name="morphe_theme_logo_title">Reddit লোগোর রং পরিবর্তন করুন</string>
-  <string name="morphe_theme_logo_summary">Reddit লোগোটি অরেঞ্জের পরিবর্তে এক্সেন্ট কালার ব্যবহার করে। কাস্টম এক্সেন্ট কালারের ক্ষেত্রে, এটি আপনার ওয়ালপেপারের প্রাইমারি কালার ব্যবহার করে</string>
+  <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
+  <string name="morphe_hide_related_posts_section_title">\'সম্পর্কিত পোস্ট\' সেকশনটি লুকান</string>
+  <string name="morphe_hide_related_posts_section_summary">একটি পোস্টের কমেন্টের নিচে \'সম্পর্কিত পোস্ট\' সেকশনটি লুকায়</string>
+  <!-- layout.reply.fullScreenReplyPatch -->
+  <string name="morphe_full_screen_reply_title">ফুল-স্ক্রিন রিপ্লাই</string>
+  <string name="morphe_full_screen_reply_summary">উত্তরগুলো পুরনো ফুল-স্ক্রিন এডিটরে খোলে, যেখানে আপনি যে কমেন্টের উত্তর দিচ্ছেন তা দেখা যায়। পুরো কমেন্টটি উদ্ধৃত করতে তার নিচে Quote-এ ট্যাপ করুন, অথবা তার কিছু অংশ নির্বাচন করে সেটি উদ্ধৃত করুন। সেখানে ইমেজ ক্রপিং উপলব্ধ নয়</string>
+  <!-- layout.repostdownload.repostButtonDownloadPatch -->
+  <string name="morphe_repost_button_download_title">রিপোস্ট বাটনের ডাউনলোডস</string>
+  <string name="morphe_repost_button_download_summary">পোস্টের নিচের রিপোস্ট বাটনটি এক ট্যাপে ইমেজ, ভিডিও বা গ্যালারি আইটেম ডাউনলোড করে। রিপোস্ট এখনও শেয়ার মেনুতে রয়েছে</string>
+  <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
+  <string name="morphe_disable_screenshot_popup_title">স্ক্রিনশট পপআপ নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_screenshot_popup_summary">স্ক্রিনশট নেওয়ার সময় যে পপআপটি দেখা যায় সেটি নিষ্ক্রিয় করা হয়েছে</string>
+  <!-- layout.sidebar.customFeedsSidebarRowPatch -->
+  <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds-কে আলাদা সারি হিসেবে দেখান</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds-কে Communities থেকে সরিয়ে Favorites-এর উপরের নিজস্ব সারিতে নিয়ে যায়</string>
+  <!-- layout.sidebar.hideSidebarComponentsPatch -->
+  <string name="morphe_hide_about_shelf_title">অ্যাবাউট শেল্ফ লুকান</string>
+  <string name="morphe_hide_discover_communities_shelf_title">\'কমিউনিটি খুঁজুন\' শেল্ফ লুকান</string>
+  <string name="morphe_hide_games_on_reddit_shelf_title">\'Games on Reddit\' শেল্ফ লুকান</string>
+  <string name="morphe_hide_latest_shelf_title">লেটেস্ট শেল্ফ লুকান</string>
+  <string name="morphe_hide_popular_shelf_title">পপুলার শেল্ফ লুকান</string>
+  <string name="morphe_hide_recently_visited_shelf_title">\'Recently Visited\' শেল্ফ লুকান</string>
+  <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' শেল্ফ লুকান</string>
+  <string name="morphe_hide_resources_shelf_title">রিসোর্স শেল্ফ লুকান</string>
+  <string name="morphe_hide_start_a_community_shelf_title">\'একটি কমিউনিটি শুরু করুন\' শেল্ফ লুকান</string>
+  <!-- layout.sidebar.settingsInSidebarPatch -->
+  <string name="morphe_settings_in_sidebar_title">Morphe সেটিংস দেখান</string>
+  <string name="morphe_settings_in_sidebar_summary">সাইডবারের শীর্ষে Morphe সেটিংস দেখায়</string>
+  <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_side_panel_title">পোস্ট সাইড প্যানেল</string>
+  <string name="morphe_post_side_panel_summary">চওড়া ট্যাবলেট স্ক্রিনে, পোস্টগুলো ফিডের পাশে একটি প্যানেলে খোলে</string>
+  <string name="morphe_post_side_panel_dim_title">ফিড ডিমিং</string>
+  <string name="morphe_post_side_panel_dim_summary">প্যানেলের পেছনের ফিডটি কতটা অন্ধকার হবে</string>
+  <string name="morphe_post_side_panel_dim_entry_off">বন্ধ</string>
+  <string name="morphe_post_side_panel_dim_entry_light">হালকা</string>
+  <string name="morphe_post_side_panel_dim_entry_medium">মাঝারি</string>
+  <string name="morphe_post_side_panel_dim_entry_strong">তীব্র</string>
+  <string name="morphe_post_side_panel_remember_width_title">ড্র্যাগ করা প্রস্থ মনে রাখুন</string>
+  <string name="morphe_post_side_panel_remember_width_summary_on">আপনি যতক্ষণ না একটি প্যানেল প্রস্থ পছন্দ করছেন, ততক্ষণ পোস্টগুলি আপনি শেষবার প্যানেলের প্রান্তটি যে প্রস্থে ড্র্যাগ করেছিলেন সেই প্রস্থেই খুলবে</string>
+  <string name="morphe_post_side_panel_remember_width_summary_off">পোস্টগুলি উপরের প্যানেল প্রস্থে খুলবে। প্যানেলের প্রান্তটি ড্র্যাগ করলে শুধুমাত্র খোলা পোস্টটি রিসাইজ হবে</string>
+  <string name="morphe_post_side_panel_resize_handle">প্যানেল রিসাইজ করুন</string>
+  <string name="morphe_post_side_panel_width_title">প্যানেলের প্রস্থ</string>
+  <string name="morphe_post_side_panel_width_entry_one_third">ফিডের এক তৃতীয়াংশ</string>
+  <string name="morphe_post_side_panel_width_entry_two_thirds">ফিডের দুই তৃতীয়াংশ</string>
+  <!-- layout.statusbar.immersiveModePatch -->
+  <string name="morphe_hide_media_viewer_status_bar_title">মিডিয়া ভিউয়ার স্ট্যাটাস বার লুকান</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">শিরোনাম, বোতাম এবং ভিডিও কন্ট্রোলগুলোর সাথে সিস্টেম স্ট্যাটাস বারটি পর্যায়ক্রমে মিলিয়ে দেয় এবং ফুটিয়ে তোলে</string>
+  <string name="morphe_immersive_mode_title">ইমার্সিভ মোড</string>
+  <string name="morphe_immersive_mode_summary">পুরো রেডিটে সিস্টেম স্ট্যাটাস বারটি লুকিয়ে রাখে। এটি সাময়িকভাবে দেখতে উপরের দিক থেকে নিচে সোয়াইপ করুন</string>
+  <!-- layout.statusbar.seeThroughStatusBarPatch -->
+  <string name="morphe_see_through_status_bar_title">স্বচ্ছ স্ট্যাটাস বার</string>
+  <string name="morphe_see_through_status_bar_summary">হোম ফিড স্ট্যাটাস বারের নিচে উপরের দিকে স্ক্রোল করে এবং এর সাথে মিশে যায়। শুধুমাত্র ফোনের লেআউটের জন্য</string>
+  <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
+  <string name="morphe_remove_mature_post_dialog_title">ম্যাচিউর পোস্ট রিমুভ ডায়ালগ</string>
+  <string name="morphe_remove_mature_post_dialog_summary">১৮+ পোস্ট খোলার সময় স্বয়ংক্রিয়ভাবে ম্যাচিউর কন্টেন্ট সতর্কতা গ্রহণ করে। এর জন্য Reddit সেটিংসে ম্যাচিউর কন্টেন্ট এনাবল করা থাকা প্রয়োজন</string>
+  <string name="morphe_remove_notification_dialog_title">নোটিফিকেশন পরামর্শ ডায়ালগ সরান</string>
+  <string name="morphe_remove_notification_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে নোটিফিকেশন পরামর্শ ডায়ালগটি খারিজ করে দেয়</string>
+  <string name="morphe_remove_nsfw_dialog_title">NSFW সতর্কতা ডায়ালগ সরান</string>
+  <string name="morphe_remove_nsfw_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে NSFW বিষয়বস্তু সতর্কতা গ্রহণ করে</string>
+  <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
+  <string name="morphe_hide_suspension_banner_title">সাসপেনশন ব্যানার লুকান</string>
+  <string name="morphe_hide_suspension_banner_summary">আপনার অ্যাকাউন্ট সাসপেন্ড বা ব্যান থাকা অবস্থায় হোম এবং ইনবক্সের ব্যানারটি লুকায়। সাসপেনশনটি তবুও কার্যকর থাকবে</string>
+  <!-- layout.tabletgrid.tabletGridFeedPatch -->
+  <string name="morphe_tablet_grid_columns_title">গ্রিড কলাম</string>
+  <string name="morphe_tablet_grid_columns_entry_auto">অটো (ছোট ট্যাবলেটে ২ টি কলাম, প্রশস্ত স্ক্রিনে ৩ টি)</string>
+  <string name="morphe_tablet_grid_columns_entry_two">২ টি কলাম</string>
+  <string name="morphe_tablet_grid_columns_entry_three">৩ টি কলাম</string>
+  <string name="morphe_tablet_grid_feed_title">ট্যাবলেট গ্রিড ফিড</string>
+  <string name="morphe_tablet_grid_feed_summary_on">ট্যাবলেটে ফিডগুলি গ্রিড হিসেবে দেখানো হয়। ফোনের ক্ষেত্রে কোনো পরিবর্তন নেই</string>
+  <string name="morphe_tablet_grid_feed_summary_off">ফিডগুলো একটি তালিকা হিসেবে দেখানো হয়</string>
+  <!-- layout.theme.themePatch -->
   <string name="morphe_theme_entry_pure_black">খাঁটি কালো</string>
   <string name="morphe_theme_entry_material_you_neutral">মেটেরিয়াল ইউ (নিউট্রাল)</string>
   <string name="morphe_theme_entry_material_you_primary">মেটেরিয়াল ইউ (প্রাইমারি)</string>
@@ -323,169 +418,167 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_yellow">হালকা হলুদ</string>
   <string name="morphe_theme_entry_light_orange">হালকা কমলা</string>
   <string name="morphe_theme_entry_light_red">হালকা লাল</string>
-  <string name="morphe_immersive_mode_title">ইমার্সিভ মোড</string>
-  <string name="morphe_immersive_mode_summary">পুরো রেডিটে সিস্টেম স্ট্যাটাস বারটি লুকিয়ে রাখে। এটি সাময়িকভাবে দেখতে উপরের দিক থেকে নিচে সোয়াইপ করুন</string>
-  <string name="morphe_see_through_status_bar_title">স্বচ্ছ স্ট্যাটাস বার</string>
-  <string name="morphe_see_through_status_bar_summary">হোম ফিড স্ট্যাটাস বারের নিচে উপরের দিকে স্ক্রোল করে এবং এর সাথে মিশে যায়। শুধুমাত্র ফোনের লেআউটের জন্য</string>
-  <string name="morphe_finer_text_size_title">আরও সূক্ষ্ম টেক্সট সাইজ</string>
-  <string name="morphe_finer_text_size_summary">সেটিংস → অ্যাক্সেসিবিলিটি → টেক্সট সাইজ বৃদ্ধি এখন ৮৫% থেকে ২০০% পর্যন্ত আরও সূক্ষ্ম ধাপে পরিবর্তিত হয়</string>
-  <string name="morphe_view_count_title">পোস্টের ভিউ সংখ্যা</string>
-  <string name="morphe_view_count_summary">সীমাবদ্ধতা: API রেসপন্সে ভিউ সংখ্যা অন্তর্ভুক্ত থাকলে তবেই \'দেখান\' কাজ করবে</string>
-  <string name="morphe_view_count_entry_default">ডিফল্ট</string>
-  <string name="morphe_view_count_entry_show">দেখান</string>
-  <string name="morphe_view_count_entry_hide">লুকান</string>
-  <string name="morphe_flip_post_action_bar_title">পোস্ট অ্যাকশন বার উল্টান</string>
-  <string name="morphe_flip_post_action_bar_summary">পোস্টের ভোট এবং মন্তব্য বোতামগুলিকে ডানদিকে এবং ক্রসপোস্ট ও শেয়ার বোতামগুলিকে বামদিকে সরায়</string>
-  <string name="morphe_swap_post_vote_comment_buttons_title">ভোট এবং মন্তব্য বোতাম অদলবদল করুন</string>
-  <string name="morphe_swap_post_vote_comment_buttons_summary">পোস্টগুলিতে ভোট বোতামগুলির আগে মন্তব্য বোতামটি দেখায়</string>
-  <string name="morphe_remove_nsfw_dialog_title">NSFW সতর্কতা ডায়ালগ সরান</string>
-  <string name="morphe_remove_nsfw_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে NSFW বিষয়বস্তু সতর্কতা গ্রহণ করে</string>
-  <string name="morphe_remove_mature_post_dialog_title">ম্যাচিউর পোস্ট রিমুভ ডায়ালগ</string>
-  <string name="morphe_remove_mature_post_dialog_summary">১৮+ পোস্ট খোলার সময় স্বয়ংক্রিয়ভাবে ম্যাচিউর কন্টেন্ট সতর্কতা গ্রহণ করে। এর জন্য Reddit সেটিংসে ম্যাচিউর কন্টেন্ট এনাবল করা থাকা প্রয়োজন</string>
-  <string name="morphe_tablet_grid_columns_title">গ্রিড কলাম</string>
-  <string name="morphe_tablet_grid_columns_entry_auto">অটো (ছোট ট্যাবলেটে ২ টি কলাম, প্রশস্ত স্ক্রিনে ৩ টি)</string>
-  <string name="morphe_tablet_grid_columns_entry_two">২ টি কলাম</string>
-  <string name="morphe_tablet_grid_columns_entry_three">৩ টি কলাম</string>
-  <string name="morphe_tablet_grid_feed_title">ট্যাবলেট গ্রিড ফিড</string>
-  <string name="morphe_tablet_grid_feed_summary_on">ট্যাবলেটে ফিডগুলি গ্রিড হিসেবে দেখানো হয়। ফোনের ক্ষেত্রে কোনো পরিবর্তন নেই</string>
-  <string name="morphe_tablet_grid_feed_summary_off">ফিডগুলো একটি তালিকা হিসেবে দেখানো হয়</string>
-  <string name="morphe_about_summary">সংস্করণ এবং অফিসিয়াল লিঙ্ক</string>
+  <string name="morphe_theme_accent_title">অ্যাকসেন্ট রং</string>
+  <string name="morphe_theme_accent_color_title">কাস্টম এক্সেন্ট কালার</string>
+  <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অরেঞ্জ এবং ফিলড বোতামের রঙ</string>
+  <string name="morphe_theme_dark_title">ডার্ক থিম ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_dark_color_title">কাস্টম গাঢ় পটভূমি</string>
+  <string name="morphe_theme_dark_color_summary">ডার্ক থিমের ব্যাকগ্রাউন্ড রঙ</string>
+  <string name="morphe_theme_dark_secondary_title">ডার্ক থিমের সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_dark_secondary_color_title">কাস্টম ডার্ক সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_dark_secondary_color_summary">ডার্ক থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্স</string>
+  <string name="morphe_theme_light_title">লাইট থিম ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_light_color_title">কাস্টম হালকা পটভূমি</string>
+  <string name="morphe_theme_light_color_summary">হালকা থিমের পটভূমির রঙ</string>
+  <string name="morphe_theme_light_secondary_title">লাইট থিমের সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_light_secondary_color_title">কাস্টম লাইট সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_light_secondary_color_summary">লাইট থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্সসমূহ</string>
+  <string name="morphe_theme_logo_title">Reddit লোগোর রং পরিবর্তন করুন</string>
+  <string name="morphe_theme_logo_summary">Reddit লোগোটি অরেঞ্জের পরিবর্তে এক্সেন্ট কালার ব্যবহার করে। কাস্টম এক্সেন্ট কালারের ক্ষেত্রে, এটি আপনার ওয়ালপেপারের প্রাইমারি কালার ব্যবহার করে</string>
+  <!-- layout.trending.hideTrendingShelvesPatch -->
+  <string name="morphe_hide_trending_shelves_title">ট্রেন্ডিং শেলফগুলো লুকিয়ে রাখুন</string>
+  <string name="morphe_hide_trending_shelves_summary">অনুসন্ধান পরামর্শ এবং ফিড থেকে \'ট্রেন্ডিং\' শেলফগুলি লুকায়</string>
+  <!-- layout.videopip.videoPipPatch -->
+  <string name="morphe_video_pip_title">পিকচার-ইন-পিকচার</string>
+  <string name="morphe_video_pip_summary_on">ফুল স্ক্রিন ভিডিও চলাকালীন অ্যাপ থেকে বেরিয়ে গেলে এটি একটি ছোট উইন্ডোতে ওপেন হবে</string>
+  <string name="morphe_video_pip_summary_off">আপনি যখন অ্যাপ থেকে বেরিয়ে যান তখন ফুল স্ক্রিন ভিডিওগুলো পজ হয়ে যায়</string>
+  <string name="morphe_video_background_playback_title">ব্যাকগ্রাউন্ড প্লেব্যাক</string>
+  <string name="morphe_video_background_playback_summary_on">যখন কোনো ছোট উইন্ডো ওপেন হয় না, তখন অ্যাপ থেকে বেরিয়ে যাওয়ার পরেও একটি চলমান ফুল স্ক্রিন ভিডিওর সাউন্ড বজায় থাকে। নোটিফিকেশন থেকে এটি পজ করুন</string>
+  <string name="morphe_video_background_playback_summary_off">আপনি যখন অ্যাপ থেকে বেরিয়ে যান তখন ফুল স্ক্রিন ভিডিওগুলো বন্ধ হয়ে যায়</string>
+  <string name="morphe_video_pip_skip_nsfw_title">NSFW ভিডিওগুলো স্কিপ করুন</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW ভিডিওগুলো যথারীতি পজ হয়ে যায়: কোনো ছোট উইন্ডো এবং কোনো ব্যাকগ্রাউন্ড প্লেব্যাক হবে না</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW ভিডিওগুলোতেও পিকচার-ইন-পিকচার এবং ব্যাকগ্রাউন্ড প্লেব্যাক ব্যবহৃত হয়</string>
+  <string name="morphe_video_background_channel">ব্যাকগ্রাউন্ড ভিডিও</string>
+  <string name="morphe_video_background_title">ব্যাকগ্রাউন্ডে চলছে</string>
+  <string name="morphe_video_background_text">ভিডিওতে ফিরে যেতে ট্যাপ করুন</string>
+  <string name="morphe_video_background_pause">পজ</string>
+  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">\'আপনার জন্য ভিডিও\' শেল্ফ লুকান</string>
+  <!-- misc.appicon.appIconPatch -->
+  <string name="morphe_app_icon_choose_title">অ্যাপ আইকন চয়ন করুন</string>
+  <string name="morphe_app_icon_default">ডিফল্ট</string>
+  <string name="morphe_app_icon_unknown">অজানা</string>
+  <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
+  <string name="morphe_disable_home_feed_auto_refresh_title">হোম ফিড অটো-রিফ্রেশ নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_home_feed_auto_refresh_summary">কিছুক্ষণ পর অ্যাপে ফিরে আসলে আর হোম ফিড রিলোড হবে না এবং এটি শীর্ষে চলে যাবে না। পুল টু রিফ্রেশ এখনও কাজ করবে</string>
+  <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
+  <string name="morphe_remember_collapsed_comments_title">ভাঁজ করা মন্তব্য মনে রাখুন</string>
+  <string name="morphe_remember_collapsed_comments_summary">আপনি যে মন্তব্যগুলি ভাঁজ করেন, পোস্টটি আবার খুললে সেগুলি ভাঁজ করা অবস্থায় থাকে</string>
+  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <string name="morphe_download_all_dialog_message">শুধুমাত্র আপনি যা দেখছেন তা সেভ করবেন, নাকি গ্যালারির প্রতিটি আইটেম?</string>
+  <string name="morphe_download_all_all">সব %s</string>
+  <string name="morphe_download_all_done">%s টি আইটেম সেভ করা হয়েছে</string>
+  <string name="morphe_download_all_failed">গ্যালারিটি ডাউনলোড করা সম্ভব হয়নি</string>
+  <string name="morphe_download_all_from_gallery_title">গ্যালারি থেকে সব ডাউনলোড করুন</string>
+  <string name="morphe_download_all_from_gallery_summary">শেয়ার শিটে গ্যালারি পোস্টের ডাউনলোড-এ ট্যাপ করলে, আপনি যা দেখছেন সেই আইটেমটি এবং গ্যালারির প্রতিটি আইটেমের মধ্যে পছন্দ করুন</string>
+  <string name="morphe_download_all_partial">%2$s টি আইটেমের মধ্যে %1$s টি সেভ করা হয়েছে</string>
+  <string name="morphe_download_all_started">%s টি আইটেম ডাউনলোড করা হচ্ছে</string>
+  <string name="morphe_download_all_this_one">এটি একটি</string>
+  <!-- misc.downloadlocation.downloadLocationPatch -->
+  <string name="morphe_download_location_title">ডাউনলোড লোকেশন</string>
+  <string name="morphe_download_location_account_anonymous">অনামিক (লগ আউট বা ইনকোগনিটো)</string>
+  <string name="morphe_download_location_account_current">%s (বর্তমান)</string>
+  <string name="morphe_download_location_account_logged_out">%s (লগ আউট)</string>
+  <string name="morphe_download_location_all_title">সব অ্যাকাউন্ট</string>
+  <string name="morphe_download_location_browse">ব্রাউজ...</string>
+  <string name="morphe_download_location_default_summary">রেডিটের ডিফল্ট: Pictures/Reddit-এ ছবি এবং Download-এ ভিডিও</string>
+  <string name="morphe_download_location_delete_confirm">%s-এর ডাউনলোড লোকেশন মুছে ফেলা হবে?</string>
+  <string name="morphe_download_location_example_images">ছবি: %s</string>
+  <string name="morphe_download_location_example_videos">ভিডিও: %s</string>
+  <string name="morphe_download_location_folder_title">সংরক্ষণ করুন</string>
+  <string name="morphe_download_location_folder_default">রেডিটের ডিফল্ট ফোল্ডার</string>
+  <string name="morphe_download_location_folder_default_short">ডিফল্ট</string>
+  <string name="morphe_download_location_folder_unavailable">ডাউনলোড ফোল্ডারটি আর উপলব্ধ নেই। এর বদলে রেডিটের ডিফল্ট ফোল্ডারে সংরক্ষণ করা হয়েছে</string>
+  <string name="morphe_download_location_invalid_folder">ডাউনলোডের জন্য এই ফোল্ডারটি ব্যবহার করা যাবে না</string>
+  <string name="morphe_download_location_no_picker">এই ডিভাইসে কোনো ফোল্ডার পিকার পাওয়া যাচ্ছে না</string>
+  <string name="morphe_download_location_own_title">নিজস্ব লোকেশন ব্যবহার করুন</string>
+  <string name="morphe_download_location_pattern_title">ফাইলের নাম</string>
+  <string name="morphe_download_location_pattern_hint">রেডিটের ফাইলের নাম</string>
+  <string name="morphe_download_location_pattern_default">রেডিটের ফাইলের নাম</string>
+  <string name="morphe_download_location_pattern_help">ইনসার্ট করতে একটি টোকেনে ট্যাপ করুন। একটি / সাবফোল্ডার তৈরি করে। অজানা মান \"unknown\" হয়ে যাবে</string>
+  <string name="morphe_download_location_reset_confirm">সব অ্যাকাউন্টের ডাউনলোড লোকেশন রেডিটের ডিফল্টে রিসেট করা হবে?</string>
+  <string name="morphe_download_location_save_failed">ডাউনলোড লোকেশনে সংরক্ষণ করা যায়নি। এর বদলে রেডিটের ডিফল্ট ফোল্ডারে সংরক্ষণ করা হয়েছে</string>
+  <string name="morphe_download_location_subfolder_hint">সাবফোল্ডার</string>
+  <string name="morphe_download_location_subfolder_tree_hint">ফাইলের নামে / ব্যবহার করে সাবফোল্ডার যোগ করুন</string>
+  <string name="morphe_download_location_summary_folder">ফোল্ডার: %s</string>
+  <string name="morphe_download_location_summary_pattern">ফাইলের নাম: %s</string>
+  <string name="morphe_download_location_uses_all_summary">\"সব অ্যাকাউন্ট\" ব্যবহার করে</string>
+  <string name="morphe_download_location_video_failed">ডাউনলোড করা ভিডিও সংরক্ষণ করা যায়নি</string>
+  <!-- misc.openlink.openLinksDirectlyPatch -->
+  <string name="morphe_open_links_directly_title">লিঙ্ক সরাসরি খুলুন</string>
+  <string name="morphe_open_links_directly_summary">বাহ্যিক লিঙ্ক খোলার সময় রিডাইরেক্ট URLগুলি বাইপাস করে</string>
+  <!-- misc.openlink.openLinksExternallyPatch -->
+  <string name="morphe_open_links_externally_title">লিঙ্ক বাহ্যিকভাবে খুলুন</string>
+  <string name="morphe_open_links_externally_summary">ইন-অ্যাপ ব্রাউজারের পরিবর্তে আপনার ব্রাউজারে লিঙ্ক খোলে</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_share_link_custom_domain_title">কাস্টম শেয়ার লিঙ্ক ডোমেইন</string>
+  <string name="morphe_share_link_custom_domain_summary">example.com-এর মতো একটি ডোমেইন</string>
   <string name="morphe_share_link_domain_title">শেয়ার লিঙ্ক ডোমেন</string>
   <string name="morphe_share_link_domain_summary">শেয়ার করা লিঙ্কের জন্য ব্যবহৃত ডোমেন। এমবেড-ফ্রেন্ডলি ডোমেনগুলো ডিসকর্ড-এর মতো চ্যাট অ্যাপে প্রিভিউ দেখায়, এবং সংক্ষিপ্ত শেয়ার লিঙ্কগুলো পূর্ণ লিঙ্ক দ্বারা প্রতিস্থাপিত হয়</string>
   <string name="morphe_share_link_domain_entry_custom">কাস্টম</string>
-  <string name="morphe_share_link_custom_domain_title">কাস্টম শেয়ার লিঙ্ক ডোমেইন</string>
-  <string name="morphe_share_link_custom_domain_summary">example.com-এর মতো একটি ডোমেইন</string>
-  <string name="morphe_share_post_content_title">পোস্টের বিষয়বস্তু শেয়ার করুন</string>
-  <string name="morphe_share_post_content_summary">অ্যাপ শর্টকাট এবং শেয়ার শিটের \"Share via…\" পোস্টের লিঙ্কের পরিবর্তে ছবি, ভিডিও বা টেক্সট পাঠায়। Copy link এখনও লিঙ্কটিই কপি করে</string>
-  <string name="morphe_share_post_content_preparing">শেয়ার করার জন্য প্রস্তুত করা হচ্ছে…</string>
-  <string name="morphe_share_post_content_failed">মিডিয়া শেয়ার করা সম্ভব হয়নি। পরিবর্তে লিঙ্কটি শেয়ার করা হচ্ছে</string>
-  <string name="morphe_open_links_directly_title">লিঙ্ক সরাসরি খুলুন</string>
-  <string name="morphe_open_links_directly_summary">বাহ্যিক লিঙ্ক খোলার সময় রিডাইরেক্ট URLগুলি বাইপাস করে</string>
+  <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">প্রাইভেট ব্রাউজিং মোড</string>
   <string name="morphe_private_browsing_mode_summary">অ্যাকাউন্ট স্যুইচারটি অ্যানোনিমাস ব্রাউজিং নাকি ইনকগনিটো অফার করবে</string>
   <string name="morphe_private_browsing_mode_entry_default">ডিফল্ট</string>
   <string name="morphe_private_browsing_mode_entry_anonymous_browsing">অ্যানোনিমাস ব্রাউজিং</string>
   <string name="morphe_private_browsing_mode_entry_incognito">ইনকগনিটো</string>
-  <string name="morphe_full_width_feed_media_title">সম্পূর্ণ প্রস্থের ফিড মিডিয়া</string>
-  <string name="morphe_full_width_feed_media_summary">ফিড এবং পোস্টের বিবরণে ছবি এবং ভিডিও প্রান্ত থেকে প্রান্তে দেখায়, পাশের প্যাডিং এবং গোলাকার কোণ ছাড়া</string>
-  <string name="morphe_media_viewer_fade_title">মিডিয়া ভিউয়ারের ফেডের তীব্রতা</string>
-  <string name="morphe_media_viewer_fade_summary">ছবি এবং ভিডিও দেখার সময় ক্যাপশনের পিছনের গাঢ় ফেডের তীব্রতা, 0 (কোনো ফেড নেই) থেকে 1 (Reddit-এর ডিফল্ট) পর্যন্ত</string>
-  <string name="morphe_keep_feed_position_title">ফিডের অবস্থান বজায় রাখুন</string>
-  <string name="morphe_keep_feed_position_summary">একটি পোস্ট, ছবি বা ভিডিও বন্ধ করার পরে ফিডকে একই অবস্থানে রাখে, খোলা পোস্টটি উপরে সরানোর পরিবর্তে</string>
-  <string name="morphe_disable_home_feed_auto_refresh_title">হোম ফিড অটো-রিফ্রেশ নিষ্ক্রিয় করুন</string>
-  <string name="morphe_disable_home_feed_auto_refresh_summary">কিছুক্ষণ পর অ্যাপে ফিরে আসলে আর হোম ফিড রিলোড হবে না এবং এটি শীর্ষে চলে যাবে না। পুল টু রিফ্রেশ এখনও কাজ করবে</string>
-  <string name="morphe_post_side_panel_title">পোস্ট সাইড প্যানেল</string>
-  <string name="morphe_post_side_panel_summary">চওড়া ট্যাবলেট স্ক্রিনে, পোস্টগুলো ফিডের পাশে একটি প্যানেলে খোলে</string>
-  <string name="morphe_post_side_panel_width_title">প্যানেলের প্রস্থ</string>
-  <string name="morphe_post_side_panel_width_entry_one_third">ফিডের এক তৃতীয়াংশ</string>
-  <string name="morphe_post_side_panel_width_entry_two_thirds">ফিডের দুই তৃতীয়াংশ</string>
-  <string name="morphe_post_side_panel_remember_width_title">ড্র্যাগ করা প্রস্থ মনে রাখুন</string>
-  <string name="morphe_post_side_panel_remember_width_summary_on">আপনি যতক্ষণ না একটি প্যানেল প্রস্থ পছন্দ করছেন, ততক্ষণ পোস্টগুলি আপনি শেষবার প্যানেলের প্রান্তটি যে প্রস্থে ড্র্যাগ করেছিলেন সেই প্রস্থেই খুলবে</string>
-  <string name="morphe_post_side_panel_remember_width_summary_off">পোস্টগুলি উপরের প্যানেল প্রস্থে খুলবে। প্যানেলের প্রান্তটি ড্র্যাগ করলে শুধুমাত্র খোলা পোস্টটি রিসাইজ হবে</string>
-  <string name="morphe_post_side_panel_resize_handle">প্যানেল রিসাইজ করুন</string>
-  <string name="morphe_post_side_panel_dim_title">ফিড ডিমিং</string>
-  <string name="morphe_post_side_panel_dim_summary">প্যানেলের পেছনের ফিডটি কতটা অন্ধকার হবে</string>
-  <string name="morphe_post_side_panel_dim_entry_off">বন্ধ</string>
-  <string name="morphe_post_side_panel_dim_entry_light">হালকা</string>
-  <string name="morphe_post_side_panel_dim_entry_medium">মাঝারি</string>
-  <string name="morphe_post_side_panel_dim_entry_strong">তীব্র</string>
-  <string name="morphe_feed_media_max_height_title">ফিড মিডিয়ার সর্বোচ্চ উচ্চতা</string>
-  <string name="morphe_feed_media_max_height_summary">ফিডে ছবি, ভিডিও এবং গ্যালারির সর্বোচ্চ উচ্চতা, তাদের প্রস্থের গুণিতক হিসাবে। এর চেয়ে লম্বা মিডিয়া ক্রপ করা হয়। 1.33 হল Reddit-এর ডিফল্ট</string>
+  <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">অডিও সহ রেডগিফস চালান</string>
   <string name="morphe_redgifs_audio_summary">প্রায়শই অডিওবিহীন রেডিটের কপি-এর পরিবর্তে মূল রেডগিফস ভিডিও চালান</string>
   <string name="morphe_redgifs_hd_title">রেডগিফস এইচডি কোয়ালিটি</string>
   <string name="morphe_redgifs_hd_summary">এইচডি রেডগিফস ভিডিও চালান। এইচডি ভিডিও বড় এবং লোড করার জন্য থামতে পারে</string>
-  <string name="morphe_download_all_from_gallery_title">গ্যালারি থেকে সব ডাউনলোড করুন</string>
-  <string name="morphe_download_all_from_gallery_summary">শেয়ার শিটে গ্যালারি পোস্টের ডাউনলোড-এ ট্যাপ করলে, আপনি যা দেখছেন সেই আইটেমটি এবং গ্যালারির প্রতিটি আইটেমের মধ্যে পছন্দ করুন</string>
-  <string name="morphe_download_all_dialog_message">শুধুমাত্র আপনি যা দেখছেন তা সেভ করবেন, নাকি গ্যালারির প্রতিটি আইটেম?</string>
-  <string name="morphe_download_all_this_one">এটি একটি</string>
-  <string name="morphe_download_all_all">সব %s</string>
-  <string name="morphe_download_all_started">%s টি আইটেম ডাউনলোড করা হচ্ছে</string>
-  <string name="morphe_download_all_done">%s টি আইটেম সেভ করা হয়েছে</string>
-  <string name="morphe_download_all_partial">%2$s টি আইটেমের মধ্যে %1$s টি সেভ করা হয়েছে</string>
-  <string name="morphe_download_all_failed">গ্যালারিটি ডাউনলোড করা সম্ভব হয়নি</string>
-  <string name="morphe_download_location_title">ডাউনলোড লোকেশন</string>
-  <string name="morphe_download_location_all_title">সব অ্যাকাউন্ট</string>
-  <string name="morphe_download_location_default_summary">রেডিটের ডিফল্ট: Pictures/Reddit-এ ছবি এবং Download-এ ভিডিও</string>
-  <string name="morphe_download_location_summary_folder">ফোল্ডার: %s</string>
-  <string name="morphe_download_location_summary_pattern">ফাইলের নাম: %s</string>
-  <string name="morphe_download_location_pattern_default">রেডিটের ফাইলের নাম</string>
-  <string name="morphe_download_location_uses_all_summary">\"সব অ্যাকাউন্ট\" ব্যবহার করে</string>
-  <string name="morphe_download_location_own_title">নিজস্ব লোকেশন ব্যবহার করুন</string>
-  <string name="morphe_download_location_folder_title">সংরক্ষণ করুন</string>
-  <string name="morphe_download_location_folder_default">রেডিটের ডিফল্ট ফোল্ডার</string>
-  <string name="morphe_download_location_folder_default_short">ডিফল্ট</string>
-  <string name="morphe_download_location_subfolder_hint">সাবফোল্ডার</string>
-  <string name="morphe_download_location_subfolder_tree_hint">ফাইলের নামে / ব্যবহার করে সাবফোল্ডার যোগ করুন</string>
-  <string name="morphe_download_location_browse">ব্রাউজ...</string>
-  <string name="morphe_download_location_no_picker">এই ডিভাইসে কোনো ফোল্ডার পিকার পাওয়া যাচ্ছে না</string>
-  <string name="morphe_download_location_pattern_title">ফাইলের নাম</string>
-  <string name="morphe_download_location_pattern_hint">রেডিটের ফাইলের নাম</string>
-  <string name="morphe_download_location_pattern_help">ইনসার্ট করতে একটি টোকেনে ট্যাপ করুন। একটি / সাবফোল্ডার তৈরি করে। অজানা মান \"unknown\" হয়ে যাবে</string>
-  <string name="morphe_download_location_example_images">ছবি: %s</string>
-  <string name="morphe_download_location_example_videos">ভিডিও: %s</string>
-  <string name="morphe_download_location_reset_confirm">সব অ্যাকাউন্টের ডাউনলোড লোকেশন রেডিটের ডিফল্টে রিসেট করা হবে?</string>
-  <string name="morphe_download_location_delete_confirm">%s-এর ডাউনলোড লোকেশন মুছে ফেলা হবে?</string>
-  <string name="morphe_download_location_save_failed">ডাউনলোড লোকেশনে সংরক্ষণ করা যায়নি। এর বদলে রেডিটের ডিফল্ট ফোল্ডারে সংরক্ষণ করা হয়েছে</string>
-  <string name="morphe_download_location_folder_unavailable">ডাউনলোড ফোল্ডারটি আর উপলব্ধ নেই। এর বদলে রেডিটের ডিফল্ট ফোল্ডারে সংরক্ষণ করা হয়েছে</string>
-  <string name="morphe_download_location_video_failed">ডাউনলোড করা ভিডিও সংরক্ষণ করা যায়নি</string>
-  <string name="morphe_download_location_invalid_folder">ডাউনলোডের জন্য এই ফোল্ডারটি ব্যবহার করা যাবে না</string>
-  <string name="morphe_download_location_account_current">%s (বর্তমান)</string>
-  <string name="morphe_download_location_account_logged_out">%s (লগ আউট)</string>
-  <string name="morphe_download_location_account_anonymous">অনামিক (লগ আউট বা ইনকোগনিটো)</string>
-  <string name="morphe_hide_media_viewer_overlay_title">মিডিয়া ভিউয়ার ওভারলে লুকান</string>
-  <string name="morphe_hide_media_viewer_overlay_summary">একটি ছবি বা ভিডিও খোলার সময় শিরোনাম, বোতাম এবং ভিডিও নিয়ন্ত্রণ লুকিয়ে রাখে। সেগুলি দেখাতে মিডিয়ায় আলতো চাপুন</string>
-  <string name="morphe_hide_media_viewer_status_bar_title">মিডিয়া ভিউয়ার স্ট্যাটাস বার লুকান</string>
-  <string name="morphe_hide_media_viewer_status_bar_summary">শিরোনাম, বোতাম এবং ভিডিও কন্ট্রোলগুলোর সাথে সিস্টেম স্ট্যাটাস বারটি পর্যায়ক্রমে মিলিয়ে দেয় এবং ফুটিয়ে তোলে</string>
-  <string name="morphe_hide_join_conversation_button_title">কথোপকথন দেখুন বোতামটি লুকান</string>
-  <string name="morphe_hide_join_conversation_button_summary">মিডিয়া ভিউয়ারের নীচে থাকা \"কথোপকথন দেখুন\" বোতামটি লুকিয়ে রাখে</string>
-  <string name="morphe_media_viewer_black_background_title">মিডিয়া ভিউয়ারে কালো পটভূমি</string>
-  <string name="morphe_media_viewer_black_background_summary">মিডিয়া ভিউয়ারে থিমের পটভূমির রঙের পরিবর্তে ছবি এবং ভিডিওর পিছনে কালো পটভূমি ব্যবহার করে</string>
-  <string name="morphe_swipe_up_for_comments_title">কমেন্টের জন্য উপরের দিকে সোয়াইপ করুন</string>
-  <string name="morphe_swipe_up_for_comments_summary">মিডিয়া ভিউয়ারে উপরের দিকে সোয়াইপ করলে পরবর্তী পোস্টের পরিবর্তে কমেন্টগুলো ওপেন হয়। পরবর্তী পোস্টের জন্য পাশে সোয়াইপ করুন</string>
-  <string name="morphe_double_tap_upvote_title">আপভোট করতে ডাবল-ট্যাপ করুন</string>
-  <string name="morphe_double_tap_upvote_summary">আপভোট করতে ফিড-এর কোনো পোস্টে ডাবল-ট্যাপ করুন। একটি সিঙ্গেল ট্যাপ কিছুক্ষণ পরে পোস্টটি ওপেন করে, তাই এই দুইটির মধ্যে পার্থক্য বোঝা সম্ভব</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_title">সাবরেডিটে মিডিয়া ভিউয়ার রাখুন</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">ফুল স্ক্রিন মিডিয়া ভিউয়ারে সোয়াইপ করলে শুধুমাত্র আপনার খোলা পোস্টের সাবরেডিটের পোস্টগুলো দেখাবে। ছোট সাবরেডিটের ক্ষেত্রে তালিকাটি দ্রুত শেষ হয়ে যায়</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">ফুল স্ক্রিন মিডিয়া ভিউয়ারে সোয়াইপ করলে অন্যান্য সাবরেডিটের পোস্ট দেখাতে পারে</string>
-  <string name="morphe_video_playback_speed_controls_title">ভিডিও প্লেব্যাকের গতি</string>
-  <string name="morphe_video_playback_speed_controls_summary">ফুল-স্ক্রিন ভিডিও প্লেয়ারে Reddit-এর প্লেব্যাক স্পিড কন্ট্রোল (০.৫× থেকে ২×) যোগ করে</string>
-  <string name="morphe_video_playback_speed_controls_entry_default">ডিফল্ট</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu">মেনু</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">গতি বাড়াতে মেনু এবং ধরে রাখুন</string>
-  <string name="morphe_open_links_externally_title">লিঙ্ক বাহ্যিকভাবে খুলুন</string>
-  <string name="morphe_open_links_externally_summary">ইন-অ্যাপ ব্রাউজারের পরিবর্তে আপনার ব্রাউজারে লিঙ্ক খোলে</string>
-  <string name="morphe_full_screen_reply_title">ফুল-স্ক্রিন রিপ্লাই</string>
-  <string name="morphe_full_screen_reply_summary">উত্তরগুলো পুরনো ফুল-স্ক্রিন এডিটরে খোলে, যেখানে আপনি যে কমেন্টের উত্তর দিচ্ছেন তা দেখা যায়। পুরো কমেন্টটি উদ্ধৃত করতে তার নিচে Quote-এ ট্যাপ করুন, অথবা তার কিছু অংশ নির্বাচন করে সেটি উদ্ধৃত করুন। সেখানে ইমেজ ক্রপিং উপলব্ধ নয়</string>
-  <string name="morphe_automoderator_comments_title">AutoModerator, বট এবং পিন করা কমেন্টসমূহ</string>
-  <string name="morphe_automoderator_comments_entry_show">দেখান</string>
-  <string name="morphe_automoderator_comments_entry_collapse">সংকুচিত করুন</string>
-  <string name="morphe_automoderator_comments_entry_hide">লুকান</string>
-  <string name="morphe_hide_comment_user_flairs_title">কমেন্টে ব্যবহারকারীর ফ্লেয়ার লুকান</string>
-  <string name="morphe_hide_comment_user_flairs_summary">কমেন্ট লেখকদের নামের পাশের ফ্লেয়ারটি লুকায়</string>
-  <string name="morphe_hide_comment_community_badges_title">কমেন্টে কমিউনিটি ব্যাজ লুকান</string>
-  <string name="morphe_hide_comment_community_badges_summary">কমেন্ট লেখকদের নামের পাশের কমিউনিটি অ্যাচিভমেন্ট ব্যাজটি লুকায়</string>
-  <string name="morphe_collapse_all_comments_title">সব মন্তব্য সংকুচিত করার বোতাম</string>
-  <string name="morphe_collapse_all_comments_summary">একটি পোস্টের মন্তব্যের সংখ্যার পাশে একটি বোতাম দেখায় যা সমস্ত মন্তব্য সংকুচিত বা প্রসারিত করে</string>
-  <string name="morphe_collapse_all_comments_scope_title">বোতামটি কী সংকুচিত করে</string>
-  <string name="morphe_collapse_all_comments_scope_entry_top_comments">শীর্ষ মন্তব্য (সব উত্তর লুকিয়ে ফেলে)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_replies">উত্তরসমূহ (শীর্ষ মন্তব্যগুলি খোলা থাকে)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">উত্তরের উত্তরসমূহ (সরাসরি উত্তরগুলি খোলা থাকে)</string>
-  <string name="morphe_collapse_all_comments_button">সবগুলো কমেন্ট সংকুচিত বা প্রসারিত করুন</string>
-  <string name="morphe_comment_emoji_reply_title">লং প্রেস করে ইমোজি দিয়ে রিপ্লাই করুন</string>
-  <string name="morphe_comment_emoji_reply_summary">ইমোজি দিয়ে রিপ্লাই করতে কোনো কমেন্ট চেপে ধরে রাখুন। ইমোজিটি সাথে সাথেই পোস্ট করা হবে। কিছু কমিউনিটি খুব ছোট রিপ্লাই সরিয়ে ফেলে</string>
-  <string name="morphe_comment_emoji_reply_sent">%s-কে রিপ্লাই দেওয়া হয়েছে</string>
-  <string name="morphe_comment_emoji_reply_failed">রিপ্লাই পোস্ট করা সম্ভব হয়নি</string>
-  <string name="morphe_comment_emoji_reply_more">আরও ইমোজি</string>
-  <string name="morphe_colorize_comment_indent_lines_title">কমেন্ট ইনডেন্ট লাইনগুলোর রং পরিবর্তন করুন</string>
-  <string name="morphe_colorize_comment_indent_lines_summary">প্রতিটি রিপ্লাই লেভেলকে নিজস্ব লাইনের রং দেয় যাতে দীর্ঘ থ্রেডগুলো অনুসরণ করা সহজ হয়</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_title">লাইনের রং</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">রেনবো (উজ্জ্বল)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">প্যাসটেল (মৃদু)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">মিউট করা (পৃষ্ঠার সাথে মিশে যায়)</string>
-  <string name="morphe_remember_collapsed_comments_title">ভাঁজ করা মন্তব্য মনে রাখুন</string>
-  <string name="morphe_remember_collapsed_comments_summary">আপনি যে মন্তব্যগুলি ভাঁজ করেন, পোস্টটি আবার খুললে সেগুলি ভাঁজ করা অবস্থায় থাকে</string>
-  <string name="morphe_app_icon_choose_title">অ্যাপ আইকন চয়ন করুন</string>
-  <string name="morphe_app_icon_default">ডিফল্ট</string>
-  <string name="morphe_app_icon_unknown">অজানা</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_screen_sidebar_title">সাইডবার</string>
+  <string name="morphe_screen_filters_title">ফিল্টার</string>
+  <string name="morphe_about_summary">সংস্করণ এবং অফিসিয়াল লিঙ্ক</string>
+  <string name="morphe_ads_screen_summary">ফিড এবং কমেন্ট বিজ্ঞাপন</string>
+  <string name="morphe_app_downgrade_dialog_message">"এই Reddit ইনস্টলেশনটি &lt;b&gt;%1$s&lt;/b&gt; থেকে &lt;b&gt;%2$s&lt;/b&gt;-এ ডাউনগ্রেড করা হয়েছে
+&lt;br/&gt;&lt;br/&gt;
+নতুন ভার্সনের অ্যাপ ডেটা পুরনো ভার্সনের সাথে কাজ করে না এবং অ্যাপটি সঠিকভাবে কাজ নাও করতে পারে।
+&lt;br/&gt;&lt;br/&gt;
+পুরনো ভার্সন ব্যবহার করতে, আপনাকে Reddit &lt;b&gt;আনইনস্টল&lt;/b&gt; করতে হবে এবং তারপরে পুরনো ভার্সনটি ইনস্টল করতে হবে।"</string>
+  <string name="morphe_app_downgrade_dialog_open_app_info">অ্যাপ ইনফো খুলুন</string>
+  <string name="morphe_app_downgrade_dialog_title">ডাউনগ্রেড সমর্থিত নয়</string>
+  <string name="morphe_comments_screen_title">মন্তব্য</string>
+  <string name="morphe_comments_screen_summary">বট, ফ্লেয়ার, কলাপসিং এবং ইনডেন্ট লাইন</string>
+  <string name="morphe_feed_screen_title">ফিড</string>
+  <string name="morphe_feed_screen_summary">হোম ট্যাব, রিফ্রেশ, ডিসপ্লে, শেল্ভস, ফিল্টার এবং সার্চ</string>
+  <string name="morphe_feed_section_display_title">ডিসপ্লে</string>
+  <string name="morphe_feed_section_refresh_title">রিফ্রেশ এবং স্ক্রলিং</string>
+  <string name="morphe_feed_section_search_title">অনুসন্ধান</string>
+  <string name="morphe_feed_section_shelves_title">শেল্ভস এবং হাইলাইটস</string>
+  <string name="morphe_feed_section_tabs_title">হোম ট্যাব</string>
+  <string name="morphe_general_screen_summary">থিম, ফন্ট, অ্যাপ আইকন, স্ক্রিন এবং পপআপ</string>
+  <string name="morphe_general_title">সাধারণ</string>
+  <string name="morphe_general_section_screen_title">স্ক্রিন</string>
+  <string name="morphe_general_section_popups_banners_title">পপআপ এবং ব্যানার</string>
+  <string name="morphe_general_section_theme_fonts_title">থিম এবং ফন্ট</string>
+  <string name="morphe_google_signin_not_available_toast">Google লগইন উপলব্ধ নেই। ইমেইল দিয়ে লগইন করুন</string>
+  <string name="morphe_layout_media_viewer_title">মিডিয়া ভিউয়ার</string>
+  <string name="morphe_media_screen_title">মিডিয়া</string>
+  <string name="morphe_media_screen_summary">মিডিয়া ভিউয়ার, ভিডিও এবং ডাউনলোড</string>
+  <string name="morphe_media_section_downloads_title">ডাউনলোড</string>
+  <string name="morphe_media_section_video_title">ভিডিও</string>
+  <string name="morphe_misc_screen_summary">আমদানি/রপ্তানি, ভাষা, লিঙ্ক, শেয়ারিং, গোপনীয়তা এবং ডিবাগিং</string>
+  <string name="morphe_misc_section_links_title">লিঙ্ক</string>
+  <string name="morphe_misc_section_privacy_title">গোপনীয়তা</string>
+  <string name="morphe_misc_section_sharing_title">শেয়ারিং</string>
+  <string name="morphe_navigation_screen_title">নেভিগেশন</string>
+  <string name="morphe_navigation_screen_summary">নেভিগেশন বার, টপ বার এবং সাইডবার</string>
+  <string name="morphe_navigation_bar_category_behavior">আচরণ</string>
+  <string name="morphe_navigation_bar_style_screen_title">বারের স্টাইল</string>
+  <string name="morphe_posts_screen_title">পোস্টস</string>
+  <string name="morphe_posts_screen_summary">বাটন, জেসচার এবং রিডিং</string>
+  <string name="morphe_posts_section_buttons_title">বাটন</string>
+  <string name="morphe_posts_section_gestures_title">জেসচার</string>
+  <string name="morphe_posts_section_post_page_title">পোস্ট পৃষ্ঠা</string>
+  <string name="morphe_posts_section_reading_title">রিডিং</string>
+  <string name="reddit_privacy_policy">Reddit গোপনীয়তা নীতি</string>
+  <!-- misc.sharecontent.sharePostContentPatch -->
+  <string name="morphe_share_post_content_title">পোস্টের বিষয়বস্তু শেয়ার করুন</string>
+  <string name="morphe_share_post_content_summary">অ্যাপ শর্টকাট এবং শেয়ার শিটের \"Share via…\" পোস্টের লিঙ্কের পরিবর্তে ছবি, ভিডিও বা টেক্সট পাঠায়। Copy link এখনও লিঙ্কটিই কপি করে</string>
+  <string name="morphe_share_post_content_failed">মিডিয়া শেয়ার করা সম্ভব হয়নি। পরিবর্তে লিঙ্কটি শেয়ার করা হচ্ছে</string>
+  <string name="morphe_share_post_content_preparing">শেয়ার করার জন্য প্রস্তুত করা হচ্ছে…</string>
+  <!-- Shared Reddit strings -->
+  <string name="morphe_filters_saved">পরিবর্তনগুলো প্রয়োগ করতে ফিডটি রিফ্রেশ করুন</string>
 </resources>

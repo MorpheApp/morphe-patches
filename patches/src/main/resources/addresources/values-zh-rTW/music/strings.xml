@@ -179,7 +179,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_summary">將音軌平滑地混合在一起</string>
   <string name="morphe_music_crossfade_enabled_title">啟用淡入淡出</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">若要使用交叉淡出，請將「偽裝視訊串流」的「預設用戶端」更改為 \"TV Simply\" 或 \"visionOS\"</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">若要使用交叉淡入淡出，請將「偽裝視訊串流」的「預設客戶端」更改為 \"TV Simply\" 或 \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">淡出曲線</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">等功率</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">微妙延遲</string>
@@ -208,9 +208,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">淡入淡出不支援此模擬串流用戶端</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">投放時交叉淡化已關閉</string>
   <string name="morphe_music_crossfade_about_how_title">運作方式</string>
-  <string name="morphe_music_crossfade_about_how_summary">"交叉淡化會將一首歌曲的結尾與下一首的開頭重疊，並使用您設定的持續時間和曲線
+  <string name="morphe_music_crossfade_about_how_summary">"淡入淡出會根據您設定的持續時間和曲線，將一首歌的結尾與下一首歌的開頭重疊
 
-它會在自動播放和手動跳過時運作，兩者各有獨立的開關。在自動播放時，混音會在歌曲結束前幾秒開始"</string>
+它在自動前進和手動跳過時運行， each 都有各自的開關。在自動前進時，混合將在歌曲結束前幾秒開始"</string>
   <string name="morphe_music_crossfade_about_quirks_title">限制</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"開啟交叉淡化時，音樂影片只會以音訊形式播放。長按隨機播放可暫停交叉淡化並觀看影片
 
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">不支援</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">投放或鏡像音訊（Chromecast、螢幕或音訊鏡像）</string>
   <string name="morphe_music_crossfade_about_credit_title">鳴謝</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade 功能由 VazerOG 提供</string>
+  <string name="morphe_music_crossfade_about_credit_summary">淡入淡出功能由 VazerOG 提供</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">記住重複狀態</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -399,7 +399,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_size_title">玻璃導航欄的大小與樣式</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">調整玻璃導航欄的高度、寬度、按鈕間距、不透明度和邊框亮度，並提供預覽。超出螢幕寬度的按鈕將被隱藏</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">玻璃模糊</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">玻璃導航欄後方頁面的模糊程度（Android 14 及更高版本）。設定為 0 時頁面清晰可見，而在 Android 14 之前頁面會被遮蓋</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">玻璃導航欄後方頁面的模糊程度 (Android 12 及更高版本)。設定為 0 時頁面清晰可見，在 Android 12 之前的版本中頁面則被遮蓋</string>
   <string name="morphe_music_navigation_bar_glass_light_title">淺色玻璃</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">將玻璃導覽列染成白色而非深色，使玻璃效果更輕盈、更清晰</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">專輯封面著色</string>
@@ -412,7 +412,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_style_title">玻璃迷你播放器樣式</string>
   <string name="morphe_music_miniplayer_glass_style_summary">調整玻璃迷你播放器的圓角半徑、封面內邊距、邊框亮度和不透明度，並提供預覽</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">封面內邊距</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">玻璃迷你播放器後方頁面的模糊程度（Android 14 及更高版本）。設定為 0 時頁面清晰可見，而在 Android 14 之前頁面會被遮蓋</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">玻璃迷你播放器後方頁面的模糊程度 (Android 12 及更高版本)。設定為 0 時頁面清晰可見，在 Android 12 之前的版本中頁面則被遮蓋</string>
   <string name="morphe_music_miniplayer_glass_light_summary">將玻璃迷你播放器著色為白色而非深色，使玻璃質感更輕盈、更清澈</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">使用播放歌曲的專輯封面顏色為玻璃迷你播放器著色</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">旋轉封面</string>
@@ -491,48 +491,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"聆聽記錄會自動將您的 YouTube Music 使用情況與您的 Last.fm 或 ListenBrainz 個人資料同步
 
 為了確保在背景播放期間同步聆聽記錄，請確保 YouTube Music 的應用程式電池使用量設定為「無限制」。"</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">在您的 Discord 個人資料上顯示正在播放的曲目</string>
-  <string name="morphe_music_discord_rpc_enabled_title">啟用 Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord 帳戶</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">以 %s 登入</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">尚未登入。點擊以登入</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">不需要，此裝置上的 Discord 應用程式會顯示曲目。點擊仍要登入</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">無法登入 Discord：%s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">無法登入 Discord，未安裝網頁瀏覽器</string>
-  <string name="morphe_music_discord_rpc_display_category_title">顯示</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">顯示時間戳記</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">顯示曲目的已播放時間和剩餘時間</string>
-  <string name="morphe_music_discord_rpc_show_album_title">顯示專輯名稱</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">與封面圖案一同顯示專輯名稱</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">顯示按鈕</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">顯示可在 YouTube Music 中開啟該曲目的按鈕</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">暫停時隱藏</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">在播放暫停時，從您的個人資料中移除該曲目</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元資料</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video」、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">文字</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">活動名稱</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">藝人</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">歌曲標題</string>
-  <string name="morphe_music_discord_rpc_details_template_title">第一行</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">佔位符：{song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">第二行</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">佔位符：{song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">按鈕標籤</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">開啟軌道的按鈕文字</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 個人資料上顯示正在播放的曲目
-
-如果此裝置已安裝 Discord 應用程式，它將在已登入的帳戶上顯示曲目。否則，請登入您的 Discord 帳戶
-
-如果未顯示曲目，請在 Discord 的「活動隱私」設定中開啟「與他人分享您偵測到的活動」
-
-若要使其在背景播放期間持續運作，請將 YouTube Music 的電池使用量設定為「不受限制」"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">跳過社群回報為 AI 的藝人曲目</string>
@@ -588,6 +546,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_section_font_animation_title">字體與動畫</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">文字格式</string>
   <string name="morphe_music_lyrics_section_visibility_title">可見度</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">卡片與全螢幕</string>
   <string name="morphe_music_lyrics_section_sync_title">同步</string>
   <string name="morphe_music_lyrics_section_panel_title">面板</string>
   <string name="morphe_music_lyrics_source_all_disabled">所有提供者已停用 - 內建歌詞和嵌入式歌詞</string>
@@ -642,6 +601,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI 區塊快取</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">清除 AI 段落快取</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d 組段落)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">卡片 AI 快取</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">清除卡片 AI 快取</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d 個項目)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">要刪除儲存在此裝置上的 %1$s MB (%2$d 個項目) 故事和關鍵字卡快取嗎？</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">臨時偏移快取</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">清除臨時偏移快取</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d 個儲存的軌道偏移量</string>
@@ -722,6 +685,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">手動捲動歌詞時，顯示一個可跳回目前演唱行數的按鈕</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">顯示全螢幕按鈕</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">手動捲動歌詞時，顯示可將歌詞擴展至全螢幕的按鈕</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">全螢幕橫向顯示封面</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">在橫向模式下將專輯封面顯示在歌詞旁；關閉此選項可讓歌詞使用全寬</string>
+  <string name="morphe_music_lyrics_cover_style_toast">封面樣式：</string>
   <string name="morphe_music_lyrics_fullscreen_enter">全螢幕歌詞</string>
   <string name="morphe_music_lyrics_fullscreen_exit">退出全螢幕</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">啟用轉寫</string>
@@ -759,7 +725,57 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_layer_romaji">羅馬字</string>
   <string name="morphe_music_lyrics_share_layer_translate">翻譯</string>
   <string name="morphe_music_lyrics_share_layer_bg">背景</string>
+  <string name="morphe_music_lyrics_share_layer_date">日期</string>
+  <string name="morphe_music_lyrics_share_layer_time">時間</string>
+  <string name="morphe_music_lyrics_share_time_clock">時鐘時間</string>
+  <string name="morphe_music_lyrics_share_time_period">時間段（下午）</string>
+  <string name="morphe_music_lyrics_share_time_literary">文學時間</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">午夜</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">凌晨</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">晨曦</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">清晨</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">上午</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">正午</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">下午</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">傍晚</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">黃昏</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">傍晚</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">入夜</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">深夜</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">星期</string>
+  <string name="morphe_music_lyrics_share_guess">猜猜看</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">猜猜是什麼歌？</string>
+  <string name="morphe_music_lyrics_share_guess_caption">猜猜是什麼歌！問題在這裡。</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">歌詞</string>
+  <string name="morphe_music_lyrics_share_mode_story">限時動態</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">詞雲</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">關鍵字</string>
+  <string name="morphe_music_lyrics_share_layer_mood">心情</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">故事</string>
+  <string name="morphe_music_lyrics_share_layer_hook">記憶點</string>
+  <string name="morphe_music_lyrics_share_layer_source">來源</string>
+  <string name="morphe_music_lyrics_share_layer_background">背景</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">意象</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">正在提取關鍵字……</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">無法提取關鍵字</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">正在建立詞雲……</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">沒有可建立詞雲的文字</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">詞雲停用詞</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">本地詞雲將忽略這些詞彙。點擊以編輯</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">被忽略的詞彙（以逗號、空格或換行分隔）</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">詞雲專有名詞</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">本地詞雲將排除這些名稱。點擊以編輯</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">專有名詞（以逗號、空格或換行分隔）</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">封面樣式參數</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">所有封面預設參數皆在一個 JSON 中。點擊以編輯</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">參數 JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">正在建立限時動態……</string>
+  <string name="morphe_music_lyrics_share_story_failed">無法建立限時動態</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">歌詞意象</string>
+  <string name="morphe_music_lyrics_share_source_line">由 %1$s 生成</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">由 AI 生成</string>
   <string name="morphe_music_lyrics_share_custom_color">自訂顏色</string>
+  <string name="morphe_music_lyrics_share_text_color">歌詞文字顏色</string>
   <string name="morphe_music_lyrics_share_photo_failed">無法載入所選圖片</string>
   <string name="morphe_music_lyrics_share_card_cta">分享卡片</string>
   <string name="morphe_music_lyrics_copy_text_cta">複製文字</string>
@@ -772,6 +788,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">漢語詞彙（pinyin-pro，約 17 MB）</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">中文分詞 (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">希臘語、斯拉夫語西里爾字母（包括俄語、烏克蘭語、保加利亞語、塞爾維亞語、白俄羅斯語、馬其頓語）、格魯吉亞語、亞美尼亞語、希伯來語、阿拉伯語、阿姆哈拉語和敘利亞語轉寫（CLDR，約 0.5 MB）</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">ISO 停用詞：58 種語言的虛詞，用於詞雲 (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">專有名詞：400 多種語言中的人物、地點和組織名稱，用於詞雲 (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">正在讀取 %1$s：%2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">顯示重新整理按鈕</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">輕觸切換至下一個歌詞候選項目；長按依歌曲標題及藝人搜尋歌詞</string>
@@ -785,8 +803,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_written_by">作者：%s</string>
   <string name="morphe_music_lyrics_word_sync_title">強調已同步的歌詞</string>
   <string name="morphe_music_lyrics_word_sync_summary">歌詞含有逐字時間時，會與音樂同步逐字或逐音節強調</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">平滑地動畫同步單字</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">在演唱時，以柔和的掃描、光暈和輕微提升來突出顯示每個單字。關閉此功能可節省電量，或在較慢的裝置上使用清晰的填充</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">單詞高亮樣式</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">平滑過渡與發光</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">銳利過渡</string>
+  <string name="morphe_music_lyrics_word_anim_character">字符邊界</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">使用彈性捲動</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">使用彈性物理效果捲動歌詞，並使每行歌詞與上一行稍微錯開。在較慢的裝置上可關閉此功能以節省電量</string>
   <string name="morphe_music_lyrics_relax_scroll_title">放鬆滾動</string>
@@ -938,6 +959,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU 轉寫器</string>
   <string name="morphe_music_lyrics_use_ai_section_title">使用 AI 檢測段落</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">僅在使用者提供的提供者未提供如副歌或主歌等段落標記，而由您的 OpenAI 相容模型檢測時使用。編輯此行也會打開其提示詞</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">分享卡片 AI</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">將選定的歌詞總結成一個故事，並為故事卡片提取關鍵字元素。編輯該行可配置共用的 OpenAI 兼容端點及其兩個提示詞</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">故事提示詞</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">關鍵字提示詞</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API 端點 URL（例如 https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions）</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">預留位置：{task}、{language}、{title}、{artist}、{count}、{lines}。未知項目將維持原樣</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">設定已儲存，但 AI 終端節點尚無法使用</string>
@@ -981,4 +1006,71 @@ Second \"item\" text"</string>
   <string name="morphe_music_rim_brightness_title">邊緣亮度</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">標籤</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 秒</string>
+  <string name="morphe_crossfade_duration_150ms">150 毫秒</string>
+  <string name="morphe_crossfade_duration_400ms">400 毫秒</string>
+  <string name="morphe_crossfade_duration_600ms">600 毫秒</string>
+  <string name="morphe_crossfade_duration_800ms">800 毫秒</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">投射時交叉淡入淡出</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">投射時不支援交叉淡入淡出。您仍然可以進行投射，但在停止投射之前，歌曲切換時將不會有交叉淡入淡出效果。</string>
+  <string name="morphe_music_crossfade_on_seek_title">尋道時交叉淡入淡出</string>
+  <string name="morphe_music_crossfade_on_seek_summary">當您尋道時，會平滑過渡到新位置，而不是直接跳轉</string>
+  <string name="morphe_music_crossfade_pause_fade_title">暫停時淡出</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">在暫停前平滑地降低音量，包括當另一個應用程式開始播放音訊時</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">暫停與恢復淡入淡出時長</string>
+  <string name="morphe_music_crossfade_resume_fade_title">恢復播放時淡入</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">在暫停後恢復播放時平滑地提高音量</string>
+  <string name="morphe_music_crossfade_seek_duration_title">尋道交叉淡入淡出持續時間</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"淡入淡出會同時播放兩首歌曲，而目前的串流無法做到這一點。它需要開啟「模擬影片串流」並使用「TV Simply」用戶端。
+
+開啟淡入淡出會為您更改這些設定。當您離開設定頁面時，應用程式將重新啟動。"</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">開啟</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">當「模擬影片串流」開啟時，將不會使用外部 PoToken 提供者 (PotHelper)。</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">設定淡入淡出</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">交叉淡入淡出需要 \"偽裝影片串流\" 補丁。請重新為應用程式安裝包含該補丁的補丁。</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">在您的 Discord 個人資料上顯示正在播放的曲目</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 個人資料上顯示正在播放的曲目
+
+如果此裝置已安裝 Discord 應用程式，它將在已登入的帳戶上顯示曲目。否則，請登入您的 Discord 帳戶
+
+如果未顯示曲目，請在 Discord 的「活動隱私」設定中開啟「與他人分享您偵測到的活動」
+
+若要使其在背景播放期間持續運作，請將 YouTube Music 的電池使用量設定為「不受限制」"</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord 帳戶</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">無法登入 Discord：%s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">無法登入 Discord，未安裝網頁瀏覽器</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">不需要，此裝置上的 Discord 應用程式會顯示曲目。點擊仍要登入</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">以 %s 登入</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">尚未登入。點擊以登入</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">活動名稱</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">藝人</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">歌曲標題</string>
+  <string name="morphe_music_discord_rpc_button_label_title">按鈕標籤</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">開啟軌道的按鈕文字</string>
+  <string name="morphe_music_discord_rpc_details_template_title">第一行</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">佔位符：{song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">顯示</string>
+  <string name="morphe_music_discord_rpc_enabled_title">啟用 Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">暫停時隱藏</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">在播放暫停時，從您的個人資料中移除該曲目</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元資料</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video」、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
+  <string name="morphe_music_discord_rpc_show_album_title">顯示專輯名稱</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">與封面圖案一同顯示專輯名稱</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">顯示按鈕</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">顯示可在 YouTube Music 中開啟該曲目的按鈕</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">顯示時間戳記</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">顯示曲目的已播放時間和剩餘時間</string>
+  <string name="morphe_music_discord_rpc_state_template_title">第二行</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">佔位符：{song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">文字</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">平滑地動畫同步單字</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">在演唱時，以柔和的掃描、光暈和輕微提升來突出顯示每個單字。關閉此功能可節省電量，或在較慢的裝置上使用清晰的填充</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">在 YouTube Music 上播放</string>
+  <string name="morphe_music_open_spotify_links_searching">正在搜尋 YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">在 YouTube Music 上找不到</string>
+  <string name="morphe_music_open_spotify_links_no_link">找不到 Spotify 連結</string>
 </resources>

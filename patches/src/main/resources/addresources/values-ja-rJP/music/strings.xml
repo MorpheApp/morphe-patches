@@ -208,9 +208,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">この偽装ストリーム クライアントではクロスフェードが動作しません</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">キャスト中はクロスフェードがオフになります</string>
   <string name="morphe_music_crossfade_about_how_title">仕組み</string>
-  <string name="morphe_music_crossfade_about_how_summary">"クロスフェードは、指定した時間とカーブを使用して、一曲の終わりと次の曲の始まりを重ねます。
+  <string name="morphe_music_crossfade_about_how_summary">"クロスフェードは、設定した時間とカーブを使用して、1曲の終わりと次の曲の始まりを重ね合わせます
 
-自動再生と手動スキップで動作し、それぞれに独自のトグルがあります。自動再生では、曲が終了する数秒前にブレンドが始まります"</string>
+自動再生時と手動スキップ時のそれぞれに個別の切り替えスイッチがあります。自動再生の場合、曲が終わる数秒前からブレンドが始まります"</string>
   <string name="morphe_music_crossfade_about_quirks_title">制限事項</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"クロスフェードがオンの間、ミュージックビデオは音声のみで再生されます。シャッフルを長押しするとクロスフェードが一時停止され、ビデオを視聴できます。
 
@@ -399,7 +399,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ガラス風ナビゲーション バーのサイズとスタイル</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">プレビューを見ながら、ガラス風ナビゲーション バーの高さ、幅、ボタンの間隔、不透明度、縁の明るさを調整します。画面幅に収まらないボタンは非表示になります</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">ガラスのぼかし</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">ガラス風ナビゲーション バーの背後にあるページのぼかし具合（Android 14 以降）。0 の場合、ページが鮮明に表示されます。Android 14 以前のバージョンではページが覆われます</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">ガラス風ナビゲーション バーの背後にあるページのぼかし具合（Android 12 以降）。0 の場合、ページが鮮明に表示されます。Android 12 以前のバージョンではページが覆われます</string>
   <string name="morphe_music_navigation_bar_glass_light_title">ライトグラス</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">ガラス風ナビゲーション バーを暗い色ではなく白に色付けし、より明るくクリアな質感にします</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">アルバムアートの色調</string>
@@ -412,7 +412,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_style_title">グラスミニプレーヤースタイル</string>
   <string name="morphe_music_miniplayer_glass_style_summary">プレビューを見ながら、グラスミニプレーヤーの角の半径、アートワークのパディング、リムの明るさ、不透明度を調整します</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">アートワークのパディング</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">グラスミニプレーヤーの背面にあるページのぼかし具合（Android 14以降）。0の場合、ページが鮮明に表示され、Android 14より前のバージョンではページが覆われます</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">ガラス風ミニプレイヤーの背後にあるページのぼかし具合（Android 12 以降）。0 の場合、ページが鮮明に表示されます。Android 12 以前のバージョンではページが覆われます</string>
   <string name="morphe_music_miniplayer_glass_light_summary">グラスミニプレーヤーを暗い色ではなく白色に色付けし、より明るくクリアなグラスにします</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">再生中の曲のアルバムアートの色でグラスミニプレーヤーを色付けします</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">回転するアートワーク</string>
@@ -491,48 +491,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobble は、YouTube Music で再生した楽曲を Last.fm または ListenBrainz のプロフィールに記録する機能です
 
 バックグラウンドで再生した楽曲を Scrobble するには、デバイスの設定で YouTube Music を「バックグラウンド実行時に電池を使用可能」にしてください"</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Discordのプロフィールに再生中のトラックを表示します</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
-  <string name="morphe_music_discord_rpc_account_title">Discordアカウント</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s としてログイン中</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">このデバイスのDiscordアプリでトラックが表示されるため、不要です。それでもログインする場合はタップしてください</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">ウェブブラウザがインストールされていないため、Discordにログインできませんでした</string>
-  <string name="morphe_music_discord_rpc_display_category_title">表示</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">タイムスタンプを表示</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">トラックの経過時間と残り時間を表示します</string>
-  <string name="morphe_music_discord_rpc_show_album_title">アルバム名を表示</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">アルバム名とアートワークを表示します</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">ボタンを表示</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示します</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">一時停止中に非表示</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからトラックを削除します</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">テキスト</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">アクティビティ名</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">アーティスト</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">曲名</string>
-  <string name="morphe_music_discord_rpc_details_template_title">1行目</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">2行目</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">ボタンのラベル</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
-
-このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
-
-トラックが表示されない場合は、Discordのアクティビティプライバシー設定で「検出されたアクティビティを他のユーザーに共有する」をオンにしてください
-
-バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">コミュニティによってAIであると報告されたアーティストのトラックをスキップします</string>
@@ -588,6 +546,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_section_font_animation_title">フォントとアニメーション</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">テキスト形式</string>
   <string name="morphe_music_lyrics_section_visibility_title">表示設定</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">カードと全画面</string>
   <string name="morphe_music_lyrics_section_sync_title">同期</string>
   <string name="morphe_music_lyrics_section_panel_title">パネル</string>
   <string name="morphe_music_lyrics_source_all_disabled">すべてのプロバイダーが無効 - 内蔵歌詞と埋め込み歌詞</string>
@@ -642,6 +601,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AIセクションキャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">AIセクションキャッシュをクリア</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d セクションセット)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">カードAIキャッシュ</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">カードAIキャッシュを消去</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d 個のアイテム)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">このデバイスに保存されている、キャッシュされたストーリーおよびキーワードカード %1$s MB (%2$d 個のアイテム) を削除しますか？</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">一時的なオフセットキャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">一時的なオフセットキャッシュをクリア</string>
   <string name="morphe_music_lyrics_cache_offset_summary">保存済みトラックオフセット %2$d 件</string>
@@ -722,6 +685,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_current_button_summary">歌詞を手動でスクロールしている間、現在歌われている行に戻るボタンを表示します</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">全画面表示ボタンを表示</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">手動で歌詞をスクロールしている間、歌詞を全画面に展開するボタンを表示します</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">全画面表示（横向き）でカバーを表示</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">横向きの際に歌詞の横にアルバムカバーを表示します。オフにすると歌詞が全幅で表示されます</string>
+  <string name="morphe_music_lyrics_cover_style_toast">カバースタイル:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">歌詞を全画面表示</string>
   <string name="morphe_music_lyrics_fullscreen_exit">全画面表示を終了</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">非ラテン文字による発音表示を有効化</string>
@@ -759,7 +725,57 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_layer_romaji">ローマ字</string>
   <string name="morphe_music_lyrics_share_layer_translate">翻訳</string>
   <string name="morphe_music_lyrics_share_layer_bg">背景</string>
+  <string name="morphe_music_lyrics_share_layer_date">日付</string>
+  <string name="morphe_music_lyrics_share_layer_time">時刻</string>
+  <string name="morphe_music_lyrics_share_time_clock">デジタル時計形式</string>
+  <string name="morphe_music_lyrics_share_time_period">時間帯（午後など）</string>
+  <string name="morphe_music_lyrics_share_time_literary">文学的な時刻表現</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">真夜中</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">深夜</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">夜明け</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">早朝</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">午前</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">正午</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">午後</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">夕刻</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">黄昏</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">夕方</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">日没</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">真夜中</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">平日</string>
+  <string name="morphe_music_lyrics_share_guess">予想</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">曲を当ててみて？</string>
+  <string name="morphe_music_lyrics_share_guess_caption">曲を当ててみて！問題はこちら。</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">歌詞</string>
+  <string name="morphe_music_lyrics_share_mode_story">ストーリー</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">ワードクラウド</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">キーワード</string>
+  <string name="morphe_music_lyrics_share_layer_mood">ムード</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">ストーリー</string>
+  <string name="morphe_music_lyrics_share_layer_hook">フック</string>
+  <string name="morphe_music_lyrics_share_layer_source">提供</string>
+  <string name="morphe_music_lyrics_share_layer_background">背景</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">イメージ</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">キーワードを抽出中…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">キーワードを抽出できませんでした</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">ワードクラウドを作成中…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">ワードクラウドにする単語がありません</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">ワードクラウドのストップワード</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">ローカルのワードクラウドで無視される単語です。タップして編集します</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">無視する単語（カンマ、スペース、または改行で区切ってください）</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">ワードクラウドの固有名詞</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">ローカルのワードクラウドから除外される名前です。タップして編集します</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">固有名詞（カンマ、スペース、または改行で区切ってください）</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">カバースタイルのパラメータ</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">すべてのカバープリセットパラメータが1つのJSONにまとまっています。タップして編集してください</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">パラメータJSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">ストーリーを作成中…</string>
+  <string name="morphe_music_lyrics_share_story_failed">ストーリーを作成できませんでした</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">歌詞のイメージ</string>
+  <string name="morphe_music_lyrics_share_source_line">%1$sから生成されました</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">AIによって生成されました</string>
   <string name="morphe_music_lyrics_share_custom_color">カスタムカラー</string>
+  <string name="morphe_music_lyrics_share_text_color">歌詞のテキスト色</string>
   <string name="morphe_music_lyrics_share_photo_failed">選択した画像を読み込めませんでした</string>
   <string name="morphe_music_lyrics_share_card_cta">カードを共有</string>
   <string name="morphe_music_lyrics_copy_text_cta">テキストをコピー</string>
@@ -772,6 +788,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">中国語単語 (pinyin-pro、約 17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">中国語の単語分割（jieba、約 5 MB）</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">ギリシャ語、キリル文字を使用するスラブ諸語 (ロシア語、ウクライナ語、ブルガリア語、セルビア語、ベラルーシ語、マケドニア語を含む)、ジョージア語、アルメニア語、ヘブライ語、アラビア語、アムハラ語、シリア語の音訳 (CLDR、約 0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">ストップワード ISO: ワードクラウドで使用される58言語の機能語 (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">固有名詞: ワードクラウドで使用される400以上の言語の人物、場所、組織名 (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">%1$s を読み込み中: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">更新ボタンを表示</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">タップして次の歌詞候補に切り替え、長押しで曲名とアーティストから歌詞を検索</string>
@@ -785,8 +803,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_written_by">作詞: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">同期中の単語や音節をハイライト表示</string>
   <string name="morphe_music_lyrics_word_sync_summary">利用可能な場合は単語ごとのタイミング情報を含む歌詞を優先します。単語ごとのタイミング情報を含む歌詞を使用する場合は、楽曲に合わせて各単語または音節をハイライト表示します</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">同期した単語をスムーズにアニメーションさせる</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">歌われるタイミングに合わせて、各単語をソフトなスイープ、グロー、およびわずかなリフトでハイライトします。バッテリーを節約する場合や、低スペックデバイスでシャープな塗りつぶしを希望する場合はオフにしてください</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">単語のハイライトスタイル</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">スムーズな遷移とグロー</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">シャープな遷移</string>
+  <string name="morphe_music_lyrics_word_anim_character">文字境界</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">カラオケ</string>
   <string name="morphe_music_lyrics_spring_scroll_title">スプリングスクロールを使用する</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">スプリング物理学を用いて歌詞をスクロールし、各行を上の行から少しずらして移動させます。低スペックのデバイスでバッテリーを節約したい場合はオフにしてください</string>
   <string name="morphe_music_lyrics_relax_scroll_title">リラックスしたスクロール</string>
@@ -939,6 +960,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU 音訳機能</string>
   <string name="morphe_music_lyrics_use_ai_section_title">AI でパートを検出</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">プロバイダーがコーラスやヴァースなどのセクションラベルを提供しない場合にのみ使用されます。その後、あなたの OpenAI 互換モデルが検出します。行を編集するとプロンプトも開きます</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">シェアカード用AI</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">選択した歌詞をストーリーに要約し、ストーリーカード用のキーワード要素を抽出します。行を編集すると、共有のOpenAI互換エンドポイントとそのプロンプトを設定できます</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">ストーリープロンプト</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">キーワードプロンプト</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API エンドポイント URL（例：https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions）</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">プレースホルダー: {task}, {language}, {title}, {artist}, {count}, {lines}。それ以外は入力したままになります</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">設定は保存されましたが、AIエンドポイントはまだ利用できません</string>
@@ -982,4 +1007,71 @@ Second \"item\" text"</string>
   <string name="morphe_music_rim_brightness_title">縁の明るさ</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">タグ</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 秒</string>
+  <string name="morphe_crossfade_duration_150ms">150 ミリ秒</string>
+  <string name="morphe_crossfade_duration_400ms">400 ミリ秒</string>
+  <string name="morphe_crossfade_duration_600ms">600 ミリ秒</string>
+  <string name="morphe_crossfade_duration_800ms">800 ミリ秒</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">キャスト中のクロスフェード</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">キャスト中はクロスフェードがサポートされていません。キャストを続けることは可能ですが、キャストを停止するまで曲の切り替え時にクロスフェードは行われません。</string>
+  <string name="morphe_music_crossfade_on_seek_title">シーク時のクロスフェード</string>
+  <string name="morphe_music_crossfade_on_seek_summary">シークした際、急に切り替わるのではなく、新しい位置へとスムーズにブレンドします</string>
+  <string name="morphe_music_crossfade_pause_fade_title">一時停止時にフェードアウト</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">一時停止前や、他のアプリがオーディオを再生し始めた際に、音量をスムーズに下げます</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">一時停止および再開時のフェード時間</string>
+  <string name="morphe_music_crossfade_resume_fade_title">再開時にフェードイン</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">一時停止後の再生再開時に、音量をスムーズに上げます</string>
+  <string name="morphe_music_crossfade_seek_duration_title">シーク時のクロスフェード時間</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"クロスフェードでは2曲を同時に再生しますが、現在のストリーミングでは不可能です。そのため、「TV Simply」クライアントで「ビデオストリームを偽装」をオンにする必要があります。
+
+クロスフェードをオンにすると、これらの設定が自動的に変更されます。設定画面を閉じるとアプリが再起動します。"</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">オンにする</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">「ビデオストリームを偽装」がオンの間は、外部PoTokenプロバイダー（PotHelper）は使用されません。</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めて、アプリを再度パッチしてください。</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Discordのプロフィールに再生中のトラックを表示します</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
+
+このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
+
+トラックが表示されない場合は、Discordのアクティビティプライバシー設定で「検出されたアクティビティを他のユーザーに共有する」をオンにしてください
+
+バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
+  <string name="morphe_music_discord_rpc_account_title">Discordアカウント</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">ウェブブラウザがインストールされていないため、Discordにログインできませんでした</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">このデバイスのDiscordアプリでトラックが表示されるため、不要です。それでもログインする場合はタップしてください</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s としてログイン中</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">アクティビティ名</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">アーティスト</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">曲名</string>
+  <string name="morphe_music_discord_rpc_button_label_title">ボタンのラベル</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
+  <string name="morphe_music_discord_rpc_details_template_title">1行目</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">表示</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">一時停止中に非表示</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからトラックを削除します</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
+  <string name="morphe_music_discord_rpc_show_album_title">アルバム名を表示</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">アルバム名とアートワークを表示します</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">ボタンを表示</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示します</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">タイムスタンプを表示</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">トラックの経過時間と残り時間を表示します</string>
+  <string name="morphe_music_discord_rpc_state_template_title">2行目</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">テキスト</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">同期した単語をスムーズにアニメーションさせる</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">歌われるタイミングに合わせて、各単語をソフトなスイープ、グロー、およびわずかなリフトでハイライトします。バッテリーを節約する場合や、低スペックデバイスでシャープな塗りつぶしを希望する場合はオフにしてください</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">YouTube Musicで再生</string>
+  <string name="morphe_music_open_spotify_links_searching">YouTube Musicで検索中</string>
+  <string name="morphe_music_open_spotify_links_not_found">YouTube Musicで見つかりませんでした</string>
+  <string name="morphe_music_open_spotify_links_no_link">Spotifyリンクが見つかりません</string>
 </resources>

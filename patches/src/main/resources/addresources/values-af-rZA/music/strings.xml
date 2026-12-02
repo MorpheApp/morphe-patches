@@ -399,7 +399,7 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_navigation_bar_glass_size_title">Glas-navigasiebalk-grootte en styl</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Pas die hoogte, die breedte, die knoppie-spasiëring, die opasiteit en die randhelderheid van die glas-navigasiebalk aan, met \'n voorbehoud. Knoppies wat nie in die breedte van die skerm pas nie, word versteek</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glas-waas</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Hoeveel die bladsy agter die glas-navigasiebalk gewaas is (Android 14 en later). By 0 is die bladsy skerp sigbaar, en voor Android 14 word die bladsy bedek</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Hoeveel die bladsy agter die glas-navigasiebalk vervaag is (Android 12 en later). By 0 is die bladsy skerp sigbaar, en voor Android 12 is die bladsy bedek</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Ligglas</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Kleur die glas-navigasiebalk wit in plaas van donker, vir \'n ligter en helderder glas</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Albumkunste-tint</string>
@@ -412,7 +412,7 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_miniplayer_glass_style_title">Glas mini-speler styl</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Pas die hoekradius, die kunswerk-padding, die randhelderheid en die opasiteit van die glas mini-speler aan, met \'n voorbehoud</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Kunswerk-padding</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Hoeveel die bladsy agter die glas mini-speler gewaas is (Android 14 en later). By 0 is die bladsy skerp sigbaar, en voor Android 14 word die bladsy bedek</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Hoeveel die bladsy agter die glas-geminimiseerde speler vervaag is (Android 12 en later). By 0 is die bladsy skerp sigbaar, en voor Android 12 is die bladsy bedek</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Tint die glas mini-speler wit in plaas van donker, vir \'n ligter en helderder glas</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Tint die glas mini-speler met die kleur van die albumkuns van die liedjie wat speel</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Draaiekunswerk</string>
@@ -491,48 +491,6 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling sinkroniseer outomaties jou YouTube Music gebruik met jou Last.fm of ListenBrainz profiel
 
 Om te verseker dat scrobbling tydens agtergrondweergawe gesinkroniseer word, verseker dat YouTube Music se app-batterygebruik op \"Onbeperk\" gestel is."</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <!-- 'Discord Rich Presence' must be kept untranslated -->
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Wys die snit wat speel op jou Discord-profiel</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Aktiveer Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-rekening</string>
-  <!-- %s is the Discord user name. -->
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Tegenaanvaar as %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nie aangemeld nie. Tik om aan te meld</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nie nodig nie, die Discord-toepassing op hierdie toestel wys die snit. Tik om tog aan te meld</string>
-  <!-- %s is the error, such as 'HTTP 400'. -->
-  <string name="morphe_music_discord_rpc_account_login_failed">Kon nie by Discord aanmeld nie: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Kon nie by Discord aanmeld nie, geen webblaaier is geïnstalleer nie</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Vertoon</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Wys tydstempels</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Wys die verloopte en oorblywende tyd van die snit</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Wys albumnaam</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Wys knoppie</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Steek weg wanneer gepouseer</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Verwyder die snit vanaf jou profiel terwyl terugspeel gepouseer is</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teks</string>
-  <!-- Placeholders such as {song.name} must be kept untranslated. -->
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktiwiteitsnaam</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Kunstenaar</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Liedtitel</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Eerste reël</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Tweede lyn</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Knoppie-etiket</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence wys die snit wat speel op jou Discord-profiel
-
-As die Discord-toepassing op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarmee dit aangemeld is. Teken andersins in met jou Discord-rekening
-
-As die snit nie wys nie, skakel \"Share your detected activities with others\" aan in die Activity Privacy-instellings van Discord
-
-Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van YouTube Music op \"Unrestricted\""</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Slaan snitte van kunstenaars oor wat deur die gemeenskap as KI aangemeld is</string>
@@ -588,6 +546,7 @@ Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskry
   <string name="morphe_music_lyrics_section_font_animation_title">Lettertipe en animasie</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Teksformatering</string>
   <string name="morphe_music_lyrics_section_visibility_title">Sigtbaarheid</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Kaarte en volle skerm</string>
   <string name="morphe_music_lyrics_section_sync_title">Sinkronisasie</string>
   <string name="morphe_music_lyrics_section_panel_title">Paneel</string>
   <string name="morphe_music_lyrics_source_all_disabled">Alle verskaffers gedeaktiveer - ingeboude lirieke en ingeslote lirieke</string>
@@ -642,6 +601,10 @@ Die eerste kolom is die woord, die tweede sy lesing; ekstra kolomme en lyne sond
   <string name="morphe_music_lyrics_cache_ai_section_category_title">KI-afdelingkas</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Maak KI-afdeling-kas weg</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d afdelingsstelle)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Kaart-KI-kas</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Maak Kaart-KI-kas skoon</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d items)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Vee %1$s MB (%2$d items) van gekasde storie- en sleutelwoordkaarte wat op hierdie toestel gehou word, uit?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Tydelike Versetzingskas</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Maak Tydelike Versetzingskas weg</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d gestoorde snit-versetzings</string>
@@ -722,6 +685,9 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_current_button_summary">Wys \'n knoppie wat terugspring na die reël wat gesing word terwyl die lirieke handmatig geskuif word</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Wys volskermknoppie</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Terwyl die lirieke handmatig geskrol word, wys \'n knoppie wat die lirieke na volskerm uitbrei</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag in landskap-volle skerm</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wys die albumomslag langs die lirieke in landskap; skakel af om die lirieke die volle breedte te laat gebruik</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Omslagstyl:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Volskerm lirieke</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Verlaat volskerm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktiveer transliterasie</string>
@@ -759,7 +725,57 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Vertaal</string>
   <string name="morphe_music_lyrics_share_layer_bg">AG</string>
+  <string name="morphe_music_lyrics_share_layer_date">Datum</string>
+  <string name="morphe_music_lyrics_share_layer_time">Tyd</string>
+  <string name="morphe_music_lyrics_share_time_clock">Horlosietyd</string>
+  <string name="morphe_music_lyrics_share_time_period">Dagperiode (middag)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Literêre tyd</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Middernag</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Die vroeë oggendure</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Eerste lig</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Vroeë môre</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Môre</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Hoogmiddag</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Middag</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Laat middag</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Skemer</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Aand</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Aandval</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Die dood van die nag</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Weekdaag</string>
+  <string name="morphe_music_lyrics_share_guess">Raai</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Raai die liedjie?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Raai die liedjie! Die vraag is hier.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Lirieke</string>
+  <string name="morphe_music_lyrics_share_mode_story">Storie</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Woordwolk</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Sleutelwoorde</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Gemoedstoestand</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Storie</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Hoek</string>
+  <string name="morphe_music_lyrics_share_layer_source">Oorsprong</string>
+  <string name="morphe_music_lyrics_share_layer_background">Agtergrond</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Beeldmateriaal</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Onttrek sleutelwoorde…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Kon nie sleutelwoorde onttrek nie</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Bou woordwolk…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Geen woorde vir wolk nie</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Woordwolk Stopwoorde</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Woorde wat deur die plaaslike woordwolk geïgnoreer word. Tik om te redigeer</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Geïgnoreerde woorde (geskei deur komma, spasie of lynbreuk)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Woordwolk Eiename</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Name wat uit die plaaslike woordwolk weggelaat is. Tik om te redigeer</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Eiename (geskei deur komma, spasie of lynbreuk)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Omslagstyl-parameters</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Alle omslag-voelinstelparameters in een JSON. Tik om te redigeer</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Bou storie…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Kon nie die storie bou nie</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Liriek-beeldmateriaal</string>
+  <string name="morphe_music_lyrics_share_source_line">Gegenereer vanaf %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Gegenereer deur KI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasgemaakte kleur</string>
+  <string name="morphe_music_lyrics_share_text_color">Liriek-tekskleur</string>
   <string name="morphe_music_lyrics_share_photo_failed">Kon nie die geselekteerde beeld laai nie</string>
   <string name="morphe_music_lyrics_share_card_cta">Deel kaart</string>
   <string name="morphe_music_lyrics_copy_text_cta">Kopieer teks</string>
@@ -772,6 +788,8 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Chinees-woorde (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Chinese woordsegmentasie (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grieks, Slawiese Cyrillies (insluitend Russies, Oekraïens, Bulgaars, Serwies, Wit-Russies, Masedonies), Georgies, Armeens, Hebreeus, Arabies, Amharaties en Siries transliterasie (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwoorde ISO: funksiewoorde vir 58 tale, gebruik deur die woordwolk (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Eiename: name van persone, plekke en organisasies in 400+ tale, gebruik deur die woordwolk (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Lees %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Wys verfris-knoppie</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Tik om na die volgende liriekkandidaat te skakel; hou ingedruk om lirieke volgens titel en kunstenaar te soek</string>
@@ -785,8 +803,11 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_written_by">Geskryf deur: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Beklemtoon gesinchroniseerde woorde of lettergrepe</string>
   <string name="morphe_music_lyrics_word_sync_summary">Gee voorkeur aan woord-vir-woord-lirieke wanneer beskikbaar. Wanneer lirieke woordtydsberekening bevat, beklemtoon elke woord of lettergreep in tyd met die musiek</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animeer gesinkroniseerde woorde glad</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Lig elke woord met \'n sagte vee, gloed en ligte ligging terwyl dit gesing word. Skakel af om battery te bespaar of vir \'n skerp vul op stadiger toestelle</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Woord-highlight-styl</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Gladde oorgang en gloed</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Skerp oorgang</string>
+  <string name="morphe_music_lyrics_word_anim_character">Karaktergrense</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Gebruik veer-skuif</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Skuif die lirieke met veer-fisika, en skuif elke reël \'n bietjie na die een bo dit. Skakel af om battery op stadiger toestelle te bespaar</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Ontspanne blaai</string>
@@ -938,6 +959,10 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-transliterator</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Bespeur afdelings met AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Slegs gebruik wanneer die verskaffer geen afdelingsetikette soos Refrein of Strofe stuur nie, wat jou OpenAI-kompatibele model dan opspoor. Die wysiging van die ry open ook die aanwysing daarvan</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">KI vir deelkaarte</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Sommeer die geselekteerde lirieke in \'n storie en onttrek sleutelwoordelemente vir die Storie-kaarte. Die redigering van die ry konfigureer die gedeelde OpenAI-versoenbare eindpunt en die twee aanwysings daarvan</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Storie-aanwysing</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Sleutelwoord-aanwysing</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">API-eindpunt-URL (bv. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plekhouers: {task}, {language}, {title}, {artist}, {count}, {lines}. Onbekendes word gelaat soos getik</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Instellings gestoor, maar die KI-stroompunt is nog nie bruikbaar nie</string>
@@ -981,4 +1006,71 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_rim_brightness_title">Rand helderheid</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">Etikette</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 sekondes</string>
+  <string name="morphe_crossfade_duration_150ms">150 millisekondes</string>
+  <string name="morphe_crossfade_duration_400ms">400 millisekondes</string>
+  <string name="morphe_crossfade_duration_600ms">600 millisekondes</string>
+  <string name="morphe_crossfade_duration_800ms">800 millisekondes</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Kruisverdof terwyl jy cast</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Kruisverdof word nie ondersteun terwyl jy cast nie. Jy kan steeds cast, en liedjies sal verander sonder kruisverdof totdat jy ophou cast.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Kruisverdof tydens soek</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Vloei in die nuwe posisie wanneer jy soek, in plaas daarvan om te spring</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Vervaag uit by pouse</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Verlaag die volume glad voor dit gepouseer word, insluitend wanneer \'n ander toepassing begin om klank te speel</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Pouse- en hervattingvervaagduur</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Vervaag in by hervatting</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Verhoog die volume glad wanneer terugspeeling hervat word na \'n pouse</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Soek-kruisverdof duur</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Kruisverdof speel twee liedjies gelyktydig, wat die huidige streaming nie kan doen nie. Dit benodig 'Spoof video streams' aan met die 'TV Simply'-kliënt.
+
+Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die toepassing herbegin wanneer jy die instellings verlaat."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Skakel aan</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Die eksterne PoToken-verskaffer (PotHelper) word nie gebruik terwyl \'Spoof video streams\' aan is nie.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Stel kruisverdof op</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Kruisverdof benodig die \'Spoof video streams\'-pleister. Pleister die toepassing weer met dit ingesluit.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_summary">Wys die snit wat speel op jou Discord-profiel</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence wys die snit wat speel op jou Discord-profiel
+
+As die Discord-toepassing op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarmee dit aangemeld is. Teken andersins in met jou Discord-rekening
+
+As die snit nie wys nie, skakel \"Share your detected activities with others\" aan in die Activity Privacy-instellings van Discord
+
+Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van YouTube Music op \"Unrestricted\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Discord-rekening</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Kon nie by Discord aanmeld nie: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Kon nie by Discord aanmeld nie, geen webblaaier is geïnstalleer nie</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nie nodig nie, die Discord-toepassing op hierdie toestel wys die snit. Tik om tog aan te meld</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Tegenaanvaar as %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nie aangemeld nie. Tik om aan te meld</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Aktiwiteitsnaam</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Kunstenaar</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Liedtitel</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Knoppie-etiket</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Eerste reël</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Vertoon</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Aktiveer Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Steek weg wanneer gepouseer</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Verwyder die snit vanaf jou profiel terwyl terugspeel gepouseer is</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Wys albumnaam</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Wys knoppie</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Wys tydstempels</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Wys die verloopte en oorblywende tyd van die snit</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Tweede lyn</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Teks</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Animeer gesinkroniseerde woorde glad</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Lig elke woord met \'n sagte vee, gloed en ligte ligging terwyl dit gesing word. Skakel af om battery te bespaar of vir \'n skerp vul op stadiger toestelle</string>
+  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_spotify_links_share_label">Speel op YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_searching">Soek op YouTube Music</string>
+  <string name="morphe_music_open_spotify_links_not_found">Nie gevind op YouTube Music nie</string>
+  <string name="morphe_music_open_spotify_links_no_link">Geen Spotify-skakel gevind nie</string>
 </resources>
