@@ -1,5 +1,3 @@
-
-
 package app.morphe.extension.youtube.patches.captions;
 
 import androidx.annotation.Nullable;

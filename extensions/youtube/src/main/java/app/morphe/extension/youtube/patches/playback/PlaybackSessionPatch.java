@@ -23,6 +23,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
+
 import org.json.JSONException;
 
 import java.io.File;
