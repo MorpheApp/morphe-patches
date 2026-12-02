@@ -40,8 +40,7 @@ public final class CaptionPosition {
     }
 
     private static boolean hasPublisherFormatting(StableCaptionBlocks.Cue cue) {
-        if (NativeCaptionFormatting.hasPublisherPlacement(cue) || cue.patch_hasAuthoredCaptionBackground() || NativeCaptionFormatting.hasSegmentBackgrounds(cue)
-                || NativeCaptionFormatting.hasVisibleWindowStyle(cue)) return true;
+        if (NativeCaptionFormatting.hasPublisherStyle(cue)) return true;
         CharSequence text = cue.patch_getOriginalCaptionFull();
         return text instanceof Spanned spans && (spans.getSpans(0, text.length(), CharacterStyle.class).length != 0
                 || spans.getSpans(0, text.length(), ParagraphStyle.class).length != 0);

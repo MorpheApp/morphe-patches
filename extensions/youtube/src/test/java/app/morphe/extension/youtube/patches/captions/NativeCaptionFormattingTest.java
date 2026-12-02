@@ -1,5 +1,7 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5735
+ *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
@@ -29,6 +31,11 @@ public class NativeCaptionFormattingTest {
             return other instanceof NativeCue cue && (cue.rowAnchor & 7) == (rowAnchor & 7)
                     && cue.scrolling == scrolling;
         }
+        @Override public boolean patch_hasPublisherPlacement() { return false; }
+        @Override public int patch_getPublisherAnchor() { return 0; }
+        @Override public int patch_getPublisherHorizontalPercent() { return -1; }
+        @Override public boolean patch_hasDefaultCaptionPlacement() { return true; }
+        @Override public boolean patch_hasDefaultCaptionHorizontalPlacement() { return true; }
         @Override public int patch_getCaptionId() { return 0; }
         @Override public boolean patch_isCaptionVisible() { return true; }
         @Override public StableCaptionBlocks.Frame patch_getBlockFrame() { return null; }
@@ -46,19 +53,6 @@ public class NativeCaptionFormattingTest {
         };
     }
 
-    @Test
-    public void richOutlineForegroundKeepsSourceAlphaAndHonorsExplicitUserColor() {
-        var defaults = CaptionAppearanceStyle.DEFAULT;
-        assertEquals(Integer.valueOf(0x0000FF00),
-                NativeCaptionFormatting.resolveOutlineForeground(0x00FF0000, 0xFF00FF00, defaults));
-        assertEquals(Integer.valueOf(0x2800FF00),
-                NativeCaptionFormatting.resolveOutlineForeground(0x28FF0000, 0x7F00FF00, defaults));
-        assertEquals(Integer.valueOf(0x7F00FF00),
-                NativeCaptionFormatting.resolveOutlineForeground(0xFEFF0000, 0x7F00FF00, defaults));
-        assertEquals(Integer.valueOf(0xFEFF0000),
-                NativeCaptionFormatting.resolveOutlineForeground(0xFEFF0000, null, defaults));
-        assertNull(NativeCaptionFormatting.resolveOutlineForeground(null, 0xFF00FF00, defaults));
-    }
 
     @Test
     public void equalTextRebindsOnAuthoredStyleChangesAndResets() {
@@ -406,20 +400,20 @@ public class NativeCaptionFormattingTest {
     public void androidForegroundKeepsSourceTransparencyAndUsesExactSystemRgb() {
         for (int alpha : new int[]{0, 40, 127, 254, 255}) {
             int authored = alpha << 24 | 0xCC3311;
-            assertEquals(alpha << 24 | 0x43B713, CaptionForegroundStyle.resolve(authored, 0xFF43B713));
+            assertEquals(alpha << 24 | 0x43B713, NativeCaptionFormatting.resolveSystemForeground(authored, 0xFF43B713));
             assertEquals(Math.min(alpha, 127) << 24 | 0x43B713,
-                    CaptionForegroundStyle.resolve(authored, 0x7F43B713));
-            assertEquals(0x0043B713, CaptionForegroundStyle.resolve(authored, 0x0043B713));
+                    NativeCaptionFormatting.resolveSystemForeground(authored, 0x7F43B713));
+            assertEquals(0x0043B713, NativeCaptionFormatting.resolveSystemForeground(authored, 0x0043B713));
         }
     }
 
     @Test
     public void captionBackgroundPreferenceDistinguishesUnsetPresetAndCustomField() {
-        assertFalse(CaptionAppearanceStyle.hasDeclaredStylePreference(Integer.MIN_VALUE, false));
-        assertFalse(CaptionAppearanceStyle.hasDeclaredStylePreference(Integer.MIN_VALUE, true));
-        assertTrue(CaptionAppearanceStyle.hasDeclaredStylePreference(0, false));
-        assertFalse(CaptionAppearanceStyle.hasDeclaredStylePreference(-1, false));
-        assertTrue(CaptionAppearanceStyle.hasDeclaredStylePreference(-1, true));
+        assertFalse(NativeCaptionFormatting.hasDeclaredStylePreference(Integer.MIN_VALUE, false));
+        assertFalse(NativeCaptionFormatting.hasDeclaredStylePreference(Integer.MIN_VALUE, true));
+        assertTrue(NativeCaptionFormatting.hasDeclaredStylePreference(0, false));
+        assertFalse(NativeCaptionFormatting.hasDeclaredStylePreference(-1, false));
+        assertTrue(NativeCaptionFormatting.hasDeclaredStylePreference(-1, true));
     }
 
     @Test

@@ -7,10 +7,15 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -39,22 +44,6 @@ public class TranslatedCaptionPensPatchTest {
         TranslatedCaptionPensPatch.setParsedRequest(TRANSLATED);
         assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(7));
         assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(0));
-    }
-
-    @Test public void translatedTrackKeepsWindowStyleAndStillUsesDefaultPen() {
-        var attributes = new org.xml.sax.helpers.AttributesImpl();
-        attributes.addAttribute("", "ju", "ju", "CDATA", "1");
-        attributes.addAttribute("", "pd", "pd", "CDATA", "1");
-        attributes.addAttribute("", "wfc", "wfc", "CDATA", "1122867");
-        attributes.addAttribute("", "wfo", "wfo", "CDATA", "96");
-        try {
-            TranslatedCaptionPensPatch.setParsedRequest(TRANSLATED);
-            assertEquals(new NativeCaptionFormatting.WindowStyle(1, true, 0x112233, 96, 0, null),
-                    NativeCaptionFormatting.readWindowStyle(attributes, null));
-            assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(7));
-        } finally {
-            TranslatedCaptionPensPatch.setParsedRequest(null);
-        }
     }
 
     @Test public void originalTrackParsedAfterTranslatedKeepsPens() {
@@ -181,18 +170,16 @@ public class TranslatedCaptionPensPatchTest {
         }
     }
 
-    @Test public void publisherPensDoNotCarryOverToOtherParserPaths() throws Exception {
+    @Test public void translatedTrackKeepsWindowStyleAndStillUsesDefaultPen() {
+        var attributes = new org.xml.sax.helpers.AttributesImpl();
+        attributes.addAttribute("", "ju", "ju", "CDATA", "1");
+        attributes.addAttribute("", "pd", "pd", "CDATA", "1");
+        attributes.addAttribute("", "wfc", "wfc", "CDATA", "1122867");
+        attributes.addAttribute("", "wfo", "wfo", "CDATA", "96");
         try {
             TranslatedCaptionPensPatch.setParsedRequest(TRANSLATED);
-            assertPublisherInputUnchanged(PUBLISHER);
-            assertEquals(7, TranslatedCaptionPensPatch.getPenId(7));
-            var input = new ByteArrayInputStream(PUBLISHER.getBytes(StandardCharsets.UTF_8));
-            TranslatedCaptionPensPatch.repairInput(input).close();
-            assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(7));
-
-            assertPublisherInputUnchanged(PUBLISHER);
-            TranslatedCaptionPensPatch.setParsedRequest(new Request(new Track("ta.en.tr")));
-            assertPublisherInputUnchanged(PUBLISHER);
+            assertEquals(new NativeCaptionFormatting.WindowStyle(1, true, 0x112233, 96, 0, null),
+                    NativeCaptionFormatting.readWindowStyle(attributes, null));
             assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(7));
         } finally {
             TranslatedCaptionPensPatch.setParsedRequest(null);
@@ -201,30 +188,8 @@ public class TranslatedCaptionPensPatchTest {
 
     private static void assertPublisherInputUnchanged(String xml) throws Exception {
         byte[] source = xml.getBytes(StandardCharsets.UTF_8);
-        // The JVM has no patch-installed capability flag. Exercise the installed parser path explicitly.
-        var repair = TranslatedCaptionPensPatch.class.getDeclaredMethod(
-                "repairInput", java.io.InputStream.class, boolean.class);
-        repair.setAccessible(true);
-        var publisher = TranslatedCaptionPensPatch.class.getDeclaredField("isTranslatedPublisherTrack");
-        publisher.setAccessible(true);
-        boolean preservePublisher = Boolean.TRUE.equals(((ThreadLocal<?>) publisher.get(null)).get());
-        try (var stream = (java.io.InputStream) repair.invoke(
-                null, new ByteArrayInputStream(source), preservePublisher)) {
+        try (var stream = TranslatedCaptionPensPatch.repairInput(new ByteArrayInputStream(source))) {
             assertArrayEquals(source, stream.readAllBytes());
-        }
-    }
-
-    @Test public void uninstalledPublisherBridgeKeepsNativePenFallback() throws Exception {
-        try {
-            TranslatedCaptionPensPatch.setParsedRequest(TRANSLATED);
-            try (var stream = TranslatedCaptionPensPatch.repairPublisherInput(
-                    new ByteArrayInputStream(PUBLISHER.getBytes(StandardCharsets.UTF_8)))) {
-                assertArrayEquals(PUBLISHER.getBytes(StandardCharsets.UTF_8), stream.readAllBytes());
-            }
-            assertEquals(DEFAULT_PEN, TranslatedCaptionPensPatch.getPenId(7));
-            assertFalse(TranslatedCaptionPensPatch.preservesPublisherPens());
-        } finally {
-            TranslatedCaptionPensPatch.setParsedRequest(null);
         }
     }
 
@@ -233,6 +198,32 @@ public class TranslatedCaptionPensPatchTest {
             latch.await();
         } catch (InterruptedException ex) {
             throw new RuntimeException(ex);
+        }
+    }
+
+    @Test public void onlyExplicitPureWhiteBypassesTheLegacyDefaultSentinel() {
+        var attributes = new org.xml.sax.helpers.AttributesImpl();
+        assertEquals("#FFFFFF", TranslatedCaptionPensPatch.explicitForegroundColor("#FFFFFF", attributes));
+
+        attributes.addAttribute("", "fc", "fc", "CDATA", "#FFFFFF");
+        assertEquals("#ffffff", TranslatedCaptionPensPatch.explicitForegroundColor("#FFFFFF", attributes));
+
+        attributes.setValue(0, "#FEFEFE");
+        assertEquals("#FEFEFE", TranslatedCaptionPensPatch.explicitForegroundColor("#FEFEFE", attributes));
+    }
+
+    @Test public void explicitWhiteDoesNotChangeTheTranslatedPenFallback() throws Exception {
+        var field = TranslatedCaptionPensPatch.class.getDeclaredField("isAutoTranslatedTrack");
+        field.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        var translating = (ThreadLocal<Boolean>) field.get(null);
+        var attributes = new org.xml.sax.helpers.AttributesImpl();
+        attributes.addAttribute("", "fc", "fc", "CDATA", "#FFFFFF");
+        try {
+            translating.set(true);
+            assertEquals("#FFFFFF", TranslatedCaptionPensPatch.explicitForegroundColor("#FFFFFF", attributes));
+        } finally {
+            translating.remove();
         }
     }
 }

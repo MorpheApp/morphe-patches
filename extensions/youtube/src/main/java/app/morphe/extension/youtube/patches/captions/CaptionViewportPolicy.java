@@ -53,6 +53,19 @@ public final class CaptionViewportPolicy {
     /**
      * @return Width of a caption window that is at most as wide as the visible video.
      */
+    /** Places an authored anchor inside the alternate presenter's safe-area margins. */
+    static int publisherWindowLeft(int viewportWidth, int windowWidth, int anchor, int percent, int nativeLeft) {
+        if (viewportWidth <= 0 || windowWidth <= 0 || percent < 0 || percent > 100) return nativeLeft;
+        int inset = viewportWidth * 15 / 100 / 2;
+        int x = inset + (viewportWidth * 85 / 100) * percent / 100;
+        return switch (anchor & 7) {
+            case 1 -> x;
+            case 2 -> x - windowWidth / 2;
+            case 4 -> x - windowWidth;
+            default -> nativeLeft;
+        };
+    }
+
     static int limitWindowWidth(int nativeWidth, int visibleWidth, int horizontalPadding) {
         if (nativeWidth <= horizontalPadding || visibleWidth <= horizontalPadding) return nativeWidth;
         return Math.min(nativeWidth, visibleWidth);

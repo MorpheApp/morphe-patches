@@ -1,9 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * https://github.com/MorpheApp/morphe-patches/pull/5735
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -27,7 +26,9 @@ public final class LegacyCaptionPen {
     private static final int BACKGROUND_LENGTH = 9;
     private static final int PAYLOAD_LENGTH = 22;
     private static final int RUBY_SHIFT = 49;
-    private static final Pattern TAGS = Pattern.compile("<(/?)(" + PREFIX + "[0-9a-f]{22}1?(?:z[0-9a-f]{8})?)>");
+    private static final String NAME = PREFIX + "[0-9a-f]{22}1?(?:z[0-9a-f]{8})?";
+    private static final Pattern NAMES = Pattern.compile(NAME);
+    private static final Pattern TAGS = Pattern.compile("<(/?)(" + NAME + ")>");
 
     record Style(@Nullable SegmentBackground background, int opacity, int font, int offset, int edge, int edgeColor, int ruby,
                  int horizontalGroup, int size) {
@@ -63,34 +64,32 @@ public final class LegacyCaptionPen {
 
     @Nullable
     static Style parse(String tag) {
+        // Leave unrelated tags to the existing decoders.
+        if (!NAMES.matcher(tag).matches()) return null;
         int end = PREFIX.length() + PAYLOAD_LENGTH;
-        if (!tag.startsWith(PREFIX) || tag.length() < end) return null;
         boolean packed = tag.length() > end && tag.charAt(end) == '1';
         int sizeStart = end + (packed ? 1 : 0);
-        boolean hasSize = tag.length() == sizeStart + 9 && tag.charAt(sizeStart) == 'z';
-        if (tag.length() != sizeStart && !hasSize) return null;
-        try {
-            int split = PREFIX.length() + BACKGROUND_LENGTH;
-            long background = Long.parseLong(tag.substring(PREFIX.length(), split), 16);
-            long foreground = Long.parseLong(tag.substring(split, end), 16);
-            long rgb = (background >>> 9) - 1;
-            int bgOpacity = ((int) background & 0x1FF) - 1;
-            int opacity = ((int) foreground & 0x1FF) - 1;
-            int offset = ((int) foreground >>> 12) & 3;
-            int edge = ((int) foreground >>> 14) & 7;
-            int ruby = (int) (foreground >>> RUBY_SHIFT);
-            int size = hasSize ? Integer.parseInt(tag.substring(sizeStart + 1), 16) : 100;
-            if (size < 0 || rgb > 0xFFFFFF || bgOpacity > 255 || opacity > 255
-                    || offset > 2 || edge > 4 || ruby != 0) return null;
-            SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
-            return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
-                    offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size);
-        } catch (NumberFormatException ignored) {
-            // Leave unrelated tags to the existing decoders.
-        }
-        return null;
+        boolean hasSize = tag.length() > sizeStart;
+        int split = PREFIX.length() + BACKGROUND_LENGTH;
+        long background = Long.parseLong(tag.substring(PREFIX.length(), split), 16);
+        long foreground = Long.parseLong(tag.substring(split, end), 16);
+        long rgb = (background >>> 9) - 1;
+        int bgOpacity = ((int) background & 0x1FF) - 1;
+        int opacity = ((int) foreground & 0x1FF) - 1;
+        int offset = ((int) foreground >>> 12) & 3;
+        int edge = ((int) foreground >>> 14) & 7;
+        int ruby = (int) (foreground >>> RUBY_SHIFT);
+        long size = hasSize ? Long.parseLong(tag.substring(sizeStart + 1), 16) : 100;
+        if (size > Integer.MAX_VALUE || rgb > 0xFFFFFF || bgOpacity > 255 || opacity > 255
+                || offset > 2 || edge > 4 || ruby != 0) return null;
+        SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
+        return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
+                offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, (int) size);
     }
 
+    /**
+     * Injection point.
+     */
     public static Spanned fromHtml(String source) {
         if (!source.contains("<" + PREFIX)) return Html.fromHtml(source, Html.FROM_HTML_MODE_LEGACY);
         Ranges ranges = new Ranges();
@@ -104,6 +103,9 @@ public final class LegacyCaptionPen {
         return text;
     }
 
+    /**
+     * Injection point.
+     */
     public static CharSequence restore(CharSequence decoded) {
         var matcher = TAGS.matcher(decoded);
         if (!matcher.find()) return decoded;
