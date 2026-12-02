@@ -14,6 +14,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.preference.EditTextPreference;
 import android.preference.PreferenceManager;
@@ -28,6 +29,7 @@ import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings({"unused", "deprecation"})
@@ -112,6 +114,10 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
             String initialValue = getText() != null ? getText() : "";
             editText.setText(initialValue);
             editText.setSelection(initialValue.length()); // Move cursor to end.
+            // The dialog gives the text the color of its own text, so a hint would look like a value.
+            final int textColor = ThemeUtils.getDialogTextColor();
+            editText.setHintTextColor((Math.round(Color.alpha(textColor) * ColorPickerPreference.DISABLED_ALPHA) << 24)
+                    | (textColor & 0x00FFFFFF));
 
             // Create custom dialog.
             String neutralButtonText = (setting != null) ? str("morphe_settings_reset") : null;
