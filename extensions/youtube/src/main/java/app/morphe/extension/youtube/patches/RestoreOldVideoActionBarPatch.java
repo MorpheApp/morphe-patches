@@ -569,17 +569,10 @@ public class RestoreOldVideoActionBarPatch {
                 VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
                 // The response has no element of the channel bar, so its uri is taken from the template cache.
                 String channelBarUri = CHANNEL_BAR_TEMPLATE.getUri();
-                if (channelBarUri != null) {
-                    if (!channelBarUri.equals(Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.get())) {
-                        Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.save(channelBarUri);
-                    }
-                } else if (!Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.get().isEmpty()) {
-                    // The template cache can be without the channel bar when the app starts, such as on 20.26.
-                    // The app then downloads the template of the uri that was found before.
-                    channelBarUri = Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.get();
-                } else {
-                    // The template cache may have never had the channel bar, such as on 20.26,
-                    // so the version the app ships in the APK is used, which it can always show.
+                if (channelBarUri == null) {
+                    // The template cache can be without the channel bar, such as when the app starts on 20.26,
+                    // or after the app dropped the version it had. The app does not show a version that is
+                    // not cached, so the version the app ships in the APK is used, which it can always show.
                     channelBarUri = getBundledChannelBarUri();
                 }
                 if (channelBarUri == null || actionBar.getActionsCount() == 0

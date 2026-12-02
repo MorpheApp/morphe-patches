@@ -160,7 +160,9 @@ internal val preferredCaptionLanguagePatch = patch(
                     iget-object v0, p0, $audioTrackField
                     if-eqz v0, :null
                     iget-object v0, v0, $audioTrackIdField
+                    return-object v0
                     :null
+                    const/4 v0, 0x0
                     return-object v0
                 """
             )
@@ -248,7 +250,9 @@ internal val preferredCaptionLanguagePatch = patch(
                         if-eqz v0, :null
                         invoke-virtual { v0 }, $tracksMethod
                         move-result-object v0
+                        return-object v0
                         :null
+                        const/4 v0, 0x0
                         return-object v0
                     """
                 )
@@ -285,7 +289,9 @@ internal val preferredCaptionLanguagePatch = patch(
                         if-eqz v0, :null
                         invoke-virtual { v0 }, $method
                         move-result-object v0
+                        return-object v0
                         :null
+                        const/4 v0, 0x0
                         return-object v0
                     """
                 )
