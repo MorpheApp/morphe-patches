@@ -21,6 +21,7 @@ import app.morphe.extension.reddit.patches.KeepMediaViewerInSubredditPatch;
 import app.morphe.extension.reddit.patches.MediaViewerBlackBackgroundPatch;
 import app.morphe.extension.reddit.patches.MediaViewerFadePatch;
 import app.morphe.extension.reddit.patches.RedgifsAudioPatch;
+import app.morphe.extension.reddit.patches.VideoPipPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -46,6 +47,7 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                 VideoPlaybackSpeedPatch.isPatchIncluded() ||
                 DefaultVideoQualityPatch.isPatchIncluded() ||
                 RedgifsAudioPatch.isPatchIncluded() ||
+                VideoPipPatch.isPatchIncluded() ||
                 DownloadAllFromGalleryPatch.isPatchIncluded() ||
                 DownloadLocationPatch.isPatchIncluded();
     }
@@ -131,6 +133,21 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.REDGIFS_HD
+            ));
+        }
+
+        if (VideoPipPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.VIDEO_PIP
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.VIDEO_BACKGROUND_PLAYBACK
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.VIDEO_PIP_SKIP_NSFW
             ));
         }
     }
