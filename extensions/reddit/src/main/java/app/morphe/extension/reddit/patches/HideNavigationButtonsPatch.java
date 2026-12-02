@@ -178,6 +178,9 @@ public final class HideNavigationButtonsPatch {
             if (NavigationShortcuts.onClick(tabModel)) {
                 return true;
             }
+            if (tabModel != null && !TAB_POST.equals(getTabName(tabModel))) {
+                NavigationShortcuts.clearHighlight();
+            }
             if (tabModel != null && tabModel == searchTabModel) {
                 GlassNavigationBarSearchButton.openSearch();
                 return true;

@@ -10,11 +10,13 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -24,6 +26,8 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils;
+import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -38,6 +42,12 @@ public final class NavigationShortcuts {
     public static final String FAVORITE_ID = "ShortcutFavorite";
     public static final String CUSTOM_FEED_ID = "ShortcutCustomFeed";
     private static final String MORPHE_ID = "ShortcutMorphe";
+    private static final String FAVORITE_SCREEN_CLASS =
+            "com.reddit.screens.pager.v2.SubredditPagerV2Screen";
+    private static final String CUSTOM_FEED_SCREEN_CLASS =
+            "com.reddit.screen.customfeed.customfeed.CustomFeedScreen";
+    private static final String CUSTOM_FEED_POSTS_SCREEN_CLASS =
+            "com.reddit.feeds.custom.impl.screen.CustomFeedPostsScreen";
 
     /**
      * Compose group key of the first shortcut icon. Each shortcut adds its index.
@@ -143,6 +153,16 @@ public final class NavigationShortcuts {
     @Nullable
     private static List<Object> models;
     private static volatile Map<Object, Shortcut> modelToShortcut = Collections.emptyMap();
+    @Nullable
+    private static volatile String pendingId;
+    @Nullable
+    private static volatile String activeId;
+    private static volatile int activeResId;
+    @Nullable
+    private static volatile String activeRawLabel;
+    private static volatile WeakReference<Object> boundScreen = new WeakReference<>(null);
+    @Nullable
+    private static volatile MutableState highlightState;
 
     private NavigationShortcuts() {
     }
@@ -222,6 +242,14 @@ public final class NavigationShortcuts {
             return false;
         }
 
+        boolean highlightable = isHighlightable(shortcut.id);
+        if (highlightable) {
+            if (shortcut.id.equals(activeId) && getActiveLabel() != null) {
+                return true;
+            }
+            clearHighlight();
+        }
+
         if (MORPHE_ID.equals(shortcut.id)) {
             RedditActivityHook.openSettings();
             return true;
@@ -243,10 +271,179 @@ public final class NavigationShortcuts {
             return true;
         }
 
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
-        intent.setPackage(activity.getPackageName());
-        activity.startActivity(intent);
+        if (highlightable) {
+            pendingId = shortcut.id;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
+            intent.setPackage(activity.getPackageName());
+            activity.startActivity(intent);
+        } catch (Exception ex) {
+            if (highlightable) {
+                pendingId = null;
+            }
+            Logger.printException(() -> "Failed to open shortcut: " + shortcut.id, ex);
+        }
         return true;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onScreenAttached(@Nullable Object screen) {
+        if (screen == null) {
+            return;
+        }
+
+        try {
+            String pending = pendingId;
+            if (pending != null && matchesShortcutScreen(pending, screen.getClass().getName())) {
+                int resId = getShortcutLabelResId(pending);
+                String label = resId != 0 ? getBarLabel(resId, null) : null;
+                if (label != null) {
+                    boundScreen = new WeakReference<>(screen);
+                    activeId = pending;
+                    activeResId = resId;
+                    activeRawLabel = resolveRawLabel(resId);
+                    setActiveLabel(label);
+                }
+                pendingId = null;
+                return;
+            }
+
+            if (screen == boundScreen.get()) {
+                int resId = activeResId;
+                String label = resId != 0 ? getBarLabel(resId, null) : null;
+                if (label != null) {
+                    setActiveLabel(label);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onScreenAttached failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onScreenDetached(@Nullable Object screen) {
+        if (screen == null) {
+            return;
+        }
+
+        try {
+            if (screen == boundScreen.get()) {
+                setActiveLabel(null);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onScreenDetached failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean isTabSelected(@Nullable String label, boolean original) {
+        try {
+            // Always read state so Compose subscribes to highlight changes.
+            String activeLabel = getActiveLabel();
+            if (activeLabel == null) {
+                return original;
+            }
+            if (label == null) {
+                return false;
+            }
+            return label.equals(activeLabel) || label.equals(activeRawLabel);
+        } catch (Exception ex) {
+            Logger.printException(() -> "isTabSelected failure", ex);
+            return original;
+        }
+    }
+
+    static void clearHighlight() {
+        pendingId = null;
+        activeId = null;
+        activeResId = 0;
+        activeRawLabel = null;
+        boundScreen = new WeakReference<>(null);
+        setActiveLabel(null);
+    }
+
+    private static boolean isHighlightable(String id) {
+        return FAVORITE_ID.equals(id) || CUSTOM_FEED_ID.equals(id);
+    }
+
+    private static boolean matchesShortcutScreen(String id, String className) {
+        if (FAVORITE_ID.equals(id)) {
+            return FAVORITE_SCREEN_CLASS.equals(className);
+        }
+        if (CUSTOM_FEED_ID.equals(id)) {
+            return CUSTOM_FEED_SCREEN_CLASS.equals(className)
+                    || CUSTOM_FEED_POSTS_SCREEN_CLASS.equals(className);
+        }
+        return false;
+    }
+
+    private static int getShortcutLabelResId(String id) {
+        if (FAVORITE_ID.equals(id)) {
+            return FAVORITE_LABEL_ID;
+        }
+        if (CUSTOM_FEED_ID.equals(id)) {
+            return CUSTOM_FEED_LABEL_ID;
+        }
+        return 0;
+    }
+
+    @Nullable
+    private static String resolveRawLabel(int resId) {
+        if (resId == 0) {
+            return null;
+        }
+        Context context = Utils.getContext();
+        if (context == null) {
+            return null;
+        }
+        try {
+            return context.getString(resId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "resolveRawLabel failure", ex);
+            return null;
+        }
+    }
+
+    @Nullable
+    private static MutableState getHighlightState() {
+        MutableState state = highlightState;
+        if (state == null) {
+            synchronized (NavigationShortcuts.class) {
+                state = highlightState;
+                if (state == null) {
+                    Object created = ComposeUtils.newMutableState(null);
+                    if (created instanceof MutableState mutableState) {
+                        state = mutableState;
+                        highlightState = state;
+                    }
+                }
+            }
+        }
+        return state;
+    }
+
+    @Nullable
+    private static String getActiveLabel() {
+        MutableState state = getHighlightState();
+        if (state != null) {
+            Object value = state.patch_getValue();
+            return value instanceof String ? (String) value : null;
+        }
+        return null;
+    }
+
+    private static void setActiveLabel(@Nullable String label) {
+        MutableState state = getHighlightState();
+        if (state != null) {
+            state.patch_setValue(label);
+        }
     }
 
     /**

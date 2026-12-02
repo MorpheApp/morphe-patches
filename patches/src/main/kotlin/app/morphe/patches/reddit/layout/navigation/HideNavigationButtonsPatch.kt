@@ -7,11 +7,13 @@
 
 package app.morphe.patches.reddit.layout.navigation
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -23,6 +25,10 @@ import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.reddit.layout.autoscroll.ScreenAttachFingerprint
+import app.morphe.patches.reddit.layout.autoscroll.ScreenDetachFingerprint
+import app.morphe.patches.reddit.layout.glassnav.BottomNavButtonFingerprint
+import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
@@ -103,7 +109,7 @@ val hideNavigationButtonsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch)
 
     execute {
         // region legacy method
@@ -551,6 +557,36 @@ val hideNavigationButtonsPatch = patch(
                             "$EXTENSION_CUSTOM_FEED_CLASS->rememberFeeds(Ljava/util/List;)V"
                 )
             }
+
+            // Highlight the Favorite and Custom feed shortcuts while their screen is attached.
+            ScreenAttachFingerprint.method.addInstruction(
+                0,
+                "invoke-static { p0 }, $EXTENSION_SHORTCUTS_CLASS->onScreenAttached(Ljava/lang/Object;)V"
+            )
+
+            ScreenDetachFingerprint.method.addInstruction(
+                0,
+                "invoke-static { p0 }, $EXTENSION_SHORTCUTS_CLASS->onScreenDetached(Ljava/lang/Object;)V"
+            )
+
+            val wrapperMatches = BottomNavButtonWrapperFingerprint.matchAllOrNull(
+                BottomNavButtonFingerprint.originalClassDef
+            ).orEmpty()
+            if (wrapperMatches.size != 1) {
+                throw PatchException(
+                    "Expected 1 bottom nav button wrapper method, found ${wrapperMatches.size}"
+                )
+            }
+            wrapperMatches.single().method.addInstructions(
+                0,
+                """
+                    move-object/from16 v0, p2
+                    move/from16 v1, p3
+                    invoke-static { v0, v1 }, $EXTENSION_SHORTCUTS_CLASS->isTabSelected(Ljava/lang/String;Z)Z
+                    move-result v1
+                    move/from16 p3, v1
+                """
+            )
         }
 
         // endregion
