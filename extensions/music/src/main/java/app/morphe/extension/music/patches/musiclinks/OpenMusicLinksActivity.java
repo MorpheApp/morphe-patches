@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.spotify;
+package app.morphe.extension.music.patches.musiclinks;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -22,28 +22,28 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Opens the Spotify links that the patch adds to the manifest, and Spotify links shared as text,
+ * Opens the music links that the patch adds to the manifest, and music links shared as text,
  * in YouTube Music. The activity has no layout and closes once the app opens.
  */
 @SuppressWarnings("unused")
-public final class OpenSpotifyLinksActivity extends Activity {
+public final class OpenMusicLinksActivity extends Activity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        String link = SpotifyLinks.findLink(getIntent());
+        String link = MusicLinks.findLink(getIntent());
         if (link == null) {
-            Utils.showToastShort(str("morphe_music_open_spotify_links_no_link"));
+            Utils.showToastShort(str("morphe_music_open_music_links_no_link"));
             finish();
             return;
         }
 
-        Utils.showToastShort(str("morphe_music_open_spotify_links_searching"));
+        Utils.showToastShort(str("morphe_music_open_music_links_searching"));
         Utils.runOnBackgroundThread(() -> {
             Intent target = null;
             try {
-                target = SpotifyLinks.findInYouTubeMusic(link);
+                target = MusicLinks.findInYouTubeMusic(link);
             } catch (Exception ex) {
                 // Usually no network connection, nothing to report.
                 Logger.printInfo(() -> "Could not find: " + link, ex);
@@ -68,9 +68,9 @@ public final class OpenSpotifyLinksActivity extends Activity {
             return;
         }
 
-        // Spotify or a browser can still open the link. This activity is left out of the
-        // chooser so the link does not come back here.
-        Utils.showToastShort(str("morphe_music_open_spotify_links_not_found"));
+        // The app of the service or a browser can still open the link. This activity is left
+        // out of the chooser so the link does not come back here.
+        Utils.showToastShort(str("morphe_music_open_music_links_not_found"));
         Intent chooser = Intent.createChooser(new Intent(Intent.ACTION_VIEW, Uri.parse(link)), null);
         chooser.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new ComponentName[]{getComponentName()});
         chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

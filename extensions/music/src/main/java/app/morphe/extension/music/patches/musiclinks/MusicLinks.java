@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.spotify;
+package app.morphe.extension.music.patches.musiclinks;
 
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.SEARCH_URL;
 import static app.morphe.extension.music.shared.WebRequests.ALBUMS_FILTER;
@@ -18,7 +18,6 @@ import android.app.SearchManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.MediaStore;
-import android.text.Html;
 
 import androidx.annotation.Nullable;
 
@@ -27,8 +26,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -38,40 +35,17 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Finds the YouTube Music song, album or artist of a Spotify link.
+ * Finds the YouTube Music song, album or artist of a Spotify, Apple Music or Deezer link.
  * <p>
- * Short links are followed to the open.spotify.com link. The title comes from the oEmbed
- * endpoint of Spotify and the artist from the description of the Spotify page. Both are then
- * searched on YouTube Music, and the top result is the match.
+ * The class of each service reads the type, title and artist of its links. The title and artist
+ * are then searched on YouTube Music, and the top result is the match.
  */
-final class SpotifyLinks {
+final class MusicLinks {
 
-    /**
-     * An open.spotify.com song, album or artist link, with an optional "/intl-fr/" language prefix.
-     * Spotify IDs are 22 letters and digits.
-     */
-    private static final Pattern ITEM_LINK = Pattern.compile(
-            "https?://open\\.spotify\\.com/(?:intl-[a-zA-Z-]+/)?(track|album|artist)/([A-Za-z0-9]{22})");
-
-    /**
-     * Any open.spotify.com link. One that is not a song, album or artist, such as a playlist,
-     * is not loaded, as the tracks listed on its page are not what the link is for.
-     */
-    private static final Pattern OPEN_SPOTIFY_LINK = Pattern.compile("https?://open\\.spotify\\.com/.*");
-
-    /** Any Spotify link, to find one in shared text. */
+    /** Any link of a supported service, to find one in shared text. */
     private static final Pattern ANY_LINK = Pattern.compile(
-            "https?://(?:open\\.spotify\\.com|spotify\\.link|spotify\\.app\\.link)/[^\\s\"'<>]+");
-
-    /**
-     * "Queen · A Night At The Opera · Song · 1975" for a song,
-     * "Queen · album · 1975 · 12 songs" for an album. The artist comes first.
-     */
-    private static final Pattern PAGE_DESCRIPTION = Pattern.compile(
-            "<meta[^>]+property=\"og:description\"[^>]+content=\"([^\"]*)\"");
-    private static final String DESCRIPTION_SEPARATOR = " \u00b7 ";
-
-    private static final String OEMBED_URL = "https://open.spotify.com/oembed?url=";
+            "https?://(?:open\\.spotify\\.com|spotify\\.link|spotify\\.app\\.link|music\\.apple\\.com"
+                    + "|(?:www\\.)?deezer\\.com|link\\.deezer\\.com)/[^\\s\"'<>]+");
 
     /**
      * Short links need a desktop browser, for a mobile one they redirect to an intent:// link.
@@ -79,20 +53,14 @@ final class SpotifyLinks {
     private static final String DESKTOP_USER_AGENT =
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
-    /**
-     * Spotify pages need a mobile browser, a desktop one gets the web player without the description.
-     */
-    private static final String MOBILE_USER_AGENT =
-            "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
-
     private static final int MAX_REDIRECTS = 5;
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 5_000;
     private static final int READ_TIMEOUT_MILLISECONDS = 8_000;
 
     /**
-     * Type of a Spotify link, and how to find it in YouTube Music.
+     * Type of a link, and how to find it in YouTube Music.
      */
-    private enum ItemType {
+    enum ItemType {
         TRACK("track", SONGS_FILTER, "playlistItemData", "videoId",
                 "https://music.youtube.com/watch?v="),
         ALBUM("album", ALBUMS_FILTER, "watchPlaylistEndpoint", "playlistId",
@@ -100,7 +68,7 @@ final class SpotifyLinks {
         ARTIST("artist", ARTISTS_FILTER, "browseEndpoint", "browseId",
                 "https://music.youtube.com/channel/");
 
-        /** Path segment of the Spotify link. */
+        /** Path segment of the link. */
         final String path;
         /** Search filter of the YouTube Music tab with this type. */
         final String searchFilter;
@@ -125,11 +93,23 @@ final class SpotifyLinks {
         }
     }
 
-    private SpotifyLinks() {
+    /**
+     * Type of a link, and what to search in YouTube Music to find it.
+     */
+    record Item(ItemType type, String query) {
+        /**
+         * @param artist Artist of a track or an album, searched together with the title.
+         */
+        static Item of(ItemType type, String title, @Nullable String artist) {
+            return new Item(type, artist == null || artist.isEmpty() ? title : title + " " + artist);
+        }
+    }
+
+    private MusicLinks() {
     }
 
     /**
-     * @return The Spotify link of an intent that opens one or shares text with one.
+     * @return The music link of an intent that opens one or shares text with one.
      */
     @Nullable
     static String findLink(@Nullable Intent intent) {
@@ -152,19 +132,13 @@ final class SpotifyLinks {
      */
     @Nullable
     static Intent findInYouTubeMusic(String link) throws Exception {
-        Matcher item = followToItem(link);
+        Item item = SpotifyLinks.read(link);
+        if (item == null) item = AppleMusicLinks.read(link);
+        if (item == null) item = DeezerLinks.read(link);
         if (item == null) return null;
 
-        ItemType type = ItemType.fromPath(item.group(1));
-        String spotifyUrl = "https://open.spotify.com/" + type.path + "/" + item.group(2);
-
-        String query = readTitle(spotifyUrl);
-        // The title of an artist page is already the artist.
-        if (type != ItemType.ARTIST) {
-            String artist = readArtist(spotifyUrl);
-            if (artist != null) query += " " + artist;
-        }
-
+        ItemType type = item.type();
+        String query = item.query();
         String youTubeMusicUrl = search(query, type);
         if (youTubeMusicUrl != null) {
             return new Intent(Intent.ACTION_VIEW, Uri.parse(youTubeMusicUrl));
@@ -177,17 +151,21 @@ final class SpotifyLinks {
     }
 
     /**
-     * @return Match of {@link #ITEM_LINK}, following short links. Null if the link leads elsewhere,
-     *         such as to a playlist.
+     * Follows a link and its redirects to a song, album or artist link.
+     *
+     * @param itemLink Song, album or artist link of the service.
+     * @param siteLink Any page of the service. One that is not an item, such as a playlist, is not
+     *                 loaded, as the tracks listed on its page are not what the link is for.
+     * @return Match of {@code itemLink}, or null if the link leads elsewhere.
      */
     @Nullable
-    private static Matcher followToItem(String link) throws IOException {
+    static Matcher followToItem(String link, Pattern itemLink, Pattern siteLink) throws IOException {
         String url = link;
         // The first pass checks the link itself, each later pass a redirect target.
         for (int redirect = 0; redirect <= MAX_REDIRECTS; redirect++) {
-            Matcher matcher = ITEM_LINK.matcher(url);
+            Matcher matcher = itemLink.matcher(url);
             if (matcher.find()) return matcher;
-            if (OPEN_SPOTIFY_LINK.matcher(url).matches()) return null;
+            if (siteLink.matcher(url).matches()) return null;
 
             HttpURLConnection connection = openConnection(url, DESKTOP_USER_AGENT);
             connection.setInstanceFollowRedirects(false);
@@ -196,39 +174,13 @@ final class SpotifyLinks {
             if (status < HttpURLConnection.HTTP_MULT_CHOICE || status >= HttpURLConnection.HTTP_BAD_REQUEST
                     || location == null) {
                 // Some short links answer with a page that redirects with JavaScript.
-                matcher = ITEM_LINK.matcher(Requester.parseStringAndDisconnect(connection));
+                matcher = itemLink.matcher(Requester.parseStringAndDisconnect(connection));
                 return matcher.find() ? matcher : null;
             }
             connection.disconnect();
             url = new URL(new URL(url), location).toString();
         }
         return null;
-    }
-
-    private static String readTitle(String spotifyUrl) throws Exception {
-        HttpURLConnection connection = openConnection(
-                OEMBED_URL + URLEncoder.encode(spotifyUrl, StandardCharsets.UTF_8.name()), MOBILE_USER_AGENT);
-        String title = Requester.parseJSONObjectAndDisconnect(connection).getString("title").trim();
-        if (title.isEmpty()) throw new IOException("No title for: " + spotifyUrl);
-        return title;
-    }
-
-    /**
-     * @return Artist from the page description. Null if the page has none, then the search uses
-     *         only the title.
-     */
-    @Nullable
-    private static String readArtist(String spotifyUrl) throws IOException {
-        HttpURLConnection connection = openConnection(spotifyUrl, MOBILE_USER_AGENT);
-        Matcher description = PAGE_DESCRIPTION.matcher(Requester.parseStringAndDisconnect(connection));
-        if (!description.find()) {
-            Logger.printInfo(() -> "No description on: " + spotifyUrl);
-            return null;
-        }
-
-        String artist = Html.fromHtml(description.group(1), Html.FROM_HTML_MODE_LEGACY).toString()
-                .split(DESCRIPTION_SEPARATOR)[0].trim();
-        return artist.isEmpty() ? null : artist;
     }
 
     /**
@@ -254,10 +206,18 @@ final class SpotifyLinks {
         }
     }
 
-    private static HttpURLConnection openConnection(String url, String userAgent) throws IOException {
+    /**
+     * Connection for the API requests of the services, which need no browser user agent.
+     */
+    static HttpURLConnection openConnection(String url) throws IOException {
         HttpURLConnection connection = Requester.openConnection(url);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
         connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
+        return connection;
+    }
+
+    static HttpURLConnection openConnection(String url, String userAgent) throws IOException {
+        HttpURLConnection connection = openConnection(url);
         connection.setRequestProperty("User-Agent", userAgent);
         return connection;
     }
