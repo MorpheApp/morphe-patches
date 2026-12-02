@@ -4,8 +4,119 @@ import static org.junit.Assert.*;
 
 import org.junit.Test;
 
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.CompactFit;
+
 public class CaptionViewportPolicyTest {
     private static final String A = "videoA00001", B = "videoB00002";
+
+
+    @Test
+    public void sharedWidthReusesOnlyExistingPairSpaceWithinOneExpansion() {
+        assertEquals(48, CaptionViewportPolicy.sharedSingleLineWidth(40, 2, 48));
+        assertEquals(50, CaptionViewportPolicy.sharedSingleLineWidth(40, 2, 80));
+        assertEquals(40, CaptionViewportPolicy.sharedSingleLineWidth(40, 2, 40));
+        assertEquals(40, CaptionViewportPolicy.sharedSingleLineWidth(40, 1, 80));
+        assertEquals(40, CaptionViewportPolicy.sharedSingleLineWidth(40, 3, 80));
+    }
+
+    @Test
+    public void compactPlayerKeepsFittingTextAtItsNativeSize() {
+        var area = new Bounds(0, 12, 260, 128);
+        assertEquals(new CompactFit(1, 0, 0),
+                CaptionViewportPolicy.compactFit(new Bounds(48, 97, 212, 124), area));
+        assertEquals(new CompactFit(1, 0, 0),
+                CaptionViewportPolicy.compactFit(new Bounds(18, 43, 241, 125), area));
+    }
+
+    @Test
+    public void compactPlayerScalesTheWholeOverflowingGroupAndKeepsItsBottomAnchor() {
+        var group = new Bounds(40, -30, 220, 130);
+        var small = new Bounds(0, 20, 260, 120);
+        var fit = CaptionViewportPolicy.compactFit(group, small);
+        assertEquals(0.625f, fit.scale(), 0f);
+        assertEquals(20f, fit.y(group.top()), .001f);
+        assertEquals(120f, fit.y(group.bottom()), .001f);
+        assertEquals(130f, fit.x(130), .001f);
+        assertEquals(25f, fit.y(70) - fit.y(30), .001f);
+        assertEquals(new CompactFit(1, 0, 0),
+                CaptionViewportPolicy.compactFit(group, new Bounds(0, -40, 300, 160)));
+    }
+
+    @Test
+    public void compactPlayerRepositionsAnAlreadyFittingWindowWithoutShrinkingIt() {
+        var fit = CaptionViewportPolicy.compactFit(new Bounds(-8, 72, 102, 104), new Bounds(0, 0, 130, 100));
+        assertEquals(new CompactFit(1, 8, -4), fit);
+        assertEquals(new CompactFit(1, 0, 0),
+                CaptionViewportPolicy.compactFit(new Bounds(0, 0, 100, 30), new Bounds(0, 0, 0, 0)));
+    }
+
+
+
+
+
+
+    @Test
+    public void verticalBoundsPreserveNativeSafeMarginsAndViewportPadding() {
+        assertEquals(new CaptionViewportPolicy.VerticalBounds(20, 88),
+                CaptionViewportPolicy.verticalBounds(100, 20, 4, 7, 81));
+        assertEquals(new CaptionViewportPolicy.VerticalBounds(7, 76),
+                CaptionViewportPolicy.verticalBounds(100, 3, 24, 7, 81));
+    }
+
+
+
+    @Test
+    public void fitsPillarboxedAndLetterboxedVideosInsideThePlayer() {
+        assertEquals(new CaptionViewportPolicy.Bounds(240, 0, 1680, 1080),
+                CaptionViewportPolicy.fit(1920, 1080, 4 / 3d));
+        assertEquals(new CaptionViewportPolicy.Bounds(0, 145, 1080, 755),
+                CaptionViewportPolicy.fit(1080, 900, 108 / 61d));
+        assertNull(CaptionViewportPolicy.fit(1920, 1080, 0));
+    }
+
+    @Test
+    public void clipsTransformedContentToTheActivePane() {
+        var pane = new CaptionViewportPolicy.Bounds(100, 20, 1300, 820);
+        var zoom = new CaptionViewportPolicy.Bounds(-100, -60, 1500, 900);
+        assertEquals(pane, zoom.intersect(pane));
+        var otherPane = new CaptionViewportPolicy.Bounds(1350, 20, 1700, 820);
+        assertNull(pane.intersect(otherPane));
+        assertEquals(1199, new CaptionViewportPolicy.Bounds(100.25f, 20, 1300.75f, 820).pixelWidth());
+    }
+
+    @Test
+    public void limitsTheWindowToTheVisibleVideoWidth() {
+        assertEquals(1440, CaptionViewportPolicy.limitWindowWidth(1920, 1440, 42));
+        assertEquals(900, CaptionViewportPolicy.limitWindowWidth(900, 1440, 42));
+        assertEquals(1920, CaptionViewportPolicy.limitWindowWidth(1920, 0, 42));
+        assertEquals(100, CaptionViewportPolicy.limitWindowWidth(100, 10, 42));
+        assertEquals(12, CaptionViewportPolicy.limitWindowWidth(12, 1440, 12));
+        assertEquals(100, CaptionViewportPolicy.overlayWidth(90, 100, 12));
+        assertEquals(102, CaptionViewportPolicy.overlayWidth(90, 120, 12));
+    }
+
+    @Test
+    public void measuredWindowFitsBothVideoEdgesAfterCentering() {
+        var video = new CaptionViewportPolicy.Bounds(245.5f, 0, 1685.5f, 1080);
+        int width = CaptionViewportPolicy.limitWindowWidth(1920, video.pixelWidth(), 42);
+        int left = CaptionViewportPolicy.centeredWindowLeft(video, 240, width);
+        assertEquals(1439, width);
+        assertEquals(246, left);
+        assertTrue(left >= video.left());
+        assertTrue(left + width <= video.right());
+    }
+
+    @Test
+    public void retainedVideoIdDoesNotRequestAnotherMeasurement() {
+        CaptionViewportPolicy policy = new CaptionViewportPolicy();
+        assertTrue(policy.select(A));
+        assertFalse(policy.select(A));
+        assertTrue(policy.select(B));
+        assertTrue(policy.select(""));
+        assertFalse(policy.select(""));
+    }
+
 
     @Test public void scalesEverySliderStepRelativeToNativeFont() {
         for (int percent = 30; percent <= 150; percent += 5) {
@@ -58,6 +169,22 @@ public class CaptionViewportPolicyTest {
         assertEquals(1638, p.height(2184, 1968, true, false));
         p.select("unknown0001");
         assertEquals(1968, p.height(2184, 1968, true, false));
+    }
+
+    @Test
+    public void onlyChangedSelectedGeometryRequestsRemeasure() {
+        CaptionViewportPolicy p = new CaptionViewportPolicy();
+        p.select(A);
+        assertTrue(p.record(A, 1920, 1080));
+        assertFalse(p.record(A, 1280, 720));
+        assertFalse(p.record(A, 0, 1080));
+        assertFalse(p.record(B, 1440, 1080));
+        assertTrue(p.record(A, 2048, 1080));
+
+        p.select(B);
+        assertEquals(1638, p.height(2184, 1968, true, false));
+        assertFalse(p.record(A, 1920, 1080));
+        assertTrue(p.record(B, 1920, 1080));
     }
 
     @Test

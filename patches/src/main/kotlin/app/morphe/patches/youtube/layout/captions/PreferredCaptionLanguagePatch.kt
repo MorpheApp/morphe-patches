@@ -299,6 +299,16 @@ internal val preferredCaptionLanguagePatch = patch(
 
             addSourceGetter("patch_getCaptionTranslationSource", translationSourceMethod)
             addSourceGetter("patch_getCurrentAudioCaptionSource", defaultSourceMethod.toString())
+
+            // The tracks manager is replaced for each video, so it identifies the current track list.
+            addPatchInterface(
+                EXTENSION_SUBTITLE_MANAGER_INTERFACE,
+                "patch_getCaptionCatalogIdentity",
+                """
+                    iget-object v0, p0, $tracksManagerField
+                    return-object v0
+                """
+            )
         }
 
         // Override the default caption track.

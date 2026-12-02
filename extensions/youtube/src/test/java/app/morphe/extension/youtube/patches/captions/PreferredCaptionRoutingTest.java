@@ -37,6 +37,15 @@ public class PreferredCaptionRoutingTest {
                 List.of(), translated, null, target, Locale.ENGLISH);
     }
 
+    @Test public void rememberedOnSkipsPseudoTracksWhenNativeSelectionWasOff() {
+        Track off = new Track(PreferredCaptionLanguagePatch.DISABLE_OPTION, "-");
+        Track translate = new Track(PreferredCaptionLanguagePatch.AUTO_TRANSLATE_OPTION, "");
+        Track english = new Track("en", ".en");
+        assertSame(english, PreferredCaptionLanguagePatch.firstDisplayableTrack(List.of(off, translate, english)));
+        assertNull(PreferredCaptionLanguagePatch.firstDisplayableTrack(List.of(off, translate)));
+        assertNull(PreferredCaptionLanguagePatch.firstDisplayableTrack(null));
+    }
+
     @Test public void selectsAnExistingTranslation() {
         Track english = new Track("en", "ta.ar.en");
         Track turkish = new Track("tr", "ta.ar.tr");
@@ -48,7 +57,29 @@ public class PreferredCaptionRoutingTest {
         Track regional = new Track("pt-PT", "ta.en.pt-PT");
         assertSame(regional, find(List.of(generic, regional), "pt-PT"));
         assertSame(generic, find(List.of(generic), "pt-PT"));
+        assertNull(find(List.of(new Track("pt-BR", "ta.en.pt-BR")), "pt-PT"));
     }
+
+    @Test public void exactDirectTrackWinsOverGenericAuthoredAndAuthoredWinsAnExactTie() {
+        Track generic = new Track("en", ".en");
+        Track exactAsr = new Track("en-GB", "a.en-GB");
+        Track exactAuthored = new Track("en-GB", ".en-GB");
+        assertSame(exactAsr, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                List.of(generic, exactAsr), "en-GB", true));
+        assertSame(exactAuthored, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                List.of(generic, exactAsr, exactAuthored), "en-GB", true));
+    }
+
+    @Test public void genericVariantWinsOverSiblingAndConflictingScriptsDoNotMatch() {
+        Track frenchCanadian = new Track("fr-CA", "ta.en.fr-CA");
+        Track french = new Track("fr", "ta.en.fr");
+        assertSame(french, find(List.of(frenchCanadian, french), "fr-FR"));
+        assertNull(find(List.of(new Track("sr-Latn", "ta.en.sr-Latn")), "sr-Cyrl"));
+    }
+
+
+
+
 
     @Test public void missingTargetDoesNotSelectAnotherLanguage() {
         Track french = new Track("fr", "ta.en.fr");
@@ -104,6 +135,20 @@ public class PreferredCaptionRoutingTest {
             return new Source(language, url, vss);
         }
     }
+
+    @Test public void originalPreferenceUsesOnlyDirectTracksOfTheSameVideo() {
+        var authored = new Source("ja", "https://www.youtube.com/api/timedtext?v=P6pcTK0wTYA&lang=ja", ".ja");
+        var asr = new Source("ja", authored.url + "&kind=asr", "a.ja");
+        var dubbed = new Source("en", "https://www.youtube.com/api/timedtext?v=P6pcTK0wTYA&lang=en", ".en");
+        var translated = new Source("ja", dubbed.url + "&tlang=ja", "t.en.ja");
+        var anotherVideo = new Source("ja", authored.url.replace("P6pcTK0wTYA", "bYsvNgA-tEE"), ".ja");
+        assertSame(authored, PreferredCaptionLanguagePatch.findOriginalTrack(
+                List.of(dubbed, translated, asr, anotherVideo, authored), "P6pcTK0wTYA", "ja"));
+        assertSame(asr, PreferredCaptionLanguagePatch.findOriginalTrack(
+                List.of(dubbed, translated, asr, anotherVideo), "P6pcTK0wTYA", "ja"));
+        assertNull(PreferredCaptionLanguagePatch.findOriginalTrack(
+                List.of(dubbed, translated, anotherVideo), "P6pcTK0wTYA", "ja"));
+    }
     private static PreferredCaptionLanguagePatch.CaptionTrackInterface source(List<PreferredCaptionLanguagePatch.CaptionTrackInterface> tracks,
             PreferredCaptionLanguagePatch.CaptionTrackInterface currentAudio) {
         return PreferredCaptionLanguagePatch.blockTranslationSource(new PreferredCaptionLanguagePatch.SubtitleManagerInterface() {
@@ -114,6 +159,7 @@ public class PreferredCaptionRoutingTest {
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return currentAudio; }
             public List<String> patch_getCaptionAudioTrackIds() { return null; }
             public String patch_getCurrentCaptionAudioTrackId() { return null; }
+            public Object patch_getCaptionCatalogIdentity() { return this; }
         }, null);
     }
     @Test public void sourceTranslationUsesTheValidatedCurrentAudioAsr() {
@@ -141,6 +187,7 @@ public class PreferredCaptionRoutingTest {
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return null; }
             public List<String> patch_getCaptionAudioTrackIds() { return null; }
             public String patch_getCurrentCaptionAudioTrackId() { return null; }
+            public Object patch_getCaptionCatalogIdentity() { return this; }
         };
         assertSame(authored, PreferredCaptionLanguagePatch.blockTranslationSource(manager, authored));
         assertSame(asr, PreferredCaptionLanguagePatch.blockTranslationSource(manager, asr));
@@ -163,6 +210,7 @@ public class PreferredCaptionRoutingTest {
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return null; }
             public List<String> patch_getCaptionAudioTrackIds() { return null; }
             public String patch_getCurrentCaptionAudioTrackId() { return null; }
+            public Object patch_getCaptionCatalogIdentity() { return this; }
         };
         assertSame(english, PreferredCaptionLanguagePatch.blockTranslationSource(manager, translated));
         Source missing = new Source("fr", english.url.replace("a.en", "a.es").replace("lang=en", "lang=es") + "&tlang=fr", "ta.es.fr");
@@ -181,6 +229,7 @@ public class PreferredCaptionRoutingTest {
             public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return turkish; }
             public List<String> patch_getCaptionAudioTrackIds() { return null; }
             public String patch_getCurrentCaptionAudioTrackId() { return null; }
+            public Object patch_getCaptionCatalogIdentity() { return this; }
         };
         assertSame(turkish, PreferredCaptionLanguagePatch.blockTranslationSource(manager, turkish));
         assertSame(turkish, PreferredCaptionLanguagePatch.blockTranslationSource(manager, null));

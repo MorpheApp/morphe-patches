@@ -37,6 +37,13 @@ public class PreferredCaptionLanguagePatch {
         // Methods are added during patching.
 
         /**
+         * @return Tracks manager of the current video, used only to compare identity.
+         *         Null if no video is loaded.
+         */
+        @Nullable
+        Object patch_getCaptionCatalogIdentity();
+
+        /**
          * @return Direct caption tracks, including the disable and auto-translate pseudo options.
          *         Null if no video is loaded.
          */
@@ -405,7 +412,7 @@ public class PreferredCaptionLanguagePatch {
                 return track;
             }
             if (StableCaptionBlocks.isEnabled() && (track == null || isExplicitlyDisabled(track))) {
-                CaptionTracks.onSelectedTrack(null);
+                CaptionTracks.onSelectionCleared(subtitleManager);
                 return track;
             }
             Logger.printDebug(() -> "onSetSubtitleTrack track: " + track

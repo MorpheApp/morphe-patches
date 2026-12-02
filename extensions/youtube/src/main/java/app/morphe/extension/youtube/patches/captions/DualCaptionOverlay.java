@@ -40,15 +40,16 @@ import app.morphe.extension.shared.ui.Dim;
 public final class DualCaptionOverlay extends LinearLayout {
     private static final Map<View, WeakReference<DualCaptionOverlay>> layers = new WeakHashMap<>();
 
-    /**
-     * Space between the languages, as a fraction of the text size.
-     */
-    private static final float LANGUAGE_MARGIN_TEXT_SIZE = .28f;
+    static final int PART_PADDING = Dim.dp2;
+    /** Space between the languages, as a fraction of the text size. */
+    static final float LANGUAGE_MARGIN_TEXT_SIZE = .28f;
 
     private final Part primary, secondary;
     private final Map<View, Float> originalAlphas = new WeakHashMap<>();
     private boolean active, sizeNotified;
-    private int requestedWidth;
+    private boolean hasWindowBackgroundColor;
+    private int windowBackgroundColor;
+    private int requestedWidth, widthCap, contentWidthLimit;
     private WeakReference<CaptionSession> session = new WeakReference<>(null);
     private long firstKey = Long.MIN_VALUE, secondKey = Long.MIN_VALUE;
 
@@ -79,16 +80,17 @@ public final class DualCaptionOverlay extends LinearLayout {
     }
 
     @SuppressLint("NewApi")
-    static void show(View view, String first, String second, TextPaint paint, int width,
+    static void show(View view, String first, String second, TextPaint paint, int textWidth, int contentWidth,
             CaptionSession session, long firstKey, long secondKey, boolean complete) {
-        show(view, first, second, paint, width, session, firstKey, secondKey, complete, true, true);
+        show(view, first, second, paint, textWidth, contentWidth, session, firstKey, secondKey, complete, true, true);
     }
 
     @SuppressLint("NewApi")
-    static void show(View view, String first, String second, TextPaint paint, int width,
+    static void show(View view, String first, String second, TextPaint paint, int textWidth, int contentWidth,
             CaptionSession session, long firstKey, long secondKey, boolean complete,
             boolean primarySlot, boolean secondarySlot) {
         if (!(view instanceof ViewGroup group) || !(view instanceof StableCaptionBlocks.Window window)) return;
+        int width = CaptionViewportPolicy.overlayWidth(textWidth, contentWidth, PART_PADDING * 2);
         DualCaptionOverlay layer = get(view);
         if (layer == null) {
             layer = new DualCaptionOverlay(view.getContext());
@@ -98,28 +100,59 @@ public final class DualCaptionOverlay extends LinearLayout {
         CaptioningManager manager =
                 (CaptioningManager) view.getContext().getSystemService(Context.CAPTIONING_SERVICE);
         CaptioningManager.CaptionStyle style = manager.getUserStyle();
-        layer.setBackgroundColor(style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT);
+        int windowBackground = style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT;
+        if (!layer.hasWindowBackgroundColor || layer.windowBackgroundColor != windowBackground) {
+            layer.setBackgroundColor(windowBackground);
+            layer.windowBackgroundColor = windowBackground;
+            layer.hasWindowBackgroundColor = true;
+        }
         boolean newSession = layer.session.get() != session;
-        boolean reset = newSession || layer.requestedWidth != width
+        boolean reset = newSession || layer.widthCap != width
                 || !layer.primary.paint.equalsForTextMeasurement(paint);
         if (newSession) {
             layer.session = new WeakReference<>(session);
             layer.sizeNotified = false;
         }
-        layer.requestedWidth = width;
+        layer.widthCap = width;
+        layer.contentWidthLimit = contentWidth;
+        boolean wasVisible = layer.getVisibility() == VISIBLE;
+        int previousRequestedWidth = layer.requestedWidth;
         int backgroundColor = window.patch_getCaptionBackgroundColor();
         layer.primary.setVisibility(primarySlot ? VISIBLE : GONE);
         layer.secondary.setVisibility(secondarySlot ? VISIBLE : GONE);
-        layer.primary.configure(first, paint, style, backgroundColor, reset || layer.firstKey != firstKey, !complete);
-        layer.secondary.configure(second, paint, style, backgroundColor, reset || layer.secondKey != secondKey, !complete);
+        boolean primaryNeedsLayout = layer.primary.configure(first, paint, style, backgroundColor,
+                reset || layer.firstKey != firstKey, !complete);
+        boolean secondaryNeedsLayout = layer.secondary.configure(second, paint, style, backgroundColor,
+                reset || layer.secondKey != secondKey, !complete);
+        layer.requestedWidth = automaticGroupWidth(layer.primary, layer.secondary, width,
+                CaptionViewportPatch.usesAutomaticWidth(view), complete);
         layer.firstKey = firstKey;
         layer.secondKey = secondKey;
-        ((LayoutParams) layer.secondary.getLayoutParams()).topMargin =
-                primarySlot && secondarySlot
-                        ? Math.max(Dim.dp4, Math.round(paint.getTextSize() * LANGUAGE_MARGIN_TEXT_SIZE)) : 0;
-        layer.forceLayout();
+        int gap = primarySlot && secondarySlot
+                ? Math.max(Dim.dp4, Math.round(paint.getTextSize() * LANGUAGE_MARGIN_TEXT_SIZE)) : 0;
+        LayoutParams secondaryParams = (LayoutParams) layer.secondary.getLayoutParams();
+        boolean gapChanged = secondaryParams.topMargin != gap;
+        secondaryParams.topMargin = gap;
+        boolean layoutChanged = primaryNeedsLayout || secondaryNeedsLayout || gapChanged
+                || previousRequestedWidth != layer.requestedWidth;
+        // A GONE to VISIBLE change already requests a layout of the parent.
+        if (wasVisible && layoutChanged) layer.forceLayout();
         layer.active = true;
-        layer.setVisibility(VISIBLE);
+        if (!wasVisible) layer.setVisibility(VISIBLE);
+    }
+
+    static int automaticGroupWidth(Part primary, Part secondary, int cap, boolean automatic, boolean complete) {
+        primary.setAutomaticWidth(automatic);
+        secondary.setAutomaticWidth(automatic);
+        if (!automatic || cap <= 0) return cap;
+        int first = primary.getVisibility() == GONE ? 0 : primary.automaticBoxWidth(cap);
+        int second = secondary.getVisibility() == GONE ? 0 : secondary.automaticBoxWidth(cap);
+        int width = Math.max(1, Math.max(first, second));
+        if (complete && first > 0 && second > 0 && first != second
+                && !primary.text.isEmpty() && !secondary.text.isEmpty()) {
+            (first < second ? primary : secondary).trySharedWidth(width);
+        }
+        return width;
     }
 
     /** A pending blank translation is not an obstacle for an authored native window. */
@@ -159,7 +192,7 @@ public final class DualCaptionOverlay extends LinearLayout {
             final int paddedHeight = layer.getMeasuredHeight() + view.getPaddingTop() + view.getPaddingBottom();
             if (view.getParent() instanceof View parent) {
                 final int height = parent.getHeight() - parent.getPaddingTop() - parent.getPaddingBottom();
-                if (height > 0 && paddedHeight > height) {
+                if (height > 0 && paddedHeight > height && !CaptionViewportPatch.isCompactCaptionViewport()) {
                     // The native children already contain the full primary translation.
                     begin(view);
                     if (!layer.sizeNotified) {
@@ -170,8 +203,11 @@ public final class DualCaptionOverlay extends LinearLayout {
                 }
             }
 
+            final int padding = view.getPaddingLeft() + view.getPaddingRight();
+            final int windowLimit = layer.contentWidthLimit + padding;
+            final int expandedWidth = Math.max(view.getMeasuredWidth(), width + padding);
             window.patch_setCaptionMeasuredSize(
-                    Math.max(view.getMeasuredWidth(), width + view.getPaddingLeft() + view.getPaddingRight()),
+                    Math.min(windowLimit, expandedWidth),
                     Math.max(view.getMeasuredHeight(), paddedHeight));
             place(layer, view, view.getMeasuredWidth(), view.getMeasuredHeight());
 
@@ -216,11 +252,18 @@ public final class DualCaptionOverlay extends LinearLayout {
      * if the overlay shrinks while their size stays the same.
      */
     public static void afterViewportLayout(View view) {
-        if (!StableCaptionBlocks.isEnabled()) return;
+        final boolean blocksEnabled = StableCaptionBlocks.isEnabled();
         try {
             if (view instanceof ViewGroup parent) {
-                for (int i = 0; i < parent.getChildCount(); i++) afterLayout(parent.getChildAt(i));
-                NativeCaptionPlacement.afterLayout(parent);
+                boolean compact = CaptionViewportPatch.isCompactCaptionViewport();
+                CompactCaptionLayout.restore(parent);
+                CaptionViewportPatch.onViewportLayout(parent);
+                if (blocksEnabled) {
+                    for (int i = 0; i < parent.getChildCount(); i++) afterLayout(parent.getChildAt(i));
+                    NativeCaptionPlacement.afterLayout(parent, compact);
+                }
+                if (CaptionViewportPatch.isRegularCaptionViewport()) CaptionPosition.alignHorizontally(parent);
+                if (compact) CompactCaptionLayout.fit(parent);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "afterViewportLayout failure", ex);
@@ -240,54 +283,146 @@ public final class DualCaptionOverlay extends LinearLayout {
     /**
      * Drawing each language independently preserves per-paragraph wrapping and direction.
      */
-    private static final class Part extends View {
+    static final class Part extends View {
         private final TextPaint paint = new TextPaint();
         private final Paint background = new Paint(Paint.ANTI_ALIAS_FLAG);
         private String text = "";
         private CaptioningManager.CaptionStyle style;
         private StaticLayout layout;
+        private StaticLayout automaticLayout;
+        @Nullable private StaticLayout sharedLayout;
+        private int sharedWidth;
+        private int pendingHeightWidth, pendingHeight;
         private final float padding;
         private final boolean bottom;
         private boolean pending;
+        private boolean balanced = true;
+        private boolean automaticWidth;
+        private int automaticLimit;
         private int slotHeight;
 
         Part(Context context, boolean bottom) {
             super(context);
             this.bottom = bottom;
-            padding = Dim.dp2;
+            padding = PART_PADDING;
         }
 
-        void configure(String text, TextPaint source, CaptioningManager.CaptionStyle style,
+        boolean configure(String text, TextPaint source, CaptioningManager.CaptionStyle style,
                 int backgroundColor, boolean reset, boolean pending) {
-            if (reset) slotHeight = 0;
+            boolean textChanged = !this.text.equals(text);
+            boolean metricsChanged = !paint.equalsForTextMeasurement(source)
+                    || paint.baselineShift != source.baselineShift || paint.density != source.density;
+            boolean pendingChanged = this.pending != pending;
+            boolean styleChanged = !sameCaptionStyle(this.style, style);
+            boolean foregroundChanged = paint.getColor() != style.foregroundColor;
+            boolean lineBackgroundChanged = background.getColor() != backgroundColor;
+            boolean visualChanged = textChanged || metricsChanged || styleChanged
+                    || foregroundChanged || lineBackgroundChanged;
+            boolean layoutChanged = reset || metricsChanged || textChanged || pendingChanged || layout == null;
+            if (reset || metricsChanged) slotHeight = 0;
+            if (metricsChanged) pendingHeightWidth = 0;
+            if (textChanged || metricsChanged) clearLayout();
             this.pending = pending;
+            if (textChanged) setContentDescription(text);
             this.text = text;
             this.style = style;
             paint.set(source);
             paint.setColor(style.foregroundColor);
             background.setColor(backgroundColor);
-            setContentDescription(text);
-            forceLayout();
+            if (layoutChanged) forceLayout();
+            if (visualChanged) invalidate();
+            return layoutChanged;
         }
 
+        private static boolean sameCaptionStyle(CaptioningManager.CaptionStyle first,
+                                                CaptioningManager.CaptionStyle second) {
+            return first == second || first != null && second != null
+                    && first.foregroundColor == second.foregroundColor
+                    && first.backgroundColor == second.backgroundColor
+                    && first.edgeType == second.edgeType
+                    && first.edgeColor == second.edgeColor;
+        }
+
+        void useBalancedWrapping(boolean balanced) {
+            if (this.balanced != balanced) {
+                clearLayout();
+                slotHeight = 0;
+            }
+            this.balanced = balanced;
+        }
+
+        void setAutomaticWidth(boolean automatic) {
+            if (automaticWidth == automatic) return;
+            automaticWidth = automatic;
+            clearLayout();
+            slotHeight = 0;
+            pendingHeightWidth = 0;
+        }
+
+        private void clearLayout() {
+            layout = null;
+            automaticLayout = null;
+            sharedLayout = null;
+            sharedWidth = 0;
+        }
+
+        int automaticBoxWidth(int cap) {
+            int totalPadding = Math.round(padding * 2);
+            int limit = Math.max(1, cap - totalPadding);
+            if (automaticLayout == null || automaticLimit != limit) {
+                automaticLimit = limit;
+                int preferred = StableCaptionBlocks.preferredReadingWidth(limit, paint);
+                // Reuse the chosen layout. At most the target, one expansion and the safety cap are measured.
+                StaticLayout[] sampled = new StaticLayout[1];
+                int width = StableCaptionBlockPolicy.automaticDisplayWidth(preferred, limit, candidate -> {
+                    StaticLayout measured = StableCaptionBlocks.blockLayout(text, paint, candidate)
+                            .setIncludePad(true).build();
+                    sampled[0] = measured;
+                    return StableCaptionBlocks.layoutLines(measured);
+                });
+                automaticLayout = sampled[0].getWidth() == width ? sampled[0]
+                        : StableCaptionBlocks.blockLayout(text, paint, width).setIncludePad(true).build();
+                sharedWidth = 0;
+                sharedLayout = null;
+            }
+            layout = automaticLayout;
+            return Math.min(cap, layout.getWidth() + totalPadding);
+        }
+
+        private void trySharedWidth(int groupWidth) {
+            int ownWidth = layout.getWidth();
+            int target = CaptionViewportPolicy.sharedSingleLineWidth(ownWidth, layout.getLineCount(),
+                    groupWidth - Math.round(padding * 2));
+            if (target <= ownWidth || text.indexOf('\n') >= 0) return;
+            if (sharedWidth != target) {
+                sharedWidth = target;
+                StaticLayout candidate = StableCaptionBlocks.blockLayout(text, paint, target)
+                        .setIncludePad(true).build();
+                sharedLayout = candidate.getLineCount() == 1 && candidate.getLineMax(0) <= target
+                        ? candidate : null;
+            }
+            if (sharedLayout != null) layout = sharedLayout;
+        }
+
+        @SuppressWarnings("deprecation")
         @SuppressLint("WrongConstant")
         @Override
         protected void onMeasure(int widthSpec, int heightSpec) {
             final int width = Math.max(1, MeasureSpec.getSize(widthSpec) - Math.round(padding * 2));
-            layout =
-                    StaticLayout.Builder.obtain(text, 0, text.length(), paint, width)
-                            .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                            .setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED)
-                            .setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE)
-                            .setIncludePad(true)
-                            .build();
+            if (layout == null || (automaticWidth ? layout.getWidth() > width : layout.getWidth() != width)) {
+                layout = balanced
+                        ? StableCaptionBlocks.blockLayout(text, paint, width).setIncludePad(true).build()
+                        : new StaticLayout(text, paint, width, Layout.Alignment.ALIGN_CENTER, 1, 0, true);
+            }
             // Pending translations may arrive mid-cue. Keep their slots until the next cue
             // so completing a translation cannot move text that is already being read.
-            final int height = pending
-                    ? StaticLayout.Builder.obtain("\n", 0, 1, paint, width)
-                            .setIncludePad(true).build().getHeight()
-                    : layout.getHeight();
-            slotHeight = Math.max(slotHeight, Math.max(layout.getHeight(), height));
+            if (pending && pendingHeightWidth != width) {
+                pendingHeight = StaticLayout.Builder.obtain("\n", 0, 1, paint, width)
+                        .setIncludePad(true).build().getHeight();
+                pendingHeightWidth = width;
+            }
+            slotHeight = Math.max(slotHeight, layout.getHeight());
+            if (pending) slotHeight = Math.max(slotHeight, pendingHeight);
             setMeasuredDimension(
                     MeasureSpec.getSize(widthSpec),
                     slotHeight + Math.round(padding * 2));
@@ -298,7 +433,8 @@ public final class DualCaptionOverlay extends LinearLayout {
             if (layout == null || text.isEmpty()) return;
             canvas.save();
             canvas.translate(
-                    padding, bottom ? getHeight() - padding - layout.getHeight() : padding);
+                    automaticWidth ? (getWidth() - layout.getWidth()) / 2f : padding,
+                    bottom ? getHeight() - padding - layout.getHeight() : padding);
             for (int line = 0; line < layout.getLineCount(); line++)
                 canvas.drawRoundRect(
                         layout.getLineLeft(line) - padding,

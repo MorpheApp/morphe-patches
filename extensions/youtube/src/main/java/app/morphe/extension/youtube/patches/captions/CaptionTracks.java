@@ -43,12 +43,14 @@ public final class CaptionTracks {
      */
     private static final long UPLOADED_TRACK_TIMEOUT_MS = 5000;
 
-    private static final Map<StableCaptionBlocks.Timeline, Object> nativeSourceRequests = new WeakHashMap<>();
+    private static final Map<StableCaptionBlocks.Timeline, NativeRequest> nativeSourceRequests = new WeakHashMap<>();
     private static final ThreadLocal<Track> parsing = new ThreadLocal<>();
     private static final List<WeakReference<StableCaptionBlocks.State>> translatedStates = new ArrayList<>();
 
     @Nullable
-    private static String video, source, selectedInputLanguage;
+    private static volatile String video;
+    @Nullable
+    private static String source, selectedInputLanguage;
     @Nullable
     private static String requestedSource, requestedTarget;
     private static boolean selectionDisabled;
@@ -66,6 +68,8 @@ public final class CaptionTracks {
      * Native caption track handler. Methods are added during patching.
      */
     public interface CaptionTrackHandlerInterface {
+        PreferredCaptionLanguagePatch.SubtitleManagerInterface patch_getCaptionManager();
+
         /**
          * Requests a track with the native loader, without selecting it.
          */
@@ -85,6 +89,8 @@ public final class CaptionTracks {
     record UploadedCandidate(Object track, String language, String video) {}
 
     private record UploadedLoad(UploadedCandidate candidate, boolean primary) {}
+    private record UploadedPlan(String primary, String secondary, @Nullable String firstSource,
+                                @Nullable String secondSource) {}
 
     /**
      * Uploaded tracks of the output languages, requested with the next track selection.
@@ -98,8 +104,44 @@ public final class CaptionTracks {
     private static UploadedCaptionPair uploaded;
     private static Object uploadedToken = new Object();
     @Nullable
-    private static String uploadedKey;
+    private static UploadedPlan uploadedKey;
     private static WeakReference<CaptionTrackHandlerInterface> uploadedHandler = new WeakReference<>(null);
+    private static WeakReference<CaptionTrackHandlerInterface> selectedHandler = new WeakReference<>(null);
+    private static WeakReference<Object> uploadedCatalog = new WeakReference<>(null);
+    @Nullable
+    private static NativeRequest nativeRequest;
+
+    /**
+     * Track request of the selected native handler, and the caption track list it was made for.
+     * A response is only used if the handler still has the same request and track list.
+     */
+    record NativeRequest(WeakReference<Object> handler, WeakReference<Object> request, WeakReference<Object> catalog) {
+        boolean isInstalled() {
+            if (!(handler.get() instanceof CaptionTrackHandlerInterface owner)) return false;
+            var manager = owner.patch_getCaptionManager();
+            Object expectedCatalog = catalog.get();
+            return expectedCatalog != null && manager != null
+                    && manager.patch_getCaptionCatalogIdentity() == expectedCatalog;
+        }
+
+        boolean matches(Object owner, @Nullable Object incoming, @Nullable Object currentCatalog) {
+            return incoming != null && currentCatalog != null && handler.get() == owner
+                    && request.get() == incoming && catalog.get() == currentCatalog
+                    && (!(owner instanceof CaptionTrackHandlerInterface) || isInstalled());
+        }
+    }
+
+    static synchronized boolean isCurrentPresentation(StableCaptionBlocks.State state) {
+        return state.nativeRequest == null
+                || state.nativeRequest == nativeRequest && nativeRequest.isInstalled();
+    }
+
+    @Nullable
+    static synchronized CaptionSession currentTranslation(StableCaptionBlocks.State state) {
+        CaptionSession session = state.translation;
+        return session != null && session == translatedSession && session.isActive()
+                && state.nativeRequest != null && isCurrentPresentation(state) ? session : null;
+    }
 
     private CaptionTracks() {}
 
@@ -144,6 +186,26 @@ public final class CaptionTracks {
                 && AutoTranslateCaptionsPatch.translationLanguage(Settings.SECONDARY_CAPTION_LANGUAGE.get()) != null;
     }
 
+    /**
+     * @return Status of the secondary language of the selected track, for the captions menu.
+     */
+    static synchronized CaptionSession.SecondaryStatus secondaryStatus() {
+        if (!Settings.DUAL_CAPTIONS_ENABLED.get() || !hasSecondaryLanguage() || !isSelectedVideo(video)
+                || nativeRequest == null || !nativeRequest.isInstalled()) {
+            return CaptionSession.SecondaryStatus.NONE;
+        }
+        if (uploadedEnabled() && secondaryUploadPlanned) {
+            return uploaded == null || uploaded.second() == null
+                    ? CaptionSession.SecondaryStatus.PREPARING : CaptionSession.SecondaryStatus.NONE;
+        }
+        for (WeakReference<StableCaptionBlocks.State> reference : translatedStates) {
+            StableCaptionBlocks.State state = reference.get();
+            CaptionSession session = state == null ? null : currentTranslation(state);
+            if (session != null) return session.secondaryStatus();
+        }
+        return CaptionSession.SecondaryStatus.NONE;
+    }
+
     static boolean dualCaptionEnabled() {
         return Settings.DUAL_CAPTIONS_ENABLED.get() && hasSecondaryLanguage();
     }
@@ -160,7 +222,6 @@ public final class CaptionTracks {
      * The native selection is applied again, but a cached original track may not load again.
      */
     static void setDualCaptionsEnabled(boolean enabled) {
-        long playbackTime = Utils.isCurrentlyOnMainThread() ? VideoInformation.getVideoTime() : -1;
         Map<StableCaptionBlocks.State, Long> cached = new LinkedHashMap<>();
         synchronized (CaptionTracks.class) {
             if (!enabled && translatedSession != null && source != null
@@ -172,8 +233,8 @@ public final class CaptionTracks {
             for (WeakReference<StableCaptionBlocks.State> reference : translatedStates) {
                 StableCaptionBlocks.State state = reference.get();
                 CaptionSession translation = state == null ? null : state.translation;
-                if (state != null && state.captured != null && translation != null) {
-                    cached.put(state, playbackTime >= 0 ? playbackTime : translation.playbackTime());
+                if (state != null && state.captured != null && translation != null && isCurrentPresentation(state)) {
+                    cached.put(state, translation.playbackTime());
                 }
             }
             invalidateTranslation();
@@ -185,7 +246,7 @@ public final class CaptionTracks {
             for (Map.Entry<StableCaptionBlocks.State, Long> entry : cached.entrySet()) {
                 StableCaptionBlocks.State state = entry.getKey();
                 Captured captured = state.captured;
-                if (captured == null) continue;
+                if (captured == null || !isCurrentPresentation(state)) continue;
                 Track previous = captured.track;
                 if (!isCurrent(previous) || (enabled && previous.translated)) continue;
 
@@ -280,10 +341,11 @@ public final class CaptionTracks {
             return null;
         }
         try {
-            String key = sourceIdentity(track);
+            var parameters = AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl());
+            String key = sourceIdentity(track, parameters);
             if (key == null) return null;
 
-            var parameters = Objects.requireNonNull(AutoTranslateCaptionsPatch.captionParameters(track.patch_getUrl()));
+            Objects.requireNonNull(parameters);
             final boolean translated = parameters.containsKey("tlang");
             String secondary = secondaryLanguage();
             // A single language keeps the text and clock of the track. A translated response
@@ -311,6 +373,8 @@ public final class CaptionTracks {
 
         PreferredCaptionLanguagePatch.forgetSelectionForVideo(id);
         invalidateUploaded();
+        selectedHandler.clear();
+        nativeRequest = null;
         nativeSourceRequests.clear();
         video = id;
         source = null;
@@ -324,24 +388,23 @@ public final class CaptionTracks {
      * Injection point.
      * Only an actual selection of the player can change the source, never a late response.
      */
-    public static synchronized void onSelectedTrack(@Nullable Object object) {
+    public static synchronized void onSelectedTrack(Object owner, @Nullable Object object) {
         if (!StableCaptionBlocks.isEnabled()) return;
+        if (!(owner instanceof CaptionTrackHandlerInterface handler)) return;
 
         Track track = track(object);
         if (track == null) {
-            if (!dualCaptionEnabled()) {
-                clearRequestedOutput();
-            } else if (translatedSession != null && source != null) {
-                requestedSource = source;
-                requestedTarget = translatedSession.primaryLanguage;
-            }
-            selectionDisabled = true;
-            selectedInputLanguage = null;
-            invalidateTranslation();
+            if (selectedHandler.get() == handler) clearSelection();
             return;
         }
 
         onVideoId(track.video);
+        if (handler != selectedHandler.get() || !track.source.equals(source) || !track.language.equals(selectedInputLanguage)
+                || nativeRequest != null && !nativeRequest.isInstalled()) {
+            nativeRequest = null;
+            invalidateTranslation();
+        }
+        if (handler != selectedHandler.get()) selectedHandler = new WeakReference<>(handler);
         selectionDisabled = false;
         selectedInputLanguage = track.language;
         if (!track.source.equals(requestedSource)) clearRequestedOutput();
@@ -349,6 +412,42 @@ public final class CaptionTracks {
             invalidateTranslation();
         }
         source = track.source;
+    }
+
+    static synchronized void onSelectionCleared(PreferredCaptionLanguagePatch.SubtitleManagerInterface manager) {
+        CaptionTrackHandlerInterface handler = selectedHandler.get();
+        if (handler != null && handler.patch_getCaptionManager() == manager) clearSelection();
+    }
+
+    private static void clearSelection() {
+        nativeRequest = null;
+        if (!dualCaptionEnabled()) {
+            clearRequestedOutput();
+        } else if (translatedSession != null && source != null) {
+            requestedSource = source;
+            requestedTarget = translatedSession.primaryLanguage;
+        }
+        selectionDisabled = true;
+        selectedInputLanguage = null;
+        invalidateTranslation();
+    }
+
+    /** Injection point before the native loader receives the request. */
+    public static synchronized void onNativeRequest(Object owner, Object request) {
+        if (!StableCaptionBlocks.isEnabled() || owner != selectedHandler.get() || selectionDisabled) return;
+        try {
+            Object catalog = ((CaptionTrackHandlerInterface) owner).patch_getCaptionManager().patch_getCaptionCatalogIdentity();
+            if (nativeRequest != null && nativeRequest.matches(owner, request, catalog)) return;
+            nativeRequest = catalog == null ? null : new NativeRequest(
+                    new WeakReference<>(owner), new WeakReference<>(request), new WeakReference<>(catalog));
+        } catch (Exception ex) {
+            Logger.printException(() -> "onNativeRequest failure", ex);
+        }
+    }
+
+    private static boolean isSelectedRequest(Object owner, @Nullable Object request) {
+        return nativeRequest != null && owner instanceof CaptionTrackHandlerInterface handler
+                && nativeRequest.matches(owner, request, handler.patch_getCaptionManager().patch_getCaptionCatalogIdentity());
     }
 
     /**
@@ -362,8 +461,10 @@ public final class CaptionTracks {
         if (selected == null) return false;
 
         onVideoId(selected.video);
+        String output = AutoTranslateCaptionsPatch.getLanguageKey(target);
+        if (selected.source.equals(requestedSource) && output.equals(requestedTarget)) return true;
         requestedSource = selected.source;
-        requestedTarget = AutoTranslateCaptionsPatch.getLanguageKey(target);
+        requestedTarget = output;
 
         List<StableCaptionBlocks.State> cached = new ArrayList<>();
         for (WeakReference<StableCaptionBlocks.State> reference : translatedStates) {
@@ -425,19 +526,20 @@ public final class CaptionTracks {
      * Injection point.
      * Result of a track request. Can be a cached native timeline.
      */
-    public static synchronized void onNativeResult(@Nullable Object request, @Nullable Object result) {
+    public static synchronized void onNativeResult(Object owner, @Nullable Object request, @Nullable Object result) {
         if (!StableCaptionBlocks.isEnabled()) return;
 
         try {
-            if (!(request instanceof TranslatedCaptionPensPatch.CaptionRequestInterface captionRequest)
+            if (!isSelectedRequest(owner, request)
+                    || !(request instanceof TranslatedCaptionPensPatch.CaptionRequestInterface captionRequest)
                     || !(result instanceof StableCaptionBlocks.Timeline timeline)) return;
 
             Track track = track(captionRequest.patch_getCaptionTrack());
             if (track == null || !isCurrent(track)) return;
             StableCaptionBlocks.State state = timeline.patch_getBlockState();
-            if (state == null && dualCaptionEnabled() && !track.automatic && !track.translated
-                    && !(primaryUploadPlanned && secondaryUploadPlanned)) {
-                captureNativeSource(track, timeline);
+            if ((state == null || state.captured == null) && track.secondary != null && !track.translated
+                    && !(hasUploadedTracks() && uploaded.first() != null && uploaded.second() != null)) {
+                captureNativeSource(track, timeline, nativeRequest);
                 return;
             }
             Captured captured = state == null ? null : state.captured;
@@ -445,6 +547,7 @@ public final class CaptionTracks {
                     || !track.source.equals(captured.track.source)
                     || !track.language.equals(captured.track.language)) return;
 
+            state.nativeRequest = nativeRequest;
             attachTranslation(track, captured.policy, state);
         } catch (Exception ex) {
             Logger.printException(() -> "onNativeResult failure", ex);
@@ -467,20 +570,20 @@ public final class CaptionTracks {
                 StableCaptionBlocks.State state = timeline.patch_getBlockState();
                 if (selected == null) return;
                 synchronized (CaptionTracks.class) {
-                    if (handler != uploadedHandler.get() || !isCurrent(selected)) return;
+                    if (!isSelectedRequest(handler, request) || !isCurrent(selected)) return;
                     if (state == null || state.nativeSource && !dualCaptionEnabled()) {
                         // Turning bilingual captions off can install a cached styled primary.
                         if (dualCaptionEnabled()) return;
                     } else if (state.nativePair != null) {
-                        if (!isCurrentNativePair(state.nativePair)) return;
+                        if (!isCurrentMerge(state)) return;
                     } else {
                         CaptionSession translation = state.translation;
-                        if (translation == null || translation != translatedSession
-                                || !translation.isActive()) return;
+                        if (translation == null ? dualCaptionEnabled()
+                                : translation != translatedSession || !translation.isActive()) return;
                     }
                 }
                 final long time = VideoInformation.getVideoTime();
-                if (time >= 0) {
+                if (time >= 0 && Objects.equals(selected.video, VideoInformation.getVideoId())) {
                     ((CaptionTrackHandlerInterface) handler).patch_updateCaption(
                             time, VideoInformation.getPlaybackSpeed());
                 }
@@ -491,16 +594,16 @@ public final class CaptionTracks {
     }
 
     /** Sample immutable native windows off the UI thread; cache source metadata on the parsed result. */
-    private static void captureNativeSource(Track track, StableCaptionBlocks.Timeline timeline) {
-        if (nativeSourceRequests.containsKey(timeline) || nativeSourceRequests.size() >= MAX_BOUND_STATES) return;
-        Object token = new Object();
-        nativeSourceRequests.put(timeline, token);
+    private static void captureNativeSource(Track track, StableCaptionBlocks.Timeline timeline, NativeRequest origin) {
+        NativeRequest pending = nativeSourceRequests.get(timeline);
+        if (pending == origin || pending == null && nativeSourceRequests.size() >= MAX_BOUND_STATES) return;
+        nativeSourceRequests.put(timeline, origin);
         Utils.runOnBackgroundThread(() -> {
             StableCaptionBlockPolicy captured = null;
             try {
                 captured = StableCaptionBlockPolicy.fromNative(timeline, () -> {
                     synchronized (CaptionTracks.class) {
-                        return nativeSourceRequests.get(timeline) == token && isCurrent(track);
+                        return nativeSourceRequests.get(timeline) == origin && nativeRequest == origin && origin.isInstalled() && isCurrent(track);
                     }
                 });
             } catch (Exception ex) {
@@ -509,17 +612,25 @@ public final class CaptionTracks {
             StableCaptionBlockPolicy policy = captured;
             Utils.runOnMainThread(() -> {
                 synchronized (CaptionTracks.class) {
-                    if (nativeSourceRequests.get(timeline) != token) return;
+                    if (nativeSourceRequests.get(timeline) != origin) return;
                     nativeSourceRequests.remove(timeline);
-                    if (policy == null || !isCurrent(track)) return;
-                    StableCaptionBlocks.State state = new StableCaptionBlocks.State(false);
+                    if (policy == null || nativeRequest != origin || !origin.isInstalled() || !isCurrent(track)) return;
+                    StableCaptionBlocks.State state = timeline.patch_getBlockState();
+                    if (state == null) state = new StableCaptionBlocks.State(track.automatic);
                     state.nativeSource = true;
-                    state.policy = policy;
                     state.captured = new Captured(track, policy);
+                    state.nativeRequest = origin;
                     timeline.patch_setBlockState(state);
                     if (dualCaptionEnabled()) attachTranslation(track.withSecondary(secondaryLanguage()), policy, state);
                 }
-                if (dualCaptionEnabled()) reloadUploaded();
+                if (!dualCaptionEnabled()) return;
+                if (hasUploadedTracks()) {
+                    reloadUploaded();
+                } else {
+                    Object handler = origin.handler().get();
+                    Object request = origin.request().get();
+                    if (handler != null && request != null) onNativeResultReady(handler, request, timeline);
+                }
             });
         });
     }
@@ -534,31 +645,22 @@ public final class CaptionTracks {
     /**
      * Called with the document of the track given to {@link #setTrack(Object)}.
      */
-    static synchronized void observe(@Nullable Document document, @Nullable StableCaptionBlocks.State state) {
+    static void observe(@Nullable Document document, @Nullable StableCaptionBlocks.State state) {
         Track track = parsing.get();
         parsing.remove();
-        if (track == null) return;
-        boolean current = isCurrent(track);
-
+        if (track == null || state == null) return;
         StableCaptionBlockPolicy primary;
-        if (state != null && state.policy != null) {
+        if (state.policy != null) {
             primary = state.policy;
         } else {
             primary = track.automatic
                     ? StableCaptionBlockPolicy.parseSource(document)
                     : StableCaptionBlockPolicy.parseManual(document);
         }
-        if (primary == null) {
-            if (current) invalidateTranslation();
-            return;
-        }
-
-        // A native prefetch may later be selected from the native parsed-result cache.
-        if (state != null) {
-            state.captured = new Captured(track, primary);
-            state.policy = primary;
-        }
-        if (current) attachTranslation(track, primary, state);
+        if (primary == null) return;
+        // Keep prefetched metadata on the timeline. Only its native callback may activate it.
+        if (track.secondary != null) primary.sourceBlocks(track.language);
+        state.captured = new Captured(track, primary);
     }
 
     /**
@@ -568,7 +670,8 @@ public final class CaptionTracks {
      */
     static synchronized boolean restoreTranslation(StableCaptionBlocks.State state) {
         Captured captured = state.captured;
-        if (captured == null || !isCurrent(captured.track)) return false;
+        if (captured == null || nativeRequest == null || state.nativeRequest != nativeRequest
+                || !nativeRequest.isInstalled() || !isCurrent(captured.track)) return false;
 
         String secondary = secondaryLanguage();
         if (secondary != null && captured.track.translated) return false;
@@ -585,6 +688,7 @@ public final class CaptionTracks {
         translatedKey = null;
         translatedToken = null;
         translatedStates.clear();
+        CaptionMenu.requestStatusRefresh();
 
         if (session != null) {
             session.invalidate();
@@ -607,7 +711,13 @@ public final class CaptionTracks {
 
         boolean firstUploaded = primaryUploadPlanned && uploadedEnabled();
         boolean secondUploaded = secondaryUploadPlanned && uploadedEnabled();
-        String key = track.source + "|" + track.language + "|" + primary + "|" + track.secondary
+        String secondary = track.secondary;
+        if (secondary == null && track.language.equals(primary) && !firstUploaded && !secondUploaded) {
+            if (translatedSession != null) invalidateTranslation();
+            state.translation = null;
+            return;
+        }
+        String key = track.source + "|" + track.language + "|" + primary + "|" + secondary
                 + "|" + firstUploaded + "|" + secondUploaded;
         if (translatedSession == null || !translatedSession.isActive()
                 || translatedPolicy != policy || !key.equals(translatedKey)) {
@@ -621,7 +731,7 @@ public final class CaptionTracks {
                     policy.sourceBlocks(track.language),
                     track.language,
                     primary,
-                    track.secondary,
+                    secondary,
                     CaptionBlockTranslator.DEFAULT,
                     Utils::runOnBackgroundThread,
                     () -> translationChanged(token),
@@ -629,11 +739,11 @@ public final class CaptionTracks {
         }
 
         state.translation = translatedSession;
-        state.policy = policy;
 
         translatedStates.removeIf(reference -> reference.get() == null || reference.get() == state);
         if (translatedStates.size() == MAX_BOUND_STATES) translatedStates.remove(0);
         translatedStates.add(new WeakReference<>(state));
+        CaptionMenu.requestStatusRefresh();
     }
 
     private static void translationChanged(@Nullable Object token) {
@@ -643,8 +753,10 @@ public final class CaptionTracks {
 
                 for (WeakReference<StableCaptionBlocks.State> reference : translatedStates) {
                     StableCaptionBlocks.State state = reference.get();
-                    if (state != null) StableCaptionBlocks.refreshTranslation(state, translatedSession);
+                    if (state != null && isCurrentPresentation(state))
+                        StableCaptionBlocks.refreshTranslation(state, translatedSession);
                 }
+                CaptionMenu.requestStatusRefresh();
             }
         });
     }
@@ -652,7 +764,9 @@ public final class CaptionTracks {
     private static void translationFailed(Object token) {
         Utils.runOnMainThread(() -> {
             synchronized (CaptionTracks.class) {
-                if (token == translatedToken) {
+                if (token != translatedToken || translatedSession == null) return;
+                CaptionMenu.requestStatusRefresh();
+                if (translatedSession.translatesPrimary()) {
                     Utils.showToastShort(StringRef.str("morphe_caption_block_translation_failed"));
                 }
             }
@@ -668,6 +782,8 @@ public final class CaptionTracks {
             PreferredCaptionLanguagePatch.SubtitleManagerInterface manager,
             @Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface selected) {
         if (!Settings.DUAL_CAPTIONS_ENABLED.get()) return;
+        Object catalogIdentity = manager.patch_getCaptionCatalogIdentity();
+        if (catalogIdentity == null) return;
         String secondary = Settings.SECONDARY_CAPTION_LANGUAGE.get();
         if ("off".equalsIgnoreCase(secondary)) {
             invalidateUploaded();
@@ -676,26 +792,35 @@ public final class CaptionTracks {
         String primary = CaptionLanguage.primaryPreference();
         boolean appLanguage = "default".equalsIgnoreCase(primary);
         if (appLanguage) primary = Requester.getAppLocale().toLanguageTag();
-        if ("off".equalsIgnoreCase(primary) || PreferredCaptionLanguagePatch.hasUserSelectedTrack()) {
+        if ("off".equalsIgnoreCase(primary) || PreferredCaptionLanguagePatch.hasUserSelectedTrack()
+                || (requestedSource != null && selected instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface track
+                    && requestedSource.equals(sourceIdentity(track))
+                    && requestedTarget.equals(AutoTranslateCaptionsPatch.getLanguageKey(track.patch_getLanguageCode())))) {
             primary = selected == null ? "" : selected.patch_getLanguageCode();
             appLanguage = false;
         }
         List<PreferredCaptionLanguagePatch.CaptionTrackInterface> catalog = manager.patch_getAllCaptionTracks();
         if (catalog == null) return;
         UploadedCandidate first = findUploadedTrack(catalog, primary, appLanguage);
-        UploadedCandidate second = first != null
-                && first.language.equals(AutoTranslateCaptionsPatch.normalizeLanguageCode(secondary))
-                ? null : findUploadedTrack(catalog, secondary);
+        UploadedCandidate second = findUploadedTrack(catalog, secondary);
+        // Only uploaded tracks of the video of the selected track.
+        String selectedVideo = CaptionOriginalLanguage.videoId(selected);
+        if (selectedVideo != null) {
+            if (first != null && !selectedVideo.equals(first.video)) first = null;
+            if (second != null && !selectedVideo.equals(second.video)) second = null;
+        }
+        if (first != null && second != null && first.language.equals(second.language)) second = null;
         if ((first == null && second == null)
                 || (first != null && second != null && !first.video.equals(second.video))) {
             invalidateUploaded();
             return;
         }
         onVideoId(first != null ? first.video : second.video);
-        String key = primary + "|" + secondary;
-        if (key.equals(uploadedKey)) return;
+        var key = new UploadedPlan(primary, secondary, sourceIdentity(first), sourceIdentity(second));
+        if (key.equals(uploadedKey) && uploadedCatalog.get() == catalogIdentity) return;
 
         uploadedKey = key;
+        uploadedCatalog = new WeakReference<>(catalogIdentity);
         uploadedToken = new Object();
         uploaded = null;
         primaryUploadPlanned = first != null;
@@ -704,8 +829,11 @@ public final class CaptionTracks {
         if (first != null) loads.add(new UploadedLoad(first, true));
         if (second != null) loads.add(new UploadedLoad(second, false));
         pendingUploads = List.copyOf(loads);
-        Logger.printDebug(() -> "Uploaded caption tracks: primary=" + (first == null ? null : first.language)
-                + " secondary=" + (second == null ? null : second.language));
+        CaptionMenu.requestStatusRefresh();
+        String primaryTrack = first == null ? null : first.language;
+        String secondaryTrack = second == null ? null : second.language;
+        Logger.printDebug(() -> "Uploaded caption tracks: primary=" + primaryTrack
+                + " secondary=" + secondaryTrack);
 
         // A track that does not load in time is translated instead.
         Object token = uploadedToken;
@@ -718,8 +846,18 @@ public final class CaptionTracks {
                 if (uploaded == null || uploaded.first() == null) primaryUploadPlanned = false;
                 if (uploaded == null || uploaded.second() == null) secondaryUploadPlanned = false;
             }
-            if (missing) reloadUploaded();
+            if (missing) {
+                CaptionMenu.requestStatusRefresh();
+                reloadUploaded();
+            }
         }, UPLOADED_TRACK_TIMEOUT_MS);
+    }
+
+    @Nullable
+    private static String sourceIdentity(@Nullable UploadedCandidate candidate) {
+        return candidate != null
+                && candidate.track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface track
+                ? sourceIdentity(track) : null;
     }
 
     /**
@@ -771,7 +909,9 @@ public final class CaptionTracks {
             List<UploadedLoad> loads;
             Object token;
             synchronized (CaptionTracks.class) {
-                if (fields == null || !isCurrentVideo(fields.get("v"))) return;
+                var manager = trackHandler.patch_getCaptionManager();
+                if (fields == null || !isCurrentVideo(fields.get("v")) || selectedHandler.get() != trackHandler
+                        || !ownsUploadedPlan(manager)) return;
                 uploadedHandler = new WeakReference<>(trackHandler);
                 if (pendingUploads.isEmpty()) return;
                 loads = pendingUploads;
@@ -790,6 +930,7 @@ public final class CaptionTracks {
     private static void invalidateUploaded() {
         uploadedToken = new Object();
         uploadedKey = null;
+        uploadedCatalog.clear();
         pendingUploads = List.of();
         uploaded = null;
         primaryUploadPlanned = secondaryUploadPlanned = false;
@@ -803,7 +944,11 @@ public final class CaptionTracks {
         try {
             CaptionTrackHandlerInterface handler;
             synchronized (CaptionTracks.class) {
+                // A delayed result must not reload the native track after CC was turned off.
+                if (selectionDisabled) return;
                 handler = uploadedHandler.get();
+                if (handler != null && (handler != selectedHandler.get() || uploadedCatalog.get() == null
+                        || uploadedCatalog.get() != handler.patch_getCaptionManager().patch_getCaptionCatalogIdentity())) return;
             }
             if (handler != null) handler.patch_reloadCaption();
             else PreferredCaptionLanguagePatch.refreshCaptionSelection();
@@ -813,7 +958,18 @@ public final class CaptionTracks {
     }
 
     private static boolean uploadedEnabled() {
-        return dualCaptionEnabled() && isSelectedVideo(video);
+        if (!dualCaptionEnabled() || !isSelectedVideo(video)) return false;
+        CaptionTrackHandlerInterface handler = uploadedHandler.get();
+        return handler != null && handler == selectedHandler.get() && ownsUploadedPlan(handler.patch_getCaptionManager());
+    }
+
+    /**
+     * @return If the uploaded track plan was made for the caption track list of the subtitle manager.
+     */
+    private static boolean ownsUploadedPlan(@Nullable PreferredCaptionLanguagePatch.SubtitleManagerInterface manager) {
+        var plan = uploadedKey;
+        Object catalog = uploadedCatalog.get();
+        return plan != null && manager != null && catalog != null && manager.patch_getCaptionCatalogIdentity() == catalog;
     }
 
     static synchronized boolean hasUploadedTracks() {
@@ -826,11 +982,17 @@ public final class CaptionTracks {
      * so the renderer keeps the timing of all languages. Cached results are not changed.
      */
     @Nullable
-    public static synchronized Object mergeUploadedTracks(@Nullable Object result) {
+    public static synchronized Object mergeUploadedTracks(Object handler, @Nullable Object request,
+                                                           @Nullable Object result) {
         if (!StableCaptionBlocks.isEnabled()) return result;
 
         try {
-            if (!(result instanceof StableCaptionBlocks.Timeline timeline) || !hasUploadedTracks()) return result;
+            if (handler != uploadedHandler.get() || !isSelectedRequest(handler, request)
+                    || !(result instanceof StableCaptionBlocks.Timeline timeline)
+                    || !(request instanceof TranslatedCaptionPensPatch.CaptionRequestInterface captionRequest)
+                    || !hasUploadedTracks()) return result;
+            Track incoming = track(captionRequest.patch_getCaptionTrack());
+            if (incoming == null || !isSelectedVideo(incoming.video) || !isCurrent(incoming)) return result;
             if (nativeWindows(Objects.requireNonNull(uploaded).first()) || nativeWindows(uploaded.second())) {
                 // Keep uploaded windows native; a missing output uses a separate translated window.
                 // Cached windows and event lists remain unchanged.
@@ -843,6 +1005,9 @@ public final class CaptionTracks {
                 } else timeline = uploaded.first().patch_mergeWith(uploaded.second());
                 StableCaptionBlocks.State state = new StableCaptionBlocks.State(false);
                 state.nativePair = new NativeCaptionPair(uploaded, fallback ? sourceTimeline : null);
+                state.unmergedPrimary = sourceTimeline;
+                state.nativeRequest = nativeRequest;
+                state.mergedTracks = uploaded;
                 if (fallback && sourceState != null && sourceState.captured != null) {
                     Captured captured = sourceState.captured;
                     state.captured = captured;
@@ -851,8 +1016,19 @@ public final class CaptionTracks {
                 timeline.patch_setBlockState(state);
                 return timeline;
             }
+            StableCaptionBlocks.State primary = timeline.patch_getBlockState();
+            if (primary == null || primary.captured == null) return result;
+            StableCaptionBlocks.State state = new StableCaptionBlocks.State(primary.automatic);
+            state.unmergedPrimary = timeline;
+            state.mergedTracks = uploaded;
+            state.nativeRequest = nativeRequest;
+            state.nativeSource = primary.nativeSource;
+            state.policy = primary.policy;
+            state.captured = primary.captured;
             if (uploaded.first() != null) timeline = timeline.patch_mergeWith(uploaded.first());
             if (uploaded.second() != null) timeline = timeline.patch_mergeWith(uploaded.second());
+            attachTranslation(incoming, primary.captured.policy, state);
+            timeline.patch_setBlockState(state);
             return timeline;
         } catch (Exception ex) {
             Logger.printException(() -> "mergeUploadedTracks failure", ex);
@@ -866,9 +1042,10 @@ public final class CaptionTracks {
         return state == null || state.nativeSource;
     }
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    static synchronized boolean isCurrentNativePair(NativeCaptionPair pair) {
-        return uploadedEnabled() && uploaded == pair.tracks;
+    static synchronized boolean isCurrentMerge(StableCaptionBlocks.State state) {
+        return state.mergedTracks != null && uploaded == state.mergedTracks
+                && nativeRequest != null && nativeRequest == state.nativeRequest
+                && nativeRequest.isInstalled() && uploadedEnabled();
     }
 
     /**
@@ -888,7 +1065,9 @@ public final class CaptionTracks {
     private static void publishUploaded(UploadedCaptionCallback callback,
                                         @Nullable StableCaptionBlocks.Timeline timeline) {
         synchronized (CaptionTracks.class) {
-            if (callback.token != uploadedToken) return;
+            CaptionTrackHandlerInterface handler = uploadedHandler.get();
+            if (callback.token != uploadedToken || handler == null || handler != selectedHandler.get()
+                    || !ownsUploadedPlan(handler.patch_getCaptionManager())) return;
             StableCaptionBlocks.Timeline first = uploaded == null ? null : uploaded.first();
             StableCaptionBlocks.Timeline second = uploaded == null ? null : uploaded.second();
             if (callback.primary) {
@@ -902,8 +1081,9 @@ public final class CaptionTracks {
         }
         Utils.runOnMainThread(() -> {
             synchronized (CaptionTracks.class) {
-                if (callback.token != uploadedToken) return;
+                if (callback.token != uploadedToken || !uploadedEnabled()) return;
             }
+            CaptionMenu.requestStatusRefresh();
             reloadUploaded();
         });
     }

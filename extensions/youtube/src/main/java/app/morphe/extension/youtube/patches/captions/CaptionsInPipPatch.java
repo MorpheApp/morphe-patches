@@ -26,10 +26,16 @@ public class CaptionsInPipPatch {
     /**
      * Injection point. Used by versions before 21.41 that also give overlays the player type.
      *
+     * Newer versions already show captions in the miniplayer, so the captions overlay is
+     * also shown in the miniplayer.
+     *
      * @return If the overlay must be shown, even though the player type hides it.
      */
     public static boolean showInPip(String overlayName, Enum<?> playerType) {
-        return !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(playerType.name());
+        if (!CAPTIONS_OVERLAY.equals(overlayName)) return false;
+        String type = playerType.name();
+        if ("WATCH_WHILE_MINIMIZED".equals(type)) return true;
+        return !isPipActive(overlayName) && "WATCH_WHILE_PICTURE_IN_PICTURE".equals(type);
     }
 
     /**

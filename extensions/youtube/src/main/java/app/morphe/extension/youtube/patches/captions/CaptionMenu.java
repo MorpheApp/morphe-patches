@@ -21,7 +21,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.ScrollView;
 import android.widget.Switch;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -50,6 +52,7 @@ public final class CaptionMenu {
     private static final Set<ViewGroup> menus = Collections.newSetFromMap(new WeakHashMap<>());
     private static WeakReference<Dialog> activeDialog = new WeakReference<>(null);
     private static volatile boolean pendingSheet;
+    private static volatile WeakReference<TextView> statusView = new WeakReference<>(null);
 
     private CaptionMenu() {}
 
@@ -59,12 +62,14 @@ public final class CaptionMenu {
      */
     public static void addToggle(ListView list) {
         if (!CaptionTracks.hasSecondaryLanguage() || menus.contains(list)) return;
-        try {
-            list.addFooterView(createToggle(list.getContext()), null, false);
-            menus.add(list);
-        } catch (Exception ex) {
-            Logger.printException(() -> "addToggle failure", ex);
-        }
+        // Wait for native sheet construction to finish before wrapping its list.
+        list.post(() -> {
+            try {
+                addControlsAboveList(list);
+            } catch (Exception ex) {
+                Logger.printException(() -> "addToggle failure", ex);
+            }
+        });
     }
 
     /**
@@ -101,31 +106,47 @@ public final class CaptionMenu {
 
         try {
             View view = dialog.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "bottom_sheet_list"));
-            if (!(view instanceof ViewGroup list) || !(list.getParent() instanceof ViewGroup parent)) return;
+            if (!(view instanceof ViewGroup list) || list.getParent() == null) return;
 
             pendingSheet = false;
             if (list instanceof ListView) return;
 
-            if (menus.contains(list)) {
-                if (parent instanceof LinearLayout wrapper) moveHeaderInset(list, wrapper);
-                return;
-            }
-
-            final int index = parent.indexOfChild(list);
-            ViewGroup.LayoutParams params = list.getLayoutParams();
-            LinearLayout wrapper = new LinearLayout(list.getContext());
-            wrapper.setOrientation(LinearLayout.VERTICAL);
-            moveHeaderInset(list, wrapper);
-            parent.removeView(list);
-            wrapper.addView(createToggle(list.getContext()), new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-            wrapper.addView(list, new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            parent.addView(wrapper, index, params);
-            menus.add(list);
+            addControlsAboveList(list);
         } catch (Exception ex) {
             Logger.printException(() -> "decorate failure", ex);
         }
+    }
+
+    private static void addControlsAboveList(ViewGroup list) {
+        if (!(list.getParent() instanceof ViewGroup parent)) return;
+        if (menus.contains(list)) {
+            if (parent instanceof LinearLayout wrapper) moveHeaderInset(list, wrapper);
+            return;
+        }
+
+        final int index = parent.indexOfChild(list);
+        ViewGroup.LayoutParams params = list.getLayoutParams();
+        LinearLayout wrapper = new LinearLayout(list.getContext());
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        moveHeaderInset(list, wrapper);
+        parent.removeView(list);
+        wrapper.addView(createControls(list.getContext()), new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        wrapper.addView(list, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        if (list instanceof ListView) {
+            parent.addView(wrapper, index, params);
+        } else {
+            // The Litho caption options are a single laid-out group. Scroll the header and native
+            // options together when that group exceeds the bottom sheet's visible height.
+            ScrollView scroll = new ScrollView(list.getContext());
+            scroll.setNestedScrollingEnabled(true);
+            list.setNestedScrollingEnabled(false);
+            scroll.addView(wrapper, new ScrollView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            parent.addView(scroll, index, params);
+        }
+        menus.add(list);
     }
 
     /**
@@ -152,15 +173,64 @@ public final class CaptionMenu {
         return shape;
     }
 
+    /**
+     * @return The bilingual captions toggle and the status of the secondary language.
+     */
+    private static View createControls(Context context) {
+        LinearLayout controls = new LinearLayout(context);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        controls.addView(createToggle(context));
+        TextView status = new TextView(context);
+        ThemeUtils.setThemeTextStyle(status, android.R.attr.textAppearanceSmall,
+                android.R.attr.textColorSecondary);
+        status.setPaddingRelative(Dim.dp16, 0, Dim.dp20, Dim.dp(8));
+        status.setVisibility(View.GONE);
+        controls.addView(status);
+        status.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View view) {
+                statusView = new WeakReference<>(status);
+                updateStatus(status);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View view) {
+                if (statusView.get() == status) statusView.clear();
+            }
+        });
+        return controls;
+    }
+
+    static void requestStatusRefresh() {
+        TextView status = statusView.get();
+        if (status != null) status.post(() -> {
+            if (statusView.get() == status && status.isAttachedToWindow()) updateStatus(status);
+        });
+    }
+
+    private static void updateStatus(TextView status) {
+        String key = switch (CaptionTracks.secondaryStatus()) {
+            case NONE -> null;
+            case PREPARING -> "morphe_caption_secondary_status_preparing";
+            case UNAVAILABLE -> "morphe_caption_secondary_status_unavailable";
+            case TEMPORARY_FAILURE -> "morphe_caption_secondary_status_retry";
+        };
+        if (key != null) status.setText(StringRef.str(key));
+        status.setVisibility(key == null ? View.GONE : View.VISIBLE);
+    }
+
+    private static void styleMenuLabel(TextView label) {
+        Context context = label.getContext();
+        final int textStyle = ResourceUtils.getIdentifier(ResourceType.ATTR, "yt_sys_typography_typestack_body_l_heavy");
+        ThemeUtils.setThemeTextStyle(label, textStyle != 0 ? textStyle : android.R.attr.textAppearanceListItem,
+                android.R.attr.textColorPrimary);
+        if (textStyle == 0) label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    }
+
     private static Switch createToggle(Context context) {
         Switch toggle = new Switch(context);
         toggle.setText(StringRef.str("morphe_dual_captions_enabled_title"));
-
-        final int textStyle = ResourceUtils.getIdentifier(ResourceType.ATTR, "yt_sys_typography_typestack_body_l_heavy");
-        ThemeUtils.setThemeTextStyle(toggle, textStyle != 0 ? textStyle : android.R.attr.textAppearanceListItem,
-                android.R.attr.textColorPrimary);
-        if (textStyle == 0) toggle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-
+        styleMenuLabel(toggle);
         toggle.setPaddingRelative(Dim.dp16, 0, Dim.dp20, 0);
         final int iconId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "quantum_ic_closed_caption_white_24");
         if (iconId != 0) {
@@ -177,6 +247,7 @@ public final class CaptionMenu {
         toggle.setOnCheckedChangeListener((button, enabled) -> {
             try {
                 CaptionTracks.setDualCaptionsEnabled(enabled);
+                requestStatusRefresh();
             } catch (Exception ex) {
                 Logger.printException(() -> "setDualCaptionsEnabled failure", ex);
             }

@@ -5,7 +5,9 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.text.BreakIterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class StableCaptionBlockPolicyTest {
@@ -32,6 +34,119 @@ public class StableCaptionBlockPolicyTest {
         StableCaptionBlockPolicy p = parse(xml(body));
         assertNotNull(p);
         return p;
+    }
+
+
+
+    @Test
+    public void ordinaryAsrWithUntimedWrappingGetsAStablePlan() {
+        var document = CaptionXml.read(("""
+                <timedtext format='3'><body><w t='0' id='1'/>
+                <p w='1' t='1000' d='2500'><s t='0'>One</s><s>\n line</s><s t='1200'> today.</s></p>
+                </body></timedtext>
+                """).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        var policy = StableCaptionBlockPolicy.parse(document);
+        assertNotNull(policy);
+        assertEquals("One line today.", policy.sourceBlocks("en").get(0).text);
+        var blocks = policy.planDisplay(30, (text, limit, source) -> {
+            if (source) {
+                assertEquals("One\n line today.", text);
+                return new StableCaptionBlockPolicy.Lines(2, 12);
+            }
+            return new StableCaptionBlockPolicy.Lines(text.length() > limit ? 2 : 1,
+                    Math.min(text.length(), limit));
+        });
+        assertEquals(12, blocks.get(0).layoutWidth);
+    }
+
+    @Test
+    public void longWrappedAsrSchemaLosesBothPoliciesOnlyAboveAtomLimit() throws Exception {
+        try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
+            assertNotNull(fixture);
+            String xml = new String(fixture.readAllBytes(), StandardCharsets.UTF_8);
+            int start = xml.indexOf("<p ");
+            int end = xml.indexOf("</p>", start) + "</p>".length();
+            String paragraph = xml.substring(start, end);
+            int atomLimit = StableCaptionBlockPolicy.MAX_ATOMS;
+            StringBuilder longXml = new StringBuilder(xml.substring(0, start));
+            // One atom per paragraph. Keep the original 5839 ms duration, schema and line wrap.
+            for (int i = 0; i <= atomLimit; i++) {
+                longXml.append(paragraph.replace("t=\"40\"", "t=\"" + (40L + 6000L * i) + "\""));
+            }
+            byte[] input = longXml.append(xml.substring(end)).toString().getBytes(StandardCharsets.UTF_8);
+            assertTrue(input.length < CaptionXml.MAX_BYTES);
+            var document = CaptionXml.read(input);
+            assertNotNull(document);
+            var paragraphs = document.getElementsByTagName("p");
+            assertEquals(atomLimit + 1, paragraphs.getLength());
+
+            assertNull(StableCaptionBlockPolicy.parse(document));
+            assertNull(StableCaptionBlockPolicy.parseSource(document));
+
+            var extra = paragraphs.item(atomLimit);
+            extra.getParentNode().removeChild(extra);
+            var stable = StableCaptionBlockPolicy.parse(document);
+            var source = StableCaptionBlockPolicy.parseSource(document);
+            assertNotNull(stable);
+            assertNotNull(source);
+        }
+    }
+
+    @Test
+    public void wrappedAsrKeepsTheNativeWindow() throws Exception {
+        try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
+            assertNotNull(fixture);
+            byte[] input = fixture.readAllBytes();
+            var document = CaptionXml.read(input);
+            String original = document.getElementsByTagName("s").item(0).getTextContent();
+            assertTrue(original.contains("\n"));
+                var policy = StableCaptionBlockPolicy.parse(document);
+            assertNotNull("Safe native ASR window must produce a Stable policy", policy);
+            var plan = policy.planDisplay(50, (text, limit, source) -> {
+                if (source) {
+                    assertEquals(original, text);
+                    return new StableCaptionBlockPolicy.Lines(2, 39);
+                }
+                return measureDisplayText(text, limit, false);
+            });
+            assertEquals(1, plan.size());
+            var block = plan.getFirst();
+            assertTrue(block.fits);
+            assertEquals(40L, block.start);
+            assertEquals(5879L, block.end);
+            assertEquals(original.replace('\n', ' '), block.text);
+            assertTrue(block.layoutWidth > 0);
+            assertEquals(original, document.getElementsByTagName("s").item(0).getTextContent());
+        }
+    }
+
+    @Test
+    public void wrappedAsrWithUnsupportedWindowSettingsStaysNative() {
+        String header = "<wp id='1' ap='6' ah='20' rc='2' cc='40'/><ws id='1' mh='2' ju='0' sd='3'/>";
+        String body = "<body><w id='1' t='0' wp='1' ws='1'/>"
+                + p(40, 5839, "<s ac='0'>one&#10;two</s>") + "</body></timedtext>";
+        for (String unsupported : List.of(
+                header.replace("ah='20'", "ah='19'"),
+                header.replace("cc='40'", "cc='12'"),
+                header.replace("rc='2'", "rc='2' other='2'"),
+                header.replace("mh='2'", "mh='1'"),
+                header.replace("sd='3'", "sd='2'"),
+                header.replace("ju='0'", "ju='0' pd='1'"),
+                header.replace("ju='0'", "ju='0' wfo='0'"),
+                header.replace("ju='0'", "ju='0' wbt='1'"),
+                header.replace("ju='0'", "ju='0' ws='2'"),
+                header.replace("<ws id='1'", "<ws id='2'"),
+                header + "<wp id='1'/>",
+                header + "<wp id='01'/>",
+                header + "<pen id='1' b='1'/>")) {
+            var document = CaptionXml.read(("<timedtext format='3'><head>" + unsupported + "</head>" + body)
+                    .getBytes(StandardCharsets.UTF_8));
+            assertNotNull(document);
+            assertNull(unsupported, StableCaptionBlockPolicy.parse(document));
+        }
+        var standard = CaptionXml.read(("<timedtext format='3'><head>" + header + "</head>" + body)
+                .getBytes(StandardCharsets.UTF_8));
+        assertNotNull(StableCaptionBlockPolicy.parse(standard));
     }
 
     @Test public void sharedSourceFallbackDoesNotJoinPunctuationAcrossClear() {
@@ -78,7 +193,6 @@ public class StableCaptionBlockPolicyTest {
     @Test public void sharedSourceAcceptsNativeGroupedAsrWithoutInventingWordTimes() {
         byte[] input = xml(p(0, 5880, "Everyone's final straw with Windows is a\nlittle bit different. Maybe it's a")
                 + p(4080, 6840, "headline about yet another privacy\nissue. Maybe it's an update at a really"));
-        assertNull(parse(input)); // Existing native/translated policy remains conservative.
         var source = StableCaptionBlockPolicy.parseSource(CaptionXml.read(input));
         assertNotNull(source);
         var blocks = source.sourceBlocks("en");
@@ -145,6 +259,8 @@ public class StableCaptionBlockPolicyTest {
         var cue = new StableCaptionBlocks.Cue() {
             @Override public CharSequence patch_getOriginalCaptionFull() { return "native"; }
             @Override public boolean patch_isCaptionVisible() { return true; }
+            @Override public boolean patch_hasDefaultCaptionHorizontalPlacement() { return false; }
+            @Override public boolean patch_hasDefaultCaptionPlacement() { return false; }
             @Override public int patch_getCaptionId() { return 0; }
             @Override public CharSequence patch_getOriginalCaptionVisible() { return "native"; }
             @Override public StableCaptionBlocks.Frame patch_getBlockFrame() { return frame; }
@@ -208,6 +324,312 @@ public class StableCaptionBlockPolicyTest {
         assertEquals("one two three four", b.get(0).text);
         assertEquals(0, b.get(0).start);
         assertEquals(7000, b.get(0).end);
+    }
+
+    @Test
+    public void measuresCenteredRollingSourceWithLeftAlignedText() {
+        var document = CaptionXml.read(("<timedtext format='3'><head>"
+                + "<wp id='1' ap='7' ah='50' av='100'/><ws id='1' mh='2' ju='0'/></head>"
+                + "<body><w t='0' id='1' wp='1' ws='1'/>"
+                + p(0, 4000, "one two.") + p(2000, 5000, "three four.")
+                + "</body></timedtext>").getBytes(StandardCharsets.UTF_8));
+        var policy = StableCaptionBlockPolicy.parse(document);
+        assertNotNull(policy);
+        assertEquals(11, policy.planDisplay(40, StableCaptionBlockPolicyTest::measureDisplayText)
+                .getFirst().layoutWidth);
+    }
+
+    private static StableCaptionBlockPolicy.Lines measureDisplayText(String text, int limit, boolean source) {
+        BreakIterator boundaries = BreakIterator.getLineInstance(Locale.ROOT);
+        boundaries.setText(text);
+        int lines = 1, widest = 0, start = boundaries.first(), lineStart = start;
+        for (int end = boundaries.next(); end != BreakIterator.DONE; end = boundaries.next()) {
+            String candidate = text.substring(lineStart, end).stripTrailing();
+            if (candidate.codePointCount(0, candidate.length()) > limit && start > lineStart) {
+                String completed = text.substring(lineStart, start).stripTrailing();
+                widest = Math.max(widest, completed.codePointCount(0, completed.length()));
+                lineStart = start;
+                lines++;
+            }
+            start = end;
+        }
+        String last = text.substring(lineStart).stripTrailing();
+        return new StableCaptionBlockPolicy.Lines(lines, Math.max(widest, last.codePointCount(0, last.length())));
+    }
+
+    @Test
+    public void restoresNaturalLineWidthWithoutChangingTheBlockOrClock() {
+        String first = "one two.", second = "three four.";
+        var policy = policy(p(0, 4000, first) + p(2000, 5000, second));
+        int capacity = 40;
+        var original = policy.plan(text -> measureDisplayText(text, capacity, false).count() <= 2);
+        var compact = policy.planDisplay(capacity, StableCaptionBlockPolicyTest::measureDisplayText);
+        assertEquals(1, original.size());
+        assertEquals(1, compact.size());
+        var block = compact.getFirst();
+        assertEquals(original.getFirst().text, block.text);
+        assertEquals(original.getFirst().start, block.start);
+        assertEquals(original.getFirst().end, block.end);
+        var before = measureDisplayText(block.text, capacity, false);
+        var after = measureDisplayText(block.text, block.layoutWidth, false);
+        assertEquals(1, before.count());
+        assertEquals(2, after.count());
+        int naturalWidth = Math.max(measureDisplayText(first, capacity, true).widest(),
+                measureDisplayText(second, capacity, true).widest());
+        assertEquals(naturalWidth, block.layoutWidth);
+        assertTrue(after.widest() <= naturalWidth);
+        assertTrue(after.widest() < before.widest());
+    }
+
+    @Test
+    public void onlyWidensEnoughForTwoLinesWithinTheUsersLimit() {
+        var source = policy(p(0, 3000, "first") + p(1000, 3000, "next") + p(2000, 3000, "last."));
+        int capacity = 18;
+        var plan = source.planDisplay(capacity, (text, width, isSource) -> {
+            int lines = (text.length() + width - 1) / width;
+            return new StableCaptionBlockPolicy.Lines(lines, Math.min(width, text.length()));
+        });
+        assertEquals(1, plan.size());
+        var block = plan.getFirst();
+        assertEquals("first next last.", block.text);
+        assertEquals(8, block.layoutWidth);
+        assertEquals(0, block.start);
+        assertEquals(5000, block.end);
+    }
+
+    @Test
+    public void nativeFallbackKeepsOverwideGlyphsOutsideTheBlockPlan() {
+        var source = policy(p(0, 3000, "Wide"));
+        var block = source.planDisplay(10, (text, width, isSource) ->
+                new StableCaptionBlockPolicy.Lines(1, 11)).getFirst();
+        assertFalse(block.fits);
+        assertEquals("Wide", block.text);
+    }
+
+    @Test
+    public void measuresEachSourceParagraphOnceWhenItSpansSeveralBlocks() {
+        String words = s(0, "aaa ") + s(1500, "bbb ") + s(3000, "ccc ") + s(4500, "ddd");
+        var source = policy(p(0, 6000, words));
+        int[] sourceMeasurements = {0};
+        var blocks = source.planDisplay(5, (text, width, isSource) -> {
+            if (isSource) sourceMeasurements[0]++;
+            return new StableCaptionBlockPolicy.Lines((text.length() + width - 1) / width,
+                    Math.min(width, text.length()));
+        });
+        assertTrue(blocks.size() > 1);
+        assertEquals(1, sourceMeasurements[0]);
+    }
+
+    @Test
+    public void preservesCjkAndRtlTextWhenSelectingTheDisplayWidth() {
+        for (var rows : List.of(List.of("今日はいい天気です。", "散歩に行きましょう。"),
+                List.of("هذا سطر قصير.", "وهذا السطر التالي."))) {
+            var source = policy(p(0, 4000, rows.get(0)) + p(2000, 5000, rows.get(1)));
+            int limit = 40;
+            var original = source.plan(text -> measureDisplayText(text, limit, false).fits(limit));
+            var displayed = source.planDisplay(limit, StableCaptionBlockPolicyTest::measureDisplayText);
+            assertEquals(original.size(), displayed.size());
+            for (int i = 0; i < displayed.size(); i++) {
+                var block = displayed.get(i);
+                assertEquals(original.get(i).text, block.text);
+                assertEquals(original.get(i).start, block.start);
+                assertEquals(original.get(i).end, block.end);
+                assertTrue(block.layoutWidth > 0 && block.layoutWidth <= limit);
+                assertTrue(measureDisplayText(block.text, block.layoutWidth, false).fits(block.layoutWidth));
+            }
+        }
+    }
+
+    @Test
+    public void recordsCompactWidthWithoutMeasuringNonCenteredSourceRows() {
+        var document = CaptionXml.read(("<timedtext format='3'><head>"
+                + "<wp id='1' ap='6' ah='12'/></head>"
+                + "<body><w t='0' id='1' wp='1'/>"
+                + p(0, 3000, "first") + "</body></timedtext>").getBytes(StandardCharsets.UTF_8));
+        var source = StableCaptionBlockPolicy.parse(document);
+        assertNotNull(source);
+        var block = source.planDisplay(600, (text, width, isSource) -> {
+            assertFalse(isSource);
+            return measureDisplayText(text, width, false);
+        }).getFirst();
+        assertEquals(5, block.layoutWidth);
+        assertEquals("first", block.text);
+    }
+
+    @Test
+    public void replansTimedWordsAcrossWidthAndMetricChangesWithoutChangingSourceClock() {
+        String[] words = {"alpha ", "bravo ", "charlie ", "delta ", "echo ", "foxtrot."};
+        StringBuilder segments = new StringBuilder();
+        for (int i = 0; i < words.length; i++) segments.append(s(i * 1200, words[i]));
+        var source = policy(p(0, 8400, segments.toString()));
+        var providerSource = source.sourceBlocks("en");
+        for (int glyphWidth : new int[]{1, 2, 3}) {
+            int widestBlockCount = 0;
+            for (int percent : new int[]{100, 80, 65, 50, 100}) {
+                int limit = 68 * percent / 100 - 8;
+                StableCaptionBlockPolicy.Measure metrics = (text, width, isSource) -> {
+                    int capacity = Math.max(1, width / glyphWidth);
+                    return new StableCaptionBlockPolicy.Lines(
+                            (text.length() + capacity - 1) / capacity,
+                            Math.min(capacity, text.length()) * glyphWidth);
+                };
+                var blocks = source.planDisplay(limit, metrics);
+                assertEquals(String.join("", words), String.join(" ", blocks.stream().map(b -> b.text).toList()));
+                if (percent == 100) {
+                    if (widestBlockCount == 0) widestBlockCount = blocks.size();
+                    else assertEquals(widestBlockCount, blocks.size());
+                } else if (percent == 50 && glyphWidth == 3) {
+                    assertTrue(blocks.size() > widestBlockCount);
+                }
+                long end = 0;
+                for (var block : blocks) {
+                    assertTrue(block.fits);
+                    assertTrue(block.layoutWidth > 0 && block.layoutWidth <= limit);
+                    assertTrue(metrics.measure(block.text, block.layoutWidth, false).fits(block.layoutWidth));
+                    assertEquals(0, block.start % 1200);
+                    assertEquals(end, block.start);
+                    end = block.end;
+                }
+                assertEquals(8400, end);
+                for (var block : blocks.reversed()) {
+                    assertSame(block, StableCaptionBlockPolicy.at(blocks, block.start));
+                }
+                assertSame(providerSource, source.sourceBlocks("en"));
+            }
+        }
+    }
+
+    @Test
+    public void displayPlanPrefersCompletePhrasesAtRealSegmentBoundaries() {
+        String sentence = "One short example is enough. Then we can compare the next result carefully.";
+        String[] words = sentence.split("(?= )");
+        StringBuilder segments = new StringBuilder();
+        for (int i = 0; i < words.length; i++) segments.append(s(i * 360, words[i]));
+        int duration = words.length * 360 + 280;
+        int secondStart = 1000 + words.length * 360 + 650;
+        var policy = policy(p(1000, duration, segments.toString())
+                + p(secondStart, duration, segments.toString()));
+        var providerPlan = policy.sourceBlocks("en");
+        var display = policy.planDisplay(60, 33, true, StableCaptionBlockPolicyTest::measureDisplayText);
+        assertEquals(List.of("One short example is enough.", "Then we can compare the next result carefully.",
+                        "One short example is enough.", "Then we can compare the next result carefully."),
+                display.stream().map(block -> block.text).toList());
+        assertEquals(List.of(1000L, 2800L, (long) secondStart, secondStart + 1800L),
+                display.stream().map(block -> block.start).toList());
+        for (var block : display) {
+            assertTrue(block.fits);
+            assertTrue(block.end - block.start >= 1500);
+            assertTrue(measureDisplayText(block.text, block.layoutWidth, false).fits(block.layoutWidth));
+        }
+        assertSame(providerPlan, policy.sourceBlocks("en"));
+    }
+
+    @Test
+    public void displayPlanDistributesReadingTimeWhenNoAllLongPlanFits() {
+        var policy = policy(p(0, 6400, s(0, "one") + s(511, " makes") + s(920, " a")
+                + s(1059, " second") + s(1309, " example") + s(1768, " for") + s(2308, " testing")
+                + s(2576, " the") + s(2770, " caption") + s(2886, " line") + s(3052, " timing.")));
+        var blocks = policy.planDisplay(16, 16, true, StableCaptionBlockPolicyTest::measureDisplayText);
+        assertEquals(List.of(0L, 1309L, 2770L), blocks.stream().map(block -> block.start).toList());
+        assertEquals("one makes a second example for testing the caption line timing.",
+                String.join(" ", blocks.stream().map(block -> block.text).toList()));
+        assertEquals(6400L, blocks.getLast().end);
+        assertTrue(blocks.stream().allMatch(block -> block.fits));
+    }
+
+    @Test
+    public void automaticWidthExpandsForTheWrappedAsrRowWithoutRetiming() throws Exception {
+        try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
+            assertNotNull(fixture);
+            var source = StableCaptionBlockPolicy.parse(CaptionXml.read(fixture.readAllBytes()));
+            assertNotNull(source);
+            var manual = source.planDisplay(25, StableCaptionBlockPolicyTest::measureDisplayText);
+            var automatic = source.planDisplay(50, 32, true, StableCaptionBlockPolicyTest::measureDisplayText);
+            assertEquals(1, manual.stream().filter(block -> !block.fits).count());
+            assertEquals(0, automatic.stream().filter(block -> !block.fits).count());
+            var before = manual.getFirst();
+            var after = automatic.getFirst();
+            assertEquals(before.start, after.start);
+            assertEquals(before.end, after.end);
+            assertEquals(before.text, after.text);
+            assertEquals(40, after.layoutWidth);
+            assertTrue(measureDisplayText(after.text, after.layoutWidth, false).fits(after.layoutWidth));
+            assertSame(after, StableCaptionBlockPolicy.at(automatic, 40));
+            assertNull(StableCaptionBlockPolicy.at(automatic, after.end));
+        }
+    }
+
+    @Test
+    public void automaticWidthPreservesTimedUnicodeAcrossGeometryChanges() {
+        var policy = policy(p(0, 6800, s(0, "النص ") + s(1600, "التجريبي. ")
+                + s(3200, "今日は晴れ。 ") + s(4900, "emoji 👩‍💻.")));
+        var provider = policy.sourceBlocks("ar");
+        for (int cap : new int[]{32, 16, 32}) {
+            var blocks = policy.planDisplay(cap, Math.min(20, cap), true,
+                    StableCaptionBlockPolicyTest::measureDisplayText);
+            assertEquals("النص التجريبي. 今日は晴れ。 emoji 👩‍💻.",
+                    String.join(" ", blocks.stream().map(block -> block.text).toList()));
+            long end = 0;
+            for (var block : blocks) {
+                assertEquals(end, block.start);
+                assertTrue(block.fits);
+                assertTrue(block.layoutWidth <= cap);
+                assertTrue(measureDisplayText(block.text, block.layoutWidth, false).fits(block.layoutWidth));
+                assertSame(block, StableCaptionBlockPolicy.at(blocks, block.start));
+                end = block.end;
+            }
+            assertEquals(6800, end);
+            assertSame(provider, policy.sourceBlocks("ar"));
+        }
+    }
+
+    @Test
+    public void automaticWidthKeepsShortTextOnOneLineAndUsesBoundedWidthBands() {
+        assertEquals(20, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
+                width -> measureDisplayText("short", width, false)));
+        assertEquals(40, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
+                width -> new StableCaptionBlockPolicy.Lines(2, 35)));
+        assertEquals(50, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
+                width -> new StableCaptionBlockPolicy.Lines(width >= 50 ? 2 : 3, width)));
+        assertEquals(80, StableCaptionBlockPolicy.automaticDisplayWidth(40, 80,
+                width -> new StableCaptionBlockPolicy.Lines(3, width)));
+        assertEquals(32, CaptionViewportPolicy.preferredReadingWidth(36, 2f));
+        assertEquals(20, CaptionViewportPolicy.preferredReadingWidth(36, 0.5f));
+    }
+
+    @Test
+    public void automaticWidthReservesFontScaledRoomNearTheViewportLimit() {
+        assertEquals(1, CaptionViewportPolicy.preferredReadingWidth(1, 4f));
+        assertEquals(30, CaptionViewportPolicy.preferredReadingWidth(32, 1f));
+        assertEquals(50, CaptionViewportPolicy.preferredReadingWidth(54, 2f));
+        assertEquals(40, CaptionViewportPolicy.preferredReadingWidth(80, 1f));
+    }
+
+    @Test
+    public void automaticWidthTriesOneIntermediateBandBeforeTheLimit() {
+        var widths = new java.util.ArrayList<Integer>();
+        assertEquals(57, StableCaptionBlockPolicy.automaticDisplayWidth(40, 65, width -> {
+            widths.add(width);
+            return new StableCaptionBlockPolicy.Lines(width >= 55 ? 2 : 3, width);
+        }));
+        assertEquals(List.of(40, 50, 57), widths);
+        assertEquals(65, StableCaptionBlockPolicy.automaticDisplayWidth(40, 65,
+                width -> new StableCaptionBlockPolicy.Lines(3, width)));
+    }
+
+
+    @Test
+    public void keepsAnIndivisibleLongDisplayBlockWholeOnNativeFallback() {
+        String phrase = "several words but only one trustworthy timestamp";
+        var source = policy(p(1000, 3000, s(0, phrase)));
+        var blocks = source.planDisplay(10, (text, width, sourceRow) ->
+                new StableCaptionBlockPolicy.Lines((text.length() + width - 1) / width, width));
+        assertEquals(1, blocks.size());
+        var block = blocks.getFirst();
+        assertFalse(block.fits);
+        assertEquals(phrase, block.text);
+        assertEquals(1000, block.start);
+        assertEquals(4000, block.end);
     }
 
     @Test

@@ -18,6 +18,8 @@ public class NativeCaptionPairTest {
     private record Cue(int id, CharSequence text, StableCaptionBlocks.Frame frame)
             implements StableCaptionBlocks.Cue {
         public boolean patch_isCaptionVisible() { return true; }
+        public boolean patch_hasDefaultCaptionHorizontalPlacement() { return false; }
+        public boolean patch_hasDefaultCaptionPlacement() { return false; }
         public int patch_getCaptionId() { return id; }
         public CharSequence patch_getOriginalCaptionVisible() { return text; }
         public CharSequence patch_getOriginalCaptionFull() { return text; }
@@ -35,6 +37,60 @@ public class NativeCaptionPairTest {
             public List<Long> patch_getCaptionEventTimes() { return List.of(0L,1000L,2000L); }
         };
     }
+    @Test
+    public void inactiveMergedTimelineReturnsOnlyItsOriginalPrimaryWindow() {
+        var primary = new Cue(4, new StringBuilder("Native styled primary"), null);
+        var stale = new Cue(6, "Old secondary", null);
+        var state = new StableCaptionBlocks.State(false);
+        var source = track(List.of(primary), List.of());
+        var pair = new NativeCaptionPair(new UploadedCaptionPair(
+                track(List.of(stale), List.of()), null), source);
+        state.nativePair = pair;
+        state.unmergedPrimary = source;
+        state.mergedTracks = pair.tracks;
+        var installed = installedTimeline(state, List.of(stale));
+
+        for (boolean nativeWindows : List.of(true, false)) {
+            state.nativePair = nativeWindows ? pair : null;
+            var result = StableCaptionBlocks.present(installed, 100);
+            assertEquals(1, result.size());
+            assertSame(primary, result.get(0));
+            assertTrue(StableCaptionBlocks.present(installed, 1500).isEmpty());
+        }
+    }
+
+    @Test
+    public void nativeCueWithoutStablePolicyKeepsItsOriginalPresentation() {
+        var cue = new Cue(4, new StringBuilder("Native caption"), null);
+        var original = List.of(cue);
+        assertSame(original, StableCaptionBlocks.present(installedTimeline(null, original), 100));
+        assertSame(original, StableCaptionBlocks.present(
+                installedTimeline(new StableCaptionBlocks.State(true), original), 100));
+        assertNull(cue.patch_getBlockFrame());
+    }
+
+    @Test
+    public void invalidatedTranslationKeepsTheCurrentlyInstalledNativeCaption() {
+        var primary = new Cue(4, new StringBuilder("Native styled primary"), null);
+        var state = new StableCaptionBlocks.State(false);
+        state.translation = fallback(true, true);
+        state.translation.invalidate();
+
+        var result = StableCaptionBlocks.present(installedTimeline(state, List.of(primary)), 100);
+        assertEquals(1, result.size());
+        assertSame(primary, result.get(0));
+    }
+
+    private StableCaptionBlocks.Timeline installedTimeline(StableCaptionBlocks.State state, List<?> captions) {
+        return new StableCaptionBlocks.Timeline() {
+            public List<?> patch_getOriginalCaptions(long time) { return captions; }
+            public StableCaptionBlocks.State patch_getBlockState() { return state; }
+            public void patch_setBlockState(StableCaptionBlocks.State value) { throw new UnsupportedOperationException(); }
+            public StableCaptionBlocks.Timeline patch_mergeWith(StableCaptionBlocks.Timeline other) { throw new UnsupportedOperationException(); }
+            public List<Long> patch_getCaptionEventTimes() { return List.of(0L, 1000L, 2000L); }
+        };
+    }
+
     @Test public void preservesAllEffectLayersAndAssignsStableDistinctIds() {
         CharSequence style = new StringBuilder("styled");
         var first = track(List.of(new Cue(0,style,null),new Cue(1,style,null)),List.of(new Cue(1,style,null)));
@@ -113,6 +169,8 @@ public class NativeCaptionPairTest {
     @Test public void hiddenSourceWindowDoesNotBecomeAVisibleFallbackTemplate() {
         StableCaptionBlocks.Cue hidden=new StableCaptionBlocks.Cue() {
             public boolean patch_isCaptionVisible(){return false;}
+            public boolean patch_hasDefaultCaptionHorizontalPlacement(){return false;}
+            public boolean patch_hasDefaultCaptionPlacement(){return false;}
             public int patch_getCaptionId(){return 2;}
             public CharSequence patch_getOriginalCaptionVisible(){return "hidden";}
             public CharSequence patch_getOriginalCaptionFull(){return "hidden";}

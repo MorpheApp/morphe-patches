@@ -981,12 +981,16 @@ private val captionCueType
  * Caption window visibility is independent of its nonempty styled text.
  * The class is the settings of a caption cue.
  */
-internal object CaptionSettingsVisibilityFingerprint : Fingerprint(
+internal object CaptionSettingsPlacementFingerprint : Fingerprint(
     definingClass = { captionSettingsType },
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
     filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
         fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
         string("ap=%d, ah=%d, av=%d, vs=%b, sd=%b")
     )
@@ -1100,7 +1104,7 @@ internal object CaptionWindowMeasureFingerprint : Fingerprint(
 
 /** Final font size setter shared by the native caption renderers. */
 internal object CaptionWindowFontSizeFingerprint : Fingerprint(
-    classFingerprint = CaptionWindowMeasureFingerprint,
+    definingClass = SUBTITLE_WINDOW_VIEW_CLASS,
     returnType = "V",
     parameters = listOf("F"),
     filters = listOf(
@@ -1112,7 +1116,7 @@ internal object CaptionWindowFontSizeFingerprint : Fingerprint(
 
 /** Resolves the window's effective row background, including native cue overrides. */
 internal object CaptionWindowBackgroundColorFingerprint : Fingerprint(
-    classFingerprint = CaptionWindowMeasureFingerprint,
+    definingClass = SUBTITLE_WINDOW_VIEW_CLASS,
     returnType = "I",
     parameters = listOf(),
     filters = listOf(
@@ -1138,6 +1142,29 @@ internal object CaptionRowSetTextFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Ljava/lang/CharSequence;")
+)
+
+/** The native text-width calculation subtracts row padding only on its padded layout path. */
+internal object CaptionRowTextWidthFingerprint : Fingerprint(
+    classFingerprint = CaptionRowLayoutFingerprint,
+    returnType = "I",
+    parameters = listOf("Ljava/lang/CharSequence;", "I"),
+    filters = listOf(
+        string("Edge type %d is not supported."),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
+        methodCall(smali = "Ljava/lang/Math;->ceil(D)D"),
+        methodCall(smali = "Ljava/lang/Math;->min(II)I")
+    )
+)
+
+/** Width of the longest drawn line, used to size a native caption row. */
+internal object CaptionRowMeasuredWidthFingerprint : Fingerprint(
+    classFingerprint = CaptionRowLayoutFingerprint,
+    returnType = "I",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/text/StaticLayout;->getLineMax(I)F")
+    )
 )
 
 internal const val CAPTION_STATIC_LAYOUT_PARAMETERS =
@@ -1182,7 +1209,13 @@ internal fun getCaptionOverlayLayoutFingerprint(cueType: String) = object : Fing
     classFingerprint = getCaptionOverlayPresenterFingerprint(cueType),
     name = "onLayout",
     returnType = "V",
-    parameters = listOf("Z", "I", "I", "I", "I")
+    parameters = listOf("Z", "I", "I", "I", "I"),
+    filters = List(4) { methodCall(definingClass = "this", parameters = listOf("I"), returnType = "I") } +
+            methodCall(
+                definingClass = "this",
+                parameters = listOf(SUBTITLE_WINDOW_VIEW_CLASS, cueType, "I", "I", "I", "I"),
+                returnType = "V"
+            )
 ) {}
 
 /**

@@ -13,6 +13,24 @@ import org.junit.Test;
 import java.util.List;
 
 public class NativeCaptionPlacementTest {
+    @Test
+    public void compactViewportOrdersBothLanguagesBeforeUniformFit() {
+        var first = List.of(b(0, 0, 40, 30));
+        var second = List.of(b(0, 0, 40, 30));
+        var placement = NativeCaptionPlacement.fitCompact(first, second, 0, 32, 2);
+        assertEquals(1f, placement.scale(), 0);
+        assertEquals(placement.primaryOffsets()[0] + 32, placement.offsets()[0]);
+        assertTrue(placement.primaryOffsets()[0] < 0);
+    }
+
+    @Test
+    public void onlyGeneratedUnstyledFramesCanUseDefaultBlockPlacement() {
+        var publisher = new StableCaptionBlocks.Frame(new StableCaptionBlocks.State(false), 0, 0);
+        var nativeStyled = new StableCaptionBlocks.Frame(new StableCaptionBlocks.State(true), 0, 0, 0, true);
+        assertFalse(publisher.usesDefaultBlockPlacement());
+        assertFalse(nativeStyled.usesDefaultBlockPlacement());
+    }
+
     private NativeCaptionPlacement.Bounds b(int x,int y,int w,int h) {return new NativeCaptionPlacement.Bounds(x,y,x+w,y+h);}
     @Test public void unrelatedWindowsKeepTheirAuthoredPosition() {
         assertArrayEquals(new int[]{0},NativeCaptionPlacement.fit(List.of(b(0,80,30,20)),List.of(b(50,80,30,20)),-1,-1,0,100,2).offsets());
@@ -87,4 +105,5 @@ public class NativeCaptionPlacementTest {
         assertTrue(100+p.offsets()[0] <= 110+p.offsets()[1]);
         assertTrue(130+p.offsets()[1] <= 140);
     }
+
 }

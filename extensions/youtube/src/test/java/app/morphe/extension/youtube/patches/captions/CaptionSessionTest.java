@@ -11,6 +11,98 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @SuppressWarnings("DataFlowIssue")
 public class CaptionSessionTest {
+    @Test
+    public void secondaryStatusDistinguishesPendingFailureAndStaleSession() {
+        var source = List.of(new StableCaptionBlockPolicy.Block(100, 2000, "source", true));
+        Queue<Runnable> work = new ArrayDeque<>();
+        var transientFailure = new CaptionSession(source, "en", "en", "de", (from, to, texts) -> {
+            throw new CaptionBlockTranslator.Failure("limited", 1000, true);
+        }, work::add, () -> {}, () -> {});
+        assertEquals(CaptionSession.SecondaryStatus.NONE, transientFailure.secondaryStatus());
+        transientFailure.demand(100);
+        assertEquals(CaptionSession.SecondaryStatus.PREPARING, transientFailure.secondaryStatus());
+        work.remove().run();
+        assertEquals(CaptionSession.SecondaryStatus.TEMPORARY_FAILURE, transientFailure.secondaryStatus());
+        transientFailure.demand(2000);
+        assertEquals(CaptionSession.SecondaryStatus.NONE, transientFailure.secondaryStatus());
+        transientFailure.invalidate();
+        assertEquals(CaptionSession.SecondaryStatus.NONE, transientFailure.secondaryStatus());
+
+        var permanentFailure = new CaptionSession(source, "en", "en", "de", (from, to, texts) -> {
+            throw new CaptionBlockTranslator.Failure("unsupported", 0, false);
+        }, Runnable::run, () -> {}, () -> {});
+        permanentFailure.demand(100);
+        assertEquals(CaptionSession.SecondaryStatus.UNAVAILABLE, permanentFailure.secondaryStatus());
+
+        var ready = new CaptionSession(source, "en", "en", "de", (from, to, texts) -> List.of("bereit"),
+                Runnable::run, () -> {}, () -> {});
+        ready.demand(100);
+        assertEquals(CaptionSession.SecondaryStatus.NONE, ready.secondaryStatus());
+    }
+
+    @Test
+    public void bilingualWidthUsesExistingPairSpaceWithoutRetimingOrTranslatingAgain() throws Exception {
+        try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
+            assertNotNull(fixture);
+            var policy = StableCaptionBlockPolicy.parse(CaptionXml.read(fixture.readAllBytes()));
+            assertNotNull(policy);
+            String translation = "Eine kurze deutsche Übersetzung im Beispiel.";
+            AtomicInteger requests = new AtomicInteger();
+            var session = new CaptionSession(policy.sourceBlocks("en"), "en", "en", "de", (from, to, texts) -> {
+                requests.incrementAndGet();
+                return List.of(translation);
+            }, Runnable::run, () -> {}, () -> {});
+            session.demand(40);
+            var cue = session.snapshot(40);
+            assertNotNull(cue);
+            assertTrue(cue.complete);
+            assertEquals(40L, cue.start);
+            assertEquals(5879L, cue.end);
+            assertEquals(policy.sourceBlocks("en").getFirst().text, cue.primary);
+            assertEquals(translation, cue.secondary);
+
+            // Line/height model for the fixture, with different primary and secondary metrics.
+            int firstWidth = fixtureWidth(cue.primary, 50, 80);
+            int secondWidth = fixtureWidth(cue.secondary, 40, 80);
+            int groupWidth = Math.max(firstWidth, secondWidth);
+            int firstLines = fixtureLines(cue.primary, firstWidth).count();
+            int secondLines = fixtureLines(cue.secondary, secondWidth).count();
+            int sharedWidth = CaptionViewportPolicy.sharedSingleLineWidth(secondWidth, secondLines, groupWidth);
+            assertEquals(50, groupWidth);
+            assertEquals(2, firstLines);
+            assertEquals(2, secondLines);
+            assertEquals(50, sharedWidth);
+            assertEquals(1, fixtureLines(cue.secondary, sharedWidth).count());
+            assertEquals(108, firstLines * 22 + secondLines * 28 + 8);
+            assertEquals(80, firstLines * 22 + 28 + 8);
+            assertSame(cue, session.snapshot(41));
+            assertNull(session.snapshot(5879));
+            assertEquals(1, requests.get());
+        }
+    }
+
+    private static int fixtureWidth(String text, int preferred, int cap) {
+        return StableCaptionBlockPolicy.automaticDisplayWidth(preferred, cap, width -> fixtureLines(text, width));
+    }
+
+    private static StableCaptionBlockPolicy.Lines fixtureLines(String text, int width) {
+        return new StableCaptionBlockPolicy.Lines((text.length() + width - 1) / width,
+                Math.min(width, text.length()));
+    }
+
+    @Test public void prefetchAtCueEndSkipsExpiredTextAndStartsAfterTheGap() {
+        var source = List.of(new StableCaptionBlockPolicy.Block(0, 2000, "past", true),
+                new StableCaptionBlockPolicy.Block(4500, 7000, "next", true));
+        List<String> requests = new ArrayList<>();
+        var session = new CaptionSession(source, "en", "de", null, (from, to, texts) -> {
+            requests.addAll(texts);
+            return texts.stream().map(text -> "de:" + text).toList();
+        }, Runnable::run, () -> {}, () -> {});
+        session.demand(2000);
+        assertEquals(List.of("next"), requests);
+        assertNull(session.snapshot(2000));
+        assertEquals("de:next", session.snapshot(4500).primary);
+    }
     private static final List<StableCaptionBlockPolicy.Block> SOURCE = List.of(
             new StableCaptionBlockPolicy.Block(0, 3000, "first source", true),
             new StableCaptionBlockPolicy.Block(4000, 7000, "second source", true),
@@ -19,6 +111,23 @@ public class CaptionSessionTest {
         final Queue<Runnable> queue = new ArrayDeque<>();
         public void execute(Runnable r) { queue.add(r); }
         void run() { while (!queue.isEmpty()) queue.remove().run(); }
+    }
+
+
+    @Test public void audioLinkedEnglishAsrIsReusedWhenTurkishIsPrimary() {
+        String secondary = "en";
+        Jobs jobs = new Jobs();
+        List<String> requests = new ArrayList<>();
+        var session = new CaptionSession(SOURCE, "en", "tr", secondary, (from, to, texts) -> {
+            requests.add(from + ":" + to);
+            return texts.stream().map(text -> to + ":" + text).toList();
+        }, jobs, () -> {}, () -> {});
+        session.demand(0);
+        jobs.run();
+        var cue = session.snapshot(100);
+        assertEquals(List.of("en:tr"), requests);
+        assertEquals("tr:first source", cue.primary);
+        assertEquals("first source", cue.secondary);
     }
 
     @Test public void pendingTranslationDoesNotTemporarilyShowSourceLanguage() {
@@ -263,6 +372,26 @@ public class CaptionSessionTest {
         session.demand(0); jobs.run(); now[0] = 59999; session.demand(100); jobs.run(); assertEquals(1, calls.get());
         now[0] = 60000; session.demand(200); jobs.run();
         assertEquals(2, calls.get()); assertEquals("de:first source", session.snapshot(200).primary);
+    }
+
+    @Test public void backSeekCannotRetryPermanentFailureAfterTheOutputCacheEvictsIt() {
+        List<StableCaptionBlockPolicy.Block> source = new ArrayList<>();
+        for (int i = 0; i < 66; i++) {
+            long start = i * 31_000L;
+            source.add(new StableCaptionBlockPolicy.Block(start, start + 2000, "cue " + i, true));
+        }
+        AtomicInteger terminalCalls = new AtomicInteger();
+        var session = new CaptionSession(source, "en", "de", null, (from, to, texts) -> {
+            if (texts.contains("cue 0")) {
+                terminalCalls.incrementAndGet();
+                throw new CaptionBlockTranslator.Failure("invalid", 0, false);
+            }
+            return texts.stream().map(text -> "de:" + text).toList();
+        }, Runnable::run, () -> {}, () -> {});
+        for (var block : source) session.demand(block.start);
+        session.demand(0);
+        assertEquals(1, terminalCalls.get());
+        assertEquals("cue 0", session.snapshot(0).primary);
     }
     @Test public void fastPlaybackPreparesFurtherAheadAndPreservesSourceClock() {
         Jobs jobs = new Jobs(); List<Integer> sizes = new ArrayList<>();

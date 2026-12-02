@@ -37,6 +37,7 @@ public class CaptionOriginalLanguageTest {
         @Override public CaptionTrackInterface patch_getCurrentAudioCaptionSource() { return null; }
         @Override public List<String> patch_getCaptionAudioTrackIds() { return ids; }
         @Override public String patch_getCurrentCaptionAudioTrackId() { return current; }
+        @Override public Object patch_getCaptionCatalogIdentity() { return this; }
     }
 
     @Test

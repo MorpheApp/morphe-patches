@@ -35,7 +35,7 @@ final class NativeCaptionPlacement {
 
     record Placement(int[] offsets, float scale, int[] primaryOffsets) {}
 
-    static void afterLayout(ViewGroup parent) {
+    static void afterLayout(ViewGroup parent, boolean compact) {
         List<Bounds> primary = new ArrayList<>(), secondary = new ArrayList<>();
         List<View> firstViews = new ArrayList<>(), views = new ArrayList<>();
         View translation = null;
@@ -68,9 +68,12 @@ final class NativeCaptionPlacement {
                 firstViews.add(view);
             }
         }
-        Placement placement = fit(primary, secondary, primaryTranslation, secondaryTranslation,
-                parent.getPaddingTop(), parent.getHeight() - parent.getPaddingBottom(),
-                Math.max(1, Math.round(2 * parent.getResources().getDisplayMetrics().density)));
+        int top = parent.getPaddingTop();
+        int bottom = parent.getHeight() - parent.getPaddingBottom();
+        int gap = Math.max(1, Math.round(2 * parent.getResources().getDisplayMetrics().density));
+        Placement placement = compact
+                ? fitCompact(primary, secondary, top, bottom, gap)
+                : fit(primary, secondary, primaryTranslation, secondaryTranslation, top, bottom, gap);
         if (translation != null) {
             if (placement.scale < 1) {
                 Scale original = new Scale(translation.getScaleX(), translation.getScaleY());
@@ -81,6 +84,18 @@ final class NativeCaptionPlacement {
         }
         for (int i = 0; i < firstViews.size(); i++) firstViews.get(i).offsetTopAndBottom(placement.primaryOffsets[i]);
         for (int i = 0; i < views.size(); i++) views.get(i).offsetTopAndBottom(placement.offsets[i]);
+    }
+
+    /** Arrange both languages at full size for the later, uniform viewport fit. */
+    static Placement fitCompact(List<Bounds> primary, List<Bounds> secondary, int top, int bottom, int gap) {
+        Placement placed = ordered(primary, secondary, top, bottom, gap);
+        if (placed != null) return placed;
+        int extra = 0;
+        for (List<Bounds> language : List.of(primary, secondary)) {
+            for (Bounds window : language) extra += window.bottom - window.top + gap;
+        }
+        placed = ordered(primary, secondary, Math.min(top, bottom - extra), bottom, gap);
+        return placed != null ? placed : new Placement(new int[secondary.size()], 1, new int[primary.size()]);
     }
 
     /** Keep the first language above the second; only unstyled translation may shrink. */
