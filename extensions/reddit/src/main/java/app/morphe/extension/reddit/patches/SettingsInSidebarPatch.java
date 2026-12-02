@@ -9,6 +9,8 @@ package app.morphe.extension.reddit.patches;
 
 import android.app.Activity;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +28,7 @@ public final class SettingsInSidebarPatch {
         // Methods are added during patching.
         void patch_closeSidebar();
 
+        @Nullable
         Activity patch_getActivity();
     }
 

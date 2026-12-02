@@ -269,11 +269,7 @@ public class RedditActivityHook {
         return new Function0<>() {
             @Override
             public Object invoke() {
-                Activity activity = rowActivity;
-                if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-                    activity = Utils.getActivity();
-                }
-                showSettingsDialog(activity);
+                showSettingsDialog(activityOrLastCreated(rowActivity));
                 return null;
             }
         };
@@ -317,6 +313,19 @@ public class RedditActivityHook {
     }
 
     /**
+     * @return The given activity, or the last created activity if the given one is null or gone.
+     *         The last created activity can be destroyed, such as after backing out of a link
+     *         that was opened in a second MainActivity.
+     */
+    @Nullable
+    private static Activity activityOrLastCreated(@Nullable Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return Utils.getActivity();
+        }
+        return activity;
+    }
+
+    /**
      * Opens the Morphe settings from app code that has no activity.
      */
     public static void openSettings() {
@@ -327,10 +336,7 @@ public class RedditActivityHook {
      * Opens the Morphe settings on the given activity, or on the last created activity if it is gone.
      */
     public static void openSettings(@Nullable Activity preferred) {
-        Activity activity = preferred;
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            activity = Utils.getActivity();
-        }
+        Activity activity = activityOrLastCreated(preferred);
         if (RedditSettingsStyle.isModernStyle()) {
             showSettingsDialog(activity);
         } else if (activity != null) { // 2026.24.0 and older.
