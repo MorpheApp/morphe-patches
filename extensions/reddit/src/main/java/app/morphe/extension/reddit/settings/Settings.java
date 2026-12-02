@@ -38,6 +38,7 @@ import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDo
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch.GridColumns;
 import app.morphe.extension.reddit.patches.ThemePatch.CustomColorAvailability;
+import app.morphe.extension.reddit.patches.ThemePatch.MaterialYouStrengthAvailability;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeStrength;
@@ -162,7 +163,7 @@ public class Settings extends BaseSettings {
     public static final StringSetting THEME_LIGHT_COLOR = new StringSetting("morphe_theme_light_color", "#F3EBDD", true, new CustomColorAvailability(THEME_LIGHT));
     public static final EnumSetting<ThemeBackground> THEME_LIGHT_SECONDARY = new EnumSetting<>("morphe_theme_light_secondary", ThemeBackground.APP_DEFAULT, true);
     public static final StringSetting THEME_LIGHT_SECONDARY_COLOR = new StringSetting("morphe_theme_light_secondary_color", "#E4DCCB", true, new CustomColorAvailability(THEME_LIGHT_SECONDARY));
-    public static final EnumSetting<ThemeStrength> THEME_MATERIAL_YOU_STRENGTH = new EnumSetting<>("morphe_theme_material_you_strength", ThemeStrength.MEDIUM, true);
+    public static final EnumSetting<ThemeStrength> THEME_MATERIAL_YOU_STRENGTH = new EnumSetting<>("morphe_theme_material_you_strength", ThemeStrength.MEDIUM, true, new MaterialYouStrengthAvailability(THEME_DARK, THEME_DARK_SECONDARY, THEME_LIGHT, THEME_LIGHT_SECONDARY));
     public static final BooleanSetting THEME_LOGO = new BooleanSetting("morphe_theme_logo", FALSE, true);
     public static final BooleanSetting VIDEO_BACKGROUND_PLAYBACK = new BooleanSetting("morphe_video_background_playback", FALSE);
     public static final BooleanSetting VIDEO_PIP = new BooleanSetting("morphe_video_pip", FALSE);

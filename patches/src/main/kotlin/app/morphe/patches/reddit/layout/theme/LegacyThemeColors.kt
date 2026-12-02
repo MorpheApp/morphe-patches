@@ -14,23 +14,29 @@ import app.morphe.patcher.patch.resourceXml
  */
 private const val LEGACY_STYLE_PREFIX = "MorpheThemeLegacy"
 
+/**
+ * Shades of the system palettes, light to dark.
+ */
 private val SHADE_LADDER = listOf(0, 10, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000)
 
+/**
+ * Strength of the Material You presets, with the shades of their dark and light backgrounds.
+ * Same as ThemeStrength of the extension.
+ */
 private enum class LegacyStrength(
-    val suffix: String,
+    val styleName: String,
     val neutralDarkShade: Int,
     val neutralLightShade: Int,
     val accentDarkShade: Int,
     val accentLightShade: Int
 ) {
-    LIGHT("Light", 900, 10, 900, 50),
-    MEDIUM("Medium", 900, 50, 800, 100),
-    VIVID("Vivid", 800, 100, 700, 200)
+    LIGHT("Light", 900, 50, 900, 100),
+    MEDIUM("Medium", 900, 100, 800, 200),
+    VIVID("Vivid", 800, 200, 700, 300)
 }
 
 /**
- * A Material You preset, with the system palette and shades of its dark and light backgrounds,
- * the same as the Compose screens use.
+ * A Material You preset, with the system palette of its backgrounds, the same as the Compose screens use.
  */
 private class LegacyPreset(
     val name: String,
@@ -84,7 +90,7 @@ private val TEXT_ATTRIBUTES = listOf(
  */
 internal fun addLegacyThemeStyles() {
     fun styleName(preset: LegacyPreset, dark: Boolean, strength: LegacyStrength) =
-        LEGACY_STYLE_PREFIX + (if (dark) "Dark" else "Light") + strength.suffix + preset.name
+        LEGACY_STYLE_PREFIX + (if (dark) "Dark" else "Light") + strength.styleName + preset.name
 
     resourceXml("res/values/styles.xml", copy = false).use { styles ->
         LEGACY_PRESETS.forEach { preset ->

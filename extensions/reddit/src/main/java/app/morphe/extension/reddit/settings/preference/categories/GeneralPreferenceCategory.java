@@ -24,7 +24,6 @@ import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
 import app.morphe.extension.reddit.patches.RemoveSubRedditDialogPatch;
 import app.morphe.extension.reddit.patches.SeeThroughStatusBarPatch;
 import app.morphe.extension.reddit.patches.ThemePatch;
-import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -32,7 +31,6 @@ import app.morphe.extension.reddit.settings.preference.CustomFontFilePreference;
 import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreference;
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
-import app.morphe.extension.reddit.settings.preference.ThemeCustomColorRow;
 import app.morphe.extension.reddit.settings.preference.ThemePresetPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeWallpaperPreference;
 import app.morphe.extension.shared.settings.EnumSetting;
@@ -78,11 +76,8 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                                            EnumSetting<ThemeBackground> setting,
                                            StringSetting customColorSetting,
                                            boolean dark) {
-        ThemePresetPreference preset = new ThemePresetPreference(context, setting, customColorSetting, dark);
-        group.addPreference(preset);
-        ColorPickerPreference picker = new ColorPickerPreference(context, customColorSetting);
-        addIndentedPreference(group, picker);
-        preset.setCustomColorRow(new ThemeCustomColorRow(group, picker, setting, ThemeBackground.CUSTOM));
+        group.addPreference(new ThemePresetPreference(context, setting, customColorSetting, dark));
+        addIndentedPreference(group, new ColorPickerPreference(context, customColorSetting));
     }
 
     private void addThemeAndFontsPreferences(Context context, PreferenceGroup group) {
@@ -101,18 +96,10 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
             addThemePresetPreferences(context, group,
                     Settings.THEME_LIGHT_SECONDARY, Settings.THEME_LIGHT_SECONDARY_COLOR, false);
             if (ThemePatch.isAccentSupported()) {
-                ThemeAccentPreference accent = new ThemeAccentPreference(context);
-                group.addPreference(accent);
-                ColorPickerPreference picker = new ColorPickerPreference(
+                group.addPreference(new ThemeAccentPreference(context));
+                addIndentedPreference(group, new ColorPickerPreference(
                         context,
                         Settings.THEME_ACCENT_COLOR
-                );
-                addIndentedPreference(group, picker);
-                accent.setCustomColorRow(new ThemeCustomColorRow(
-                        group,
-                        picker,
-                        Settings.THEME_ACCENT,
-                        ThemeAccent.CUSTOM
                 ));
             }
             // The accent color of the logo is a Material You color.

@@ -11,10 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +20,6 @@ import java.util.Locale;
 
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.settings.preference.IconListPreference;
 import app.morphe.extension.shared.ui.ColorDot;
 
 /**
@@ -30,17 +27,11 @@ import app.morphe.extension.shared.ui.ColorDot;
  * Only lists the presets the Android version supports.
  */
 @SuppressWarnings("deprecation")
-public final class ThemeAccentPreference extends IconListPreference {
-    private final String description;
+public final class ThemeAccentPreference extends ThemeIconListPreference {
     private final List<ThemeAccent> accents = new ArrayList<>();
-    @Nullable
-    private ThemeCustomColorRow customColorRow;
 
     public ThemeAccentPreference(Context context) {
-        super(context);
-        setKey(Settings.THEME_ACCENT.key);
-        setTitle(str(getKey() + "_title"));
-        this.description = str(getKey() + "_summary");
+        super(context, Settings.THEME_ACCENT.key);
 
         List<CharSequence> entries = new ArrayList<>();
         List<CharSequence> values = new ArrayList<>();
@@ -72,27 +63,5 @@ public final class ThemeAccentPreference extends IconListPreference {
             swatches[i] = ColorDot.createColorDotDrawable(accents.get(i).getColor(context));
         }
         return swatches;
-    }
-
-    public void setCustomColorRow(ThemeCustomColorRow row) {
-        customColorRow = row;
-        row.start();
-    }
-
-    @Override
-    public CharSequence getSummary() {
-        CharSequence value = super.getSummary();
-        if (TextUtils.isEmpty(value)) {
-            return description;
-        }
-        return TextUtils.concat(value, "\n", description);
-    }
-
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        if (customColorRow != null) {
-            customColorRow.stop();
-        }
     }
 }
