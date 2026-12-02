@@ -724,6 +724,12 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region disable opening the replies page of a comment
+
+        hookEntityPayload("$COMMENTS_FILTER->removeRepliesPageCommands")
+
+        // endregion
+
         // region hide crowdfunding box
 
         CrowdfundingBoxFingerprint.let {

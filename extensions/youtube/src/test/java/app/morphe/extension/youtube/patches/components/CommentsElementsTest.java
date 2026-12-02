@@ -26,6 +26,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChipBarMode
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedReplies;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedRepliesElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeaserAuthor;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentThreadModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeaserCarouselItemViewModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeasers;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsEntryPointTeaserViewModel;
@@ -100,6 +101,23 @@ public class CommentsElementsTest {
         assertEquals(closed, collapsedOf(CommentsElements.setRepliesCollapse(more, true)));
         assertNull(CommentsElements.setRepliesCollapse(repliesButton("c", 1, null), true));
         assertNull(CommentsElements.setRepliesCollapse(repliesButton("b", 1, closed), true));
+    }
+
+    private static NewElement commentThread(int threadStyle) {
+        return element(Model.newBuilder().setCommentThreadModel(
+                CommentThreadModel.newBuilder().setThreadStyle(threadStyle)).build());
+    }
+
+    @Test
+    public void removesReplyShortening() {
+        var container = NewElement.newBuilder().addChildElements(commentThread(1)).build();
+
+        var result = CommentsElements.removeReplyShortening(container);
+
+        assertNotNull(result);
+        assertEquals(commentThread(0), result.getChildElements(0));
+        assertNull(CommentsElements.removeReplyShortening(commentThread(0)));
+        assertNull(CommentsElements.removeReplyShortening(chipBar(0, option(false))));
     }
 
     private static NewElement chipBar(int defaultIndex, FilterOptions... options) {

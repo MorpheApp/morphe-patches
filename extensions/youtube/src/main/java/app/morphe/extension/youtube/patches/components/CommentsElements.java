@@ -84,6 +84,37 @@ final class CommentsElements {
     }
 
     /**
+     * Tapping a reply of a comment thread that shows its replies below the comment shortens the reply
+     * to one line, or shows it whole again. The thread style without it opens the replies on their own page.
+     * The thread is the element itself or one of its child elements.
+     *
+     * @return The element with the thread style without it, or null if nothing is changed.
+     */
+    @Nullable
+    static NewElement removeReplyShortening(NewElement element) {
+        Model model = element.getType().getComponentType().getModel();
+        if (model.hasCommentThreadModel()) {
+            if (model.getCommentThreadModel().getThreadStyle() == 0) {
+                return null;
+            }
+            return setModel(element, model.toBuilder().setCommentThreadModel(
+                    model.getCommentThreadModel().toBuilder().clearThreadStyle()).build());
+        }
+
+        NewElement.Builder builder = null;
+        for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
+            NewElement child = removeReplyShortening(element.getChildElements(i));
+            if (child != null) {
+                if (builder == null) {
+                    builder = element.toBuilder();
+                }
+                builder.setChildElements(i, child);
+            }
+        }
+        return builder == null ? null : builder.build();
+    }
+
+    /**
      * Removes the 'Topics' option of the comments filter bar, so the comments are never grouped by topic.
      * The filter bar is the element itself or one of its child elements.
      *

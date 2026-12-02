@@ -118,12 +118,19 @@ message ComponentType {
 
 message Model {
     oneof data {
+        CommentThreadModel commentThreadModel = 232908012;
         BottomSheetHeaderModel bottomSheetHeaderModel = 269594834;
         VideoActionBarModel videoActionBarModel = 389155117;
         ChipBarModel chipBarModel = 400159923;
         VideoMetadataCarouselModel videoMetadataCarouselModel = 408379376;
         YoutubeModel youtubeModel = 413471385;
     }
+}
+
+message CommentThreadModel {
+    // 1 if the replies are shown below the comment, and tapping a reply shortens it to one line
+    // or shows it whole again. 0 if the replies open on their own page, and tapping a reply replies to it.
+    int32 threadStyle = 56;
 }
 
 message BottomSheetHeaderModel {
