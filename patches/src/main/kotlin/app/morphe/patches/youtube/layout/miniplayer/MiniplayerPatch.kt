@@ -42,6 +42,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_29_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_39_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
@@ -745,6 +746,24 @@ val miniplayerPatch = patch(
                         move-result v$register
                     """
                 )
+            }
+        }
+
+        // The glass is drawn in the bar container while the player slides, which YouTube hides once it has faded it out.
+        if (is_21_39_or_greater) {
+            MiniplayerContainerVisibilityFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.last().index
+                    val instruction = getInstruction<FiveRegisterInstruction>(index)
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        """
+                            invoke-static { v${instruction.registerC}, v${instruction.registerD} }, $MINIMAL_EXTENSION_CLASS->showBarContainer(Landroid/view/View;Z)Z
+                            move-result v${instruction.registerD}
+                        """
+                    )
+                }
             }
         }
 

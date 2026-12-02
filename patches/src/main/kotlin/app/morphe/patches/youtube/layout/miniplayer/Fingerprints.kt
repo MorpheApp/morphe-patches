@@ -711,6 +711,55 @@ internal object MiniplayerControlsVisibilityFingerprint : Fingerprint(
 )
 
 /**
+ * Measures the minimal miniplayer container in the bounds of the bar, while YouTube shows it.
+ */
+internal object MiniplayerContainerMeasureFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    name = "onMeasure",
+    filters = listOf(
+        // Whether the container is shown.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // The container.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/view/View;", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Sets which views of the watch layout are shown, on every measure. 21.39+ also hides the minimal
+ * miniplayer container once it is faded out, earlier versions only fade it.
+ */
+internal object MiniplayerContainerVisibilityFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(reference = { MiniplayerContainerMeasureFingerprint.instructionMatches[7].fieldReference }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/view/View;", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Landroid/view/View;", "Z"),
+            returnType = "V",
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
  * Reports the height the snackbars and the other bottom messages take, for every frame they slide.
  * The first call passes it on, once every check has allowed it. YouTube moves its own miniplayer
  * up by it.
