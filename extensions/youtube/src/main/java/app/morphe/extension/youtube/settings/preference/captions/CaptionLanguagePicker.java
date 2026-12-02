@@ -13,6 +13,7 @@ import static app.morphe.extension.youtube.settings.preference.captions.CaptionE
 import android.app.Dialog;
 import android.content.ClipData;
 import android.content.Context;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -31,6 +32,7 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toolbar;
+import android.window.OnBackInvokedDispatcher;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,20 +98,35 @@ final class CaptionLanguagePicker {
         boolean savedAdditional = menu && additional.isChecked();
         BooleanSupplier dirty = () -> !saved.equals(selected) || (menu
                 && (recent.isChecked() != savedRecent || additional.isChecked() != savedAdditional));
-        Dialog dialog = new Dialog(context) {
-            @Override
-            public void onBackPressed() {
-                if (!dirty.getAsBoolean()) {
-                    dismiss();
-                    return;
-                }
-                CustomDialog.create(context, str("morphe_caption_language_unsaved_title"),
-                        str("morphe_caption_language_unsaved_message"), null,
-                        str("morphe_caption_language_discard"), this::dismiss,
-                        () -> {}, null, null, false).first.show();
+        Dialog dialog = new Dialog(context);
+        Runnable back = () -> {
+            if (!dirty.getAsBoolean()) {
+                dialog.dismiss();
+                return;
             }
+            CustomDialog.create(context, str("morphe_caption_language_unsaved_title"),
+                    str("morphe_caption_language_unsaved_message"), null,
+                    str("morphe_caption_language_discard"), dialog::dismiss,
+                    () -> {}, null, null, false).first.show();
         };
-        dialog.setCanceledOnTouchOutside(false);
+        // Back asks to discard the unsaved changes instead of closing the picker.
+        dialog.setCancelable(false);
+        // The back key, if the app does not use the back callbacks of Android 13 and later.
+        dialog.setOnKeyListener((dialogInterface, keyCode, event) -> {
+            if (keyCode != KeyEvent.KEYCODE_BACK) {
+                return false;
+            }
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+                back.run();
+            }
+            return true;
+        });
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // The back gesture, which does not send the back key. Registered once the dialog is shown,
+            // after the callback of the dialog itself, so it's called instead.
+            dialog.setOnShowListener(dialogInterface -> dialog.getOnBackInvokedDispatcher()
+                    .registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, back::run));
+        }
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout page = column(context);
         page.setBackgroundColor(ThemeUtils.getAppBackgroundColor());
@@ -118,7 +135,7 @@ final class CaptionLanguagePicker {
         toolbar.setTitleTextColor(ThemeUtils.getAppForegroundColor());
         toolbar.setNavigationIcon(YouTubePreferenceFragment.getBackButtonDrawable());
         toolbar.setNavigationContentDescription(str("morphe_settings_navigate_up"));
-        toolbar.setNavigationOnClickListener(view -> dialog.onBackPressed());
+        toolbar.setNavigationOnClickListener(view -> back.run());
         toolbar.getMenu().add(str("morphe_settings_save")).setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS);
         toolbar.setOnMenuItemClickListener(item -> {
             if (menu) {
