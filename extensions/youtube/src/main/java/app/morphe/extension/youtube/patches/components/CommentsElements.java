@@ -9,22 +9,109 @@ package app.morphe.extension.youtube.patches.components;
 
 import androidx.annotation.Nullable;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselItemDatas;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChipBarModel;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedReplies;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedRepliesElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.FilterOptions;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.Model;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SortOptions;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.YoutubeModel;
 
 /**
  * Changes the elements of the comments, such as the filter bar and the carousel below the video.
  */
 final class CommentsElements {
 
+    private static final int NO_REPLIES_SHOWN = 0;
+
+    private static final int MAX_COLLAPSED_REPLIES = 200;
+
+    /**
+     * Buttons of the comments whose replies are not shown, by comment id.
+     */
+    private static final Map<String, NewElement> collapsedReplies = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(MAX_COLLAPSED_REPLIES));
+
     private CommentsElements() {
+    }
+
+    /**
+     * The button that shows the replies of a comment includes the button that the replies are collapsed to,
+     * which accounts get depending on a server experiment. Without it, tapping the comments does nothing.
+     *
+     * @param collapse If the replies are collapsed and expanded by tapping the comments.
+     * @return The changed element, or null if nothing is changed.
+     */
+    @Nullable
+    static NewElement setRepliesCollapse(NewElement element, boolean collapse) {
+        Model model = element.getType().getComponentType().getModel();
+        YoutubeModel youtubeModel = model.getYoutubeModel();
+        if (!youtubeModel.getViewModel().hasViewRepliesButtonViewModel()) {
+            return null;
+        }
+
+        var button = youtubeModel.getViewModel().getViewRepliesButtonViewModel();
+        if (button.hasCollapsedReplies() == collapse) {
+            return null;
+        }
+
+        var newButton = button.toBuilder();
+        if (collapse) {
+            // The replies are collapsed to the button that was shown before them.
+            if (button.getState().getType() == NO_REPLIES_SHOWN) {
+                collapsedReplies.put(button.getCommentId(), element);
+            }
+            NewElement collapsed = collapsedReplies.get(button.getCommentId());
+            if (collapsed == null) {
+                return null;
+            }
+            newButton.setCollapsedReplies(CollapsedReplies.newBuilder().setElement(
+                    CollapsedRepliesElement.newBuilder().setNewElement(collapsed)));
+        } else {
+            newButton.clearCollapsedReplies();
+        }
+
+        return setModel(element, model.toBuilder().setYoutubeModel(youtubeModel.toBuilder().setViewModel(
+                youtubeModel.getViewModel().toBuilder().setViewRepliesButtonViewModel(newButton))).build());
+    }
+
+    /**
+     * Tapping a reply of a comment thread that shows its replies below the comment shortens the reply
+     * to one line, or shows it whole again. The thread style without it opens the replies on their own page.
+     * The thread is the element itself or one of its child elements.
+     *
+     * @return The element with the thread style without it, or null if nothing is changed.
+     */
+    @Nullable
+    static NewElement removeReplyShortening(NewElement element) {
+        Model model = element.getType().getComponentType().getModel();
+        if (model.hasCommentThreadModel()) {
+            if (model.getCommentThreadModel().getThreadStyle() == 0) {
+                return null;
+            }
+            return setModel(element, model.toBuilder().setCommentThreadModel(
+                    model.getCommentThreadModel().toBuilder().clearThreadStyle()).build());
+        }
+
+        NewElement.Builder builder = null;
+        for (int i = 0, count = element.getChildElementsCount(); i < count; i++) {
+            NewElement child = removeReplyShortening(element.getChildElements(i));
+            if (child != null) {
+                if (builder == null) {
+                    builder = element.toBuilder();
+                }
+                builder.setChildElements(i, child);
+            }
+        }
+        return builder == null ? null : builder.build();
     }
 
     /**

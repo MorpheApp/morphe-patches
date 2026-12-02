@@ -52,8 +52,7 @@ val videoQualityPatch = patch(
         )
 
         if (is_20_40_or_greater) {
-            // Flag breaks opening advanced quality menu.
-            // Alternatively can be fixed by using a delay when simulating the UI click.
+            // Keep the player menu whose quality item is known to open the advanced quality menu.
             NewFlyoutMenuFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index, false

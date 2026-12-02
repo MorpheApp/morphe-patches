@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.lyrics.ui;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -72,8 +73,8 @@ final class LyricsWordTimingCalc {
                 if (lineStart >= 0 && lineEnd > lineStart) {
                     List<WordTiming> synthesized = songWordSynced
                             ? (!hasMultipleSpacedTokens(lineText)
-                                    ? LyricsWordBoundaries.synthesizeLineChars(lineText, lineStart, lineEnd)
-                                    : LyricsWordBoundaries.synthesizeLineWords(lineText, lineStart, lineEnd, false))
+                               ? LyricsWordBoundaries.synthesizeLineChars(lineText, lineStart, lineEnd)
+                               : LyricsWordBoundaries.synthesizeLineWords(lineText, lineStart, lineEnd, false))
                             : LyricsWordBoundaries.synthesizeLineWords(lineText, lineStart, lineEnd);
                     if (!synthesized.isEmpty()) {
                         return withWordGroups(lineText, synthesized);
@@ -96,7 +97,10 @@ final class LyricsWordTimingCalc {
         if (timings.isEmpty()) {
             return timings;
         }
-        final int[] groups = CjkWordGroups.forLine(lineText);
+        final int[] dictionaryGroups = CjkWordGroups.forLine(lineText);
+        final boolean dictionary = dictionaryGroups != null;
+        // ICU breaks supply word ids for scripts without a dictionary; stepped styles need them.
+        final int[] groups = dictionary ? dictionaryGroups : groupsFromBoundaries(lineText);
         if (groups == null) {
             return timings;
         }
@@ -104,31 +108,63 @@ final class LyricsWordTimingCalc {
         for (WordTiming timing : timings) {
             final int start = Math.max(0, Math.min(groups.length, timing.start()));
             final int end = Math.max(start, Math.min(groups.length, timing.end()));
-            int group = -1;
-            boolean mixed = false;
+            int maxGroup = -1;
+            for (int i = start; i < end; i++) {
+                if (groups[i] > maxGroup) {
+                    maxGroup = groups[i];
+                }
+            }
+            int[] votes = maxGroup >= 0 ? new int[maxGroup + 1] : null;
             boolean han = false;
             for (int i = start; i < end; i++) {
                 if (i < lineText.length() && ScriptDetector.isHan(lineText.charAt(i))) {
                     han = true;
                 }
-                if (groups[i] < 0) {
-                    continue;
-                }
-                if (group < 0) {
-                    group = groups[i];
-                } else if (group != groups[i]) {
-                    mixed = true;
-                    break;
+                int g = groups[i];
+                if (g >= 0 && votes != null) {
+                    votes[g]++;
                 }
             }
-            // A timing across two words gets no group; without a dictionary group a Han timing
-            // keeps the source's own word, while Latin stays separate.
+            // Keep the majority word id: -1 would collapse the whole line into one word in stepped modes.
+            int bestGroup = -1;
+            int bestVotes = 0;
+            if (votes != null) {
+                for (int g = 0; g < votes.length; g++) {
+                    if (votes[g] > bestVotes) {
+                        bestVotes = votes[g];
+                        bestGroup = g;
+                    }
+                }
+            }
+            // Prefer dictionary groups; keep the source id when ICU could not place the timing.
+            final int wordGroup = bestGroup >= 0 ? bestGroup
+                    : (dictionary ? (han ? timing.wordGroup() : -1) : timing.wordGroup());
             grouped.add(new WordTiming(
                     timing.start(), timing.end(), timing.startMs(), timing.endMs(),
                     timing.romaji(), timing.hasTrailingSpace(), timing.ruby(), timing.averaged(),
-                    mixed ? -1 : (group >= 0 ? group : (han ? timing.wordGroup() : -1))));
+                    wordGroup));
         }
         return grouped;
+    }
+
+    /** One word id per character from ICU word breaks, or null when the line has no words. */
+    @Nullable
+    private static int[] groupsFromBoundaries(String lineText) {
+        if (lineText.isEmpty()) return null;
+        final int[] bounds = LyricsWordBoundaries.wordBoundaries(lineText);
+        final int[] groups = new int[lineText.length()];
+        Arrays.fill(groups, -1);
+        int group = 0;
+        for (int i = 0; i + 1 < bounds.length; i++) {
+            final int start = Math.max(0, Math.min(lineText.length(), bounds[i]));
+            final int end = Math.max(start, Math.min(lineText.length(), bounds[i + 1]));
+            if (!LyricsWordBoundaries.isWord(lineText, start, end)) continue;
+            for (int j = start; j < end; j++) {
+                groups[j] = group;
+            }
+            group++;
+        }
+        return group > 0 ? groups : null;
     }
 
     static boolean songHasWordTimings(List<LyricsLine> lines) {

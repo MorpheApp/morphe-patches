@@ -11,9 +11,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -21,11 +24,13 @@ private const val EXTENSION_CLASS =
 
 val disableAutoFeedRefreshPatch = patch(
     name = "Disable auto feed refresh",
-    description = "Adds an option to stop feeds from refreshing automatically after they become outdated."
+    description = "Adds options to stop feeds from refreshing automatically after they become outdated, " +
+            "and to stop the Home feed from refreshing when the Home button is tapped."
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        versionCheckPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -50,6 +55,19 @@ val disableAutoFeedRefreshPatch = patch(
                         """
                     )
                 }
+            }
+        }
+
+        if (is_21_44_or_greater) {
+            PreferenceScreen.FEED.addPreferences(
+                SwitchPreference("morphe_disable_home_button_feed_refresh", summary = true)
+            )
+
+            HomeButtonRefreshFeatureFlagFingerprint.let {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->refreshFeedWithHomeButton(Z)Z"
+                )
             }
         }
     }

@@ -397,6 +397,8 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup communityPosts;
     private final StringFilterGroup communityPostsNew;
     private final ByteArrayFilterGroup communityPostsNewBuffer;
+    private final StringFilterGroup communityPostsShelf;
+    private final ByteArrayFilterGroup communityPostsShelfBuffer;
     private final StringFilterGroup compactChannel;
     private final StringFilterGroup compactChannelBarInner;
     private final StringFilterGroup compactChannelBarInnerButton;
@@ -643,6 +645,17 @@ public final class LayoutComponentsFilter extends Filter {
         communityPostsNewBuffer = new ByteArrayFilterGroup(
                 null,
                 "FEpost_home"
+        );
+
+        // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...".
+        communityPostsShelf = new StringFilterGroup(
+                Settings.HIDE_COMMUNITY_POSTS,
+                "horizontal_shelf.e"
+        );
+
+        communityPostsShelfBuffer = new ByteArrayFilterGroup(
+                null,
+                "post_base_wrapper_slim.e"
         );
 
         final var compactBanner = new StringFilterGroup(
@@ -893,6 +906,7 @@ public final class LayoutComponentsFilter extends Filter {
                 chipBar,
                 communityPosts,
                 communityPostsNew,
+                communityPostsShelf,
                 compactBanner,
                 compactChannel,
                 compactChannelBar,
@@ -1111,6 +1125,15 @@ public final class LayoutComponentsFilter extends Filter {
             return isLockupRoot(path)
                     && communityPostsNewBuffer.check(buffer).isFiltered()
                     && isCommunityPostHidden(contextInterface);
+        }
+
+        if (matchedGroup == communityPostsShelf) {
+            // The posts of the shelf are in a horizontal list, which is not a context where posts
+            // are hidden, and hiding them would leave the header of the shelf.
+            // Only the root of the shelf holds the buffer of the whole shelf.
+            return isLockupRoot(path)
+                    && NavigationBar.isSearchBarActive()
+                    && communityPostsShelfBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == compactChannel) {

@@ -39,6 +39,11 @@ final class AskPanelCommand {
     private static final String ASK_PANEL_ID = "PAyouchat";
 
     /**
+     * The section of the messages, which the answers are added to.
+     */
+    private static final byte[] MESSAGES_SECTION_ID = "youchat_messages_section".getBytes(StandardCharsets.US_ASCII);
+
+    /**
      * Shows the panel above the page, such as the feed, instead of on the watch page.
      */
     private static final int SURFACE_BROWSE = 2;
@@ -55,6 +60,15 @@ final class AskPanelCommand {
 
     // EngagementPanelSectionListRenderer fields.
     private static final int PANEL_PANEL_IDENTIFIER_FIELD = 1;
+    private static final int PANEL_HEADER_FIELD = 2;
+    private static final int PANEL_CONTENT_FIELD = 3;
+    private static final int PANEL_VISIBILITY_FIELD = 9;
+    private static final int PANEL_VISIBILITY_EXPANDED = 1;
+    /**
+     * The requests of the panel, such as of the suggested questions, are get_panel requests.
+     */
+    private static final int PANEL_REQUEST_FIELD = 14;
+    private static final int PANEL_REQUEST_GET_PANEL = 3;
     private static final int PANEL_IDENTIFIER_FIELD = 18;
     /**
      * Registers the panel again when a panel with its id is already registered,
@@ -65,6 +79,25 @@ final class AskPanelCommand {
     // PanelIdentifier fields.
     private static final int IDENTIFIER_SURFACE_FIELD = 1;
     private static final int IDENTIFIER_TAG_FIELD = 3;
+
+    private static final int TITLE_HEADER_RENDERER_FIELD = 138681548;
+
+    // Section list fields.
+    private static final int SECTION_LIST_RENDERER_FIELD = 49399797;
+    private static final int SECTION_LIST_CONTENTS_FIELD = 1;
+    private static final int SECTION_LIST_CONTINUATION_FIELD = 2;
+    private static final int ITEM_SECTION_RENDERER_FIELD = 50195462;
+    private static final int ITEM_SECTION_CONTENTS_FIELD = 1;
+    private static final int ITEM_SECTION_TARGET_ID_FIELD = 7;
+    private static final int ITEM_SECTION_IDENTIFIER_FIELD = 13;
+
+    /**
+     * The path of the messages of an answer: the continuation contents, the section list continuation,
+     * its mutations, the first mutation, which adds the messages to their section, and the added messages.
+     */
+    private static final int[] ANSWER_MESSAGES_PATH = {3, SECTION_LIST_RENDERER_FIELD, 32, 1, 1};
+    private static final int ANSWER_MESSAGE_FIELD = 1;
+    private static final int[] ANSWER_CONTINUATION_PATH = {3, SECTION_LIST_RENDERER_FIELD, SECTION_LIST_CONTINUATION_FIELD};
 
     // Watch page fields.
     private static final int WATCH_PAGE_ENGAGEMENT_PANELS_FIELD = 25;
@@ -91,7 +124,9 @@ final class AskPanelCommand {
     private static final int TOKEN_PANEL_ID_FIELD = 2;
     private static final int TOKEN_REQUEST_FIELD = 3;
     private static final int REQUEST_FIELD = 162;
+    private static final int REQUEST_VERSION_FIELD = 1;
     private static final int REQUEST_VIDEO_ID_FIELD = 2;
+    private static final int REQUEST_QUESTION_FIELD = 3;
     private static final int REQUEST_TYPE_FIELD = 5;
     /**
      * Set in the request type of the welcome request.
@@ -148,6 +183,12 @@ final class AskPanelCommand {
     private static volatile String templateVideoId;
     @Nullable
     private static volatile byte[] templatePanel;
+
+    /**
+     * If the saved Ask panel is of this app session. The server replaces the Elements templates with newer versions,
+     * and the panel of an older session shows nothing once the app no longer has the versions of its templates.
+     */
+    private static volatile boolean templateOfSession;
 
     /**
      * The last built panel, before its selection entity key is replaced, and the key it got.
@@ -226,7 +267,7 @@ final class AskPanelCommand {
 
     /**
      * Keeps the Ask panel of a video, to build the Ask panel of other videos.
-     * A panel without the summarize suggestion replaces no saved panel,
+     * A panel without the summarize suggestion replaces no panel of this app session,
      * as the panels built from it show the welcome instead of the summary.
      */
     static void saveTemplate(byte[] panel) {
@@ -235,21 +276,134 @@ final class AskPanelCommand {
             Logger.printDebug(() -> "Not saving Ask panel, its tokens hold no video id");
             return;
         }
-        if (loadTemplate() && !hasSummarizeSuggestion(panel)) {
+        if (templateOfSession && !hasSummarizeSuggestion(panel)) {
             Logger.printDebug(() -> "Not saving Ask panel without the summarize suggestion of video: " + videoId);
             return;
         }
 
         templateVideoId = videoId;
         templatePanel = panel;
+        templateOfSession = true;
         Settings.ASK_PANEL_TEMPLATE.save(videoId + TEMPLATE_SEPARATOR
                 + Base64.encodeToString(panel, Base64.NO_WRAP));
         Logger.printDebug(() -> "Saved Ask panel of video: " + videoId + " size: " + panel.length);
     }
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    static boolean hasTemplate() {
-        return loadTemplate();
+    /**
+     * @return If an Ask panel of this app session is saved.
+     */
+    static boolean hasTemplateOfSession() {
+        return templateOfSession;
+    }
+
+    /**
+     * @return The token that asks the question about the video.
+     */
+    static String createToken(String videoId, String question) {
+        ProtoWriter request = new ProtoWriter();
+        request.writeVarint(REQUEST_VERSION_FIELD, 1);
+        request.writeLengthDelimited(REQUEST_VIDEO_ID_FIELD, videoId.getBytes(StandardCharsets.US_ASCII));
+        request.writeLengthDelimited(REQUEST_QUESTION_FIELD, question.getBytes(StandardCharsets.UTF_8));
+
+        ProtoWriter wrapper = new ProtoWriter();
+        wrapper.writeLengthDelimited(TOKEN_PANEL_ID_FIELD, ASK_PANEL_ID_BYTES);
+        wrapper.writeLengthDelimited(TOKEN_REQUEST_FIELD, bytes(encodeToken(REQUEST_FIELD, request)));
+        return encodeToken(TOKEN_FIELD, wrapper);
+    }
+
+    private static String encodeToken(int field, ProtoWriter message) {
+        ProtoWriter token = new ProtoWriter();
+        token.writeLengthDelimited(field, message.toByteArray());
+        return Base64.encodeToString(token.toByteArray(), Base64.URL_SAFE | Base64.NO_WRAP).replace("=", "%3D");
+    }
+
+    /**
+     * Builds the Ask panel without a saved panel, such as in the countries without Ask.
+     *
+     * @return The command that shows the answer in the Ask panel, or null if the response has no answer.
+     */
+    @Nullable
+    static byte[] buildAnswer(byte[] response, String title) {
+        byte[] answer = findMessage(response, ANSWER_MESSAGES_PATH);
+        List<Field> messages = answer == null ? null : parse(answer);
+        if (messages == null) {
+            return null;
+        }
+
+        ProtoWriter section = new ProtoWriter();
+        for (Field message : messages) {
+            if (message.number == ANSWER_MESSAGE_FIELD && message.wireType == WIRE_TYPE_LENGTH_DELIMITED) {
+                section.writeLengthDelimited(ITEM_SECTION_CONTENTS_FIELD, message.value);
+            }
+        }
+        if (section.isEmpty()) {
+            return null;
+        }
+        section.writeLengthDelimited(ITEM_SECTION_TARGET_ID_FIELD, MESSAGES_SECTION_ID);
+        section.writeLengthDelimited(ITEM_SECTION_IDENTIFIER_FIELD, MESSAGES_SECTION_ID);
+
+        ProtoWriter panel = new ProtoWriter();
+        panel.writeLengthDelimited(PANEL_PANEL_IDENTIFIER_FIELD, ASK_PANEL_ID_BYTES);
+        // The title is a text run of a text.
+        panel.writeLengthDelimited(PANEL_HEADER_FIELD, wrap(title.getBytes(StandardCharsets.UTF_8),
+                1, 1, 1, TITLE_HEADER_RENDERER_FIELD));
+        ProtoWriter sectionList = new ProtoWriter();
+        sectionList.writeRaw(wrap(section.toByteArray(), ITEM_SECTION_RENDERER_FIELD, SECTION_LIST_CONTENTS_FIELD));
+        // The suggested questions continue the chat.
+        byte[] continuation = findMessage(response, ANSWER_CONTINUATION_PATH);
+        if (continuation != null) {
+            sectionList.writeLengthDelimited(SECTION_LIST_CONTINUATION_FIELD, continuation);
+        }
+        // Without a selection entity key of its own, the suggested questions show as already chosen.
+        panel.writeLengthDelimited(PANEL_CONTENT_FIELD, wrap(bytes(retarget(latin1(sectionList.toByteArray()),
+                SELECTION_ENTITY_KEY, newSelectionEntityKey(), 0, new int[1])), SECTION_LIST_RENDERER_FIELD));
+        panel.writeVarint(PANEL_VISIBILITY_FIELD, PANEL_VISIBILITY_EXPANDED);
+        panel.writeVarint(PANEL_REQUEST_FIELD, PANEL_REQUEST_GET_PANEL);
+        panel.writeLengthDelimited(PANEL_IDENTIFIER_FIELD, panelIdentifier());
+        return showPanelCommand(panel);
+    }
+
+    /**
+     * @return The value inside a message of each of the fields, from the innermost to the outermost.
+     */
+    private static byte[] wrap(byte[] value, int... fields) {
+        for (int field : fields) {
+            ProtoWriter message = new ProtoWriter();
+            message.writeLengthDelimited(field, value);
+            value = message.toByteArray();
+        }
+        return value;
+    }
+
+    /**
+     * @return A selection entity key of its own, as long as the key in the template,
+     *         so the tokens that hold it keep their length.
+     */
+    private static String newSelectionEntityKey() {
+        String number = Integer.toString(++selectionEntityCount);
+        return SELECTION_ENTITY_KEY.substring(0, SELECTION_ENTITY_KEY.length() - number.length()) + number;
+    }
+
+
+    @Nullable
+    private static byte[] findMessage(byte[] message, int... path) {
+        byte[] found = message;
+        for (int number : path) {
+            List<Field> fields = parse(found);
+            found = null;
+            if (fields != null) {
+                for (Field field : fields) {
+                    if (field.number == number && field.wireType == WIRE_TYPE_LENGTH_DELIMITED) {
+                        found = field.value;
+                        break;
+                    }
+                }
+            }
+            if (found == null) {
+                break;
+            }
+        }
+        return found;
     }
 
     /**
@@ -262,16 +416,7 @@ final class AskPanelCommand {
 
     @Nullable
     static byte[] findFrameworkUpdates(byte[] response) {
-        List<Field> fields = parse(response);
-        if (fields == null) {
-            return null;
-        }
-        for (Field field : fields) {
-            if (field.number == RESPONSE_FRAMEWORK_UPDATES_FIELD && field.wireType == WIRE_TYPE_LENGTH_DELIMITED) {
-                return field.value;
-            }
-        }
-        return null;
+        return findMessage(response, RESPONSE_FRAMEWORK_UPDATES_FIELD);
     }
 
     @Nullable
@@ -326,11 +471,7 @@ final class AskPanelCommand {
         // A panel built again unchanged keeps its key, so the app shows its chat as it was.
         if (!Arrays.equals(panel, lastBuiltPanel)) {
             lastBuiltPanel = panel;
-            // A selection entity key of its own, as long as the key in the template,
-            // so the tokens that hold it keep their length.
-            String number = Integer.toString(++selectionEntityCount);
-            lastSelectionEntityKey = SELECTION_ENTITY_KEY.substring(
-                    0, SELECTION_ENTITY_KEY.length() - number.length()) + number;
+            lastSelectionEntityKey = newSelectionEntityKey();
         }
         panel = bytes(retarget(latin1(panel), SELECTION_ENTITY_KEY, lastSelectionEntityKey, 0, new int[1]));
 
@@ -346,22 +487,27 @@ final class AskPanelCommand {
 
         ProtoWriter replacingPanel = new ProtoWriter();
         replacingPanel.writeRaw(panel);
-        replacingPanel.writeVarint(PANEL_REPLACE_REGISTERED_FIELD, 1);
+        return new Panel(showPanelCommand(replacingPanel), tokens[0], tokens[1], summarizeSelectionId[0]);
+    }
 
-        ProtoWriter engagementPanel = new ProtoWriter();
-        engagementPanel.writeLengthDelimited(ENGAGEMENT_PANEL_RENDERER_FIELD, replacingPanel.toByteArray());
+    /**
+     * @return The command that shows the panel above the page.
+     */
+    private static byte[] showPanelCommand(ProtoWriter panel) {
+        panel.writeVarint(PANEL_REPLACE_REGISTERED_FIELD, 1);
 
+        ProtoWriter endpoint = new ProtoWriter();
+        endpoint.writeLengthDelimited(ENGAGEMENT_PANEL_FIELD,
+                wrap(panel.toByteArray(), ENGAGEMENT_PANEL_RENDERER_FIELD));
+        endpoint.writeLengthDelimited(IDENTIFIER_FIELD, panelIdentifier());
+        return wrap(endpoint.toByteArray(), SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD);
+    }
+
+    private static byte[] panelIdentifier() {
         ProtoWriter identifier = new ProtoWriter();
         identifier.writeVarint(IDENTIFIER_SURFACE_FIELD, SURFACE_BROWSE);
         identifier.writeLengthDelimited(IDENTIFIER_TAG_FIELD, ASK_PANEL_ID_BYTES);
-
-        ProtoWriter endpoint = new ProtoWriter();
-        endpoint.writeLengthDelimited(ENGAGEMENT_PANEL_FIELD, engagementPanel.toByteArray());
-        endpoint.writeLengthDelimited(IDENTIFIER_FIELD, identifier.toByteArray());
-
-        ProtoWriter command = new ProtoWriter();
-        command.writeLengthDelimited(SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint.toByteArray());
-        return new Panel(command.toByteArray(), tokens[0], tokens[1], summarizeSelectionId[0]);
+        return identifier.toByteArray();
     }
 
     /**
@@ -920,6 +1066,11 @@ final class AskPanelCommand {
 
     static final class ProtoWriter {
         private final ByteArrayOutputStream stream = new ByteArrayOutputStream();
+
+
+        boolean isEmpty() {
+            return stream.size() == 0;
+        }
 
         void writeRaw(byte[] message) {
             stream.write(message, 0, message.length);

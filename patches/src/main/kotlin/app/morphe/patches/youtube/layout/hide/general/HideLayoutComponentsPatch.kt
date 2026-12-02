@@ -198,6 +198,7 @@ val hideLayoutComponentsPatch = patch(
                             inputType = InputType.TEXT_MULTI_LINE
                         )
                     ),
+                    SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
                     SwitchPreference("morphe_hide_comments_channel_guidelines"),
                     SwitchPreference("morphe_hide_comments_by_members_header"),
                     SwitchPreference("morphe_hide_comments_section"),
@@ -694,7 +695,7 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
-        // region hide comments carousel and Topics
+        // region hide comments carousel and Topics, and disable collapsing of the replies
 
         hookElement("$COMMENTS_FILTER->onCommentsLoaded")
 
@@ -720,6 +721,12 @@ val hideLayoutComponentsPatch = patch(
         // region hide guidelines sheet shown before commenting
 
         hookEntityPayload("$COMMENTS_FILTER->hideGuidelinesSheet")
+
+        // endregion
+
+        // region disable opening the replies page of a comment
+
+        hookEntityPayload("$COMMENTS_FILTER->removeRepliesPageCommands")
 
         // endregion
 

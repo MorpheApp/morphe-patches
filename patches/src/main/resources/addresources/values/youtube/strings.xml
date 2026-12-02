@@ -34,9 +34,10 @@ Second \"item\" text"</string>
     <string name="morphe_ask_summarize_flyout_menu_title">Add Ask item to flyout menu</string>
     <string name="morphe_ask_summarize_flyout_menu_summary">Adds a video summarize item to the feed flyout menu</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-    <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask initially requires a signed-in account in a country where Ask is available.
+    <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask requires a signed-in account.
 
-After a video with the Ask button is opened once, the feature works with all videos even if the current country does not have Ask feature."</string>
+In the countries where Ask is not available, the summary and the suggested questions are shown, but a question cannot be typed."</string>
+    <string name="morphe_ask_summarize_loading">Summarizing the video...</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
     <string name="morphe_ask_summarize_unavailable">Ask is not available for your account or current country</string>
 
@@ -341,6 +342,8 @@ Info: May not work on live streams"</string>
     <string name="morphe_playlist_long_press_drag_summary">Touch and hold a video of your playlist to drag it to a new position</string>
     <string name="morphe_playlist_wide_drag_handles_title">Widen playlist drag handles</string>
     <string name="morphe_playlist_wide_drag_handles_summary">Playlist drag handles are easier to grab</string>
+    <string name="morphe_restore_old_playlist_button_title">Restore old playlist button</string>
+    <string name="morphe_restore_old_playlist_button_summary">The bar with the next video opens the playlist below the player, instead of the round button</string>
 
     <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
     <string name="morphe_playlist_panel_button_title">Show Playlist button</string>
@@ -577,6 +580,9 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
     <!-- 'Connect' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_connect_button_title">Hide Connect button</string>
+    <!-- 'Comments' should be translated using the same localized wording YouTube displays for the Comments button under a video. -->
+    <string name="morphe_hide_disabled_comments_button_title">Hide disabled Comments button</string>
+    <string name="morphe_hide_disabled_comments_button_summary">Hides the Comments button that does nothing, such as of the videos that cannot have comments</string>
     <!-- 'Download' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_download_button_title">Hide Download button</string>
     <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
@@ -860,6 +866,8 @@ Changes include:
     <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
     <string name="morphe_disable_auto_feed_refresh_title">Disable auto feed refresh</string>
     <string name="morphe_disable_auto_feed_refresh_summary">Prevents feeds from refreshing automatically after they become outdated</string>
+    <string name="morphe_disable_home_button_feed_refresh_title">Disable Home button feed refresh</string>
+    <string name="morphe_disable_home_button_feed_refresh_summary">Prevents the Home feed from refreshing when the Home button is tapped twice. The feed is only scrolled to the top</string>
 
     <!-- layout.feedviews.feedViewCountPatch -->
     <string name="morphe_feed_view_count_title">Show view count on thumbnails</string>
@@ -1095,6 +1103,8 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
     <string name="morphe_hide_store_button_title">Hide Store button</string>
 
+    <string name="morphe_disable_comment_replies_collapse_title">Disable collapsing of replies</string>
+    <string name="morphe_disable_comment_replies_collapse_summary">Tapping a comment does not collapse its replies or open them on their own page, and tapping a reply does not shorten it</string>
     <string name="morphe_hide_comments_by_members_header_title">Hide \'Comments by members\' header</string>
     <string name="morphe_hide_comments_carousel_title">Enable comments carousel filter</string>
     <string name="morphe_hide_comments_carousel_summary">"• Enter a keyword or full name (e.g., Ask, Community, Hype, Listen)
@@ -1411,6 +1421,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.miniplayer.miniplayerPatch -->
     <string name="morphe_miniplayer_screen_summary">Customize the appearance and behavior of the minimized video player</string>
+    <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">Disable miniplayer moving on scroll</string>
+    <string name="morphe_miniplayer_disable_auto_move_on_scroll_summary">Keeps the miniplayer at its current position while scrolling</string>
     <string name="morphe_miniplayer_disable_drag_and_drop_title">Disable drag and drop</string>
     <string name="morphe_miniplayer_disable_drag_and_drop_summary">Prevents dragging the minimized player to different corners of the screen</string>
     <string name="morphe_miniplayer_disable_horizontal_drag_title">Disable horizontal drag gesture</string>
@@ -1433,6 +1445,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_miniplayer_opacity_title">Overlay opacity</string>
     <string name="morphe_miniplayer_restore_session_title">Continue watching on startup</string>
     <string name="morphe_miniplayer_restore_session_summary">Saves your playback and queue on this device and opens it paused when YouTube starts</string>
+    <string name="morphe_miniplayer_snap_to_sides_title">Snap to nearest side</string>
+    <string name="morphe_miniplayer_snap_to_sides_summary">Keeps the miniplayer at the height it was dropped and snaps only to the left or right edge, instead of the nearest corner</string>
     <string name="morphe_miniplayer_swipe_up_expand_title">Expand with swipe up</string>
     <string name="morphe_miniplayer_swipe_up_expand_summary">Swiping the miniplayer up expands the player, instead of moving the miniplayer to the top of the screen</string>
     <string name="morphe_miniplayer_type_title">Miniplayer type</string>
