@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ *
+ * https://github.com/MorpheApp/morphe-patches/pull/1780
+ * https://github.com/MorpheApp/morphe-patches/pull/3216
+ * https://github.com/MorpheApp/morphe-patches/pull/5068
+ * https://github.com/MorpheApp/morphe-patches/pull/5730
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -125,15 +129,41 @@ public class RestoreOldVideoActionBarPatch {
     private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
 
     /**
-     * Field path of the channel name below the title of the watch page: element, element type,
-     * component type, model, video metadata model, subtitle, subtitle model, channel name.
+     * Field path of the video metadata model: element, element type, component type, model, video metadata model.
      */
-    private static final int[] SUBTITLE_CHANNEL_NAME_PATH = {1, 168777401, 5, 377581260, 6, 1019, 17, 1017, 1};
+    private static final int[] VIDEO_METADATA_MODEL_PATH = {1, 168777401, 5, 377581260};
+
+    /**
+     * Field path of the video metadata view model relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     */
+    private static final int[] VIDEO_METADATA_VIEW_MODEL_PATH = {6, 1019};
+
+    /**
+     * Field path of the channel name below the title, relative to {@link #VIDEO_METADATA_VIEW_MODEL_PATH}:
+     * subtitle, subtitle model, channel name.
+     */
+    private static final int[] SUBTITLE_CHANNEL_NAME_PATH = {17, 1017, 1};
 
     /**
      * Commands of the parts of a text, such as the channel that the channel name opens.
      */
     private static final int TEXT_COMMAND_RUNS_FIELD = 5;
+
+    /**
+     * Field paths of the experiment flags in the element context of {@link #VIDEO_METADATA_TEMPLATE},
+     * relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     */
+    private static final int[] VIDEO_METADATA_EXPERIMENTS_PATH = {4, 1022, 13};
+    private static final int[] VIDEO_METADATA_FLAGS_PATH = {4, 351816585, 1};
+    private static final int[] COMPACT_TITLE_EXPERIMENT_FIELDS = {450682, 490414};
+    private static final int[] COMPACT_TITLE_FLAG_FIELDS = {12, 19};
+
+    /**
+     * Title style field in {@link #VIDEO_METADATA_VIEW_MODEL_PATH}. Compact single-line layouts use 8;
+     * multi-line titles use 5.
+     */
+    private static final int VIDEO_METADATA_TITLE_STYLE_FIELD = 22;
+    private static final long FULL_TITLE_STYLE = 5;
     private static final int LAYOUT_STYLE_CLASSIC = 4;
     private static final int LAYOUT_STYLE_MINIMAL = 6;
     /**
@@ -265,8 +295,10 @@ public class RestoreOldVideoActionBarPatch {
      * The channel name below the title of the watch page opens the channel, next to the views
      * and the date that open the description, so the channel opens when the description is meant.
      * The command of the channel name is removed, so the whole subtitle opens the description.
+     * When {@link Settings#VIDEO_ACTION_BAR_SHOW_FULL_TITLE} is enabled, also clears the compact
+     * title flags so long titles are not truncated to one line.
      */
-    public static byte[] removeSubtitleChannelCommand(byte[] bytes) {
+    public static byte[] setVideoMetadata(byte[] bytes) {
         if (!FeedVideoCardsPatch.getElementText(bytes).contains(VIDEO_METADATA_TEMPLATE)) {
             return bytes;
         }
@@ -276,20 +308,59 @@ public class RestoreOldVideoActionBarPatch {
             if (element == null) {
                 return bytes;
             }
-            List<ProtoNode> channelName = ProtoNode.message(element, SUBTITLE_CHANNEL_NAME_PATH);
-            ProtoNode commandRuns = ProtoNode.field(channelName, TEXT_COMMAND_RUNS_FIELD);
-            if (commandRuns == null) {
+
+            List<ProtoNode> metadataModel = ProtoNode.message(element, VIDEO_METADATA_MODEL_PATH);
+            if (metadataModel.isEmpty()) {
                 return bytes;
             }
-            do {
-                commandRuns.remove();
-                commandRuns = ProtoNode.field(channelName, TEXT_COMMAND_RUNS_FIELD);
-            } while (commandRuns != null);
-            return ProtoNode.write(element);
+
+            List<ProtoNode> viewModel = ProtoNode.message(metadataModel, VIDEO_METADATA_VIEW_MODEL_PATH);
+            boolean modified = removeField(
+                    ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH),
+                    TEXT_COMMAND_RUNS_FIELD
+            );
+
+            if (Settings.VIDEO_ACTION_BAR_SHOW_FULL_TITLE.get()) {
+                modified |= showFullVideoTitle(metadataModel, viewModel);
+            }
+
+            return modified ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
-            Logger.printException(() -> "removeSubtitleChannelCommand failure", ex);
+            Logger.printException(() -> "setVideoMetadata failure", ex);
             return bytes;
         }
+    }
+
+    private static boolean showFullVideoTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
+        boolean modified = false;
+        List<ProtoNode> experiments = ProtoNode.message(metadataModel, VIDEO_METADATA_EXPERIMENTS_PATH);
+        for (int fieldNumber : COMPACT_TITLE_EXPERIMENT_FIELDS) {
+            modified |= removeField(experiments, fieldNumber);
+        }
+        List<ProtoNode> flags = ProtoNode.message(metadataModel, VIDEO_METADATA_FLAGS_PATH);
+        for (int fieldNumber : COMPACT_TITLE_FLAG_FIELDS) {
+            modified |= removeField(flags, fieldNumber);
+        }
+        ProtoNode titleStyle = ProtoNode.field(viewModel, VIDEO_METADATA_TITLE_STYLE_FIELD);
+        if (titleStyle != null) {
+            Long value = titleStyle.getVarint();
+            if (value != null && value != FULL_TITLE_STYLE) {
+                titleStyle.setVarint(FULL_TITLE_STYLE);
+                modified = true;
+            }
+        }
+        return modified;
+    }
+
+    private static boolean removeField(List<ProtoNode> message, int fieldNumber) {
+        boolean modified = false;
+        ProtoNode field = ProtoNode.field(message, fieldNumber);
+        while (field != null) {
+            field.remove();
+            modified = true;
+            field = ProtoNode.field(message, fieldNumber);
+        }
+        return modified;
     }
 
     /**
