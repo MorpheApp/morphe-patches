@@ -52,8 +52,8 @@ final class DeezerLinks {
         if (item == null) return null;
 
         ItemType type = ItemType.fromPath(item.group(1));
-        JSONObject result = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
-                API_URL + item.group(1) + "/" + item.group(2), MusicLinks.DESKTOP_USER_AGENT));
+        JSONObject result = Requester.parseJSONObjectAndDisconnect(
+                MusicLinks.openConnection(API_URL + type.path + "/" + item.group(2)));
         // An unknown ID is answered with status 200 and an error object.
         if (result.has("error")) throw new IOException("Not found: " + link + " " + result.get("error"));
 

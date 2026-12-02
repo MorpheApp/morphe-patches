@@ -59,8 +59,7 @@ final class AppleMusicLinks {
         String id = albumSongId == null ? item.group(ID_GROUP) : albumSongId;
 
         JSONArray results = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
-                String.format(LOOKUP_URL, id, item.group(COUNTRY_GROUP)), MusicLinks.DESKTOP_USER_AGENT)
-        ).getJSONArray("results");
+                String.format(LOOKUP_URL, id, item.group(COUNTRY_GROUP)))).getJSONArray("results");
         if (results.length() == 0) throw new IOException("Not found: " + link);
         JSONObject result = results.getJSONObject(0);
 

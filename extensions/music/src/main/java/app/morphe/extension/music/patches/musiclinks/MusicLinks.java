@@ -50,7 +50,7 @@ final class MusicLinks {
     /**
      * Short links need a desktop browser, for a mobile one they redirect to an intent:// link.
      */
-    static final String DESKTOP_USER_AGENT =
+    private static final String DESKTOP_USER_AGENT =
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
     private static final int MAX_REDIRECTS = 5;
@@ -206,10 +206,18 @@ final class MusicLinks {
         }
     }
 
-    static HttpURLConnection openConnection(String url, String userAgent) throws IOException {
+    /**
+     * Connection for the API requests of the services, which need no browser user agent.
+     */
+    static HttpURLConnection openConnection(String url) throws IOException {
         HttpURLConnection connection = Requester.openConnection(url);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
         connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
+        return connection;
+    }
+
+    static HttpURLConnection openConnection(String url, String userAgent) throws IOException {
+        HttpURLConnection connection = openConnection(url);
         connection.setRequestProperty("User-Agent", userAgent);
         return connection;
     }
