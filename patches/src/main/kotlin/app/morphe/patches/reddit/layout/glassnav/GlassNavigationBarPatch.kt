@@ -418,6 +418,24 @@ val glassNavigationBarPatch = patch(
 
             // Tabs in top bar.
 
+            HomeTabBarOwnHeightFingerprint.matchAll()
+                .sortedByDescending { it.instructionMatches[1].index }
+                .forEach { match ->
+                    match.method.apply {
+                        val moveResultMatch = match.instructionMatches[1]
+                        val heightRegister = moveResultMatch.instruction.registersUsed[0]
+
+                        addInstructions(
+                            moveResultMatch.index + 1,
+                            """
+                                invoke-static/range { v$heightRegister .. v$heightRegister }, $TOP_TABS_EXTENSION_CLASS->getTabBarHeight(F)F
+                                move-result v$heightRegister
+                            """
+                        )
+                    }
+                }
+            HomeTabBarFingerprint.clearMatch()
+
             val tabRowCallMatch = HomeTabBarFingerprint.instructionMatches[1]
 
             HomeTabBarFingerprint.method.apply {

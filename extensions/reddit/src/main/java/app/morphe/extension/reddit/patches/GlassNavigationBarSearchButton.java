@@ -19,10 +19,12 @@ import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.OvalShape;
+import android.os.Build;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -75,9 +77,10 @@ final class GlassNavigationBarSearchButton extends View {
     private static Function0<?> searchAction;
 
     /**
-     * Position of the button, in pixels. Set when the navigation bar is drawn.
+     * Position of the button, in pixels. Set when the navigation bar or side rail is drawn.
      */
-    private static int buttonSize, endMargin, bottomMargin;
+    private static boolean isOnRail;
+    private static int buttonSize, startMargin, endMargin, bottomMargin;
 
     private static int barOffset;
     private static boolean isBarHidden;
@@ -227,13 +230,31 @@ final class GlassNavigationBarSearchButton extends View {
      * @param bottomMargin Space between the button and the bottom of the navigation bar.
      */
     static void setBounds(int size, int endMargin, int bottomMargin) {
-        if (buttonSize != size
+        if (isOnRail
+                || buttonSize != size
                 || GlassNavigationBarSearchButton.endMargin != endMargin
                 || GlassNavigationBarSearchButton.bottomMargin != bottomMargin) {
+            isOnRail = false;
             buttonSize = size;
             GlassNavigationBarSearchButton.endMargin = endMargin;
             GlassNavigationBarSearchButton.bottomMargin = bottomMargin;
             // Called while the navigation bar draws.
+            Utils.runOnMainThread(GlassNavigationBarSearchButton::update);
+        }
+    }
+
+    /**
+     * @param size        Diameter of the button.
+     * @param startMargin Space between the button and the start of the screen.
+     */
+    static void setRailBounds(int size, int startMargin) {
+        if (!isOnRail
+                || buttonSize != size
+                || GlassNavigationBarSearchButton.startMargin != startMargin) {
+            isOnRail = true;
+            buttonSize = size;
+            GlassNavigationBarSearchButton.startMargin = startMargin;
+            // Called while the side rail draws.
             Utils.runOnMainThread(GlassNavigationBarSearchButton::update);
         }
     }
@@ -275,6 +296,33 @@ final class GlassNavigationBarSearchButton extends View {
         }
     }
 
+    /**
+     * @return Pixels from the bottom of the screen to the top edge of the rail search button,
+     *         including shadow margins, or 0 if not visible on the rail.
+     */
+    static int getRailButtonClearance() {
+        GlassNavigationBarSearchButton button = buttonRef.get();
+        if (!isOnRail || button == null || button.getVisibility() != VISIBLE) {
+            return 0;
+        }
+
+        FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) button.getLayoutParams();
+        return params.bottomMargin + params.height;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static int getNavigationBarInset(View view) {
+        WindowInsets insets = view.getRootWindowInsets();
+        if (insets == null) {
+            return 0;
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return insets.getInsets(WindowInsets.Type.navigationBars()).bottom;
+        }
+        return insets.getSystemWindowInsetBottom();
+    }
+
     static void update() {
         GlassNavigationBarSearchButton button = buttonRef.get();
         if (button == null) {
@@ -288,24 +336,53 @@ final class GlassNavigationBarSearchButton extends View {
                 && showBottomNav
                 && !isBarHidden
                 && openSheets.isEmpty();
-        button.setVisibility(show ? VISIBLE : GONE);
+        final int visibility = show ? VISIBLE : GONE;
+        final boolean visibilityChanged = button.getVisibility() != visibility;
+        button.setVisibility(visibility);
         if (!show) {
+            if (isOnRail && visibilityChanged) {
+                FeedAutoScrollButton.onSearchButtonChanged();
+            }
             return;
         }
 
         // The view is larger than the circle by the shadow margin.
         final int viewSize = buttonSize + 2 * SHADOW_MARGIN;
-        final int viewEndMargin = endMargin - SHADOW_MARGIN;
-        final int viewBottomMargin = bottomMargin - SHADOW_MARGIN;
+        final int gravity;
+        final int viewStartMargin;
+        final int viewEndMargin;
+        final int viewBottomMargin;
+        if (isOnRail) {
+            gravity = Gravity.BOTTOM | Gravity.START;
+            viewStartMargin = startMargin - SHADOW_MARGIN;
+            viewEndMargin = 0;
+            viewBottomMargin = getNavigationBarInset(button) + Dim.dp16 - SHADOW_MARGIN;
+        } else {
+            gravity = Gravity.BOTTOM | Gravity.END;
+            viewStartMargin = 0;
+            viewEndMargin = endMargin - SHADOW_MARGIN;
+            viewBottomMargin = bottomMargin - SHADOW_MARGIN;
+        }
+
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) button.getLayoutParams();
-        if (params.width != viewSize || params.getMarginEnd() != viewEndMargin
-                || params.bottomMargin != viewBottomMargin) {
+        final boolean layoutChanged = params.width != viewSize
+                || params.gravity != gravity
+                || params.getMarginStart() != viewStartMargin
+                || params.getMarginEnd() != viewEndMargin
+                || params.bottomMargin != viewBottomMargin;
+        if (layoutChanged) {
             params.width = viewSize;
             params.height = viewSize;
+            params.gravity = gravity;
+            params.setMarginStart(viewStartMargin);
             params.setMarginEnd(viewEndMargin);
             params.bottomMargin = viewBottomMargin;
             button.setLayoutParams(params);
         }
-        button.setTranslationY(barOffset);
+        button.setTranslationY(isOnRail ? 0 : barOffset);
+
+        if (isOnRail && (visibilityChanged || layoutChanged)) {
+            FeedAutoScrollButton.onSearchButtonChanged();
+        }
     }
 }

@@ -365,6 +365,7 @@ public final class GlassNavigationBarPatch {
      * Full glass height of the top bar buttons, in pixels.
      */
     private static float topBarButtonGlassHeightPx;
+    private static float railWidthPx;
 
     @Nullable
     private static Object barButtonShape;
@@ -930,11 +931,10 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * @return If search is a button next to the bottom navigation bar.
+     * @return If search is a round button next to the navigation bar or under the side rail.
      */
     static boolean isSearchButtonActive() {
-        // The window width is checked too, because the top of Home can be shown before the side rail.
-        return SEARCH_BUTTON_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+        return SEARCH_BUTTON_ENABLED;
     }
 
     static boolean isSearchButtonEnabled() {
@@ -1002,6 +1002,10 @@ public final class GlassNavigationBarPatch {
 
     static float getTopBarButtonGlassHeightPx() {
         return topBarButtonGlassHeightPx;
+    }
+
+    static float getRailWidthPx() {
+        return railWidthPx;
     }
 
     private static void setRailShown(boolean shown) {
@@ -1122,11 +1126,21 @@ public final class GlassNavigationBarPatch {
         // If not centered then the buttons use all space below the header.
         final float verticalGap = isRailCentered ? gap : 0;
 
+        railWidthPx = unpackFirst(size);
+        final float capsuleWidth = railWidthPx - 2 * gap;
+        if (isSearchButtonShown()) {
+            // The circle is as wide as the rail capsule and starts where the capsule starts.
+            GlassNavigationBarSearchButton.setRailBounds(
+                    Math.round(capsuleWidth),
+                    Math.round(gap)
+            );
+        }
+
         drawCapsule(
                 scope,
                 gap,
                 -verticalGap,
-                unpackFirst(size) - 2 * gap,
+                capsuleWidth,
                 unpackSecond(size) + 2 * verticalGap,
                 density,
                 false
