@@ -17,7 +17,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.text.Html;
 import android.util.AttributeSet;
 import android.util.Pair;
@@ -34,6 +33,7 @@ import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * User skip stats.
@@ -43,7 +43,7 @@ import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
  * preferences are not available to collect for search when the settings first load.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public class SponsorBlockStatsPreferenceCategory extends PreferenceCategory {
+public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategory {
 
     public SponsorBlockStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);

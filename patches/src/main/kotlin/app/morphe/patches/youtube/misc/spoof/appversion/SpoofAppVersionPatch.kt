@@ -33,7 +33,7 @@ private const val EXTENSION_CLASS =
 
 val spoofAppVersionPatch = baseSpoofAppVersionPatch(
     defaultTargetString = { "20.13.41" },
-    preferenceScreen = PreferenceScreen.GENERAL,
+    preferenceScreen = PreferenceScreen.MISC,
     listPreference = {
         if (is_21_13_or_greater) {
             ListPreference("morphe_spoof_app_version_target")

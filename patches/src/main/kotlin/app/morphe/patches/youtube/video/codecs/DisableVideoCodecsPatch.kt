@@ -39,7 +39,7 @@ val disableVideoCodecsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_PICTURE.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_disable_hdr_video"),
                 SwitchPreference("morphe_force_hdr_video", summary = true),

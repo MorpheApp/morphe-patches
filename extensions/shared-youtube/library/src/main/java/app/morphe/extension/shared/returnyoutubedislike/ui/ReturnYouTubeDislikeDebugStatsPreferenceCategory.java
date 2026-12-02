@@ -4,16 +4,16 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.returnyoutubedislike.requests.ReturnYouTubeDislikeAPI;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 @SuppressWarnings({"unused", "deprecation"})
-public class ReturnYouTubeDislikeDebugStatsPreferenceCategory extends PreferenceCategory {
+public class ReturnYouTubeDislikeDebugStatsPreferenceCategory extends TitledPreferenceCategory {
 
     private static final boolean SHOW_RYD_DEBUG_STATS = Logger.isDebugEnabled();
 

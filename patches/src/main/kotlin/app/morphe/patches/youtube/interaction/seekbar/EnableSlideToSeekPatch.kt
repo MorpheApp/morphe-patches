@@ -28,7 +28,7 @@ val enableSlideToSeekPatch = patch(
     )
 
     execute {
-        PreferenceScreen.SEEKBAR.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             SwitchPreference("morphe_slide_to_seek", summary = true),
         )
 

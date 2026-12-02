@@ -42,7 +42,7 @@ val wideSearchBarPatch = patch(
     execute {
         if (!is_20_31_or_greater) {
             // Legacy targets use the app's own wide search bar, which always replaces the logo.
-            PreferenceScreen.GENERAL.addPreferences(
+            PreferenceScreen.NAVIGATION.addPreferences(
                 ListPreference(
                     key = "morphe_searchbar_type",
                     entriesKey = "morphe_searchbar_type_legacy_entries",
@@ -54,7 +54,7 @@ val wideSearchBarPatch = patch(
             return@execute
         }
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             ListPreference("morphe_searchbar_type")
         )
 

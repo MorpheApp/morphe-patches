@@ -44,10 +44,10 @@ val videoEffectsPatch = videoEffectsPatch(
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     },
-    preferenceScreen = PreferenceScreen.VIDEO,
+    preferenceScreen = PreferenceScreen.VIDEO_PICTURE,
     hookVideoId = ::musicVideoIdHook,
     executeBlock = {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_PICTURE.addPreferences(
             SwitchPreference("morphe_music_video_effect_menu", titleKey = "morphe_show_video_effect_menu_title", summary = true)
         )
 

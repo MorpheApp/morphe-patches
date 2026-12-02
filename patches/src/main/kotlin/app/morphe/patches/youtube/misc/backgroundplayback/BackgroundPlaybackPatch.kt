@@ -75,7 +75,7 @@ val backgroundPlaybackPatch = patch(
             SwitchPreference("morphe_shorts_disable_background_playback")
         )
 
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.PLAYER_BACKGROUND.addPreferences(
             SwitchPreference("morphe_remove_background_playback_restrictions"),
             ListPreference("morphe_auto_pause_on_screen_lock")
         )

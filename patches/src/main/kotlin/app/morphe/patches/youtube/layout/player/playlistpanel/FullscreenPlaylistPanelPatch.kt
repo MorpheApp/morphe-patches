@@ -36,7 +36,7 @@ val fullscreenPlaylistPanelPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_FULLSCREEN.addPreferences(
             SwitchPreference("morphe_fullscreen_playlist_panel")
         )
 

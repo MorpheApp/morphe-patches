@@ -68,7 +68,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_music_hide_your_downloads_shelf")
         )
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.MISC.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_music_custom_filter_screen",
                 titleKey = "morphe_custom_filter_screen_title",

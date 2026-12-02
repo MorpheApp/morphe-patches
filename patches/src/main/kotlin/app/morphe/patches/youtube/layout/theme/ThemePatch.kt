@@ -478,7 +478,7 @@ val themePatch = baseThemePatch(
             )
         }
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             *colorPreferences,
             SwitchPreference("morphe_gradient_loading_screen", summary = true)
         )

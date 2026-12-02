@@ -34,7 +34,7 @@ val disableSignInToTVPopupPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.GENERAL.addPreferences(
             SwitchPreference("morphe_disable_sign_in_to_tv_popup"),
             SwitchPreference("morphe_disable_connect_your_devices_popup")
         )

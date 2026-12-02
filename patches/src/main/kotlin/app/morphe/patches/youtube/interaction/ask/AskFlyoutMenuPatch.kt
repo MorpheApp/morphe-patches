@@ -100,7 +100,7 @@ val askFlyoutMenuPatch = patch(
             )
         }
 
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
             SwitchPreference("morphe_ask_summarize_flyout_menu", summary = true)
         )
 

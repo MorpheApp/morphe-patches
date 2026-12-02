@@ -47,7 +47,7 @@ val discordRpcPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.GENERAL.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_music_discord_rpc_screen",
                 sorting = Sorting.UNSORTED,

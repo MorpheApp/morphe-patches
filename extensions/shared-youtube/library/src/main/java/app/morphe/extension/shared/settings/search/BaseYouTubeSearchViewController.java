@@ -36,6 +36,16 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
     }
 
     @Override
+    protected boolean showLanguageAndAboutButtons() {
+        return true;
+    }
+
+    @Override
+    protected boolean useWideSearchBar() {
+        return true;
+    }
+
+    @Override
     protected void closeSettings() {
         BaseActivityHook.closeSettings(activity);
     }

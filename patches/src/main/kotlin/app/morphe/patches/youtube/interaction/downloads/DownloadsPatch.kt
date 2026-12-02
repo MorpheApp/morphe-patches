@@ -76,7 +76,7 @@ private val downloadsResourcePatch = patch {
     )
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.GENERAL.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_external_downloader_screen",
                 sorting = Sorting.UNSORTED,

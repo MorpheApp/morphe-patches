@@ -70,7 +70,7 @@ val commentSearchPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.COMMENTS.addPreferences(
             SwitchPreference("morphe_comment_search", summary = true)
         )
 

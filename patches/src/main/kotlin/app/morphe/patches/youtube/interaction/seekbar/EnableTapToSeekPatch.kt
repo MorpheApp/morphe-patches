@@ -32,7 +32,7 @@ val enableTapToSeekPatch = patch(
     )
 
     execute {
-        PreferenceScreen.SEEKBAR.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             SwitchPreference("morphe_tap_to_seek", summary = true),
         )
 

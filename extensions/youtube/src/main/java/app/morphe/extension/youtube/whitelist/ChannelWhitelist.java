@@ -54,13 +54,13 @@ public final class ChannelWhitelist {
 
         if (Settings.ADS_CHANNEL_WHITELIST_FLYOUT_MENU.get()) {
             Drawable icon = ResourceUtils.getDrawable(Utils.appIsUsingBoldIcons()
-                    ? "morphe_settings_screen_01_ads_bold" : "morphe_settings_screen_01_ads");
+                    ? "morphe_settings_screen_ads_bold" : "morphe_settings_screen_ads");
             nextButtonIndex = addWhitelistButton(flyoutPanel, WhitelistType.ADS, icon, nextButtonIndex);
         }
 
         if (Settings.PLAYBACK_SPEED_CHANNEL_WHITELIST_FLYOUT_MENU.get()) {
             Drawable icon = ResourceUtils.getDrawable(Utils.appIsUsingBoldIcons()
-                    ? "morphe_settings_screen_12_video_bold" : "morphe_settings_screen_12_video");
+                    ? "morphe_settings_screen_video_bold" : "morphe_settings_screen_video");
             nextButtonIndex = addWhitelistButton(flyoutPanel, WhitelistType.PLAYBACK_SPEED, icon, nextButtonIndex);
         }
 

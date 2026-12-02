@@ -49,7 +49,7 @@ val snackbarPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_snackbar_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,

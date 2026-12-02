@@ -65,7 +65,7 @@ val addToQueuePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 // The native queue requires 21.16+.
                 if (is_21_15_or_greater) {

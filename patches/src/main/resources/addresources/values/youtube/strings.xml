@@ -147,7 +147,7 @@ Second \"item\" text"</string>
     <string name="morphe_download_audio_language_summary_default">Downloads save the default audio track of the video</string>
     <string name="morphe_download_audio_language_entry_default">Default audio track</string>
     <string name="morphe_download_quality_about_title">1080p not available</string>
-    <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Miscellaneous settings</string>
+    <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Advanced settings</string>
     <string name="morphe_export_download_failed">Could not export the video</string>
     <string name="morphe_export_download_folder_title">Export saved videos</string>
     <string name="morphe_export_download_folder_summary">"Export in-app saved videos to your device storage using the in-app downloads flyout menu. Tap here to change the export folder
@@ -474,6 +474,10 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_smooth_seekbar_summary">The seekbar progress moves continuously while the video plays, instead of jumping once per second</string>
 
     <!-- interaction.swipecontrols.swipeControlsPatch -->
+    <string name="morphe_swipe_zones_category_title">Zones</string>
+    <string name="morphe_swipe_seek_category_title">Seeking</string>
+    <string name="morphe_swipe_behavior_category_title">Behavior</string>
+    <string name="morphe_swipe_overlay_category_title">Overlay</string>
     <string name="morphe_swipe_brightness_sensitivity_title">Brightness swipe sensitivity</string>
     <string name="morphe_swipe_brightness_sensitivity_summary">Higher values require more swiping per brightness step</string>
     <string name="morphe_swipe_change_video_title">Enable swipe to change videos</string>
@@ -626,7 +630,7 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_hide_home_button_title">Hide Home button</string>
     <string name="morphe_hide_navigation_bar_user_dialog_message">"This completely hides the navigation bar, including the \'You\' tab.
 
-To access Settings, enable the Settings button via General → Toolbar → Show Settings button"</string>
+To access Settings, enable the Settings button via Navigation → Toolbar → Show Settings button"</string>
     <string name="morphe_hide_navigation_new_content_dot_title">Hide new content dot</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_notifications_button_title">Hide Notifications button</string>
@@ -712,7 +716,6 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
 
     <!-- layout.captions.captionsPatch -->
     <string name="morphe_captions_screen_title">Captions</string>
-    <string name="morphe_captions_screen_summary">Manage automatic captions and caption cookies</string>
     <string name="morphe_captions_advanced_title">Advanced</string>
     <string name="morphe_captions_advanced_summary">Cookie and transcript options</string>
     <string name="morphe_captions_languages_title">Language and translation</string>
@@ -1948,9 +1951,19 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_native_snackbar_title">Show messages in YouTube snackbar</string>
     <string name="morphe_native_snackbar_summary">Morphe messages, such as the confirmation of a player button, are shown in the YouTube snackbar instead of a popup</string>
     <string name="morphe_restore_old_settings_menus_title">Restore old YouTube settings screen</string>
-    <string name="morphe_settings_screen_02_dearrow_title" translatable="false">DeArrow</string>
     <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
     <string name="morphe_settings_screen_08_swipe_controls_title">Swipe controls</string>
+    <string name="morphe_gestures_screen_title">Gestures</string>
+    <string name="morphe_video_speed_category_title">Playback speed</string>
+    <string name="morphe_player_fullscreen_category_title">Fullscreen</string>
+    <string name="morphe_player_autoplay_category_title">Autoplay and loop</string>
+    <string name="morphe_player_background_category_title">Background playback</string>
+    <string name="morphe_player_end_screen_category_title">End screen</string>
+    <string name="morphe_player_components_category_title">Player components</string>
+    <string name="morphe_feed_thumbnails_category_title">Thumbnails</string>
+    <string name="morphe_feed_video_menu_category_title">Video menu</string>
+    <string name="morphe_feed_posts_category_title">Posts</string>
+    <string name="morphe_feed_playlists_category_title">Playlists</string>
     <string name="morphe_shorts_player_screen_title">Shorts player</string>
     <string name="morphe_shorts_player_screen_summary">Choose which components appear in the Shorts player</string>
 

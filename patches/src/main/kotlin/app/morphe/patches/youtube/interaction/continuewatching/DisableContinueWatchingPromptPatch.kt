@@ -37,7 +37,7 @@ val disableContinueWatchingPromptPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_BACKGROUND.addPreferences(
             ListPreference("morphe_continue_watching_prompt")
         )
 

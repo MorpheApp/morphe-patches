@@ -51,7 +51,7 @@ val changeFormFactorPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 ListPreference("morphe_change_form_factor"),
                 SwitchPreference("morphe_change_form_factor_car_display"),

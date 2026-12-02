@@ -34,7 +34,7 @@ val hideAutoplayPreviewPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_END_SCREEN.addPreferences(
             SwitchPreference("morphe_hide_autoplay_preview", summary = true)
         )
 

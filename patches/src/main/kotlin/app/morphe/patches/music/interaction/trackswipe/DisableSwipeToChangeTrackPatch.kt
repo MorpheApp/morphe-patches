@@ -45,7 +45,7 @@ val disableSwipeToChangeTrackPatch = patch(
         PreferenceScreen.PLAYER.addPreferences(
             SwitchPreference("morphe_music_disable_player_swipe_to_change_track", summary = true)
         )
-        PreferenceScreen.addMiniplayerPreferences(
+        PreferenceScreen.MINIPLAYER.addPreferences(
             SwitchPreference(
                 "morphe_music_disable_miniplayer_swipe_to_change_track",
                 titleKey = "morphe_music_disable_player_swipe_to_change_track_title",

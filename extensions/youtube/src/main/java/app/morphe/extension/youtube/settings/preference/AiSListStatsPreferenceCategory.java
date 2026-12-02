@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 import android.util.Pair;
@@ -31,6 +30,7 @@ import app.morphe.extension.shared.settings.preference.BulletPointPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.components.AiSListFilter;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with four rows:
@@ -40,7 +40,7 @@ import app.morphe.extension.youtube.settings.Settings;
  *   • warnlist channels loaded
  */
 @SuppressWarnings({"deprecation", "unused"})
-public class AiSListStatsPreferenceCategory extends PreferenceCategory {
+public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
 
     private static final Set<String> REFRESH_KEYS = Set.of(
             Settings.AISLIST_HIDE_COUNT_HOME.key,

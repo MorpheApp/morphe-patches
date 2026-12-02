@@ -19,7 +19,7 @@ val disablePreciseSeekingGesturePatch = patch(
     )
 
     execute {
-        PreferenceScreen.SEEKBAR.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             SwitchPreference("morphe_disable_precise_seeking_gesture", summary = true),
         )
 

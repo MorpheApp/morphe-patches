@@ -12,11 +12,7 @@ package app.morphe.extension.shared.settings.preference.about;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
-import android.app.ProgressDialog;
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
@@ -31,7 +27,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -202,62 +197,32 @@ public class MorpheAboutPreference extends Preference {
         setOnPreferenceClickListener(pref -> {
             Context context = pref.getContext();
 
-            // Show a progress spinner if the social links are not fetched yet.
             if (Utils.isNetworkConnected() && !AboutRoutes.hasFetchedLinks() && !AboutRoutes.hasFetchedPatchersVersion()) {
-                // Show a progress spinner, but only if the api fetch takes more than a half a second.
-                final long delayToShowProgressSpinner = 500;
-                ProgressDialog progress = new ProgressDialog(getContext());
-                progress.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-
-                Handler handler = new Handler(Looper.getMainLooper());
-                Runnable showDialogRunnable = progress::show;
-                handler.postDelayed(showDialogRunnable, delayToShowProgressSpinner);
-
-                Utils.runOnBackgroundThread(() ->
-                        fetchLinksAndShowDialog(context, handler, showDialogRunnable, progress));
+                // Opens right away and fades the page in once it is fetched, instead of waiting with a spinner.
+                AboutWebViewDialog dialog = new AboutWebViewDialog(context, null, false);
+                dialog.show();
+                Utils.runOnBackgroundThread(() -> {
+                    String html = fetchDialogHtml();
+                    Utils.runOnMainThreadNowOrLater(() -> {
+                        // Closed before the page was fetched.
+                        if (dialog.isShowing()) {
+                            dialog.setHtmlContent(html);
+                        }
+                    });
+                });
             } else {
                 // No network call required and can run now.
-                fetchLinksAndShowDialog(context, null, null, null);
+                new AboutWebViewDialog(context, fetchDialogHtml(), false).show();
             }
 
             return false;
         });
     }
 
-    private void fetchLinksAndShowDialog(Context context,
-                                         @Nullable Handler handler,
-                                         Runnable showDialogRunnable,
-                                         @Nullable ProgressDialog progress) {
+    private String fetchDialogHtml() {
         List<WebLink> links = AboutRoutes.fetchAboutLinks();
         String currentVersion = AboutRoutes.getLatestPatchesVersion();
-        String htmlDialog = createDialogHtml(links, currentVersion);
-
-        // Enable to randomly force a delay to debug the spinner logic.
-        final boolean debugSpinnerDelayLogic = false;
-        //noinspection ConstantConditions
-        if (debugSpinnerDelayLogic && handler != null && Math.random() < 0.5f) {
-            Utils.doNothingForDuration((long) (Math.random() * 4000));
-        }
-
-        Utils.runOnMainThreadNowOrLater(() -> {
-            if (handler != null) {
-                handler.removeCallbacks(showDialogRunnable);
-            }
-
-            // Don't continue if the activity is done. To test this tap the
-            // dialog and immediately press back before the dialog can show.
-            if (context instanceof Activity activity) {
-                if (activity.isFinishing() || activity.isDestroyed()) {
-                    Logger.printDebug(() -> "Not showing about dialog, activity is closed");
-                    return;
-                }
-            }
-
-            if (progress != null && progress.isShowing()) {
-                progress.dismiss();
-            }
-            new AboutWebViewDialog(getContext(), htmlDialog, false).show();
-        });
+        return createDialogHtml(links, currentVersion);
     }
 
     public MorpheAboutPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {

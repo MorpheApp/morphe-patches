@@ -97,9 +97,12 @@ val feedVideoActionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
-            SwitchPreference("morphe_feed_long_press_menu", summary = true),
-            SwitchPreference("morphe_feed_watch_later_button", summary = true),
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
+            SwitchPreference("morphe_feed_long_press_menu", summary = true)
+        )
+
+        PreferenceScreen.FEED_THUMBNAILS.addPreferences(
+            SwitchPreference("morphe_feed_watch_later_button", summary = true)
         )
 
         // The root host of each video is found by the layout hook of feedVideoCardsHookPatch,

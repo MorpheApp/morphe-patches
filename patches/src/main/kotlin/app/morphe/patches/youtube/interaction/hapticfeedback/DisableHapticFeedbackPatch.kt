@@ -26,7 +26,7 @@ val disableHapticFeedbackPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             PreferenceScreenPreference(
                 "morphe_disable_haptic_feedback",
                 preferences = setOf(

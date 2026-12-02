@@ -28,6 +28,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.preference.Preference;
+import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceManager;
@@ -223,7 +224,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             Preference p = group.getPreference(i);
             // NoTitlePreferenceCategory reports its first child title so it can be sorted,
             // but that title is never shown to the user and must not appear in the path.
-            CharSequence title = (p instanceof NoTitlePreferenceCategory) ? null : NewIndicatorSpan.removeFrom(p.getTitle());
+            CharSequence title = (p instanceof NoTitlePreferenceCategory || p instanceof SettingsGroupCategory)
+                    ? null : NewIndicatorSpan.removeFrom(p.getTitle());
             if (p == target) {
                 if (title != null) path.add(title);
                 return true;
@@ -1070,6 +1072,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     protected static void sortPreferenceGroups(PreferenceGroup group) {
         Sort groupSort = Sort.fromKey(group.getKey(), Sort.UNSORTED);
         List<Pair<String, Preference>> preferences = new ArrayList<>();
+        List<Preference> titledCategories = new ArrayList<>();
 
         // Get cached Collator for locale-aware string comparison.
         Collator collator = getCollator();
@@ -1080,6 +1083,14 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             final Sort preferenceSort;
             if (preference instanceof PreferenceGroup subGroup) {
                 sortPreferenceGroups(subGroup);
+
+                if (groupSort != Sort.UNSORTED && preference instanceof PreferenceCategory
+                        && !(preference instanceof NoTitlePreferenceCategory)) {
+                    // Titled sections keep the order they are declared in, below the other preferences.
+                    titledCategories.add(preference);
+                    continue;
+                }
+
                 preferenceSort = groupSort; // Sort value for groups is for it's content, not itself.
             } else {
                 // Allow individual preferences to set a key sorting.
@@ -1133,6 +1144,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             }
 
             pref.setOrder(order);
+        }
+
+        for (Preference category : titledCategories) {
+            category.setOrder(index++);
         }
     }
 

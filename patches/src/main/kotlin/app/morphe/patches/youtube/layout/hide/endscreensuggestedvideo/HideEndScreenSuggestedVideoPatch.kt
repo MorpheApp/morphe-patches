@@ -25,7 +25,7 @@ val hideEndScreenSuggestedVideoPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_END_SCREEN.addPreferences(
             SwitchPreference("morphe_hide_end_screen_suggested_video", summary = true),
         )
 

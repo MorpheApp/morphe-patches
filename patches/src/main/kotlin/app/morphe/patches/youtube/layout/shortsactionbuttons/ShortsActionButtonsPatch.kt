@@ -64,7 +64,7 @@ val shortsActionButtonsPatch = patch(
 
         // Older versions have no clear screen.
         if (is_21_20_or_greater) {
-            PreferenceScreen.addShortsPlayerPreferences(
+            PreferenceScreen.SHORTS_PLAYER.addPreferences(
                 SwitchPreference("morphe_shorts_clear_screen_button"),
             )
 
@@ -94,7 +94,7 @@ val shortsActionButtonsPatch = patch(
 
         // endregion
 
-        PreferenceScreen.addShortsPlayerPreferences(
+        PreferenceScreen.SHORTS_PLAYER.addPreferences(
             SwitchPreference("morphe_shorts_download_action_button"),
         )
     }

@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 import android.util.Pair;
@@ -29,6 +28,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.components.KeywordContentFilter;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with two rows for keyword filter stats:
@@ -36,7 +36,7 @@ import app.morphe.extension.youtube.settings.Settings;
  *   • videos hidden all time (total + 4-source breakdown; tap resets counters and 24h tracker)
  */
 @SuppressWarnings({"deprecation", "unused"})
-public class KeywordContentStatsPreferenceCategory extends PreferenceCategory {
+public class KeywordContentStatsPreferenceCategory extends TitledPreferenceCategory {
 
     private static final Set<String> REFRESH_KEYS = Set.of(
             Settings.KEYWORD_HIDE_COUNT_HOME.key,

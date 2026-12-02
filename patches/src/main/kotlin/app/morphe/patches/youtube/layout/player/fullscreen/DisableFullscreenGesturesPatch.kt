@@ -57,7 +57,7 @@ val disableFullscreenGesturesPatch = patch(
         if (is_21_36_or_greater) {
             gesturePreferences += SwitchPreference("morphe_restore_pinch_to_zoom")
         }
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_disable_fullscreen_gestures",
                 sorting = Sorting.UNSORTED,

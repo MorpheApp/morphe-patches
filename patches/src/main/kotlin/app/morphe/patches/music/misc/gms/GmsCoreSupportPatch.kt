@@ -50,6 +50,7 @@ private fun gmsCoreSupportResourcePatch() =
         toPackageNameDefault = MORPHE_MUSIC_PACKAGE_NAME,
         spoofedPackageSignature = MUSIC_PACKAGE_SIGNATURE,
         screen = PreferenceScreen.MISC,
+        linkHandlingScreen = PreferenceScreen.PRIVACY,
         block = {
             dependsOn(
                 settingsPatch,

@@ -43,7 +43,7 @@ val changeStartPagePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             ListPreference(
                 key = "morphe_change_start_page",
                 tag = "app.morphe.extension.shared.settings.preference.SortedListPreference"

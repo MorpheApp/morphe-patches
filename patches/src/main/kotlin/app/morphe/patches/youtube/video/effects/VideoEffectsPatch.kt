@@ -54,7 +54,7 @@ val videoEffectsPatch = videoEffectsPatch(
     },
     // 20.26 has an older video renderer without the passthrough shader.
     targetCompatible = { is_20_51_or_greater },
-    preferenceScreen = PreferenceScreen.VIDEO,
+    preferenceScreen = PreferenceScreen.VIDEO_PICTURE,
     hookVideoId = ::hookVideoId,
     executeBlock = {
         addPlayerFlyoutMenuPreferences(

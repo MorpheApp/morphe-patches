@@ -49,7 +49,7 @@ val loopCountPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             // A screen of its own, so the loop count settings are not sorted between the loop video settings.
             PreferenceScreenPreference(
                 key = "morphe_loop_count_screen",

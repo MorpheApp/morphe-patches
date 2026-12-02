@@ -51,7 +51,7 @@ val holdGesturePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_hold_gesture_screen",
                 sorting = Sorting.UNSORTED,

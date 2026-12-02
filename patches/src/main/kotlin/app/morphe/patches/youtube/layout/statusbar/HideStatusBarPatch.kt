@@ -44,7 +44,7 @@ val hideStatusBarPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             SwitchPreference("morphe_hide_status_bar", summary = true),
             SwitchPreference("morphe_hide_status_bar_tabletop", summary = true),
             SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true),

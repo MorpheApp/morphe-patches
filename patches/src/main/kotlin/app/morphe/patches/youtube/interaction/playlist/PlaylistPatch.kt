@@ -55,7 +55,7 @@ val playlistPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_PLAYLISTS.addPreferences(
             SwitchPreference("morphe_playlist_wide_drag_handles", summary = true),
             SwitchPreference("morphe_playlist_hide_removal_snackbar", summary = true),
         )
@@ -102,7 +102,7 @@ val playlistPatch = patch(
         // region Long press to reorder.
 
         if (is_21_05_or_greater) {
-            PreferenceScreen.FEED.addPreferences(
+            PreferenceScreen.FEED_PLAYLISTS.addPreferences(
                 SwitchPreference("morphe_playlist_long_press_drag", summary = true),
             )
 
