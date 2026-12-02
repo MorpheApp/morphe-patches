@@ -72,6 +72,7 @@ import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch.RestoreOld
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.DeepLAvailability;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
+import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniPlayerDisableResumingAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerAnyModernAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerDragAndDropEnabledAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerGlassAvailability;
@@ -111,7 +112,6 @@ import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.StillImagesAvai
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailOption;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailStillTime;
 import app.morphe.extension.youtube.patches.ghostplay.GhostExternalLinks;
-import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.returnyoutubeusername.ReturnYouTubeUsernamePatch;
 import app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.SpoofClientAv1Availability;
 import app.morphe.extension.youtube.patches.theme.ThemePatch.RiveSplashScreenDurationAvailability;
@@ -546,18 +546,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Miniplayer
     public static final BooleanSetting MINIPLAYER_RESTORE_SESSION = new BooleanSetting("morphe_miniplayer_restore_session", FALSE, true);
-    public static final BooleanSetting MINIPLAYER_DISABLE_RESUMING = new BooleanSetting("morphe_miniplayer_disable_resuming", FALSE, true,
-            new Setting.Availability() {
-                @Override
-                public boolean isAvailable() {
-                    return !PlaybackSessionPatch.isPatchIncluded() || !MINIPLAYER_RESTORE_SESSION.get();
-                }
-
-                @Override
-                public List<Setting<?>> getParentSettings() {
-                    return List.of(MINIPLAYER_RESTORE_SESSION);
-                }
-            });
+    public static final BooleanSetting MINIPLAYER_DISABLE_RESUMING = new BooleanSetting("morphe_miniplayer_disable_resuming", FALSE, true, new MiniPlayerDisableResumingAvailability());
     public static final EnumSetting<MiniplayerType> MINIPLAYER_TYPE = new EnumSetting<>("morphe_miniplayer_type", VersionCheckPatch.IS_21_29_OR_GREATER ? MiniplayerType.MODERN_4 : MiniplayerType.DEFAULT, true);
     public static final BooleanSetting MINIPLAYER_DISABLE_DRAG_AND_DROP = new BooleanSetting("morphe_miniplayer_disable_drag_and_drop", FALSE, true, new MiniplayerMovableAvailability());
     public static final BooleanSetting MINIPLAYER_SNAP_TO_SIDES = new BooleanSetting("morphe_miniplayer_snap_to_sides", FALSE, true, new MiniplayerDragAndDropEnabledAvailability());

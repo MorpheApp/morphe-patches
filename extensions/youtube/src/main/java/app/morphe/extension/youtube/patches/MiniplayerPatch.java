@@ -397,6 +397,18 @@ public final class MiniplayerPatch {
         bounds.offsetTo(left, top);
     }
 
+    public static final class MiniPlayerDisableResumingAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return !PlaybackSessionPatch.isPatchIncluded() || !Settings.MINIPLAYER_RESTORE_SESSION.get();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_RESTORE_SESSION);
+        }
+    }
+
     /**
      * The miniplayer can be moved around and is not docked.
      */
