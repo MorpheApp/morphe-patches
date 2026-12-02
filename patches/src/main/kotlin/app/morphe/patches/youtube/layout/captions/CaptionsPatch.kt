@@ -1,6 +1,9 @@
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
+import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -20,6 +23,8 @@ val captionsPatch = patch(
             "Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer.",
 ) {
     dependsOn(
+        sharedExtensionPatch,
+        lithoSpannableStringPatch,
         autoCaptionsPatch,
         preferredCaptionLanguagePatch,
         autoTranslateCaptionsPatch,
@@ -39,6 +44,15 @@ val captionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        hookCaptionAppearanceMenu()
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val application = manifest.elements("application").first()
+            application.appendChild("activity") {
+                setAttribute("android:name",
+                    "app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceActivity")
+                setAttribute("android:exported", "false")
+            }
+        }
         val remaining = settingsMenuCaptionGroup.associateByTo(mutableMapOf()) { it.key }
         fun take(vararg keys: String) = keys.mapNotNull { remaining.remove(it) }.toSet()
 
@@ -48,7 +62,7 @@ val captionsPatch = patch(
             "morphe_caption_translation_menu",
         )
         val presentation = take(
-            "morphe_caption_scale",
+            "morphe_caption_appearance_editor",
             "morphe_stable_caption_blocks",
             "morphe_auto_captions_style",
             "morphe_caption_reset_cc",
@@ -61,27 +75,37 @@ val captionsPatch = patch(
             "morphe_copy_transcript_shorts_flyout",
         )
 
+        // Optional contributions describe themselves only when their UI is installed.
+        val hasTranscriptExport = resourceXml("AndroidManifest.xml").use { manifest ->
+            manifest.elements("application").first().elements("activity").any {
+                it.attribute("android:name") ==
+                        "app.morphe.extension.youtube.patches.captions.TranscriptExportActivity"
+            }
+        }
+        val infoSections = linkedSetOf(
+            "visibility", "languages", "bilingual", "stable", "appearance", "publisher",
+        )
+        if (hasTranscriptExport) infoSections += "export"
+        infoSections += listOf("playback", "limitations", "credit")
+
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_captions_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
-                    PreferenceCategory(
-                        key = "morphe_captions_languages",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = languages
+                    screenInfoPreferenceCategory(
+                        key = "morphe_captions_about",
+                        preferences = infoSections.mapTo(linkedSetOf()) { section ->
+                            NonInteractivePreference(
+                                "morphe_captions_about_$section",
+                                titleKey = if (section == "community_ass") null
+                                else "morphe_captions_about_${section}_title",
+                            )
+                        },
                     ),
-                    PreferenceCategory(
-                        key = "morphe_captions_presentation",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = presentation
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_copy_transcript_category",
-                        titleKey = "morphe_copy_transcript_title",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = copyTranscript
-                    ),
+                    category("morphe_caption_visibility_group", visibility),
+                    category("morphe_captions_languages", languages, "morphe_caption_languages_group_title"),
+                    category("morphe_captions_presentation", presentation, "morphe_caption_appearance_group_title"),
                     PreferenceScreenPreference(
                         key = "morphe_captions_advanced",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,

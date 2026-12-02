@@ -2413,4 +2413,46 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_caption_menu_recent_enabled">Recent languages on</string>
     <string name="morphe_caption_menu_additional_enabled">More languages on</string>
     <string name="morphe_caption_menu_default">Default YouTube menu</string>
+    <string name="morphe_captions_about_visibility_title">Automatic visibility</string>
+    <string name="morphe_captions_about_visibility_summary">"Choose whether captions follow YouTube, always appear, stay off, or appear only when audio is muted or unmuted.
+
+Your manual CC choices take priority and are remembered separately for Watch and Shorts. Use Reset manual caption choices to clear either saved choice without changing the automatic mode. Choosing a different mode clears both saved choices."</string>
+    <string name="morphe_captions_about_languages_title">Language preferences</string>
+    <string name="morphe_captions_about_languages_summary">"Arrange Preferred languages in priority order. The first available choice is used. App language follows your current app language; Original video language follows the video rather than a fixed language.
+
+Known languages hides automatically enabled captions when the current audio language is confirmed as one you understand. This includes supported dubbed audio.
+
+Use Auto-translate menu to arrange favorites and choose whether recent or additional languages appear. Save your language changes before leaving."</string>
+    <string name="morphe_captions_about_bilingual_title">Bilingual captions</string>
+    <string name="morphe_captions_about_bilingual_summary">"Choose a Secondary language, then turn on Bilingual captions in the video’s Captions menu. Both steps are needed to show two languages.
+
+An uploaded track or YouTube translation is used where available. Uploaded tracks keep their timing and styles. An external translation provider can also supply the second language; this sends caption text to the selected service.
+
+Status messages let you know when the second language is being prepared or is unavailable."</string>
+    <string name="morphe_captions_about_stable_title">Stable caption blocks</string>
+    <string name="morphe_captions_about_stable_summary">"Enable Stable caption blocks to read supported automatic captions in complete blocks instead of frequently changing fragments. Blocks follow the original caption timing, including after a seek.
+
+Where timing allows, blocks fit within two lines without removing text or reducing your chosen font size. Uploaded captions keep their original layout."</string>
+    <string name="morphe_captions_about_appearance_title">Appearance and layout</string>
+    <string name="morphe_captions_about_appearance_summary">"Open Customize captions, or Size and style in the player menu. Changes save automatically. Single and Bilingual profiles are independent. In Bilingual, use a shared style or customize Primary and Secondary separately; spacing and display order remain shared.
+
+Adjust size, font, colors, opacity, text edges and backgrounds. Automatic width chooses a readable width for supported Stable blocks; manual width sets a maximum. Automatic position keeps the player’s placement. Manual position moves ordinary captions within the safe player area, including fullscreen black bars. Turning an automatic control off restores its last manual value.
+
+Android accessibility settings and deliberate publisher placement may take priority. Reset lets you choose the appropriate scope for your profile."</string>
+    <string name="morphe_captions_about_publisher_title">Publisher formatting</string>
+    <string name="morphe_captions_about_publisher_summary">"Supported uploaded captions keep their fonts, relative text sizes, colors, transparency, backgrounds, text edges and placement, including differences within a line. Ruby readings, vertical text, rotated characters and packed text are preserved for supported combinations.
+
+Karaoke and animation changes follow the timing supplied with the captions. Unsupported combinations use the player’s original rendering or a readable fallback."</string>
+    <string name="morphe_captions_about_playback_title">Playback modes</string>
+    <string name="morphe_captions_about_playback_summary">"Captions follow the player when you seek or switch to fullscreen. Miniplayer support depends on the YouTube version. Enable Captions in picture-in-picture for supported PiP playback.
+
+A compact player may show only the primary language if both languages do not fit."</string>
+    <string name="morphe_captions_about_limitations_title">Limitations</string>
+    <string name="morphe_captions_about_limitations_summary">"Caption and translation availability depends on the video and the selected service. The second language may take time to appear or may be unavailable.
+
+Stable blocks may exceed two lines or return to the player’s original captions when timing, space or track capacity prevents safe grouping.
+
+Some overlapping layers, edge effects, window borders and advanced typography are only partly supported. Available features also depend on the YouTube version and playback mode."</string>
+    <string name="morphe_captions_about_credit_title">Credit</string>
+    <string name="morphe_captions_about_credit_summary">"Caption system enhancements by &lt;a href=\"https://github.com/itolkien\"&gt;itolkien&lt;/a&gt;"</string>
 </resources>

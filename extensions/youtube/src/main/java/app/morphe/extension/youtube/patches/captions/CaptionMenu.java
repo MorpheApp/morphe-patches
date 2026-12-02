@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.captions;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -16,9 +17,11 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.text.SpannableStringBuilder;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
@@ -39,8 +42,10 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceActivity;
 
 /**
  * Adds the bilingual captions toggle to the captions menu, if a secondary language is selected.
@@ -54,14 +59,46 @@ public final class CaptionMenu {
     private static volatile boolean pendingSheet;
     private static volatile WeakReference<TextView> statusView = new WeakReference<>(null);
 
+    private static final Set<ListView> directAppearanceRows = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<ViewGroup> styledLists = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final WeakHashMap<ViewGroup, Drawable> appearanceArrows = new WeakHashMap<>();
+
+    /** Routes the native captions menu action through the existing Morphe settings editor. */
+    public static void redirectAppearanceIntent(Context context, @Nullable Intent intent) {
+        if (intent != null && android.provider.Settings.ACTION_CAPTIONING_SETTINGS.equals(intent.getAction())) {
+            intent.setAction(null).setClass(context, CaptionAppearanceActivity.class);
+        }
+    }
+
+    /** YouTube's caption sheet supplies this explanatory text through Litho. */
+    public static CharSequence onCaptionMenuText(@Nullable ContextInterface context, CharSequence text) {
+        if (context == null || text == null || !Utils.startsWith(context.patch_getPathBuilder(), CAPTIONS_SHEET_PATH)) {
+            return text;
+        }
+        return switch (text.toString()) {
+            case "Change in device settings", "Change in your device settings" ->
+                    new SpannableStringBuilder(text).replace(0, text.length(),
+                            StringRef.str("morphe_caption_menu_appearance_summary"));
+            default -> text;
+        };
+    }
+
     private CaptionMenu() {}
+
+    private static boolean hasControls() {
+        return CaptionTracks.hasSecondaryLanguage() || menuPresentationPatched();
+    }
 
     /**
      * Injection point.
      * Called with the list of the old captions bottom sheet, before its footer is added.
      */
     public static void addToggle(ListView list) {
-        if (!CaptionTracks.hasSecondaryLanguage() || menus.contains(list)) return;
+        if (!hasControls() || menus.contains(list)) return;
+        if (menuPresentationPatched() && directAppearanceRows.add(list)) {
+            // Register before YouTube adds its explanatory footer and binds the native adapter.
+            list.addFooterView(createAppearanceRow(list), null, false);
+        }
         // Wait for native sheet construction to finish before wrapping its list.
         list.post(() -> {
             try {
@@ -145,9 +182,79 @@ public final class CaptionMenu {
             scroll.addView(wrapper, new ScrollView.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             parent.addView(scroll, index, params);
+            if (wrapper.getChildAt(0) instanceof ViewGroup controls && controls.getChildCount() > 0) {
+                expandCaptionSheet(scroll);
+            }
         }
         menus.add(list);
+        if (menuPresentationPatched() && styledLists.add(list)) {
+            list.getViewTreeObserver().addOnGlobalLayoutListener(() -> styleNativeSelection(list));
+        }
     }
+
+    private static boolean menuPresentationPatched() { return false; }
+
+    /** Keep the native hit targets and track state. Only adjust their presentation. */
+    private static void styleNativeSelection(ViewGroup list) {
+        if (!list.isShown() || list instanceof ListView) return;
+        // In the native Litho sheet a single mounted group contains Off, tracks and the
+        // appearance action. Require its two-icon ending before changing any native glyph.
+        if (list.getChildCount() != 1 || !(list.getChildAt(0) instanceof ViewGroup entries)) return;
+        ViewGroup first = null;
+        ViewGroup last = null;
+        for (int i = 0; i < entries.getChildCount(); i++) {
+            if (entries.getChildAt(i) instanceof ViewGroup row && row.isClickable()) {
+                if (first == null) first = row;
+                last = row;
+            }
+        }
+        if (first == null || last == first || last == null) return;
+        ImageView chevronSlot = null;
+        int iconCount = 0;
+        boolean rtl = last.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        for (int i = 0; i < last.getChildCount(); i++) {
+            if (last.getChildAt(i) instanceof ImageView icon) {
+                ++iconCount;
+                if ((icon.getLeft() > last.getWidth() / 2) != rtl) chevronSlot = icon;
+            }
+        }
+        if (iconCount != 2 || chevronSlot == null) return;
+        showAppearanceChevron(last, chevronSlot);
+    }
+
+    private static void showAppearanceChevron(ViewGroup row, ImageView slot) {
+        Drawable chevron = appearanceArrows.get(row);
+        if (chevron == null) {
+            chevron = appearanceChevron(row);
+            if (chevron == null) return;
+            appearanceArrows.put(row, chevron);
+            row.getOverlay().add(chevron);
+        }
+        // Litho can rebind the original image after layout. Keep its space and draw the
+        // replacement in the row's own overlay so rebinding does not restore the outbound arrow.
+        if (slot.getAlpha() != 0) slot.setAlpha(0);
+        int size = Dim.dp(18);
+        int left = slot.getLeft() + (slot.getWidth() - size) / 2;
+        int top = slot.getTop() + (slot.getHeight() - size) / 2;
+        chevron.setBounds(left, top, left + size, top + size);
+    }
+
+    private static void expandCaptionSheet(ScrollView scroll) {
+        int sheetId = ResourceUtils.getIdentifier(ResourceType.ID, "design_bottom_sheet");
+        View sheet = sheetId == 0 ? null : scroll.getRootView().findViewById(sheetId);
+        if (sheet == null) return;
+        sheet.post(() -> {
+            if (!sheet.isAttachedToWindow()) return;
+            try {
+                expandNativeSheet(sheet, 3);
+            } catch (IllegalArgumentException ex) {
+                Logger.printException(() -> "Unable to expand native captions sheet", ex);
+            }
+        });
+    }
+
+    // Body supplied by the stock-version-specific menu patch.
+    private static void expandNativeSheet(View sheet, int state) {}
 
     /**
      * The native list reserves space underneath the overlaid header of the sheet.
@@ -179,6 +286,69 @@ public final class CaptionMenu {
     private static View createControls(Context context) {
         LinearLayout controls = new LinearLayout(context);
         controls.setOrientation(LinearLayout.VERTICAL);
+        if (CaptionTracks.hasSecondaryLanguage()) addBilingualControls(controls);
+        return controls;
+    }
+
+    private static View createAppearanceRow(ListView list) {
+        Context context = list.getContext();
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Dim.dp48);
+        row.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp20, Dim.dp8);
+        row.setBackgroundResource(ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground));
+
+        ImageView icon = new ImageView(context);
+        icon.setImageDrawable(menuIcon(context, "yt_outline_experimental_font_square_black_24", 24));
+        var iconParams = new LinearLayout.LayoutParams(Dim.dp(24), Dim.dp(24));
+        iconParams.setMarginEnd(Dim.dp12);
+        row.addView(icon, iconParams);
+
+        LinearLayout labels = new LinearLayout(context);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        TextView title = new TextView(context);
+        title.setText(StringRef.str("morphe_caption_menu_appearance_title"));
+        styleMenuLabel(title);
+        labels.addView(title);
+        TextView summary = new TextView(context);
+        ThemeUtils.setThemeTextStyle(summary, android.R.attr.textAppearanceSmall,
+                android.R.attr.textColorSecondary);
+        summary.setText(StringRef.str("morphe_caption_menu_appearance_summary"));
+        labels.addView(summary);
+        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+
+        ImageView end = new ImageView(context);
+        end.setImageDrawable(appearanceChevron(row));
+        row.addView(end, new LinearLayout.LayoutParams(Dim.dp(24), Dim.dp(24)));
+        row.setContentDescription(title.getText() + ", " + summary.getText());
+        labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        row.setOnClickListener(view -> {
+            context.startActivity(new Intent(context, CaptionAppearanceActivity.class));
+            dismissListDialog(list);
+        });
+        return row;
+    }
+
+    @Nullable
+    private static Drawable appearanceChevron(View view) {
+        boolean rtl = view.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        return menuIcon(view.getContext(),
+                rtl ? "yt_outline_chevron_left_grey600_24" : "yt_outline_chevron_right_black_24", 18);
+    }
+
+    @Nullable
+    private static Drawable menuIcon(Context context, String name, int size) {
+        int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, name);
+        Drawable icon = id == 0 ? null : context.getDrawable(id);
+        if (icon == null) return null;
+        icon = icon.mutate();
+        icon.setTint(ThemeUtils.getAppForegroundColor());
+        icon.setBounds(0, 0, Dim.dp(size), Dim.dp(size));
+        return icon;
+    }
+
+    private static void addBilingualControls(LinearLayout controls) {
+        Context context = controls.getContext();
         controls.addView(createToggle(context));
         TextView status = new TextView(context);
         ThemeUtils.setThemeTextStyle(status, android.R.attr.textAppearanceSmall,

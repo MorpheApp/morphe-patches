@@ -617,8 +617,6 @@ public class Settings extends SharedYouTubeSettings {
             new BooleanSetting("morphe_copy_transcript_timestamps", FALSE, false, parent(COPY_TRANSCRIPT));
     public static final BooleanSetting COPY_TRANSCRIPT_SHORTS_FLYOUT =
             new BooleanSetting("morphe_copy_transcript_shorts_flyout", FALSE, false, parent(COPY_TRANSCRIPT));
-    public static final BooleanSetting COMMUNITY_CAPTIONS = new BooleanSetting(
-            "morphe_community_captions", FALSE, () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting CAPTIONS_IN_PIP = new BooleanSetting("morphe_captions_in_pip", FALSE);
     public static final BooleanSetting STABLE_CAPTION_BLOCKS = new BooleanSetting("morphe_stable_caption_blocks", FALSE, true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
@@ -626,24 +624,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SECONDARY_CAPTION_LANGUAGE = new StringSetting("morphe_secondary_caption_language", "off", true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final IntegerSetting CAPTION_SCALE = new IntegerSetting("morphe_caption_scale", 100, true);
-    /** Percentage of the safe area from the bottom, or -1 for the native placement. */
-    public static final IntegerSetting CAPTION_POSITION = new IntegerSetting("morphe_caption_position", -1);
-    /** 1 if the width is automatic, 0 if {@link #CAPTION_WIDTH} is used. */
-    public static final IntegerSetting CAPTION_WIDTH_MODE = new IntegerSetting("morphe_caption_width_mode", 1);
-    public static final IntegerSetting CAPTION_WIDTH = new IntegerSetting("morphe_caption_width", 100);
-    public static final StringSetting CAPTION_STYLE = new StringSetting("morphe_caption_style_profile", "", true);
-    public static final IntegerSetting BILINGUAL_CAPTION_SCALE = new IntegerSetting("morphe_bilingual_caption_scale", 100, true);
-    public static final IntegerSetting BILINGUAL_CAPTION_POSITION = new IntegerSetting("morphe_bilingual_caption_position", -1);
-    public static final IntegerSetting BILINGUAL_CAPTION_WIDTH_MODE = new IntegerSetting("morphe_bilingual_caption_width_mode", 1);
-    public static final IntegerSetting BILINGUAL_CAPTION_WIDTH = new IntegerSetting("morphe_bilingual_caption_width", 100);
-    public static final StringSetting BILINGUAL_CAPTION_STYLE = new StringSetting("morphe_bilingual_caption_style_profile", "", true);
-    public static final BooleanSetting BILINGUAL_CAPTION_INDEPENDENT = new BooleanSetting("morphe_bilingual_caption_independent", FALSE);
-    public static final StringSetting BILINGUAL_SECONDARY_CAPTION_STYLE = new StringSetting("morphe_bilingual_secondary_caption_style", "");
-    /** Size of the second language, or -1 for the size of the first language. */
-    public static final IntegerSetting BILINGUAL_SECONDARY_CAPTION_SCALE = new IntegerSetting("morphe_bilingual_secondary_caption_scale", -1);
-    /** Gap between the languages in dp, or -1 for automatic. */
-    public static final IntegerSetting BILINGUAL_CAPTION_GAP = new IntegerSetting("morphe_bilingual_caption_gap", -1);
-    public static final BooleanSetting BILINGUAL_PRIMARY_BELOW = new BooleanSetting("morphe_bilingual_primary_below", FALSE);
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
@@ -1694,16 +1674,6 @@ public class Settings extends SharedYouTubeSettings {
     static {
         SeekBarPreference.register(new SeekBarConfig(CAPTION_SCALE,
                 30, 150, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(CAPTION_WIDTH,
-                50, 100, 1, "%"));
-        SeekBarPreference.register(new SeekBarConfig(CAPTION_POSITION,
-                -1, 100, 1, "%"));
-        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_SCALE,
-                30, 150, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_WIDTH,
-                50, 100, 1, "%"));
-        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_POSITION,
-                -1, 100, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_ZONE_WIDTH,
                 5, 50, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_OVERLAY_OPACITY,
