@@ -115,6 +115,10 @@ private const val VIDEO_DURATION_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/VideoDurationFilter;"
 private const val WATCHED_VIDEO_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/WatchedVideoFilter;"
+private const val UNWATCHED_VIDEOS_BUTTON =
+    "Lapp/morphe/extension/youtube/patches/UnwatchedVideosButton;"
+private const val UNWATCHED_CHANNEL_BUTTON =
+    "Lapp/morphe/extension/youtube/patches/UnwatchedChannelButton;"
 private const val CUSTOM_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/CustomFilter;"
 private const val KEYWORD_FILTER =
@@ -147,6 +151,14 @@ val hideLayoutComponentsPatch = patch(
         sectionListHookPatch,
         toolBarHookPatch,
         versionCheckPatch,
+        patch {
+            execute {
+                copyResources(
+                    "unwatchedvideos",
+                    ResourceGroup("drawable", "morphe_unwatched_videos_button.xml")
+                )
+            }
+        },
         hideHorizontalShelvesPatch,
         hideUpdateScreenPatch,
         elementProtoParserHookPatch,
@@ -162,7 +174,6 @@ val hideLayoutComponentsPatch = patch(
 
     execute {
         setExtensionIsPatchIncluded(LAYOUT_COMPONENTS_FILTER)
-        hookElement("$WATCHED_VIDEO_FILTER->filterElement")
 
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
@@ -560,8 +571,10 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(VIEW_COUNT_FILTER)
         addLithoFilter(VIDEO_DURATION_FILTER)
         addLithoFilter(WATCHED_VIDEO_FILTER)
-        hookToolBar("Lapp/morphe/extension/youtube/patches/UnwatchedVideosButton;->onToolbarIcon")
-        copyResources("unwatchedvideos", ResourceGroup("drawable", "morphe_unwatched_videos_button.xml"))
+        // The rows of the channel pages have no video in the buffer of their path.
+        hookElement("$WATCHED_VIDEO_FILTER->filterElement")
+        hookToolBar("$UNWATCHED_VIDEOS_BUTTON->onToolbarIcon")
+        hookElement("$UNWATCHED_CHANNEL_BUTTON->onElementLoaded")
         addLithoFilter(CUSTOM_FILTER)
         addSpanFilter(SANITIZE_VIDEO_SUBTITLE_FILTER)
         addSpanFilter(SEARCH_LINKS_FILTER)

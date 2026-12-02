@@ -17,10 +17,11 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/shared/Sectio
 private const val ACCESS_INTERFACE =
     $$"Lapp/morphe/extension/youtube/shared/SectionList$Access;"
 
-val sectionListHookPatch = patch(description = "Hooks section list controllers and their reload continuation.") {
+val sectionListHookPatch = patch(description = "Hooks the controllers of the section lists, to reload and refresh the lists.") {
     dependsOn(sharedExtensionPatch)
 
     execute {
+        val refreshMethod = SectionListRefreshFingerprint.method
         val refreshMatches = SectionListRefreshFingerprint.instructionMatches
         val reloadContinuationType = refreshMatches.first().fieldReference
         val hasContinuationMethod = refreshMatches[1].getMethodCalled()
@@ -40,6 +41,14 @@ val sectionListHookPatch = patch(description = "Hooks section list controllers a
                     invoke-virtual { p0 }, $reloadMethod
                     :no_reload_continuation
                     return v0
+                """
+            )
+            addPatchInterface(
+                ACCESS_INTERFACE,
+                "patch_refresh",
+                """
+                    invoke-virtual { p0 }, ${refreshMethod.definingClass}->${refreshMethod.name}()V
+                    return-void
                 """
             )
         }

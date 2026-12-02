@@ -1834,6 +1834,28 @@ public final class LayoutComponentsFilter extends Filter {
      * Taps the 'Public' chip if it's not selected, once for each opened channel tab.
      * Selecting a chip loads the filtered videos and then the filter bar again, with the chip selected.
      */
+    /**
+     * @return The labels of the chips of a channel filter bar element, such as "Latest" and "Popular".
+     *         The chip views have their label as the content description.
+     */
+    public static List<String> getChannelChipLabels(byte[] bytes) {
+        List<String> labels = new ArrayList<>();
+        List<ProtoNode> element = ProtoNode.parse(bytes);
+        if (element == null) {
+            return labels;
+        }
+
+        for (ProtoNode chip : ProtoNode.findMessages(element, CHANNEL_CHIP_PATH)) {
+            ProtoNode labelField = ProtoNode.field(ProtoNode.message(chip.children,
+                    CHANNEL_CHIP_TEXT_FIELD, CHANNEL_CHIP_TEXT_MODEL_FIELD), CHANNEL_CHIP_TEXT_LABEL_FIELD);
+            String label = labelField == null ? null : labelField.decodeText();
+            if (label != null && !label.isEmpty()) {
+                labels.add(label);
+            }
+        }
+        return labels;
+    }
+
     private static void selectPublicChip(ProtoNode publicChip) {
         List<ProtoNode> text = ProtoNode.message(publicChip.children,
                 CHANNEL_CHIP_TEXT_FIELD, CHANNEL_CHIP_TEXT_MODEL_FIELD);

@@ -21,45 +21,84 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.UnwatchedChannelButton;
-import app.morphe.extension.youtube.settings.Settings;
 
-/** Access to YouTube's own list reload continuation. */
+/**
+ * Section lists, such as the feeds, the channel tabs and the list of the comments panel.
+ */
 public final class SectionList {
+
+    /**
+     * Added during patching to the controller of the section lists.
+     */
     public interface Access {
         @Nullable
         View patch_getListView();
 
-        /** @return Whether the list has a reload continuation and was reloaded. */
+        /**
+         * Reloads the list as when the sort order of the comments is changed, if the list can be reloaded.
+         *
+         * @return If the list is reloaded.
+         */
         boolean patch_reload();
+
+        /**
+         * Refreshes the list. Reloads it if it can be reloaded, otherwise loads it again.
+         */
+        void patch_refresh();
     }
 
+    /**
+     * Section lists by their list view.
+     */
     private static final Map<View, WeakReference<Access>> lists =
             Collections.synchronizedMap(new WeakHashMap<>());
 
     private SectionList() {
     }
 
-    /** Injection point. Called when a section list controller is created. */
+    /**
+     * Injection point.
+     * Called when the controller of a section list is created.
+     */
     public static void onCreated(Access sectionList) {
-        if (!Settings.COMMENT_SEARCH.get() && !Settings.UNWATCHED_VIDEOS_BUTTON.get()
-                && !Settings.HIDE_WATCHED_VIDEOS.get()) {
-            return;
-        }
         try {
             View listView = sectionList.patch_getListView();
             if (listView != null) {
                 lists.put(listView, new WeakReference<>(sectionList));
-                if (Settings.UNWATCHED_VIDEOS_BUTTON.get()) UnwatchedChannelButton.onListCreated(listView);
+                UnwatchedChannelButton.onSectionListCreated(listView);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "SectionList.onCreated failure", ex);
+            Logger.printException(() -> "onCreated failure", ex);
         }
     }
 
-    /** Reloads the visible list nearest to a button in its page or panel. */
+    /**
+     * Reloads the shown list closest to the view, which is the list of the page or panel of the view.
+     *
+     * @return If the list is reloaded.
+     */
     public static boolean reloadClosest(View view) {
-        Access closest = findClosest(view);
-        return closest != null && closest.patch_reload();
+        Access sectionList = findClosest(view);
+        if (sectionList == null) {
+            Logger.printDebug(() -> "No section list found");
+            return false;
+        }
+        return sectionList.patch_reload();
+    }
+
+    /**
+     * Refreshes the shown list closest to the view, which is the list of the page or panel of the view.
+     *
+     * @return If a list is refreshed.
+     */
+    public static boolean refreshClosest(View view) {
+        Access sectionList = findClosest(view);
+        if (sectionList == null) {
+            Logger.printDebug(() -> "No section list found");
+            return false;
+        }
+        sectionList.patch_refresh();
+        return true;
     }
 
     @Nullable
@@ -69,27 +108,28 @@ public final class SectionList {
             ancestors.add(parent);
         }
 
-        Access closest = null;
+        Access closestList = null;
         int closestDistance = Integer.MAX_VALUE;
         synchronized (lists) {
             for (Map.Entry<View, WeakReference<Access>> entry : lists.entrySet()) {
                 View listView = entry.getKey();
                 Access sectionList = entry.getValue().get();
-                if (sectionList == null || listView == null || !listView.isShown()) {
+                if (sectionList == null || !listView.isShown()) {
                     continue;
                 }
+                // The distance to the first ancestor of the view that is also an ancestor of the list.
                 for (ViewParent parent = listView.getParent(); parent != null; parent = parent.getParent()) {
                     final int distance = ancestors.indexOf(parent);
                     if (distance >= 0) {
                         if (distance < closestDistance) {
                             closestDistance = distance;
-                            closest = sectionList;
+                            closestList = sectionList;
                         }
                         break;
                     }
                 }
             }
         }
-        return closest;
+        return closestList;
     }
 }

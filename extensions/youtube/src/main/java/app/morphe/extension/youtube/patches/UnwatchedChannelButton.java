@@ -25,64 +25,151 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter;
-import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.patches.components.WatchedVideoFilter.Screen;
 import app.morphe.extension.youtube.settings.Settings;
 
-/** Text toggle aligned with a channel's native sort chips. */
+/**
+ * "Unwatched" chip at the end of the sort chips of the Videos tab of a channel, such as "Latest" and "Popular".
+ * <p>
+ * The chip bar is a Litho view that can not have other views added, so the chip is drawn over the content
+ * of the activity and follows the chip bar before every frame. The end padding of the chip bar
+ * is increased so its last chips can scroll out from under the chip.
+ */
 public final class UnwatchedChannelButton {
-    private static final String BUTTON_TAG = "morphe_unwatched_channel_button";
-    private static final int MAX_SEARCH_ATTEMPTS = 20;
-    private static final long SEARCH_INTERVAL_MS = 50;
-    private static final int MAX_CHIP_LABEL_LENGTH = 80;
-    private static int searchId;
-    private static final Map<ViewGroup, Binding> bindings = new WeakHashMap<>();
-    private static final int[] NATIVE_BAR_IDS = {
+
+    private static final String CHIP_TAG = "morphe_unwatched_channel_chip";
+
+    private static final int CHIP_BAR_SEARCH_MAX_ATTEMPTS = 20;
+    private static final long CHIP_BAR_SEARCH_INTERVAL_MS = 50;
+
+    private static final int CHIP_BAR_MAX_HEIGHT = Dim.dp(96);
+
+    private static final ByteArrayFilterGroup channelChipBarElement = new ByteArrayFilterGroup(
+            null,
+            "channels_chip_bar.e"
+    );
+
+    /**
+     * Native chip bars of the channel tabs of older app versions, which have no Litho chip bar.
+     */
+    private static final int[] NATIVE_CHIP_BAR_IDS = {
             ResourceUtils.getIdentifier(ResourceType.ID, "filter_bar"),
             ResourceUtils.getIdentifier(ResourceType.ID, "chip_bar_container"),
             ResourceUtils.getIdentifier(ResourceType.ID, "chip_cloud_container")
     };
 
+    /**
+     * Chips by their chip bar, also of the channel pages in the back stack. Only used on the main thread.
+     */
+    private static final Map<ViewGroup, Chip> chips = new WeakHashMap<>();
+
+    private static int chipBarSearchId;
+
     private UnwatchedChannelButton() {
     }
 
-    /** Older channel tabs use a native chip bar rather than a Litho chip-bar element. */
-    public static void onListCreated(View list) {
-        if (!Settings.UNWATCHED_VIDEOS_BUTTON.get() || !Settings.UNWATCHED_VIDEOS_CHANNELS.get()) return;
+    private static boolean isEnabled() {
+        return Settings.UNWATCHED_VIDEOS_BUTTON.get() && Settings.UNWATCHED_VIDEOS_CHANNELS.get();
+    }
+
+    /**
+     * Injection point.
+     * Called when an element is loaded. The chip bar view of a channel filter bar element
+     * is found by the labels of its chips, so it does not depend on the language.
+     */
+    public static byte[] onElementLoaded(byte[] bytes) {
+        if (!isEnabled() || WatchedVideoFilter.getCurrentChannelId().isEmpty()
+                || !channelChipBarElement.check(bytes).isFiltered()) {
+            return bytes;
+        }
+
+        try {
+            List<String> labels = LayoutComponentsFilter.getChannelChipLabels(bytes);
+            if (labels.isEmpty()) {
+                Logger.printDebug(() -> "Channel filter bar has no chip labels");
+            } else {
+                Utils.runOnMainThread(() -> findChipBar(labels, ++chipBarSearchId, CHIP_BAR_SEARCH_MAX_ATTEMPTS));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onElementLoaded failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * The chip bar view is created after its element is loaded, so it is searched for a few times.
+     */
+    private static void findChipBar(List<String> labels, int searchId, int attemptsLeft) {
+        if (searchId != chipBarSearchId || WatchedVideoFilter.getCurrentChannelId().isEmpty()) {
+            return;
+        }
+
+        try {
+            FrameLayout root = getContentRoot();
+            if (root == null) {
+                return;
+            }
+
+            View chip = Utils.getChildView(root, true, view -> view.isShown()
+                    && !CHIP_TAG.equals(view.getTag())
+                    && ((view.isClickable() && labels.contains(String.valueOf(view.getContentDescription())))
+                    || (view instanceof TextView text && labels.contains(text.getText().toString()))));
+            ViewGroup chipBar = chip == null ? null : findScrollingAncestor(chip);
+            if (chipBar != null) {
+                addChip(root, chipBar);
+            } else if (attemptsLeft > 1) {
+                Utils.runOnMainThreadDelayed(() -> findChipBar(labels, searchId, attemptsLeft - 1),
+                        CHIP_BAR_SEARCH_INTERVAL_MS);
+            } else {
+                Logger.printDebug(() -> "Channel chip bar not found: " + labels);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "findChipBar failure", ex);
+        }
+    }
+
+    @Nullable
+    private static ViewGroup findScrollingAncestor(View chip) {
+        for (ViewParent parent = chip.getParent(); parent != null; parent = parent.getParent()) {
+            if ((parent instanceof RecyclerView || parent instanceof HorizontalScrollView)
+                    && isChipBarSize((View) parent)) {
+                return (ViewGroup) parent;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Called when a section list is created. Older app versions show the chips of the channel tabs
+     * in a native chip bar of the list, which is found when the list is laid out.
+     */
+    public static void onSectionListCreated(View list) {
+        if (!isEnabled()) {
+            return;
+        }
+
         WeakReference<View> listRef = new WeakReference<>(list);
-        ViewTreeObserver.OnGlobalLayoutListener listener = () -> {
-            View view = listRef.get();
-            if (view == null || !view.isShown() || hasSortBar()
-                    || WatchedVideoFilter.getCurrentScreen(null) != WatchedVideoFilter.Screen.CHANNEL) return;
-            try {
-                Activity activity = Utils.getActivity();
-                if (activity == null || !(activity.getWindow().getDecorView() instanceof FrameLayout root)) return;
-                for (int id : NATIVE_BAR_IDS) {
-                    if (id == 0 || !(view.findViewById(id) instanceof ViewGroup container)) continue;
-                    ViewGroup row = Utils.getChildView(container, true, candidate ->
-                            (candidate instanceof RecyclerView || candidate instanceof HorizontalScrollView)
-                                    && isBarSize(candidate));
-                    if (row == null && isBarSize(container)) row = container;
-                    if (row != null) {
-                        bind(root, row);
-                        return;
-                    }
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "UnwatchedChannelButton native bar lookup failure", ex);
+        ViewTreeObserver.OnGlobalLayoutListener layoutListener = () -> {
+            View listView = listRef.get();
+            if (listView != null) {
+                findNativeChipBar(listView);
             }
         };
+
         View.OnAttachStateChangeListener attachListener = new View.OnAttachStateChangeListener() {
             @Nullable
             private ViewTreeObserver observer;
@@ -90,13 +177,15 @@ public final class UnwatchedChannelButton {
             @Override
             public void onViewAttachedToWindow(View view) {
                 observer = view.getViewTreeObserver();
-                observer.addOnGlobalLayoutListener(listener);
-                view.post(listener::onGlobalLayout);
+                observer.addOnGlobalLayoutListener(layoutListener);
+                view.post(layoutListener::onGlobalLayout);
             }
 
             @Override
             public void onViewDetachedFromWindow(View view) {
-                if (observer != null && observer.isAlive()) observer.removeOnGlobalLayoutListener(listener);
+                if (observer != null && observer.isAlive()) {
+                    observer.removeOnGlobalLayoutListener(layoutListener);
+                }
                 observer = null;
             }
         };
@@ -106,124 +195,138 @@ public final class UnwatchedChannelButton {
         }
     }
 
-    private static boolean isBarSize(View view) {
-        return view.isShown() && view.getHeight() > 0 && view.getHeight() <= Dim.dp(96)
-                && view.getWidth() > 2 * view.getHeight();
+    private static void findNativeChipBar(View list) {
+        if (!list.isShown() || isChipShown()
+                || WatchedVideoFilter.getCurrentScreen(null) != Screen.CHANNEL) {
+            return;
+        }
+
+        try {
+            FrameLayout root = getContentRoot();
+            if (root == null) {
+                return;
+            }
+
+            for (int id : NATIVE_CHIP_BAR_IDS) {
+                if (id == 0 || !(list.findViewById(id) instanceof ViewGroup container)) {
+                    continue;
+                }
+
+                ViewGroup chipBar = Utils.getChildView(container, true, view ->
+                        (view instanceof RecyclerView || view instanceof HorizontalScrollView)
+                                && isChipBarSize(view));
+                if (chipBar == null && isChipBarSize(container)) {
+                    chipBar = container;
+                }
+                if (chipBar != null) {
+                    addChip(root, chipBar);
+                    return;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "findNativeChipBar failure", ex);
+        }
     }
 
-    private static void bind(FrameLayout root, ViewGroup row) {
-        if (hasSortBar()) return;
-        Binding previous = bindings.get(row);
+    private static boolean isChipBarSize(View view) {
+        final int height = view.getHeight();
+        return view.isShown() && height > 0 && height <= CHIP_BAR_MAX_HEIGHT && view.getWidth() > 2 * height;
+    }
+
+    @Nullable
+    private static FrameLayout getContentRoot() {
+        Activity activity = Utils.getActivity();
+        return activity != null && activity.getWindow().getDecorView() instanceof FrameLayout root
+                ? root
+                : null;
+    }
+
+    private static void addChip(FrameLayout root, ViewGroup chipBar) {
+        if (isChipShown()) {
+            return;
+        }
+
         String channelId = WatchedVideoFilter.getCurrentChannelId();
-        if (previous == null || !previous.channelId.equals(channelId)) {
-            if (previous != null) previous.remove();
-            bindings.put(row, new Binding(root, row, channelId));
-            UnwatchedVideosButton.refresh();
+        Chip previous = chips.get(chipBar);
+        if (previous != null && previous.channelId.equals(channelId)) {
+            return;
         }
+
+        if (previous != null) {
+            previous.remove();
+        }
+        chips.put(chipBar, new Chip(root, chipBar, channelId));
+        // Hides the toolbar button.
+        UnwatchedVideosButton.refresh();
     }
 
-    /** Native labels are read from the bar, so locating it does not depend on the UI language. */
-    public static void onFilterBarLoaded(byte[] buffer) {
-        if (!Settings.UNWATCHED_VIDEOS_BUTTON.get() || !Settings.UNWATCHED_VIDEOS_CHANNELS.get()) return;
-        try {
-            var nodes = ProtoNode.parse(buffer);
-            if (nodes == null) return;
-            Set<String> labels = new HashSet<>();
-            for (ProtoNode node : ProtoNode.textNodes(nodes)) {
-                String text = node.getText();
-                if (!text.isEmpty() && text.length() <= MAX_CHIP_LABEL_LENGTH
-                        && !text.contains("|") && !text.contains("http") && !text.contains(".eml")) {
-                    labels.add(text);
-                }
+    /**
+     * @return If the chip of the channel page that is shown is shown.
+     */
+    public static boolean isChipShown() {
+        for (Chip chip : chips.values()) {
+            if (chip.isCurrent()) {
+                return true;
             }
-            if (!labels.isEmpty()) {
-                Utils.runOnMainThread(() -> findBar(labels, ++searchId, MAX_SEARCH_ATTEMPTS));
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "UnwatchedChannelButton.onFilterBarLoaded failure", ex);
-        }
-    }
-
-    private static void findBar(Set<String> labels, int id, int attempts) {
-        if (id != searchId || WatchedVideoFilter.getCurrentChannelId().isEmpty()) return;
-        try {
-            Activity activity = Utils.getActivity();
-            if (activity == null || !(activity.getWindow().getDecorView() instanceof FrameLayout root)) return;
-            View chip = Utils.getChildView(root, true, view -> view.isShown()
-                    && !BUTTON_TAG.equals(view.getTag())
-                    && ((view.isClickable() && labels.contains(String.valueOf(view.getContentDescription())))
-                    || (view instanceof TextView text && labels.contains(text.getText().toString()))));
-            ViewGroup bar = null;
-            if (chip != null) {
-                for (ViewParent parent = chip.getParent(); parent != null; parent = parent.getParent()) {
-                    if (parent instanceof RecyclerView || parent instanceof HorizontalScrollView) {
-                        ViewGroup candidate = (ViewGroup) parent;
-                        if (isBarSize(candidate)) {
-                            bar = candidate;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (bar != null) {
-                bind(root, bar);
-            } else if (attempts > 1) {
-                Utils.runOnMainThreadDelayed(() -> findBar(labels, id, attempts - 1), SEARCH_INTERVAL_MS);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "UnwatchedChannelButton.findBar failure", ex);
-        }
-    }
-
-    public static boolean hasSortBar() {
-        for (Binding binding : bindings.values()) {
-            if (binding.isCurrent()) return true;
         }
         return false;
     }
 
-    public static void refresh() {
-        for (Binding binding : bindings.values()) binding.update();
+    /**
+     * Updates the chips after the shown screen or the setting changed.
+     */
+    static void refresh() {
+        for (Chip chip : chips.values()) {
+            chip.update();
+        }
     }
 
-    private static final class Binding {
-        final WeakReference<FrameLayout> root;
-        final WeakReference<ViewGroup> bar;
-        final WeakReference<TextView> button;
+    private static final class Chip {
         final String channelId;
+        final WeakReference<FrameLayout> rootRef;
+        final WeakReference<ViewGroup> chipBarRef;
+        final WeakReference<TextView> chipRef;
         final int originalPaddingEnd;
-        final View.OnAttachStateChangeListener attachListener;
-        final Rect visible = new Rect();
+
+        final Rect visibleBounds = new Rect();
         final int[] rootLocation = new int[2];
-        final int[] barLocation = new int[2];
+        final int[] chipBarLocation = new int[2];
+
         final ViewTreeObserver.OnPreDrawListener follower = () -> {
             update();
             return true;
         };
 
-        Binding(FrameLayout rootView, ViewGroup barView, String id) {
-            root = new WeakReference<>(rootView);
-            bar = new WeakReference<>(barView);
-            channelId = id;
-            originalPaddingEnd = barView.getPaddingEnd();
-            TextView text = new TextView(rootView.getContext());
-            button = new WeakReference<>(text);
-            text.setTag(BUTTON_TAG);
-            text.setText(str("morphe_unwatched_videos_chip"));
-            text.setTextSize(14);
-            text.setSingleLine(true);
-            text.setGravity(Gravity.CENTER);
-            text.setPadding(Dim.dp12, 0, Dim.dp12, 0);
-            text.setClickable(true);
-            text.setFocusable(true);
-            text.setOnClickListener(view -> {
-                ViewGroup row = bar.get();
-                if (row != null) UnwatchedVideosButton.toggle(row);
+        final View.OnAttachStateChangeListener chipBarAttachListener;
+
+        Chip(FrameLayout root, ViewGroup chipBar, String channelId) {
+            this.channelId = channelId;
+            rootRef = new WeakReference<>(root);
+            chipBarRef = new WeakReference<>(chipBar);
+            originalPaddingEnd = chipBar.getPaddingEnd();
+
+            TextView chip = new TextView(root.getContext());
+            chipRef = new WeakReference<>(chip);
+            chip.setTag(CHIP_TAG);
+            chip.setText(str("morphe_unwatched_videos_chip"));
+            chip.setTextSize(14);
+            chip.setSingleLine(true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(Dim.dp12, 0, Dim.dp12, 0);
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setOnClickListener(view -> {
+                ViewGroup bar = chipBarRef.get();
+                if (bar != null) {
+                    // The list of the videos is found from the chip bar, which is in it.
+                    UnwatchedVideosButton.toggle(bar);
+                }
             });
-            rootView.addView(text, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+            root.addView(chip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     Dim.dp(34), Gravity.TOP | Gravity.START));
-            rootView.getViewTreeObserver().addOnPreDrawListener(follower);
-            attachListener = new View.OnAttachStateChangeListener() {
+            root.getViewTreeObserver().addOnPreDrawListener(follower);
+
+            chipBarAttachListener = new View.OnAttachStateChangeListener() {
                 @Override
                 public void onViewAttachedToWindow(View view) {
                     UnwatchedVideosButton.refresh();
@@ -231,74 +334,102 @@ public final class UnwatchedChannelButton {
 
                 @Override
                 public void onViewDetachedFromWindow(View view) {
-                    text.setVisibility(View.GONE);
-                    barView.setPaddingRelative(barView.getPaddingStart(), barView.getPaddingTop(),
-                            originalPaddingEnd, barView.getPaddingBottom());
+                    chip.setVisibility(View.GONE);
+                    setChipBarPaddingEnd(chipBar, originalPaddingEnd);
                 }
             };
-            barView.addOnAttachStateChangeListener(attachListener);
+            chipBar.addOnAttachStateChangeListener(chipBarAttachListener);
+
             update();
         }
 
+        /**
+         * @return If the chip bar is of the channel page that is shown.
+         */
         boolean isCurrent() {
-            ViewGroup row = bar.get();
-            FrameLayout parent = root.get();
-            return row != null && parent != null && parent.getWindowVisibility() == View.VISIBLE
-                    && row.isAttachedToWindow() && row.isShown()
+            FrameLayout root = rootRef.get();
+            ViewGroup chipBar = chipBarRef.get();
+            return root != null && chipBar != null
+                    && root.getWindowVisibility() == View.VISIBLE
+                    && chipBar.isAttachedToWindow() && chipBar.isShown()
                     && channelId.equals(WatchedVideoFilter.getCurrentChannelId())
-                    && WatchedVideoFilter.getCurrentScreen(null) == WatchedVideoFilter.Screen.CHANNEL;
+                    && WatchedVideoFilter.getCurrentScreen(null) == Screen.CHANNEL;
         }
 
         void update() {
-            TextView text = button.get();
-            FrameLayout parent = root.get();
-            ViewGroup row = bar.get();
-            if (text == null || parent == null || row == null) {
+            FrameLayout root = rootRef.get();
+            ViewGroup chipBar = chipBarRef.get();
+            TextView chip = chipRef.get();
+            if (root == null || chipBar == null || chip == null) {
                 remove();
                 return;
             }
-            final boolean show = isCurrent() && Settings.UNWATCHED_VIDEOS_CHANNELS.get()
-                    && row.getGlobalVisibleRect(visible) && visible.height() >= text.getHeight();
-            text.setVisibility(show ? View.VISIBLE : View.GONE);
-            if (!show) return;
-            final boolean active = Settings.HIDE_WATCHED_VIDEOS.get();
-            if (text.getBackground() == null || text.isSelected() != active) {
-                text.setSelected(active);
-                final int foreground = ThemeUtils.getAppForegroundColor();
-                final int background = ThemeUtils.getAppBackgroundColor();
-                GradientDrawable shape = new GradientDrawable();
-                shape.setCornerRadius(Dim.dp8);
-                shape.setColor(active ? foreground : background);
-                shape.setStroke(Dim.dp1, foreground);
-                text.setBackground(shape);
-                text.setTextColor(active ? background : foreground);
-                text.setContentDescription(str(active ? "morphe_unwatched_videos_show_all"
-                        : "morphe_unwatched_videos_show_unwatched"));
+
+            // Hidden while the chip bar is scrolled out of view, such as under the toolbar.
+            final boolean show = Settings.UNWATCHED_VIDEOS_CHANNELS.get() && isCurrent()
+                    && chipBar.getGlobalVisibleRect(visibleBounds) && visibleBounds.height() >= chip.getHeight();
+            chip.setVisibility(show ? View.VISIBLE : View.GONE);
+            if (!show) {
+                return;
             }
-            row.getLocationInWindow(barLocation);
-            parent.getLocationInWindow(rootLocation);
-            final int width = text.getWidth();
-            text.setX(barLocation[0] - rootLocation[0] + (row.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
-                    ? Dim.dp8 : row.getWidth() - width - Dim.dp8));
-            text.setY(barLocation[1] - rootLocation[1] + (row.getHeight() - text.getHeight()) / 2f);
-            final int padding = originalPaddingEnd + width + Dim.dp(16);
-            if (width > 0 && row.getPaddingEnd() != padding) {
-                row.setPaddingRelative(row.getPaddingStart(), row.getPaddingTop(), padding, row.getPaddingBottom());
+
+            final boolean active = Settings.HIDE_WATCHED_VIDEOS.get();
+            if (chip.getBackground() == null || chip.isSelected() != active) {
+                updateStyle(chip, active);
+            }
+
+            chipBar.getLocationInWindow(chipBarLocation);
+            root.getLocationInWindow(rootLocation);
+            final int width = chip.getWidth();
+            final int x = chipBar.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                    ? Dim.dp8
+                    : chipBar.getWidth() - width - Dim.dp8;
+            chip.setX(chipBarLocation[0] - rootLocation[0] + x);
+            chip.setY(chipBarLocation[1] - rootLocation[1] + (chipBar.getHeight() - chip.getHeight()) / 2f);
+
+            if (width > 0) {
+                setChipBarPaddingEnd(chipBar, originalPaddingEnd + width + Dim.dp16);
+            }
+        }
+
+        private static void updateStyle(TextView chip, boolean active) {
+            final int foregroundColor = ThemeUtils.getAppForegroundColor();
+            final int backgroundColor = ThemeUtils.getAppBackgroundColor();
+
+            GradientDrawable background = new GradientDrawable();
+            background.setCornerRadius(Dim.dp8);
+            background.setColor(active ? foregroundColor : backgroundColor);
+            background.setStroke(Dim.dp1, foregroundColor);
+
+            chip.setSelected(active);
+            chip.setBackground(background);
+            chip.setTextColor(active ? backgroundColor : foregroundColor);
+            chip.setContentDescription(str(active
+                    ? "morphe_unwatched_videos_show_all"
+                    : "morphe_unwatched_videos_show_unwatched"));
+        }
+
+        private static void setChipBarPaddingEnd(ViewGroup chipBar, int paddingEnd) {
+            if (chipBar.getPaddingEnd() != paddingEnd) {
+                chipBar.setPaddingRelative(chipBar.getPaddingStart(), chipBar.getPaddingTop(),
+                        paddingEnd, chipBar.getPaddingBottom());
             }
         }
 
         void remove() {
-            FrameLayout parent = root.get();
-            TextView text = button.get();
-            ViewGroup row = bar.get();
-            if (parent != null) {
-                parent.getViewTreeObserver().removeOnPreDrawListener(follower);
-                if (text != null) parent.removeView(text);
+            FrameLayout root = rootRef.get();
+            if (root != null) {
+                root.getViewTreeObserver().removeOnPreDrawListener(follower);
+                TextView chip = chipRef.get();
+                if (chip != null) {
+                    root.removeView(chip);
+                }
             }
-            if (row != null) {
-                row.removeOnAttachStateChangeListener(attachListener);
-                row.setPaddingRelative(row.getPaddingStart(), row.getPaddingTop(),
-                        originalPaddingEnd, row.getPaddingBottom());
+
+            ViewGroup chipBar = chipBarRef.get();
+            if (chipBar != null) {
+                chipBar.removeOnAttachStateChangeListener(chipBarAttachListener);
+                setChipBarPaddingEnd(chipBar, originalPaddingEnd);
             }
         }
     }
