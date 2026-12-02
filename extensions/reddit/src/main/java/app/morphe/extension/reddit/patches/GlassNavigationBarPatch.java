@@ -378,6 +378,10 @@ public final class GlassNavigationBarPatch {
     private static MutableState barMeasureState;
     private static int barMeasureCount;
     /**
+     * If a change of the measure state is posted to the main thread and not done yet.
+     */
+    private static boolean barMeasureChangePosted;
+    /**
      * Selected button of each bottom bar, since each activity has its own bar.
      * A bar is identified by its list of tab items.
      */
@@ -387,6 +391,10 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     private static Object measuringBar;
+    /**
+     * If the measuring bar composed its buttons. A bar that only measures again keeps its buttons.
+     */
+    private static boolean measuringBarComposed;
     private static boolean measuringBarHasSelection;
     /**
      * Label of the last selected button, used for a bar that has not composed its buttons yet.
@@ -601,12 +609,15 @@ public final class GlassNavigationBarPatch {
                         lastSelectedBarLabel = label.patch_getLabel();
                     }
                     measureBarsAgain();
-                } else if (selected) {
-                    measuringBarHasSelection = true;
-                    final String text = label.patch_getLabel();
-                    if (setBarSelection(measuringBar, text)) {
-                        lastSelectedBarLabel = text;
-                        measureBarsAgain();
+                } else {
+                    measuringBarComposed = true;
+                    if (selected) {
+                        measuringBarHasSelection = true;
+                        final String text = label.patch_getLabel();
+                        if (setBarSelection(measuringBar, text)) {
+                            lastSelectedBarLabel = text;
+                            measureBarsAgain();
+                        }
                     }
                 }
             } catch (Exception ex) {
@@ -733,6 +744,7 @@ public final class GlassNavigationBarPatch {
             }
 
             measuringBar = items;
+            measuringBarComposed = false;
             measuringBarHasSelection = false;
 
             final BarSelection selection = findBarSelection(items);
@@ -766,12 +778,16 @@ public final class GlassNavigationBarPatch {
         // All buttons are composed before the first one is measured.
         if (measuringBar != null && measured.isEmpty()) {
             try {
-                // A bar that never had a selected button only needs to measure again
-                // if it used the label of another bar.
-                final boolean isNewBar = findBarSelection(measuringBar) == null;
-                if (!measuringBarHasSelection && setBarSelection(measuringBar, null)
-                        && (!isNewBar || barItemWidths != null)) {
-                    measureBarsAgain();
+                // Buttons that did not compose in this pass did not report the selected button,
+                // so the bar keeps its selection.
+                if (measuringBarComposed && !measuringBarHasSelection) {
+                    // A bar that never had a selected button only needs to measure again
+                    // if it used the label of another bar.
+                    final boolean isNewBar = findBarSelection(measuringBar) == null;
+                    if (setBarSelection(measuringBar, null)
+                            && (!isNewBar || barItemWidths != null)) {
+                        measureBarsAgain();
+                    }
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "getBarItemWidth failure", ex);
@@ -970,6 +986,23 @@ public final class GlassNavigationBarPatch {
     }
 
     private static void measureBarsAgain() {
+        if (measuringBar == null) {
+            changeBarMeasureState();
+            return;
+        }
+
+        // A bar does not measure again for a state change made while it measures,
+        // so the state is changed after the measure pass.
+        if (!barMeasureChangePosted) {
+            barMeasureChangePosted = true;
+            Utils.runOnMainThread(() -> {
+                barMeasureChangePosted = false;
+                changeBarMeasureState();
+            });
+        }
+    }
+
+    private static void changeBarMeasureState() {
         getBarMeasureState().patch_setValue(++barMeasureCount);
     }
 
