@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.post
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
@@ -133,7 +132,7 @@ internal object CompactPostHeaderFingerprint : Fingerprint(
             returnType = "V"
         ),
         // If the post age is shown.
-        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately())
+        opcode(Opcode.IF_EQZ, location = MatchAfterWithin(5))
     )
 )
 
@@ -155,7 +154,7 @@ internal object CreditBarHeaderEnabledFingerprint : Fingerprint(
     )
 )
 
-private const val MOD_ROLE_INDICATOR_CLASS = "Lcom/reddit/feeds/model/PostMetadataModRoleIndicator;"
+internal const val MOD_ROLE_INDICATOR_CLASS = "Lcom/reddit/feeds/model/PostMetadataModRoleIndicator;"
 
 private fun modRoleIndicatorFilter(name: String) = fieldAccess(
     opcode = Opcode.SGET_OBJECT,

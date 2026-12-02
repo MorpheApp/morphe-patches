@@ -21,8 +21,8 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.flag.featureFlagHookPatch
 import app.morphe.patches.reddit.misc.flag.hookFeatureFlag
 import app.morphe.patches.reddit.misc.settings.settingsPatch
+import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_39_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.addInstructionsAtControlFlowLabel
@@ -49,7 +49,7 @@ val customizePostLayoutPatch = patch(
             "user avatar, subreddit icon and mod badges in the header of posts in the feeds, and to hide " +
             "the whole header of posts that show the author. " +
             "Moving and swapping the buttons works with Reddit 2026.39.0 and newer, " +
-            "and the header options work with Reddit 2026.40.0 and newer. " +
+            "and the header options work with Reddit 2026.24.0 and newer. " +
             "While a header option is on, Reddit 2026.47.0 and newer show the header layout of the " +
             "home feed in feeds that would use the newer credit bar layout."
 ) {
@@ -76,11 +76,11 @@ val customizePostLayoutPatch = patch(
             )
         }
 
-        if (is_2026_40_0_or_greater) {
+        if (is_2026_24_0_or_greater) {
             hidePostHeaderElements()
         } else {
             Logger.getLogger(this::class.java.name).warning(
-                "'Customize post layout' header options require Reddit 2026.40.0+"
+                "'Customize post layout' header options require Reddit 2026.24.0+"
             )
         }
     }

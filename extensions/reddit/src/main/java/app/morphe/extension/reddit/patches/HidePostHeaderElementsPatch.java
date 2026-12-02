@@ -12,7 +12,8 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.reddit.settings.Settings;
 
 /**
- * Hides the username, the user avatar and the subreddit icon in the header of posts in the feeds.
+ * Hides the username, the user avatar, the subreddit icon and the mod badge in the header of posts
+ * in the feeds, and the whole header of posts that show the author.
  * <p>
  * The header shows the subreddit with its icon, or in feeds such as a subreddit feed,
  * the author with their avatar. The compact view shows the subreddit name or username
@@ -60,32 +61,34 @@ public final class HidePostHeaderElementsPatch {
     }
 
     /**
-     * Injection point. Called by the header of a post in the card view that shows the username,
-     * and by the header of a post in the compact view.
+     * Injection point. Called by the header of a post in the card view.
      *
-     * @return If the header of posts that show the author is not shown.
+     * @param label Label of the header.
+     * @return If the header is not shown, as it shows the author.
      */
-    public static boolean hidePostHeader() {
-        return Settings.HIDE_FEED_POST_HEADER.get();
+    public static boolean hideCardPostHeader(Object label) {
+        return Settings.HIDE_FEED_POST_HEADER.get() && label instanceof UsernameLabel;
     }
 
     /**
      * Injection point. Called by the header of a post in the compact view.
      *
      * @param label Subreddit name or username of the header.
-     * @return If the header is not shown.
+     * @return If the header is not shown, as it shows the author.
      */
     public static boolean hideCompactPostHeader(@Nullable String label) {
-        return label != null && label.startsWith(USERNAME_PREFIX);
+        return Settings.HIDE_FEED_POST_HEADER.get() && isUsername(label);
     }
 
     /**
-     * Injection point. Called with the mod or admin badge of the author of a post in the feeds.
+     * Injection point.
      *
-     * @return If the badge is not shown.
+     * @param badge Mod or admin badge of the author of a post in the feeds.
+     * @return The badge, or null to not show it.
      */
-    public static boolean hideModBadge() {
-        return Settings.HIDE_FEED_POST_MOD_BADGE.get();
+    @Nullable
+    public static Object getModBadge(Object badge) {
+        return Settings.HIDE_FEED_POST_MOD_BADGE.get() ? null : badge;
     }
 
     /**
@@ -124,11 +127,17 @@ public final class HidePostHeaderElementsPatch {
     }
 
     /**
-     * Injection point. Called by the header of a post in the card view that shows the username,
-     * to also hide its post age.
+     * Injection point. Called by the header of a post in the card view.
+     *
+     * @param label   Label of the header.
+     * @param postAge Post age that the header shows. The header does not show an empty post age.
+     * @return The post age, or an empty text if the username of the label is hidden.
      */
-    public static boolean hideUsername() {
-        return Settings.HIDE_FEED_POST_USERNAME.get();
+    @Nullable
+    public static String getPostAge(Object label, @Nullable String postAge) {
+        return Settings.HIDE_FEED_POST_USERNAME.get() && label instanceof UsernameLabel
+                ? ""
+                : postAge;
     }
 
     /**
@@ -141,6 +150,10 @@ public final class HidePostHeaderElementsPatch {
     public static boolean hideCompactLabel(@Nullable String label) {
         return Settings.HIDE_FEED_POST_USERNAME.get()
                 && !Settings.HIDE_FEED_POST_HEADER.get()
-                && label != null && label.startsWith(USERNAME_PREFIX);
+                && isUsername(label);
+    }
+
+    private static boolean isUsername(@Nullable String label) {
+        return label != null && label.startsWith(USERNAME_PREFIX);
     }
 }

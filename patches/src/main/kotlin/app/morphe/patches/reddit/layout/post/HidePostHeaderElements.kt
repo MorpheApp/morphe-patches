@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getFreeRegisterProvider
@@ -33,7 +32,7 @@ private const val EXTENSION_USERNAME_LABEL_INTERFACE =
 /**
  * Hides the username, the user avatar, the subreddit icon and the mod badge in the header of
  * posts in the feeds, and the whole header of posts that show the author, such as in subreddit
- * feeds. Requires Reddit 2026.40.0+.
+ * feeds. Requires Reddit 2026.24.0+.
  */
 internal fun hidePostHeaderElements() {
     // Icons: the card view header shows the icon in one of two branches. Its label tells if
@@ -41,8 +40,6 @@ internal fun hidePostHeaderElements() {
     // never changed in the method. The compact view header only shows subreddit icons.
     // From the last change to the first, so the indexes stay valid.
     PostHeaderFingerprint.let {
-        it.requireParameter(0, MetadataHeaderElementLabelFingerprint.originalMethod.returnType)
-
         val hideCardIcon =
             "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->hideCardIcon(Ljava/lang/Object;)Z"
         it.hideIconCall(it.instructionMatches[3].index, hideCardIcon)
@@ -75,7 +72,7 @@ internal fun hidePostHeaderElements() {
     hideCompactUsername()
     hideCompactHeaderRow()
 
-    // Mod and admin badges of the author, which the data of the posts no longer gets.
+    // Mod and admin badges of the author, which the data of the posts then does not get.
     listOf(
         MetadataHeaderElementMapperFingerprint,
         ClassicPostElementMapperFingerprint
@@ -85,31 +82,23 @@ internal fun hidePostHeaderElements() {
 }
 
 /**
- * Reads null instead of the mod and admin badges, which the matched filters read, if the extension
+ * Replaces the mod and admin badges, which the matched filters read, with null if the extension
  * hides them.
  */
 private fun Fingerprint.hideModRoleIndicators() {
-    method.apply {
-        // The mod badge, then the admin badge, after the status indicator. From the last change
-        // to the first, so the indexes stay valid.
-        listOf(instructionMatches[2], instructionMatches[1]).forEach { match ->
-            // The badge register is written by the badge read, so it is free before it.
-            val register = getInstruction<OneRegisterInstruction>(match.index).registerA
+    // The admin badge, then the mod badge, after the status indicator. From the last change
+    // to the first, so the indexes stay valid.
+    listOf(instructionMatches[2], instructionMatches[1]).forEach { match ->
+        val register = match.getInstruction<OneRegisterInstruction>().registerA
 
-            addInstructionsAtControlFlowLabel(
-                match.index,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->hideModBadge()Z
-                    move-result v$register
-                    if-eqz v$register, :show_badge
-                    const/16 v$register, 0x0
-                    goto :hide_badge
-                    :show_badge
-                    nop
-                """,
-                ExternalLabel("hide_badge", getInstruction(match.index + 1))
-            )
-        }
+        method.addInstructions(
+            match.index + 1,
+            """
+                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getModBadge(Ljava/lang/Object;)Ljava/lang/Object;
+                move-result-object v$register
+                check-cast v$register, $MOD_ROLE_INDICATOR_CLASS
+            """
+        )
     }
 }
 
@@ -153,7 +142,8 @@ private fun hideCardUsername() {
         it.instructionMatches.last().methodReference.definingClass
     }
 
-    // Mark the username label, so the extension can tell which header icon is an avatar.
+    // Mark the username label, so the extension can tell which header shows the author
+    // and which header icon is an avatar.
     mutableClassDefBy(usernameLabelType).interfaces.add(EXTENSION_USERNAME_LABEL_INTERFACE)
 
     // Header of posts that show the username, and the post age: the header does not show
@@ -162,39 +152,32 @@ private fun hideCardUsername() {
     // Changed at the start of the method, after the icon calls, so their indexes stay valid.
     PostHeaderFingerprint.let {
         it.requireParameter(0, MetadataHeaderElementLabelFingerprint.originalMethod.returnType)
+        // The changes use the register p4, which is the post age if the parameters before it
+        // are not wide.
+        (1..3).forEach { index -> it.requireParameter(index, "L") }
         it.requireParameter(4, "Ljava/lang/String;")
-    }
-    PostHeaderFingerprint.method.apply {
-        val register = getFreeRegisterProvider(0, 1, p0Register).getFreeRegister4Bit()
-        // The post age parameter, after four parameters.
-        val postAgeRegister = p0Register + parameterTypes.take(4).sumOf { type ->
-            val wide = type.toString() == "J" || type.toString() == "D"
-            if (wide) 2 else 1
-        }
 
-        addInstructionsWithLabels(
-            0,
-            """
-                invoke-static { }, $EXTENSION_CLASS->hidePostHeader()Z
-                move-result v$register
-                if-eqz v$register, :show_header
-                move-object/from16 v$register, p0
-                instance-of v$register, v$register, $usernameLabelType
-                if-eqz v$register, :show_header
-                return-void
-                :show_header
-                invoke-static { }, $EXTENSION_CLASS->hideUsername()Z
-                move-result v$register
-                if-eqz v$register, :show_post_age
-                move-object/from16 v$register, p0
-                instance-of v$register, v$register, $usernameLabelType
-                if-eqz v$register, :show_post_age
-                const-string v$register, ""
-                move-object/16 v$postAgeRegister, v$register
-                :show_post_age
-                nop
-            """
-        )
+        it.method.apply {
+            val registerProvider = getFreeRegisterProvider(0, 2, p0Register)
+            val labelRegister = registerProvider.getFreeRegister4Bit()
+            val register = registerProvider.getFreeRegister4Bit()
+
+            addInstructionsWithLabels(
+                0,
+                """
+                    move-object/from16 v$labelRegister, p0
+                    invoke-static { v$labelRegister }, $EXTENSION_CLASS->hideCardPostHeader(Ljava/lang/Object;)Z
+                    move-result v$register
+                    if-eqz v$register, :show_header
+                    return-void
+                    :show_header
+                    move-object/from16 v$register, p4
+                    invoke-static { v$labelRegister, v$register }, $EXTENSION_CLASS->getPostAge(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object v$register
+                    move-object/16 p4, v$register
+                """
+            )
+        }
     }
 }
 
@@ -204,25 +187,13 @@ private fun hideCompactHeaderRow() {
         it.requireParameter(0, MetadataHeaderElementLabelFingerprint.originalMethod.returnType)
 
         it.method.apply {
-            val labelType = MetadataHeaderElementLabelFingerprint.originalMethod.returnType
             val labelTextField = it.instructionMatches.first().fieldReference
-            // The label text is the only text of the label, which the header shows.
-            val textFields = classDefBy(labelType).instanceFields.filter { field ->
-                field.type == "Ljava/lang/String;"
-            }
-            if (textFields.size != 1 || textFields.first().name != labelTextField.name) {
-                throw PatchException("Unexpected text fields of $labelType: $textFields")
-            }
             val register = getFreeRegisterProvider(0, 1, p0Register).getFreeRegister4Bit()
 
             addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static { }, $EXTENSION_CLASS->hidePostHeader()Z
-                    move-result v$register
-                    if-eqz v$register, :show_header
                     move-object/from16 v$register, p0
-                    if-eqz v$register, :show_header
                     iget-object v$register, v$register, $labelTextField
                     invoke-static { v$register }, $EXTENSION_CLASS->hideCompactPostHeader(Ljava/lang/String;)Z
                     move-result v$register
@@ -238,22 +209,16 @@ private fun hideCompactHeaderRow() {
 
 private fun hideCompactUsername() {
     CompactPostHeaderFingerprint.let {
-        it.requireParameter(2, "Z")
-
         it.method.apply {
             val labelIndex = it.instructionMatches[1].index
             // Parameters: label, text.
             val registers = getInstruction(labelIndex).registersUsed
             val textRegister = registers[1]
             val freeRegister = findFreeRegister(labelIndex, registers)
-            // The check after the label of whether the post age is shown, which is the header
-            // parameter at index 2. Without it, the post age and the separator before it
-            // are not shown.
+            // The check after the label of whether the post age is shown. Without it, the post
+            // age and the separator before it are not shown.
             val showPostAgeRegister =
-                getInstruction<OneRegisterInstruction>(it.instructionMatches[2].index).registerA
-            if (showPostAgeRegister != p0Register + 2) {
-                throw PatchException("The post age check of ${it.originalMethod.name} does not read parameter 2")
-            }
+                it.instructionMatches[2].getInstruction<OneRegisterInstruction>().registerA
 
             addInstructionsAtControlFlowLabel(
                 labelIndex,
@@ -272,12 +237,12 @@ private fun hideCompactUsername() {
 }
 
 /**
- * Fails patching if the parameter at [index] of the matched method is not of [type],
+ * Fails patching if the parameter at [index] of the matched method does not start with [type],
  * as the changes use the register of that parameter.
  */
 private fun Fingerprint.requireParameter(index: Int, type: String) {
     val actualType = originalMethod.parameterTypes.getOrNull(index)?.toString()
-    if (actualType != type) {
+    if (actualType?.startsWith(type) != true) {
         throw PatchException("Parameter $index of ${originalMethod.name} is $actualType instead of $type")
     }
 }
