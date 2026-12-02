@@ -14,6 +14,7 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.StaticLayout;
 import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -54,6 +55,27 @@ public final class StableCaptionBlocks {
             this.pixels = pixels;
             this.paint = paint;
         }
+    }
+
+    private static final ThreadLocal<TextPaint> metricScratch = ThreadLocal.withInitial(TextPaint::new);
+
+    /**
+     * Resolves the paint of a block, which is plain text with at most one full-range caption appearance style.
+     *
+     * @return False if the text has other metric spans.
+     */
+    static boolean resolveBlockMetrics(CharSequence text, TextPaint base, TextPaint out) {
+        out.set(base);
+        if (text instanceof Spanned spans
+                && spans.nextSpanTransition(-1, text.length(), MetricAffectingSpan.class) < text.length()) {
+            MetricAffectingSpan[] styles = spans.getSpans(0, text.length(), MetricAffectingSpan.class);
+            if (styles.length != 1 || !(styles[0] instanceof CaptionAppearanceStyle.TextStyle)
+                    || spans.getSpanStart(styles[0]) != 0 || spans.getSpanEnd(styles[0]) != text.length()) {
+                return false;
+            }
+            styles[0].updateMeasureState(out);
+        }
+        return true;
     }
 
     static int preferredReadingWidth(int cap, TextPaint paint) {
@@ -250,8 +272,8 @@ public final class StableCaptionBlocks {
             this.paint.set(paint);
         }
 
-        boolean matches(StaticLayout probe) {
-            return width == probe.getWidth() && sameMetrics(paint, probe.getPaint());
+        boolean matches(int width, TextPaint metrics) {
+            return this.width == width && sameMetrics(paint, metrics);
         }
 
         boolean matches(Cache other) {
@@ -473,12 +495,17 @@ public final class StableCaptionBlocks {
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             StaticLayout probe = row.patch_getCaptionLayout();
             if (probe == null || probe.getWidth() <= 0) return;
+            TextPaint metrics = probe.getPaint();
+            if (session == null) {
+                metrics = metricScratch.get();
+                if (!resolveBlockMetrics(probe.getText(), probe.getPaint(), metrics)) return;
+            }
             boolean automaticWidth = CaptionViewportPatch.usesAutomaticWidth(view);
             if (cache == null || cache.automaticWidth != automaticWidth
                     || cache.policy != frame.state.policy
-                    || !cache.matches(probe)) {
+                    || !cache.matches(probe.getWidth(), metrics)) {
                 if (cache != null) cache.cancelled = true;
-                cache = new Cache(probe.getWidth(), probe.getPaint(), frame.state, automaticWidth);
+                cache = new Cache(probe.getWidth(), metrics, frame.state, automaticWidth);
                 frame.state.caches.put(view, cache);
             }
             cache.nativeFull = nativeFull;
@@ -687,8 +714,9 @@ public final class StableCaptionBlocks {
                     .setIncludePad(includePad)
                     .build();
             if (block != null && !block.rejected) {
-                block.rejected = width < block.pixels || !sameMetrics(block.paint, paint)
-                        || result.getLineCount() > 2;
+                TextPaint metrics = metricScratch.get();
+                block.rejected = width < block.pixels || !resolveBlockMetrics(text, paint, metrics)
+                        || !sameMetrics(block.paint, metrics) || result.getLineCount() > 2;
                 for (int line = 0; !block.rejected && line < result.getLineCount(); line++) {
                     block.rejected = result.getLineMax(line) > block.pixels;
                 }

@@ -1,9 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * https://github.com/MorpheApp/morphe-patches/pull/5738
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.extension.youtube.patches.captions;
 
@@ -15,6 +14,7 @@ import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -123,7 +123,7 @@ public final class DarkTextCaptionPair {
         if (head == null || body == null) return Map.of();
 
         Map<Integer, Element> pens = new HashMap<>();
-        Set<Integer> positions = new java.util.HashSet<>(), styles = new java.util.HashSet<>();
+        Set<Integer> positions = new HashSet<>(), styles = new HashSet<>();
         for (Element child : CaptionXml.children(head)) {
             int id = number(child, "id");
             if (id < 0) return Map.of();
