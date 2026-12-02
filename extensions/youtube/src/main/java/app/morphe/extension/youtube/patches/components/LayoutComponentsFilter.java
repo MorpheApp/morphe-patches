@@ -55,6 +55,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementMo
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch;
 import app.morphe.extension.youtube.patches.FeedViewCountPatch;
+import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -1254,6 +1255,7 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void clearBrowseId() {
         browseId = "";
+        UnwatchedVideosButton.refresh();
     }
 
     /**
@@ -2496,6 +2498,7 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void setBrowseId(@Nullable String id) {
         browseId = id == null ? "" : id;
+        UnwatchedVideosButton.refresh();
     }
 
     /**
