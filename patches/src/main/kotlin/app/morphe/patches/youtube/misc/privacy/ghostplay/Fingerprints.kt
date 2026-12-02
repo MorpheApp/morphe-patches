@@ -10,11 +10,11 @@ package app.morphe.patches.youtube.misc.privacy.ghostplay
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
+import app.morphe.patcher.anyInstruction
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -24,7 +24,10 @@ import com.android.tools.smali.dexlib2.Opcode
 internal object VideoStats2SendPingFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string("Final ping for playback", comparison = StringComparisonType.CONTAINS)
+        anyInstruction(
+            string("Final ping for playback "),
+            string("Final ping for playback %s has already been sent - Ignoring request") // 21.20+
+        )
     )
 )
 
@@ -122,3 +125,28 @@ internal object PtrackingSendFingerprint : Fingerprint(
         string("remarketing")
     )
 )
+
+/**
+ * The activity that opens the links of other apps resolves its link with this method,
+ * before it opens the main activity.
+ */
+internal object UrlActivityResolveLinkFingerprint : Fingerprint(
+    definingClass = URL_ACTIVITY_CLASS,
+    returnType = "Z",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(smali = "Landroid/content/Intent;->getData()Landroid/net/Uri;")
+    )
+)
+
+/**
+ * The activity that opens the links of other apps opens the main activity with this method.
+ */
+internal object UrlActivityStartActivityFingerprint : Fingerprint(
+    definingClass = URL_ACTIVITY_CLASS,
+    name = "startActivity",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Intent;")
+)
+
+private const val URL_ACTIVITY_CLASS = "Lcom/google/android/apps/youtube/app/application/Shell_UrlActivity;"

@@ -16,6 +16,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
@@ -29,10 +30,12 @@ import android.os.Environment;
 import android.os.LocaleList;
 import android.provider.MediaStore;
 import android.support.v7.widget.RecyclerView;
+import android.util.TypedValue;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.NonNull;
@@ -44,13 +47,13 @@ import com.facebook.litho.TextContent;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -82,8 +85,12 @@ import app.morphe.extension.youtube.settings.Settings;
  * mapped to its images. When a post is laid out, its Share button gives the images of the post.
  * Without the marker, such as for the posts of a shelf, the texts it shows are looked up,
  * and the images most of the texts belong to are the images of the post.
+ * The posts of the community of a channel have a Quote button instead of the Share button, so the
+ * label of their Comment button gets the marker instead. A post of the feed is a lockup like the
+ * videos of the feed and has no Share button, so the label of its Like button gets the marker.
  * <p>
- * A download button is drawn left of the Share button of the post, which downloads the image
+ * A download button is drawn left of the Share button of the post, after the last button of the row
+ * of a marked Comment button, or before the menu button of a post of the feed. It downloads the image
  * the post shows, and a Download images item is added to the menu of the post, which downloads
  * all images of the post. Polls and posts with an embedded video are not used.
  */
@@ -153,27 +160,61 @@ public final class PostImageDownloadPatch {
     private static final String POST = "post";
 
     /**
+     * Text of the element of a post of the feed, which is a lockup like the videos of the feed.
+     */
+    private static final String POSTS_LOCKUP = "posts_lockup";
+    private static final byte[] POSTS_LOCKUP_BYTES = POSTS_LOCKUP.getBytes(StandardCharsets.US_ASCII);
+
+    /**
      * Invisible character added to the label of the Share button of an image post, followed by
      * the number of the post in invisible tag digits (U+E0030 to U+E0039). The card of the post
      * is found by its Share button, also if its texts are too short or the post has no text.
+     * Posts without a Share button have their Comment button or Like button marked instead.
      */
-    private static final char SHARE_LABEL_MARKER = '\u2064';
+    private static final char BUTTON_LABEL_MARKER = '\u2064';
     private static final int TAG_DIGIT_ZERO = 0xE0030;
+    /**
+     * Invisible tag letter "L" (U+E004C) after the number of the post in the marker of a Like button,
+     * see {@link Placement#BEFORE_LAST_BUTTON}.
+     */
+    private static final String LIKE_BUTTON_MARKER_SUFFIX = new String(Character.toChars(0xE004C));
 
     /**
-     * Field numbers of the Share button of a post: the button runs a command with the share
-     * endpoint of the post, and has the label of the button next to the command.
+     * Field numbers of the Share and Comment buttons of a post: the button runs a command with an
+     * endpoint, and has the label of the button next to the command.
      */
     private static final int BUTTON_COMMAND_FIELD = 1;
     private static final int BUTTON_LABEL_FIELD = 2;
     private static final int INNERTUBE_COMMAND_FIELD = 169495254;
     private static final int SHARE_ENDPOINT_FIELD = 90650344;
+    /**
+     * The Comment button of a post runs a command that shows the comments panel of the post.
+     */
+    private static final int ENGAGEMENT_PANEL_FIELD = 138681778;
+    /** Field numbers of an element inside an element, such as a post of a shelf of posts. */
+    private static final int NESTED_ELEMENT_FIELD = 36905;
+    private static final int NESTED_ELEMENT_ITEM_FIELD = 1;
+    private static final String COMMENTS_PANEL_PREFIX = "post-comments-";
+    /**
+     * Field numbers of the Like button of a post of the feed: a toggle button with a button for each
+     * state, and each button has its label in the label field of the button.
+     */
+    private static final int LIKE_TOGGLE_BUTTON_FIELD = 484585818;
+    private static final int BUTTON_VIEW_MODEL_FIELD = 461054335;
+    private static final int BUTTON_VIEW_MODEL_LABEL_FIELD = 5;
     private static final byte[] GGPHT_BYTES = "ggpht.com/".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] GOOGLE_USER_CONTENT_BYTES =
             "googleusercontent.com/".getBytes(StandardCharsets.US_ASCII);
 
     private static final Pattern IMAGE_URL_PATTERN = Pattern.compile(
             "(?:https?:)?//(?:yt\\d\\.ggpht\\.com|[a-z0-9]+\\.googleusercontent\\.com)/[^\\s\"'<>]+");
+    /**
+     * YouTube image host. It serves the images compressed again, while the same path on the lh3
+     * host serves the image as it was uploaded.
+     */
+    private static final Pattern YOUTUBE_IMAGE_HOST_PATTERN =
+            Pattern.compile("^https://yt\\d\\.(ggpht|googleusercontent)\\.com/");
+    private static final String UPLOADED_IMAGE_HOST = "https://lh3.$1.com/";
     /** Size of an image url, such as =s1080 or =w640-h480. */
     private static final Pattern IMAGE_SIZE_PATTERN = Pattern.compile("(?:^|-)[swh](\\d{1,5})(?=-|$)");
     /** Thumbnail of a video, which an embedded video shows. */
@@ -191,7 +232,7 @@ public final class PostImageDownloadPatch {
     private static final Map<String, List<PostImage>> postImages = Utils
             .createSizeRestrictedMap(MAX_POSTS, true);
 
-    /** Key of the post images -> marker of the post, see {@link #SHARE_LABEL_MARKER}. */
+    /** Key of the post images -> marker of the post, see {@link #BUTTON_LABEL_MARKER}. */
     @GuardedBy("postMarkers")
     private static final Map<String, String> postMarkers = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
@@ -205,6 +246,23 @@ public final class PostImageDownloadPatch {
     /** Root host -> the post it shows. Used only on the main thread. */
     private static final Map<ComponentHost, PostCard> cards = new WeakHashMap<>();
 
+    /**
+     * Resets a button moved by {@link PostCard#placeButton}, once Litho removes its view,
+     * which can be used again for another component.
+     */
+    private static final View.OnAttachStateChangeListener SHIFTED_BUTTON_RESET =
+            new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(@NonNull View view) {
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(@NonNull View view) {
+                    view.setTranslationX(0);
+                    view.removeOnAttachStateChangeListener(this);
+                }
+            };
+
     @Nullable
     private static Drawable downloadIcon;
     @Nullable
@@ -216,9 +274,33 @@ public final class PostImageDownloadPatch {
     private static PostCard pressedCard;
 
     /**
-     * @param shownSize Size of the shown image, from the options of its url.
+     * @param uploadedUrl Url of the image as it was uploaded, or the original url if the image is
+     *                    not on a YouTube image host.
+     * @param originalUrl Url of the image in its original size.
+     * @param shownSize   Size of the shown image, from the options of its url.
      */
-    private record PostImage(String originalUrl, String shownUrl, int shownSize) {
+    private record PostImage(String uploadedUrl, String originalUrl, String shownUrl, int shownSize) {
+    }
+
+    /**
+     * @param rect Bounds of the button in the root host.
+     */
+    private record RowButton(View view, Rect rect) {
+    }
+
+    /**
+     * Where the download button is placed in the row of the anchor button.
+     */
+    private enum Placement {
+        /** Left of the Share button, or else after the last button of the row. */
+        LEFT_OF_ANCHOR,
+        /** After the last button of the row, or else left of the anchor button. */
+        ROW_END,
+        /**
+         * Before the last button of the row, the menu button of a post of the feed. The buttons from
+         * the Like button to the last button are moved left, as they have no space between them.
+         */
+        BEFORE_LAST_BUTTON
     }
 
     private enum UrlKind {
@@ -255,7 +337,7 @@ public final class PostImageDownloadPatch {
 
     private static boolean isPostText(String text) {
         return (text.length() >= MIN_TEXT_LENGTH || isEmojiText(text))
-                && !text.contains(".eml")
+                && !FeedVideoCardsPatch.hasTemplate(text)
                 && !text.startsWith("http");
     }
 
@@ -335,10 +417,12 @@ public final class PostImageDownloadPatch {
     /**
      * Injection point.
      * <p>
-     * Called when an element is parsed. Only the label of the Share button of image posts is changed.
+     * Called when an element is parsed. Only the label of the Share, Comment or Like button
+     * of image posts is changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!ENABLED || bytes == null || FeedVideoCardsPatch.emlTextLacks(bytes, POST)
+        if (!ENABLED || bytes == null || (FeedVideoCardsPatch.templateTextLacks(bytes, POST)
+                && !FeedVideoCardsPatch.contains(bytes, POSTS_LOCKUP_BYTES))
                 || !(FeedVideoCardsPatch.contains(bytes, GGPHT_BYTES)
                 || FeedVideoCardsPatch.contains(bytes, GOOGLE_USER_CONTENT_BYTES))) {
             return bytes;
@@ -351,21 +435,31 @@ public final class PostImageDownloadPatch {
             // Post texts with line breaks are not parsed as text fields.
             List<String> texts = ProtoNode.texts(root);
 
-            String identifier = null;
-            for (String text : texts) {
-                if (text.contains(".eml")) {
-                    identifier = text;
-                    break;
-                }
-            }
-            final String elementIdentifier = identifier;
-            if (elementIdentifier == null || !elementIdentifier.contains(POST)) {
+            final String elementIdentifier = findIdentifier(texts);
+            if (elementIdentifier == null) {
                 return bytes;
+            }
+            if (!elementIdentifier.contains(POST)) {
+                if (texts.contains(POSTS_LOCKUP)) {
+                    // A post of the feed is a lockup, like the videos of the feed, and has no Share button.
+                    String key = registerPost(texts, elementIdentifier, isImagePost(texts, null));
+                    if (isImagePostKey(key) && !markLikeButton(root, getPostMarker(key) + LIKE_BUTTON_MARKER_SUFFIX)) {
+                        Logger.printDebug(() -> "Post lockup without a Like button: " + elementIdentifier);
+                    }
+                } else {
+                    // A shelf of posts, such as the community of a channel in the feed,
+                    // has an element for each post.
+                    markNestedPosts(root);
+                }
+                return ProtoNode.isModified(root) ? ProtoNode.write(root) : bytes;
             }
 
             if (!elementIdentifier.contains("shelf")) {
                 String key = registerPost(texts, elementIdentifier, isImagePost(texts, elementIdentifier));
-                return key == null || key.equals(NOT_IMAGE_POST) ? bytes : markShareButton(root, key, bytes);
+                if (isImagePostKey(key)) {
+                    markShareOrCommentButton(root, getPostMarker(key), elementIdentifier);
+                }
+                return ProtoNode.isModified(root) ? ProtoNode.write(root) : bytes;
             }
 
             // A shelf of many posts. Each post starts with the avatar of its channel.
@@ -397,6 +491,26 @@ public final class PostImageDownloadPatch {
     }
 
     /**
+     * @return The identifier of the element, the first text that has a template name, or null if none.
+     */
+    @Nullable
+    private static String findIdentifier(List<String> texts) {
+        for (String text : texts) {
+            if (FeedVideoCardsPatch.hasTemplate(text)) {
+                return text;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @param key The result of {@link #registerPost}.
+     */
+    private static boolean isImagePostKey(@Nullable String key) {
+        return key != null && !key.equals(NOT_IMAGE_POST);
+    }
+
+    /**
      * Only posts of images. Polls with images and posts with an embedded video are not used,
      * as their images are not the images of the post.
      *
@@ -408,7 +522,7 @@ public final class PostImageDownloadPatch {
             return false;
         }
         for (String text : texts) {
-            if (text.contains(".eml") && (text.contains("options_post") || text.contains("poll_post")
+            if (FeedVideoCardsPatch.hasTemplate(text) && (text.contains("options_post") || text.contains("poll_post")
                     || text.contains("videos_post") || text.contains("shared_post"))) {
                 Logger.printDebug(() -> "Not an image post: " + text);
                 return false;
@@ -463,17 +577,13 @@ public final class PostImageDownloadPatch {
     }
 
     /**
-     * Adds the marker of the post to the label of its Share button, see {@link #SHARE_LABEL_MARKER}.
-     *
-     * @return The element with the marker, or the element unchanged if it has no Share button
-     *         or already has the marker.
+     * @return The marker of the post, see {@link #BUTTON_LABEL_MARKER}.
      */
-    private static byte[] markShareButton(List<ProtoNode> root, String key, byte[] bytes) throws IOException {
-        String marker;
+    private static String getPostMarker(String key) {
         synchronized (postMarkers) {
-            marker = postMarkers.get(key);
+            String marker = postMarkers.get(key);
             if (marker == null) {
-                StringBuilder builder = new StringBuilder().append(SHARE_LABEL_MARKER);
+                StringBuilder builder = new StringBuilder().append(BUTTON_LABEL_MARKER);
                 String number = String.valueOf(++lastPostNumber);
                 for (int i = 0, length = number.length(); i < length; i++) {
                     builder.appendCodePoint(TAG_DIGIT_ZERO + number.charAt(i) - '0');
@@ -482,42 +592,143 @@ public final class PostImageDownloadPatch {
                 postMarkers.put(key, marker);
                 markerPostKeys.put(marker, key);
             }
+            return marker;
         }
+    }
 
-        boolean marked = false;
-        for (ProtoNode endpoint : ProtoNode.findMessages(root,
-                BUTTON_COMMAND_FIELD, INNERTUBE_COMMAND_FIELD, SHARE_ENDPOINT_FIELD)) {
+    /**
+     * Adds the marker to the label, if it is a text without a marker.
+     *
+     * @return If the label is a text.
+     */
+    private static boolean addMarker(@Nullable ProtoNode label, String marker) {
+        if (label == null || !label.isText()) {
+            return false;
+        }
+        String text = label.getText();
+        if (text.indexOf(BUTTON_LABEL_MARKER) < 0) {
+            label.setText(text + marker);
+        }
+        return true;
+    }
+
+    /**
+     * Adds the marker of the post to its Share button, or to its Comment button if it has no Share button.
+     * The posts of the community of a channel have a Quote button instead of the Share button.
+     */
+    private static void markShareOrCommentButton(List<ProtoNode> element, String marker, String identifier) {
+        if (!markCommandButton(element, marker, SHARE_ENDPOINT_FIELD, null)
+                && !markCommandButton(element, marker, ENGAGEMENT_PANEL_FIELD, COMMENTS_PANEL_PREFIX)) {
+            Logger.printDebug(() -> "Post without a Share or Comment button: " + identifier);
+        }
+    }
+
+    /**
+     * Adds the marker of the post to the label of the button that runs a command with the endpoint,
+     * see {@link #BUTTON_LABEL_MARKER}.
+     *
+     * @param endpointField  Field number of the endpoint, such as the share endpoint.
+     * @param endpointPrefix Start of a text the endpoint must include, or null for any endpoint.
+     * @return If the element has such a button.
+     */
+    private static boolean markCommandButton(List<ProtoNode> element, String marker,
+                                             int endpointField, @Nullable String endpointPrefix) {
+        boolean found = false;
+        for (ProtoNode endpoint : ProtoNode.findMessages(element,
+                BUTTON_COMMAND_FIELD, INNERTUBE_COMMAND_FIELD, endpointField)) {
+            if (endpointPrefix != null && !hasTextStartingWith(endpoint, endpointPrefix)) {
+                continue;
+            }
             // The endpoint is inside the command of the button.
             ProtoNode command = endpoint.getParent();
             ProtoNode button = command == null || command.getParent() == null
                     ? null
                     : command.getParent().getParent();
-            ProtoNode label = button == null ? null : ProtoNode.field(button.children, BUTTON_LABEL_FIELD);
-            if (label != null && label.isText() && label.getText().indexOf(SHARE_LABEL_MARKER) < 0) {
-                label.setText(label.getText() + marker);
-                marked = true;
+            if (button != null && addMarker(ProtoNode.field(button.children, BUTTON_LABEL_FIELD), marker)) {
+                found = true;
             }
         }
-        return marked ? ProtoNode.write(root) : bytes;
+        return found;
+    }
+
+    private static boolean hasTextStartingWith(ProtoNode message, String prefix) {
+        if (message.children == null) {
+            return false;
+        }
+        for (String text : ProtoNode.texts(message.children)) {
+            if (text.startsWith(prefix)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
-     * @return The key of the post images from the marker of the Share button, or null if it has no marker.
+     * Adds the marker of the post to the labels of its Like button, see {@link #BUTTON_LABEL_MARKER}.
+     * A post of the feed has no Share button, and the Like button is the first button of its row.
+     *
+     * @return If the element has a Like button.
+     */
+    private static boolean markLikeButton(List<ProtoNode> element, String marker) {
+        boolean found = false;
+        for (ProtoNode toggle : ProtoNode.findMessages(element, LIKE_TOGGLE_BUTTON_FIELD)) {
+            // The toggle button has a button for each state: Like and Unlike.
+            for (ProtoNode button : ProtoNode.findMessages(toggle.children, BUTTON_VIEW_MODEL_FIELD)) {
+                if (addMarker(ProtoNode.field(button.children, BUTTON_VIEW_MODEL_LABEL_FIELD), marker)) {
+                    found = true;
+                }
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Registers the posts of the elements inside the element, such as the posts of a shelf,
+     * and adds the marker of each post to its button.
+     */
+    private static void markNestedPosts(List<ProtoNode> root) {
+        for (ProtoNode element : ProtoNode.findMessages(root, NESTED_ELEMENT_FIELD, NESTED_ELEMENT_ITEM_FIELD)) {
+            if (element.children == null) {
+                continue;
+            }
+            List<String> texts = ProtoNode.texts(element.children);
+            String identifier = findIdentifier(texts);
+            if (identifier == null || !identifier.contains(POST)) {
+                continue;
+            }
+            String key = registerPost(texts, identifier, isImagePost(texts, null));
+            if (isImagePostKey(key)) {
+                markShareOrCommentButton(element.children, getPostMarker(key), identifier);
+            }
+        }
+    }
+
+    /**
+     * @return The key of the post images from the marker of the button, or null if it has no marker.
      */
     @Nullable
-    private static String getMarkedPostKey(View share) {
-        CharSequence description = share.getContentDescription();
+    private static String getMarkedPostKey(View button) {
+        CharSequence description = button.getContentDescription();
         if (description == null) {
             return null;
         }
         String text = description.toString();
-        final int markerIndex = text.indexOf(SHARE_LABEL_MARKER);
+        final int markerIndex = text.indexOf(BUTTON_LABEL_MARKER);
         if (markerIndex < 0) {
             return null;
         }
-        synchronized (postMarkers) {
-            return markerPostKeys.get(text.substring(markerIndex));
+        int markerEnd = text.length();
+        if (text.endsWith(LIKE_BUTTON_MARKER_SUFFIX)) {
+            markerEnd -= LIKE_BUTTON_MARKER_SUFFIX.length();
         }
+        synchronized (postMarkers) {
+            return markerPostKeys.get(text.substring(markerIndex, markerEnd));
+        }
+    }
+
+    private static boolean isLikeButton(View button) {
+        CharSequence description = button.getContentDescription();
+        return description != null && description.toString().endsWith(LIKE_BUTTON_MARKER_SUFFIX);
     }
 
     /**
@@ -545,7 +756,10 @@ public final class PostImageDownloadPatch {
                 // The largest shown size of each image.
                 PostImage previous = images.get(base);
                 if (previous == null || size > previous.shownSize()) {
-                    images.put(base, new PostImage(base + ORIGINAL_SIZE_OPTIONS, url, size));
+                    String originalUrl = base + ORIGINAL_SIZE_OPTIONS;
+                    String uploadedUrl = YOUTUBE_IMAGE_HOST_PATTERN.matcher(originalUrl)
+                            .replaceFirst(UPLOADED_IMAGE_HOST);
+                    images.put(base, new PostImage(uploadedUrl, originalUrl, url, size));
                 }
             }
         }
@@ -741,7 +955,7 @@ public final class PostImageDownloadPatch {
 
     private static boolean isShareDescription(CharSequence description, List<String> labels) {
         String text = description.toString();
-        final int markerIndex = text.indexOf(SHARE_LABEL_MARKER);
+        final int markerIndex = text.indexOf(BUTTON_LABEL_MARKER);
         text = (markerIndex < 0 ? text : text.substring(0, markerIndex)).trim();
         for (String label : labels) {
             if (text.equalsIgnoreCase(label)) {
@@ -752,10 +966,11 @@ public final class PostImageDownloadPatch {
     }
 
     /**
-     * @return The Share button of the post, or null if it is not shown.
+     * @return The button the download button is placed next to: the Share button of the post,
+     *         or another marked button of the post. Null if it is not shown.
      */
     @Nullable
-    private static View findShareButton(ComponentHost root, ViewGroup group, Rect rect,
+    private static View findAnchorButton(ComponentHost root, ViewGroup group, Rect rect,
                                         List<String> labels) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
@@ -763,7 +978,8 @@ public final class PostImageDownloadPatch {
                 continue;
             }
             CharSequence description = child.getContentDescription();
-            if (description != null && isShareDescription(description, labels)) {
+            if (description != null && (description.toString().indexOf(BUTTON_LABEL_MARKER) >= 0
+                    || isShareDescription(description, labels))) {
                 rect.set(0, 0, child.getWidth(), child.getHeight());
                 root.offsetDescendantRectToMyCoords(child, rect);
                 if (rect.width() > 0 && rect.width() <= Dim.dp(MAX_SHARE_BUTTON_DP)) {
@@ -771,7 +987,7 @@ public final class PostImageDownloadPatch {
                 }
             }
             if (child instanceof ComponentHost host) {
-                View found = findShareButton(root, host, rect, labels);
+                View found = findAnchorButton(root, host, rect, labels);
                 if (found != null) {
                     return found;
                 }
@@ -781,26 +997,25 @@ public final class PostImageDownloadPatch {
     }
 
     /**
-     * Collects the bounds of the other buttons in the row of the Share button,
-     * such as the like and comment buttons.
+     * Collects the other buttons in the row of the anchor button, such as the like and comment buttons.
      */
-    private static void collectRowButtons(ComponentHost root, ViewGroup group, View share,
-                                          Rect shareRect, List<Rect> row) {
+    private static void collectRowButtons(ComponentHost root, ViewGroup group, View anchor,
+                                          Rect anchorRect, List<RowButton> row) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (child.getVisibility() != View.VISIBLE || child == share) {
+            if (child.getVisibility() != View.VISIBLE || child == anchor) {
                 continue;
             }
             if (child.getContentDescription() != null) {
                 Rect rect = new Rect(0, 0, child.getWidth(), child.getHeight());
                 root.offsetDescendantRectToMyCoords(child, rect);
                 if (rect.width() < root.getWidth() / 2
-                        && rect.centerY() >= shareRect.top && rect.centerY() <= shareRect.bottom) {
-                    row.add(rect);
+                        && rect.centerY() >= anchorRect.top && rect.centerY() <= anchorRect.bottom) {
+                    row.add(new RowButton(child, rect));
                 }
             }
             if (child instanceof ComponentHost host) {
-                collectRowButtons(root, host, share, shareRect, row);
+                collectRowButtons(root, host, anchor, anchorRect, row);
             }
         }
     }
@@ -815,14 +1030,15 @@ public final class PostImageDownloadPatch {
         }
         try {
             PostCard card = cards.get(root);
-            // Most root hosts are not posts and have no Share button,
+            // Most root hosts are not posts and have no anchor button,
             // so the texts are only looked up for the ones that do.
-            Rect shareRect = new Rect();
-            View share = FeedVideoCardsPatch.isInDialog(root)
+            Rect anchorRect = new Rect();
+            List<String> shareLabels = getShareLabels(root);
+            View anchor = FeedVideoCardsPatch.isInDialog(root)
                     ? null
-                    : findShareButton(root, root, shareRect, getShareLabels(root));
-            String key = share == null ? null : getMarkedPostKey(share);
-            if (key == null && share != null) {
+                    : findAnchorButton(root, root, anchorRect, shareLabels);
+            String key = anchor == null ? null : getMarkedPostKey(anchor);
+            if (key == null && anchor != null) {
                 key = findPostKey(root);
             }
             if (key == null) {
@@ -830,7 +1046,7 @@ public final class PostImageDownloadPatch {
                     card.removeButton(root);
                     cards.remove(root);
                 }
-                if (share != null) {
+                if (anchor != null) {
                     // The element of the post can be parsed after the post was laid out.
                     FeedVideoCardsPatch.scheduleRetry(root);
                 }
@@ -841,7 +1057,11 @@ public final class PostImageDownloadPatch {
                 cards.put(root, card);
             }
             card.key = key;
-            if (!card.placeButton(root, share, shareRect)) {
+            //noinspection ConstantConditions
+            final Placement placement = isShareDescription(anchor.getContentDescription(), shareLabels)
+                    ? Placement.LEFT_OF_ANCHOR
+                    : isLikeButton(anchor) ? Placement.BEFORE_LAST_BUTTON : Placement.ROW_END;
+            if (!card.placeButton(root, anchor, anchorRect, placement)) {
                 card.removeButton(root);
             }
         } catch (Exception ex) {
@@ -853,38 +1073,55 @@ public final class PostImageDownloadPatch {
         String key;
         final DownloadButton button = new DownloadButton();
         boolean buttonAdded;
+        /** Buttons moved left to make room for the download button. */
+        final List<View> shiftedButtons = new ArrayList<>();
 
         /**
-         * Places the button left of the Share button if there is room for it,
-         * or else after the last button of the row.
+         * Places the button in the row of the anchor button.
          *
          * @return If the button was placed.
          */
-        boolean placeButton(ComponentHost root, View shareView, Rect share) {
-            final int size = Math.max(Dim.dp(MIN_BUTTON_DP), Math.min(Dim.dp(MAX_BUTTON_DP), share.height()));
+        boolean placeButton(ComponentHost root, View anchorView, Rect anchor, Placement placement) {
+            resetShiftedButtons(root);
+            final int size = Math.max(Dim.dp(MIN_BUTTON_DP), Math.min(Dim.dp(MAX_BUTTON_DP), anchor.height()));
 
-            List<Rect> row = new ArrayList<>();
-            collectRowButtons(root, root, shareView, share, row);
+            List<RowButton> row = new ArrayList<>();
+            collectRowButtons(root, root, anchorView, anchor, row);
             int leftNeighbor = 0;
-            int rowRight = share.right;
-            for (Rect rect : row) {
-                if (rect.right <= share.left + Dim.dp(LEFT_NEIGHBOR_TOLERANCE_DP)) {
+            int rowRight = anchor.right;
+            Rect last = null;
+            for (RowButton rowButton : row) {
+                Rect rect = rowButton.rect();
+                if (rect.right <= anchor.left + Dim.dp(LEFT_NEIGHBOR_TOLERANCE_DP)) {
                     leftNeighbor = Math.max(leftNeighbor, rect.right);
                 }
                 rowRight = Math.max(rowRight, rect.right);
+                if (rect.left >= anchor.right && (last == null || rect.right > last.right)) {
+                    last = rect;
+                }
             }
 
+            final boolean roomLeft = anchor.left - leftNeighbor >= size;
+            final boolean roomAtRowEnd = root.getWidth() - rowRight >= size + Dim.dp(ROW_END_MARGIN_DP);
             final int left;
-            if (share.left - leftNeighbor >= size) {
-                left = share.left - size;
-            } else if (root.getWidth() - rowRight >= size + Dim.dp(ROW_END_MARGIN_DP)) {
+            if (placement == Placement.BEFORE_LAST_BUTTON && roomLeft && last != null) {
+                left = shiftButtons(root, anchorView, anchor, row, last, size) - size;
+            } else if (roomLeft && (placement == Placement.LEFT_OF_ANCHOR || !roomAtRowEnd)) {
+                left = anchor.left - size;
+            } else if (roomAtRowEnd) {
                 left = rowRight;
             } else {
-                Logger.printDebug(() -> "No room for the download button");
-                return false;
+                // A narrow card, such as a card of a shelf, has a gap between its buttons.
+                final int gapEnd = placement == Placement.ROW_END ? findGapEnd(anchor, row, size) : -1;
+                if (gapEnd < 0) {
+                    Logger.printDebug(() -> "No room for the download button");
+                    return false;
+                }
+                left = gapEnd - size;
             }
-            final int top = share.centerY() - size / 2;
+            final int top = anchor.centerY() - size / 2;
             button.setBounds(left, top, left + size, top + size);
+            button.setColor(getIconColor(root));
             if (!buttonAdded) {
                 root.getOverlay().add(button);
                 buttonAdded = true;
@@ -893,7 +1130,93 @@ public final class PostImageDownloadPatch {
             return true;
         }
 
+        /**
+         * @return The right end of the widest gap between the buttons of the row that the button fits in,
+         *         or -1 if none.
+         */
+        private static int findGapEnd(Rect anchor, List<RowButton> row, int size) {
+            List<Rect> buttons = new ArrayList<>(row.size() + 1);
+            buttons.add(anchor);
+            for (RowButton rowButton : row) {
+                buttons.add(rowButton.rect());
+            }
+            buttons.sort(Comparator.comparingInt(rect -> rect.left));
+            int gapEnd = -1;
+            int widestGap = size - 1;
+            int previousRight = buttons.get(0).right;
+            for (int i = 1, count = buttons.size(); i < count; i++) {
+                Rect rect = buttons.get(i);
+                final int gap = rect.left - previousRight;
+                if (gap > widestGap) {
+                    widestGap = gap;
+                    gapEnd = rect.left;
+                }
+                previousRight = Math.max(previousRight, rect.right);
+            }
+            return gapEnd;
+        }
+
+        /**
+         * Moves the anchor button and the buttons up to the last button of the row left by the size.
+         *
+         * @return The right end of the moved buttons, before they were moved.
+         */
+        private int shiftButtons(ComponentHost root, View anchorView, Rect anchor,
+                                 List<RowButton> row, Rect last, int size) {
+            List<View> shifted = new ArrayList<>();
+            shifted.add(anchorView);
+            int right = anchor.right;
+            for (RowButton rowButton : row) {
+                Rect rect = rowButton.rect();
+                if (rect.left >= anchor.left && rect.right <= last.left + Dim.dp(LEFT_NEIGHBOR_TOLERANCE_DP)) {
+                    shifted.add(rowButton.view());
+                    right = Math.max(right, rect.right);
+                }
+            }
+            for (View view : shifted) {
+                // A view inside a moved view is moved with it.
+                if (hasAncestorIn(view, shifted, root)) {
+                    continue;
+                }
+                view.setTranslationX(-size);
+                view.addOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
+                shiftedButtons.add(view);
+            }
+            return right;
+        }
+
+        private static boolean hasAncestorIn(View view, List<View> views, ComponentHost root) {
+            for (ViewParent parent = view.getParent(); parent instanceof View parentView && parent != root;
+                 parent = parent.getParent()) {
+                if (views.contains(parentView)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void resetShiftedButtons(ComponentHost root) {
+            for (View view : shiftedButtons) {
+                view.removeOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
+                // The view can be used again for another component.
+                if (isDescendant(view, root)) {
+                    view.setTranslationX(0);
+                }
+            }
+            shiftedButtons.clear();
+        }
+
+        private static boolean isDescendant(View view, ComponentHost root) {
+            for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+                if (parent == root) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         void removeButton(ComponentHost root) {
+            resetShiftedButtons(root);
             if (buttonAdded) {
                 root.getOverlay().remove(button);
                 buttonAdded = false;
@@ -911,6 +1234,11 @@ public final class PostImageDownloadPatch {
     private static final class DownloadButton extends Drawable {
         private final Paint pressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean pressed;
+        private int color = Color.WHITE;
+
+        void setColor(int color) {
+            this.color = color;
+        }
 
         void setPressed(boolean pressed) {
             if (this.pressed != pressed) {
@@ -922,7 +1250,6 @@ public final class PostImageDownloadPatch {
         @Override
         public void draw(@NonNull Canvas canvas) {
             Rect bounds = getBounds();
-            final int color = ThemeUtils.getAppForegroundColor();
             if (pressed) {
                 pressedPaint.setColor(color);
                 pressedPaint.setAlpha(PRESSED_ALPHA);
@@ -955,6 +1282,33 @@ public final class PostImageDownloadPatch {
     }
 
     private static int downloadIconColor;
+
+    /** Theme attribute of the color of the text of YouTube. */
+    private static final String TEXT_PRIMARY_ATTRIBUTE = "ytTextPrimary";
+    private static int textPrimaryAttribute;
+
+    /**
+     * @return The color of the icons of the buttons of a post. YouTube draws them in the color of
+     *         its text, which is not pure white or black. Other colors are kept, such as the colors
+     *         of a custom theme.
+     */
+    private static int getIconColor(View view) {
+        final int color = ThemeUtils.getAppForegroundColor();
+        if (color != Color.WHITE && color != Color.BLACK) {
+            return color;
+        }
+        if (textPrimaryAttribute == 0) {
+            textPrimaryAttribute = ResourceUtils.getAttrIdentifier(TEXT_PRIMARY_ATTRIBUTE);
+        }
+        TypedValue value = new TypedValue();
+        if (textPrimaryAttribute != 0
+                && view.getContext().getTheme().resolveAttribute(textPrimaryAttribute, value, true)
+                && value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            return value.data;
+        }
+        return color;
+    }
 
     /**
      * @return The download icon of the buttons drawn on posts, in the color.
@@ -1166,7 +1520,10 @@ public final class PostImageDownloadPatch {
             for (int i = 0; i < images.size(); i++) {
                 PostImage image = images.get(i);
                 try {
-                    byte[] data = fetch(image.originalUrl());
+                    byte[] data = fetch(image.uploadedUrl());
+                    if (data == null && !image.uploadedUrl().equals(image.originalUrl())) {
+                        data = fetch(image.originalUrl());
+                    }
                     if (data == null) {
                         data = fetch(image.shownUrl());
                     }

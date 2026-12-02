@@ -7,37 +7,59 @@
 
 package app.morphe.extension.reddit.settings.preference;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Insets;
+import android.os.Build;
 import android.os.Bundle;
+import android.preference.Preference;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.view.WindowInsets;
+import android.widget.BaseAdapter;
 import android.widget.ListView;
+import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.settings.preference.categories.AdsPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.FiltersPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.LayoutPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.CommentsPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.FeedPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.GeneralPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.MediaPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.MiscellaneousPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.NavigationBarPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.PostButtonsPreferenceCategory;
-import app.morphe.extension.reddit.settings.preference.categories.SidebarPreferenceCategory;
+import app.morphe.extension.reddit.settings.preference.categories.PostsPreferenceCategory;
+import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
+import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
+import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
  * Preference fragment for Reddit Morphe settings.
  */
 @SuppressWarnings("deprecation")
-public class RedditPreferenceFragment extends AbstractPreferenceFragment {
+public class RedditPreferenceFragment extends AbstractPreferenceFragment
+        implements BaseSearchViewController.BasePreferenceFragment {
 
     /**
      * Restyles the rows if the app uses the Compose settings.
      */
     @Nullable
     private ViewTreeObserver.OnPreDrawListener styleListener;
+
+    @Nullable
+    private RedditSearchViewController searchViewController;
 
     @Override
     protected void initialize() {
@@ -46,14 +68,136 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment {
         PreferenceScreen preferenceScreen = getPreferenceManager().createPreferenceScreen(context);
         setPreferenceScreen(preferenceScreen);
 
+        // About is at the top, like the YouTube and YouTube Music settings.
+        MorpheAboutPreference.showVancedAsPastContributor(false);
+        Preference about = new MorpheAboutPreference(context);
+        about.setTitle(str("morphe_about_screen_title"));
+        about.setSummary(str("morphe_about_summary"));
+        preferenceScreen.addPreference(about);
+
         // Custom categories reference app specific Settings class.
         new AdsPreferenceCategory(context, preferenceScreen);
-        new FiltersPreferenceCategory(context, preferenceScreen);
+        new FeedPreferenceCategory(context, preferenceScreen);
+        new PostsPreferenceCategory(context, preferenceScreen);
+        new CommentsPreferenceCategory(context, preferenceScreen);
+        new MediaPreferenceCategory(context, preferenceScreen);
         new NavigationBarPreferenceCategory(context, preferenceScreen);
-        new SidebarPreferenceCategory(context, preferenceScreen);
-        new PostButtonsPreferenceCategory(context, preferenceScreen);
-        new LayoutPreferenceCategory(context, preferenceScreen);
+        new GeneralPreferenceCategory(context, preferenceScreen);
         new MiscellaneousPreferenceCategory(context, preferenceScreen);
+
+        if (RedditSettingsStyle.isModernStyle()) {
+            addSubPageToolbars(preferenceScreen);
+        }
+
+        NewSettingsIndicator.markNewPreferences(preferenceScreen);
+    }
+
+    public void setSearchViewController(RedditSearchViewController controller) {
+        searchViewController = controller;
+    }
+
+    @Override
+    public PreferenceScreen getPreferenceScreenForSearch() {
+        return getPreferenceScreen();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (searchViewController != null) {
+            searchViewController.initializeSearchData();
+        }
+    }
+
+    /**
+     * Styles the dialog of every sub-page when it opens, and adds a toolbar to it.
+     */
+    private void addSubPageToolbars(PreferenceGroup group) {
+        for (int i = 0, count = group.getPreferenceCount(); i < count; i++) {
+            if (group.getPreference(i) instanceof PreferenceGroup subGroup) {
+                addSubPageToolbars(subGroup);
+                if (subGroup instanceof PreferenceScreen subPage) {
+                    // Runs after the dialog of the page is shown.
+                    subPage.setOnPreferenceClickListener(preference -> {
+                        decorateSubPageDialog(subPage);
+                        return false;
+                    });
+                }
+            }
+        }
+    }
+
+    private void decorateSubPageDialog(PreferenceScreen subPage) {
+        try {
+            Dialog dialog = subPage.getDialog();
+            RedditSettingsStyle.styleWindow(dialog.getWindow());
+
+            ViewGroup rootView = (ViewGroup) dialog.findViewById(android.R.id.content).getParent();
+            rootView.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                rootView.setOnApplyWindowInsetsListener((v, insets) -> {
+                    Insets statusInsets = insets.getInsets(WindowInsets.Type.statusBars());
+                    Insets navInsets = insets.getInsets(WindowInsets.Type.navigationBars());
+                    Insets cutoutInsets = insets.getInsets(WindowInsets.Type.displayCutout());
+
+                    v.setPadding(
+                            cutoutInsets.left,
+                            Math.max(statusInsets.top, cutoutInsets.top),
+                            cutoutInsets.right,
+                            navInsets.bottom
+                    );
+                    return insets;
+                });
+                rootView.requestApplyInsets();
+            }
+
+            Toolbar toolbar = RedditSettingsStyle.createToolbar(
+                    subPage.getContext(), NewIndicatorSpan.removeFrom(subPage.getTitle()), dialog::dismiss);
+            RedditSettingsStyle.applyToolbarElevation(toolbar);
+            rootView.addView(toolbar, 0);
+
+            // The list view and its pre-draw listener go away with the dialog.
+            RedditSettingsStyle.styleList(dialog.findViewById(android.R.id.list));
+
+            // Rows of any open screen that change while a sub-page covers it, such as a
+            // nested page summary, are not redrawn until its adapter is notified.
+            dialog.setOnDismissListener(dialogInterface -> {
+                subPage.onDismiss(dialogInterface);
+                PreferenceScreen rootScreen = getPreferenceScreen();
+                if (rootScreen != null) {
+                    notifyOpenAdapters(rootScreen);
+                }
+            });
+
+            // Search navigates to a setting of a sub-page by opening the page.
+            if (searchViewController != null && searchViewController.isSearchActive()) {
+                toolbar.post(searchViewController::closeSearch);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "decorateSubPageDialog failure", ex);
+        }
+    }
+
+    private static void notifyOpenAdapters(PreferenceScreen rootScreen) {
+        if (rootScreen.getRootAdapter() instanceof BaseAdapter adapter) {
+            adapter.notifyDataSetChanged();
+        }
+        notifyOpenSubPageAdapters(rootScreen);
+    }
+
+    private static void notifyOpenSubPageAdapters(PreferenceGroup group) {
+        for (int i = 0, count = group.getPreferenceCount(); i < count; i++) {
+            if (group.getPreference(i) instanceof PreferenceGroup subGroup) {
+                if (subGroup instanceof PreferenceScreen subPage) {
+                    Dialog dialog = subPage.getDialog();
+                    if (dialog != null && dialog.isShowing()
+                            && subPage.getRootAdapter() instanceof BaseAdapter adapter) {
+                        adapter.notifyDataSetChanged();
+                    }
+                }
+                notifyOpenSubPageAdapters(subGroup);
+            }
+        }
     }
 
     @Override

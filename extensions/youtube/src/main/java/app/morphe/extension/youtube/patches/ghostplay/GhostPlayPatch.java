@@ -16,6 +16,7 @@ import android.os.Looper;
 import androidx.annotation.Nullable;
 
 import com.google.android.libraries.youtube.media.interfaces.HttpHeader;
+import com.google.protobuf.InvalidProtocolBufferException;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -25,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -36,8 +38,26 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.MediaHttpHeader;
 import app.morphe.extension.shared.patches.MediaHttpRequest;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistEndpoint;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommand;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommandHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarData;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
@@ -79,14 +99,19 @@ public final class GhostPlayPatch {
      * auto-Shorts, auto-Search, auto-Channel). Session-wide mode does not populate this set
      * so turning Ghost mode OFF immediately restores normal tracking for previously watched videos.
      */
-    private static final Set<String> ghostVideoIds = Collections.newSetFromMap(
-            Collections.synchronizedMap(new LinkedHashMap<>(32, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                    return size() > MAX_TRACKED_GHOST_VIDEOS;
-                }
-            })
-    );
+    private static final Set<String> ghostVideoIds = newVideoIdSet();
+
+    /**
+     * Video IDs of the watch pages loaded without the signed in account.
+     * The Save button of these pages signs in, instead of saving the video.
+     */
+    private static final Set<String> anonymousWatchPageVideoIds = newVideoIdSet();
+
+    /**
+     * Template of the action bar of the watch page, and of its collapsed version
+     * (compactify_video_action_bar.e).
+     */
+    private static final String VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar.e";
 
     private static volatile boolean runtimeInitialized = false;
     private static volatile long timedGhostUntilMs = 0L;
@@ -125,6 +150,20 @@ public final class GhostPlayPatch {
     };
 
     private GhostPlayPatch() {
+    }
+
+    /**
+     * @return A thread safe set that keeps the last {@link #MAX_TRACKED_GHOST_VIDEOS} video IDs.
+     */
+    private static Set<String> newVideoIdSet() {
+        return Collections.newSetFromMap(
+                Collections.synchronizedMap(new LinkedHashMap<>(32, 0.75f, true) {
+                    @Override
+                    protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                        return size() > MAX_TRACKED_GHOST_VIDEOS;
+                    }
+                })
+        );
     }
 
     private static void ensureRuntimeInitialized() {
@@ -345,17 +384,24 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * Marks a video that is about to open as a ghost video, so that its first requests are already protected.
+     */
+    static void prepareGhostLaunch(String videoId) {
+        ensureRuntimeInitialized();
+        markGhostVideo(videoId);
+        pendingGhostVideoId = videoId;
+        pendingGhostUntilMs = System.currentTimeMillis() + PENDING_LAUNCH_WINDOW_MS;
+        pendingToastVideoId = videoId;
+    }
+
+    /**
      * Launches a video directly in Ghost mode from a flyout menu or local history.
      */
     public static void playVideoInGhostMode(String videoId, long resumeMillis) {
         if (!Utils.isNotEmpty(videoId)) {
             return;
         }
-        ensureRuntimeInitialized();
-        markGhostVideo(videoId);
-        pendingGhostVideoId = videoId;
-        pendingGhostUntilMs = System.currentTimeMillis() + PENDING_LAUNCH_WINDOW_MS;
-        pendingToastVideoId = videoId;
+        prepareGhostLaunch(videoId);
 
         StringBuilder url = new StringBuilder("https://www.youtube.com/watch?v=").append(videoId);
         if (resumeMillis >= MIN_RESUME_POSITION_MS) {
@@ -363,7 +409,7 @@ public final class GhostPlayPatch {
         }
 
         boolean closeCurrent = !PlayerType.getCurrent().isNoneOrHidden();
-        LoadVideoPatch.openVideoIntent(url.toString(), closeCurrent);
+        LoadVideoPatch.openUrl(url.toString(), closeCurrent);
         scheduleButtonRefresh();
     }
 
@@ -549,10 +595,19 @@ public final class GhostPlayPatch {
         if (!isEnabled() || url == null || headers == null || headers.isEmpty()) {
             return headers;
         }
-        if (!Settings.GHOST_PLAY_ANONYMIZE_REQUESTS.get()) {
-            return headers;
-        }
         try {
+            // A search sent with the account is saved to its search history.
+            // Not a playback request, so it does not depend on the setting to anonymize them.
+            if (isSearchRequest(url)) {
+                if (!isSessionGhostActive()) {
+                    return headers;
+                }
+                Logger.printDebug(() -> "Search without the account in Ghost mode");
+                return stripAuthHeaders(headers);
+            }
+            if (!Settings.GHOST_PLAY_ANONYMIZE_REQUESTS.get()) {
+                return headers;
+            }
             return processRequestHeaders(
                     url,
                     headers,
@@ -652,8 +707,177 @@ public final class GhostPlayPatch {
                 || idMatched
                 || (isReelWatch && autoShorts)
                 || (pendingGhostActive && (videoId == null || videoId.isEmpty()));
+        if (!shouldAnonymize) {
+            return headers;
+        }
 
-        return shouldAnonymize ? stripAuthHeaders(headers) : headers;
+        if ((isNext || isGetWatch) && videoId != null && !videoId.isEmpty() && hasAuthorizationHeader(headers)) {
+            anonymousWatchPageVideoIds.add(videoId);
+        }
+        return stripAuthHeaders(headers);
+    }
+
+    private static boolean hasAuthorizationHeader(Map<String, String> headers) {
+        for (String key : headers.keySet()) {
+            if (HEADER_AUTHORIZATION.equalsIgnoreCase(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The watch page loaded without the account has a Save button that signs in, which opens the
+     * account switcher because an account is signed in. The button opens the Save to playlist panel
+     * of the app instead, which saves the video with the account.
+     */
+    public static byte[] restoreSaveButton(byte[] bytes) {
+        if (anonymousWatchPageVideoIds.isEmpty()
+                || !FeedVideoCardsPatch.getElementText(bytes).contains(VIDEO_ACTION_BAR_TEMPLATE)) {
+            return bytes;
+        }
+
+        try {
+            Element element = Element.parseFrom(bytes);
+            ComponentType componentType = element.getType().getComponentType();
+            ElementModel model = componentType.getModel();
+            ElementModel newModel;
+            if (model.hasVideoActionBarModel()) {
+                // Action bar that is not collapsed, such as on tablets.
+                VideoActionBarModel actionBarModel = model.getVideoActionBarModel();
+                VideoActionBarData data = actionBarModel.getVideoActionBarData();
+                List<VideoActionBarItem> actions = withSaveCommands(data.getActionsList());
+                if (actions == null) {
+                    return bytes;
+                }
+                newModel = model.toBuilder()
+                        .setVideoActionBarModel(actionBarModel.toBuilder()
+                                .setVideoActionBarData(data.toBuilder().clearActions().addAllActions(actions)))
+                        .build();
+            } else {
+                LockupModel lockupModel = model.getLockupModel();
+                LockupViewModelHolder viewModel = lockupModel.getViewModel();
+                VideoActionBarViewModel actionBar = viewModel.getVideoActionBarViewModel();
+                List<VideoActionBarItem> actions = withSaveCommands(actionBar.getActionsList());
+                if (actions == null) {
+                    return bytes;
+                }
+                newModel = model.toBuilder()
+                        .setLockupModel(lockupModel.toBuilder()
+                                .setViewModel(viewModel.toBuilder()
+                                        .setVideoActionBarViewModel(actionBar.toBuilder().clearActions().addAllActions(actions))))
+                        .build();
+            }
+
+            return element.toBuilder()
+                    .setType(element.getType().toBuilder()
+                            .setComponentType(componentType.toBuilder().setModel(newModel)))
+                    .build().toByteArray();
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "restoreSaveButton failure", ex);
+            return bytes;
+        }
+    }
+
+    /**
+     * @return The actions with the Save buttons that sign in changed, or null if no button changed.
+     */
+    @Nullable
+    private static List<VideoActionBarItem> withSaveCommands(List<VideoActionBarItem> actions) {
+        List<VideoActionBarItem> newActions = null;
+        for (int i = 0, count = actions.size(); i < count; i++) {
+            VideoActionBarItem action = actions.get(i);
+            VideoActionBarItemContent content = withSaveCommand(action.getContent());
+            if (content != action.getContent()) {
+                if (newActions == null) newActions = new ArrayList<>(actions);
+                newActions.set(i, action.toBuilder().setContent(content).build());
+            }
+        }
+        return newActions;
+    }
+
+    /**
+     * @return The same content if it has no Save button that signs in.
+     */
+    private static VideoActionBarItemContent withSaveCommand(VideoActionBarItemContent content) {
+        if (content.hasOverflow()) {
+            // The buttons of the minimal layout, and the items of its menu.
+            VideoActionBarOverflow overflow = content.getOverflow();
+            VideoActionBarOverflow.Builder builder = null;
+            for (int i = 0, count = overflow.getShownItemsCount(); i < count; i++) {
+                VideoActionBarItemContent item = withSaveCommand(overflow.getShownItems(i));
+                if (item != overflow.getShownItems(i)) {
+                    if (builder == null) builder = overflow.toBuilder();
+                    builder.setShownItems(i, item);
+                }
+            }
+            for (int i = 0, count = overflow.getMenuItemsCount(); i < count; i++) {
+                VideoActionBarItemContent item = withSaveCommand(overflow.getMenuItems(i));
+                if (item != overflow.getMenuItems(i)) {
+                    if (builder == null) builder = overflow.toBuilder();
+                    builder.setMenuItems(i, item);
+                }
+            }
+            return builder == null ? content : content.toBuilder().setOverflow(builder).build();
+        }
+
+        if (!content.hasSaveButton()) {
+            return content;
+        }
+
+        AddToPlaylistButtonViewModel saveButton = content.getSaveButton();
+        ToggleButtonViewModel toggleButton = saveButton.getToggleButtonViewModel().getToggleButtonViewModel();
+        ButtonViewModel defaultButton = toggleButton.getDefaultButtonViewModel().getButtonViewModel();
+        String videoId = signInVideoId(defaultButton.getOnTap());
+        if (videoId == null || !anonymousWatchPageVideoIds.contains(videoId)) {
+            return content;
+        }
+
+        Logger.printDebug(() -> "Save button opens the Save to playlist panel: " + videoId);
+        // The panel saves with the account, as on the page loaded with the account.
+        InnertubeCommandHolder saveCommand = InnertubeCommandHolder.newBuilder()
+                .setInnertubeCommand(InnertubeCommand.newBuilder()
+                        .setAddToPlaylistEndpoint(AddToPlaylistEndpoint.newBuilder().setVideoId(videoId)))
+                .build();
+        ToggleButtonViewModel.Builder newToggleButton = toggleButton.toBuilder()
+                .setDefaultButtonViewModel(toggleButton.getDefaultButtonViewModel().toBuilder()
+                        .setButtonViewModel(defaultButton.toBuilder().setOnTap(saveCommand)));
+        if (toggleButton.hasToggledButtonViewModel()) {
+            // Shown once the video is saved.
+            ButtonViewModel toggledButton = toggleButton.getToggledButtonViewModel().getButtonViewModel();
+            newToggleButton.setToggledButtonViewModel(toggleButton.getToggledButtonViewModel().toBuilder()
+                    .setButtonViewModel(toggledButton.toBuilder().setOnTap(saveCommand)));
+        }
+        return content.toBuilder()
+                .setSaveButton(saveButton.toBuilder()
+                        .setToggleButtonViewModel(saveButton.getToggleButtonViewModel().toBuilder()
+                                .setToggleButtonViewModel(newToggleButton)))
+                .build();
+    }
+
+    /**
+     * @return The video of the watch page that the command signs in to, or null if the command does not sign in.
+     */
+    @Nullable
+    private static String signInVideoId(InnertubeCommandHolder command) {
+        List<InnertubeCommandHolder> commands = command.hasSerialCommand()
+                ? command.getSerialCommand().getCommandsList()
+                : Collections.singletonList(command);
+        for (InnertubeCommandHolder holder : commands) {
+            InnertubeCommand innertubeCommand = holder.getInnertubeCommand();
+            if (innertubeCommand.hasSignInEndpoint()) {
+                String videoId = innertubeCommand.getSignInEndpoint().getNextEndpoint().getWatchEndpoint().getVideoId();
+                return videoId.isEmpty() ? null : videoId;
+            }
+        }
+        return null;
+    }
+
+    static boolean isSearchRequest(String url) {
+        String path = extractPath(url);
+        return path != null && path.equals(INNERTUBE_PATH + "search");
     }
 
     private static boolean isAuthOrVisitorHeader(String key) {
@@ -860,6 +1084,7 @@ public final class GhostPlayPatch {
     // Test hooks (package-private).
     static void resetForTests() {
         ghostVideoIds.clear();
+        anonymousWatchPageVideoIds.clear();
         timedGhostUntilMs = 0L;
         pendingGhostVideoId = null;
         pendingGhostUntilMs = 0L;

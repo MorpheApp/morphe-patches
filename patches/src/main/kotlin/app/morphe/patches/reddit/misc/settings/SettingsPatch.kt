@@ -7,7 +7,6 @@
 
 package app.morphe.patches.reddit.misc.settings
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -17,13 +16,12 @@ import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.string
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
@@ -45,16 +43,14 @@ import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
-import app.morphe.patches.shared.misc.bridge.addBridge
 import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
+import app.morphe.patches.shared.misc.settings.settingsSearchResources
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 internal const val EXTENSION_CLASS =
@@ -111,7 +107,8 @@ val settingsPatch = patch(
                         "morphe_settings_custom_checkmark.xml",
                         "morphe_settings_custom_checkmark_bold.xml",
                         "morphe_settings_icon_reddit.xml"
-                    )
+                    ),
+                    *settingsSearchResources
                 )
             }
         }
@@ -270,28 +267,8 @@ val settingsPatch = patch(
         }
 
         PreferenceDestinationLegacyFingerprint.let {
-            // Fragment.requireActivity()
-            val getActivityMethod = Fingerprint(
-                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                returnType = RedditActivityFingerprint.originalClassDef.type,
-                parameters = listOf(),
-                filters = listOf(
-                    string(" not attached to an activity.")
-                )
-            ).method
-
-            val startActivityMethod = Fingerprint(
-                definingClass = getActivityMethod.definingClass,
-                returnType = "V",
-                parameters = listOf(
-                    "Landroid/content/Intent",
-                    "I",
-                    "Landroid/os/Bundle;"
-                ),
-                filters = listOf(
-                    string(" not attached to Activity"),
-                )
-            ).method
+            val getActivityMethod = FragmentRequireActivityFingerprint.method
+            val startActivityMethod = FragmentStartActivityForResultFingerprint.method
 
             it.method.cloneParameters().addInstructionsWithLabels(
                 0,
@@ -337,28 +314,17 @@ val settingsPatch = patch(
 
         // Override finish() to show the restart dialog when closing the settings.
         WebBrowserActivityOnCreateFingerprint.classDef.let { activityClass ->
-            ImmutableMethod(
-                activityClass.type,
-                "finish",
-                emptyList(),
-                "V",
-                AccessFlags.PUBLIC.value,
-                null,
-                null,
-                MutableMethodImplementation(2)
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { p0 }, $EXTENSION_CLASS->handleFinish(Landroid/app/Activity;)Z
-                        move-result v0
-                        if-nez v0, :handled
-                        invoke-super { p0 }, ${activityClass.superclass}->finish()V
-                        :handled
-                        return-void
-                    """
-                )
-            }.let(activityClass.methods::add)
+            activityClass.addMethod(
+                name = "finish",
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_CLASS->handleFinish(Landroid/app/Activity;)Z
+                    move-result v0
+                    if-nez v0, :handled
+                    invoke-super { p0 }, ${activityClass.superclass}->finish()V
+                    :handled
+                    return-void
+                """
+            )
         }
     }
 }
@@ -382,10 +348,7 @@ private fun addComposeSettingRow() {
         addPatchInterface(
             EXTENSION_SETTING_ROW_INTERFACE,
             "patch_getKey",
-            """
-                iget-object v0, p0, $keyField
-                return-object v0
-            """
+            keyField
         )
 
         // A shallow copy keeps the section, the order and the content of the original row.
@@ -496,7 +459,7 @@ private fun MutableMethod.overrideForMorpheRow(
  */
 private fun implementSettingIconComposable() {
     val iconDataType = IconDataToStringFingerprint.originalClassDef.type
-    val iconComposable = IconComposableFingerprint(iconDataType).originalMethod
+    val iconComposable = IconComposableFingerprint.originalMethod
     val composerType = iconComposable.parameterTypes[5]
 
     mutableClassDefBy(EXTENSION_CLASS).apply {
@@ -504,12 +467,11 @@ private fun implementSettingIconComposable() {
         methods.remove(placeholder)
 
         // Parameters: composer, drawable resource id.
-        addBridge(
-            placeholder.name,
-            listOf("Ljava/lang/Object;", "I"),
-            "V",
-            11,
-            """
+        addMethod(
+            name = placeholder.name,
+            accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
+            parameters = listOf("Ljava/lang/Object;", "I"),
+            smali = """
                 new-instance v0, $iconDataType
                 const-wide v1, $SETTING_ICON_SIZE
                 const/4 v3, 0x0
@@ -527,8 +489,7 @@ private fun implementSettingIconComposable() {
                 const/16 v8, 0x1c
                 invoke-static/range { v0 .. v8 }, $iconComposable
                 return-void
-            """,
-            placeholder.accessFlags
+            """
         )
     }
 }

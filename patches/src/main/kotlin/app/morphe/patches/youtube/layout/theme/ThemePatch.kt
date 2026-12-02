@@ -38,6 +38,7 @@ import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.layout.theme.patchedThemeColorDark
 import app.morphe.patches.shared.layout.theme.patchedThemeColorLight
 import app.morphe.patches.shared.layout.theme.usePatchedThemeColor
+import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -46,11 +47,16 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
+import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -59,9 +65,13 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.LayoutConstructorFingerprint
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
+
+private const val DESCRIPTION_FADE_FILTER =
+    $$"Lapp/morphe/extension/youtube/patches/theme/ThemePatch$DescriptionFadeFilter;"
 
 /** The background of the light theme, and also the white the app draws over a video. */
 private const val STATIC_WHITE_COLOR_NAME = "yt_white1"
@@ -386,6 +396,11 @@ val themePatch = baseThemePatch(
             settingsPatch,
             seekbarColorPatch,
             versionCheckPatch,
+            // The fade of the collapsed description is removed.
+            lithoFilterPatch,
+            // The system bars of the Shorts player get the dark theme color.
+            navigationBarHookPatch,
+            playerTypeHookPatch,
             baseThemeResourcePatch(
                 includeLightColor = true,
                 colorNamesDark = youTubeColorNamesDark,
@@ -404,6 +419,35 @@ val themePatch = baseThemePatch(
     executeBlock = {
         // The feed video cards have the same color as backgrounds that are themed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getFeedCardColor(Landroid/graphics/drawable/Drawable;I)I")
+
+        // The fade at the end of the collapsed description is removed with a theme color.
+        addLithoFilter(DESCRIPTION_FADE_FILTER)
+
+        // The view below the ambient mode image is always black, and 21.47+ shows it behind the whole watch page.
+        // The extension also screens the ambient mode image and its scrim, which fade to black, with the same color.
+        CinematicBackgroundPropertyFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[1].index
+                val instruction = getInstruction<FiveRegisterInstruction>(index)
+                val containerRegister = instruction.registerC
+                val colorRegister = instruction.registerD
+
+                addInstructions(
+                    index,
+                    """
+                        invoke-static { v$containerRegister, v$colorRegister }, $EXTENSION_CLASS->getCinematicBackgroundColor(Landroid/widget/FrameLayout;I)I
+                        move-result v$colorRegister
+                    """
+                )
+            }
+        }
+
+        // The Shorts player is always dark, so its system bars get the dark theme color with any app theme.
+        // Before the other hooks of the navigation bar, so the glass navigation bar gets the color as well.
+        addBottomBarContainerHook(
+            descriptor = "$EXTENSION_CLASS->setShortsSystemBarsColor(Landroid/view/View;)V",
+            highPriority = true
+        )
 
         // A patched theme color cannot be changed, so there is nothing to select.
         val colorPreferences = if (usePatchedThemeColor) {
@@ -590,6 +634,17 @@ val themePatch = baseThemePatch(
 
         if (is_21_08_or_greater && !is_21_35_or_greater) {
             CarbonColorThemeFeatureFlagFingerprint.matchAll().forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    false
+                )
+            }
+        }
+
+        // The color the server sends for a page is neither a color resource nor a Litho color, and it replaces
+        // the color of the theme. Without it, the page shows the base background of the theme.
+        if (is_21_44_or_greater) {
+            PageServerBackgroundColorFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
                     false

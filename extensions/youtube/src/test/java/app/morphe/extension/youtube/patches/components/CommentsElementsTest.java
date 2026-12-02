@@ -11,6 +11,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
+import androidx.annotation.Nullable;
+
 import org.junit.Test;
 
 import java.util.Collections;
@@ -21,7 +23,10 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselIte
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselItemViewModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CarouselTitleDatas;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChipBarModel;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedReplies;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CollapsedRepliesElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeaserAuthor;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentThreadModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeaserCarouselItemViewModel;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentTeasers;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.CommentsEntryPointTeaserViewModel;
@@ -37,6 +42,10 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SortOptions;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.Type;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.VideoMetadataCarouselModel;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ViewModel;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ViewRepliesButtonState;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ViewRepliesButtonViewModel;
+import app.morphe.extension.youtube.innertube.NextResponseOuterClass.YoutubeModel;
 
 public class CommentsElementsTest {
 
@@ -53,6 +62,62 @@ public class CommentsElementsTest {
     private static NewElement element(Model model) {
         return NewElement.newBuilder().setType(Type.newBuilder().setComponentType(
                 ComponentType.newBuilder().setModel(model))).build();
+    }
+
+    private static NewElement repliesButton(String commentId, int state, @Nullable NewElement collapsed) {
+        var button = ViewRepliesButtonViewModel.newBuilder().setCommentId(commentId)
+                .setState(ViewRepliesButtonState.newBuilder().setType(state));
+        if (collapsed != null) {
+            button.setCollapsedReplies(CollapsedReplies.newBuilder().setElement(
+                    CollapsedRepliesElement.newBuilder().setNewElement(collapsed)));
+        }
+        return element(Model.newBuilder().setYoutubeModel(YoutubeModel.newBuilder().setViewModel(
+                ViewModel.newBuilder().setViewRepliesButtonViewModel(button))).build());
+    }
+
+    private static NewElement collapsedOf(NewElement element) {
+        return element.getType().getComponentType().getModel().getYoutubeModel().getViewModel()
+                .getViewRepliesButtonViewModel().getCollapsedReplies().getElement().getNewElement();
+    }
+
+    @Test
+    public void removesCollapsedReplies() {
+        var closed = repliesButton("a", 0, null);
+
+        assertEquals(closed, CommentsElements.setRepliesCollapse(repliesButton("a", 0, closed), false));
+        assertNull(CommentsElements.setRepliesCollapse(closed, false));
+        assertNull(CommentsElements.setRepliesCollapse(chipBar(0, option(false)), false));
+    }
+
+    @Test
+    public void addsCollapsedReplies() {
+        var closed = repliesButton("b", 0, null);
+        var more = repliesButton("b", 1, null);
+
+        // The button that the replies are collapsed to is not known.
+        assertNull(CommentsElements.setRepliesCollapse(more, true));
+
+        assertEquals(closed, collapsedOf(CommentsElements.setRepliesCollapse(closed, true)));
+        assertEquals(closed, collapsedOf(CommentsElements.setRepliesCollapse(more, true)));
+        assertNull(CommentsElements.setRepliesCollapse(repliesButton("c", 1, null), true));
+        assertNull(CommentsElements.setRepliesCollapse(repliesButton("b", 1, closed), true));
+    }
+
+    private static NewElement commentThread(int threadStyle) {
+        return element(Model.newBuilder().setCommentThreadModel(
+                CommentThreadModel.newBuilder().setThreadStyle(threadStyle)).build());
+    }
+
+    @Test
+    public void removesReplyShortening() {
+        var container = NewElement.newBuilder().addChildElements(commentThread(1)).build();
+
+        var result = CommentsElements.removeReplyShortening(container);
+
+        assertNotNull(result);
+        assertEquals(commentThread(0), result.getChildElements(0));
+        assertNull(CommentsElements.removeReplyShortening(commentThread(0)));
+        assertNull(CommentsElements.removeReplyShortening(chipBar(0, option(false))));
     }
 
     private static NewElement chipBar(int defaultIndex, FilterOptions... options) {

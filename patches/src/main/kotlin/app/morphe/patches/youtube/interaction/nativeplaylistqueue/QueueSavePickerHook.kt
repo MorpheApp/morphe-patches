@@ -24,8 +24,7 @@ private const val LIST = "Ljava/util/List;"
 internal fun installQueueSavePicker(endpointType: String) {
     installQueueSaveFeedback(endpointType)
 
-    val request = QueueSaveRequestFingerprint.originalClassDef
-    val picker = queueSavePickerFingerprint(request.type).match()
+    val picker = QueueSavePickerFingerprint.match()
     val factory = queueSavePickerFactoryFingerprint(
         picker.originalClassDef.type, endpointType
     ).match()

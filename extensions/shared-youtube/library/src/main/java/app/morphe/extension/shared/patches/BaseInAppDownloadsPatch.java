@@ -45,6 +45,7 @@ import app.morphe.extension.shared.innertube.Offline.OfflineVideoEndpoint;
 import app.morphe.extension.shared.innertube.Offline.OfflineabilityContainer;
 import app.morphe.extension.shared.innertube.Offline.OfflineabilityRenderer;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerGestureConfig;
+import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.VideoDetails;
 import app.morphe.extension.shared.innertube.SavedVideo.OfflineState;
 import app.morphe.extension.shared.innertube.SavedVideo.OfflineStateAction;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
@@ -78,7 +79,7 @@ public class BaseInAppDownloadsPatch {
      * Clients that answer with stream urls, which the app can save.
      * The visionOS streams need no JavaScript challenge, whose unsolved streams the server sends slowly.
      */
-    protected static final List<ClientType> DOWNLOAD_CLIENTS = List.of(
+    public static final List<ClientType> DOWNLOAD_CLIENTS = List.of(
             ClientType.VISIONOS_1_03,
             ClientType.VISIONOS_1_02,
             ClientType.ANDROID_VR_DASH,
@@ -431,7 +432,7 @@ public class BaseInAppDownloadsPatch {
     /**
      * @return If the codec is a 10-bit HDR codec, which more devices cannot decode.
      */
-    private static boolean isHdrCodec(String codec) {
+    public static boolean isHdrCodec(String codec) {
         return codec.startsWith("vp9.2") || codec.startsWith("vp09.02")
                 || (codec.startsWith("av01") && codec.contains(".10"));
     }
@@ -565,7 +566,8 @@ public class BaseInAppDownloadsPatch {
      * Injection point.
      * <p>
      * Called off the main thread with the player response the app saves a video with.
-     * If the server declines to save the video, the streams are fetched with another client.
+     * If the server declines to save the video, or allows it but has no formats the app can save,
+     * the streams are fetched with another client.
      *
      * @param playerResponse Player response proto of the video.
      * @param saveStoryboards If the saved video needs the storyboards, which the seekbar thumbnails are made of.
@@ -591,11 +593,16 @@ public class BaseInAppDownloadsPatch {
 
             final boolean allowed = original.getOfflineState().getActionValue()
                     == OfflineStateAction.OFFLINE_STATE_ACTION_OK_VALUE;
-            if (allowed && original.getStreamingData().getAdaptiveFormatsCount() > 0) {
+            final int adaptiveFormatsCount = original.getStreamingData().getAdaptiveFormatsCount();
+            final int savableFormatsCount = countSavableFormats(original.getStreamingData());
+            if (allowed && adaptiveFormatsCount > 0 && savableFormatsCount > 0) {
                 if (!videoId.isEmpty()) {
                     SponsorBlockOfflineStorage.fetchAndSaveSegments(videoId);
                 }
                 return null;
+            }
+            if (allowed && adaptiveFormatsCount > 0) {
+                Logger.printDebug(() -> "Allowed offline player response has no savable formats, replacing: " + videoId);
             }
 
             if (videoId.isEmpty()) {
@@ -620,7 +627,13 @@ public class BaseInAppDownloadsPatch {
             // The video details of other clients lack the music video type, and YouTube Music
             // then shows a black player background instead of the colors of the album artwork.
             // The video details of the app's own response are kept, including the fields the proto does not declare.
-            builder.setVideoDetails(original.getVideoDetails());
+            // YouTube Music declines with only the video id, and fills in the rest of the video details itself.
+            VideoDetails details = original.getVideoDetails();
+            final int replacementLength = builder.getVideoDetails().getLengthSeconds();
+            if (details.getLengthSeconds() <= 0 && replacementLength > 0) {
+                details = details.toBuilder().setLengthSeconds(replacementLength).build();
+            }
+            builder.setVideoDetails(details);
             if (builder.hasCaptions()) {
                 builder.setCaptions(srv3Captions(builder.getCaptions()));
             }

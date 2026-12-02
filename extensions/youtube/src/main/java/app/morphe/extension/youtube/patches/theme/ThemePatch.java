@@ -21,6 +21,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -31,6 +32,9 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.Spinner;
 
 import androidx.annotation.ColorInt;
@@ -54,13 +58,20 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
+import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
+import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.patches.components.Filter;
+import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
+import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
 public class ThemePatch extends BaseThemePatch {
@@ -90,6 +101,25 @@ public class ThemePatch extends BaseThemePatch {
     private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
 
     /**
+     * The view the app dims the status bar with, drawn over the Shorts player.
+     */
+    private static final int STATUS_BAR_VIEW_ID = ResourceUtils.getIdentifier(ResourceType.ID, "global_status_bar_view");
+
+    private static final int PIVOT_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "pivot_bar");
+
+    /**
+     * The container of the app below the navigation bar, whose background shows around the system navigation
+     * buttons.
+     */
+    private static final int PLAYER_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID,
+            "slim_status_bar_player_container");
+
+    /**
+     * The container of the navigation bar whose system bars of the Shorts player are colored.
+     */
+    private static WeakReference<View> shortsSystemBarsContainer = new WeakReference<>(null);
+
+    /**
      * Injection point.
      * <p>
      * Called with the original color of a Litho background drawable, before {@link #getValue(int)}.
@@ -100,6 +130,9 @@ public class ThemePatch extends BaseThemePatch {
         try {
             if (color == DARK_CHIP_AND_CARD_COLOR
                     && !ThemeColorPatch.isAppDefaultColor()
+                    // A feed without cards has this color only in places that are themed,
+                    // such as the header of the Shorts shelf.
+                    && (!FeedCardLayoutPatch.isPatchIncluded() || FeedCardLayoutPatch.feedShowsCards())
                     && isFeedItem(drawable)) {
                 // Only exact colors are themed. The lowest bit of green is not visible, and blue is not used
                 // because the feed card layout hook flips its lowest bit, which would undo the change.
@@ -109,6 +142,225 @@ public class ThemePatch extends BaseThemePatch {
             Logger.printException(() -> "getFeedCardColor failure", ex);
         }
         return color;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The Shorts player is always dark, so its status bar and navigation bar get the dark theme color,
+     * whatever theme the app shows. The app draws the player behind the status bar with a black background,
+     * gives the navigation bar a plain color, which with the light theme is a dark color of its own, and
+     * shows the background of the app below the navigation bar, around the system navigation buttons.
+     * The view the app dims the status bar with is empty and drawn over the player, and the app keeps writing
+     * the dimming into its background, so the color is its foreground.
+     * With the dark color of the app, the bars keep the colors of the app.
+     * The icons of the status bar follow the color, see {@link #setShortsStatusBarIcons(View, boolean, Boolean, int)}.
+     * The opaque navigation bar style paints the bars itself.
+     */
+    public static void setShortsSystemBarsColor(View bottomBarContainer) {
+        try {
+            if (Settings.NAVIGATION_BAR_STYLE.get() == NavigationBarStyle.OPAQUE
+                    || bottomBarContainer == shortsSystemBarsContainer.get()) {
+                return;
+            }
+            shortsSystemBarsContainer = new WeakReference<>(bottomBarContainer);
+
+            final boolean appDarkColor = ThemeColorPatch.isAppDefaultDarkColor();
+            final int color = appDarkColor ? Color.BLACK : ThemeUtils.getThemeDarkColor();
+            View root = bottomBarContainer.getRootView();
+
+            View statusBarView = root.findViewById(STATUS_BAR_VIEW_ID);
+            if (statusBarView != null) {
+                Drawable foreground = appDarkColor ? null : new ColorDrawable(color);
+                // The icons the app showed before they were changed for the Shorts player.
+                Boolean[] appDarkIcons = {null};
+                statusBarView.getViewTreeObserver().addOnPreDrawListener(() -> {
+                    final boolean open = ShortsPlayerState.isOpen();
+                    if (foreground != null) {
+                        final Drawable current = statusBarView.getForeground();
+                        if (open && current != foreground) {
+                            statusBarView.setForeground(foreground);
+                        } else if (!open && current == foreground) {
+                            statusBarView.setForeground(null);
+                        }
+                    }
+                    appDarkIcons[0] = setShortsStatusBarIcons(statusBarView, open, appDarkIcons[0], color);
+                    return true;
+                });
+            }
+
+            if (appDarkColor) {
+                return;
+            }
+
+            View pivotBar = bottomBarContainer.findViewById(PIVOT_BAR_ID);
+            if (pivotBar != null) {
+                // Only a plain color, so the background of other navigation bar styles, such as the glass, stays.
+                keepShortsBackground(pivotBar, color, true);
+            }
+
+            View playerContainer = root.findViewById(PLAYER_CONTAINER_ID);
+            if (playerContainer != null) {
+                keepShortsBackground(playerContainer, color, false);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setShortsSystemBarsColor failure", ex);
+        }
+    }
+
+    /**
+     * Gives a view the dark theme color as its background while the Shorts player is open.
+     *
+     * @param plainColorOnly If only a plain color background of the app is replaced.
+     */
+    private static void keepShortsBackground(View view, @ColorInt int color, boolean plainColorOnly) {
+        Drawable background = new ColorDrawable(color);
+        // The background the app gave the view, put back when the Shorts player closes,
+        // in case the app does not give the view a new one.
+        Drawable[] appBackground = {null};
+        view.getViewTreeObserver().addOnPreDrawListener(() -> {
+            final Drawable current = view.getBackground();
+            if (ShortsPlayerState.isOpen()) {
+                if (current != background && (!plainColorOnly || current instanceof ColorDrawable)) {
+                    appBackground[0] = current;
+                    view.setBackground(background);
+                }
+            } else if (current == background) {
+                view.setBackground(appBackground[0]);
+            }
+            return true;
+        });
+    }
+
+    /**
+     * Gives the status bar the icons with the higher contrast ratio on its color while the Shorts player is open,
+     * as defined by WCAG, and gives it the icons the app showed again when the player closes. The app keeps
+     * the icons of its theme over the player, such as the dark icons of the light theme over the black player.
+     * Also used by the opaque navigation bar style, which paints the status bar black over the Shorts player.
+     *
+     * @param color        The color behind the status bar while the Shorts player is open.
+     * @param appDarkIcons If the app showed dark icons before they were changed for the Shorts player,
+     *                     or null if they were not changed.
+     * @return The value of appDarkIcons for the next call.
+     */
+    @Nullable
+    @SuppressWarnings("deprecation")
+    public static Boolean setShortsStatusBarIcons(View view, boolean shortsOpen, @Nullable Boolean appDarkIcons,
+                                                  @ColorInt int color) {
+        if (!shortsOpen && appDarkIcons == null) {
+            return null;
+        }
+
+        final boolean darkIcons;
+        if (shortsOpen) {
+            // The icons are black or white, and the relative luminance of black is 0.
+            final float background = Color.luminance(color) + 0.05f;
+            darkIcons = background / 0.05f > 1.05f / background;
+        } else {
+            darkIcons = appDarkIcons;
+        }
+
+        final boolean currentDarkIcons;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = view.getWindowInsetsController();
+            if (controller == null) return appDarkIcons;
+
+            final int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
+            currentDarkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
+            if (currentDarkIcons != darkIcons) {
+                controller.setSystemBarsAppearance(darkIcons ? lightBars : 0, lightBars);
+            }
+        } else {
+            View decorView = view.getRootView();
+            final int flags = decorView.getSystemUiVisibility();
+            currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+            if (currentDarkIcons != darkIcons) {
+                decorView.setSystemUiVisibility(darkIcons
+                        ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                        : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+            }
+        }
+
+        if (!shortsOpen) {
+            return null;
+        }
+        // The icons of the app are those before the first change.
+        if (appDarkIcons == null && currentDarkIcons != darkIcons) {
+            return currentDarkIcons;
+        }
+        return appDarkIcons;
+    }
+
+    /**
+     * Screens the ambient mode image and its scrim with the dark theme color, see {@link #getCinematicBackgroundColor}.
+     */
+    @Nullable
+    private static ColorMatrixColorFilter cinematicThemeFilter;
+
+    /**
+     * Injection point.
+     * <p>
+     * The view below the ambient mode image of the watch page is always black. 21.47+ shows it behind the whole
+     * watch page, where older versions show the background of the theme, so it gets the selected dark theme color.
+     * The ambient mode image and its scrim fade to black at their bottom edge, so they are screened with the
+     * same color: black becomes the theme color and light colors stay almost the same, so the ambient light
+     * fades into the background instead of ending at a black edge.
+     */
+    @ColorInt
+    public static int getCinematicBackgroundColor(FrameLayout container, @ColorInt int color) {
+        final boolean themed = color == Color.BLACK && Utils.isDarkModeEnabled()
+                && !ThemeColorPatch.isAppDefaultColor();
+        if (!themed && cinematicThemeFilter == null) {
+            return color;
+        }
+
+        try {
+            if (cinematicThemeFilter == null) {
+                final int theme = ThemeUtils.getThemeDarkColor();
+                final float red = Color.red(theme);
+                final float green = Color.green(theme);
+                final float blue = Color.blue(theme);
+                // Screen blend: channel * (1 - theme / 255) + theme.
+                cinematicThemeFilter = new ColorMatrixColorFilter(new float[]{
+                        1 - red / 255, 0, 0, 0, red,
+                        0, 1 - green / 255, 0, 0, green,
+                        0, 0, 1 - blue / 255, 0, blue,
+                        0, 0, 0, 1, 0
+                });
+            }
+
+            for (int i = 0, count = container.getChildCount(); i < count; i++) {
+                if (container.getChildAt(i) instanceof ImageView image
+                        && (themed || image.getColorFilter() == cinematicThemeFilter)) {
+                    image.setColorFilter(themed ? cinematicThemeFilter : null);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getCinematicBackgroundColor failure", ex);
+        }
+
+        return themed ? ThemeUtils.getThemeDarkColor() : color;
+    }
+
+    /**
+     * Removes the fade at the end of the collapsed text of a description, an image of the description element
+     * with a gradient into the background color of the app. The app does not give the element the selected
+     * background color, so with a theme color the fade shows as a band over the end of the text.
+     */
+    public static final class DescriptionFadeFilter extends Filter {
+        private static final String DESCRIPTION_TEXT_PATH = "description_rich_text_list.e";
+
+        public DescriptionFadeFilter() {
+            addPathCallbacks(new StringFilterGroup(null, "gradient_container.e"));
+        }
+
+        @Override
+        public boolean isFiltered(ContextInterface contextInterface, String identifier, String accessibility,
+                                  CharSequence path, byte[] buffer, BufferAsciiStrings asciiStrings,
+                                  StringFilterGroup matchedGroup, FilterContentType contentType,
+                                  int contentIndex) {
+            return !ThemeColorPatch.isAppDefaultColor() && Utils.contains(path, DESCRIPTION_TEXT_PATH);
+        }
     }
 
     /**

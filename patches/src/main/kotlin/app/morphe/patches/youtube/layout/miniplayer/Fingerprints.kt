@@ -23,6 +23,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.video.information.PlaybackStartDescriptorToStringFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -219,10 +220,14 @@ internal object MiniplayerRectDragFieldsNameFingerprint : Fingerprint (
     )
 )
 
+/**
+ * Class that positions the floating miniplayer.
+ */
+internal fun miniplayerControllerType() =
+    MiniplayerRectDragFieldsNameFingerprint.instructionMatches[1].fieldReference.definingClass
+
 internal object MiniplayerHorizontalRepositionFingerprint : Fingerprint(
-    definingClass = {
-        MiniplayerRectDragFieldsNameFingerprint.instructionMatches[1].fieldReference.definingClass
-    },
+    definingClass = { miniplayerControllerType() },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Landroid/graphics/Rect;"),
@@ -260,15 +265,125 @@ internal object MiniplayerOffscreenRectValidatorFingerprint : Fingerprint (
 )
 
 internal object MiniplayerOffscreenHandlerFingerprint : Fingerprint(
-    definingClass = {
-        MiniplayerRectDragFieldsNameFingerprint.instructionMatches[1].fieldReference.definingClass
-    },
+    definingClass = { miniplayerControllerType() },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("I", "I", "I", "I"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/graphics/Rect;"),
         methodCall(opcode = Opcode.INVOKE_VIRTUAL, smali = "Landroid/graphics/Rect;->set(IIII)V")
+    )
+)
+
+/**
+ * Moves the miniplayer to a corner, such as after it is dropped:
+ * `w(corner) { rect.set(cornerRect(corner)); animator.start(); }`
+ *
+ * 21.45 and lower.
+ */
+internal object MiniplayerSnapToCornerLegacyFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("L"),
+            returnType = "Landroid/graphics/Rect;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            smali = "Landroid/animation/ValueAnimator;->start()V",
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * Moves the miniplayer to a corner, such as after it is dropped:
+ * `w(corner) { animateTo(cornerRect(corner), false, true); }`
+ *
+ * 21.46+.
+ */
+internal object MiniplayerSnapToCornerFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("L"),
+            returnType = "Landroid/graphics/Rect;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("Landroid/graphics/Rect;", "Z", "Z"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Sets the size of the area the miniplayer is in, and moves the miniplayer to its corner.
+ */
+internal object MiniplayerLayoutFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        methodCall(
+            definingClass = "this",
+            parameters = listOf(),
+            returnType = "Landroid/graphics/Rect;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = "this",
+            parameters = listOf("Landroid/graphics/Rect;"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Moves the miniplayer to its corner again, such as after the navigation bar
+ * hides or shows while scrolling.
+ */
+internal object MiniplayerBottomBarChangeFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = $$"Lj$/util/Optional;"
+        ),
+        checkCast("Landroid/graphics/Rect;")
+    )
+)
+
+/**
+ * Fling of the miniplayer, which chooses the corner to move to from the fling direction.
+ * Some versions have it in onFling, and others in a method that onFling calls.
+ * The last two parameters are the fling velocity.
+ */
+internal object MiniplayerFlingFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/Math;->atan2(DD)D"),
+        literal(-135.0), // Fling angle of a corner.
+        methodCall(smali = $$"Lj$/util/Optional;->empty()Lj$/util/Optional;")
     )
 )
 
@@ -363,6 +478,22 @@ internal object MiniplayerModernActionButtonFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "modern_miniplayer_overlay_action_button"),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterWithin(5))
+    )
+)
+
+internal object MiniplayerModernOverlayInflationFingerprint : Fingerprint(
+    classFingerprint = MiniplayerModernViewParentFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.LAYOUT, "modern_miniplayer_controls_overlay"),
+        methodCall(
+            definingClass = "Landroid/view/LayoutInflater;",
+            name = "inflate",
+            returnType = "Landroid/view/View;",
+            location = MatchAfterWithin(6)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
     )
 )
 
@@ -589,5 +720,65 @@ internal object BottomUiContainerReportHeightFingerprint : Fingerprint(
     parameters = listOf("I"),
     filters = listOf(
         methodCall(parameters = listOf("L", "I"), returnType = "V")
+    )
+)
+
+/**
+ * End of the animation of a horizontal drag of the miniplayer.
+ * It is in the class of the method that [MiniplayerHorizontalDragPlaybackFingerprint] calls.
+ */
+internal object MiniplayerHorizontalDragAnimationEndFingerprint : Fingerprint(
+    definingClass = { MiniplayerHorizontalDragPlaybackFingerprint.instructionMatches[2].methodReference.definingClass },
+    name = "onAnimationEnd",
+    filters = listOf(
+        // Updates the corner of the miniplayer from where it is now.
+        methodCall(
+            definingClass = { miniplayerControllerType() },
+            parameters = listOf(),
+            returnType = "V"
+        )
+    )
+)
+
+/** Presence bit of the start paused field of the playback start descriptor proto. */
+private const val START_PAUSED_PRESENCE_BIT = 0x4000L
+
+/** Presence bit of the start position field of the playback start descriptor proto. */
+private const val START_POSITION_PRESENCE_BIT = 0x200L
+
+/** Starts the video paused. Used by the native startup miniplayer of YouTube Premium. */
+internal object PlaybackStartDescriptorStartPausedFingerprint : Fingerprint(
+    classFingerprint = PlaybackStartDescriptorToStringFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        literal(START_PAUSED_PRESENCE_BIT),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z")
+    )
+)
+
+/** Sets the start position in milliseconds. */
+internal object PlaybackStartDescriptorStartPositionFingerprint : Fingerprint(
+    classFingerprint = PlaybackStartDescriptorToStringFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        literal(START_POSITION_PRESENCE_BIT),
+        fieldAccess(opcode = Opcode.IPUT_WIDE, type = "J")
+    )
+)
+
+/** Builds a playback start descriptor from a command, a local proto or a list of video IDs. */
+internal object PlaybackStartDescriptorBuilderFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf(),
+    filters = listOf(
+        string("Only one of localProto, command, videoIdList can be set"),
+        // Video ID list.
+        fieldAccess(definingClass = "this", opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;"),
+        methodCall(definingClass = "Ljava/util/List;", name = "get")
     )
 )

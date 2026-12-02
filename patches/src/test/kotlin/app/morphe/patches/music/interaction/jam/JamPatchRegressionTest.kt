@@ -13,6 +13,7 @@ import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -42,7 +43,7 @@ class JamPatchRegressionTest {
                 val presenter = PlayerMetadataViewsFingerprint.matchSingle().originalClassDef
                 val controls = PlaybackControlViewsFingerprint.matchSingle().originalClassDef
                 val miniClicks = playbackButtonClickFingerprint(presenter.type).matchAll()
-                val fullClicks = playbackControlsClickFingerprint(controls.type).matchAll()
+                val fullClicks = PlaybackControlsClickFingerprint.matchAll()
                 for (click in miniClicks + fullClicks) {
                     assertTrue(ui.buttons.any { it.click == click.originalMethod })
                 }
@@ -133,12 +134,11 @@ class JamPatchRegressionTest {
                 val manager = mutableClassDefBy(managerType)
                 if (ambiguous) {
                     // Deliberately invalid native capability, never serialized or installed.
-                    manager.addBridge(
-                        "<init>",
-                        listOf("Ljava/lang/Throwable;"),
-                        "V",
-                        2,
-                        body = "return-void",
+                    manager.addMethod(
+                        name = "<init>",
+                        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                        parameters = listOf("Ljava/lang/Throwable;"),
+                        smali = "return-void"
                     )
                 } else {
                     manager.methods.removeAll { it.name == "<init>" }

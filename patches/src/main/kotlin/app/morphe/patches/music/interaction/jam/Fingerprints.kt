@@ -212,8 +212,8 @@ internal object PalettePublicationFingerprint : Fingerprint(
 )
 
 /** Finds the stable playback-control click callback. */
-internal fun playbackControlsClickFingerprint(controlsType: String) = Fingerprint(
-    definingClass = controlsType,
+internal object PlaybackControlsClickFingerprint : Fingerprint(
+    definingClass = { PlaybackControlViewsFingerprint.originalClassDef.type },
     name = "onClick",
     returnType = "V",
     parameters = listOf(VIEW)

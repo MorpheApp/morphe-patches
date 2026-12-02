@@ -13,13 +13,13 @@ import com.reddit.domain.model.Link;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Hides interactive posts, such as games and polls made with the Reddit Developer Platform (Devvit).
@@ -80,12 +80,7 @@ public final class HideInteractivePostsPatch {
      * Link ids of the most recently created interactive posts, and if a feed shows the post.
      */
     private static final Map<String, Boolean> CUSTOM_POSTS = Collections.synchronizedMap(
-            new LinkedHashMap<>(MAX_POSTS, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                    return size() > MAX_POSTS;
-                }
-            });
+            Utils.createSizeRestrictedMap(MAX_POSTS, true));
 
     private HideInteractivePostsPatch() {
     }

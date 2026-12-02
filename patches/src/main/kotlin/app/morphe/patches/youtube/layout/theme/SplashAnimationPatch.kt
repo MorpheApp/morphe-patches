@@ -17,7 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.layout.branding.startupAnimationResourcePatch
 import app.morphe.patches.shared.misc.debugging.BootstrapStoreReadFingerprint
@@ -46,12 +46,9 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import app.morphe.util.insertLiteralOverride
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
@@ -318,24 +315,13 @@ val splashAnimationPatch = patch {
                 it.classDef.apply {
                     interfaces.add("Ljava/lang/Runnable;")
 
-                    ImmutableMethod(
-                        type,
-                        "run",
-                        emptyList(),
-                        "V",
-                        AccessFlags.PUBLIC.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(1)
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                invoke-virtual { p0 }, ${it.method}
-                                return-void
-                            """
-                        )
-                    }.let(methods::add)
+                    addMethod(
+                        name = "run",
+                        smali = """
+                            invoke-virtual { p0 }, ${it.method}
+                            return-void
+                        """
+                    )
                 }
             }
 

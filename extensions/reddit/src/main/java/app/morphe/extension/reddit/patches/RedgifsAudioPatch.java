@@ -23,7 +23,6 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -127,12 +126,7 @@ public final class RedgifsAudioPatch {
     }
 
     private static <V> Map<String, V> createCache() {
-        return Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
-            @Override
-            protected boolean removeEldestEntry(Map.Entry<String, V> eldest) {
-                return size() > MAX_CACHE_SIZE;
-            }
-        });
+        return Collections.synchronizedMap(Utils.createSizeRestrictedMap(MAX_CACHE_SIZE, true));
     }
 
     /**

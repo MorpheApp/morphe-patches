@@ -7,14 +7,13 @@
 
 package app.morphe.patches.shared.misc.spans
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.SpannableStringBuilderFingerprint
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableString
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
@@ -22,34 +21,22 @@ import app.morphe.util.fiveRegisters
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.lang.ref.WeakReference
 
 internal const val EXTENSION_SPANS_CLASS = "Lapp/morphe/extension/shared/patches/spans/InclusiveSpanPatch;"
 
 internal const val EXTENSION_FILTER_ARRAY = "[Lapp/morphe/extension/shared/patches/spans/SpanFilter;"
 
-// Registers used in extension helperMethod.
-private const val REGISTER_FILTER_CLASS = 0
-private const val REGISTER_FILTER_COUNT = 1
-private const val REGISTER_FILTER_ARRAY = 2
+// Added to the extension class in finalize, when all filters are known.
+private const val FILTER_ARRAY_METHOD_NAME = "patch_getFilterArray"
 
-private lateinit var helperMethodRef: WeakReference<MutableMethod>
-private var addSpanFilterCount = 0
+private lateinit var filterArrayClassRef: WeakReference<MutableClass>
+private val spanFilterClasses = mutableListOf<String>()
 
 fun addSpanFilter(classDescriptor: String) {
-    helperMethodRef.get()!!.addInstructions(
-        0,
-        """
-            new-instance v$REGISTER_FILTER_CLASS, $classDescriptor
-            invoke-direct { v$REGISTER_FILTER_CLASS }, $classDescriptor-><init>()V
-            const/16 v$REGISTER_FILTER_COUNT, ${addSpanFilterCount++}
-            aput-object v$REGISTER_FILTER_CLASS, v$REGISTER_FILTER_ARRAY, v$REGISTER_FILTER_COUNT
-        """
-    )
+    spanFilterClasses += classDescriptor
 }
 
 val inclusiveSpanPatch = patch(
@@ -92,32 +79,20 @@ val inclusiveSpanPatch = patch(
 
         // Remove dummy filter from extension static field and add the filters included during patching.
         InclusiveSpanFilterFingerprint.let {
-            it.method.apply {
-                // Add a helper method to avoid finding multiple free registers.
-                // This fixes an issue with extension compiled with Android Gradle Plugin 8.3.0+.
-                val helperClass = definingClass
-                val helperName = "patch_getFilterArray"
-                val helperReturnType = EXTENSION_FILTER_ARRAY
-                val helperMethod = ImmutableMethod(
-                    helperClass,
-                    helperName,
-                    listOf(),
-                    helperReturnType,
-                    AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(3),
-                ).toMutable()
-                it.classDef.methods.add(helperMethod)
-                helperMethodRef = WeakReference(helperMethod)
+            // The filters are added by other patches, so the array is built by a helper method
+            // that is added in finalize. A helper method also avoids finding multiple free registers.
+            // This fixes an issue with extension compiled with Android Gradle Plugin 8.3.0+.
+            spanFilterClasses.clear()
+            filterArrayClassRef = WeakReference(it.classDef)
 
+            it.method.apply {
                 val insertIndex = it.instructionMatches.first().index
                 val insertRegister = getInstruction<OneRegisterInstruction>(insertIndex).registerA
 
                 addInstructions(
                     insertIndex,
                     """
-                        invoke-static {}, $EXTENSION_SPANS_CLASS->$helperName()$EXTENSION_FILTER_ARRAY
+                        invoke-static {}, $EXTENSION_SPANS_CLASS->$FILTER_ARRAY_METHOD_NAME()$EXTENSION_FILTER_ARRAY
                         move-result-object v$insertRegister
                     """
                 )
@@ -126,19 +101,21 @@ val inclusiveSpanPatch = patch(
     }
 
     finalize {
-        helperMethodRef.get()!!.apply {
-            addInstruction(
-                implementation!!.instructions.size,
-                "return-object v$REGISTER_FILTER_ARRAY"
-            )
-
-            addInstructions(
-                0,
-                """
-                    const/16 v$REGISTER_FILTER_COUNT, $addSpanFilterCount
-                    new-array v$REGISTER_FILTER_ARRAY, v$REGISTER_FILTER_COUNT, $EXTENSION_FILTER_ARRAY
-                """
-            )
-        }
+        filterArrayClassRef.get()!!.addMethod(
+            name = FILTER_ARRAY_METHOD_NAME,
+            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+            returnType = EXTENSION_FILTER_ARRAY,
+            smali = buildString {
+                appendLine("const/16 v0, ${spanFilterClasses.size}")
+                appendLine("new-array v0, v0, $EXTENSION_FILTER_ARRAY")
+                spanFilterClasses.forEachIndexed { index, filterClass ->
+                    appendLine("new-instance v1, $filterClass")
+                    appendLine("invoke-direct { v1 }, $filterClass-><init>()V")
+                    appendLine("const/16 v2, $index")
+                    appendLine("aput-object v1, v0, v2")
+                }
+                appendLine("return-object v0")
+            }
+        )
     }
 }

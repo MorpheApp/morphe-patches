@@ -16,7 +16,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +25,7 @@ import java.util.regex.PatternSyntaxException;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Hides feed posts with a title or text that matches a keyword filter.
@@ -80,12 +80,8 @@ public final class KeywordFiltersPatch {
     /**
      * The most recently created feed posts, by link id.
      */
-    private static final Map<String, Post> POSTS = new LinkedHashMap<>(MAX_POSTS, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Post> eldest) {
-            return size() > MAX_POSTS;
-        }
-    };
+    private static final Map<String, Post> POSTS
+            = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
     private static volatile Filters filters = new Filters("", List.of());
 

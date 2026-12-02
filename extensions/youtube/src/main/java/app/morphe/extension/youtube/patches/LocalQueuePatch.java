@@ -10,7 +10,6 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.view.View;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -164,7 +163,7 @@ public final class LocalQueuePatch {
                 fetchMetadataIfNeeded(item);
             }
 
-            Utils.showSnackbarShort(str("morphe_local_queue_added"));
+            Utils.showSnackbarShort(str("morphe_queue_added"));
             notifyChanged();
         } catch (Exception ex) {
             Logger.printException(() -> "add failure", ex);
@@ -291,7 +290,7 @@ public final class LocalQueuePatch {
                 return false;
             }
 
-            if (!canStartPlayback() && !canDeliverInProcess()) {
+            if (!canStartPlayback()) {
                 return false;
             }
 
@@ -322,45 +321,23 @@ public final class LocalQueuePatch {
         return started;
     }
 
+    /**
+     * The video is started by the running activity. In the background, it starts once the app is shown again.
+     */
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canStartPlayback() {
         Activity activity = Utils.getActivity();
-        // Android blocks starting an activity from the background, so a video can only be started
-        // while the app is on screen.
-        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
-                && activity.getWindow().getDecorView().getWindowVisibility() == View.VISIBLE
-                && LoadVideoPatch.isPlayerInterfaceAvailable();
-    }
-
-    /**
-     * Android blocks starting an activity from the background, but the running activity can still be handed the intent.
-     */
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    private static boolean canDeliverInProcess() {
-        Activity activity = Utils.getActivity();
-        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
-                && LoadVideoPatch.isPlayerInterfaceAvailable();
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed();
     }
 
     private static boolean startPlayback(String videoId) {
-        try {
-            if (!canStartPlayback()) {
-                if (!canDeliverInProcess()) {
-                    Logger.printDebug(() -> "Cannot start queued video, no active player interface");
-                    return false;
-                }
-
-                Logger.printDebug(() -> "Starting queued video in the background: " + videoId);
-                return LoadVideoPatch.deliverVideoIntentInProcess(videoId);
-            }
-
-            Logger.printDebug(() -> "Starting queued video: " + videoId);
-            LoadVideoPatch.openVideoIntentWithInternalContext(videoId);
-            return true;
-        } catch (Exception ex) {
-            Logger.printException(() -> "startPlayback failure", ex);
+        if (!canStartPlayback()) {
+            Logger.printDebug(() -> "Cannot start queued video, no running activity");
             return false;
         }
+
+        Logger.printDebug(() -> "Starting queued video: " + videoId);
+        return LoadVideoPatch.openUrl("https://www.youtube.com/watch?v=" + videoId, false);
     }
 
     private static int indexOf(String videoId) {
@@ -452,23 +429,11 @@ public final class LocalQueuePatch {
 
         Utils.runOnBackgroundThread(() -> {
             try {
-                JSONObject details = fetchOEmbed(item.videoId);
-                String title;
-                String author;
-                if (details != null) {
-                    title = details.optString("title");
-                    author = details.optString("author_name");
-                } else {
-                    // oEmbed has no title for videos whose uploader disabled embedding.
-                    details = fetchPlayerDetails(item.videoId);
-                    if (details == null) return;
-                    title = details.optString("title");
-                    author = details.optString("author");
-                }
-                if (title.isEmpty() && author.isEmpty()) return;
+                VideoDetails details = fetchVideoDetails(item.videoId);
+                if (details == null) return;
 
-                if (!title.isEmpty()) item.title = title;
-                if (!author.isEmpty()) item.author = author;
+                if (!details.title().isEmpty()) item.title = details.title();
+                if (!details.author().isEmpty()) item.author = details.author();
                 synchronized (LOCK) {
                     save();
                 }
@@ -487,6 +452,36 @@ public final class LocalQueuePatch {
                 }
             }
         });
+    }
+
+    /**
+     * Title and channel name of a video. One of them can be empty.
+     */
+    public record VideoDetails(String title, String author) {
+    }
+
+    /**
+     * Fetches the title and channel name of a video, without the account.
+     *
+     * @return The details, or null if the video has neither.
+     */
+    @Nullable
+    public static VideoDetails fetchVideoDetails(String videoId) throws IOException, JSONException {
+        JSONObject details = fetchOEmbed(videoId);
+        String title;
+        String author;
+        if (details != null) {
+            title = details.optString("title");
+            author = details.optString("author_name");
+        } else {
+            // oEmbed has no title for videos whose uploader disabled embedding.
+            details = fetchPlayerDetails(videoId);
+            if (details == null) return null;
+            title = details.optString("title");
+            author = details.optString("author");
+        }
+        if (title.isEmpty() && author.isEmpty()) return null;
+        return new VideoDetails(title, author);
     }
 
     @Nullable

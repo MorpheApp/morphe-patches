@@ -8,14 +8,17 @@
 package app.morphe.patches.music.misc.audiovideoswitch
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.music.layout.hide.general.AudioVideoSwitchPillContainerFingerprint
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
+import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
+import app.morphe.patches.music.video.mode.AudioVideoUnavailableFingerprint
+import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.music.video.playerresponse.Hook
 import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
 import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHookPatch
@@ -23,22 +26,25 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch;"
+private const val SWITCH_ACCESS =
+    $$"Lapp/morphe/extension/music/patches/EnableAudioVideoSwitchPatch$SwitchAccess;"
 internal const val AUTO_SONG_VERSION_CLASS =
     "Lapp/morphe/extension/music/patches/AutoSongVersionPatch;"
 
 val enableAudioVideoSwitchPatch = patch(
     name = "Enable audio/video switch",
-    description = "Adds an option to switch between the audio and the video version of a track by redirecting videoId."
+    description = "Adds an option to switch between the song and the music video of a track without YouTube Music Premium, " +
+            "and for tracks the app has no other version for."
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
         musicVideoInformationPatch,
         musicPlayerResponseMethodHookPatch,
+        audioVideoModePatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -51,18 +57,39 @@ val enableAudioVideoSwitchPatch = patch(
             )
         )
 
-        AudioVideoSwitchPillContainerFingerprint.matchAll().forEach { match ->
-            match.method.apply {
-                val moveResultIndex = match.instructionMatches.last().index
-                val viewRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+        // Without Premium, the switch shows a paywall. The first call of the switch is that check.
+        AudioVideoToggleFingerprint.let {
+            it.classDef.addPatchInterface(
+                SWITCH_ACCESS,
+                "patch_canSwitchNatively",
+                it.instructionMatches.first().getMethodCalled()
+            )
 
-                addInstruction(
-                    moveResultIndex + 1,
-                    "invoke-static { v$viewRegister }, $EXTENSION_CLASS->" +
-                            "installAudioVideoSwitchInterceptor(Landroid/view/View;)V"
-                )
-            }
+            it.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0 }, $EXTENSION_CLASS->onSwitchClicked(Ljava/lang/Object;)Z
+                    move-result v0
+                    if-eqz v0, :stock
+                    return-void
+                    :stock
+                    nop
+                """
+            )
         }
+
+        // Tracks the app has no other version for.
+        AudioVideoUnavailableFingerprint.method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static { p0 }, $EXTENSION_CLASS->onSwitchUnavailable(Ljava/lang/Object;)Z
+                move-result v0
+                if-eqz v0, :stock
+                return-void
+                :stock
+                nop
+            """
+        )
 
         installAudioVideoSwitchQueue(resolveAudioVideoQueue())
 

@@ -9,10 +9,12 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -39,11 +41,7 @@ internal fun installPlaylistPagingNavigation(
     owner.addPatchInterface(
         NAVIGATOR,
         "patch_resumePlaylistNavigation",
-        """
-            check-cast p1, $requestType
-            invoke-virtual {p0, p1}, $navigate
-            return-void
-        """
+        navigate
     )
     var dispatch = owner.methods.single { it.name == navigate.name && it.parameterTypes == navigate.parameterTypes }
     // Shared autoplay/loop hooks can also prepend guards. Replaying the original
@@ -79,20 +77,17 @@ internal fun installPlaylistPagingSequence(
     mutableClassDefBy(wrapperType).addPatchInterface(
         NATIVE_PLAYBACK_INTERFACE,
         "patch_getQueueSequence",
-        """
-            iget-object v0, p0, $navigator
-            return-object v0
-        """
+        navigator
     )
     val descriptor = NativeQueueDescriptorFingerprint.method
     val commit = playlistQueueCommitFingerprint(queueType, requestType, descriptorType).method
     val availability = playlistQueueAvailabilityFingerprint(queueType, requestType).method
-    mutableClassDefBy(queueType).addBridgeMethod(
-        "patch_isPlaylistBoundary",
-        listOf(requestType),
-        "Z",
-        1,
-        """
+    mutableClassDefBy(queueType).addMethod(
+        name = "patch_isPlaylistBoundary",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "Z",
+        parameters = listOf(requestType),
+        smali = """
             iget-object v0, p1, $intent
             invoke-static {p0, v0}, $EXTENSION_CLASS->isUnloadedPlaylistBoundary(Ljava/lang/Object;Ljava/lang/Enum;)Z
             move-result v0

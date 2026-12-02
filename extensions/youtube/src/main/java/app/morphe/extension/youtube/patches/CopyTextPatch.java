@@ -70,6 +70,10 @@ public final class CopyTextPatch {
             Pattern.compile("^(ContainerType\\|){7,}TextType\\|$");
 
     private static final int MAX_COMMENTS = 200;
+    /**
+     * The Shorts player also lays out the next Shorts.
+     */
+    private static final int MAX_SHORTS_TITLES = 50;
 
     /**
      * Litho draws a truncated text as its start followed by an ellipsis text,
@@ -84,6 +88,13 @@ public final class CopyTextPatch {
     @GuardedBy("itself")
     private static final Map<String, Boolean> commentTexts =
             Utils.createSizeRestrictedMap(MAX_COMMENTS, true);
+
+    /**
+     * Titles of the Shorts laid out recently.
+     */
+    @GuardedBy("itself")
+    private static final Map<String, Boolean> shortsTitles =
+            Utils.createSizeRestrictedMap(MAX_SHORTS_TITLES, true);
 
     /**
      * Normalized texts of the descriptions and posts laid out recently -> the texts.
@@ -153,8 +164,14 @@ public final class CopyTextPatch {
                 synchronized (commentTexts) {
                     commentTexts.put(trimmed, Boolean.TRUE);
                 }
-            } else if (COPY_VIDEO_TITLE && isVideoTitle(contextInterface)) {
-                shownTitle = removeTitleMarker(trimmed);
+            } else if (COPY_VIDEO_TITLE) {
+                if (isVideoTitle(contextInterface)) {
+                    shownTitle = removeTitleMarker(trimmed);
+                } else if (isShortsTitle(contextInterface)) {
+                    synchronized (shortsTitles) {
+                        shortsTitles.put(removeTitleMarker(trimmed), Boolean.TRUE);
+                    }
+                }
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
@@ -172,6 +189,14 @@ public final class CopyTextPatch {
         return path.indexOf("video_metadata_inner.e") >= 0
                 && path.indexOf("video_subtitle.e") < 0
                 && Utils.endsWith(path, "|TextType|");
+    }
+
+    /**
+     * The title over a Short is in the overlay of the Shorts player, next to the name of the channel.
+     */
+    private static boolean isShortsTitle(ContextInterface contextInterface) {
+        StringBuilder path = contextInterface.patch_getPathBuilder();
+        return path.indexOf("|shorts_video_title.e") >= 0 && Utils.endsWith(path, "|TextType|");
     }
 
     /**
@@ -313,6 +338,14 @@ public final class CopyTextPatch {
                         : null;
                 if (fullTitle != null) {
                     setTouchedText(fullTitle, "morphe_copy_video_title_success", false);
+                    return true;
+                }
+                String shortsTitle;
+                synchronized (shortsTitles) {
+                    shortsTitle = findShownText(itemText, shortsTitles.keySet());
+                }
+                if (shortsTitle != null) {
+                    setTouchedText(shortsTitle, "morphe_copy_video_title_success", false);
                     return true;
                 }
             }

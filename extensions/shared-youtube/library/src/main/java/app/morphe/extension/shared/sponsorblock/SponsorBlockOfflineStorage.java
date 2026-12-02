@@ -43,6 +43,7 @@ public final class SponsorBlockOfflineStorage {
     private static final String JSON_KEY_START = "start";
     private static final String JSON_KEY_END = "end";
     private static final String JSON_KEY_LOCKED = "locked";
+    private static final String JSON_KEY_VOTES = "votes";
 
     /**
      * Video IDs currently being fetched, to prevent duplicate concurrent fetches.
@@ -129,6 +130,7 @@ public final class SponsorBlockOfflineStorage {
                 object.put(JSON_KEY_START, segment.start);
                 object.put(JSON_KEY_END, segment.end);
                 object.put(JSON_KEY_LOCKED, segment.isLocked);
+                object.put(JSON_KEY_VOTES, segment.votes);
                 array.put(object);
             }
 
@@ -179,7 +181,9 @@ public final class SponsorBlockOfflineStorage {
                         object.isNull(JSON_KEY_UUID) ? null : object.getString(JSON_KEY_UUID),
                         object.getLong(JSON_KEY_START),
                         object.getLong(JSON_KEY_END),
-                        object.getBoolean(JSON_KEY_LOCKED)
+                        object.getBoolean(JSON_KEY_LOCKED),
+                        // Segments saved by older versions have no votes.
+                        object.optInt(JSON_KEY_VOTES)
                 ));
             }
 

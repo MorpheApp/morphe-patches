@@ -18,6 +18,7 @@ import app.morphe.extension.reddit.settings.Settings;
 public class RemoveSubRedditDialogPatch {
     private static final boolean REMOVE_NSFW_DIALOG = Settings.REMOVE_NSFW_DIALOG.get()
             && !PermanentNsfwPatch.isEnabled();
+    private static final boolean REMOVE_MATURE_POST_DIALOG = Settings.REMOVE_MATURE_POST_DIALOG.get();
     private static final boolean REMOVE_NOTIFICATION_DIALOG = Settings.REMOVE_NOTIFICATION_DIALOG.get();
 
     /**
@@ -63,6 +64,15 @@ public class RemoveSubRedditDialogPatch {
                 dialog.dismiss();
             }
         }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param shownOver18Dialog If the mature post dialog was already shown.
+     */
+    public static boolean spoofShownOver18Dialog(boolean shownOver18Dialog) {
+        return REMOVE_MATURE_POST_DIALOG || shownOver18Dialog;
     }
 
     /**

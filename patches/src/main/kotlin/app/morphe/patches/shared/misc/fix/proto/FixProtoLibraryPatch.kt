@@ -7,17 +7,14 @@
 
 package app.morphe.patches.shared.misc.fix.proto
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.lang.ref.WeakReference
 
@@ -25,6 +22,15 @@ internal lateinit var parseByteArrayMethodRef: WeakReference<MutableMethod>
 internal lateinit var parseByteArrayWithRegistryMethodRef: WeakReference<MutableMethod>
 internal lateinit var immutableMethodRef : WeakReference<MethodReference>
 internal lateinit var mutableCopyMethodRef : WeakReference<MethodReference>
+
+internal const val GET_GENERATED_REGISTRY =
+    "Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;"
+
+/**
+ * @return The default instance field of a proto message, which the message is parsed with.
+ */
+internal fun protoDefaultInstance(messageType: String) =
+    protoDefaultInstanceFingerprint(messageType).instructionMatches.first().fieldReference
 
 /**
  * Some classes that exist in YouTube are not merged.
@@ -37,26 +43,15 @@ internal val fixProtoLibraryPatch = patch(
     execute {
         EmptyRegistryFingerprint.let {
             it.method.apply {
-                it.classDef.methods.add(
-                    ImmutableMethod(
-                        definingClass,
-                        "getEmptyRegistry",
-                        emptyList(),
-                        "Lcom/google/protobuf/ExtensionRegistryLite;",
-                        AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                        annotations,
-                        null,
-                        MutableMethodImplementation(2),
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                new-instance v0, Lcom/google/protobuf/ExtensionRegistryLite;
-                                invoke-direct {v0}, Lcom/google/protobuf/ExtensionRegistryLite;-><init>()V
-                                return-object v0
-                            """
-                        )
-                    }
+                it.classDef.addMethod(
+                    name = "getEmptyRegistry",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                    returnType = "Lcom/google/protobuf/ExtensionRegistryLite;",
+                    smali = """
+                        new-instance v0, Lcom/google/protobuf/ExtensionRegistryLite;
+                        invoke-direct {v0}, Lcom/google/protobuf/ExtensionRegistryLite;-><init>()V
+                        return-object v0
+                    """
                 )
             }
         }

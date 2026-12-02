@@ -16,9 +16,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.youtube.layout.flyout.FeedFlyoutButtonsInitializerFingerprint
-import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
-import app.morphe.patches.youtube.misc.commandrouter.CommandRouterFragmentFingerprint
-import app.morphe.patches.youtube.misc.commandrouter.accountScopedCommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.AccountScopedCommandRouterExecuteCommandFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -149,10 +147,7 @@ private fun installPlaylistPageToolbar(menuType: String, items: FieldReference) 
     }
 
     // The toolbar rows run their commands with the account scoped command router.
-    accountScopedCommandRouterExecuteCommandFingerprint(
-        CommandRouterFragmentFingerprint.originalMethod.returnType,
-        CommandRouterExecuteCommandFingerprint.originalMethod.parameterTypes.first().toString()
-    ).method.addInstructionsWithLabels(
+    AccountScopedCommandRouterExecuteCommandFingerprint.method.addInstructionsWithLabels(
         0,
         """
             invoke-static/range { p1 .. p1 }, $ACTIONS->onPlaylistPageCommand($MESSAGE)Z

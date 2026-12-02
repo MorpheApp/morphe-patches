@@ -54,9 +54,10 @@ internal object CommandRouterExecuteCommandFingerprint : Fingerprint(
  * [CommandRouterFragmentFingerprint] is. Commands of the activity command router and of the toolbar menus
  * of pages run here.
  */
-internal fun accountScopedCommandRouterExecuteCommandFingerprint(routerType: String, commandType: String) =
-    Fingerprint(
-        definingClass = routerType,
-        returnType = "V",
-        parameters = listOf(commandType, "Ljava/util/Map;")
-    )
+internal object AccountScopedCommandRouterExecuteCommandFingerprint : Fingerprint(
+    definingClass = { CommandRouterFragmentFingerprint.originalMethod.returnType },
+    returnType = { "V" },
+    parameters = {
+        listOf(CommandRouterExecuteCommandFingerprint.originalMethod.parameterTypes.first(), "Ljava/util/Map;")
+    }
+)

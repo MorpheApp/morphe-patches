@@ -7,13 +7,12 @@
 
 package app.morphe.patches.youtube.misc.fix.preference
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_14_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -21,10 +20,8 @@ import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.lang.ref.WeakReference
 
 private const val EXTENSION_CLASS =
@@ -113,56 +110,45 @@ internal val fixPreferenceIconPatch = patch{
                 .fieldReference
 
             it.classDef.apply {
-                helperMethod = ImmutableMethod(
-                    type,
-                    "patch_removePreferenceIcon",
-                    listOf(),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    annotations,
-                    null,
-                    MutableMethodImplementation(5),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->removePreferenceIcon()Z
-                            move-result v0
+                helperMethod = addMethod(
+                    name = "patch_removePreferenceIcon",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    smali = """
+                        invoke-static { }, $EXTENSION_CLASS->removePreferenceIcon()Z
+                        move-result v0
 
-                            if-eqz v0, :exit
-                            iget-object v0, p0, $getAllPreferenceField
-                            invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
-                            move-result-object v1
-                            
-                            :loop
-                            invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
-                            move-result v2
+                        if-eqz v0, :exit
+                        iget-object v0, p0, $getAllPreferenceField
+                        invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
+                        move-result-object v1
 
-                            if-eqz v2, :exit
-                            invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
-                            move-result-object v2
-                            instance-of v3, v2, Landroidx/preference/Preference;
+                        :loop
+                        invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
+                        move-result v2
 
-                            if-eqz v3, :loop
-                            check-cast v2, Landroidx/preference/Preference;
+                        if-eqz v2, :exit
+                        invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                        move-result-object v2
+                        instance-of v3, v2, Landroidx/preference/Preference;
 
-                            # setIconSpaceReserved(false).
-                            const/4 v3, 0x0
-                            invoke-virtual { v2, v3 }, $setPreferenceIconSpaceReservedMethodCall
+                        if-eqz v3, :loop
+                        check-cast v2, Landroidx/preference/Preference;
 
-                            # setIcon(null).
-                            const/4 v3, 0x0
-                            invoke-virtual { v2, v3 }, $setPreferenceIconMethodCall
+                        # setIconSpaceReserved(false).
+                        const/4 v3, 0x0
+                        invoke-virtual { v2, v3 }, $setPreferenceIconSpaceReservedMethodCall
 
-                            goto :loop
+                        # setIcon(null).
+                        const/4 v3, 0x0
+                        invoke-virtual { v2, v3 }, $setPreferenceIconMethodCall
 
-                            :exit
-                            return-void
-                        """
-                    )
-                }
+                        goto :loop
 
-                methods.add(helperMethod)
+                        :exit
+                        return-void
+                    """
+                )
+
             }
         }
 

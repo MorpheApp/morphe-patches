@@ -25,9 +25,9 @@ import app.morphe.extension.shared.patches.components.StringFilterGroup;
 @SuppressWarnings("unused")
 public final class LayoutComponentsFilter extends Filter {
 
+    private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
     private static final String TIMED_LYRICS_IDENTIFIER = "timed_lyrics";
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
-    private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -39,6 +39,12 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup lyricsTranslateButton;
 
     public LayoutComponentsFilter() {
+        // Download button under the description of a podcast episode in episode lists.
+        downloadButton = new StringFilterGroup(
+                Settings.HIDE_DOWNLOAD_BUTTON_IN_PODCAST,
+                "music_download_button.e"
+        );
+
         final StringFilterGroup exploreShelf = new StringFilterGroup(
                 Settings.HIDE_EXPLORE_SHELF,
                 "entry_point_button_shelf.e"
@@ -75,12 +81,6 @@ public final class LayoutComponentsFilter extends Filter {
         final StringFilterGroup newFromShelf = new StringFilterGroup(
                 Settings.HIDE_NEW_FROM_SHELF,
                 "music_action_card_shelf.e"
-        );
-
-        // Download button under the description of a podcast episode in episode lists.
-        downloadButton = new StringFilterGroup(
-                Settings.HIDE_DOWNLOAD_BUTTON_IN_PODCAST,
-                "music_download_button.e"
         );
 
         final StringFilterGroup playlistShelves = new StringFilterGroup(
@@ -123,6 +123,10 @@ public final class LayoutComponentsFilter extends Filter {
                               StringFilterGroup matchedGroup,
                               FilterContentType contentType,
                               int contentIndex) {
+        if (matchedGroup == downloadButton) {
+            return Utils.contains(path, LIST_ITEM_EXTRA_DETAILS_PATH);
+        }
+
         if (matchedGroup == lyricsShareButton || matchedGroup == lyricsTranslateButton) {
             if (!identifier.contains(TIMED_LYRICS_IDENTIFIER)) {
                 return false;
@@ -134,10 +138,6 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             return true;
-        }
-
-        if (matchedGroup == downloadButton) {
-            return Utils.contains(path, LIST_ITEM_EXTRA_DETAILS_PATH);
         }
 
         return true;

@@ -29,7 +29,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.Locale;
+import java.util.function.Consumer;
 
+import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.CacheBucket;
@@ -42,8 +44,8 @@ import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Displays total offline lyrics cache usage on the settings row and opens a sectioned dialog to
- * inspect and clear Lyrics, Translation, Transliteration, or all caches independently without
- * touching downloaded romanization dictionaries.
+ * inspect and clear the Lyrics, Translation, Transliteration, AI section, card AI (story/keywords)
+ * and temporary offset caches, or all of them, without touching downloaded romanization dictionaries.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class LyricsClearCachePreference extends Preference {
@@ -132,7 +134,7 @@ public class LyricsClearCachePreference extends Preference {
                     str("morphe_music_lyrics_clear_cache_title"),
                     null,
                     null,
-                    str("morphe_music_lyrics_cache_close_action"),
+                    str("morphe_settings_close"),
                     () -> { },
                     null,
                     str("morphe_music_lyrics_cache_clear_all_title"),
@@ -148,11 +150,17 @@ public class LyricsClearCachePreference extends Preference {
             cardsContainer.setOrientation(LinearLayout.VERTICAL);
 
             final CardViews lyricsCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_lyrics_category_title"), true);
+                    str("morphe_music_lyrics_cache_lyrics_category_title"));
             final CardViews translationCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_translation_category_title"), true);
+                    str("morphe_music_lyrics_cache_translation_category_title"));
             final CardViews transliterationCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_transliteration_category_title"), true);
+                    str("morphe_music_lyrics_cache_transliteration_category_title"));
+            final CardViews aiSectionCard = addBucketCard(context, cardsContainer,
+                    str("morphe_music_lyrics_cache_ai_section_category_title"));
+            final CardViews cardAiCard = addBucketCard(context, cardsContainer,
+                    str("morphe_music_lyrics_cache_card_ai_category_title"));
+            final CardViews offsetCard = addBucketCard(context, cardsContainer,
+                    str("morphe_music_lyrics_cache_offset_category_title"));
             final CardViews totalCard = addTotalCard(context, cardsContainer,
                     str("morphe_music_lyrics_cache_total_category_title"));
 
@@ -171,41 +179,40 @@ public class LyricsClearCachePreference extends Preference {
             final boolean[] confirmOpen = {false};
             final boolean[] clearingInProgress = {false};
             final Runnable[] refreshUi = new Runnable[1];
+            final Consumer<CacheStats> onCleared = updated -> {
+                applyOuterSummary(updated);
+                if (!dialog.isShowing() || isContextInvalid(context)) {
+                    return;
+                }
+                currentStats[0] = updated;
+                refreshUi[0].run();
+            };
             refreshUi[0] = () -> {
                 CacheStats s = currentStats[0];
                 bindCard(lyricsCard, CacheBucket.LYRICS, s.lyrics(),
                         () -> confirmAndClear(context, CacheBucket.LYRICS,
                                 currentStats[0], confirmOpen, clearingInProgress,
-                                updated -> {
-                                    applyOuterSummary(updated);
-                                    if (!dialog.isShowing() || isContextInvalid(context)) {
-                                        return;
-                                    }
-                                    currentStats[0] = updated;
-                                    refreshUi[0].run();
-                                }));
+                                onCleared));
                 bindCard(translationCard, CacheBucket.TRANSLATION, s.translation(),
                         () -> confirmAndClear(context, CacheBucket.TRANSLATION,
                                 currentStats[0], confirmOpen, clearingInProgress,
-                                updated -> {
-                                    applyOuterSummary(updated);
-                                    if (!dialog.isShowing() || isContextInvalid(context)) {
-                                        return;
-                                    }
-                                    currentStats[0] = updated;
-                                    refreshUi[0].run();
-                                }));
+                                onCleared));
                 bindCard(transliterationCard, CacheBucket.TRANSLITERATION, s.transliteration(),
                         () -> confirmAndClear(context, CacheBucket.TRANSLITERATION,
                                 currentStats[0], confirmOpen, clearingInProgress,
-                                updated -> {
-                                    applyOuterSummary(updated);
-                                    if (!dialog.isShowing() || isContextInvalid(context)) {
-                                        return;
-                                    }
-                                    currentStats[0] = updated;
-                                    refreshUi[0].run();
-                                }));
+                                onCleared));
+                bindCard(aiSectionCard, CacheBucket.AI_SECTION, s.aiSection(),
+                        () -> confirmAndClear(context, CacheBucket.AI_SECTION,
+                                currentStats[0], confirmOpen, clearingInProgress,
+                                onCleared));
+                bindCard(cardAiCard, CacheBucket.CARD_AI, s.cardAi(),
+                        () -> confirmAndClear(context, CacheBucket.CARD_AI,
+                                currentStats[0], confirmOpen, clearingInProgress,
+                                onCleared));
+                bindCard(offsetCard, CacheBucket.OFFSET, s.offset(),
+                        () -> confirmAndClear(context, CacheBucket.OFFSET,
+                                currentStats[0], confirmOpen, clearingInProgress,
+                                onCleared));
 
                 BucketStats total = s.total();
                 totalCard.summaryView.setText(str("morphe_music_lyrics_cache_total_summary",
@@ -220,14 +227,7 @@ public class LyricsClearCachePreference extends Preference {
 
             if (clearAllBtn != null) {
                 clearAllBtn.setOnClickListener(v -> confirmAndClear(context, CacheBucket.ALL,
-                        currentStats[0], confirmOpen, clearingInProgress, updated -> {
-                            applyOuterSummary(updated);
-                            if (!dialog.isShowing() || isContextInvalid(context)) {
-                                return;
-                            }
-                            currentStats[0] = updated;
-                            refreshUi[0].run();
-                        }));
+                        currentStats[0], confirmOpen, clearingInProgress, onCleared));
             }
 
             refreshUi[0].run();
@@ -243,7 +243,7 @@ public class LyricsClearCachePreference extends Preference {
 
     private void confirmAndClear(Context context, CacheBucket bucket, CacheStats stats,
                                  boolean[] confirmOpen, boolean[] clearingInProgress,
-                                 java.util.function.Consumer<CacheStats> onCleared) {
+                                 Consumer<CacheStats> onCleared) {
         if (confirmOpen[0] || clearingInProgress[0] || isContextInvalid(context)) {
             return;
         }
@@ -255,12 +255,18 @@ public class LyricsClearCachePreference extends Preference {
             case LYRICS -> str("morphe_music_lyrics_cache_clear_lyrics_title");
             case TRANSLATION -> str("morphe_music_lyrics_cache_clear_translation_title");
             case TRANSLITERATION -> str("morphe_music_lyrics_cache_clear_transliteration_title");
+            case AI_SECTION -> str("morphe_music_lyrics_cache_clear_ai_section_title");
+            case CARD_AI -> str("morphe_music_lyrics_cache_clear_card_ai_title");
+            case OFFSET -> str("morphe_music_lyrics_cache_clear_offset_title");
             case ALL -> str("morphe_music_lyrics_cache_clear_all_title");
         };
         final String confirmKey = switch (bucket) {
             case LYRICS -> "morphe_music_lyrics_cache_confirm_lyrics";
             case TRANSLATION -> "morphe_music_lyrics_cache_confirm_translation";
             case TRANSLITERATION -> "morphe_music_lyrics_cache_confirm_transliteration";
+            case AI_SECTION -> "morphe_music_lyrics_cache_confirm_ai_section";
+            case CARD_AI -> "morphe_music_lyrics_cache_confirm_card_ai";
+            case OFFSET -> "morphe_music_lyrics_cache_confirm_offset";
             case ALL -> "morphe_music_lyrics_cache_confirm_all";
         };
         final String size = megabytes(targetStats.bytes());
@@ -270,7 +276,7 @@ public class LyricsClearCachePreference extends Preference {
                     title,
                     str(confirmKey, size, targetStats.items()),
                     null,
-                    str("morphe_music_lyrics_cache_clear_action"),
+                    str("morphe_settings_clear"),
                     () -> {
                         clearingInProgress[0] = true;
                         Utils.runOnBackgroundThread(() -> {
@@ -285,7 +291,15 @@ public class LyricsClearCachePreference extends Preference {
                                 Utils.runOnMainThread(() -> {
                                     clearingInProgress[0] = false;
                                     if (finalFreed != null) {
-                                        Utils.showToastShort(str("morphe_music_lyrics_clear_cache_done", finalFreed));
+                                        if (bucket == CacheBucket.OFFSET) {
+                                            Utils.showToastShort(str("morphe_music_lyrics_cache_offsets_cleared"));
+                                        } else {
+                                            Utils.showToastShort(str("morphe_music_lyrics_clear_cache_done", finalFreed));
+                                        }
+                                    }
+                                    if (bucket == CacheBucket.OFFSET || bucket == CacheBucket.ALL) {
+                                        // Otherwise the panel writes the old value back on close.
+                                        LyricsManager.getInstance().clearTemporaryOffsetMs();
                                     }
                                     if (finalUpdated != null) {
                                         onCleared.accept(finalUpdated);
@@ -310,7 +324,7 @@ public class LyricsClearCachePreference extends Preference {
     }
 
     private static CardViews addBucketCard(Context context, LinearLayout parent,
-                                           String title, boolean withClearButton) {
+                                           String title) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
@@ -346,18 +360,16 @@ public class LyricsClearCachePreference extends Preference {
         summaryParams.topMargin = Dim.dp(2);
         textCol.addView(summaryView, summaryParams);
 
-        Button clearBtn = null;
-        if (withClearButton) {
-            clearBtn = CustomDialog.createButton(
-                    context, null, str("morphe_music_lyrics_cache_clear_action"),
-                    null, false, false);
-            clearBtn.setTextSize(13);
-            clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
-            clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));
-            LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp(34));
-            card.addView(clearBtn, btnParams);
-        }
+        Button clearBtn;
+        clearBtn = CustomDialog.createButton(
+                context, null, str("morphe_settings_clear"),
+                null, false, false);
+        clearBtn.setTextSize(13);
+        clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));
+        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp(34));
+        card.addView(clearBtn, btnParams);
 
         return new CardViews(summaryView, clearBtn);
     }
@@ -400,6 +412,9 @@ public class LyricsClearCachePreference extends Preference {
             case LYRICS -> "morphe_music_lyrics_cache_lyrics_summary";
             case TRANSLATION -> "morphe_music_lyrics_cache_translation_summary";
             case TRANSLITERATION -> "morphe_music_lyrics_cache_transliteration_summary";
+            case AI_SECTION -> "morphe_music_lyrics_cache_ai_section_summary";
+            case CARD_AI -> "morphe_music_lyrics_cache_card_ai_summary";
+            case OFFSET -> "morphe_music_lyrics_cache_offset_summary";
             case ALL -> "morphe_music_lyrics_cache_total_summary";
         };
         card.summaryView.setText(str(key, megabytes(stats.bytes()), stats.items()));

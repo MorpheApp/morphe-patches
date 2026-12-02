@@ -18,7 +18,6 @@ import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -97,12 +96,7 @@ public final class LRCRedProvider implements LyricsProvider {
      * asked for. Bounded, since most candidates that are downloaded are never displayed.
      */
     private static final Map<String, Lyrics> SYNC_PENDING_DISPLAY = Collections.synchronizedMap(
-            new LinkedHashMap<>() {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Lyrics> eldest) {
-                    return size() > SYNC_PENDING_DISPLAY_MAX;
-                }
-            });
+            Utils.createSizeRestrictedMap(SYNC_PENDING_DISPLAY_MAX));
     private static final AtomicLong SYNC_LAST_REQUEST_MS = new AtomicLong(0);
 
     /**

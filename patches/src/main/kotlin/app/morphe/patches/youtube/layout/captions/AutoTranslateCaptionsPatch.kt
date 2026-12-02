@@ -14,6 +14,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
@@ -23,6 +24,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -93,8 +95,10 @@ internal val autoTranslateCaptionsPatch = patch(
         val translationSource = "${directTracks.definingClass}->patch_getTranslationSource()" +
                 CaptionTrackBuilderBuildFingerprint.method.returnType
         // Keep both original getters intact. The adapter calls them once and cannot call itself.
-        CaptionTracksManagerDirectTracksFingerprint.classDef.addHelperMethod(
-            "patch_getAutoTranslateTracks", "Ljava/util/List;", freeRegisters = 3,
+        CaptionTracksManagerDirectTracksFingerprint.classDef.addMethod(
+            name = "patch_getAutoTranslateTracks",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            returnType = "Ljava/util/List;",
             smali = """
                 invoke-virtual { p0 }, $autoTracks
                 move-result-object v0

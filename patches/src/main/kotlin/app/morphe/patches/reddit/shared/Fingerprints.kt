@@ -8,8 +8,10 @@
 package app.morphe.patches.reddit.shared
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -43,5 +45,45 @@ internal object NavBarStateChangeFingerprint : Fingerprint(
             definingClass = "Lcom/reddit/launch/bottomnav/BottomNavScreen\$onNavBarStateChange\$1",
             name = "<init>"
         )
+    )
+)
+
+/**
+ * toString() of a modern feed element, such as `PostTitleElement`.
+ */
+internal fun feedElementToStringFingerprint(name: String) = Fingerprint(
+    name = "toString",
+    parameters = listOf(),
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("$name(linkId=")
+    )
+)
+
+/**
+ * Fields that the constructor of every feed element sets first:
+ * link id, unique id, promoted and identifier.
+ */
+internal fun feedElementFieldFilters() = listOf(
+    fieldAccess(
+        opcode = Opcode.IPUT_OBJECT,
+        definingClass = "this",
+        type = "Ljava/lang/String;"
+    ),
+    fieldAccess(
+        opcode = Opcode.IPUT_OBJECT,
+        definingClass = "this",
+        type = "Ljava/lang/String;",
+        location = MatchAfterImmediately()
+    ),
+    fieldAccess(
+        opcode = Opcode.IPUT_BOOLEAN,
+        definingClass = "this",
+        location = MatchAfterImmediately()
+    ),
+    fieldAccess(
+        opcode = Opcode.IPUT_OBJECT,
+        definingClass = "this",
+        location = MatchAfterImmediately()
     )
 )

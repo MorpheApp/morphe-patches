@@ -7,11 +7,10 @@
 
 package app.morphe.patches.youtube.layout.animations
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_41_or_greater
@@ -26,10 +25,7 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/ForceAnimationsPatch;"
 private const val EXTENSION_ANIMATIONS_MODE_CLASS =
@@ -44,26 +40,16 @@ private const val EXTENSION_ENUM_SETTING_CLASS = "Lapp/morphe/extension/shared/s
  * @param smali Code that runs after `v0` is set to the setting value. `v1` is free and `p0` is the value.
  */
 private fun addForceAnimationsMethod(name: String, type: String, smali: String) {
-    mutableClassDefBy(EXTENSION_CLASS).methods.add(
-        ImmutableMethod(
-            EXTENSION_CLASS,
-            name,
-            listOf(ImmutableMethodParameter(type, null, null)),
-            type,
-            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-            null,
-            null,
-            MutableMethodImplementation(3),
-        ).toMutable().apply {
-            addInstructionsWithLabels(
-                0,
-                """
-                    sget-object v0, $EXTENSION_SETTINGS_CLASS->FORCE_ANIMATIONS:$EXTENSION_ENUM_SETTING_CLASS
-                    invoke-virtual { v0 }, $EXTENSION_ENUM_SETTING_CLASS->get()Ljava/lang/Enum;
-                    move-result-object v0
-                """ + smali
-            )
-        }
+    mutableClassDefBy(EXTENSION_CLASS).addMethod(
+        name = name,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+        returnType = type,
+        parameters = listOf(type),
+        smali = """
+            sget-object v0, $EXTENSION_SETTINGS_CLASS->FORCE_ANIMATIONS:$EXTENSION_ENUM_SETTING_CLASS
+            invoke-virtual { v0 }, $EXTENSION_ENUM_SETTING_CLASS->get()Ljava/lang/Enum;
+            move-result-object v0
+        """ + smali
     )
 }
 

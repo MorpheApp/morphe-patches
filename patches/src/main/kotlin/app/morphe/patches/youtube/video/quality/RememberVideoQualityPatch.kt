@@ -19,10 +19,9 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.matchSingle
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.PlaybackStartParametersConstructorFingerprint
@@ -59,13 +58,10 @@ import app.morphe.util.insertLiteralOverride
 import app.morphe.util.removeFlags
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/quality/RememberVideoQualityPatch;"
@@ -132,13 +128,9 @@ val rememberVideoQualityPatch = patch {
         // so the quality selected by the user for the video is used instead of the initial quality.
         // The Shorts player also loads the next Shorts before they play, so the video ID of the player
         // that loads the video is passed, from the playback start descriptor of its player.
-        PlaybackStartParametersInitialResolutionFingerprint.matchSingle().method.apply {
-            val descriptorMatch = getPlayerPlaybackStartDescriptorFingerprint(
-                definingClass,
-                PlaybackStartDescriptorToStringFingerprint.classDef.type
-            )
-            val playerField = descriptorMatch.instructionMatches[0].getFieldAccessed()
-            val descriptorMethod = descriptorMatch.instructionMatches[1].getMethodCalled()
+        PlaybackStartParametersInitialResolutionFingerprint.method.apply {
+            val playerField = PlayerPlaybackStartDescriptorFingerprint.instructionMatches[0].getFieldAccessed()
+            val descriptorMethod = PlayerPlaybackStartDescriptorFingerprint.instructionMatches[1].getMethodCalled()
             val invokeOpcode = if (AccessFlags.INTERFACE.isSet(classDefBy(playerField.type).accessFlags))
                 "invoke-interface" else "invoke-virtual"
             val videoIdMethod = PlaybackStartDescriptorToStringFingerprint.instructionMatches[1].getMethodCalled()
@@ -152,39 +144,29 @@ val rememberVideoQualityPatch = patch {
             )
             playbackStartParametersGetterClass.methods.add(originalMethod)
 
-            val getPlaybackStartVideoQualityMethod = ImmutableMethod(
-                definingClass,
-                "patch_getPlaybackStartVideoQuality",
-                listOf(),
-                "Ljava/lang/Integer;",
-                AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                null,
-                null,
-                MutableMethodImplementation(3),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-virtual { p0 }, $originalMethod
-                        move-result-object v1
-                        iget-object v0, p0, $playerField
-                        if-eqz v0, :no_video_id
-                        $invokeOpcode { v0 }, $descriptorMethod
-                        move-result-object v0
-                        if-eqz v0, :no_video_id
-                        invoke-virtual { v0 }, $videoIdMethod
-                        move-result-object v0
-                        :get_quality
-                        invoke-static { v1, v0 }, $EXTENSION_CLASS->getPlaybackStartVideoQuality(Ljava/lang/Integer;Ljava/lang/String;)Ljava/lang/Integer;
-                        move-result-object v0
-                        return-object v0
-                        :no_video_id
-                        const/4 v0, 0x0
-                        goto :get_quality
-                    """
-                )
-            }
-            playbackStartParametersGetterClass.methods.add(getPlaybackStartVideoQualityMethod)
+            val getPlaybackStartVideoQualityMethod = playbackStartParametersGetterClass.addMethod(
+                name = "patch_getPlaybackStartVideoQuality",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = "Ljava/lang/Integer;",
+                smali = """
+                    invoke-virtual { p0 }, $originalMethod
+                    move-result-object v1
+                    iget-object v0, p0, $playerField
+                    if-eqz v0, :no_video_id
+                    $invokeOpcode { v0 }, $descriptorMethod
+                    move-result-object v0
+                    if-eqz v0, :no_video_id
+                    invoke-virtual { v0 }, $videoIdMethod
+                    move-result-object v0
+                    :get_quality
+                    invoke-static { v1, v0 }, $EXTENSION_CLASS->getPlaybackStartVideoQuality(Ljava/lang/Integer;Ljava/lang/String;)Ljava/lang/Integer;
+                    move-result-object v0
+                    return-object v0
+                    :no_video_id
+                    const/4 v0, 0x0
+                    goto :get_quality
+                """
+            )
 
             addInstructions(
                 0,
@@ -207,18 +189,14 @@ val rememberVideoQualityPatch = patch {
 
         // Use the 'Advanced' video quality setting instead of the 'Video quality preferences'
         // (Auto, Higher picture quality, Data saver), both on the device and with the SABR requests.
-        val videoQualitySettingMethod = VideoQualitySettingEnumFingerprint.let {
-            val videoQualitySettingType = it.classDef.type
+        VideoQualitySettingEnumFingerprint.let {
             val advancedMenuField = it.instructionMatches.last().fieldReference
 
             // The quality menu of regular videos shows a check mark on the quality selected,
             // which is the quality of the last quality event. When the video loads, the event is
             // the video quality setting without a quality, so the default quality is not checked.
             // With the 'Advanced' setting, the quality playing is used as the quality selected.
-            val qualityEventType = getVideoQualitySettingChangedEventFingerprint(
-                videoQualitySettingType
-            ).classDef.type
-            getQualityMenuSelectedQualityFingerprint(qualityEventType, videoQualitySettingType).let { match ->
+            QualityMenuSelectedQualityFingerprint.let { match ->
                 match.method.apply {
                     val resolutionMatch = match.instructionMatches[1]
                     val resolutionInstruction = resolutionMatch.getInstruction<TwoRegisterInstruction>()
@@ -250,7 +228,7 @@ val rememberVideoQualityPatch = patch {
                 }
             }
 
-            getVideoQualitySettingFingerprint(videoQualitySettingType).method.apply {
+            VideoQualitySettingFingerprint.method.apply {
                 addInstructionsWithLabels(
                     0,
                     """
@@ -271,34 +249,25 @@ val rememberVideoQualityPatch = patch {
         // but the requests sent while the video plays have none, so the server can switch to another quality.
         // The quality is sent as if the user just selected it, in every request.
         ClientAbrStateFingerprint.let {
-            val overrideClientAbrStateMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_overrideClientAbrState",
-                listOf(ImmutableMethodParameter(CLIENT_ABR_STATE_CLASS, null, null)),
-                CLIENT_ABR_STATE_CLASS,
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(3),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { p0 }, $EXTENSION_CLASS->overrideClientAbrState(Lcom/google/protobuf/MessageLite;)[B
-                        move-result-object v0
-                        if-eqz v0, :keep
-                        invoke-static { }, $CLIENT_ABR_STATE_CLASS->getDefaultInstance()$CLIENT_ABR_STATE_CLASS
-                        move-result-object v1
-                        invoke-static { v1, v0 }, ${parseByteArrayMethodRef.get()!!}
-                        move-result-object v0
-                        check-cast v0, $CLIENT_ABR_STATE_CLASS
-                        return-object v0
-                        :keep
-                        return-object p0
-                    """
-                )
-            }
-            it.classDef.methods.add(overrideClientAbrStateMethod)
+            val overrideClientAbrStateMethod = it.classDef.addMethod(
+                name = "patch_overrideClientAbrState",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                returnType = CLIENT_ABR_STATE_CLASS,
+                parameters = listOf(CLIENT_ABR_STATE_CLASS),
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_CLASS->overrideClientAbrState(Lcom/google/protobuf/MessageLite;)[B
+                    move-result-object v0
+                    if-eqz v0, :keep
+                    invoke-static { }, $CLIENT_ABR_STATE_CLASS->getDefaultInstance()$CLIENT_ABR_STATE_CLASS
+                    move-result-object v1
+                    invoke-static { v1, v0 }, ${parseByteArrayMethodRef.get()!!}
+                    move-result-object v0
+                    check-cast v0, $CLIENT_ABR_STATE_CLASS
+                    return-object v0
+                    :keep
+                    return-object p0
+                """
+            )
 
             it.method.apply {
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
@@ -369,10 +338,7 @@ val rememberVideoQualityPatch = patch {
         // The video is the client playback nonce (CPN) of the video the qualities are chosen for,
         // which can be another video than the one of the player in front, such as the next Short
         // loaded by the Shorts player. So the resolution is set again for that video.
-        val constraintType = getVideoQualityConstraintFingerprint(
-            LastSelectedVideoQualityConstructorFingerprint.classDef.type,
-            videoQualitySettingMethod.toString()
-        ).let {
+        VideoQualityConstraintFingerprint.let {
             it.method.apply {
                 val moveResultIndex = it.instructionMatches.first().index + 1
                 val lastSelectedRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
@@ -397,8 +363,6 @@ val rememberVideoQualityPatch = patch {
                     """
                 )
             }
-
-            it.method.returnType
         }
 
         // The SABR player asks the server for the video formats of the quality range of the constraint,
@@ -406,21 +370,19 @@ val rememberVideoQualityPatch = patch {
         // The quality is chosen before the formats of the video are known, such as the initial quality
         // or the quality of the next Shorts the Shorts player loads, so a quality without a video format
         // that fits is lowered here, otherwise no video plays.
-        val rangeField = getVideoQualityConstraintEqualsFingerprint(constraintType).let {
+        val rangeField = VideoQualityConstraintEqualsFingerprint.let {
             // The copy of the constraint gets the original quality range.
             it.instructionMatches.first().getFieldAccessed().removeFlags(AccessFlags.FINAL)
             it.instructionMatches.first().fieldReference
         }
-        val rangeConstructor = getVideoQualityRangeConstructorFingerprint(rangeField.type)
         val (highestQualityField, lowestQualityField, rangeModeField, rangeFormatsField) =
-            rangeConstructor.instructionMatches.map { it.fieldReference }
-        val constraintLastField = getVideoQualityConstraintConstructorFingerprint(constraintType, rangeField.type)
-            .instructionMatches.last().let {
-                it.getFieldAccessed().removeFlags(AccessFlags.FINAL)
-                it.fieldReference
-            }
-        val fixedQualityMethod = getFixedVideoQualityConstraintFingerprint(constraintType).method
-        getSabrFormatSelectionFingerprint(constraintType).method.apply {
+            VideoQualityRangeConstructorFingerprint.instructionMatches.map { it.fieldReference }
+        val constraintLastField = VideoQualityConstraintConstructorFingerprint.instructionMatches.last().let {
+            it.getFieldAccessed().removeFlags(AccessFlags.FINAL)
+            it.fieldReference
+        }
+        val fixedQualityMethod = FixedVideoQualityConstraintFingerprint.method
+        SabrFormatSelectionFingerprint.method.apply {
             val selectableFormatsIndex = parameterTypes.indexOfFirst { it.toString() == SELECTABLE_FORMATS_TYPE }
             // Wide parameters use two registers.
             val parameterRegisters = parameterTypes.runningFold(0) { register, type ->
@@ -450,7 +412,7 @@ val rememberVideoQualityPatch = patch {
                     iget v5, v1, $rangeModeField
                     iget-object v1, v1, $rangeFormatsField
                     new-instance v6, ${rangeField.type}
-                    invoke-direct { v6, v2, v4, v5, v1 }, ${rangeConstructor.method}
+                    invoke-direct { v6, v2, v4, v5, v1 }, ${VideoQualityRangeConstructorFingerprint.method}
                     iput-object v6, v3, $rangeField
                     iget-object v1, v0, $constraintLastField
                     iput-object v1, v3, $constraintLastField
@@ -467,29 +429,16 @@ val rememberVideoQualityPatch = patch {
         getPlayingVideoCpnFingerprint(VideoIdFingerprint.method).let {
             val cpnMatch = it.instructionMatches[1]
             val cpnField = cpnMatch.fieldReference
-            val setCpnMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_setPlayingVideoCpn",
-                listOf(
-                    ImmutableMethodParameter(it.classDef.type, null, null),
-                    ImmutableMethodParameter("Ljava/lang/String;", null, null)
-                ),
-                "V",
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(2),
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        iput-object p1, p0, $cpnField
-                        invoke-static { p1 }, $EXTENSION_CLASS->setPlayingVideoCpn(Ljava/lang/String;)V
-                        return-void
-                    """
-                )
-            }
-            it.classDef.methods.add(setCpnMethod)
+            val setCpnMethod = it.classDef.addMethod(
+                name = "patch_setPlayingVideoCpn",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                parameters = listOf(it.classDef.type, "Ljava/lang/String;"),
+                smali = """
+                    iput-object p1, p0, $cpnField
+                    invoke-static { p1 }, $EXTENSION_CLASS->setPlayingVideoCpn(Ljava/lang/String;)V
+                    return-void
+                """
+            )
 
             val instruction = cpnMatch.getInstruction<TwoRegisterInstruction>()
             it.method.replaceInstruction(
@@ -507,32 +456,20 @@ val rememberVideoQualityPatch = patch {
         VideoQualityItemOnClickFingerprint.let {
             // The menu shows the qualities it was opened with, which YouTube can change after that,
             // so the quality selected is found in the qualities of the menu.
-            val menuQualitiesField = getVideoQualityMenuQualitiesFingerprint(
-                it.classDef.type,
-                "[${VideoQualityFingerprint.classDef.type}"
-            ).instructionMatches.first().getFieldAccessed()
+            val menuQualitiesField = VideoQualityMenuQualitiesFingerprint.instructionMatches.first().getFieldAccessed()
 
-            val userChangedShortsQualityMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_userChangedShortsQuality",
-                listOf(ImmutableMethodParameter("I", null, null)),
-                "I",
-                AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                null,
-                null,
-                MutableMethodImplementation(3),
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        iget-object v0, p0, $menuQualitiesField
-                        invoke-static { v0, p1 }, $EXTENSION_CLASS->userChangedShortsQuality([${EXTENSION_VIDEO_QUALITY_INTERFACE}I)I
-                        move-result v0
-                        return v0
-                    """
-                )
-            }
-            it.classDef.methods.add(userChangedShortsQualityMethod)
+            val userChangedShortsQualityMethod = it.classDef.addMethod(
+                name = "patch_userChangedShortsQuality",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = "I",
+                parameters = listOf("I"),
+                smali = """
+                    iget-object v0, p0, $menuQualitiesField
+                    invoke-static { v0, p1 }, $EXTENSION_CLASS->userChangedShortsQuality([${EXTENSION_VIDEO_QUALITY_INTERFACE}I)I
+                    move-result v0
+                    return v0
+                """
+            )
 
             it.method.apply {
                 // A quality the player can play is set instead of a quality it cannot play.
@@ -556,9 +493,7 @@ val rememberVideoQualityPatch = patch {
         // The Shorts quality menu sets the selected quality by its resolution, which YouTube can get
         // wrong, such as 720 for the 480p quality of some Shorts, so another quality is played.
         // The quality selected is set instead, as the quality menu of regular videos does.
-        val setResolutionMethod = SetVideoQualityResolutionFingerprint.matchSingle().method
-
-        getVideoQualityItemSetResolutionFingerprint(setResolutionMethod).matchAll().forEach {
+        VideoQualityItemSetResolutionFingerprint.matchAll().forEach {
             it.method.apply {
                 val setResolutionMatch = it.instructionMatches.first()
                 val index = setResolutionMatch.index
@@ -590,7 +525,7 @@ val rememberVideoQualityPatch = patch {
                 val qualityMatch = it.instructionMatches[3]
                 val qualityRegister = qualityMatch.getInstruction<OneRegisterInstruction>().registerA
                 val qualityType = qualityMatch.getInstruction<ReferenceInstruction>().reference
-                val constructorIndex = it.instructionMatches.last().index
+                val constructorIndex = it.instructionMatches[7].index
 
                 addInstructions(
                     constructorIndex + 1,
@@ -703,25 +638,15 @@ val rememberVideoQualityPatch = patch {
                     return@let discardBufferAfterSegmentMethod
                 }
 
-                ImmutableMethod(
-                    classDef.type,
-                    "patch_discardBufferAfterSegment",
-                    listOf(ImmutableMethodParameter("J", null, null)),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(3),
-                ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        """
-                            invoke-virtual { p0, p1, p2 }, $discardBufferAfterSegmentMethod
-                            return-void
-                        """
-                    )
-                    classDef.methods.add(this)
-                }
+                classDef.addMethod(
+                    name = "patch_discardBufferAfterSegment",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    parameters = listOf("J"),
+                    smali = """
+                        invoke-virtual { p0, p1, p2 }, $discardBufferAfterSegmentMethod
+                        return-void
+                    """
+                )
             }
 
             // The video buffered before the segment that is playing is cleared too,
@@ -736,46 +661,37 @@ val rememberVideoQualityPatch = patch {
             } else {
                 SampleHolderDiscardBufferBeforeSegmentLegacyFingerprint
             }.let {
-                val discardBufferBeforeSegmentMethod = ImmutableMethod(
-                    it.classDef.type,
-                    "patch_discardBufferBeforeSegment",
-                    listOf(ImmutableMethodParameter("J", null, null)),
-                    "Z",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(12),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        if (is_21_43_or_greater) {
-                            // No media is kept before the playback time.
-                            """
-                                iget-wide v7, p0, $firstSegmentEndTimeField
-                                move-object v0, p0
-                                move-wide v1, p1
-                                move-wide v3, p1
-                                const-wide/16 v5, 0x0
-                                invoke-virtual/range { v0 .. v6 }, ${it.method}
-                            """
-                        } else {
-                            """
-                                iget-wide v7, p0, $firstSegmentEndTimeField
-                                invoke-virtual { p0, p1, p2 }, ${it.method}
-                            """
-                        } + """
-                            iget-wide v0, p0, $firstSegmentEndTimeField
-                            cmp-long v0, v0, v7
-                            if-eqz v0, :not_cleared
-                            const/4 v0, 0x1
-                            return v0
-                            :not_cleared
-                            const/4 v0, 0x0
-                            return v0
+                val discardBufferBeforeSegmentMethod = it.classDef.addMethod(
+                    name = "patch_discardBufferBeforeSegment",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    returnType = "Z",
+                    parameters = listOf("J"),
+                    smali = if (is_21_43_or_greater) {
+                        // No media is kept before the playback time.
                         """
-                    )
-                }
-                it.classDef.methods.add(discardBufferBeforeSegmentMethod)
+                            iget-wide v7, p0, $firstSegmentEndTimeField
+                            move-object v0, p0
+                            move-wide v1, p1
+                            move-wide v3, p1
+                            const-wide/16 v5, 0x0
+                            invoke-virtual/range { v0 .. v6 }, ${it.method}
+                        """
+                    } else {
+                        """
+                            iget-wide v7, p0, $firstSegmentEndTimeField
+                            invoke-virtual { p0, p1, p2 }, ${it.method}
+                        """
+                    } + """
+                        iget-wide v0, p0, $firstSegmentEndTimeField
+                        cmp-long v0, v0, v7
+                        if-eqz v0, :not_cleared
+                        const/4 v0, 0x1
+                        return v0
+                        :not_cleared
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
 
                 discardBufferBeforeSegmentMethod
             }

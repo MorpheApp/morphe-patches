@@ -7,16 +7,12 @@
 
 package app.morphe.extension.music.patches;
 
-import static android.view.KeyEvent.ACTION_DOWN;
-import static android.view.KeyEvent.ACTION_UP;
-import static android.view.KeyEvent.KEYCODE_MEDIA_NEXT;
-import static android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS;
-
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.SystemClock;
-import android.view.KeyEvent;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
 import android.view.View;
+
+import java.lang.ref.WeakReference;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.patches.jam.JamPlayback;
@@ -31,6 +27,21 @@ public class MiniplayerPreviousNextButtonsPatch {
     private static int nextButtonId = 0;
 
     /**
+     * YouTube Music's own media session. A media key sent through AudioManager goes to
+     * whichever app last played audio, which can be another music app.
+     */
+    private static volatile WeakReference<MediaSession> sessionRef = new WeakReference<>(null);
+
+    /**
+     * Injection point. Called right before YouTube Music runs {@code MediaSession.setMetadata}.
+     */
+    public static void onSetMetadata(MediaSession session, MediaMetadata metadata) {
+        if (sessionRef.get() != session) {
+            sessionRef = new WeakReference<>(session);
+        }
+    }
+
+    /**
      * Injection point.
      */
     public static void setPreviousNextButtonOnClickListener(View view) {
@@ -40,7 +51,7 @@ public class MiniplayerPreviousNextButtonsPatch {
             Utils.hideViewUnderCondition(!Settings.MINIPLAYER_PREVIOUS_BUTTON.get(), previousButtonView);
             previousButtonView.setOnClickListener(v -> {
                 if (!JamPlayback.playButton(v)) {
-                    dispatchMediaKeyEvent(v.getContext(), KEYCODE_MEDIA_PREVIOUS);
+                    skip(false);
                 }
             });
         }
@@ -50,7 +61,7 @@ public class MiniplayerPreviousNextButtonsPatch {
             Utils.hideViewUnderCondition(!Settings.MINIPLAYER_NEXT_BUTTON.get(), nextButtonView);
             nextButtonView.setOnClickListener(v -> {
                 if (!JamPlayback.playButton(v)) {
-                    dispatchMediaKeyEvent(v.getContext(), KEYCODE_MEDIA_NEXT);
+                    skip(true);
                 }
             });
         }
@@ -86,22 +97,24 @@ public class MiniplayerPreviousNextButtonsPatch {
     }
 
     /**
-     * Dispatches a media key event via AudioManager.
-     * This is the same mechanism used by Bluetooth headsets and does not require
-     * any special permissions. Both ACTION_DOWN and ACTION_UP are sent,
-     * as some players ignore events without a matching up event.
+     * Skips through YouTube Music's own media session, so the command never reaches another app.
      */
-    private static void dispatchMediaKeyEvent(Context context, int keyCode) {
-        if (context.getSystemService(Context.AUDIO_SERVICE) instanceof AudioManager audioManager) {
-            try {
-                long now = SystemClock.uptimeMillis();
-                audioManager.dispatchMediaKeyEvent(
-                        new KeyEvent(now, now, ACTION_DOWN, keyCode, 0));
-                audioManager.dispatchMediaKeyEvent(
-                        new KeyEvent(now, now, ACTION_UP, keyCode, 0));
-            } catch (Exception ex) {
-                Logger.printException(() -> "dispatchMediaKeyEvent failure", ex);
+    private static void skip(boolean next) {
+        try {
+            MediaSession session = sessionRef.get();
+            if (session == null) {
+                Logger.printDebug(() -> "No media session to skip with");
+                return;
             }
+
+            MediaController.TransportControls controls = session.getController().getTransportControls();
+            if (next) {
+                controls.skipToNext();
+            } else {
+                controls.skipToPrevious();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "skip failure", ex);
         }
     }
 

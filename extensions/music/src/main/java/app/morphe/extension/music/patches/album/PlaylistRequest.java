@@ -21,7 +21,6 @@ import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.CountDownLatch;
@@ -77,12 +76,7 @@ public final class PlaylistRequest {
 
     @GuardedBy("itself")
     private static final Map<String, PlaylistRequest> cache =
-            new LinkedHashMap<>(NUMBER_OF_ALBUMS_TO_CACHE, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, PlaylistRequest> eldest) {
-                    return size() > NUMBER_OF_ALBUMS_TO_CACHE;
-                }
-            };
+            Utils.createSizeRestrictedMap(NUMBER_OF_ALBUMS_TO_CACHE, true);
 
     private final String playlistId;
     private final long timeFetched = System.currentTimeMillis();

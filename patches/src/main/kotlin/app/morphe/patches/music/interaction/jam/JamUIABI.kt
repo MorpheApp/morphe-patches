@@ -421,7 +421,7 @@ private fun resolveQueueRow(
 private fun resolveButtons(): List<ButtonAbi> {
     val controls = PlaybackControlViewsFingerprint.originalClassDef
     val presenter = PlayerMetadataViewsFingerprint.originalClassDef
-    return (playbackControlsClickFingerprint(controls.type).matchAll() +
+    return (PlaybackControlsClickFingerprint.matchAll() +
             playbackButtonClickFingerprint(controls.type).matchAll() +
             playbackButtonClickFingerprint(presenter.type).matchAll())
         .map { match -> ButtonAbi(match.originalClassDef.type, match.originalMethod) }

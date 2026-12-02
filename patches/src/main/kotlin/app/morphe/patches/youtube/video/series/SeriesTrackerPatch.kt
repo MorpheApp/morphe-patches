@@ -18,6 +18,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHook
+import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
@@ -79,6 +80,7 @@ val seriesTrackerPatch = patch(
         navigationBarHookPatch,
         seriesTrackerResourcesPatch,
         legacyPlayerControlsPatch,
+        navigationIntentHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -141,7 +143,9 @@ val seriesTrackerPatch = patch(
             )
         }
 
+        // Other patches can hook the same method, so its instructions are matched again.
         MediaSessionFingerprint.let {
+            it.clearMatch()
             it.method.apply {
                 val index = it.instructionMatches.first().index
                 val register = this.getInstruction<FiveRegisterInstruction>(index).registerC

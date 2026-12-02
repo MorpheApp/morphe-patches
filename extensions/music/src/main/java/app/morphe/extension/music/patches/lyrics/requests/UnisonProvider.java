@@ -36,6 +36,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
@@ -43,6 +44,10 @@ import app.morphe.extension.shared.requests.Requester;
 public final class UnisonProvider implements LyricsProvider {
 
     private static final String BASE_URL = "https://unison.boidu.dev/lyrics";
+
+    private static String baseUrl() {
+        return LyricsEndpoints.base(BASE_URL, Settings.UNISON_ENDPOINT.get());
+    }
 
     /** How many song+artist matches to ask for; the search response carries their lyrics. */
     private static final int SEARCH_LIMIT = 10;
@@ -104,8 +109,9 @@ public final class UnisonProvider implements LyricsProvider {
         return builder.toString();
     }
 
-    static String sourceUrl(String videoId) {
-        return "https://unison.boidu.dev/song/" + videoId;
+    static String sourceUrl(String videoId, long lyricsId) {
+        final String url = "https://unison.boidu.dev/song/" + videoId;
+        return lyricsId > 0 ? url + "?variantId=" + lyricsId : url;
     }
 
     private static Lyrics withSubmitter(@Nullable Lyrics lyrics, @Nullable String submitter) {
@@ -144,7 +150,7 @@ public final class UnisonProvider implements LyricsProvider {
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException {
         final String videoId = VideoInformation.getVideoId();
         final JSONObject root = videoId.isEmpty() ? null
-                : request(BASE_URL + "/variants/" + LyricsRequests.encode(videoId));
+                : request(baseUrl() + "/variants/" + LyricsRequests.encode(videoId));
         final JSONArray data = root == null ? null : root.optJSONArray("data");
         if (data == null) {
             return Collections.emptyList();
@@ -205,7 +211,7 @@ public final class UnisonProvider implements LyricsProvider {
         if (title == null || title.isEmpty() || artist == null || artist.isEmpty()) {
             return Collections.emptyList();
         }
-        final StringBuilder url = new StringBuilder(BASE_URL);
+        final StringBuilder url = new StringBuilder(baseUrl());
         try {
             url.append("/search?song=").append(LyricsRequests.encode(title))
                     .append("&artist=").append(LyricsRequests.encode(artist))
@@ -282,7 +288,7 @@ public final class UnisonProvider implements LyricsProvider {
                                   int duration, String album) {
         final StringBuilder url = new StringBuilder();
         try {
-            url.append(BASE_URL)
+            url.append(baseUrl())
                     .append("?v=").append(LyricsRequests.encode(videoId));
             if (!title.isEmpty()) {
                 url.append("&song=").append(LyricsRequests.encode(title));
@@ -343,34 +349,56 @@ public final class UnisonProvider implements LyricsProvider {
         final String submitterName = submitter != null
                 ? LyricsRequests.optString(submitter, "displayName")
                 : null;
-        return parseLyrics(format, lyrics, videoId, submitterName);
+        final long lyricsId = variant.optLong("id", 0);
+        return withSubmitter(withInfo(
+                parseLyrics(format, lyrics, videoId, lyricsId), variant), submitterName);
     }
 
     @Nullable
-    private Lyrics parseLyrics(String format, String lyrics, String videoId,
-                               @Nullable String submitter) {
+    private Lyrics parseLyrics(String format, String lyrics, String videoId, long lyricsId) {
         switch (format.toLowerCase(Locale.ROOT)) {
             case "ttml":
-                return withSubmitter(
-                        TTMLParser.ttmlToLyrics(lyrics, name(), sourceUrl(videoId)), submitter);
+                return TTMLParser.ttmlToLyrics(lyrics, name(), sourceUrl(videoId, lyricsId));
             case "lrc":
                 LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(lyrics);
                 if (result.lines.isEmpty()) {
                     return null;
                 }
-                return withSubmitter(new Lyrics(result.lines, name(), true,
+                return new Lyrics(result.lines, name(), true,
                         null, null, null,
                         null, result.creditLines.isEmpty() ? null : result.creditLines,
-                        lyrics, "lrc", sourceUrl(videoId), null, null), submitter);
+                        lyrics, "lrc", sourceUrl(videoId, lyricsId), null, null);
             case "plain":
                 final List<LyricsLine> plain = LRCParser.parsePlain(lyrics);
                 if (plain.isEmpty()) {
                     return null;
                 }
-                return withSubmitter(new Lyrics(plain, name(), false,
-                        null, null, null, null, lyrics, "plain", sourceUrl(videoId)), submitter);
+                return new Lyrics(plain, name(), false,
+                        null, null, null, null, lyrics, "plain", sourceUrl(videoId, lyricsId));
             default:
                 return null;
         }
+    }
+
+    private static final String UNISON_ALBUM_PREFIX = "Album: ";
+    private static final String UNISON_ARTIST_PREFIX = "Artist: ";
+
+    /**
+     /** Surfaces Unison's song metadata as credits; {@link Lyrics} has no dedicated fields. */
+    @Nullable
+    private static Lyrics withInfo(@Nullable Lyrics lyrics, JSONObject variant) {
+        if (lyrics == null) {
+            return null;
+        }
+        final String album = LyricsRequests.optString(variant, "album");
+        final String artist = LyricsRequests.optString(variant, "artist");
+        Lyrics result = lyrics;
+        if (album != null && !album.isEmpty()) {
+            result = LyricsMerge.addCredit(result, UNISON_ALBUM_PREFIX + album);
+        }
+        if (artist != null && !artist.isEmpty()) {
+            result = LyricsMerge.addCredit(result, UNISON_ARTIST_PREFIX + artist);
+        }
+        return result;
     }
 }

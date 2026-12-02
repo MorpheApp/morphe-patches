@@ -25,6 +25,7 @@ import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -36,6 +37,7 @@ import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_37_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
@@ -47,6 +49,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -56,7 +59,9 @@ import app.morphe.patches.youtube.shared.openVideoIntentPatch
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.format.videoFormatPatch
 import app.morphe.patches.youtube.video.information.videoInformationPatch
+import app.morphe.util.ResourceGroup
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
@@ -73,6 +78,8 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/MiniplayerPatch;"
 internal const val MINIMAL_EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/MinimalMiniplayerPatch;"
+private const val CORNER_CONTROLLER_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/MiniplayerPatch$MiniplayerCornerController;"
 internal const val MINIMAL_BOUNDS_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/MinimalMiniplayerPatch$MiniplayerBoundsController;"
 
@@ -84,12 +91,14 @@ val miniplayerPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        playerTypeHookPatch,
         startVideoInformerPatch,
         versionCheckPatch,
         playerOverlayButtonsHookPatch,
         videoFormatPatch,
         openVideoIntentPatch,
         videoInformationPatch,
+        fixProtoLibraryPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -125,6 +134,11 @@ val miniplayerPatch = patch(
             )
         }
 
+        if (is_21_30_or_greater) {
+            installPlaybackSessionHooks()
+            copyResources("miniplayer", ResourceGroup("drawable", "morphe_miniplayer_restore_badge.xml"))
+            preferences += SwitchPreference("morphe_miniplayer_restore_session", summary = true)
+        }
         preferences += SwitchPreference("morphe_miniplayer_disable_resuming", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_hide_title")
         preferences += SwitchPreference("morphe_miniplayer_swipe_up_expand", summary = true)
@@ -132,6 +146,8 @@ val miniplayerPatch = patch(
         preferences += SwitchPreference("morphe_miniplayer_glass", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_rounded_corners")
         preferences += SwitchPreference("morphe_miniplayer_disable_drag_and_drop", summary = true)
+        preferences += SwitchPreference("morphe_miniplayer_snap_to_sides", summary = true)
+        preferences += SwitchPreference("morphe_miniplayer_disable_auto_move_on_scroll", summary = true)
         preferences += SwitchPreference("morphe_miniplayer_disable_horizontal_drag", summary = true)
         if (!is_21_29_or_greater) {
             preferences += SwitchPreference("morphe_miniplayer_hide_overlay_buttons")
@@ -142,6 +158,7 @@ val miniplayerPatch = patch(
         if (!is_21_29_or_greater) {
             preferences += NonInteractivePreference(
                 key = "morphe_miniplayer_opacity",
+                summaryKey = "morphe_opacity_summary",
                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
             )
         }
@@ -453,6 +470,76 @@ val miniplayerPatch = patch(
 
         // endregion
 
+        // region Snap to sides and keep the position when scrolling.
+
+        val snapToCornerFingerprint = if (is_21_46_or_greater) {
+            MiniplayerSnapToCornerFingerprint
+        } else {
+            MiniplayerSnapToCornerLegacyFingerprint
+        }
+
+        MiniplayerOffscreenHandlerFingerprint.classDef.apply {
+            addPatchInterface(
+                CORNER_CONTROLLER_INTERFACE,
+                "patch_getMiniplayerRect",
+                MiniplayerOffscreenHandlerFingerprint.instructionMatches.first().fieldReference
+            )
+
+            // The corner index is the ordinal of the corner enum.
+            val cornerRectMethod = snapToCornerFingerprint.instructionMatches.first().methodReference
+            val cornerType = cornerRectMethod.parameterTypes.single()
+            addPatchInterface(
+                CORNER_CONTROLLER_INTERFACE,
+                "patch_getCornerRect",
+                """
+                    invoke-static { }, $cornerType->values()[$cornerType
+                    move-result-object v0
+                    aget-object v0, v0, p1
+                    invoke-virtual { p0, v0 }, $cornerRectMethod
+                    move-result-object v0
+                    return-object v0
+                """
+            )
+        }
+
+        fun Fingerprint.addCornerControllerHook(rectMatchIndex: Int, extensionMethod: String) {
+            method.apply {
+                val index = instructionMatches[rectMatchIndex].index
+                val rectRegister = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { p0, v$rectRegister }, $EXTENSION_CLASS->" +
+                            "$extensionMethod($CORNER_CONTROLLER_INTERFACE Landroid/graphics/Rect;)V"
+                )
+            }
+        }
+
+        snapToCornerFingerprint.addCornerControllerHook(1, "snapToSide")
+        MiniplayerLayoutFingerprint.addCornerControllerHook(1, "keepPositionOnLayout")
+        MiniplayerBottomBarChangeFingerprint.addCornerControllerHook(1, "keepPositionOnBottomBarChange")
+
+        // Fling velocity, to snap to where a fling is going.
+        MiniplayerFlingFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow {
+                opcode == Opcode.RETURN || opcode == Opcode.RETURN_VOID
+            }.forEach { index ->
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static { }, $EXTENSION_CLASS->clearFlingVelocity()V"
+                )
+            }
+
+            val velocityYParameter = parameterTypes.size
+            addInstruction(
+                0,
+                "invoke-static/range { p${velocityYParameter - 1} .. p$velocityYParameter }, " +
+                        "$EXTENSION_CLASS->setFlingVelocity(FF)V"
+            )
+        }
+
+        // endregion
+
         // region List rebuilt after exiting fullscreen.
 
         // After an orientation change a list is detached and attached again the next time its
@@ -536,21 +623,23 @@ val miniplayerPatch = patch(
             }
         }
 
-        Fingerprint(
-            definingClass = MiniplayerHorizontalDragPlaybackFingerprint.instructionMatches[2]
-                .getMethodCalled().definingClass,
-            name = "onAnimationEnd",
-        ).method.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
-                move-result v0
-                if-eqz v0, :pause_playback_with_horizontal_drag
-                return-void
-                :pause_playback_with_horizontal_drag
-                nop
-            """
-        )
+        // After the corner is updated, or snapping uses the corner from before the drag.
+        MiniplayerHorizontalDragAnimationEndFingerprint.let {
+            val insertIndex = it.instructionMatches.first().index + 1
+            val free = it.method.findFreeRegister(insertIndex)
+
+            it.method.addInstructionsWithLabels(
+                insertIndex,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
+                    move-result v$free
+                    if-eqz v$free, :pause_playback_with_horizontal_drag
+                    return-void
+                    :pause_playback_with_horizontal_drag
+                    nop
+                """
+            )
+        }
 
         MiniplayerHorizontalRepositionFingerprint.method.apply {
             val previousRectParamFieldAccess = MiniplayerRectDragFieldsNameFingerprint.instructionMatches[1]
