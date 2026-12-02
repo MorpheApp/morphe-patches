@@ -8,14 +8,22 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.SubscriptSpan;
+import android.text.style.SuperscriptSpan;
+
 import androidx.annotation.Nullable;
 
 import org.w3c.dom.Document;
+import org.xml.sax.Attributes;
 
 import java.io.ByteArrayInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 
@@ -54,6 +62,33 @@ public class TranslatedCaptionPensPatch {
     private static final ThreadLocal<Boolean> isTranslatedAutomaticTrack = new ThreadLocal<>();
 
     /**
+     * If the caption track parsed on the current thread is an automatic caption track.
+     */
+    private static final ThreadLocal<Boolean> isParsedAutomaticTrack = new ThreadLocal<>();
+
+    /**
+     * If the caption track parsed on the current thread is a translation of uploaded captions.
+     */
+    private static final ThreadLocal<Boolean> isTranslatedPublisherTrack = new ThreadLocal<>();
+
+    /**
+     * Cue-wide pens of a translated publisher track that can be kept.
+     */
+    private static final ThreadLocal<Set<Integer>> visiblePublisherPens = new ThreadLocal<>();
+
+    static boolean isParsedAutomatic() {
+        return Boolean.TRUE.equals(isParsedAutomaticTrack.get());
+    }
+
+    static boolean isAutoTranslated() {
+        return Boolean.TRUE.equals(isAutoTranslatedTrack.get());
+    }
+
+    static boolean preservesPublisherPens() {
+        return visiblePublisherPens.get() != null;
+    }
+
+    /**
      * Injection point.
      *
      * <p>Called before a request response or a cached caption file is parsed.
@@ -63,6 +98,7 @@ public class TranslatedCaptionPensPatch {
     public static void setParsedRequest(@Nullable Object request) {
         boolean translated = false;
         boolean automatic = false;
+        boolean publisher = false;
         Object parsedTrack = null;
         try {
             if (request instanceof CaptionRequestInterface captionRequest
@@ -73,13 +109,18 @@ public class TranslatedCaptionPensPatch {
                 translated = vssId.startsWith("t");
                 automatic = track instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface autoTrack
                         && AutoTranslateCaptionsPatch.isAutomaticCaption(vssId, autoTrack.patch_getUrl());
+                // Translations of uploaded captions are "t." + language code.
+                publisher = translated && !automatic && vssId.startsWith("t.");
             }
         } catch (RuntimeException | LinkageError ex) {
             Logger.printException(() -> "setParsedRequest failure", ex);
         }
         // A failed native getter must not leave the previous track state enabled.
+        visiblePublisherPens.remove();
         isAutoTranslatedTrack.set(translated);
         isTranslatedAutomaticTrack.set(translated && automatic);
+        isParsedAutomaticTrack.set(automatic);
+        isTranslatedPublisherTrack.set(publisher);
         CaptionTracks.setTrack(parsedTrack);
         StableCaptionBlocks.setAutomaticTrack(automatic);
     }
@@ -90,13 +131,20 @@ public class TranslatedCaptionPensPatch {
      * <p>Called before a caption track file is decoded.
      */
     public static InputStream repairInput(@Nullable InputStream input) throws IOException {
+        visiblePublisherPens.remove();
         boolean repair = Boolean.TRUE.equals(isTranslatedAutomaticTrack.get());
-        if (input == null || (!repair && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
+        boolean publisher = Boolean.TRUE.equals(isTranslatedPublisherTrack.get());
+        if (input == null || (!repair && !publisher
+                && !StableCaptionBlocks.isCapturing() && !CaptionTracks.observing())) return input;
         CaptionInputReplay.Copy copy = CaptionInputReplay.copy(input, CaptionXml.MAX_BYTES);
         if (!copy.complete) return copy.input;
         Document document = CaptionXml.read(copy.bytes);
         // Capture the source captions before the repair removes events from the document.
         StableCaptionBlocks.capture(document);
+        if (publisher) {
+            Set<Integer> pens = TranslatedPublisherPenPolicy.visiblePens(document);
+            if (!pens.isEmpty()) visiblePublisherPens.set(pens);
+        }
         byte[] repaired = repair
                 ? TranslatedRollingCaptionPolicy.repair(copy.bytes, document)
                 : copy.bytes;
@@ -125,8 +173,39 @@ public class TranslatedCaptionPensPatch {
      * @return The pen id to use.
      */
     public static int getPenId(int penId) {
-        return Boolean.TRUE.equals(isAutoTranslatedTrack.get())
-                ? DEFAULT_PEN_ID
-                : penId;
+        if (!isAutoTranslated()) return penId;
+        Set<Integer> pens = visiblePublisherPens.get();
+        return pens != null && pens.contains(penId) ? penId : DEFAULT_PEN_ID;
+    }
+
+    /**
+     * Injection point.
+     *
+     * <p>The pen parser treats uppercase white as an unset color. Keep explicitly authored white.
+     */
+    public static String explicitForegroundColor(String color, Attributes attributes) {
+        if (!"#FFFFFF".equals(color) || !"#FFFFFF".equals(attributes.getValue("fc"))) return color;
+        if (!isAutoTranslated()) return "#ffffff";
+        Set<Integer> pens = visiblePublisherPens.get();
+        if (pens != null) {
+            String id = attributes.getValue("id");
+            if (id != null && pens.contains(TranslatedPublisherPenPolicy.parseNumber(id))) return "#ffffff";
+        }
+        return color;
+    }
+
+    /**
+     * Injection point.
+     *
+     * <p>Applies the parsed script offset to the styled text passed to the native row.
+     */
+    public static void applyScriptOffset(SpannableStringBuilder text, int offset) {
+        if (!isAutoTranslated()) applyScriptOffsetToRange(text, 0, text.length(), offset);
+    }
+
+    static void applyScriptOffsetToRange(Spannable text, int start, int end, int offset) {
+        if ((offset != 0 && offset != 2) || start == end) return;
+        text.setSpan(offset == 0 ? new SubscriptSpan() : new SuperscriptSpan(),
+                start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 }

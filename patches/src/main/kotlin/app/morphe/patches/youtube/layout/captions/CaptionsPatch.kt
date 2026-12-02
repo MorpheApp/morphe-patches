@@ -30,6 +30,7 @@ val captionsPatch = patch(
         captionWindowMeasurePatch,
         stableCaptionBlocksPatch,
         captionViewportPatch,
+        nativeCaptionFormattingPatch,
         captionsInPipPatch,
         captionsAfterSeekPatch,
         copyTranscriptPatch,

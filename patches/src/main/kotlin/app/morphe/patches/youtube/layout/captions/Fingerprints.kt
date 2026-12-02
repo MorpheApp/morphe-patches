@@ -125,6 +125,28 @@ internal object TimedTextSegmentElementFingerprint : Fingerprint(
 )
 
 /**
+ * Parses a timed text pen definition.
+ */
+internal object TimedTextPenDefinitionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/util/Deque;", "Lorg/xml/sax/Attributes;", "Ljava/lang/String;"),
+    filters = listOf(
+        string("of"),
+        fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterWithin(7)),
+        string("fc"),
+        string("#FFFFFF", location = MatchAfterWithin(5)),
+        methodCall(
+            parameters = listOf("Lorg/xml/sax/Attributes;", "Ljava/lang/String;", "[Ljava/lang/String;"),
+            returnType = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/String;", location = MatchAfterImmediately()),
+        string("fo"),
+    ),
+)
+
+/**
  * Parses a cached caption track file.
  */
 internal object CaptionFileParserFingerprint : Fingerprint(
@@ -1006,6 +1028,30 @@ internal object CaptionDefaultSettingsFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", type = { captionSettingsType })
     )
+)
+
+/**
+ * Row background color of a subtitle window. Uses the authored line color or opacity of the cue
+ * style if they are set.
+ */
+internal fun getCaptionAuthoredBackgroundFingerprint(cueType: String, settingsType: String) = Fingerprint(
+    classFingerprint = CaptionWindowBackgroundColorFingerprint,
+    returnType = "I",
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = cueType),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = cueType, type = settingsType),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = settingsType,
+            type = "L",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
+        methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Integer;"),
+        methodCall(smali = "Ljava/lang/Integer;->intValue()I"),
+    ),
 )
 
 /**
