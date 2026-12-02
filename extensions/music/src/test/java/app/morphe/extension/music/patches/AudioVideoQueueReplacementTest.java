@@ -6,10 +6,38 @@ package app.morphe.extension.music.patches;
 
 import org.junit.Test;
 
+import java.util.List;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class AudioVideoQueueReplacementTest {
+    @Test
+    public void onlyOneTrustedCachedVideoCanBypassThePicker() {
+        assertNull(EnableAudioVideoSwitchPatch.uniqueCandidate(List.of()));
+        assertEquals("mv", EnableAudioVideoSwitchPatch.uniqueCandidate(List.of("mv")));
+        assertNull(EnableAudioVideoSwitchPatch.uniqueCandidate(List.of("mv", "another")));
+    }
+
+    @Test
+    public void confirmedPairSurvivesAStaleNativeMode() {
+        EnableAudioVideoSwitchPatch.rememberSwitch("video", "song");
+        assertFalse(EnableAudioVideoSwitchPatch.requestsVideo("video", true));
+        assertTrue(EnableAudioVideoSwitchPatch.requestsVideo("song", false));
+        assertFalse(EnableAudioVideoSwitchPatch.requestsVideo("unrelated", false));
+    }
+
+    @Test
+    public void titleCreditsSupportAutomaticSelectionButDifferentRecordingsDoNot() {
+        assertTrue(EnableAudioVideoSwitchPatch.titleCreditsMatch("Blue Moon", "Eve", "Eve - Blue Moon [Vietsub]"));
+        assertFalse(EnableAudioVideoSwitchPatch.titleCreditsMatch("Blue Moon", "Eve", "DJ Eve - Blue Moon"));
+        assertFalse(EnableAudioVideoSwitchPatch.titleCreditsMatch("Blue Moon", "Eve", "Eve - Blue Moon (Official Audio)"));
+        assertFalse(EnableAudioVideoSwitchPatch.titleCreditsMatch("Blue Moon", "", "Blue Moon (Official MV)"));
+    }
+
     @Test
     public void decoratedTitlesMatchTheCompleteSongAndRecognizeMvLabels() {
         assertTrue(EnableAudioVideoSwitchPatch.containsSongTitle("Blue Moon", "Artist — Blue Moon [Official MV]"));
