@@ -2370,4 +2370,21 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_tablet">Tablet</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
     <string name="morphe_watch_later">Watch later</string>
+    <string name="morphe_local_learning_screen_title">Local learning</string>
+    <string name="morphe_local_learning_screen_summary">Learn what you skip, on this device only</string>
+    <string name="morphe_local_learning_title">Learn from watched videos</string>
+    <string name="morphe_local_learning_summary_on">Learns from how long you watch videos. Restart the app to apply changes</string>
+    <string name="morphe_local_learning_summary_off">Not learning</string>
+    <string name="morphe_local_learning_hide_home_title">Hide skipped content in Home</string>
+    <string name="morphe_local_learning_hide_home_summary_on">Hides Home videos that closely match videos you repeatedly skipped</string>
+    <string name="morphe_local_learning_hide_home_summary_off">Nothing is hidden</string>
+    <string name="morphe_local_learning_strictness_title">Strictness</string>
+    <string name="morphe_local_learning_strictness_summary">1 hides only very clear matches, 5 hides more. Default is 3</string>
+    <string name="morphe_local_learning_min_videos_title">Videos to learn before hiding</string>
+    <string name="morphe_local_learning_min_videos_summary">Nothing is hidden until this many watched videos were learned</string>
+    <string name="morphe_local_learning_erase_title">Erase learned data</string>
+    <string name="morphe_local_learning_erase_summary_on">The learned data is deleted when the app restarts</string>
+    <string name="morphe_local_learning_erase_summary_off">Learned data is kept</string>
+    <string name="morphe_local_learning_about">Learning uses the title and channel of videos you watch, and how much of each you watched. The data stays in a private file of this app and is never sent anywhere.</string>
+    <string name="morphe_local_learning_about_limits">Only content you repeatedly skipped is hidden. Shorts, search results and other feed items are never hidden. Videos you finish do not hide anything. The video you are watching is learned when the next video starts or this one ends.</string>
 </resources>
