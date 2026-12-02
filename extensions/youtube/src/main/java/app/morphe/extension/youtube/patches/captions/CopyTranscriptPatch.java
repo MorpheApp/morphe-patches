@@ -36,8 +36,8 @@ import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 
 /**
- * Copies the transcript of a video, from a button in the transcript panel
- * and from an item in the Shorts menus.
+ * Copies or exports the transcript of a video, from buttons in the transcript panel
+ * and from items in the Shorts menus.
  */
 @SuppressWarnings("unused")
 public final class CopyTranscriptPatch {
@@ -121,7 +121,7 @@ public final class CopyTranscriptPatch {
         ImageView button = new ImageView(header.getContext());
         button.setTag(tag);
         button.setContentDescription(str(title));
-        button.setImageDrawable(COPY_ICON.equals(icon) ? ResourceUtils.getDrawable(icon) : exportIcon());
+        button.setImageDrawable(ResourceUtils.getDrawable(icon));
         button.setImageTintList(closeButton.getImageTintList());
         button.setScaleType(closeButton.getScaleType());
         button.setPadding(closeButton.getPaddingLeft(), closeButton.getPaddingTop(),
@@ -155,16 +155,11 @@ public final class CopyTranscriptPatch {
                 },
                 nextButtonIndex
         );
-        return FlyoutUtils.addFlyoutButton(flyoutPanel, exportIcon(),
+        return FlyoutUtils.addFlyoutButton(flyoutPanel, ResourceUtils.getDrawable(EXPORT_ICON),
                 str(EXPORT_TITLE), view -> {
                     FlyoutUtils.dismissFlyout();
                     chooseExportFormat(view.getContext(), videoId);
                 }, nextButtonIndex);
-    }
-
-    private static Drawable exportIcon() {
-        int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, EXPORT_ICON);
-        return id == 0 ? ResourceUtils.getDrawable(COPY_ICON) : ResourceUtils.getDrawable(EXPORT_ICON);
     }
 
     private static void chooseExportFormat(Context context, @Nullable String videoId) {

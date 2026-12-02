@@ -150,6 +150,15 @@ public final class CaptionTrackRequest {
      * @return Caption events with text.
      */
     public static List<Line> fetchLines(String trackUrl) throws IOException, JSONException {
+        return fetchLines(trackUrl, false);
+    }
+
+    /**
+     * Must be called off the main thread.
+     *
+     * @param keepLineBreaks Keep the line breaks of the caption text, instead of replacing them with spaces.
+     */
+    public static List<Line> fetchLines(String trackUrl, boolean keepLineBreaks) throws IOException, JSONException {
         Utils.verifyOffMainThread();
 
         HttpURLConnection connection = openTimedText(trackUrl);
@@ -170,10 +179,14 @@ public final class CaptionTrackRequest {
             connection.disconnect();
         }
 
-        return parseLines(events);
+        return parseLines(events, keepLineBreaks);
     }
 
     static List<Line> parseLines(@Nullable JSONArray events) {
+        return parseLines(events, false);
+    }
+
+    static List<Line> parseLines(@Nullable JSONArray events, boolean keepLineBreaks) {
         List<Line> lines = new ArrayList<>();
         if (events == null) {
             return lines;
@@ -194,8 +207,10 @@ public final class CaptionTrackRequest {
             }
             // Auto-generated tracks have append events that only add a line break to scroll
             // the caption window. Append events with text still carry speech.
-            String line = text.toString().replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ').trim();
-            if (line.isEmpty()) continue;
+            String line = keepLineBreaks
+                    ? text.toString().replace("\r\n", "\n").replace('\r', '\n')
+                    : text.toString().replace("\r\n", " ").replace('\r', ' ').replace('\n', ' ').trim();
+            if (line.trim().isEmpty()) continue;
 
             long durationMs = event.optLong("dDurationMs", DEFAULT_EVENT_DURATION_MILLISECONDS);
             if (durationMs <= 0) durationMs = DEFAULT_EVENT_DURATION_MILLISECONDS;

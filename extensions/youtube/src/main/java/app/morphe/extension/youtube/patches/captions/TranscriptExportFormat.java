@@ -1,10 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * https://github.com/MorpheApp/morphe-patches/pull/5739
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
+
 package app.morphe.extension.youtube.patches.captions;
 
 import java.util.ArrayList;

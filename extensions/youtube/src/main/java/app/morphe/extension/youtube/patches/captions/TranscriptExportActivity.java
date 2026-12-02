@@ -1,10 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * https://github.com/MorpheApp/morphe-patches/pull/5739
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
+
 package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.shared.StringRef.str;
@@ -47,6 +47,7 @@ public final class TranscriptExportActivity extends Activity {
         try {
             context.startActivity(intent);
         } catch (RuntimeException ex) {
+            Logger.printException(() -> "start failure", ex);
             Utils.showToastShort(str(ERROR));
         }
     }
@@ -73,6 +74,7 @@ public final class TranscriptExportActivity extends Activity {
         try {
             startActivityForResult(picker, CREATE_DOCUMENT);
         } catch (RuntimeException ex) {
+            Logger.printException(() -> "Could not open the document picker", ex);
             complete(ERROR);
         }
     }
@@ -121,7 +123,7 @@ public final class TranscriptExportActivity extends Activity {
                 outcome = "morphe_export_transcript_saved";
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "Transcript export failed (" + ex.getClass().getSimpleName() + ")");
+            Logger.printException(() -> "save failure", ex);
             deleteIncomplete(uri);
             outcome = ERROR;
         }
@@ -132,8 +134,9 @@ public final class TranscriptExportActivity extends Activity {
     private void deleteIncomplete(Uri uri) {
         try {
             DocumentsContract.deleteDocument(getContentResolver(), uri);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
             // Some providers do not allow deletion through the temporary grant.
+            Logger.printDebug(() -> "Could not delete incomplete transcript file", ex);
         }
     }
 
