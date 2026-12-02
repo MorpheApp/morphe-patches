@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3566
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.patches.youtube.layout.captions
@@ -357,21 +354,53 @@ internal object CaptionTracksManagerTranslationSourceFingerprint : Fingerprint(
     )
 )
 
-internal class CaptionAudioCatalogFingerprint(
-    metadata: FieldReference, captions: FieldReference, selectedAudio: FieldReference,
+/**
+ * Audio track change of the subtitle manager. Finds the new audio track in the caption metadata,
+ * then selects the caption track of the new audio track that matches the selected caption track.
+ *
+ * @param metadataField Caption metadata field of the caption tracks manager.
+ * @param audioTrackField Current audio track field of the caption tracks manager.
+ * @param trackType Caption track class.
+ */
+internal class CaptionAudioTrackChangeFingerprint(
+    metadataField: FieldReference,
+    audioTrackField: FieldReference,
+    trackType: String
 ) : Fingerprint(
-    name = CaptionTracksManagerDirectTracksFingerprint.originalMethod.name,
-    parameters = listOf(),
-    returnType = "Ljava/util/List;",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
-        fieldAccess(reference = metadata),
-        fieldAccess(reference = captions, location = MatchAfterImmediately()),
-        methodCall(name = "size", parameters = listOf(), returnType = "I", location = MatchAfterImmediately()),
-        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = metadata.type, location = MatchAfterImmediately()),
-        methodCall(name = "size", parameters = listOf(), returnType = "I", location = MatchAfterImmediately()),
-        fieldAccess(reference = selectedAudio, location = MatchAfterWithin(4)),
+        fieldAccess(reference = metadataField, opcode = Opcode.IGET_OBJECT),
+        // Audio tracks of the caption metadata.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = metadataField.type,
+            location = MatchAfterImmediately()
+        ),
+        methodCall(smali = "Ljava/util/List;->iterator()Ljava/util/Iterator;", location = MatchAfterImmediately()),
+        checkCast(audioTrackField.type, location = MatchAfterWithin(10)),
+        // Audio track ID.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = audioTrackField.type,
+            type = "Ljava/lang/String;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            smali = "Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(reference = audioTrackField, opcode = Opcode.IPUT_OBJECT, location = MatchAfterWithin(3)),
+        // A forced caption track is not kept.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = trackType),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(trackType),
+            returnType = "Z",
+            location = MatchAfterImmediately()
+        ),
+        // Selected caption track, matched again for the new audio track.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = trackType, location = MatchAfterWithin(4))
     )
 )
 

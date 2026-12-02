@@ -333,10 +333,7 @@ public final class AutoTranslateCaptionsPatch {
                 String rawKey = split < 0 ? part : part.substring(0, split);
                 //noinspection CharsetObjectCanBeUsed
                 String key = URLDecoder.decode(rawKey, "UTF-8");
-                switch (key) {
-                    case "v", "lang", "kind", "name", "tlang", "variant" -> { }
-                    default -> { continue; }
-                }
+                if (!List.of("v", "lang", "kind", "name", "tlang", "variant").contains(key)) continue;
                 if (!key.equals(rawKey) || fields.containsKey(key)) return null;
                 //noinspection CharsetObjectCanBeUsed
                 fields.put(key, URLDecoder.decode(split < 0 ? "" : part.substring(split + 1), "UTF-8"));
@@ -390,7 +387,7 @@ public final class AutoTranslateCaptionsPatch {
                     found = offset + "tlang=".length();
                 }
             } catch (IllegalArgumentException | UnsupportedEncodingException ex) {
-                Logger.printDebug(() -> "Invalid caption url parameter" + ": " + ex.getClass().getSimpleName());
+                Logger.printDebug(() -> "Invalid caption url parameter", ex);
                 return -1;
             }
             offset = next + 1;

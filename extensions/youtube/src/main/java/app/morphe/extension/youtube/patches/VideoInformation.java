@@ -194,9 +194,14 @@ public final class VideoInformation extends BaseVideoInformation {
      *         of the regular player.
      */
     private static PlayerVideo getPlayerVideo() {
-        return ShortsPlayerState.isOpen() && !PlayerType.getCurrent().isMaximizedOrFullscreen()
-                ? shortsPlayerVideo
-                : regularPlayerVideo;
+        return isShortsPlayerInFront() ? shortsPlayerVideo : regularPlayerVideo;
+    }
+
+    /**
+     * @return If the Shorts player is open and not covered by the regular player.
+     */
+    public static boolean isShortsPlayerInFront() {
+        return ShortsPlayerState.isOpen() && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
     /**

@@ -1,6 +1,8 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5733
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference.captions;
@@ -65,8 +67,8 @@ final class CaptionLanguagePicker {
         this.mode = mode;
         saved = List.copyOf(values);
         selected = new ArrayList<>(values);
-        boolean concreteOnly = mode == Mode.KNOWN || mode == Mode.FAVORITES;
-        choices = CaptionLanguagePreference.choices(context, values, concreteOnly);
+        boolean languagesOnly = mode == Mode.KNOWN || mode == Mode.FAVORITES;
+        choices = CaptionLanguagePreference.choices(context, values, languagesOnly, mode == Mode.ORDER);
         if (mode == Mode.SECONDARY) choices.add(0, new CaptionLanguagePreference.Choice("off",
                 str("morphe_preferred_caption_language_entry_off")));
         rows = column(context);
@@ -236,8 +238,7 @@ final class CaptionLanguagePicker {
             if (mode == Mode.KNOWN) {
                 results.addView(check(code, choice.label(), false));
             } else if (mode == Mode.SECONDARY) {
-                boolean special = "off".equals(code) || "default".equals(code)
-                        || app.morphe.extension.youtube.patches.captions.CaptionOriginalLanguage.VIDEO_LANGUAGE.equals(code);
+                boolean special = "off".equals(code) || "default".equals(code);
                 if (special && !specialGroup) {
                     heading(results, "morphe_caption_language_modes");
                     specialGroup = true;

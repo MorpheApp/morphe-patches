@@ -1,11 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/4213
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference.captions;
@@ -37,17 +34,22 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         super(context, attrs);
         List<Choice> choices = new ArrayList<>();
         choices.add(new Choice("off", str("morphe_preferred_caption_language_entry_off")));
-        choices.addAll(choices(context, List.of(Settings.SECONDARY_CAPTION_LANGUAGE.get()), false));
+        choices.addAll(choices(context, List.of(Settings.SECONDARY_CAPTION_LANGUAGE.get()), false, false));
         setEntries(choices.stream().map(Choice::label).toArray(CharSequence[]::new));
         setEntryValues(choices.stream().map(Choice::code).toArray(CharSequence[]::new));
     }
 
-    static List<Choice> choices(Context context, List<String> selected, boolean favorites) {
+    /**
+     * @param languagesOnly    If only languages are included, without the app language.
+     * @param originalLanguage If the original language of the video is included.
+     */
+    static List<Choice> choices(Context context, List<String> selected, boolean languagesOnly,
+                                boolean originalLanguage) {
         Locale locale = context.getResources().getConfiguration().getLocales().get(0);
         List<Choice> choices = new ArrayList<>();
-        if (!favorites) {
+        if (!languagesOnly) {
             choices.add(new Choice("default", label(context, "default")));
-            if (CaptionOriginalLanguage.isPatchIncluded()) {
+            if (originalLanguage) {
                 choices.add(new Choice(CaptionOriginalLanguage.VIDEO_LANGUAGE,
                         label(context, CaptionOriginalLanguage.VIDEO_LANGUAGE)));
             }

@@ -19,6 +19,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -43,6 +44,16 @@ internal val autoTranslateCaptionsPatch = patch(
     )
 
     execute {
+        settingsMenuCaptionGroup.add(
+            NonInteractivePreference(
+                "morphe_caption_translation_menu",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionLanguageOrderPreference",
+                selectable = true,
+                // The summary is set by the preference class.
+                summaryKey = null,
+            )
+        )
+
         val labelField = CaptionTrackBuilderBuildFingerprint.instructionMatches[0]
             .fieldReference
         val urlField = CaptionTracksManagerAutoTranslateTracksFingerprint.instructionMatches[0]
@@ -120,7 +131,7 @@ internal val autoTranslateCaptionsPatch = patch(
             """
         )
         val menuAdapter = "${directTracks.definingClass}->patch_getAutoTranslateMenuTracks()Ljava/util/List;"
-        // Favorites change the menu order without changing the automatic track ranking.
+        // The menu shows the favorite and recent languages first. The track selection uses the original order.
         AutoTranslateTracksCallFingerprint.matchAllMethodIndicesForEach { index ->
             val register = getInstruction(index).registersUsed[0]
             val getter = if (name == "patch_getAutoTranslateCaptionTracks") adapter else menuAdapter

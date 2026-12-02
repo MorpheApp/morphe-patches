@@ -100,13 +100,10 @@ internal fun videoFormatPatch(
     }
 }
 
-/**
- * Adds a callback specified as `Lclass;->method`. The hook supplies the fixed callback prototype.
- */
-internal fun hookAdaptiveFormat(methodWithoutPrototype: String) = adaptiveFormatMethod.get()!!.addInstructions(
+internal fun hookAdaptiveFormat(descriptor: String) = adaptiveFormatMethod.get()!!.addInstructions(
     0,
     """
-        invoke-static { p0, p1 }, $methodWithoutPrototype(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+        invoke-static { p0, p1 }, $descriptor(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
         move-result-object p1
     """
 )

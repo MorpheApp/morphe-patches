@@ -1,13 +1,14 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5733
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
 import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.normalizeLanguageCode;
-import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.translationLanguage;
 
 import androidx.annotation.Nullable;
 
@@ -17,88 +18,57 @@ import java.util.Locale;
 
 import app.morphe.extension.youtube.settings.Settings;
 
+/**
+ * Caption languages the user chose, in the order of preference.
+ */
 public final class CaptionLanguage {
     public static final int ORDER_LIMIT = 3;
-    private static final String LEGACY = "legacy";
     private static final String OFF = "off";
-    private CaptionLanguage() {}
 
+    private CaptionLanguage() {
+    }
+
+    /**
+     * @return Languages for the automatic caption track selection, in the order of preference.
+     */
     public static List<String> preferredOrder() {
-        String stored = Settings.CAPTION_LANGUAGE_ORDER.get();
-        return LEGACY.equals(stored)
-                ? legacyOrder(Settings.PREFERRED_CAPTION_LANGUAGE.get(), Settings.CAPTION_FALLBACK_LANGUAGE_1.get(),
-                        Settings.CAPTION_FALLBACK_LANGUAGE_2.get())
-                : parseOrder(stored);
+        return parseOrder(Settings.CAPTION_LANGUAGE_ORDER.get());
     }
 
-    static List<String> legacyOrder(String primary, String second, String third) {
-        if (OFF.equalsIgnoreCase(primary)) return List.of();
-        if (CaptionOriginalLanguage.isVideoLanguage(primary)) return List.of(primary);
-        return compact(List.of(primary, second, third));
-    }
-
+    /**
+     * @return Languages shown first in the Auto-translate menu.
+     */
     public static List<String> favorites() {
-        String stored = Settings.CAPTION_FAVORITES.get();
-        return LEGACY.equals(stored)
-                ? compact(List.of(Settings.CAPTION_FAVORITE_LANGUAGE_1.get(),
-                        Settings.CAPTION_FAVORITE_LANGUAGE_2.get(), Settings.CAPTION_FAVORITE_LANGUAGE_3.get()))
-                : parseOrder(stored);
+        return parseOrder(Settings.CAPTION_FAVORITES.get());
     }
 
     static List<String> parseOrder(String stored) {
-        // Bound work on malformed imports as well as on the settings UI path.
-        return stored.length() > 195 ? List.of() : compact(List.of(stored.split(",", ORDER_LIMIT + 1)));
-    }
-
-    private static List<String> compact(List<String> values) {
         List<String> order = new ArrayList<>(ORDER_LIMIT);
-        for (String value : values) {
+        for (String value : stored.split(",")) {
             String tag = normalizeLanguageCode(value);
-            if (!tag.isEmpty() && tag.length() <= 64 && !OFF.equals(tag) && !order.contains(tag)) {
-                if (order.size() == ORDER_LIMIT) break;
+            if (!tag.isEmpty() && !OFF.equals(tag) && !order.contains(tag)) {
                 order.add(tag);
+                if (order.size() == ORDER_LIMIT) break;
             }
         }
         return order;
     }
 
+    /**
+     * @return First language of the order, or "off" if no language is chosen.
+     */
     static String primaryPreference() {
-        String stored = Settings.CAPTION_LANGUAGE_ORDER.get();
-        if (LEGACY.equals(stored)) return Settings.PREFERRED_CAPTION_LANGUAGE.get();
-        List<String> order = parseOrder(stored);
+        List<String> order = preferredOrder();
         return order.isEmpty() ? OFF : order.get(0);
-    }
-
-    static boolean wantsOriginalLanguage() {
-        String stored = Settings.CAPTION_LANGUAGE_ORDER.get();
-        if (LEGACY.equals(stored)) {
-            return CaptionOriginalLanguage.isVideoLanguage(Settings.PREFERRED_CAPTION_LANGUAGE.get());
-        }
-        return stored.contains(CaptionOriginalLanguage.VIDEO_LANGUAGE)
-                && parseOrder(stored).contains(CaptionOriginalLanguage.VIDEO_LANGUAGE);
     }
 
     static boolean isAppLanguage(String preference) {
         return "default".equalsIgnoreCase(preference);
     }
 
-    static boolean hasSecondaryPreference(String preference) {
-        return isAppLanguage(preference) || CaptionOriginalLanguage.isVideoLanguage(preference)
-                || translationLanguage(preference) != null;
-    }
-
-    @Nullable
-    static String secondaryTranslationTarget(String preference, Locale appLocale) {
-        String target = isAppLanguage(preference) ? appLocale.toLanguageTag() : preference;
-        String language = translationLanguage(target);
-        return language == null ? null : getLanguageKey(language);
-    }
-
-    static List<String> orderedTargets(Locale appLocale, String preferred, String second, String third) {
-        if (OFF.equalsIgnoreCase(preferred)) return List.of();
-        return orderedTargets(appLocale, List.of(preferred, second, third));
-    }
-
+    /**
+     * @return Language codes of the order, with the app language replaced by its language code.
+     */
     static List<String> orderedTargets(Locale appLocale, List<String> order) {
         List<String> targets = new ArrayList<>(ORDER_LIMIT);
         for (String preference : order) {
@@ -110,7 +80,10 @@ public final class CaptionLanguage {
         return targets;
     }
 
-    /** Exact tags outrank compatible equivalents, generic tags, and other regional variants. */
+    /**
+     * @return How well a language matches the target language, from 0 (no match) to 4 (same language).
+     *         Exact tags outrank compatible equivalents, generic tags, and other regional variants.
+     */
     static int matchRank(@Nullable String candidate, String target) {
         String first = normalizeLanguageCode(candidate);
         String second = normalizeLanguageCode(target);

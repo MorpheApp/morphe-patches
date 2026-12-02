@@ -3,9 +3,6 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4213
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -603,7 +600,7 @@ public final class CaptionTracks {
         if (track.secondary != null && !track.source.equals(requestedSource)) {
             primary = PreferredCaptionLanguagePatch.blockTranslationTarget(
                     track.language,
-                    Settings.PREFERRED_CAPTION_LANGUAGE.get(),
+                    CaptionLanguage.primaryPreference(),
                     PreferredCaptionLanguagePatch.hasUserSelectedTrack(),
                     Requester.getAppLocale());
         }
@@ -676,7 +673,7 @@ public final class CaptionTracks {
             invalidateUploaded();
             return;
         }
-        String primary = Settings.PREFERRED_CAPTION_LANGUAGE.get();
+        String primary = CaptionLanguage.primaryPreference();
         boolean appLanguage = "default".equalsIgnoreCase(primary);
         if (appLanguage) primary = Requester.getAppLocale().toLanguageTag();
         if ("off".equalsIgnoreCase(primary) || PreferredCaptionLanguagePatch.hasUserSelectedTrack()) {

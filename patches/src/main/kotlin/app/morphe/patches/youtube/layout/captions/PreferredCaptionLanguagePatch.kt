@@ -1,34 +1,30 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3566
+ * https://github.com/MorpheApp/morphe-patches/pull/5733
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import com.android.tools.smali.dexlib2.AccessFlags
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_10_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.information.onCreateHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -50,11 +46,20 @@ internal val preferredCaptionLanguagePatch = patch(
         settingsPatch,
         startVideoInformerPatch,
         versionCheckPatch,
-        videoInformationPatch,
-        captionOriginalLanguagePatch,
+        videoInformationPatch
     )
 
     execute {
+        settingsMenuCaptionGroup.add(
+            NonInteractivePreference(
+                "morphe_caption_language_order",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionLanguageOrderPreference",
+                selectable = true,
+                // The summary is set by the preference class.
+                summaryKey = null,
+            )
+        )
+
         // Add interfaces and helper methods to allow extension code to call obfuscated code.
 
         val isDisableOptionFingerprint: Fingerprint
@@ -105,8 +110,8 @@ internal val preferredCaptionLanguagePatch = patch(
         // Source YouTube uses to translate captions of the current audio track,
         // or the default caption track of the current audio track.
         val captionTrackType = CaptionTrackBuilderBuildFingerprint.method.returnType
+        val trackType = DefaultCaptionTrackFingerprint.method.returnType
         val defaultSourceMethod = CaptionTracksManagerDefaultSourceFingerprint.method
-        var hasSingleAudioCheck = false
         val translationSourceMethod = CaptionTracksManagerTranslationSourceFingerprint.let {
             val metadataField = it.instructionMatches[0].fieldReference
             val audioTrackField = it.instructionMatches[1].fieldReference
@@ -116,44 +121,49 @@ internal val preferredCaptionLanguagePatch = patch(
             val getMethod = it.instructionMatches[11].methodReference
             val convertMethod = it.instructionMatches[12].methodReference
 
-            if (is_21_23_or_greater) {
-                val audioCatalog = CaptionAudioCatalogFingerprint(metadataField, captionTracksField, audioTrackField)
-                    .matchOrNull(it.classDef)?.instructionMatches?.get(5)?.fieldReference
-                val audioId = mutableClassDefBy(audioTrackField.type).fields
-                    .singleOrNull { field -> field.type == "Ljava/lang/String;" }
-                if (audioCatalog != null && audioCatalog != captionTracksField && audioId != null) {
-                    it.classDef.addMethod(
-                        name = "patch_hasSingleUnlabelledCaptionAudio",
-                        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                        returnType = "Z",
-                        smali = """
-                            const/4 v0, 0x0
-                            iget-object v1, p0, $metadataField
-                            if-eqz v1, :done
-                            iget-object v1, v1, $audioCatalog
-                            invoke-interface { v1 }, Ljava/util/List;->size()I
-                            move-result v2
-                            const/4 v0, 0x1
-                            if-ne v0, v2, :reject
-                            const/4 v0, 0x0
-                            invoke-interface { v1, v0 }, Ljava/util/List;->get(I)Ljava/lang/Object;
-                            move-result-object v1
-                            iget-object v2, p0, $audioTrackField
-                            if-eqz v2, :done
-                            if-ne v1, v2, :done
-                            iget-object v1, v2, $audioId
-                            invoke-static { v1 }, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-                            move-result v0
-                            goto :done
-                            :reject
-                            const/4 v0, 0x0
-                            :done
-                            return v0
-                        """
-                    )
-                    hasSingleAudioCheck = true
-                }
-            }
+            val audioTrackChange = CaptionAudioTrackChangeFingerprint(metadataField, audioTrackField, trackType)
+            val audioTracksField = audioTrackChange.instructionMatches[1].fieldReference
+            val audioTrackIdField = audioTrackChange.instructionMatches[4].fieldReference
+
+            it.classDef.addMethod(
+                name = "patch_getCaptionAudioTrackIds",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = "Ljava/util/List;",
+                smali = """
+                    iget-object v0, p0, $metadataField
+                    if-eqz v0, :done
+                    iget-object v1, v0, $audioTracksField
+                    new-instance v0, Ljava/util/ArrayList;
+                    invoke-direct { v0 }, Ljava/util/ArrayList;-><init>()V
+                    invoke-interface { v1 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
+                    move-result-object v1
+                    :next
+                    invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
+                    move-result v2
+                    if-eqz v2, :done
+                    invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                    move-result-object v2
+                    check-cast v2, ${audioTrackField.type}
+                    iget-object v2, v2, $audioTrackIdField
+                    invoke-virtual { v0, v2 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+                    goto :next
+                    :done
+                    return-object v0
+                """
+            )
+
+            it.classDef.addMethod(
+                name = "patch_getCurrentCaptionAudioTrackId",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                returnType = "Ljava/lang/String;",
+                smali = """
+                    iget-object v0, p0, $audioTrackField
+                    if-eqz v0, :null
+                    iget-object v0, v0, $audioTrackIdField
+                    :null
+                    return-object v0
+                """
+            )
 
             // All caption tracks of the video, including the tracks of other audio tracks.
             // An uploaded track of an output language can belong to another audio track.
@@ -228,10 +238,6 @@ internal val preferredCaptionLanguagePatch = patch(
 
         DefaultCaptionTrackFingerprint.classDef.apply {
             val tracksManagerField = SubtitleManagerDirectTracksFingerprint.instructionMatches[0].fieldReference
-            addPatchInterface(EXTENSION_SUBTITLE_MANAGER_INTERFACE, "patch_getCaptionCatalogIdentity", """
-                iget-object v0, p0, $tracksManagerField
-                return-object v0
-            """)
 
             fun addTracksGetter(name: String, tracksMethod: String) {
                 addPatchInterface(
@@ -249,22 +255,6 @@ internal val preferredCaptionLanguagePatch = patch(
             }
 
             val tracksManagerType = CaptionTracksManagerDirectTracksFingerprint.classDef.type
-            if (hasSingleAudioCheck) {
-                addPatchInterface(
-                    EXTENSION_SUBTITLE_MANAGER_INTERFACE,
-                    "patch_hasSingleUnlabelledCaptionAudio",
-                    """
-                        iget-object v0, p0, $tracksManagerField
-                        if-eqz v0, :missing
-                        invoke-virtual { v0 }, $tracksManagerType->patch_hasSingleUnlabelledCaptionAudio()Z
-                        move-result v0
-                        return v0
-                        :missing
-                        const/4 v0, 0x0
-                        return v0
-                    """
-                )
-            }
             addTracksGetter(
                 "patch_getDirectCaptionTracks",
                 CaptionTracksManagerDirectTracksFingerprint.method.toString()
@@ -276,6 +266,14 @@ internal val preferredCaptionLanguagePatch = patch(
             addTracksGetter(
                 "patch_getAutoTranslateCaptionTracks",
                 CaptionTracksManagerAutoTranslateTracksFingerprint.method.toString()
+            )
+            addTracksGetter(
+                "patch_getCaptionAudioTrackIds",
+                "$tracksManagerType->patch_getCaptionAudioTrackIds()Ljava/util/List;"
+            )
+            addTracksGetter(
+                "patch_getCurrentCaptionAudioTrackId",
+                "$tracksManagerType->patch_getCurrentCaptionAudioTrackId()Ljava/lang/String;"
             )
 
             fun addSourceGetter(name: String, method: String) {
@@ -301,8 +299,6 @@ internal val preferredCaptionLanguagePatch = patch(
 
         // Hook the call site and not the default track method itself,
         // so the subtitle manager instance is available.
-        val trackType = DefaultCaptionTrackFingerprint.method.returnType
-
         PreferredCaptionsTrackFingerprint.let {
             val subtitleManagerRegister = it.instructionMatches[0]
                 .getInstruction<FiveRegisterInstruction>().registerC
@@ -351,29 +347,19 @@ internal val preferredCaptionLanguagePatch = patch(
     }
 
     finalize {
-        // Other Captions patches use the original adjacent field accesses to resolve the selected track.
-        val trackType = DefaultCaptionTrackFingerprint.method.returnType
-        SubtitleManagerSelectedTrackFingerprint(trackType).let {
-            val selected = it.instructionMatches.last()
-            val store = selected.getInstruction<TwoRegisterInstruction>()
-            val track = store.registerA
-            val manager = store.registerB
-            val parameters = "$EXTENSION_SUBTITLE_MANAGER_INTERFACE$EXTENSION_CAPTION_TRACK_INTERFACE"
-            val restore = if (supportedKnownCaptionLanguages()) {
-                check(it.method.p0Register < 15 && it.method.parameterTypes.size == 1)
-                val event = $$"Lapp/morphe/extension/youtube/patches/captions/KnownCaptionLanguages$Event;"
-                "invoke-static { v$manager, v$track, p1 }, " +
-                        "$EXTENSION_CLASS->restoreRememberedTrackForEvent($parameters$event)$EXTENSION_CAPTION_TRACK_INTERFACE"
-            } else {
-                "invoke-static { v$manager, v$track }, " +
-                        "$EXTENSION_CLASS->restoreRememberedTrack($parameters)$EXTENSION_CAPTION_TRACK_INTERFACE"
-            }
+        // Other caption patches match the selected track field next to the instructions before it,
+        // so the track is changed after all of them are applied.
+        SubtitleManagerSelectedTrackFingerprint(DefaultCaptionTrackFingerprint.method.returnType).let {
+            val trackStore = it.instructionMatches.last()
+            val trackRegister = trackStore.getInstruction<TwoRegisterInstruction>().registerA
+            val subtitleManagerRegister = trackStore.getInstruction<TwoRegisterInstruction>().registerB
+
             it.method.addInstructions(
-                selected.index,
+                trackStore.index,
                 """
-                    $restore
-                    move-result-object v$track
-                    check-cast v$track, $trackType
+                    invoke-static { v$subtitleManagerRegister, v$trackRegister }, $EXTENSION_CLASS->restoreRememberedTrack($EXTENSION_SUBTITLE_MANAGER_INTERFACE$EXTENSION_CAPTION_TRACK_INTERFACE)$EXTENSION_CAPTION_TRACK_INTERFACE
+                    move-result-object v$trackRegister
+                    check-cast v$trackRegister, ${DefaultCaptionTrackFingerprint.method.returnType}
                 """
             )
         }

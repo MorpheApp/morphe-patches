@@ -1,6 +1,8 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5733
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference.captions;
@@ -27,8 +29,11 @@ import android.widget.TextView;
 
 import app.morphe.extension.shared.theme.ThemeUtils;
 
+/**
+ * Views shared by the caption language editors.
+ */
 final class CaptionEditorViews {
-    enum Icon { CHEVRON, RESET, GRIP, REMOVE, ADD, CHECK }
+    enum Icon { GRIP, REMOVE, ADD }
 
     private CaptionEditorViews() {}
 
@@ -102,28 +107,6 @@ final class CaptionEditorViews {
         view.setBackground(new RippleDrawable(ColorStateList.valueOf(tone(.20f)),
                 surface(view.getContext(), fill, 8, border), null));
         view.setSelected(selected);
-    }
-
-    static LinearLayout segments(Context context) {
-        return new LinearLayout(context);
-    }
-
-    static void segment(LinearLayout row, CharSequence title, boolean selected, Runnable click) {
-        if (row.getChildCount() == 0) {
-            row.setBackground(surface(row.getContext(), tone(.07f), 10, Color.TRANSPARENT));
-            int inset = dp(row.getContext(), 4);
-            row.setPadding(inset, 0, inset, 0);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-        }
-        TextView item = action(row.getContext(), title, selected, click);
-        item.setTextSize(13);
-        item.setPaddingRelative(dp(row.getContext(), 2), dp(row.getContext(), 5),
-                dp(row.getContext(), 2), dp(row.getContext(), 5));
-        item.setMinHeight(dp(row.getContext(), 48));
-        if (selected) item.setBackground(new android.graphics.drawable.InsetDrawable(
-                surface(row.getContext(), tone(.19f), 8, tone(.30f)), 0, dp(row.getContext(), 3),
-                0, dp(row.getContext(), 3)));
-        row.addView(item, new LinearLayout.LayoutParams(0, -1, 1));
     }
 
     static void divider(LinearLayout column) {
@@ -204,19 +187,6 @@ final class CaptionEditorViews {
             canvas.scale(getBounds().width() / 24f, getBounds().height() / 24f);
             paint.setStyle(Paint.Style.STROKE);
             switch (icon) {
-                case CHEVRON -> {
-                    if (getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
-                        canvas.translate(24, 0);
-                        canvas.scale(-1, 1);
-                    }
-                    line(canvas, 9, 6, 15, 12);
-                    line(canvas, 15, 12, 9, 18);
-                }
-                case RESET -> {
-                    canvas.drawArc(5, 5, 19, 19, -140, 298, false, paint);
-                    line(canvas, 4, 5, 4, 10);
-                    line(canvas, 4, 10, 9, 10);
-                }
                 case REMOVE -> {
                     line(canvas, 7, 7, 17, 17);
                     line(canvas, 17, 7, 7, 17);
@@ -224,10 +194,6 @@ final class CaptionEditorViews {
                 case ADD -> {
                     line(canvas, 6, 12, 18, 12);
                     line(canvas, 12, 6, 12, 18);
-                }
-                case CHECK -> {
-                    line(canvas, 6, 12, 10, 16);
-                    line(canvas, 10, 16, 18, 8);
                 }
                 case GRIP -> {
                     paint.setStyle(Paint.Style.FILL);

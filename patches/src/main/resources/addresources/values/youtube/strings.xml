@@ -682,7 +682,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_player_control_buttons_background_opacity_summary">Adjust the opacity of the background behind the player control buttons and the time bar (0 is invisible, 100 is solid)</string>
 
     <!-- layout.captions.autoCaptionsPatch -->
-    <string name="morphe_auto_captions_style_title">Automatic captions</string>
+    <string name="morphe_auto_captions_style_title">Auto captions visibility</string>
     <string name="morphe_auto_captions_style_entry_default">Default</string>
     <string name="morphe_auto_captions_style_entry_1">Always show</string>
     <string name="morphe_auto_captions_style_entry_2">Never show</string>
@@ -690,8 +690,6 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_auto_captions_style_entry_4">Show when muted</string>
 
     <!-- layout.captions.autoTranslateCaptionsPatch -->
-    <string name="morphe_auto_translate_additional_languages_title">Additional auto-translate languages</string>
-    <string name="morphe_auto_translate_additional_languages_summary">Adds more languages to the auto-translate menu</string>
 
     <!-- layout.captions.captionCookiesPatch -->
     <string name="morphe_caption_cookies_title">Caption cookies</string>
@@ -708,7 +706,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
 
     <!-- layout.captions.captionsPatch -->
     <string name="morphe_captions_screen_title">Captions</string>
-    <string name="morphe_captions_screen_summary">Choose caption languages, appearance, and when captions are shown</string>
+    <string name="morphe_captions_screen_summary">Manage automatic captions and caption cookies</string>
     <string name="morphe_captions_advanced_title">Advanced</string>
     <string name="morphe_captions_advanced_summary">Cookie and transcript options</string>
     <string name="morphe_captions_languages_title">Language and translation</string>
@@ -719,7 +717,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_caption_scale_summary">Applies to single-language and bilingual captions</string>
 
     <!-- layout.captions.copyTranscriptPatch -->
-    <string name="morphe_captions_in_pip_title">Captions in picture-in-picture</string>
+    <string name="morphe_captions_in_pip_title">Show captions in picture-in-picture</string>
     <string name="morphe_copy_transcript_title">Copy transcript</string>
     <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language of the captions</string>
     <string name="morphe_copy_transcript_copied">Transcript copied to clipboard</string>
@@ -731,18 +729,16 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
 
     <!-- layout.captions.preferredCaptionLanguagePatch -->
-    <string name="morphe_preferred_caption_language_title">Preferred caption language</string>
-    <string name="morphe_preferred_caption_language_summary">Selects a matching track when captions are enabled. Can use automatic translation if a matching track is unavailable</string>
     <string name="morphe_preferred_caption_language_entry_off">Off</string>
 
     <!-- layout.captions.stableCaptionBlocksPatch -->
     <string name="morphe_caption_block_translation_failed">Some caption translations are unavailable. Showing available captions.</string>
     <string name="morphe_caption_blocks_too_large">Both caption languages do not fit in this player. Showing the primary language.</string>
     <string name="morphe_dual_captions_enabled_title">Bilingual captions</string>
-    <string name="morphe_secondary_caption_language_title">Secondary language</string>
-    <string name="morphe_secondary_caption_language_summary">After choosing a language, turn on Bilingual captions in the player’s Captions menu. Uploaded tracks keep their timing and styles. If an external service translates captions, the app sends the caption text to that service.</string>
+    <string name="morphe_secondary_caption_language_title">Secondary caption language</string>
+    <string name="morphe_secondary_caption_language_summary">Shows a second language with the captions, and adds a Bilingual captions toggle to the captions menu</string>
     <string name="morphe_stable_caption_blocks_title">Stable caption blocks</string>
-    <string name="morphe_stable_caption_blocks_summary">Show automatic captions as complete blocks</string>
+    <string name="morphe_stable_caption_blocks_summary">Group single-language automatic captions into stable, readable blocks. Bilingual captions always use blocks. Some words may appear before they are spoken</string>
 
     <!-- layout.captions.transcriptPatch -->
     <string name="morphe_fix_transcript_title">Fix transcript</string>
@@ -2370,27 +2366,8 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_tablet">Tablet</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
     <string name="morphe_watch_later">Watch later</string>
-    <string name="morphe_caption_visibility_group_title">Visibility</string>
-    <string name="morphe_caption_languages_group_title">Languages</string>
-    <string name="morphe_caption_appearance_group_title">Appearance and behavior</string>
-    <string name="morphe_caption_visibility_explanation">Applies to videos and Shorts. Manual CC choices are remembered separately and take priority until you change this mode.</string>
     <string name="morphe_caption_known_audio_languages_title">Known languages</string>
-    <string name="morphe_caption_known_audio_languages_summary">Hide automatic captions for languages you understand.</string>
-    <string name="morphe_auto_captions_style_summary">Choosing a mode applies it to videos and Shorts. Each remembers later CC changes separately.</string>
-    <string name="morphe_caption_shorts_mode_migrated">Shorts now use this mode until you make a CC choice.</string>
-    <string name="morphe_shorts_auto_captions_style_title">Shorts auto captions visibility</string>
-    <string name="morphe_shorts_auto_captions_style_entry_inherit">Same as regular videos</string>
     <string name="morphe_caption_original_language">Original video language</string>
-    <string name="morphe_caption_video_language">Video language</string>
-    <string name="morphe_caption_fallback_language_1_title">Second priority language</string>
-    <string name="morphe_caption_fallback_language_2_title">Third priority language</string>
-    <string name="morphe_caption_fallback_language_summary">For single-language captions, try matching tracks in priority order before automatic translation</string>
-    <string name="morphe_caption_favorite_language_1_title">First favorite caption language</string>
-    <string name="morphe_caption_favorite_language_2_title">Second favorite caption language</string>
-    <string name="morphe_caption_favorite_language_3_title">Third favorite caption language</string>
-    <string name="morphe_caption_favorite_language_summary">Moves an available language to the top of the Auto-translate menu</string>
-    <string name="morphe_caption_show_recent_languages_title">Show recently selected caption languages</string>
-    <string name="morphe_caption_show_recent_languages_summary">Shows up to five manually selected languages after favorites in the Auto-translate menu</string>
     <string name="morphe_caption_language_order_title">Preferred languages</string>
     <string name="morphe_caption_language_order_empty">YouTube chooses the language</string>
     <string name="morphe_caption_favorites_title">Favorite languages</string>
@@ -2401,69 +2378,20 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_caption_language_remove">Remove</string>
     <string name="morphe_caption_language_separator">", "</string>
     <string name="morphe_caption_translation_menu_title">Auto-translate menu</string>
-    <string name="morphe_caption_translation_menu_summary">Favorites, recent languages, and additional languages</string>
     <string name="morphe_caption_translation_menu_options">Menu options</string>
     <string name="morphe_caption_translation_menu_recent">Show recent languages</string>
     <string name="morphe_caption_translation_menu_additional">Show more languages</string>
-    <string name="morphe_caption_favorites_add">Add favorite</string>
-    <string name="morphe_get_caption_cookies_loading">Fetching caption cookies…</string>
-    <string name="morphe_caption_appearance_editor_title">Customize captions</string>
-    <string name="morphe_caption_width_title">Width</string>
-    <string name="morphe_caption_size_slider_title">Size</string>
-    <string name="morphe_caption_position_slider_title">Position</string>
-    <string name="morphe_caption_position_automatic">YouTube (automatic)</string>
-    <string name="morphe_caption_appearance_style">Style</string>
-    <string name="morphe_caption_appearance_style_summary">Explicit Android caption styles take priority. Color and opacity can be inherited separately.</string>
-    <string name="morphe_caption_appearance_back">Back</string>
-    <string name="morphe_caption_appearance_layout">Layout</string>
-    <string name="morphe_caption_appearance_background">Background</string>
-    <string name="morphe_caption_appearance_edge">Edge</string>
-    <string name="morphe_caption_appearance_profile_single">Single</string>
-    <string name="morphe_caption_appearance_profile_bilingual">Bilingual</string>
-    <string name="morphe_caption_appearance_primary">Primary</string>
-    <string name="morphe_caption_appearance_secondary">Secondary</string>
-    <string name="morphe_caption_appearance_independent">Customize each language</string>
-    <string name="morphe_caption_appearance_match_primary">Match primary captions</string>
-    <string name="morphe_caption_appearance_automatic_width">Automatic width</string>
-    <string name="morphe_caption_appearance_automatic_position">Automatic position</string>
-    <string name="morphe_caption_appearance_gap">Space between languages (dp)</string>
-    <string name="morphe_caption_appearance_primary_below">Primary below</string>
-    <string name="morphe_caption_appearance_primary_above">Primary above</string>
-    <string name="morphe_caption_appearance_none">None</string>
-    <string name="morphe_caption_appearance_accessibility">Android caption preferences may override your choices here.</string>
     <string name="morphe_caption_language_search">Search languages</string>
     <string name="morphe_caption_known_languages_empty">No known languages selected</string>
     <string name="morphe_caption_language_app">App language</string>
     <string name="morphe_caption_language_selected">Selected languages</string>
     <string name="morphe_caption_language_no_matches">No matching languages</string>
-    <string name="morphe_caption_language_drag">Drag to reorder %s</string>
     <string name="morphe_caption_language_action">%1$s: %2$s</string>
-    <string name="morphe_caption_menu_appearance_title">Size and style</string>
-    <string name="morphe_caption_menu_appearance_summary">Adjust caption size, colors, and style</string>
-    <string name="morphe_caption_appearance_editor_summary">Adjust size, colors, and bilingual styles</string>
-    <string name="morphe_caption_appearance_default_opacity">Use default opacity</string>
-    <string name="morphe_caption_appearance_opacity">Opacity</string>
-    <string name="morphe_caption_appearance_shared_layout">Shared layout</string>
-    <string name="morphe_caption_appearance_bottom">Bottom</string>
-    <string name="morphe_caption_appearance_top">Top</string>
-    <string name="morphe_caption_appearance_accessibility_override">Overridden by Android caption settings.</string>
     <string name="morphe_caption_language_priority_hint">Your first available language is used.</string>
     <string name="morphe_caption_language_available">Available languages</string>
     <string name="morphe_caption_language_limit">Up to %d languages. Remove one to add another.</string>
     <string name="morphe_caption_language_modes">Language modes</string>
     <string name="morphe_caption_language_priority_row">Priority %1$d, %2$s</string>
-    <string name="morphe_caption_appearance_auto_save">Changes save automatically</string>
-    <string name="morphe_caption_appearance_reset_primary">Reset primary style</string>
-    <string name="morphe_caption_appearance_reset_secondary">Reset secondary style</string>
-    <string name="morphe_caption_appearance_reset_bilingual">Reset entire bilingual profile</string>
-    <string name="morphe_caption_appearance_reset_single">Reset single profile</string>
-    <string name="morphe_caption_appearance_reset_primary_detail">Restore the primary text, size, line background and edge defaults. Shared settings and the secondary appearance stay as they are.</string>
-    <string name="morphe_caption_appearance_reset_secondary_detail">Restore the secondary text, size, line background and edge defaults. Shared settings and the primary appearance stay as they are.</string>
-    <string name="morphe_caption_appearance_reset_profile_detail">Restore all settings for this profile to their defaults.</string>
-    <string name="morphe_caption_appearance_shared_window">Window background (shared)</string>
-    <string name="morphe_caption_appearance_matches_primary">Matches primary (%s)</string>
-    <string name="morphe_caption_appearance_matches_primary_style">Matches primary style</string>
-    <string name="morphe_caption_appearance_edge_default_detail">Default (use the original edge)</string>
     <string name="morphe_caption_reset_cc_title">Reset manual caption choices</string>
     <string name="morphe_caption_reset_cc_summary">Forget the saved on or off choice and return to the current visibility mode</string>
     <string name="morphe_caption_reset_watch_cc">Forget choice for videos</string>
@@ -2474,43 +2402,6 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_caption_language_discard">Discard changes</string>
     <string name="morphe_caption_known_picker_hint">Hide automatic captions when the audio is in a language you select here.</string>
     <string name="morphe_caption_secondary_picker_hint">Choose the second subtitle language. During playback, open the player’s Captions menu and turn on Bilingual captions.</string>
-    <string name="morphe_caption_appearance_font">Font family</string>
-    <string name="morphe_caption_appearance_text_color">Text color</string>
-    <string name="morphe_caption_appearance_text_opacity">Text opacity</string>
-    <string name="morphe_caption_appearance_line_color">Line background color</string>
-    <string name="morphe_caption_appearance_line_opacity">Line background opacity</string>
-    <string name="morphe_caption_appearance_window_color">Window background color</string>
-    <string name="morphe_caption_appearance_window_opacity">Window background opacity</string>
-    <string name="morphe_caption_appearance_shadow">Edge effect</string>
-    <string name="morphe_caption_appearance_shadow_color">Edge color</string>
-    <string name="morphe_caption_appearance_outline">Outline</string>
-    <string name="morphe_caption_appearance_text_group">Text</string>
-    <string name="morphe_caption_appearance_line_group">Line background</string>
-    <string name="morphe_caption_appearance_window_group">Window background</string>
-    <string name="morphe_caption_appearance_edge_group">Text edge</string>
-    <string name="morphe_caption_appearance_inherit">Inherit</string>
-    <string name="morphe_caption_appearance_default">Default</string>
-    <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
-    <string name="morphe_caption_appearance_serif">Serif</string>
-    <string name="morphe_caption_appearance_monospace">Monospace</string>
-    <string name="morphe_caption_appearance_condensed">Condensed</string>
-    <string name="morphe_caption_appearance_hard_shadow">Hard shadow</string>
-    <string name="morphe_caption_appearance_soft_shadow">Soft shadow</string>
-    <string name="morphe_caption_appearance_white">White</string>
-    <string name="morphe_caption_appearance_black">Black</string>
-    <string name="morphe_caption_appearance_yellow">Yellow</string>
-    <string name="morphe_caption_appearance_cyan">Cyan</string>
-    <string name="morphe_caption_appearance_green">Green</string>
-    <string name="morphe_caption_appearance_red">Red</string>
-    <string name="morphe_caption_appearance_blue">Blue</string>
-    <string name="morphe_caption_appearance_single">Single captions</string>
-    <string name="morphe_caption_preview_primary">The lake is still this morning.</string>
-    <string name="morphe_caption_preview_secondary">El lago está tranquilo esta mañana.</string>
-    <string name="morphe_caption_vertical_offset_title">Caption vertical offset</string>
-    <string name="morphe_caption_vertical_offset_summary">Positive values raise captions in the regular player. Reset restores the original position</string>
-    <string name="morphe_caption_secondary_status_preparing">Preparing second captions…</string>
-    <string name="morphe_caption_secondary_status_unavailable">Second captions are unavailable</string>
-    <string name="morphe_caption_secondary_status_retry">Second caption translation is temporarily unavailable</string>
     <string name="morphe_caption_reset_cc_empty">No manual caption choices saved</string>
     <string name="morphe_caption_reset_watch_done">Videos use the current caption visibility mode</string>
     <string name="morphe_caption_reset_shorts_done">Shorts use the current caption visibility mode</string>

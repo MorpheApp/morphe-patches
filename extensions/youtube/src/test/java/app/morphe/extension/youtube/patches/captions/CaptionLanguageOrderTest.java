@@ -1,3 +1,10 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5733
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
@@ -9,18 +16,18 @@ import java.util.Locale;
 
 public class CaptionLanguageOrderTest {
     @Test
-    public void legacyOrderSkipsInactiveSlotsWithoutEnablingDormantFallbacks() {
-        assertEquals(List.of(), CaptionLanguage.legacyOrder("off", "tr", "en"));
-        assertEquals(List.of("video"), CaptionLanguage.legacyOrder("video", "tr", "en"));
-        assertEquals(List.of("en", "tr"), CaptionLanguage.legacyOrder("en", "off", "tr"));
+    public void orderKeepsRegionsAndOriginalLanguageWithoutDuplicates() {
+        assertEquals(List.of(), CaptionLanguage.parseOrder(""));
+        assertEquals(List.of(), CaptionLanguage.parseOrder("off"));
+        assertEquals(List.of("en-us", "video", "en-gb"), CaptionLanguage.parseOrder("en-US,video,en-GB"));
+        assertEquals(List.of("en", "tr"), CaptionLanguage.parseOrder("en,EN,tr"));
+        assertEquals(List.of("he", "fr", "de"), CaptionLanguage.parseOrder("iw,fr,,de,ja"));
     }
 
     @Test
-    public void savedOrderCanBeEmptyAndPreservesRegionalVariantsAndOriginalLanguage() {
-        assertEquals(List.of(), CaptionLanguage.parseOrder(""));
-        assertEquals(List.of("en-us", "video", "en-gb"), CaptionLanguage.parseOrder("en-US,video,en-GB"));
-        assertEquals(List.of("en", "tr"), CaptionLanguage.parseOrder("en,EN,tr"));
+    public void appLanguageIsReplacedByTheLanguageOfTheApp() {
         assertEquals(List.of("tr-tr", "video", "en-us"), CaptionLanguage.orderedTargets(
                 Locale.forLanguageTag("tr-TR"), List.of("default", "video", "en-us")));
+        assertEquals(List.of("en"), CaptionLanguage.orderedTargets(Locale.ENGLISH, List.of("default", "en")));
     }
 }
