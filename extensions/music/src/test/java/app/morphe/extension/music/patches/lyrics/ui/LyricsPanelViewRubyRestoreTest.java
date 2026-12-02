@@ -20,8 +20,9 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 
-/**
- /** Regression: ruby lost on only/dual exit must survive the stash merge back onto live lyrics. */
+/** Regression: ruby lost on only/dual exit must survive the stash merge back onto live lyrics.
+*/
+
 public class LyricsPanelViewRubyRestoreTest {
 
     private static LyricsLine line(String text, String ruby, String part) {

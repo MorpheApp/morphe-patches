@@ -90,7 +90,10 @@ final class LyricsActiveLines {
         List<Integer> scanned = new ArrayList<>(LyricsRetiming.findActiveRetimedLineIndices(
                 retimed, ctx.retimedAdjustedEndMax(), currentTimeMs, 0L));
         final int nextStarted = LyricsRetiming.findLastStartedLineIndex(retimed, scanTime);
-        if (nextStarted >= 0 && !scanned.contains(nextStarted)) {
+        // Only look ahead to a line that has not really ended yet; otherwise a finished line
+        // stays lit during the pause before the next one starts.
+        if (nextStarted >= 0 && !scanned.contains(nextStarted)
+                && currentTimeMs <= retimed.get(nextStarted).effectiveEndMs()) {
             scanned.add(nextStarted);
             Collections.sort(scanned);
         }

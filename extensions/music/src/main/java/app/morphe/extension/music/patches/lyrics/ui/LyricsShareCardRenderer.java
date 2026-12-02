@@ -97,7 +97,7 @@ final class LyricsShareCardRenderer {
     private static final float SOURCE_LINE_HEIGHT = 16f;
     private static final float LOGO_ROW_HEIGHT = 24f;
     /** Uniform gap between every adjacent visible footer row. */
-    private static final float FOOTER_ROW_GAP = 24f;
+    private static final float FOOTER_ROW_GAP = 6f;
     private static final DateTimeFormatter WEEKDAY_FORMAT =
             DateTimeFormatter.ofPattern("EEE", Locale.ENGLISH);
     private static final DateTimeFormatter WEEKDAY_FULL_FORMAT =
@@ -1320,12 +1320,7 @@ final class LyricsShareCardRenderer {
                         .setIncludePad(false)
                         .setLineSpacing(1f * scale, 1f)
                         .build();
-                float widest = 0f;
-                for (int i = 0; i < hookLayout.getLineCount(); i++) {
-                    widest = Math.max(widest, hookLayout.getLineRight(i));
-                }
-                if ((hookLayout.getLineCount() <= 2 && widest >= hookWidth * 0.85f)
-                        || hookSize <= minHookSize) {
+                if (hookLayout.getLineCount() <= 2 || hookSize <= minHookSize) {
                     break;
                 }
                 hookSize = Math.max(minHookSize, hookSize * 0.9f);

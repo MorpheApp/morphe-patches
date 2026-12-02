@@ -207,8 +207,8 @@ final class SponsorBlockMusicSubmitDialog {
                     cleanup.run();
                     dialog.dismissImmediately();
                 }), new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT));
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
 
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
         scroll.addView(content, new LinearLayout.LayoutParams(

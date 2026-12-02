@@ -1845,7 +1845,10 @@ public final class WordSweepAnimator {
         int lineColorValue = showWipe ? Color.TRANSPARENT : lineColor;
         float simpleFrac = (currentPosition > effectiveEndTimeMs) ? 0f : Math.max(0f, Math.min(1f, curSimpleState));
         int inactiveColor = !showWipe
-                ? WordAnimationUtils.lerpColor(lineColorValue, expressiveAccent, simpleFrac)
+                ? (isKaraoke
+                        // Keep the handoff color stable while deactivating fades out lineColor.
+                        ? baseUnlitColor
+                        : WordAnimationUtils.lerpColor(lineColorValue, expressiveAccent, simpleFrac))
                 : Color.TRANSPARENT;
 
         canvas.save();

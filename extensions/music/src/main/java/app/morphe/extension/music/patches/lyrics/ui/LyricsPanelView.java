@@ -5674,8 +5674,15 @@ public final class LyricsPanelView extends FrameLayout
                     ? Collections.emptySet()
                     : computeActiveLines(pos);
             if (!inGapBreak && hasPendingSeek && seekState.pendingSeekMainIndex() >= 0) {
+                final int pending = seekState.pendingSeekMainIndex();
                 newActiveSet = new TreeSet<>(newActiveSet);
-                newActiveSet.add(seekState.pendingSeekMainIndex());
+                // A tap-to-seek pins playback at the new line's start. Retiming extends the
+                // previous line's end up to this start, so without this it stays lit alongside
+                // the tapped line (and brighter, since the tapped line's progress is zero).
+                newActiveSet.removeIf(idx -> idx != pending
+                        && idx >= 0 && idx < retimedLyrics.size()
+                        && retimedLyrics.get(idx).actualEndTimeMs() < pos);
+                newActiveSet.add(pending);
             }
 
             int newPrimary;

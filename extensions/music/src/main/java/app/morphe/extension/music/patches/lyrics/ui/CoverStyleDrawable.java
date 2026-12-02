@@ -71,8 +71,8 @@ final class CoverStyleDrawable extends Drawable {
     boolean spins() {
         return config.spinSpeed() > 0f
                 && (config.style().equals("vinyl") || config.style().equals("cd")
-                        || config.style().equals("cassette")
-                        || config.style().equals("phonograph"));
+                || config.style().equals("cassette")
+                || config.style().equals("phonograph"));
     }
 
     long spinDurationMs() {
@@ -95,7 +95,8 @@ final class CoverStyleDrawable extends Drawable {
             case "polaroid" -> drawPolaroid(canvas, left, top, size);
             case "cassette" -> drawCassette(canvas, left, top, size);
             case "cd" -> drawCd(canvas, left, top, size);
-            case "poster", "framed" -> drawFramed(canvas, left, top, size, config.style().equals("poster"));
+            case "poster", "framed" ->
+                    drawFramed(canvas, left, top, size, config.style().equals("poster"));
             case "phonograph" -> drawPhonograph(canvas, left, top, size);
             case "ipod" -> drawIpod(canvas, left, top, size);
             case "fisheye" -> drawFisheye(canvas, left, top, size);
@@ -166,7 +167,7 @@ final class CoverStyleDrawable extends Drawable {
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(darken(tone, 0.45f));
         canvas.drawRoundRect(new RectF(window.left - Dim.dp(2), window.top - Dim.dp(2),
-                window.right + Dim.dp(2), window.bottom + Dim.dp(2)),
+                        window.right + Dim.dp(2), window.bottom + Dim.dp(2)),
                 radius, radius, paint);
         drawArtwork(canvas, window, false, Math.max(1, config.cornerRadiusDp() - 2));
         paint.setStyle(Paint.Style.STROKE);
@@ -332,7 +333,7 @@ final class CoverStyleDrawable extends Drawable {
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(0x33000000);
         canvas.drawRoundRect(new RectF(labelRect.left + Dim.dp(1), labelRect.top + Dim.dp(1),
-                labelRect.right + Dim.dp(1), labelRect.bottom + Dim.dp(1)),
+                        labelRect.right + Dim.dp(1), labelRect.bottom + Dim.dp(1)),
                 Dim.dp(2), Dim.dp(2), paint);
         paint.setColor(label);
         canvas.drawRoundRect(labelRect, Dim.dp(2), Dim.dp(2), paint);
@@ -786,7 +787,7 @@ final class CoverStyleDrawable extends Drawable {
                 outer.right - bevel, outer.bottom - bevel), radius, radius, paint);
         paint.setColor(withAlpha(0xFF000000, 0x44));
         canvas.drawRoundRect(new RectF(outer.left + bevel * 1.8f, outer.top + bevel * 1.8f,
-                outer.right - bevel * 1.8f, outer.bottom - bevel * 1.8f),
+                        outer.right - bevel * 1.8f, outer.bottom - bevel * 1.8f),
                 radius, radius, paint);
 
         RectF mat = new RectF(outer.left + border, outer.top + border,
