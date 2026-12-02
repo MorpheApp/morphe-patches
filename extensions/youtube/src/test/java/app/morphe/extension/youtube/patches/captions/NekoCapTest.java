@@ -82,7 +82,33 @@ public class NekoCapTest {
         assertEquals(0, NekoCapPlayback.cueAt(timeline, 100));
     }
 
+    @Test
+    public void decodesNekoCapLzPayloadWithoutDroppingAssTags() throws Exception {
+        // LZ-String 1.5.0 compressToBase64 fixture with Unicode and an animated ASS tag.
+        byte[] encoded = java.util.Base64.getDecoder().decode(
+                "NoZQxgTglgDgLgAgJIDsBmB7AugKACpRwA2ApgFwIBaAhoD6AAz4EKAg4IAKCnpoDTmgeVE7ACiANxIo4AZ1wARKNSIYA5gFdyCAAwAaFWRWbtAOm0atOgCz71EkmmoKicNRofq1AbwA6AWwxCAFAEZ1AEzqAOzqABwqAJQAvngkonA4QA==");
+        String script = new String(NekoCapAssData.decode(encoded), java.nio.charset.StandardCharsets.UTF_8);
+        assertEquals("""
+                [Script Info]
+                Title: Zażółć 日本語
+                [Events]
+                Dialogue: 0,0:00:00.00,0:00:04.00,Default,,0,0,0,,{\\move(10,20,70,80)}Test
+                """, script);
+        assertThrows(java.io.IOException.class,
+                () -> NekoCapAssData.decode(java.util.Arrays.copyOf(encoded, 20)));
+    }
 
+    @Test
+    public void acceptsOnlyTheExpectedHttpsFileOriginAndPath() {
+        var origin = "https://meow.nekocap.com";
+        assertTrue(NekoCapAssData.allowedUrl(java.net.URI.create(origin + "/parse/files/nekocap042/x-file")));
+        for (String invalid : List.of("http://meow.nekocap.com/parse/files/nekocap042/x",
+                "https://example.test/parse/files/nekocap042/x", origin + "/parse/files/another/x",
+                origin + "/parse/files/nekocap042/..", origin + "/parse/files/nekocap042/%2e%2e",
+                origin + "/parse/files/nekocap042/x?redirect=1")) {
+            assertFalse(invalid, NekoCapAssData.allowedUrl(java.net.URI.create(invalid)));
+        }
+    }
 
     private static void assertRejected(NekoCap.Rejection reason, JSONObject result) {
         assertEquals(reason, assertThrows(NekoCap.LoadRejected.class,

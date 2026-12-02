@@ -43,6 +43,7 @@ public final class CaptionViewportPatch {
     private static int viewportMeasuredWidth, viewportMeasuredHeight;
     private static double visibleVideoAspect;
     private static WeakReference<ViewGroup> pendingMeasurement = new WeakReference<>(null);
+    private static boolean lastBilingualAppearance;
     private static boolean lastFullscreen, lastRegular, lastCompact;
     private static FullscreenVideoScalePatch.VideoScaleMode lastScale;
 
@@ -61,6 +62,10 @@ public final class CaptionViewportPatch {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED || isCaptionPictureInPicture();
     }
 
+    static boolean useBilingualAppearance() {
+        return (isRegularCaptionViewport() || isCompactCaptionViewport()) && CaptionTracks.hasBilingualAppearance();
+    }
+
     /** Applied before YouTube measures both its visible row and its sample layout. */
     public static int limitWindowWidth(View window, int widthSpec) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !isRegularCaptionViewport()) return widthSpec;
@@ -72,8 +77,13 @@ public final class CaptionViewportPatch {
         }
     }
 
+    static boolean automaticWidthProfile() {
+        boolean bilingual = useBilingualAppearance();
+        return (bilingual ? Settings.BILINGUAL_CAPTION_WIDTH_MODE : Settings.CAPTION_WIDTH_MODE).get() != 0;
+    }
+
     static boolean usesAutomaticWidth(View window) {
-        return isRegularCaptionViewport() && eligibleForAutomaticWidth(window);
+        return isRegularCaptionViewport() && automaticWidthProfile() && eligibleForAutomaticWidth(window);
     }
 
     private static boolean eligibleForAutomaticWidth(View window) {
@@ -85,9 +95,15 @@ public final class CaptionViewportPatch {
     }
 
     private static int limitWatchWindowWidth(View window, int widthSpec) {
-        if (!eligibleForAutomaticWidth(window)
-                || !(window.getParent() instanceof ViewGroup viewport)
-                || !(((StableCaptionBlocks.Window) window).patch_getCaptionMeasureRow() instanceof View rowView)
+        boolean automatic = automaticWidthProfile();
+        if (automatic && !eligibleForAutomaticWidth(window)) return widthSpec;
+        int percentage = automatic ? 100 : SeekBarPreference.clampToRange(
+                useBilingualAppearance() ? Settings.BILINGUAL_CAPTION_WIDTH : Settings.CAPTION_WIDTH);
+        if (!(window.getParent() instanceof ViewGroup viewport)
+                || !(viewport instanceof CaptionPosition.Viewport)
+                || !CaptionPosition.hasDefaultHorizontalPlacement(window)
+                || !(window instanceof StableCaptionBlocks.Window captionWindow)
+                || !(captionWindow.patch_getCaptionMeasureRow() instanceof View rowView)
                 || !(rowView instanceof StableCaptionBlocks.Row row)) {
             return widthSpec;
         }
@@ -99,7 +115,8 @@ public final class CaptionViewportPatch {
             padding += rowView.getPaddingLeft() + rowView.getPaddingRight();
         }
         Bounds video = contentBounds(viewport);
-        int limited = CaptionViewportPolicy.limitWindowWidth(available, video == null ? 0 : video.pixelWidth(), padding);
+        int reference = video == null ? 0 : video.pixelWidth();
+        int limited = CaptionViewportPolicy.limitWindowWidth(available, reference, padding, percentage);
         return limited == available ? widthSpec
                 : View.MeasureSpec.makeMeasureSpec(limited, View.MeasureSpec.getMode(widthSpec));
     }
@@ -132,6 +149,10 @@ public final class CaptionViewportPatch {
         NekoCapPlayback.onPlayerLayout(player);
     }
 
+    static CaptionViewportPolicy.VideoSize communityVideoSize() {
+        return policy.videoSize();
+    }
+
     static Bounds communityVideoBounds(ViewGroup host) {
         return resolveBounds(host, host, policy.aspect());
     }
@@ -143,6 +164,11 @@ public final class CaptionViewportPatch {
             visibleVideo = null;
         }
         refreshVideoBounds(viewport);
+        boolean bilingual = useBilingualAppearance();
+        if (lastBilingualAppearance != bilingual) {
+            lastBilingualAppearance = bilingual;
+            requestViewportMeasurement(viewport);
+        }
     }
 
     static Bounds contentBounds(ViewGroup viewport) {
@@ -295,8 +321,21 @@ public final class CaptionViewportPatch {
         return new Bounds(local.left, local.top, local.right, local.bottom);
     }
 
-    /** The native measure specs can stay identical after the visible video changes. */
-    private static void onWidthChanged() {
+    public static void onAppearanceChanged() {
+        // Let the editor finish before reapplying the installed presentation.
+        Utils.runOnMainThread(() -> {
+            try {
+                CaptionTracks.refreshAppearance();
+            } catch (Exception ex) {
+                Logger.printException(() -> "refreshAppearance failure", ex);
+            }
+            onWidthChanged();
+            remeasure();
+        });
+    }
+
+    /** The native measure specs can stay identical after a Width setting change. */
+    public static void onWidthChanged() {
         ViewGroup viewport = latestWidthViewport.get();
         if (viewport == null) return;
         for (int i = 0; i < viewport.getChildCount(); i++) {
@@ -310,7 +349,9 @@ public final class CaptionViewportPatch {
      * Injection point.
      */
     public static float scaleFontSize(float size) {
-        return CaptionViewportPolicy.scaleFontSize(size, SeekBarPreference.clampToRange(Settings.CAPTION_SCALE));
+        boolean bilingual = useBilingualAppearance();
+        return CaptionViewportPolicy.scaleFontSize(size, SeekBarPreference.clampToRange(
+                bilingual ? Settings.BILINGUAL_CAPTION_SCALE : Settings.CAPTION_SCALE));
     }
 
     private static boolean isCaptionPictureInPicture() {

@@ -206,6 +206,29 @@ public final class CaptionTracks {
         return CaptionSession.SecondaryStatus.NONE;
     }
 
+    /**
+     * @return If the selected video shows two languages, which use the bilingual appearance.
+     */
+    static synchronized boolean hasBilingualAppearance() {
+        if (!dualCaptionEnabled() || !isSelectedVideo(video) || nativeRequest == null
+                || !nativeRequest.isInstalled()) return false;
+        return uploadedEnabled() && secondaryUploadPlanned
+                || translatedSession != null && translatedSession.isActive()
+                        && translatedSession.secondaryLanguage != null;
+    }
+
+    /** Updates the shown cue after an appearance change, without selecting or fetching a track. */
+    static void refreshAppearance() {
+        CaptionTrackHandlerInterface handler;
+        synchronized (CaptionTracks.class) {
+            handler = selectedHandler.get();
+            if (handler == null || !isSelectedVideo(VideoInformation.getVideoId())
+                    || nativeRequest == null || !nativeRequest.isInstalled()) return;
+        }
+        long time = VideoInformation.getVideoTime();
+        if (time >= 0) handler.patch_updateCaption(time, VideoInformation.getPlaybackSpeed());
+    }
+
     static boolean dualCaptionEnabled() {
         return Settings.DUAL_CAPTIONS_ENABLED.get() && hasSecondaryLanguage();
     }

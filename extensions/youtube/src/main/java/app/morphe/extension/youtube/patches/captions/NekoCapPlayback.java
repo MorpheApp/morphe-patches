@@ -1,6 +1,8 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5740
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -21,7 +23,6 @@ import java.lang.ref.WeakReference;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
@@ -36,10 +37,12 @@ final class NekoCapPlayback {
     private static Bounds bounds;
     private static Active active;
     private static DualCaptionOverlay.Part row;
+    private static NekoCapAssLayer assLayer;
     private static int lastCue = Integer.MIN_VALUE;
 
-    record Session(String video, Object epoch, Object account) {}
-    private record Active(Session session, NekoCap.Track track, TimedCaptionCues.Timeline cues) {}
+    record Session(String video, Object epoch) {}
+    private record Active(Session session, NekoCap.Track track, @Nullable TimedCaptionCues.Timeline cues,
+                          @Nullable NekoCapAssLayer.Script ass) {}
 
     private NekoCapPlayback() {}
 
@@ -55,7 +58,7 @@ final class NekoCapPlayback {
         Object epoch = VideoInformation.captionPlaybackEpoch();
         String video = VideoInformation.getLoadedVideoId();
         return video.isEmpty() || epoch != VideoInformation.captionPlaybackEpoch() ? null
-                : new Session(video, epoch, AuthUtils.getAccountEpoch());
+                : new Session(video, epoch);
     }
 
     static boolean owns(@Nullable Session session) {
@@ -76,10 +79,14 @@ final class NekoCapPlayback {
         if (session != null) Utils.runOnMainThreadNowOrLater(() -> disable(session));
     }
 
-    static boolean enable(Session session, NekoCap.Track track, TimedCaptionCues.Timeline cues) {
-        if (!owns(session) || cues.starts().isEmpty()) return false;
+    static boolean enable(Session session, NekoCap.Track track, @Nullable TimedCaptionCues.Timeline cues,
+                          @Nullable NekoCapAssLayer.Script ass) {
+        if (!owns(session) || (ass == null && (cues == null || cues.starts().isEmpty()))) {
+            if (ass != null) Utils.runOnBackgroundThread(ass::close);
+            return false;
+        }
         clear();
-        active = new Active(session, track, cues);
+        active = new Active(session, track, cues, ass);
         lastCue = Integer.MIN_VALUE;
         tick();
         CaptionMenu.refreshCommunityRow();
@@ -119,6 +126,7 @@ final class NekoCapPlayback {
     private static void clear() {
         Active previous = active;
         active = null;
+        if (previous != null && previous.ass != null) Utils.runOnBackgroundThread(previous.ass::close);
         bounds = null;
         main.removeCallbacks(tick);
         detachRow();
@@ -128,6 +136,11 @@ final class NekoCapPlayback {
     private static void detachRow() {
         ViewGroup parent = host.get();
         if (row != null && parent != null) parent.getOverlay().remove(row);
+        if (assLayer != null) {
+            assLayer.release();
+            if (parent != null) parent.getOverlay().remove(assLayer);
+            assLayer = null;
+        }
         row = null;
         bounds = null;
         lastCue = Integer.MIN_VALUE;
@@ -151,7 +164,9 @@ final class NekoCapPlayback {
         } else {
             if (bounds == null) bounds = CaptionViewportPatch.communityVideoBounds(player);
             long time = VideoInformation.localPlaybackTime();
-            if (bounds != null) {
+            if (bounds != null && active.ass != null) {
+                drawAss(player, active.ass, time, bounds);
+            } else if (bounds != null && active.cues != null) {
                 int cue = cueAt(active.cues, time);
                 if (lastCue != cue) {
                     lastCue = cue;
@@ -163,11 +178,29 @@ final class NekoCapPlayback {
                 }
             }
         }
-        main.postDelayed(tick, 50);
+        main.postDelayed(tick, active.ass == null ? 50 : 33);
     }
 
     private static void hide() {
         if (row != null) row.setVisibility(View.GONE);
+        if (assLayer != null) assLayer.setVisibility(View.GONE);
+    }
+
+    private static void drawAss(ViewGroup player, NekoCapAssLayer.Script script, long time, Bounds video) {
+        if (assLayer == null) {
+            assLayer = new NekoCapAssLayer(player.getContext(), script);
+            player.getOverlay().add(assLayer);
+        }
+        int left = Math.round(video.left()), top = Math.round(video.top());
+        int right = Math.round(video.right()), bottom = Math.round(video.bottom());
+        if (assLayer.getLeft() != left || assLayer.getTop() != top
+                || assLayer.getRight() != right || assLayer.getBottom() != bottom) {
+            assLayer.layout(left, top, right, bottom);
+        }
+        assLayer.setVisibility(View.VISIBLE);
+        var storage = CaptionViewportPatch.communityVideoSize();
+        assLayer.sample(time, right - left, bottom - top, storage == null ? 0 : storage.width(),
+                storage == null ? 0 : storage.height());
     }
 
     static int cueAt(TimedCaptionCues.Timeline cues, long millis) {
@@ -204,7 +237,7 @@ final class NekoCapPlayback {
                 true, false);
         row.setBackgroundColor(appearance.overlayWindowColor(context,
                 accessibility && style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT));
-        boolean automatic = Settings.automaticCaptionWidth(false, Settings.CAPTION_WIDTH_MODE.get());
+        boolean automatic = Settings.CAPTION_WIDTH_MODE.get() != 0;
         row.setAutomaticWidth(automatic);
         int width = automatic ? row.automaticBoxWidth(cap) : cap;
         row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
