@@ -178,8 +178,9 @@ public final class HideNavigationButtonsPatch {
             if (NavigationShortcuts.onClick(tabModel)) {
                 return true;
             }
-            if (tabModel != null && !TAB_POST.equals(getTabName(tabModel))) {
-                NavigationShortcuts.clearHighlight();
+            // The Create button opens the post composer on top of the shown page.
+            if (!TAB_POST.equals(getTabName(tabModel))) {
+                NavigationShortcutHighlight.leavePage();
             }
             if (tabModel != null && tabModel == searchTabModel) {
                 GlassNavigationBarSearchButton.openSearch();
@@ -539,6 +540,8 @@ public final class HideNavigationButtonsPatch {
                 }
             }
             result.addAll(unmappedItems);
+            NavigationShortcutHighlight.setShortcutsInBar(visibleNames.contains(NavigationShortcuts.FAVORITE_ID)
+                    || visibleNames.contains(NavigationShortcuts.CUSTOM_FEED_ID));
             return result;
         } catch (Exception ex) {
             Logger.printException(() -> "editNavigationTabs failure", ex);

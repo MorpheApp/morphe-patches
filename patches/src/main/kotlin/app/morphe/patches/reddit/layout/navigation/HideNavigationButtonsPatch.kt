@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -27,7 +26,6 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.layout.autoscroll.ScreenAttachFingerprint
 import app.morphe.patches.reddit.layout.autoscroll.ScreenDetachFingerprint
-import app.morphe.patches.reddit.layout.glassnav.BottomNavButtonFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
@@ -72,6 +70,9 @@ private const val EXTENSION_SEARCH_TAB_FACTORY_INTERFACE =
 
 private const val EXTENSION_SHORTCUTS_CLASS =
     "Lapp/morphe/extension/reddit/patches/NavigationShortcuts;"
+
+private const val EXTENSION_SHORTCUT_HIGHLIGHT_CLASS =
+    "Lapp/morphe/extension/reddit/patches/NavigationShortcutHighlight;"
 
 private const val EXTENSION_CUSTOM_FEED_CLASS =
     "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;"
@@ -558,33 +559,24 @@ val hideNavigationButtonsPatch = patch(
                 )
             }
 
-            // Highlight the Favorite and Custom feed shortcuts while their screen is attached.
+            // Select the Favorite and Custom feed buttons while their page is shown.
             ScreenAttachFingerprint.method.addInstruction(
                 0,
-                "invoke-static { p0 }, $EXTENSION_SHORTCUTS_CLASS->onScreenAttached(Ljava/lang/Object;)V"
+                "invoke-static/range { p0 .. p1 }, " +
+                        "$EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->onScreenAttached(Ljava/lang/Object;Landroid/view/View;)V"
             )
 
             ScreenDetachFingerprint.method.addInstruction(
                 0,
-                "invoke-static { p0 }, $EXTENSION_SHORTCUTS_CLASS->onScreenDetached(Ljava/lang/Object;)V"
+                "invoke-static/range { p0 .. p0 }, " +
+                        "$EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->onScreenDetached(Ljava/lang/Object;)V"
             )
 
-            val wrapperMatches = BottomNavButtonWrapperFingerprint.matchAllOrNull(
-                BottomNavButtonFingerprint.originalClassDef
-            ).orEmpty()
-            if (wrapperMatches.size != 1) {
-                throw PatchException(
-                    "Expected 1 bottom nav button wrapper method, found ${wrapperMatches.size}"
-                )
-            }
-            wrapperMatches.single().method.addInstructions(
+            BottomNavButtonWrapperFingerprint.method.addInstructions(
                 0,
                 """
-                    move-object/from16 v0, p2
-                    move/from16 v1, p3
-                    invoke-static { v0, v1 }, $EXTENSION_SHORTCUTS_CLASS->isTabSelected(Ljava/lang/String;Z)Z
-                    move-result v1
-                    move/from16 p3, v1
+                    invoke-static/range { p2 .. p3 }, $EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->isTabSelected(Ljava/lang/String;Z)Z
+                    move-result p3
                 """
             )
         }

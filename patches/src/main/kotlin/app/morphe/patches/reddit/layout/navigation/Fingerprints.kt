@@ -19,7 +19,6 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
-import app.morphe.patches.reddit.layout.glassnav.BottomNavButtonFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -413,21 +412,29 @@ internal object MyCustomFeedsListFingerprint : Fingerprint(
 )
 
 /**
- * Wrapper composable of a bottom navigation bar button, which receives its selected state.
+ * Draws a bottom navigation bar button with one of its two layouts. Its parameters start with
+ * (label item, click, label string, selected). The layout methods have one flags parameter less.
  */
 internal object BottomNavButtonWrapperFingerprint : Fingerprint(
-    classFingerprint = BottomNavButtonFingerprint,
-    isStatic = true,
+    definingClass = "Lcom/reddit/widget/bottomnav/",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    custom = { method, _ ->
-        val parameters = method.parameterTypes
-        parameters.size == 14 &&
-            parameters[1].toString() == "Lkotlin/jvm/functions/Function0;" &&
-            parameters[2].toString() == "Ljava/lang/String;" &&
-            parameters[3].toString() == "Z" &&
-            parameters[12].toString() == "I" &&
-            parameters[13].toString() == "I"
-    }
+    parameters = listOf(
+        "L",
+        "Lkotlin/jvm/functions/Function0;",
+        "Ljava/lang/String;",
+        "Z",
+        "L",
+        "Lkotlin/jvm/functions/Function0;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Lkotlin/jvm/functions/Function2;",
+        "Lkotlin/jvm/functions/Function2;",
+        "L",
+        "L",
+        "I",
+        "I"
+    )
 )
 
 /**
