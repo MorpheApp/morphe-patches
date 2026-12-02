@@ -64,7 +64,9 @@ public final class TTMLParser {
     private static final String NS_XML = "http://www.w3.org/XML/1998/namespace";
     private static final String NS_TTS = "http://www.w3.org/ns/ttml#styling";
     private static final String NS_AMLL = "http://www.example.com/ns/amll";
-    private static final String NS_MORPHE = "http://morphe.app/lyrics";
+    // Canonical namespace; the legacy value is still read for older saved documents.
+    private static final String NS_MORPHE = "https://morphe.software/ttml";
+    private static final String NS_MORPHE_LEGACY = "http://morphe.app/lyrics";
     private static final String NS_COMPOSER = "https://composer.betterlyrics.org/ttml";
     private static final String NS_COMPOSER_LEGACY = "https://composer.boidu.dev/ttml";
 
@@ -91,6 +93,7 @@ public final class TTMLParser {
         List<String> songwriters = new ArrayList<>();
         List<String> amllCredits = new ArrayList<>();
         List<String> morpheCredits = new ArrayList<>();
+        List<String> standardCredits = new ArrayList<>();
         Map<String, AgentInfo> agentTypes = new HashMap<>();
         Map<String, List<RomajiSyllable>> sidecarRoman = new HashMap<>();
         Map<String, SidecarTranslation> sidecarTrans = new HashMap<>();
@@ -148,10 +151,9 @@ public final class TTMLParser {
                             agentName = null;
                             inAgent = true;
                         } else if (inAgent && "name".equals(local)) {
-                            final String name = readTextContent(p);
-                            if (!name.trim().isEmpty()) {
-                                agentName = name.trim();
-                            }
+                            final String name = readTextContent(p).trim();
+                            // An explicit <ttm:name> always wins over inline agent text.
+                            agentName = name.isEmpty() ? null : name;
                         } else if ("transliterations".equals(local)) {
                             collectSidecarTransliterations(p, sidecarRoman);
                         } else if ("translations".equals(local)) {
@@ -169,8 +171,9 @@ public final class TTMLParser {
                                 }
                             }
                         } else {
-                            // Morphe namespace metadata (non-standard)
-                            if (NS_MORPHE.equals(p.getNamespace())) {
+                            // Morphe metadata (non-standard); accept the legacy namespace too.
+                            final String ns = p.getNamespace();
+                            if (NS_MORPHE.equals(ns) || NS_MORPHE_LEGACY.equals(ns)) {
                                 switch (local) {
                                     case "source" -> {
                                         morpheSource = readTextContent(p).trim();
@@ -189,10 +192,27 @@ public final class TTMLParser {
                                 }
                             }
 
-                            // Whether inside <metadata> or directly in <head>.
+                            // Standard head fields have no model slot, so show them as credit lines.
+                            switch (local) {
+                                case "title" -> addStandardCredit(standardCredits, "Title", p);
+                                case "artist" -> addStandardCredit(standardCredits, "Artist", p);
+                                case "album" -> addStandardCredit(standardCredits, "Album", p);
+                            }
+
                             if (desc == null && "desc".equals(local)) {
                                 desc = readTextContent(p).trim();
                                 if (desc.isEmpty()) desc = null;
+                            }
+                        }
+                    }
+                } else if (event == XmlPullParser.TEXT) {
+                    // Some agents carry their name as inline text instead of a <ttm:name> child.
+                    if (inAgent) {
+                        final String text = p.getText();
+                        if (text != null) {
+                            final String trimmed = text.trim();
+                            if (!trimmed.isEmpty() && agentName == null) {
+                                agentName = trimmed;
                             }
                         }
                     }
@@ -208,6 +228,9 @@ public final class TTMLParser {
                     } else if (inAgent && "agent".equals(local)) {
                         if (agentId != null && agentType != null) {
                             agentTypes.put(agentId, new AgentInfo(agentType, agentName));
+                        } else if (agentName != null) {
+                            // No id to key a line tag by, so surface the name as a credit.
+                            standardCredits.add(agentName);
                         }
                         inAgent = false;
                         agentId = null;
@@ -223,8 +246,17 @@ public final class TTMLParser {
             Logger.printDebug(() -> "Could not parse TTML head metadata", ex);
         }
 
-        return new HeadMetadata(songwriters, amllCredits, morpheCredits, agentTypes, sidecarRoman,
-                sidecarTrans, desc, morpheSource, morpheSourceUrl, offsetMs);
+        return new HeadMetadata(songwriters, amllCredits, morpheCredits, standardCredits,
+                agentTypes, sidecarRoman, sidecarTrans, desc, morpheSource, morpheSourceUrl, offsetMs);
+    }
+
+    /** Reads a standard head element's text and adds it as a {@code "Label: value"} credit. */
+    private static void addStandardCredit(List<String> credits, String label, XmlPullParser p)
+            throws XmlPullParserException, IOException {
+        final String value = readTextContent(p).trim();
+        if (!value.isEmpty()) {
+            credits.add(label + ": " + value);
+        }
     }
 
     @Nullable
@@ -238,8 +270,11 @@ public final class TTMLParser {
             // Title/Artist/Album/Copyright are standard metadata, not songwriters.
             final List<String> songwriters = hm.songwriters().isEmpty()
                     ? null : hm.songwriters();
-            // Credits: non-standard metadata with no standard TTML equivalent.
-            final List<String> credits = combineCreditLists(hm.amllCredits(), hm.morpheCredits());
+            // Credits: standard head fields first, then non-standard metadata. Head and meta
+            // sources can name the same field with different case, so collapse them to one line.
+            final List<String> credits = LyricsMerge.dedupeCredits(combineCreditLists(
+                    combineCreditLists(hm.standardCredits(), hm.amllCredits()),
+                    hm.morpheCredits()));
             final String about = hm.desc();
             final Map<String, AgentInfo> agentTypes = hm.agentTypes();
             final Map<String, List<RomajiSyllable>> sidecarRoman = hm.sidecarRoman();
@@ -2091,6 +2126,7 @@ public final class TTMLParser {
             List<String> songwriters,
             List<String> amllCredits,
             List<String> morpheCredits,
+            List<String> standardCredits,
             Map<String, AgentInfo> agentTypes,
             Map<String, List<RomajiSyllable>> sidecarRoman,
             Map<String, SidecarTranslation> sidecarTrans,
