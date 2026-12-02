@@ -531,6 +531,11 @@ private fun installSegmentBackgroundDrawing() {
             && pathRead.registerB == localCount && paintRead.registerB == localCount
             && path == alphaRegister && paint < localCount && fill.registerC !in listOf(path, paint))
     check(fillCall.index > alpha.index && fill.registerD == localCount + 1)
+    // Draws the outline of the caption appearance before the text.
+    method.replaceInstruction(fillCall.index,
+        "invoke-static { v${fill.registerC}, v${fill.registerD} }, " +
+            "Lapp/morphe/extension/youtube/patches/captions/CaptionAppearanceStyle;->drawCaptionLayout(" +
+            "Landroid/text/Layout;Landroid/graphics/Canvas;)V")
     method.replaceInstruction(alpha.index,
         "invoke-static { p0, p1, v${fill.registerC}, v$path, v$paint }, " +
             "$EXT->drawSegmentBackgrounds(Landroid/view/View;Landroid/graphics/Canvas;" +

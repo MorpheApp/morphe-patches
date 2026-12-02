@@ -87,19 +87,44 @@ public class CaptionViewportPolicyTest {
 
     @Test
     public void limitsTheWindowToTheVisibleVideoWidth() {
-        assertEquals(1440, CaptionViewportPolicy.limitWindowWidth(1920, 1440, 42));
-        assertEquals(900, CaptionViewportPolicy.limitWindowWidth(900, 1440, 42));
-        assertEquals(1920, CaptionViewportPolicy.limitWindowWidth(1920, 0, 42));
-        assertEquals(100, CaptionViewportPolicy.limitWindowWidth(100, 10, 42));
-        assertEquals(12, CaptionViewportPolicy.limitWindowWidth(12, 1440, 12));
+        assertEquals(1440, CaptionViewportPolicy.limitWindowWidth(1920, 1440, 42, 100));
+        assertEquals(900, CaptionViewportPolicy.limitWindowWidth(900, 1440, 42, 100));
+        assertEquals(1920, CaptionViewportPolicy.limitWindowWidth(1920, 0, 42, 100));
+        assertEquals(100, CaptionViewportPolicy.limitWindowWidth(100, 10, 42, 100));
+        assertEquals(12, CaptionViewportPolicy.limitWindowWidth(12, 1440, 12, 100));
         assertEquals(100, CaptionViewportPolicy.overlayWidth(90, 100, 12));
         assertEquals(102, CaptionViewportPolicy.overlayWidth(90, 120, 12));
     }
 
     @Test
+    public void limitsTheTextWidthToTheWidthSetting() {
+        assertEquals(185, CaptionViewportPolicy.limitWindowWidth(300, 0, 12, 60));
+        assertEquals(874, CaptionViewportPolicy.limitWindowWidth(1080, 0, 48, 80));
+        assertEquals(1160, CaptionViewportPolicy.limitWindowWidth(1920, 1440, 42, 80));
+        assertEquals(13, CaptionViewportPolicy.limitWindowWidth(13, 0, 12, 50));
+        assertEquals(12, CaptionViewportPolicy.limitWindowWidth(12, 0, 12, 50));
+    }
+
+    @Test
+    public void positionsTheMeasuredGroupBetweenBothSafeEdges() {
+        assertEquals(90f, CaptionViewportPolicy.positionOffset(0, 20, 90, 10, 180), 0f);
+        assertEquals(40f, CaptionViewportPolicy.positionOffset(50, 20, 90, 10, 180), 0f);
+        assertEquals(-10f, CaptionViewportPolicy.positionOffset(100, 20, 90, 10, 180), 0f);
+        assertEquals(25f, CaptionViewportPolicy.positionOffset(50, 20, 120, 10, 180), 0f);
+    }
+
+    @Test
+    public void keepsTheNativePositionIfNoSafePlacementExists() {
+        assertEquals(0f, CaptionViewportPolicy.positionOffset(-1, 20, 90, 10, 180), 0f);
+        assertEquals(0f, CaptionViewportPolicy.positionOffset(50, 20, 120, 10, 90), 0f);
+        assertEquals(0f, CaptionViewportPolicy.positionOffset(50,
+                Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, 10, 100), 0f);
+    }
+
+    @Test
     public void measuredWindowFitsBothVideoEdgesAfterCentering() {
         var video = new CaptionViewportPolicy.Bounds(245.5f, 0, 1685.5f, 1080);
-        int width = CaptionViewportPolicy.limitWindowWidth(1920, video.pixelWidth(), 42);
+        int width = CaptionViewportPolicy.limitWindowWidth(1920, video.pixelWidth(), 42, 100);
         int left = CaptionViewportPolicy.centeredWindowLeft(video, 240, width);
         assertEquals(1439, width);
         assertEquals(246, left);
