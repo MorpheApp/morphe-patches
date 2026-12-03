@@ -19,6 +19,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -288,6 +289,8 @@ private fun installSabrAudioFormat(
     copy.forEach { match ->
         val input = match.instructionMatches[0].getInstruction<TwoRegisterInstruction>()
         val output = match.instructionMatches[1].getInstruction<TwoRegisterInstruction>()
+        check(input.registerA == output.registerA && input.registerA != input.registerB &&
+                output.registerA != output.registerB) { "SABR format copy aliases its format or builder" }
 
         match.method.addInstruction(
             match.instructionMatches[1].index + 1,
@@ -310,6 +313,7 @@ private fun installSabrAudioFormat(
     val other = sameFormat.first().getInstruction<OneRegisterInstruction>().registerA
     val first = sameFormat[1].getInstruction<TwoRegisterInstruction>().registerA
     val second = sameFormat.last().getInstruction<TwoRegisterInstruction>().registerA
+    check(setOf(first, second, other).size == 3) { "SABR equality scratch aliases the compared object" }
     equals.method.addInstructions(sameFormat.first().index + 1, """
         iget-object v$first, p0, $formatId
         iget-object v$second, v$other, $formatId
@@ -333,6 +337,12 @@ private fun hookAcceptedAudioBuffer() {
     val errorMatches = error.instructionMatches
     val activeConfig = errorMatches[1].fieldReference
     val inputFormat = errorMatches[2].fieldReference
+    val configRead = errorMatches[1].getInstruction<TwoRegisterInstruction>()
+    val formatRead = errorMatches[2].getInstruction<TwoRegisterInstruction>()
+    check(error.originalMethod == output.originalMethod &&
+            configRead.registerB == output.method.p0Register &&
+            configRead.registerA == formatRead.registerB &&
+            activeConfig.type == inputFormat.definingClass) { "Audio configuration is not owned by the active sink" }
     val formatType = inputFormat.type
     val streamModel = FormatStreamModelToStringFingerprint
     val trackId = streamModel.originalMethod.findMethodFromToString("audioTrackId=")

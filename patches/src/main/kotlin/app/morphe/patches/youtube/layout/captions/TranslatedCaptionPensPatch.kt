@@ -123,6 +123,7 @@ internal val translatedCaptionPensPatch = patch(
             val builder = spanFields[1].getInstruction<FiveRegisterInstruction>().registerC
             val pen = spanFields[2].getInstruction<FiveRegisterInstruction>().registerC
             val scratch = spanFields[3].getInstruction<OneRegisterInstruction>().registerA
+            check(setOf(scratch, pen, builder).size == 3) { "Caption offset scratch aliases a live object" }
 
             parser.method.addInstructions(
                 fields[6].index,

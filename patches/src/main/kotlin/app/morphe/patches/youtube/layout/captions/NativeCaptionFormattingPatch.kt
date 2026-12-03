@@ -89,158 +89,163 @@ internal val nativeCaptionFormattingPatch = patch {
             )
         }
 
-        val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
-        val cueType = settingsField.definingClass
-
-        val lineBackground = getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type)
-        val styleField = lineBackground.instructionMatches[2].fieldReference
-        val lineColorField = lineBackground.instructionMatches[3].fieldReference
-        val lineOpacityField = lineBackground.instructionMatches[5].fieldReference
-        val userLineColorField = lineBackground.instructionMatches[6].fieldReference
-
-        // Window style of the cue.
-        val cueWindowStyleField = publicField(styleField.type, WINDOW_STYLE_FIELD, EXTENSION_WINDOW_STYLE_CLASS)
-        mutableClassDefBy(styleField.type).apply {
-            instanceFields.add(cueWindowStyleField)
-            addPatchInterface(EXTENSION_STYLE_INTERFACE, "patch_getLineColor", lineColorField)
-            addPatchInterface(EXTENSION_STYLE_INTERFACE, "patch_getLineOpacity", lineOpacityField)
-            addPatchInterface(EXTENSION_STYLE_INTERFACE, "patch_getPublisherWindowStyle", cueWindowStyleField)
-        }
-
-        val publisherPlacementField = hookPublisherWindowStyle(cueWindowStyleField)
-
-        mutableClassDefBy(cueType).apply {
-            addPatchInterface(
-                EXTENSION_CUE_INTERFACE,
-                "patch_hasPublisherPlacement",
-                """
-                    iget-object v0, p0, $settingsField
-                    if-eqz v0, :absent
-                    iget-boolean v0, v0, $publisherPlacementField
-                    return v0
-                    :absent
-                    const/4 v0, 0x0
-                    return v0
-                """
-            )
-
-            addPatchInterface(
-                EXTENSION_CUE_INTERFACE,
-                "patch_getCaptionStyle",
-                """
-                    iget-object v0, p0, $settingsField
-                    if-eqz v0, :done
-                    iget-object v0, v0, $styleField
-                    :done
-                    return-object v0
-                """
-            )
-        }
-
-        hookPublisherPen()
-
-        // Rows rebind during measurement using the current presentation and native edge type.
-        val edgeTypeField = CaptionRowEdgeTypeFingerprint.instructionMatches.first().fieldReference
-        CaptionRowSetTextFingerprint.method.addInstructions(
-            0,
-            """
-                iget v0, p0, $edgeTypeField
-                invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;I)Ljava/lang/CharSequence;
-                move-result-object p1
-            """
-        )
-
-        hookSegmentBackgroundDrawing()
-        hookWindowRowPlacementComparison(settingsField)
-
-        // Regular caption window.
-        val setter = CaptionWindowSetterFingerprint
-        mutableClassDefBy(SUBTITLE_WINDOW_VIEW_CLASS).apply {
-            addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", setter.instructionMatches[0].fieldReference)
-            addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", userLineColorField)
-        }
-        hookWindowDrawing(setter.method, setter.instructionMatches[5], setter.instructionMatches[6])
-
-        // Alternate caption window, a subclass that stores its own cue and user background.
-        val alternateSetter = getAlternateCaptionWindowSetterFingerprint(cueType, setter.method.name)
-        val alternateType = alternateSetter.classDef.type
-        val alternateCueField = alternateSetter.instructionMatches[0].fieldReference
-        hookWindowDrawing(alternateSetter.method, alternateSetter.instructionMatches[2], alternateSetter.instructionMatches[3])
-        hookAlternateAlignment(alternateType, alternateCueField, settingsField)
-
-        // The subclass overrides these methods.
-        mutableClassDefBy(SUBTITLE_WINDOW_VIEW_CLASS).methods.filter {
-            it.name in setOf(
-                "patch_getStyledCue", "patch_getUserLineColor", "patch_getUserWindowColor", "patch_setUserWindowColor"
-            )
-        }.forEach { method ->
-            method.accessFlags = method.accessFlags and AccessFlags.FINAL.value.inv()
-        }
-
-        val backgroundUpdater = getAlternateCaptionWindowBackgroundFingerprint(
-            alternateType, CaptionRowLayoutFingerprint.classDef.type
-        )
-        val alternateUserColorField = backgroundUpdater.instructionMatches[0].fieldReference
-        val resolveBackground = "$alternateType->patch_resolvedLineBackground()I"
-        mutableClassDefBy(alternateType).apply {
-            addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", alternateCueField)
-            addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", alternateUserColorField)
-            addPatchInterface(
-                EXTENSION_ALTERNATE_WINDOW_INTERFACE,
-                "patch_resolvedLineBackground",
-                """
-                    iget v0, p0, $alternateUserColorField
-                    iget-object v1, p0, $alternateCueField
-                    invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->resolveAlternateLineBackground(Landroid/view/View;ILjava/lang/Object;)I
-                    move-result v0
-                    return v0
-                """
-            )
-        }
-
-        // Keep the original user color for the next cue.
-        backgroundUpdater.method.addInstructions(
-            backgroundUpdater.instructionMatches[0].index + 1,
-            """
-                invoke-virtual/range { p0 .. p0 }, $resolveBackground
-                move-result p1
-            """
-        )
-
-        getAlternateCaptionWindowMeasureFingerprint(alternateType, alternateUserColorField).let {
-            val read = it.instructionMatches.first()
-            val registers = read.getInstruction<TwoRegisterInstruction>()
-
-            it.method.replaceInstruction(
-                read.index,
-                "invoke-virtual/range { v${registers.registerB} .. v${registers.registerB} }, $resolveBackground"
-            )
-            it.method.addInstruction(read.index + 1, "move-result v${registers.registerA}")
-        }
-
-        alternateSetter.method.addInstruction(
-            alternateSetter.instructionMatches[0].index + 1,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->refreshLineBackground(Landroid/view/ViewGroup;)V"
-        )
-
-        // A window is reused if its cue is equal, but the style or placement can still differ.
-        getCaptionWindowReuseFingerprint(cueType).matchAll().forEach { match ->
-            val result = match.instructionMatches[1].getInstruction<OneRegisterInstruction>().registerA
-            val setterCall = match.instructionMatches.last().getInstruction<FiveRegisterInstruction>()
-
-            match.method.addInstructions(
-                match.instructionMatches[2].index,
-                """
-                    invoke-static { v$result, v${setterCall.registerC}, v${setterCall.registerD} }, $EXTENSION_CLASS->canReuseCue(ZLjava/lang/Object;Ljava/lang/Object;)Z
-                    move-result v$result
-                """
-            )
-        }
-
-        hookAlternatePublisherPlacement(cueType, settingsField)
-
-        setExtensionIsPatchIncluded(EXTENSION_APPEARANCE_STYLE_CLASS)
+        installNativeCaptionFormatting()
     }
+}
+
+/** Strict installation: unresolved native contracts propagate as patch failures. */
+internal fun installNativeCaptionFormatting() {
+    val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
+    val cueType = settingsField.definingClass
+
+    val lineBackground = getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type)
+    val styleField = lineBackground.instructionMatches[2].fieldReference
+    val lineColorField = lineBackground.instructionMatches[3].fieldReference
+    val lineOpacityField = lineBackground.instructionMatches[5].fieldReference
+    val userLineColorField = lineBackground.instructionMatches[6].fieldReference
+
+    // Window style of the cue.
+    val cueWindowStyleField = publicField(styleField.type, WINDOW_STYLE_FIELD, EXTENSION_WINDOW_STYLE_CLASS)
+    mutableClassDefBy(styleField.type).apply {
+        instanceFields.add(cueWindowStyleField)
+        addPatchInterface(EXTENSION_STYLE_INTERFACE, "patch_getLineColor", lineColorField)
+        addPatchInterface(EXTENSION_STYLE_INTERFACE, "patch_getLineOpacity", lineOpacityField)
+        addPatchInterface(EXTENSION_STYLE_INTERFACE, "patch_getPublisherWindowStyle", cueWindowStyleField)
+    }
+
+    val publisherPlacementField = hookPublisherWindowStyle(cueWindowStyleField)
+
+    mutableClassDefBy(cueType).apply {
+        addPatchInterface(
+            EXTENSION_CUE_INTERFACE,
+            "patch_hasPublisherPlacement",
+            """
+                iget-object v0, p0, $settingsField
+                if-eqz v0, :absent
+                iget-boolean v0, v0, $publisherPlacementField
+                return v0
+                :absent
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+
+        addPatchInterface(
+            EXTENSION_CUE_INTERFACE,
+            "patch_getCaptionStyle",
+            """
+                iget-object v0, p0, $settingsField
+                if-eqz v0, :done
+                iget-object v0, v0, $styleField
+                :done
+                return-object v0
+            """
+        )
+    }
+
+    hookPublisherPen()
+
+    // Rows rebind during measurement using the current presentation and native edge type.
+    val edgeTypeField = CaptionRowEdgeTypeFingerprint.instructionMatches.first().fieldReference
+    CaptionRowSetTextFingerprint.method.addInstructions(
+        0,
+        """
+            iget v0, p0, $edgeTypeField
+            invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;I)Ljava/lang/CharSequence;
+            move-result-object p1
+        """
+    )
+
+    hookSegmentBackgroundDrawing()
+    hookWindowRowPlacementComparison(settingsField)
+
+    // Regular caption window.
+    val setter = CaptionWindowSetterFingerprint
+    mutableClassDefBy(SUBTITLE_WINDOW_VIEW_CLASS).apply {
+        addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", setter.instructionMatches[0].fieldReference)
+        addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", userLineColorField)
+    }
+    hookWindowDrawing(setter.method, setter.instructionMatches[5], setter.instructionMatches[6])
+
+    // Alternate caption window, a subclass that stores its own cue and user background.
+    val alternateSetter = getAlternateCaptionWindowSetterFingerprint(cueType, setter.method.name)
+    val alternateType = alternateSetter.classDef.type
+    val alternateCueField = alternateSetter.instructionMatches[0].fieldReference
+    hookWindowDrawing(alternateSetter.method, alternateSetter.instructionMatches[2], alternateSetter.instructionMatches[3])
+    hookAlternateAlignment(alternateType, alternateCueField, settingsField)
+
+    // The subclass overrides these methods.
+    mutableClassDefBy(SUBTITLE_WINDOW_VIEW_CLASS).methods.filter {
+        it.name in setOf(
+            "patch_getStyledCue", "patch_getUserLineColor", "patch_getUserWindowColor", "patch_setUserWindowColor"
+        )
+    }.forEach { method ->
+        method.accessFlags = method.accessFlags and AccessFlags.FINAL.value.inv()
+    }
+
+    val backgroundUpdater = getAlternateCaptionWindowBackgroundFingerprint(
+        alternateType, CaptionRowLayoutFingerprint.classDef.type
+    )
+    val alternateUserColorField = backgroundUpdater.instructionMatches[0].fieldReference
+    val resolveBackground = "$alternateType->patch_resolvedLineBackground()I"
+    mutableClassDefBy(alternateType).apply {
+        addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getStyledCue", alternateCueField)
+        addPatchInterface(EXTENSION_WINDOW_INTERFACE, "patch_getUserLineColor", alternateUserColorField)
+        addPatchInterface(
+            EXTENSION_ALTERNATE_WINDOW_INTERFACE,
+            "patch_resolvedLineBackground",
+            """
+                iget v0, p0, $alternateUserColorField
+                iget-object v1, p0, $alternateCueField
+                invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->resolveAlternateLineBackground(Landroid/view/View;ILjava/lang/Object;)I
+                move-result v0
+                return v0
+            """
+        )
+    }
+
+    // Keep the original user color for the next cue.
+    backgroundUpdater.method.addInstructions(
+        backgroundUpdater.instructionMatches[0].index + 1,
+        """
+            invoke-virtual/range { p0 .. p0 }, $resolveBackground
+            move-result p1
+        """
+    )
+
+    getAlternateCaptionWindowMeasureFingerprint(alternateType, alternateUserColorField).let {
+        val read = it.instructionMatches.first()
+        val registers = read.getInstruction<TwoRegisterInstruction>()
+
+        it.method.replaceInstruction(
+            read.index,
+            "invoke-virtual/range { v${registers.registerB} .. v${registers.registerB} }, $resolveBackground"
+        )
+        it.method.addInstruction(read.index + 1, "move-result v${registers.registerA}")
+    }
+
+    alternateSetter.method.addInstruction(
+        alternateSetter.instructionMatches[0].index + 1,
+        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->refreshLineBackground(Landroid/view/ViewGroup;)V"
+    )
+
+    // A window is reused if its cue is equal, but the style or placement can still differ.
+    getCaptionWindowReuseFingerprint(cueType).matchAll().forEach { match ->
+        val result = match.instructionMatches[1].getInstruction<OneRegisterInstruction>().registerA
+        val setterCall = match.instructionMatches.last().getInstruction<FiveRegisterInstruction>()
+
+        match.method.addInstructions(
+            match.instructionMatches[2].index,
+            """
+                invoke-static { v$result, v${setterCall.registerC}, v${setterCall.registerD} }, $EXTENSION_CLASS->canReuseCue(ZLjava/lang/Object;Ljava/lang/Object;)Z
+                move-result v$result
+            """
+        )
+    }
+
+    hookAlternatePublisherPlacement(cueType, settingsField)
+
+    setExtensionIsPatchIncluded(EXTENSION_APPEARANCE_STYLE_CLASS)
 }
 
 private fun hookWindowRowPlacementComparison(settingsField: FieldReference) {

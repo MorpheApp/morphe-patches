@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -52,6 +53,14 @@ internal fun installMiniplayerCaptionHooks() {
     ).forEach {
         val gateCall = it.instructionMatches.first()
         val registers = gateCall.getInstruction<FiveRegisterInstruction>()
+        val receiver = it.method.p0Register
+        val remove = it.instructionMatches[1].getInstruction<FiveRegisterInstruction>()
+        val add = it.instructionMatches[2].getInstruction<FiveRegisterInstruction>()
+        check(registers.registerCount == 2 && registers.registerC == receiver &&
+                registers.registerD == receiver + 1 && remove.registerD == receiver + 2 &&
+                add.registerC == receiver && add.registerD == receiver + 2) {
+            "Overlay attachment does not use its player and view parameters"
+        }
 
         it.method.replaceInstruction(
             gateCall.index,

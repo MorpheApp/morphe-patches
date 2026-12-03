@@ -45,9 +45,9 @@ class KnownCaptionLanguagesPatchTest {
             dependsOn(captionsPatch)
             execute {
                 val supported = is_21_30_or_greater
-                println("Known caption languages capability on ${app.morphe.patcher.patch.packageMetadata.versionName}: $supported")
+                println("Known languages version eligibility on ${app.morphe.patcher.patch.packageMetadata.versionName}: $supported")
                 if (app.morphe.patcher.patch.packageMetadata.versionName in setOf("21.30.216", "21.47.483")) {
-                    assertTrue(supported, "Preserve the accepted audio ownership contract")
+                    assertTrue(supported, "Target version must be eligible for Known languages")
                 }
                 if (!supported) {
                     for (helper in listOf("patch_captionAudioWritten", "patch_tagSabrCaptionAudioFormat",
@@ -63,6 +63,9 @@ class KnownCaptionLanguagesPatchTest {
                     filters = listOf(methodCall(name = "patch_captionAudioWritten")),
                 )
                 val hook = audioWrite.instructionMatches.single()
+                assertTrue(Fingerprint(name = "patch_dispatchCaptionEvent").matchAll().isNotEmpty())
+                assertTrue(Fingerprint(name = "patch_tagSabrCaptionAudioFormat").matchAll().isNotEmpty())
+                println("Known languages native hooks resolved on ${app.morphe.patcher.patch.packageMetadata.versionName}")
                 val instructions = audioWrite.method.implementation!!.instructions.toList()
                 val call = hook.getInstruction<FiveRegisterInstruction>()
                 assertEquals(audioWrite.method.p0Register, call.registerC)

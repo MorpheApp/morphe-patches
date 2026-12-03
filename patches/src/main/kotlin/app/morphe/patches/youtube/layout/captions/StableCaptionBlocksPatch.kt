@@ -17,6 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -37,6 +38,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -578,6 +580,20 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
     val windowType = reads[0].fieldReference.definingClass
     val historyType = reads[2].methodReference.definingClass
 
+    validateCaptionHistoryOperands(historyType)
+    val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
+    val zero = reads[1].getInstruction<OneRegisterInstruction>()
+    val search = reads[2].getInstruction<FiveRegisterInstruction>()
+    val textRead = reads[3].getInstruction<TwoRegisterInstruction>()
+    val first = reads[4].getInstruction<FiveRegisterInstruction>()
+    val second = reads[8].getInstruction<FiveRegisterInstruction>()
+    check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
+            textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
+            first.registerC == second.registerC && reads[3].fieldReference ==
+                getCaptionTextHistoryConstructorFingerprint(historyType).instructionMatches[8].fieldReference) {
+        "Caption sampler text reads do not share the selected history"
+    }
+
     getCaptionTextHistoryConstructorFingerprint(historyType).let {
         mutableClassDefBy(historyType).apply {
             listOf("patch_getDarkPairStarts", "patch_getDarkPairEnds", "patch_getDarkPairText")
@@ -612,4 +628,24 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
     }
 
     setExtensionIsPatchIncluded(EXTENSION_DARK_PAIR_CLASS)
+}
+
+/** The three same-typed lists must retain their constructor argument identity. */
+internal fun validateCaptionHistoryOperands(historyType: String) {
+    val match = getCaptionTextHistoryConstructorFingerprint(historyType)
+    val constructor = match.method
+    check(constructor.parameterTypes.take(3) == List(3) { "Ljava/util/List;" }) {
+        "Unexpected caption history arguments"
+    }
+    val fields = mutableSetOf<Any>()
+    for (part in 0..2) {
+        val call = match.instructionMatches[part * 3].getInstruction<FiveRegisterInstruction>()
+        val result = match.instructionMatches[part * 3 + 1].getInstruction<OneRegisterInstruction>()
+        val store = match.instructionMatches[part * 3 + 2].getInstruction<TwoRegisterInstruction>()
+        check(call.registerCount == 1 && call.registerC == constructor.p0Register + part + 1 &&
+                result.registerA == store.registerA && store.registerB == constructor.p0Register &&
+                fields.add(match.instructionMatches[part * 3 + 2].fieldReference)) {
+            "Caption history list does not originate from its matching constructor argument"
+        }
+    }
 }

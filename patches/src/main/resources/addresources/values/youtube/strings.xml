@@ -734,7 +734,6 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_get_caption_cookies_success">Cookies were successfully updated</string>
     <string name="morphe_set_caption_cookies_title">Set caption cookies</string>
     <string name="morphe_set_caption_cookies_summary">"Fixes a stock YouTube bug where the auto-translate captions may not be available due to missing cookies
-    <string name="morphe_get_caption_cookies_loading">Fetching caption cookies…</string>
 
 \'Caption cookies\' must be provided"</string>
 
@@ -900,9 +899,6 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_captions_in_pip_title">Captions in picture-in-picture</string>
     <string name="morphe_captions_about_export_title">Transcript export</string>
     <string name="morphe_captions_about_export_summary">"Enable Copy transcript under Advanced, then open the video’s transcript panel. Copy puts text on the clipboard; Export saves TXT, SRT or WebVTT using the Android document picker.
-    <string name="morphe_export_transcript_title">Save transcript</string>
-    <string name="morphe_export_transcript_saved">Transcript saved</string>
-    <string name="morphe_export_transcript_error">Could not save transcript</string>
 
 A transcript must be available. SRT and WebVTT use its available timestamps; exported files do not reproduce all visual publisher effects."</string>
     <string name="morphe_copy_transcript_title">Copy transcript</string>
@@ -2618,4 +2614,8 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_tablet">Tablet</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
     <string name="morphe_watch_later">Watch later</string>
+    <string name="morphe_get_caption_cookies_loading">Fetching caption cookies…</string>
+    <string name="morphe_export_transcript_title">Save transcript</string>
+    <string name="morphe_export_transcript_saved">Transcript saved</string>
+    <string name="morphe_export_transcript_error">Could not save transcript</string>
 </resources>

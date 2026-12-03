@@ -77,7 +77,7 @@ class CaptionOriginalLanguagePatchTest {
                 )
 
                 // The confirmed playback observer belongs to the narrower Known Languages hook.
-                if (!is_21_30_or_greater) return@execute
+                if (!is_21_30_or_greater) return@execute // Eligibility only; native hook assertions follow.
 
                 val stats = object : Fingerprint(strings = listOf("Null multiAudioTrackId")) {}
                 val trace = stats.classDef.methods.single { it.name == "patch_observeCaptionAudioFormat" }

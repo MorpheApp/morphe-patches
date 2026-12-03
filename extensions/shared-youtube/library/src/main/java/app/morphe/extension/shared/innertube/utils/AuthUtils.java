@@ -57,7 +57,7 @@ public class AuthUtils {
             pageId = newlyPageIDHeaderValue;
             accountEpoch = new Object();
 
-            Logger.printDebug(() -> "new PageID Header value loaded: " + newlyPageIDHeaderValue);
+            Logger.printDebug(() -> "Account PageID changed");
         }
     }
 

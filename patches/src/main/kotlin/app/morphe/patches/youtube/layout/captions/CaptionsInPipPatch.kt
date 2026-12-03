@@ -62,8 +62,16 @@ internal val captionsInPipPatch = patch(
             PlayerOverlayVisibilityFingerprint.matchAll().forEach {
                 it.method.apply {
                     val stateIndex = it.instructionMatches.first().index
-                    val pipRegister = getInstruction(stateIndex).registersUsed[pipArgument]
+                    val constructor = it.instructionMatches.first().methodReference
+                    val args = getInstruction(stateIndex).registersUsed
+                    check(constructor.parameterTypes.size == fieldNames.size &&
+                            constructor.parameterTypes.none { type -> type == "J" || type == "D" } &&
+                            constructor.parameterTypes[pipArgument - 1] == "Z" &&
+                            args.size == fieldNames.size + 1) { "Unexpected overlay state constructor operands" }
+                    val pipRegister = args[pipArgument]
                     val overlayCall = getInstruction<FiveRegisterInstruction>(stateIndex + 1)
+                    check(overlayCall.registerCount == 2 && overlayCall.registerD == args.first() &&
+                            overlayCall.registerC !in args) { "Unexpected overlay state receiver mapping" }
                     val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
 
                     // Placed on the branch target where isPipActive is set, so it runs for both values.
