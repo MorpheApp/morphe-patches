@@ -67,6 +67,7 @@ import app.morphe.extension.youtube.patches.CopyTranscriptPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.LoopCountPatch;
+import app.morphe.extension.youtube.patches.MarkAsWatchedPatch;
 import app.morphe.extension.youtube.patches.PictureinPictureButtonPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
@@ -1070,6 +1071,16 @@ public final class FlyoutUtils {
             // that is already in the watch history.
             if (GhostPlayPatch.isPatchIncluded() && !flyoutVideoId.isEmpty()) {
                 nextButtonIndex = GhostPlayPatch.addFlyoutButton(
+                        flyoutPanel,
+                        nextButtonIndex,
+                        flyoutVideoId
+                );
+            }
+
+            // Not in the menu of the video player either: the video that is playing is added to the
+            // watch history by the app itself.
+            if (MarkAsWatchedPatch.isPatchIncluded() && !flyoutVideoId.isEmpty()) {
+                nextButtonIndex = MarkAsWatchedPatch.addFlyoutButton(
                         flyoutPanel,
                         nextButtonIndex,
                         flyoutVideoId

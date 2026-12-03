@@ -158,7 +158,7 @@ Export folder: %s"</string>
     <string name="morphe_export_download_saved">Video exported to %s</string>
     <string name="morphe_export_download_started">Exporting video</string>
     <string name="morphe_external_downloader_mark_watched_title">Mark downloads as watched</string>
-    <string name="morphe_external_downloader_mark_watched_summary">Videos downloaded with an external downloader are added to your YouTube watch history</string>
+    <string name="morphe_external_downloader_mark_watched_summary">Videos you download are added to your YouTube watch history</string>
     <string name="morphe_external_downloader_overlay_button_title">Show player overlay download button</string>
     <string name="morphe_external_downloader_overlay_button_summary">Shows a button in the video player that opens your external downloader</string>
     <string name="morphe_external_downloader_quick_audio">Audio</string>
@@ -271,6 +271,13 @@ Export folder: %s"</string>
     <string name="morphe_do_not_remember_loop_video_title">Don\'t remember loop video</string>
     <string name="morphe_do_not_remember_loop_video_summary">Prevent loop video current state from being saved for subsequent videos</string>
     <string name="morphe_loop_video_title">Enable loop video</string>
+
+    <!-- interaction.markwatched.markAsWatchedPatch -->
+    <string name="morphe_mark_as_watched_flyout_button_title">Show mark as watched in menus</string>
+    <string name="morphe_mark_as_watched_flyout_button_summary">Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it</string>
+    <string name="morphe_mark_as_watched_flyout_action">Mark as watched</string>
+    <string name="morphe_mark_as_watched_done">Marked as watched</string>
+    <string name="morphe_mark_as_watched_failed">Could not mark as watched</string>
 
     <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
     <string name="morphe_native_playlist_queue_clear">Clear queue</string>

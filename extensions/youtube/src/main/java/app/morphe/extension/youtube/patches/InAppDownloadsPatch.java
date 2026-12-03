@@ -16,9 +16,12 @@ import com.google.protobuf.MessageLite;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -42,10 +45,14 @@ import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadButtonViewM
 import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadStatusEntityId;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference.ExternalDownloaderAvailability;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
@@ -260,6 +267,54 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "selectDownloadStream failure", ex);
             return stream;
+        }
+    }
+
+    /**
+     * Videos marked as watched by this app process. A transfer is started again when a download
+     * resumes or is retried, which would otherwise add the video to the watch history again.
+     */
+    private static final Set<String> markedWatchedVideoIds = Collections.synchronizedSet(new HashSet<>());
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a transfer of an in-app download starts, with the audio stream it saves.
+     * With 'Mark downloads as watched' the video is added to the watch history, as with the
+     * external downloader. The video of the open player is not marked, the app adds it itself.
+     */
+    public static void markDownloadWatched(@Nullable FormatStreamInterface audioStream) {
+        try {
+            if (audioStream == null || !isInAppDownloadMode() || !Settings.EXTERNAL_DOWNLOADER_MARK_WATCHED.get()) {
+                return;
+            }
+            String videoId = audioStream.patch_getVideoId();
+            if (videoId == null || videoId.isEmpty()
+                    || (!PlayerType.getCurrent().isNoneOrHidden() && videoId.equals(VideoInformation.getVideoId()))
+                    || !markedWatchedVideoIds.add(videoId)) {
+                return;
+            }
+            Logger.printDebug(() -> "Marking in-app download as watched: " + videoId);
+            MarkWatchedRequest.markWatched(videoId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "markDownloadWatched failure", ex);
+        }
+    }
+
+    /**
+     * 'Mark downloads as watched' applies to in-app downloads and to the external downloader.
+     */
+    public static final class MarkDownloadsWatchedAvailability implements Setting.Availability {
+        private final ExternalDownloaderAvailability externalDownloader = new ExternalDownloaderAvailability();
+
+        @Override
+        public boolean isAvailable() {
+            return isInAppDownloadMode() || externalDownloader.isAvailable();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return externalDownloader.getParentSettings();
         }
     }
 
