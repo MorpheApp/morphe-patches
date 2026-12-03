@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5751
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -18,7 +18,7 @@ import app.morphe.extension.shared.ui.Dim;
  * Titled section of the main settings screen that groups related screens.
  * The section only labels the main screen, so search results leave it out of their path.
  */
-@SuppressWarnings({"unused", "deprecation"})
+@SuppressWarnings("unused")
 public class SettingsGroupCategory extends TitledPreferenceCategory {
 
     public SettingsGroupCategory(Context context, AttributeSet attrs) {

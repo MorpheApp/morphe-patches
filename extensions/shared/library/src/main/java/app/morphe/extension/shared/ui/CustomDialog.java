@@ -12,6 +12,7 @@
  * https://gitlab.com/ReVanced/revanced-patches/-/commit/14a8f4fb96f5e2a4bc264a54115e0870b1a1ffa8
  * https://github.com/MorpheApp/morphe-patches/commit/f5371ca998c019609c2b5558b3408ab1fec065c8
  * https://github.com/MorpheApp/morphe-patches/pull/2638
+ * https://github.com/MorpheApp/morphe-patches/pull/5751
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -158,6 +159,7 @@ public class CustomDialog {
         Window window = dialog.getWindow();
         if (window != null) {
             Utils.setDialogWindowParameters(window, Gravity.CENTER, 0, 90, false);
+            window.setWindowAnimations(android.R.style.Animation_Dialog);
         }
     }
 
