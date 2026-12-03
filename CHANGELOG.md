@@ -1,3 +1,10 @@
+## [2.5.0-dev.11](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.10...v2.5.0-dev.11) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* **Reddit - NSFW:** Fix patching Reddit 2026.47.0 and newer ([6cbaeb1](https://github.com/MorpheApp/morphe-patches/commit/6cbaeb1588d714d8af0f116d3911ed319ee36f03))
+* **YouTube - Miniplayer:** Contents of the minimal miniplayer stay hidden behind the video after YouTube reorders the watch page ([0a35ab3](https://github.com/MorpheApp/morphe-patches/commit/0a35ab3fcdf1b421c83c7ae5ca6a2b48d9f3d9fa))
+
 ## [2.5.0-dev.10](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.9...v2.5.0-dev.10) (2026-12-03)
 
 ### ✨ New Features
