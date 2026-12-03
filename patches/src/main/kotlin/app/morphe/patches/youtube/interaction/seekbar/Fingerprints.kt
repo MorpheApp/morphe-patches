@@ -62,10 +62,7 @@ internal object DisableFastForwardGestureFingerprint : Fingerprint(
         Opcode.IF_EQZ,
         Opcode.INVOKE_VIRTUAL,
         Opcode.MOVE_RESULT,
-    ),
-    custom = { methodDef, _ ->
-        methodDef.implementation!!.instructions.count() > 30
-    }
+    )
 )
 
 internal object OnTouchEventHandlerFingerprint : Fingerprint(

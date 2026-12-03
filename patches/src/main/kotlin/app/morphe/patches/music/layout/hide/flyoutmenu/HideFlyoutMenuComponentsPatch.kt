@@ -8,7 +8,7 @@
 package app.morphe.patches.music.layout.hide.flyoutmenu
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -26,7 +26,6 @@ import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/HideFlyoutMenuComponentsPatch;"
@@ -100,22 +99,19 @@ val hideFlyoutMenuComponentsPatch = patch(
 
         MenuItemFingerprint.let {
             it.method.apply {
-                val index = it.instructionMatches[1].index
-                val register = it.instructionMatches[1].getInstruction<TwoRegisterInstruction>().registerA
-
-                addInstructionsWithLabels(
-                    index,
+                addInstructions(
+                    it.instructionMatches[1].index,
                     """
-                        iget-object v$register, p0, $menuItemRendererField
-                        invoke-static { v$register }, $iconMethod
-                        move-result-object v$register
-                        if-eqz v$register, :show
-                        iget v$register, v$register, $iconTypeField
-                        invoke-static { v$register }, $iconTypeEnumMethod
-                        move-result-object v$register
-                        invoke-static { v$register }, $EXTENSION_CLASS->hideComponents(Ljava/lang/Enum;)Z
-                        move-result v$register
-                        if-nez v$register, :hide
+                        iget-object t0, p0, $menuItemRendererField
+                        invoke-static { t0 }, $iconMethod
+                        move-result-object t0
+                        if-eqz t0, :show
+                        iget t0, t0, $iconTypeField
+                        invoke-static { t0 }, $iconTypeEnumMethod
+                        move-result-object t0
+                        invoke-static { t0 }, $EXTENSION_CLASS->hideComponents(Ljava/lang/Enum;)Z
+                        move-result t0
+                        if-nez t0, :hide
                         :show
                         nop
                     """,

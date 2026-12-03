@@ -29,6 +29,7 @@ import app.morphe.patches.youtube.misc.navigation.ImageEnumConstructorFingerprin
 import app.morphe.patches.youtube.shared.ToolBarButtonFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 
 internal const val PIVOT_BAR_CLASS = "Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;"
 
@@ -167,6 +168,13 @@ internal object SetBottomUiHeightFingerprint : Fingerprint(
  * Before 21.23 the method of the navigation bar for this drag is empty.
  */
 internal object AutoHideNavigationBarOnDismissMiniplayerFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+        filters = listOf(
+            resourceLiteral(ResourceType.DIMEN, "pivot_bar_cairo_height"),
+            resourceLiteral(ResourceType.ATTR, "actionBarSize")
+        )
+    ),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("F"),
@@ -295,6 +303,21 @@ internal object NavigationBarBlurDrawFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Landroid/graphics/Canvas;->isHardwareAccelerated()Z"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
+    )
+)
+
+/**
+ * Every call in [NavigationBarBlurDrawFingerprint] that draws the view behind the navigation bar
+ * into the blur. Newer targets have a second call, used when the app keeps the recorded blur
+ * until the size of the view changes.
+ */
+internal fun navigationBarBlurSourceDrawFingerprint(blurClass: ClassDef) = Fingerprint(
+    definingClass = blurClass.type,
+    name = "draw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
         methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
     )
 )

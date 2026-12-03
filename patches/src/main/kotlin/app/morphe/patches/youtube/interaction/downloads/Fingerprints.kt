@@ -330,6 +330,7 @@ internal object OfflineUpsellResponseFingerprint : Fingerprint(
  * 21.47+ can also share a fetch that is in progress, and then caches a compressed copy.
  */
 internal object OfflinePlayerResponseFingerprint : Fingerprint(
+    classFingerprint = FetchContentLengthFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "L",
     parameters = listOf("L"),

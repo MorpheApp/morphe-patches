@@ -25,6 +25,8 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.shared.misc.videoinformation.VideoQualityFingerprint
+import app.morphe.patches.youtube.video.information.PlaybackSpeedOnItemClickFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -250,7 +252,12 @@ internal object ToolBarButtonFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Returns the playback speed menu fragment, which is looked up by its tag.
+ * Other menu fragments have the same method.
+ */
 internal object PlaybackSpeedOnItemClickParentFingerprint : Fingerprint(
+    classFingerprint = PlaybackSpeedOnItemClickFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "L",
     parameters = listOf("L", "Ljava/lang/String;"),
@@ -265,10 +272,7 @@ internal object PlaybackSpeedOnItemClickParentFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
         opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
-    ),
-    custom = { _, classDef ->
-        classDef.methods.count() == 8
-    }
+    )
 )
 
 internal object SpeedLimiterParentFingerprint : Fingerprint(
@@ -312,7 +316,10 @@ internal object VideoQualityChangedFingerprint : Fingerprint(
         ),
         literal(2, location = MatchAfterImmediately()),
         opcode(Opcode.IF_NE, location = MatchAfterImmediately()),
-        opcode(Opcode.NEW_INSTANCE, location = MatchAfterImmediately()), // Obfuscated VideoQuality
+        newInstance(
+            type = { VideoQualityFingerprint.originalClassDef.type },
+            location = MatchAfterImmediately()
+        ),
 
         opcode(Opcode.IGET_OBJECT, location = MatchAfterWithin(6)),
         opcode(Opcode.CHECK_CAST),

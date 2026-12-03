@@ -26,4 +26,13 @@ public class DisableAutoFeedRefreshPatch {
 
         return expirationTime;
     }
+
+    /**
+     * Injection point.
+     * <p>
+     * Without the refresh, the Home button only scrolls the feed to the top.
+     */
+    public static boolean refreshFeedWithHomeButton(boolean original) {
+        return original && !Settings.DISABLE_HOME_BUTTON_FEED_REFRESH.get();
+    }
 }

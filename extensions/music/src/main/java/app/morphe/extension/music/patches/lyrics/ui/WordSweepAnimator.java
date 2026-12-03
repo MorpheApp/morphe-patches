@@ -26,7 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import app.morphe.extension.music.patches.lyrics.ui.LyricsGlyphMaskCache.ClusterMaskCache;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.ActiveSylInfo;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.AlignedSyllable;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.CharPositionMaps;
@@ -39,6 +39,7 @@ import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.RomanStat
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.RomanizedWordCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.SyllableBounds;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.VisualCluster;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsGlyphMaskCache.ClusterMaskCache;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WipeResult;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WordTimestamp;
 import app.morphe.extension.music.settings.Settings;
@@ -73,15 +74,16 @@ public final class WordSweepAnimator {
     }
 
     public static float emphasisGlowOpacity(float fraction) {
+        LyricsTuningConfig.Glow g = LyricsTuningConfig.get().glow();
         if (fraction <= 0f || fraction >= 1f) return 0f;
         if (fraction < 0.15f) {
-            return 0.8f * (fraction / 0.15f);
+            return g.glowPeakOpacity() * (fraction / 0.15f);
         } else if (fraction < 0.30f) {
-            return 0.8f + 0.2f * ((fraction - 0.15f) / 0.15f);
+            return g.glowPeakOpacity() + g.glowTailOpacity() * ((fraction - 0.15f) / 0.15f);
         } else if (fraction < 0.60f) {
-            return 1f - 0.7f * ((fraction - 0.30f) / 0.30f);
+            return 1f - g.glowReleaseOpacity() * ((fraction - 0.30f) / 0.30f);
         } else {
-            return 0.3f * ((1f - fraction) / 0.40f);
+            return g.glowFinalOpacity() * ((1f - fraction) / 0.40f);
         }
     }
 
@@ -217,10 +219,10 @@ public final class WordSweepAnimator {
     public final float gradientWidth;
     public final float elevationAmount;
     public final float extraPaddingPx;
-    public final float emphasisLiftEm = 0.05f;
-    public final float emphasisRiseEm = 0.035f;
-    public final float emphasisShiftEm = 0.05f;
-    public final float emphasisScaleGain = 0.1f;
+    public float emphasisLiftEm;
+    public float emphasisRiseEm;
+    public float emphasisShiftEm;
+    public float emphasisScaleGain;
     public float lineExtraHeight;
     public final float glowBlurRadius;
     public final float shadowBlurRadius;
@@ -275,6 +277,10 @@ public final class WordSweepAnimator {
     public int[] sylGroupSize;
     public boolean[] sylGroupIsLast;
     public long[] sylGroupEndMs;
+    public long[] sylWordStartMs;
+    public long[] sylWordEndMs;
+    public float[] sylWordStartX;
+    public float[] sylWordEndX;
     public boolean[] sylIsNextOfDash;
     public int[] sylTextLen;
     public int[] clusterGroupPos;
@@ -442,11 +448,10 @@ public final class WordSweepAnimator {
     private float curSimpleState = 0f;
     private float curSimpleVel = 0f;
     private long lastDrawUptimeMs = -1L;
-    private long lastRawUptimeMs = -1L;
-    private long animClockMs = 10_000L;
     private boolean prewarmMasks;
     private boolean stillAnimating = false;
     private boolean transitionAnimating = false;
+    private boolean karaokeFilterEnabled = false;
 
     private final EmphasisSample sampleScratch = new EmphasisSample();
     private final WipeResult wipeScratch = new WipeResult();
@@ -536,11 +541,18 @@ public final class WordSweepAnimator {
         this.alignment = alignment;
         this.fontSizePx = basePaint.getTextSize();
 
-        this.gradientWidth = fontSizePx;
-        this.extraPaddingPx = fontSizePx * 0.4f;
-        this.elevationAmount = fontSizePx * 0.05f;
-        this.glowBlurRadius = fontSizePx * 0.10f;
-        this.shadowBlurRadius = fontSizePx * 0.15f;
+        LyricsTuningConfig.Glow g = LyricsTuningConfig.get().glow();
+        LyricsTuningConfig.Scale sc = LyricsTuningConfig.get().scale();
+        LyricsTuningConfig.Gradient gr = LyricsTuningConfig.get().gradient();
+        this.gradientWidth = fontSizePx * gr.wipeWidthEm();
+        this.extraPaddingPx = fontSizePx * g.extraPaddingEm();
+        this.elevationAmount = fontSizePx * g.elevationEm();
+        this.glowBlurRadius = fontSizePx * g.blurRadiusEm();
+        this.shadowBlurRadius = fontSizePx * g.blurRadiusEm() * 1.5f;
+        this.emphasisLiftEm = g.emphasisLiftEm();
+        this.emphasisRiseEm = g.emphasisRiseEm();
+        this.emphasisShiftEm = g.emphasisShiftEm();
+        this.emphasisScaleGain = sc.emphasisScaleGain();
 
         List<int[]> ranges = WordAnimationUtils.shapingWordRanges(rawWords);
         this.shapedWords = WordAnimationUtils.mergeShapingWords(rawWords, ranges);
@@ -757,14 +769,28 @@ public final class WordSweepAnimator {
         Arrays.fill(this.sylGroupSize, 1);
         this.sylGroupIsLast = new boolean[sylCount];
         this.sylGroupEndMs = new long[sylCount];
+        // Word-level timing per syllable so karaoke lights a whole word.
+        this.sylWordStartMs = new long[sylCount];
+        this.sylWordEndMs = new long[sylCount];
+        this.sylWordStartX = new float[sylCount];
+        this.sylWordEndX = new float[sylCount];
         int sylBase = 0;
         for (int w = 0; w < reconstructedWords.size(); w++) {
             ReconstructedWord word = reconstructedWords.get(w);
             int sz = word.syllables().size();
-            if (sz > 1) {
-                for (int pos = 0; pos < sz; pos++) {
-                    int gi = sylBase + pos;
-                    if (gi < sylCount) {
+            // Screen window spans first to last syllable; RTL keeps its right-to-left wipe order.
+            int firstGi = sylBase;
+            int lastGi = Math.min(sylCount - 1, sylBase + sz - 1);
+            float wordStartX = firstGi >= 0 && firstGi < sylCount ? sylBounds.startX()[firstGi] : 0f;
+            float wordEndX = lastGi >= 0 && lastGi < sylCount ? sylBounds.endX()[lastGi] : wordStartX;
+            for (int pos = 0; pos < sz; pos++) {
+                int gi = sylBase + pos;
+                if (gi < sylCount) {
+                    sylWordStartMs[gi] = word.wordStartTimeMs();
+                    sylWordEndMs[gi] = word.wordEndTimeMs();
+                    sylWordStartX[gi] = wordStartX;
+                    sylWordEndX[gi] = wordEndX;
+                    if (sz > 1) {
                         sylGroupPos[gi] = pos;
                         sylGroupSize[gi] = sz;
                         sylGroupIsLast[gi] = (pos == sz - 1);
@@ -988,8 +1014,8 @@ public final class WordSweepAnimator {
         this.prewarmMasks = prewarmMasks;
         if (!prewarmMasks && maskCacheStore != null
                 && ((!wasActiveLine && !stillAnimating)
-                || lastRawUptimeMs < 0L
-                || (SystemClock.uptimeMillis() - lastRawUptimeMs) > OFF_WINDOW_EVICT_DELAY_MS)) {
+                || lastDrawUptimeMs < 0L
+                || (SystemClock.uptimeMillis() - lastDrawUptimeMs) > OFF_WINDOW_EVICT_DELAY_MS)) {
             maskCacheStore.evictAndClear();
         }
     }
@@ -1333,14 +1359,36 @@ public final class WordSweepAnimator {
         return new ActiveSylInfo(activeSylIdx, lineIdx, lastOfLine);
     }
 
+    /**
+     /** Word timing for stepped styles, syllable timing for continuous ones. */
+    private long highlightStartMs(int syllableIndex, long syllableStartMs) {
+        Settings.WordHighlightMode mode = Settings.wordHighlightMode();
+        if ((mode == Settings.WordHighlightMode.CHARACTER
+                || mode == Settings.WordHighlightMode.KARAOKE)
+                && syllableIndex >= 0 && syllableIndex < sylWordStartMs.length) {
+            return sylWordStartMs[syllableIndex];
+        }
+        return syllableStartMs;
+    }
+
+    private long highlightEndMs(int syllableIndex, long syllableEndMs) {
+        Settings.WordHighlightMode mode = Settings.wordHighlightMode();
+        if ((mode == Settings.WordHighlightMode.CHARACTER
+                || mode == Settings.WordHighlightMode.KARAOKE)
+                && syllableIndex >= 0 && syllableIndex < sylWordEndMs.length) {
+            return sylWordEndMs[syllableIndex];
+        }
+        return syllableEndMs;
+    }
+
     public float getActiveSylProgress(int activeSylIdx, long currentPosition) {
         if (activeSylIdx < 0 || activeSylIdx >= alignedSyllables.size()) return 0f;
         AlignedSyllable activeS = alignedSyllables.get(activeSylIdx);
         long ssMs = (long) (activeS.syllable().startTime() * 1000.0);
         long seMs = (long) (activeS.syllable().endTime() * 1000.0);
-        long dur = Math.max(1L, seMs - ssMs);
-        long elapsed = Math.max(0L, Math.min(dur, currentPosition - ssMs));
-        return (float) elapsed / (float) dur;
+        return WordAnimationUtils.highlightFraction(
+                highlightStartMs(activeSylIdx, ssMs), highlightEndMs(activeSylIdx, seMs),
+                currentPosition, Settings.wordHighlightMode());
     }
 
     private float updateGlobalX(
@@ -1363,9 +1411,7 @@ public final class WordSweepAnimator {
             if (backwardSeek || currentPosition < lineStartMs) {
                 lastActiveGX = 0f;
             }
-            if (!backwardSeek && lastActivePosMs != Long.MIN_VALUE && currentPosition < lastActivePosMs) {
-                currentPosition = lastActivePosMs;
-            }
+            // Keep the real sample; clamping backward moves ratcheted the wipe ahead on jitter.
             lastActivePosMs = currentPosition;
             if (activeSylIdx == -1) {
                 if (backwardSeek || currentPosition < lineStartMs) {
@@ -1373,25 +1419,23 @@ public final class WordSweepAnimator {
                 }
                 return lastActiveGX;
             }
+            Settings.WordHighlightMode mode = Settings.wordHighlightMode();
+            boolean stepped = mode == Settings.WordHighlightMode.CHARACTER
+                    || mode == Settings.WordHighlightMode.KARAOKE;
             float gx = 0f;
             for (int i = 0; i <= activeSylIdx && i < alignedSyllables.size(); i++) {
                 AlignedSyllable s = alignedSyllables.get(i);
                 long ssMs = (long) (s.syllable().startTime() * 1000.0);
                 long seMs = (long) (s.syllable().endTime() * 1000.0);
-                float sgStart = sylBounds.startX()[i];
-                float sgEnd = sylBounds.endX()[i];
-                if (currentPosition >= seMs) {
-                    float completedX = (i == alignedSyllables.size() - 1)
-                            ? Math.max(sgEnd, lineEndX)
-                            : sgEnd;
-                    gx = Math.max(gx, completedX);
-                } else if (currentPosition > ssMs) {
-                    long dur = Math.max(1L, seMs - ssMs);
-                    float progress = Math.max(0f, Math.min(1f, (float) (currentPosition - ssMs) / (float) dur));
-                    gx = Math.max(gx, sgStart + (sgEnd - sgStart) * progress);
-                } else {
-                    gx = Math.max(gx, sgStart);
+                // Stepped styles use the word's screen span for all its syllables.
+                float sgStart = stepped ? sylWordStartX[i] : sylBounds.startX()[i];
+                float sgEnd = stepped ? sylWordEndX[i] : sylBounds.endX()[i];
+                float progress = WordAnimationUtils.highlightFraction(
+                        highlightStartMs(i, ssMs), highlightEndMs(i, seMs), currentPosition, mode);
+                if (progress >= 1f && i == alignedSyllables.size() - 1) {
+                    sgEnd = Math.max(sgEnd, lineEndX);
                 }
+                gx = Math.max(gx, sgStart + (sgEnd - sgStart) * progress);
             }
             if (!backwardSeek && gx < lastActiveGX && currentPosition >= lineStartMs) {
                 gx = lastActiveGX;
@@ -1417,10 +1461,10 @@ public final class WordSweepAnimator {
                     finishStartGX = lastActiveGX;
                 }
                 long elapsed = Math.max(0L, nowUptimeMs - finishStartUptimeMs);
-                float tX = Math.max(0f, Math.min(1f, elapsed / 180f));
+                float tX = Math.max(0f, Math.min(1f, elapsed / LyricsTuningConfig.get().glow().finishXMs()));
                 float easedX = LINEAR_OUT_SLOW_IN.getInterpolation(tX);
                 float gx = finishStartGX + (lineEndX - finishStartGX) * easedX;
-                float tA = Math.max(0f, Math.min(1f, elapsed / 240f));
+                float tA = Math.max(0f, Math.min(1f, elapsed / LyricsTuningConfig.get().glow().finishAlphaMs()));
                 finishAlpha = FAST_OUT_SLOW_IN.getInterpolation(tA);
                 if (tX >= 1f && tA >= 1f) {
                     lastActiveGX = lineEndX;
@@ -1450,7 +1494,7 @@ public final class WordSweepAnimator {
         }
         float dt = Math.max(0.001f, Math.min(0.1f, (nowUptimeMs - lastDrawUptimeMs) / 1000f));
 
-        float omegaCS = 14.0f;
+        float omegaCS = LyricsTuningConfig.get().glow().omegaColor();
         float errCS = curColorState - targetCS;
         if (Math.abs(errCS) > 0.0005f || Math.abs(curColorVel) > 0.005f) {
             float expCS = (float) Math.exp(-omegaCS * dt);
@@ -1462,7 +1506,7 @@ public final class WordSweepAnimator {
             curColorVel = 0f;
         }
 
-        float omegaSS = 11.5f;
+        float omegaSS = LyricsTuningConfig.get().glow().omegaSimple();
         float errSS = curSimpleState - targetSS;
         if (Math.abs(errSS) > 0.0005f || Math.abs(curSimpleVel) > 0.005f) {
             float expSS = (float) Math.exp(-omegaSS * dt);
@@ -1724,9 +1768,11 @@ public final class WordSweepAnimator {
             int lineColor,
             float focusedAlpha,
             float playbackSpeed) {
-        draw(canvas, currentPosition, isActiveLine, allSung, expressiveAccent, lineColor, focusedAlpha, playbackSpeed, true);
+        draw(canvas, currentPosition, isActiveLine, allSung, expressiveAccent, lineColor,
+                focusedAlpha, playbackSpeed, true, SystemClock.uptimeMillis());
     }
 
+    /** @param nowUptimeMs Shared clock so offscreen lines keep advancing their springs. */
     public void draw(
             Canvas canvas,
             long currentPosition,
@@ -1736,23 +1782,15 @@ public final class WordSweepAnimator {
             int lineColor,
             float focusedAlpha,
             float playbackSpeed,
-            boolean isPlaying) {
+            boolean isPlaying,
+            long nowUptimeMs) {
         ensureRenderState();
         if (isActiveLine) {
             everActivated = true;
         }
-        long rawUptimeMs = SystemClock.uptimeMillis();
-        if (lastRawUptimeMs >= 0L) {
-            long elapsed = rawUptimeMs - lastRawUptimeMs;
-            if (elapsed > 0L && elapsed < 250L) {
-                animClockMs += elapsed;
-            }
-        }
-        lastRawUptimeMs = rawUptimeMs;
-        long nowUptimeMs = animClockMs;
         float safeSpeed = Math.max(0.1f, playbackSpeed);
 
-        final boolean smoothSweep = Settings.LYRICS_WORD_SMOOTH_SWEEP.get();
+        final boolean smoothSweep = Settings.isWordAnimSmooth();
         if (smoothSweep && (isActiveLine || (prewarmMasks && romaReveal >= 0.99f && transReveal >= 0.99f))) {
             maskCacheStore.prewarmStep(clusters.size(), LyricsGlyphMaskCache.PREWARM_BUDGET_NS,
                     prewarmLayoutOf, prewarmGlowBlurOf);
@@ -1772,12 +1810,18 @@ public final class WordSweepAnimator {
                 && curGX <= (lineEndX - 0.5f);
 
         final boolean holdBackgroundLit = shouldHoldBackgroundLit(allSung);
+        Settings.WordHighlightMode mode = Settings.wordHighlightMode();
+        boolean isKaraoke = mode == Settings.WordHighlightMode.KARAOKE;
         boolean isDeactivatingFade = !isActiveLine
                 && !holdBackgroundLit
                 && reachedLineEnd
                 && (curColorState < 0.995f || curSimpleState > 0.005f);
 
         boolean isFinishingOrDeactivating = allSung || isFinishing || isDeactivatingFade;
+        // Keep filtering through line end; turning it off flashed every word in pastColor.
+        karaokeFilterEnabled = isKaraoke && !holdBackgroundLit;
+        // Flash wrapped lines only on real completion; an earlier word still singing keeps them dark.
+        boolean romaCompletionFlash = isKaraoke && isFinishingOrDeactivating;
         int wipeSylIdx = isFinishingOrDeactivating ? lastSylIdx : activeInfo.index();
         int wipeLineIdx = isFinishingOrDeactivating ? (lineCount - 1) : activeInfo.lineIdx();
         boolean isActiveSylLastOfLine = activeInfo.isLastOfLine();
@@ -1787,9 +1831,12 @@ public final class WordSweepAnimator {
         float litAlpha = 1f;
         int litColor = litColorCache.get(expressiveAccent, litAlpha);
         int baseUnlitColor = unlitColorCache.get(expressiveAccent, focusedAlpha);
-        int pastColor = (curColorState <= 0f)
-                ? litColor
-                : WordAnimationUtils.lerpColor(litColor, lineColor, curColorState);
+        // Never fall back to litColor: a deactivating karaoke line flashed white.
+        int pastColor = (isKaraoke && !isActiveLine && !holdBackgroundLit)
+                ? baseUnlitColor
+                : ((curColorState <= 0f)
+                        ? litColor
+                        : WordAnimationUtils.lerpColor(litColor, lineColor, curColorState));
         int unlitColor = (isFinishing && finishAlpha > 0f)
                 ? WordAnimationUtils.lerpColor(baseUnlitColor, pastColor, finishAlpha)
                 : baseUnlitColor;
@@ -1798,7 +1845,10 @@ public final class WordSweepAnimator {
         int lineColorValue = showWipe ? Color.TRANSPARENT : lineColor;
         float simpleFrac = (currentPosition > effectiveEndTimeMs) ? 0f : Math.max(0f, Math.min(1f, curSimpleState));
         int inactiveColor = !showWipe
-                ? WordAnimationUtils.lerpColor(lineColorValue, expressiveAccent, simpleFrac)
+                ? (isKaraoke
+                        // Keep the handoff color stable while deactivating fades out lineColor.
+                        ? baseUnlitColor
+                        : WordAnimationUtils.lerpColor(lineColorValue, expressiveAccent, simpleFrac))
                 : Color.TRANSPARENT;
 
         canvas.save();
@@ -1821,7 +1871,7 @@ public final class WordSweepAnimator {
                     canvas, showWipe, shiftActive, shiftProgress, wipeSylIdx, wipeLineIdx, curGX,
                     effLastOfLine, effSylProgress,
                     pastColor, unlitColor, litColor, lineColor, expressiveAccent,
-                    romaPosMs, romaForcePast);
+                    romaPosMs, romaForcePast, romaCompletionFlash);
             transitionAnimating = isFinishing || isDeactivatingFade
                     || isColorStateConverging(currentPosition, isActiveLine, allSung);
             stillAnimating = isActiveLine || transitionAnimating;
@@ -1840,7 +1890,7 @@ public final class WordSweepAnimator {
                             canvas, false, wipeSylIdx, wipeLineIdx, curGX,
                             effLastOfLine, effSylProgress,
                             pastColor, unlitColor, litColor, lineColor,
-                            curSimpleState, expressiveAccent, romaPosMs, romaForcePast, null, null);
+                            curSimpleState, expressiveAccent, romaPosMs, romaForcePast, romaCompletionFlash, null, null);
                     transitionAnimating = false;
                     stillAnimating = false;
                     drewFastInactive = true;
@@ -1850,7 +1900,7 @@ public final class WordSweepAnimator {
                             canvas, false, wipeSylIdx, wipeLineIdx, curGX,
                             effLastOfLine, effSylProgress,
                             pastColor, unlitColor, litColor, lineColor,
-                            curSimpleState, expressiveAccent, romaPosMs, romaForcePast, null, null);
+                            curSimpleState, expressiveAccent, romaPosMs, romaForcePast, romaCompletionFlash, null, null);
                     transitionAnimating = false;
                     stillAnimating = false;
                     drewFastInactive = true;
@@ -1863,7 +1913,7 @@ public final class WordSweepAnimator {
                         shiftProgress, wipeSylIdx, wipeLineIdx, curGX,
                         effLastOfLine, effSylProgress,
                         pastColor, unlitColor, litColor, inactiveColor, lineColor, expressiveAccent, nowUptimeMs,
-                        romaPosMs, romaForcePast);
+                        romaPosMs, romaForcePast, romaCompletionFlash);
             }
         }
 
@@ -1884,6 +1934,10 @@ public final class WordSweepAnimator {
             boolean reachedLineEnd,
             boolean isFinishing,
             boolean isDeactivatingFade) {
+        // The per-word filter handles karaoke dimming; do not paint a past block.
+        if (Settings.wordHighlightMode() == Settings.WordHighlightMode.KARAOKE) {
+            return allSung && isActiveLine;
+        }
         return allSung || (!isActiveLine && reachedLineEnd && !isFinishing && isDeactivatingFade);
     }
 
@@ -2062,6 +2116,16 @@ public final class WordSweepAnimator {
         return true;
     }
 
+    private long clusterWordStartMs(int syllableIndex) {
+        return karaokeFilterEnabled && syllableIndex >= 0 && syllableIndex < sylWordStartMs.length
+                ? sylWordStartMs[syllableIndex] : 0L;
+    }
+
+    private long clusterWordEndMs(int syllableIndex) {
+        return karaokeFilterEnabled && syllableIndex >= 0 && syllableIndex < sylWordEndMs.length
+                ? sylWordEndMs[syllableIndex] : 0L;
+    }
+
     private void drawRomanAndRuby(
             Canvas canvas,
             boolean showWipe,
@@ -2078,9 +2142,18 @@ public final class WordSweepAnimator {
             int expressiveAccent,
             long romaPosMs,
             boolean romaForcePast,
+            boolean romaCompletionFlash,
             @Nullable float[][] romanElevY,
             @Nullable float[][] rubyElevY) {
         final boolean allowMask = shouldRasterizeMaskNow();
+        Settings.WordHighlightMode mode = Settings.wordHighlightMode();
+        boolean stepped = mode == Settings.WordHighlightMode.CHARACTER
+                || mode == Settings.WordHighlightMode.KARAOKE;
+        // RTL matches word starts, matching the main text's reconstructed windows.
+        int activeWordIdx = wipeSylIdx;
+        if (stepped && wipeSylIdx >= 0 && wipeSylIdx < sylGroupPos.length) {
+            activeWordIdx = wipeSylIdx - sylGroupPos[wipeSylIdx];
+        }
         if (!romanStatics.isEmpty() && romaReveal > 0f) {
             WordAnimationUtils.drawRomanizedWordClusters(
                     canvas, romanStatics, showWipe, wipeSylIdx, wipeLineIdx, curGX,
@@ -2089,7 +2162,7 @@ public final class WordSweepAnimator {
                     showWipe ? Color.TRANSPARENT : scaleAlpha(lineColor, romaReveal),
                     curSimpleState, scaleAlpha(expressiveAccent, romaReveal),
                     romaScaleProgress, fontSizePx * 0.14f, alignment, measuredWidth, allowMask,
-                    true, romaPosMs, romaForcePast, romanElevY);
+                    !stepped, true, romaPosMs, activeWordIdx, romaForcePast, romaCompletionFlash, romanElevY);
         }
         if (!rubyStatics.isEmpty() && romaReveal > 0f) {
             WordAnimationUtils.drawRomanizedWordClusters(
@@ -2099,7 +2172,7 @@ public final class WordSweepAnimator {
                     showWipe ? Color.TRANSPARENT : scaleAlpha(lineColor, romaReveal),
                     curSimpleState, scaleAlpha(expressiveAccent, romaReveal),
                     romaScaleProgress, -fontSizePx * 0.14f, alignment, measuredWidth, allowMask,
-                    false, romaPosMs, romaForcePast, rubyElevY);
+                    false, true, romaPosMs, activeWordIdx, romaForcePast, romaCompletionFlash, rubyElevY);
         }
     }
 
@@ -2119,7 +2192,8 @@ public final class WordSweepAnimator {
             int lineColor,
             int expressiveAccent,
             long romaPosMs,
-            boolean romaForcePast) {
+            boolean romaForcePast,
+            boolean romaCompletionFlash) {
         if (!showWipe && !shiftActive && ensureStaticMainMask() && staticMainMask != null) {
             staticMainMaskPaint.setColor(lineColor);
             canvas.drawBitmap(
@@ -2142,7 +2216,9 @@ public final class WordSweepAnimator {
                             statics.localStart()[idx], statics.localEnd()[idx],
                             wipeSylIdx, wipeLineIdx, curGX,
                             effLastOfLine, effSylProgress, gradientWidth,
-                            pastColor, unlitColor, litColor, wipeScratch);
+                            pastColor, unlitColor, litColor,
+                            clusterWordStartMs(vc.syllableIndex()),
+                            clusterWordEndMs(vc.syllableIndex()), romaPosMs, wipeScratch);
                 }
             }
         }
@@ -2151,7 +2227,7 @@ public final class WordSweepAnimator {
                 canvas, showWipe, wipeSylIdx, wipeLineIdx, curGX,
                 effLastOfLine, effSylProgress,
                 pastColor, unlitColor, litColor, lineColor,
-                0f, expressiveAccent, romaPosMs, romaForcePast, null, null);
+                0f, expressiveAccent, romaPosMs, romaForcePast, romaCompletionFlash, null, null);
     }
 
     private boolean isColorStateConverging(long currentPosition, boolean isActiveLine, boolean allSung) {
@@ -2183,7 +2259,8 @@ public final class WordSweepAnimator {
             int expressiveAccent,
             long nowUptimeMs,
             long romaPosMs,
-            boolean romaForcePast) {
+            boolean romaForcePast,
+            boolean romaCompletionFlash) {
         long drawCurrentPos = isActiveLine ? currentPosition : 0L;
         ClusterMaskCache maskCache = (isActiveLine || isFinishing || isDeactivatingFade) ? maskCacheStore : null;
         int n = clusters.size();
@@ -2339,7 +2416,9 @@ public final class WordSweepAnimator {
                                 statics.localStart()[idx], statics.localEnd()[idx],
                                 wipeSylIdx, wipeLineIdx, curGX,
                                 effLastOfLine, effSylProgress, gradientWidth,
-                                pastColor, unlitColor, litColor, wipeScratch);
+                                pastColor, unlitColor, litColor,
+                                clusterWordStartMs(vc.syllableIndex()),
+                                clusterWordEndMs(vc.syllableIndex()), currentPosition, wipeScratch);
                     }
                     canvas.restore();
                 } else {
@@ -2351,7 +2430,9 @@ public final class WordSweepAnimator {
                                 statics.localStart()[idx], statics.localEnd()[idx],
                                 wipeSylIdx, wipeLineIdx, curGX,
                                 effLastOfLine, effSylProgress, gradientWidth,
-                                pastColor, unlitColor, litColor, wipeScratch);
+                                pastColor, unlitColor, litColor,
+                                clusterWordStartMs(vc.syllableIndex()),
+                                clusterWordEndMs(vc.syllableIndex()), currentPosition, wipeScratch);
                     }
                 }
             } else {
@@ -2368,7 +2449,9 @@ public final class WordSweepAnimator {
                             vc, isRtlLine, lgs, lw,
                             statics.localStart()[idx], statics.localEnd()[idx],
                             wipeSylIdx, wipeLineIdx, curGX,
-                            effLastOfLine, effSylProgress, gradientWidth, wipeScratch);
+                            effLastOfLine, effSylProgress, gradientWidth,
+                            clusterWordStartMs(vc.syllableIndex()),
+                            clusterWordEndMs(vc.syllableIndex()), currentPosition, wipeScratch);
                     if (wipeScratch.mode == WordAnimationUtils.WIPE_PAST) {
                         maskCache.drawMaskTinted(canvas, mask, maskScale, pastFilter, 1f, false);
                     } else if (wipeScratch.mode == WordAnimationUtils.WIPE_UNLIT) {
@@ -2385,7 +2468,7 @@ public final class WordSweepAnimator {
                 canvas, showWipe, wipeSylIdx, wipeLineIdx, curGX,
                 effLastOfLine, effSylProgress,
                 pastColor, unlitColor, litColor, lineColor,
-                curSimpleState, expressiveAccent, romaPosMs, romaForcePast, romanLineElevY, rubyLineElevY);
+                curSimpleState, expressiveAccent, romaPosMs, romaForcePast, romaCompletionFlash, romanLineElevY, rubyLineElevY);
 
         transitionAnimating = elevMoving
                 || romanElevMoving
@@ -2425,7 +2508,6 @@ public final class WordSweepAnimator {
         transitionAnimating = false;
         everActivated = false;
         lastDrawUptimeMs = -1L;
-        lastRawUptimeMs = -1L;
         if (!renderStateBuilt) {
             return;
         }

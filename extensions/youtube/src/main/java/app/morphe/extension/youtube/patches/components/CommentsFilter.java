@@ -20,10 +20,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -41,6 +44,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ChannelGuid
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -55,17 +59,33 @@ public class CommentsFilter extends Filter {
     private static final String COMMENT_COMPOSER_PATH = "comment_composer.e";
     private static final String COMMENT_PATH = "|comment.e";
     /**
+     * Type of the entity with the commands of a comment thread, such as the one that opens its replies on their own page.
+     */
+    private static final int COMMENT_THREAD_COMMANDS_ENTITY_TYPE = 79;
+    private static final String COMMENT_THREAD_PATH = "comment_thread.e";
+    private static final int ID_LIVE_CHAT_ACTION_PANEL =
+            ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "live_chat_action_panel");
+    /**
+     * Icon types of the Shop button in the header of the live chat panel.
+     */
+    private static final List<String> SHOP_BUTTON_ICON_TYPES = List.of(
+            "BAG", "OUTLINE_BAG", "SHOPPING_BAG"
+    );
+    private static final String REPLIES_PAGE_BROWSE_ID = "FEcomment_watch_replies_panel";
+    /**
      * The button text is localized, and the component also holds other tri-state buttons.
      */
     private static final String TRANSLATE_BUTTON_ACCESSIBILITY_ID = "id.ui.comments.translate.button";
     private static final String VIDEO_LOCKUP_WITH_ATTACHMENT_PATH = "video_lockup_with_attachment.e";
     private static final String VIDEO_METADATA_CAROUSEL_PATH = "video_metadata_carousel.e";
-    private static final int ID_LIVE_CHAT_ACTION_PANEL =
-            ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "live_chat_action_panel");
+    private static final String VIEW_REPLIES_BUTTON_PATH = "view_replies_button_cell.e";
 
     private static final List<String> commentsCarouselFilterStrings =
             Utils.getFilterStrings(Settings.HIDE_COMMENTS_CAROUSEL_FILTER_STRINGS);
+    private static final CharSequence hiddenPreviewCommentCharSequence =
+            str("morphe_hide_comments_preview_comment_hidden");
 
+    private final StringFilterGroup commentCardsIndicator;
     private final StringFilterGroup commentComposer;
     private final StringFilterGroup commentComposerButtons;
     private final ByteArrayFilterGroupList commentComposerButtonsGroupList = new ByteArrayFilterGroupList();
@@ -74,12 +94,8 @@ public class CommentsFilter extends Filter {
     private final StringFilterGroup dislikeButton;
     private final StringFilterGroup emojiButton;
     private final StringFilterGroup gifsAndImages;
-    private final StringFilterGroup commentCardsIndicator;
     private final StringFilterGroup menuButton;
     private final StringFilterGroup translateButton;
-
-    private static final CharSequence hiddenPreviewCommentCharSequence =
-            str("morphe_hide_comments_preview_comment_hidden");
 
     public CommentsFilter() {
         var channelGuidelines = new StringFilterGroup(
@@ -89,8 +105,13 @@ public class CommentsFilter extends Filter {
         );
 
         var chatSummary = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_AI_CHAT_SUMMARY,
+                Settings.HIDE_LIVE_CHAT_AI_CHAT_SUMMARY,
                 "live_chat_summary_banner.e"
+        );
+
+        commentCardsIndicator = new StringFilterGroup(
+                Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS,
+                VIDEO_METADATA_CAROUSEL_PATH
         );
 
         commentComposer = new StringFilterGroup(
@@ -172,7 +193,7 @@ public class CommentsFilter extends Filter {
         );
 
         var giftAnimationAndCards = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_GIFT_ANIMATION_AND_CARDS,
+                Settings.HIDE_LIVE_CHAT_GIFT_ANIMATION_AND_CARDS,
                 "gift_overlay.e",
                 "gift_attribution_card_classic_live.e"
         );
@@ -193,18 +214,13 @@ public class CommentsFilter extends Filter {
                 "|carousel_item.e"
         );
 
-        commentCardsIndicator = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_PREVIEW_COMMENT_CARDS,
-                VIDEO_METADATA_CAROUSEL_PATH
-        );
-
         var thanksButton = new StringFilterGroup(
                 Settings.HIDE_COMMENTS_THANKS_BUTTON,
                 "super_thanks_button.e"
         );
 
         var timedReactions = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_TIMED_REACTIONS,
+                Settings.HIDE_LIVE_CHAT_TIMED_REACTIONS,
                 "emoji_control_panel",
                 "timed_reaction"
         );
@@ -215,7 +231,7 @@ public class CommentsFilter extends Filter {
         );
 
         var topFansButton = new StringFilterGroup(
-                Settings.HIDE_COMMENTS_TOP_FANS_BUTTON,
+                Settings.HIDE_LIVE_CHAT_TOP_FANS_BUTTON,
                 "live_viewer_leaderboard_chat_entry_point.e"
         );
 
@@ -232,6 +248,7 @@ public class CommentsFilter extends Filter {
         addPathCallbacks(
                 channelGuidelines,
                 chatSummary,
+                commentCardsIndicator,
                 commentComposer,
                 commentComposerButtons,
                 comments,
@@ -245,10 +262,9 @@ public class CommentsFilter extends Filter {
                 gifButton,
                 gifsAndImages,
                 giftAnimationAndCards,
-                previewComment,
-                commentCardsIndicator,
                 menuButton,
                 noCommentsYet,
+                previewComment,
                 thanksButton,
                 timedReactions,
                 timestampButton,
@@ -268,11 +284,12 @@ public class CommentsFilter extends Filter {
                               StringFilterGroup matchedGroup,
                               FilterContentType contentType,
                               int contentIndex) {
-        if (matchedGroup == comments) {
-            if (Utils.startsWith(path, VIDEO_LOCKUP_WITH_ATTACHMENT_PATH)) {
-                return Settings.HIDE_COMMENTS_SECTION_IN_HOME_FEED.get();
-            }
-            return Settings.HIDE_COMMENTS_SECTION.get();
+        if (matchedGroup == commentCardsIndicator) {
+            return Utils.contains(path, "carousel_header") &&
+                            // Old action buttons layout.
+                            (Utils.endsWith(path, "|ContainerType|ContainerType|ContainerType|")
+                                    // New action buttons layout.
+                                    || Utils.contains(path, "|dot_indicator.e"));
         }
 
         if (matchedGroup == commentComposer) {
@@ -286,8 +303,15 @@ public class CommentsFilter extends Filter {
             return commentComposerButtonsGroupList.check(buffer).isFiltered();
         }
 
-        if (matchedGroup == menuButton) {
-            return Utils.contains(path, COMMENT_PATH);
+        if (matchedGroup == comments) {
+            if (Utils.startsWith(path, VIDEO_LOCKUP_WITH_ATTACHMENT_PATH)) {
+                return Settings.HIDE_COMMENTS_SECTION_IN_HOME_FEED.get();
+            }
+            return Settings.HIDE_COMMENTS_SECTION.get();
+        }
+
+        if (matchedGroup == commentsFilterBar) {
+            return Settings.HIDE_FILTER_BAR_IN_COMMENTS.get() && PlayerType.getCurrent().isMaximizedOrFullscreen();
         }
 
         if (matchedGroup == dislikeButton) {
@@ -300,24 +324,47 @@ public class CommentsFilter extends Filter {
             return Utils.contains(path, COMMENT_PATH);
         }
 
+        if (matchedGroup == menuButton) {
+            return Utils.contains(path, COMMENT_PATH);
+        }
+
         if (matchedGroup == translateButton) {
             return accessibility.startsWith(TRANSLATE_BUTTON_ACCESSIBILITY_ID)
                     && Utils.contains(path, COMMENT_PATH);
         }
 
-        if (matchedGroup == commentsFilterBar) {
-            return Settings.HIDE_FILTER_BAR_IN_COMMENTS.get() && PlayerType.getCurrent().isMaximizedOrFullscreen();
-        }
-
-        if (matchedGroup == commentCardsIndicator) {
-            return Utils.contains(path, "carousel_header") &&
-                            // Old action buttons layout.
-                            (Utils.endsWith(path, "|ContainerType|ContainerType|ContainerType|")
-                            // New action buttons layout.
-                            || Utils.contains(path, "|dot_indicator.e"));
-        }
-
         return true;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideCommentsFilterBarOptions(CharSequence path, List<Object> treeNodeResultList) {
+        try {
+            if (Settings.HIDE_COMMENTS_FILTER_BAR_OPTIONS.get()
+                    && Utils.startsWith(path, CHIP_BAR_PATH_PREFIX)
+                    // Playlist sort button uses same components and must only filter if the player is opened.
+                    && PlayerType.getCurrent().isMaximizedOrFullscreen()
+            ) {
+                final int treeNodeResultListSize = treeNodeResultList.size();
+                if (treeNodeResultListSize > 2) {
+                    treeNodeResultList.subList(1, treeNodeResultListSize - 1).clear();
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Failed to hide comment filter bar options", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideCommentsInfoButton(View view) {
+        if (Settings.HIDE_COMMENTS_INFO_BUTTON.get()) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 0);
+            view.setLayoutParams(lp);
+            view.setVisibility(View.GONE);
+        }
     }
 
     /**
@@ -351,33 +398,39 @@ public class CommentsFilter extends Filter {
 
     /**
      * Injection point.
+     * <p>
+     * Tapping a comment of the comment threads changed by {@link CommentsElements#removeReplyShortening(NewElement)}
+     * opens its replies on their own page, with the commands of the thread. These commands are removed,
+     * so tapping the comment does nothing, and the replies are still shown below the comment by its replies button.
+     *
+     * @param entityType Field number of the payload in its mutation, the type of the entity.
      */
-    public static void hideCommentsFilterBarOptions(CharSequence path, List<Object> treeNodeResultList) {
+    public static byte[] removeRepliesPageCommands(int entityType, byte[] payload) {
+        if (entityType != COMMENT_THREAD_COMMANDS_ENTITY_TYPE || !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get()) {
+            return payload;
+        }
+
         try {
-            if (Settings.HIDE_COMMENTS_FILTER_BAR_OPTIONS.get()
-                    && Utils.startsWith(path, CHIP_BAR_PATH_PREFIX)
-                    // Playlist sort button uses same components and must only filter if the player is opened.
-                    && PlayerType.getCurrent().isMaximizedOrFullscreen()
-            ) {
-                int treeNodeResultListSize = treeNodeResultList.size();
-                if (treeNodeResultListSize > 2) {
-                    treeNodeResultList.subList(1, treeNodeResultListSize - 1).clear();
+            List<ProtoNode> entity = ProtoNode.parse(payload);
+            if (entity == null) {
+                return payload;
+            }
+
+            List<ProtoNode> withoutCommands = new ArrayList<>(entity.size());
+            for (ProtoNode field : entity) {
+                if (field.children == null || !new String(field.getPayload(), StandardCharsets.ISO_8859_1)
+                        .contains(REPLIES_PAGE_BROWSE_ID)) {
+                    withoutCommands.add(field);
                 }
             }
+            if (withoutCommands.size() != entity.size()) {
+                return ProtoNode.write(withoutCommands);
+            }
         } catch (Exception ex) {
-            Logger.printException(() -> "Failed to hide comment filter bar options", ex);
+            Logger.printException(() -> "removeRepliesPageCommands failure", ex);
         }
-    }
 
-    /**
-     * Injection point.
-     */
-    public static void hideCommentsInfoButton(View view) {
-        if (Settings.HIDE_COMMENTS_INFO_BUTTON.get()) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 0);
-            view.setLayoutParams(lp);
-            view.setVisibility(View.GONE);
-        }
+        return payload;
     }
 
     /**
@@ -402,7 +455,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatDonatorsBar(View view) {
-        if (view == null || !Settings.HIDE_COMMENTS_LIVE_CHAT_DONATORS_BAR.get()) {
+        if (view == null || !Settings.HIDE_LIVE_CHAT_DONATORS_BAR.get()) {
             return;
         }
 
@@ -421,25 +474,8 @@ public class CommentsFilter extends Filter {
     /**
      * Injection point.
      */
-    public static View hideLiveChatTooltip(View anchor) {
-        if (anchor == null || !Settings.HIDE_COMMENTS_LIVE_CHAT_TOOLTIPS.get()) {
-            return anchor;
-        }
-
-        for (ViewParent parent = anchor.getParent(); parent instanceof View view; parent = view.getParent()) {
-            if (view.getId() == ID_LIVE_CHAT_ACTION_PANEL) {
-                return null;
-            }
-        }
-
-        return anchor;
-    }
-
-    /**
-     * Injection point.
-     */
     public static void hideLiveChatEmojiButton(View view) {
-        if (Settings.HIDE_COMMENTS_EMOJI_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_EMOJI_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             if (lp != null) {
                 lp.width = 0;
@@ -454,7 +490,7 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatGiftButton(@Nullable View view) {
-        if (Settings.HIDE_COMMENTS_GIFT_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             // Called each time the app gets the button container, so it is hidden only once.
             if (view.getVisibility() == View.GONE && lp != null && lp.width == 0 && lp.height == 0) {
@@ -482,8 +518,35 @@ public class CommentsFilter extends Filter {
     /**
      * Injection point.
      */
+    public static void hideLiveChatScrollToBottomButton(View view) {
+        if (Settings.HIDE_LIVE_CHAT_SCROLL_TO_BOTTOM_BUTTON.get() && view != null) {
+            ViewGroup.LayoutParams lp = view.getLayoutParams();
+            if (lp != null) {
+                lp.width = 0;
+                lp.height = 0;
+                view.setLayoutParams(lp);
+            }
+
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The app shows the header button again each time it binds a button to it.
+     */
+    public static void hideLiveChatShopButton(ImageView view, Enum<?> iconType) {
+        if (Settings.HIDE_LIVE_CHAT_SHOP_BUTTON.get() && SHOP_BUTTON_ICON_TYPES.contains(iconType.name())) {
+            view.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
     public static void hideLiveChatThanksButton(View view) {
-        if (Settings.HIDE_COMMENTS_THANKS_BUTTON.get() && view != null) {
+        if (Settings.HIDE_LIVE_CHAT_THANKS_BUTTON.get() && view != null) {
             ViewGroup.LayoutParams lp = view.getLayoutParams();
             if (lp != null) {
                 lp.width = 0;
@@ -498,17 +561,18 @@ public class CommentsFilter extends Filter {
     /**
      * Injection point.
      */
-    public static void hideLiveChatScrollToBottomButton(View view) {
-        if (Settings.HIDE_COMMENTS_LIVE_CHAT_SCROLL_TO_BOTTOM_BUTTON.get() && view != null) {
-            ViewGroup.LayoutParams lp = view.getLayoutParams();
-            if (lp != null) {
-                lp.width = 0;
-                lp.height = 0;
-                view.setLayoutParams(lp);
-            }
-
-            view.setVisibility(View.GONE);
+    public static View hideLiveChatTooltip(View anchor) {
+        if (anchor == null || !Settings.HIDE_LIVE_CHAT_TOOLTIPS.get()) {
+            return anchor;
         }
+
+        for (ViewParent parent = anchor.getParent(); parent instanceof View view; parent = view.getParent()) {
+            if (view.getId() == ID_LIVE_CHAT_ACTION_PANEL) {
+                return null;
+            }
+        }
+
+        return anchor;
     }
 
     /**
@@ -519,19 +583,21 @@ public class CommentsFilter extends Filter {
             final boolean hideTopics = Settings.HIDE_COMMENTS_TOPICS.get();
             final boolean filterCarousel = Settings.HIDE_COMMENTS_CAROUSEL.get()
                     && !commentsCarouselFilterStrings.isEmpty();
-            if (!hideTopics && !filterCarousel) {
-                return bytes;
-            }
-
-            // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar
-            // and the carousel are also in the bytes of their element, see FeedVideoCardsPatch.getElementText().
+            // Every element is parsed here otherwise, on the main thread. The identifiers of the filter bar,
+            // the carousel and the replies button are also in the bytes of their element,
+            // see FeedVideoCardsPatch.getElementText().
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             NewElement newElement = null;
             if (hideTopics && elementText.contains(CHIP_BAR_PATH_PREFIX)) {
                 newElement = CommentsElements.removeTopicsFilter(NewElement.parseFrom(bytes));
-            } else if (elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
+            } else if ((hideTopics || filterCarousel) && elementText.contains(VIDEO_METADATA_CAROUSEL_PATH)) {
                 newElement = CommentsElements.filterCarousel(NewElement.parseFrom(bytes), hideTopics,
                         filterCarousel ? commentsCarouselFilterStrings : Collections.emptyList());
+            } else if (elementText.contains(VIEW_REPLIES_BUTTON_PATH)) {
+                newElement = CommentsElements.setRepliesCollapse(NewElement.parseFrom(bytes),
+                        !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get());
+            } else if (Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get() && elementText.contains(COMMENT_THREAD_PATH)) {
+                newElement = CommentsElements.removeReplyShortening(NewElement.parseFrom(bytes));
             }
 
             if (newElement != null) {
@@ -574,5 +640,12 @@ public class CommentsFilter extends Filter {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
         return original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean useLiveChatGiftButtonOverlay(boolean original) {
+        return original && !Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get();
     }
 }

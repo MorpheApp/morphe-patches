@@ -13,7 +13,6 @@ package app.morphe.patches.music.layout.buttons.navigation
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -21,8 +20,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateHook
@@ -33,11 +31,11 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
@@ -53,8 +51,6 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/Navigat
 private const val EXTENSION_GLASS_CLASS = "Lapp/morphe/extension/music/patches/MusicGlassNavigationBar;"
 private const val EXTENSION_GLASS_MINIPLAYER_CLASS = "Lapp/morphe/extension/music/patches/MusicGlassMiniplayer;"
 private const val EXTENSION_TIME_BAR_INTERFACE = $$"Lapp/morphe/extension/music/patches/MusicGlassMiniplayer$TimeBar;"
-private const val MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS =
-    "Lcom/google/android/apps/youtube/music/watchpage/MusicPlaybackControlsTimeBar;"
 
 val navigationBarPatch = patch(
     name = "Navigation bar",
@@ -144,7 +140,7 @@ val navigationBarPatch = patch(
 
         // The time bars of the player and of the miniplayer share an obfuscated class. The time bar
         // of the miniplayer has no id, so the class is marked for the glass miniplayer to find it.
-        val timeBarClass = classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS).superclass!!
+        val timeBarClass = classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE).superclass!!
         mutableClassDefBy(timeBarClass).interfaces.add(EXTENSION_TIME_BAR_INTERFACE)
 
         TabLayoutTextFingerprint.let {
@@ -393,19 +389,16 @@ val navigationBarPatch = patch(
                 val targetIndex = it.instructionMatches[1].index
                 val targetRegister = getInstruction<OneRegisterInstruction>(targetIndex).registerA
                 val optionalField = it.instructionMatches.last().fieldReference
-
-                // Before this point only the inflated layout and the image view are still in use.
                 val insertIndex = targetIndex + 1
-                val freeRegister = findFreeRegister(insertIndex, targetRegister, p0Register)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
-                        iget-object v$freeRegister, p0, $optionalField
-                        if-eqz v$freeRegister, :not_activity_button
-                        invoke-virtual { v$freeRegister }, ${optionalField.type}->isPresent()Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :not_activity_button
+                        iget-object t0, p0, $optionalField
+                        if-eqz t0, :not_activity_button
+                        invoke-virtual { t0 }, ${optionalField.type}->isPresent()Z
+                        move-result t0
+                        if-eqz t0, :not_activity_button
                         invoke-static { v$targetRegister }, $EXTENSION_CLASS->hideActivityButton(Landroid/view/View;)V
                         :not_activity_button
                         nop
@@ -426,8 +419,8 @@ val navigationBarPatch = patch(
                 addInstructions(
                     insertIndex,
                     """
-                        iget-object v$freeRegister, p0, ${classDef.type}->${rendererField.name}:$rendererType
-                        invoke-static { v$targetRegister, v$freeRegister }, $EXTENSION_CLASS->hideTopBarButton(Landroid/view/View;Ljava/lang/Object;)V
+                        iget-object t0, p0, ${classDef.type}->${rendererField.name}:$rendererType
+                        invoke-static { v$targetRegister, t0 }, $EXTENSION_CLASS->hideTopBarButton(Landroid/view/View;Ljava/lang/Object;)V
                     """
                 )
             }

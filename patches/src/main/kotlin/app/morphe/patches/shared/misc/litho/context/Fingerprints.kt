@@ -8,7 +8,6 @@
 package app.morphe.patches.shared.misc.litho.context
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.string
 
 internal const val IDENTIFIER_PROPERTY = ", identifierProperty="
@@ -20,7 +19,7 @@ internal object ConversionContextToStringFingerprint : Fingerprint(
     parameters = listOf(),
     returnType = "Ljava/lang/String;",
     strings = listOf(
-        string("ConversionContext{", StringComparisonType.CONTAINS),
+        string("ConversionContext{containerInternal="),
         string(", widthConstraint="),
         string(", templateLoggerFactory="),
         string(", rootDisposableContainer="),

@@ -9,7 +9,6 @@ package app.morphe.patches.music.layout.captions
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -60,12 +59,11 @@ val disableAutoCaptionsPatch = patch(
                 // Use the option to disable captions when captions are enabled automatically.
                 val disableOptionRegister =
                     disableOptionMatch.getInstruction<OneRegisterInstruction>().registerA
-                val reasonRegister = findFreeRegister(disableOptionMatch.index, disableOptionRegister)
                 addInstructions(
                     disableOptionMatch.index,
                     """
-                        iget v$reasonRegister, p1, $reasonField
-                        invoke-static { v$disableOptionRegister, v$reasonRegister }, $EXTENSION_CLASS->disableAutoCaptions(ZI)Z
+                        iget t0, p1, $reasonField
+                        invoke-static { v$disableOptionRegister, t0 }, $EXTENSION_CLASS->disableAutoCaptions(ZI)Z
                         move-result v$disableOptionRegister
                     """
                 )

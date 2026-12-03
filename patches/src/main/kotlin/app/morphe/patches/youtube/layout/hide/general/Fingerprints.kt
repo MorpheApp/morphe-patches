@@ -77,13 +77,13 @@ internal object HideSubscribedChannelsBarConstructorFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "parent_container"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterWithin(3)),
-        newInstance($$"Landroid/widget/LinearLayout$LayoutParams;", location = MatchAfterWithin(5))
-    ),
-    custom = { _, classDef ->
-        classDef.fields.any { field ->
-            field.type == "Landroid/support/v7/widget/RecyclerView;"
-        }
-    }
+        newInstance($$"Landroid/widget/LinearLayout$LayoutParams;", location = MatchAfterWithin(5)),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Landroid/support/v7/widget/RecyclerView;"
+        )
+    )
 )
 
 internal object HideSubscribedChannelsBarLandscapeFingerprint : Fingerprint(
@@ -697,6 +697,29 @@ internal object InformationButtonFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Binds a button renderer, such as the live chat Shop button, to an engagement panel header button.
+ */
+internal object EngagementPanelHeaderButtonFingerprint : Fingerprint(
+    classFingerprint = InformationButtonFingerprint,
+    returnType = "V",
+    parameters = listOf("Landroid/widget/ImageView;", "L"),
+    filters = listOf(
+        methodCall(
+            smali = $$"Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V"
+        ),
+        // Icon type to drawable resource.
+        methodCall(
+            returnType = "I",
+            parameters = listOf("L")
+        ),
+        methodCall(
+            smali = "Landroid/widget/ImageView;->setImageResource(I)V",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
 internal object CreateSearchSuggestionsFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -898,6 +921,17 @@ internal object JewelsButtonContainerFingerprint : Fingerprint(
             name = "findViewById"
         ),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * 21.46+ Shows the live chat gift button as an overlay above a placeholder in the chat input bar.
+ */
+internal object LiveChatJewelsButtonOverlayFeatureFlagFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45858211L)
     )
 )
 

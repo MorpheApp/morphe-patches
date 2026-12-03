@@ -9,11 +9,9 @@ package app.morphe.patches.reddit.layout.mediaviewer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -86,7 +84,7 @@ val hideMediaViewerComponentsPatch = patch(
                         skipIndex,
                         "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->skipStatusBarPadding(Z)Z"
                     )
-                    addInstructionsWithLabels(
+                    addInstructions(
                         skipIndex + 1,
                         """
                             move-result v$register
@@ -130,15 +128,14 @@ val hideMediaViewerComponentsPatch = patch(
             CreateFullBleedChromeStateFingerprint.method.apply {
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                     val stateRegister = getInstruction<OneRegisterInstruction>(index).registerA
-                    val freeRegister = findFreeRegister(index, stateRegister)
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         """
                             invoke-static { }, $EXTENSION_CLASS->hideOverlay()Z
-                            move-result v$freeRegister
-                            if-eqz v$freeRegister, :show_overlay
-                            const/4 v$freeRegister, 0x0
-                            iput-boolean v$freeRegister, v$stateRegister, $visibleField
+                            move-result t0
+                            if-eqz t0, :show_overlay
+                            const/4 t0, 0x0
+                            iput-boolean t0, v$stateRegister, $visibleField
                             :show_overlay
                             nop
                         """

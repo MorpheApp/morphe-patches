@@ -120,6 +120,9 @@ public final class GlassNavigationBarTopTabs {
      */
     private static final float TABS_WEIGHT = 1000;
     private static final float HEADER_HEIGHT_DP = 8;
+    private static final float TABLET_TAB_BAR_EXTRA_HEIGHT_DP = 8;
+    private static final float TABLET_TABS_MAX_WIDTH_DP = 420;
+    private static final float DEFAULT_RAIL_WIDTH_DP = 96;
     private static final float CAPSULE_MARGIN_DP = 4;
     private static final float TOP_BAR_GLASS_GAP_DP = 8;
     private static final float DEFAULT_TOP_BAR_BUTTON_DIAMETER_DP = 48;
@@ -338,9 +341,20 @@ public final class GlassNavigationBarTopTabs {
             // its full height in the top bar row.
             if (tabsModifier == null) {
                 Modifier weight = (Modifier) ComposeUtils.newWeightModifier(TABS_WEIGHT, true);
-                final float extraDp = WIDTH_PERCENT >= 100
-                        ? 0
-                        : getTabsAreaDp() * (100 - WIDTH_PERCENT) / 200f;
+                final float extraDp;
+                if (GlassNavigationBarPatch.isWideWindow()) {
+                    final float railWidthPx = GlassNavigationBarPatch.getRailWidthPx();
+                    final float railDp = railWidthPx > 0
+                            ? railWidthPx / getDensity()
+                            : DEFAULT_RAIL_WIDTH_DP;
+                    final float areaDp = GlassNavigationBarPatch.getScreenWidthDp() - railDp;
+                    final float targetDp = TABLET_TABS_MAX_WIDTH_DP * Math.min(WIDTH_PERCENT, 100) / 100f;
+                    extraDp = Math.max(0, (areaDp - targetDp) / 2);
+                } else {
+                    extraDp = WIDTH_PERCENT >= 100
+                            ? 0
+                            : getTabsAreaDp() * (100 - WIDTH_PERCENT) / 200f;
+                }
                 final float gap = GlassNavigationBarPatch.TOP_BAR_BUTTON_GLASS_EXTRA_DP / 2
                         + TOP_BAR_GLASS_GAP_DP - CAPSULE_MARGIN_DP + extraDp;
                 tabsModifier = ((Modifier) weight.patch_padding(gap, 0, gap, 0))
@@ -382,7 +396,22 @@ public final class GlassNavigationBarTopTabs {
      * @param height Height of the Home tab bar header below the top bar.
      */
     public static float getHeaderHeight(float height) {
-        return isActive() ? HEADER_HEIGHT_DP : height;
+        if (!isActive()) {
+            return height;
+        }
+        return GlassNavigationBarPatch.isWideWindow() ? 0 : HEADER_HEIGHT_DP;
+    }
+
+    /**
+     * Injection point.
+     * On wide windows the Home tab bar leaves the labels only 12dp, too short for the glass labels.
+     *
+     * @param height Height of the Home tab bar, in dp.
+     */
+    public static float getTabBarHeight(float height) {
+        return isActive() && GlassNavigationBarPatch.isWideWindow()
+                ? height + TABLET_TAB_BAR_EXTRA_HEIGHT_DP
+                : height;
     }
 
     /**

@@ -782,12 +782,6 @@ internal fun playlistEditEventsFingerprint(videoType: String) = Fingerprint(
     )
 )
 
-internal fun playlistNavigationRequestFingerprint(enumType: String) = Fingerprint(
-    name = "<init>",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
-    parameters = listOf(enumType, "L", "L")
-)
-
 internal fun playlistNavigationIntentFingerprint(enumType: String, intent: String) = Fingerprint(
     definingClass = enumType,
     name = "<clinit>",

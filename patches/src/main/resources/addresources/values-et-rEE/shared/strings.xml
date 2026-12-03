@@ -56,6 +56,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item">Kohandatud</string>
   <string name="morphe_settings_name_custom_item_hint">Sisestage nimi</string>
   <string name="morphe_settings_name_empty_warning">Nimi ei saa olla tühi</string>
+  <string name="morphe_settings_new_indicator_days_title">Rõhuta uusi seadeid</string>
+  <string name="morphe_settings_new_indicator_days_summary">Päevade arv, mille jooksul kuvatakse täpi uuendusega lisatud seadingute ja valikute kõrval</string>
+  <string name="morphe_settings_new_indicator_days_off">Väljas</string>
+  <string name="morphe_settings_new_indicator_clear_title">Märgi kõik seadingud nähtudaks</string>
+  <string name="morphe_settings_new_indicator_clear_summary">Eemaldab täpi kõigilt uutelt seadingutelt ja valikutelt</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">Märgata kõik seadingud nähtudaks?</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">Täpp eemaldatakse kõigilt uutelt seadingutelt ja valikutelt. Tulevate uuendustega lisatud seadingud on endiselt tõstatud esile.</string>
   <string name="morphe_show_menu_icons_title">Kuva Morphe seadete ikoonid</string>
   <string name="morphe_settings_menu_copy_path">Kopeeritud: %s</string>
   <string name="morphe_language_title">Morphe keel</string>
@@ -252,8 +259,8 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Automaatne</string>
-  <string name="morphe_video_quality_default_wifi_title">Vaikimisi video kvaliteet Wi-Fi võrgus</string>
-  <string name="morphe_video_quality_default_mobile_title">Vaikimisi video kvaliteet mobiilvõrgus</string>
+  <string name="morphe_video_quality_default_wifi_title">Vaikimisi videokvaliteet Wi-Fi võrgus</string>
+  <string name="morphe_video_quality_default_mobile_title">Vaikimisi videokvaliteet mobiilvõrgus</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
   <string name="morphe_about_screen_title">Teave</string>

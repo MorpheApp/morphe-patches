@@ -12,7 +12,6 @@ package app.morphe.patches.youtube.layout.hide.signintotvpopup
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -39,7 +38,6 @@ internal object HandoffPromoCommandResolverFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "Ljava/util/Map;"),
     strings = listOf(
-        string("Unsupported RunCase: ", StringComparisonType.STARTS_WITH),
         string("Unspecified PlaceholderType.")
     )
 )

@@ -51,10 +51,7 @@ internal object PlayerOverlayContainerFingerprint : Fingerprint(
             name = "<init>",
             parameters = listOf("I", "I", "Z")
         )
-    ),
-    custom = { _, classDef ->
-        classDef.fields.any { field -> field.type == "Ljava/lang/String;" }
-    }
+    )
 )
 
 /**

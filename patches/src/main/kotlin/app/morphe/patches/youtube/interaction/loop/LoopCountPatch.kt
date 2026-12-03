@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.interaction.loop
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -87,7 +86,7 @@ val loopCountPatch = patch(
                 it.originalMethod
             )
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_CLASS->closeMenu($EXTENSION_MENU_INTERFACE)Z

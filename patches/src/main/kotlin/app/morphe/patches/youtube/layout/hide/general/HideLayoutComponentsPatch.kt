@@ -13,7 +13,6 @@ package app.morphe.patches.youtube.layout.hide.general
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -21,10 +20,10 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
@@ -65,6 +64,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
@@ -75,12 +75,12 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
 import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -150,6 +150,8 @@ val hideLayoutComponentsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        setExtensionIsPatchIncluded(LAYOUT_COMPONENTS_FILTER)
+
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_hide_description_components_screen",
@@ -194,7 +196,7 @@ val hideLayoutComponentsPatch = patch(
                             inputType = InputType.TEXT_MULTI_LINE
                         )
                     ),
-                    SwitchPreference("morphe_hide_comments_ai_chat_summary"),
+                    SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
                     SwitchPreference("morphe_hide_comments_channel_guidelines"),
                     SwitchPreference("morphe_hide_comments_by_members_header"),
                     SwitchPreference("morphe_hide_comments_section"),
@@ -207,26 +209,35 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
                     SwitchPreference("morphe_hide_comments_gif_button"),
                     SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
-                    SwitchPreference("morphe_hide_comments_gift_animation_and_cards"),
-                    SwitchPreference("morphe_hide_comments_gift_button"),
                     SwitchPreference("morphe_hide_comments_info_button"),
-                    SwitchPreference("morphe_hide_comments_live_chat_donators_bar"),
-                    SwitchPreference("morphe_hide_comments_live_chat_scroll_to_bottom_button"),
-                    SwitchPreference("morphe_hide_comments_live_chat_tooltips", summary = true),
                     SwitchPreference("morphe_hide_comments_menu_button", summary = true),
                     SwitchPreference("morphe_hide_comments_none_yet"),
                     SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
                     SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
                     SwitchPreference("morphe_hide_comments_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
-                    SwitchPreference("morphe_hide_comments_timed_reactions", summary = true),
                     SwitchPreference("morphe_hide_comments_timestamp_button"),
-                    SwitchPreference("morphe_hide_comments_top_fans_button"),
                     SwitchPreference("morphe_hide_comments_topics", summary = true),
                     SwitchPreference("morphe_hide_comments_translate_button", titleKey = "morphe_hide_translate_button_title"),
                     SwitchPreference("morphe_hide_comments_visit_the_community_section"),
                     SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true)
                 ),
                 sorting = Sorting.UNSORTED
+            ),
+            PreferenceScreenPreference(
+                "morphe_live_chat_screen",
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_live_chat_ai_chat_summary"),
+                    SwitchPreference("morphe_hide_live_chat_donators_bar"),
+                    SwitchPreference("morphe_hide_live_chat_emoji_button", titleKey = "morphe_hide_comments_emoji_button_title"),
+                    SwitchPreference("morphe_hide_live_chat_gift_animation_and_cards"),
+                    SwitchPreference("morphe_hide_live_chat_gift_button"),
+                    SwitchPreference("morphe_hide_live_chat_scroll_to_bottom_button"),
+                    SwitchPreference("morphe_hide_live_chat_shop_button", titleKey = "morphe_hide_shop_button_title"),
+                    SwitchPreference("morphe_hide_live_chat_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
+                    SwitchPreference("morphe_hide_live_chat_timed_reactions", summary = true),
+                    SwitchPreference("morphe_hide_live_chat_tooltips", summary = true),
+                    SwitchPreference("morphe_hide_live_chat_top_fans_button")
+                )
             ),
             SwitchPreference("morphe_hide_ask_gemini_button", summary = true),
             SwitchPreference("morphe_hide_auto_generated_chapters"),
@@ -524,13 +535,13 @@ val hideLayoutComponentsPatch = patch(
                 val returnEmptyComponentInstruction = getInstruction(returnEmptyComponentIndex)
                 val returnEmptyComponentRegister = (returnEmptyComponentInstruction as FiveRegisterInstruction).registerC
 
-                // p2 is the conversion context and p3 is the byte array. p4 is free after cloning.
+                // p2 is the conversion context and p3 is the byte array.
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
                         invoke-static/range { p3 .. p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
-                        move-result p4
-                        if-eqz p4, :show
+                        move-result t0
+                        if-eqz t0, :show
                         invoke-static/range { p2 .. p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
                         move-object/from16 v$returnEmptyComponentRegister, p1   # Required for 19.47
                         goto :return_empty_component
@@ -682,7 +693,7 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
-        // region hide comments carousel and Topics
+        // region hide comments carousel and Topics, and disable collapsing of the replies
 
         hookElement("$COMMENTS_FILTER->onCommentsLoaded")
 
@@ -711,6 +722,12 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region disable opening the replies page of a comment
+
+        hookEntityPayload("$COMMENTS_FILTER->removeRepliesPageCommands")
+
+        // endregion
+
         // region hide crowdfunding box
 
         CrowdfundingBoxFingerprint.let {
@@ -725,7 +742,7 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide HaTS surveys
 
-        HatsSurveyDisplayFingerprint.method.addInstructionsWithLabels(
+        HatsSurveyDisplayFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideHatsSurvey()Z
@@ -759,16 +776,15 @@ val hideLayoutComponentsPatch = patch(
                 opcode == Opcode.INVOKE_SUPER && getReference<MethodReference>()?.name == "onMeasure"
             }.forEach { index ->
                 val boxRegister = getInstruction<FiveRegisterInstruction>(index).registerC
-                val freeRegister = findFreeRegister(index + 1, boxRegister)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { v$boxRegister }, $LAYOUT_COMPONENTS_FILTER->isEngagementPanelBoxEmpty(Landroid/view/ViewGroup;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :not_empty
-                        const/4 v$freeRegister, 0x0
-                        invoke-virtual { v$boxRegister, v$freeRegister, v$freeRegister }, $definingClass->setMeasuredDimension(II)V
+                        move-result t0
+                        if-eqz t0, :not_empty
+                        const/4 t0, 0x0
+                        invoke-virtual { v$boxRegister, t0, t0 }, $definingClass->setMeasuredDimension(II)V
                         :not_empty
                         nop
                     """
@@ -1219,7 +1235,7 @@ val hideLayoutComponentsPatch = patch(
                     "check-cast v$protoRegister, $checkCastRef"
                 }
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         iget-object v$protoRegister, v$protoRegister, $titleStringFieldRef
@@ -1249,7 +1265,7 @@ val hideLayoutComponentsPatch = patch(
                 val objectInstruction = getInstruction<TwoRegisterInstruction>(objectIndex)
                 val objectReference = getInstruction<ReferenceInstruction>(objectIndex).reference
 
-                addInstructionsWithLabels(
+                addInstructions(
                     objectIndex + 1,
                     """
                         invoke-static { v${objectInstruction.registerA} }, $LAYOUT_COMPONENTS_FILTER->hideChannelTab(Ljava/lang/String;)Z
@@ -1453,7 +1469,7 @@ val hideLayoutComponentsPatch = patch(
         // Sliding up in fullscreen drags the "More videos" panel, which also shows the
         // player controls. While holding, the controls stay hidden but their top and
         // bottom gradients still fade in.
-        ShowControlsOnRelatedPanelDragFingerprint.method.addInstructionsWithLabels(
+        ShowControlsOnRelatedPanelDragFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideTapAndHoldGradient()Z
@@ -1482,6 +1498,33 @@ val hideLayoutComponentsPatch = patch(
                     )
                 }
             }
+        }
+
+        // 21.46+ can show the button as an overlay above a placeholder, and the placeholder
+        // keeps its space in the chat input bar. Use the inline button container instead.
+        if (is_21_46_or_greater) {
+            LiveChatJewelsButtonOverlayFeatureFlagFingerprint.let {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$COMMENTS_FILTER->useLiveChatGiftButtonOverlay(Z)Z"
+                )
+            }
+        }
+
+        // endregion
+
+        // region hide live chat shop button
+
+        EngagementPanelHeaderButtonFingerprint.let {
+            val iconTypeMatch = it.instructionMatches[1]
+            val iconTypeRegister = iconTypeMatch.instruction.registersUsed.last()
+            val imageViewRegister = it.instructionMatches[2].instruction.registersUsed[0]
+
+            it.method.addInstructionsAtControlFlowLabel(
+                iconTypeMatch.index,
+                "invoke-static { v$imageViewRegister, v$iconTypeRegister }, " +
+                        "$COMMENTS_FILTER->hideLiveChatShopButton(Landroid/widget/ImageView;Ljava/lang/Enum;)V"
+            )
         }
 
         // endregion
@@ -1558,7 +1601,7 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide auto-generated chapters
 
-        AddTimelineMarkersFingerprint.method.addInstructionsWithLabels(
+        AddTimelineMarkersFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p1 }, $LAYOUT_COMPONENTS_FILTER->hideAutoGeneratedChapters(Ljava/lang/String;)Z

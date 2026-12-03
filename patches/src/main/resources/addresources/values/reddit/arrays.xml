@@ -185,6 +185,18 @@
         <item>SOLID</item>
     </string-array>
 
+    <!-- layout.theme.themePatch -->
+    <string-array name="morphe_theme_material_you_strength_entries">
+        <item>@string/morphe_theme_material_you_strength_entry_light</item>
+        <item>@string/morphe_theme_material_you_strength_entry_medium</item>
+        <item>@string/morphe_theme_material_you_strength_entry_vivid</item>
+    </string-array>
+    <string-array name="morphe_theme_material_you_strength_entry_values" translatable="false">
+        <item>LIGHT</item>
+        <item>MEDIUM</item>
+        <item>VIVID</item>
+    </string-array>
+
     <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
     <string-array name="morphe_video_playback_speed_controls_entries">
         <item>@string/morphe_video_playback_speed_controls_entry_default</item>

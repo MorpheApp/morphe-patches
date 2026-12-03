@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.playback;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -140,7 +141,9 @@ public class PlaybackSessionStartupTest {
         var watch = NavigationEndpoint.parseFrom(command.get()).getWatchEndpoint();
         assertEquals(current, watch.getVideoId());
         assertFalse(watch.hasPlaylistId());
-        assertEquals(Integer.valueOf(2), request.snapshot().queueForRestore().nativeRepeatMode());
+        var restoredQueue = request.snapshot().queueForRestore();
+        assertNotNull(restoredQueue);
+        assertEquals(Integer.valueOf(2), restoredQueue.nativeRepeatMode());
 
         var descriptor = new TestDescriptor(current);
         try {
@@ -211,7 +214,7 @@ public class PlaybackSessionStartupTest {
             @Override public void setLayoutParams(ViewGroup.LayoutParams value) { params = value; }
 
             @Override public void setText(CharSequence value, TextView.BufferType type) {
-                assertTrue(params != null);
+                assertNotNull(params);
                 text.set(value);
             }
         };
@@ -260,6 +263,7 @@ public class PlaybackSessionStartupTest {
         initialized.setAccessible(true);
         restoredWatch.setAccessible(true);
         var lifecycle = (Application.ActivityLifecycleCallbacks) callbacks.get(null);
+        assertNotNull(lifecycle);
         var previousSnapshot = saved.get(null);
         boolean wasInitialized = initialized.getBoolean(null);
         var firstLaunch = activity(Intent.ACTION_MAIN);
@@ -284,6 +288,7 @@ public class PlaybackSessionStartupTest {
             assertTrue(pending.getBoolean(null));
 
             var request = PlaybackSessionPatch.beginRestore();
+            assertNotNull(request);
             assertEquals(recorded, request.snapshot());
             assertFalse(pending.getBoolean(null));
             var command = new AtomicReference<byte[]>();
@@ -306,6 +311,7 @@ public class PlaybackSessionStartupTest {
             assertPausedControls(secondLaunch);
 
             var watchState = (PlaybackSessionPatch.RestoredWatch) restoredWatch.get(null);
+            assertNotNull(watchState);
             assertTrue(PlaybackSessionPatch.restoredWatchAwaitingPlayback());
             assertEquals(0, watchState.onPlayerTypeChanged(PlayerType.WATCH_WHILE_MINIMIZED, 0));
             long firstDeadline = watchState.onPlayerTypeChanged(PlayerType.WATCH_WHILE_MAXIMIZED, 100);
@@ -341,6 +347,7 @@ public class PlaybackSessionStartupTest {
             }
 
             var previousVideo = (PlaybackSessionPatch.RestoredWatch) restoredWatch.get(null);
+            assertNotNull(previousVideo);
             previousVideo.startedPlaying = true;
             PlaybackSessionPatch.onRegularWatchCommand(new TestDescriptor(recorded.videoId()));
             assertSame(previousVideo, restoredWatch.get(null));

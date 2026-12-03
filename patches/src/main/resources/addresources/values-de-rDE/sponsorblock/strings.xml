@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Lege fest, wie lange die Rückgängig-Meldung sichtbar bleibt</string>
   <string name="morphe_sb_video_length_without_segments_title">Videolänge ohne Segmente anzeigen</string>
   <string name="morphe_sb_video_length_without_segments_summary">Zieht alle Segmente von der gesamten Videolänge ab, die auf der Zeitleiste angezeigt werden</string>
+  <string name="morphe_sb_chapters_title">SponsorBlock-Kapitel anzeigen</string>
+  <string name="morphe_sb_chapters_entry_1">Nie</string>
+  <string name="morphe_sb_chapters_entry_2">Original-Kapitel bevorzugen</string>
+  <string name="morphe_sb_chapters_entry_3">SponsorBlock-Kapitel bevorzugen</string>
+  <string name="morphe_sb_chapters_entry_4">Mit Original-Kapiteln kombinieren</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Kapitel</string>
   <string name="morphe_sb_create_segment_category_title">Neue Segmente erstellen</string>
   <string name="morphe_sb_create_new_segment_title">Schaltfläche zum Erstellen neuer Segmente anzeigen</string>
   <string name="morphe_sb_create_new_segment_summary">Fügt dem Videoplayer eine Schaltfläche zum Einreichen neuer SponsorBlock-Segmente hinzu</string>
@@ -148,9 +155,11 @@ Existiert bereits"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s bis %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Punktzahl: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Stimmen %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Gesperrt</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Kapitel: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Wähle die Segmentkategorie</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategorie ist in den Einstellungen deaktiviert. Aktivieren zum Senden</string>
   <string name="morphe_sb_new_segment_title">Neues SponsorBlock Segment</string>

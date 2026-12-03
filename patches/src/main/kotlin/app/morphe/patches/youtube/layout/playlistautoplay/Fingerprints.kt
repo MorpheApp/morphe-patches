@@ -24,11 +24,15 @@ internal object NavigationIntentEnumFingerprint : Fingerprint(
         string("AUTOPLAY"),
         string("AUTONAV"),
         string("JUMP"),
+        // Each value also has a value of another enum with the same names.
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            name = "<init>",
+            parameters = listOf("Ljava/lang/String;", "I", "L")
+        ),
         opcode(Opcode.RETURN_VOID),
-    ),
-    custom = { _, classDef ->
-        classDef.methods.any { it.name == "<init>" && it.parameterTypes.size > 2 }
-    },
+    )
 )
 
 internal object NativeNavigationStateFingerprint : Fingerprint(

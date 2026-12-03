@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">调整跳过通知显示时长</string>
   <string name="morphe_sb_video_length_without_segments_title">显示实际视频长度</string>
   <string name="morphe_sb_video_length_without_segments_summary">在进度条显示跳过所有 SponsorBlock 片段后，实际能观看的视频长度</string>
+  <string name="morphe_sb_chapters_title">显示 SponsorBlock 章节</string>
+  <string name="morphe_sb_chapters_entry_1">从不</string>
+  <string name="morphe_sb_chapters_entry_2">优先使用原章节</string>
+  <string name="morphe_sb_chapters_entry_3">优先使用 SponsorBlock 章节</string>
+  <string name="morphe_sb_chapters_entry_4">与原章节合并</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">章节</string>
   <string name="morphe_sb_create_segment_category_title">创建新片段</string>
   <string name="morphe_sb_create_new_segment_title">显示“创建新片段”按钮</string>
   <string name="morphe_sb_create_new_segment_summary">为视频播放器添加一个按钮，允许您提交新的 SponsorBlock 片段</string>
@@ -148,9 +155,11 @@ SponsorBlock 私人用户 ID 就和密码一样，绝不应分享"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s 到 %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">分数：%s</string>
+  <string name="morphe_sb_vote_segment_votes">票数 %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">已锁定</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">章节：%s</string>
   <string name="morphe_sb_new_segment_choose_category">选择片段的类别</string>
   <string name="morphe_sb_new_segment_disabled_category">此类别在设置中被禁用。启用此类别以继续提交</string>
   <string name="morphe_sb_new_segment_title">新的 SponsorBlock 片段</string>

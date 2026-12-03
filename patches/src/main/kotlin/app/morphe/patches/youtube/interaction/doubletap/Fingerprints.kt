@@ -5,6 +5,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -47,9 +48,13 @@ internal object DoubleTapChapterSkipConfigFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IGET_BOOLEAN, type = "Z"),
         opcode(opcode = Opcode.CONST_4, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.IF_EQZ, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z", location = MatchAfterWithin(10))
-    ),
-    custom = { method, _ -> method.parameterTypes.getOrNull(2) == "Landroid/os/Handler;" }
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z", location = MatchAfterWithin(10)),
+        // Constructor of the config.
+        methodCall(
+            name = "<init>",
+            parameters = listOf("L", "L", "Landroid/os/Handler;", "L", "L", "L")
+        )
+    )
 )
 
 /**

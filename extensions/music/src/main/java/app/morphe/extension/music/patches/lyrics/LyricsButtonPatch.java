@@ -40,7 +40,7 @@ public final class LyricsButtonPatch {
 
     private static final ByteArrayFilterGroup VIDEO_ACTION_BAR_TEMPLATE = new ByteArrayFilterGroup(
             null,
-            "video_action_bar.eml"
+            "video_action_bar.e"
     );
 
     /** The lyrics engagement panel, which the Lyrics button opens when the track has lyrics. */

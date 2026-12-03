@@ -23,7 +23,7 @@ import app.morphe.extension.youtube.patches.utils.ProtoNode;
 @SuppressWarnings("unused")
 public final class FixDescriptionCountsPatch {
 
-    private static final String DESCRIPTION_HEADER_TEMPLATE = "video_description_header.eml";
+    private static final String DESCRIPTION_HEADER_TEMPLATE = "video_description_header.e";
 
     /**
      * Factoid with a value and a label, such as the view count and the upload date.

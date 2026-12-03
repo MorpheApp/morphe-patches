@@ -75,7 +75,7 @@ public final class OpenPostImagesFullscreenPatch {
     private static final int BROWSE_ID_FIELD = 2;
 
     /**
-     * Image of the posts of the card layout (lockup.eml), of a post with one image and of each
+     * Image of the posts of the card layout (lockup.e), of a post with one image and of each
      * image of a post with many images. The templates of the card layout cannot open the image
      * in fullscreen, so its command is replaced with the command the posts feed runs
      * to open the image in fullscreen.
@@ -237,7 +237,7 @@ public final class OpenPostImagesFullscreenPatch {
     }
 
     /**
-         * The fullscreen view of the images of a post (post_image_lightbox.eml), shown in a dialog
+         * The fullscreen view of the images of a post (post_image_lightbox.e), shown in a dialog
          * the same as the posts feed shows it, with the context of the model of the card.
          */
         private record Lightbox(String uri, LockupModel cardModel, ByteString themeIdentifier,
@@ -278,7 +278,7 @@ public final class OpenPostImagesFullscreenPatch {
              * Uri of the template, with the hash of the version the app has.
              */
             static final FeedCardLayoutPatch.VideoTemplate TEMPLATE = new FeedCardLayoutPatch.VideoTemplate(
-                    "post_image_lightbox.eml", null, ElementModel.LIGHTBOX_FIELD_NUMBER,
+                    "post_image_lightbox.e", null, ElementModel.LIGHTBOX_FIELD_NUMBER,
                     LightboxModel.CONTEXT_FIELD_NUMBER, CAPABILITIES_FIELD);
 
             private static final Command RESET_GESTURE_STATES = list(

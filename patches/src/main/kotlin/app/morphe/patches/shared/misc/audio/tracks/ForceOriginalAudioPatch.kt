@@ -15,15 +15,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
-import app.morphe.util.cloneMutable
 import app.morphe.util.findMethodFromToString
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
@@ -91,48 +90,34 @@ internal fun forceOriginalAudioPatch(
                     ).toMutable()
                 )
 
-                // Clone the method to add additional registers because the
-                // isDefaultAudioTrack() has only 1 or 2 registers and 3 are needed.
-                val clonedMethod = isDefaultAudioTrackMethod.cloneMutable(
-                    additionalRegisters = 4
-                )
-
-                // Replace existing method with cloned with more registers.
-                it.classDef.methods.apply {
-                    remove(isDefaultAudioTrackMethod)
-                    add(clonedMethod)
-                }
-
-                clonedMethod.apply {
-                    // Free registers are added
-                    val free1 = isDefaultAudioTrackMethod.implementation!!.registerCount + 1
-                    val free2 = free1 + 1
+                // The method overwrites its parameter register, so "this" is kept in p0.
+                isDefaultAudioTrackMethod.cloneParameters().apply {
                     val insertIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN)
                     val originalResultRegister = getInstruction<OneRegisterInstruction>(insertIndex).registerA
 
-                    clonedMethod.addInstructionsAtControlFlowLabel(
+                    addInstructionsAtControlFlowLabel(
                         insertIndex,
                         """
-                            iget-object v$free1, p0, $type->$helperFieldName:Ljava/lang/Boolean;
-                            if-eqz v$free1, :call_extension            
-                            invoke-virtual { v$free1 }, Ljava/lang/Boolean;->booleanValue()Z
-                            move-result v$free1
-                            return v$free1
+                            iget-object t0, p0, $type->$helperFieldName:Ljava/lang/Boolean;
+                            if-eqz t0, :call_extension            
+                            invoke-virtual { t0 }, Ljava/lang/Boolean;->booleanValue()Z
+                            move-result t0
+                            return t0
                             
                             :call_extension
                             invoke-virtual { p0 }, $audioTrackIdMethod
-                            move-result-object v$free1
+                            move-result-object t0
                             
                             invoke-virtual { p0 }, $audioTrackDisplayNameMethod
-                            move-result-object v$free2
+                            move-result-object t1
         
-                            invoke-static { v$originalResultRegister, v$free1, v$free2 }, $EXTENSION_CLASS->isDefaultAudioStream(ZLjava/lang/String;Ljava/lang/String;)Z
-                            move-result v$free1
+                            invoke-static { v$originalResultRegister, t0, t1 }, $EXTENSION_CLASS->isDefaultAudioStream(ZLjava/lang/String;Ljava/lang/String;)Z
+                            move-result t0
                             
-                            invoke-static { v$free1 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-                            move-result-object v$free2
-                            iput-object v$free2, p0, $type->$helperFieldName:Ljava/lang/Boolean;
-                            return v$free1
+                            invoke-static { t0 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+                            move-result-object t1
+                            iput-object t1, p0, $type->$helperFieldName:Ljava/lang/Boolean;
+                            return t0
                         """
                     )
                 }
@@ -190,8 +175,7 @@ internal fun forceOriginalAudioPatch(
                 CurrentAudioFormatConstructorFingerprint.instructionMatches.last().fieldReference
 
             getSetVideoQualityListFingerprint(
-                audioVideoFormatClass = audioTrackRecordArrayField.definingClass,
-                playerControllerClass = playerControllerClass
+                audioVideoFormatClass = audioTrackRecordArrayField.definingClass
             ).let {
                 it.method.apply {
                     val playerControllerField = it.classDef.fields.single { field ->
@@ -259,17 +243,15 @@ internal fun forceOriginalAudioPatch(
                     }
 
                     val index = it.instructionMatches.first().index
-                    val instruction = getInstruction<TwoRegisterInstruction>(index)
-                    val freeRegister = instruction.registerA
-                    val audioVideoFormatRegister = instruction.registerB
+                    val audioVideoFormatRegister = getInstruction<TwoRegisterInstruction>(index).registerB
 
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
-                            iget-object v$freeRegister, v$audioVideoFormatRegister, $audioTrackRecordArrayField
-                            invoke-static { v$freeRegister }, $EXTENSION_CLASS->getDefaultAudioTrackId([${EXTENSION_AUDIO_TRACK_INTERFACE})Ljava/lang/String;
-                            move-result-object v$freeRegister
-                            invoke-virtual { p0, v$freeRegister }, $helperMethod
+                            iget-object t0, v$audioVideoFormatRegister, $audioTrackRecordArrayField
+                            invoke-static { t0 }, $EXTENSION_CLASS->getDefaultAudioTrackId([${EXTENSION_AUDIO_TRACK_INTERFACE})Ljava/lang/String;
+                            move-result-object t0
+                            invoke-virtual { p0, t0 }, $helperMethod
                         """
                     )
                 }

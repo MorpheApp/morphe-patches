@@ -56,6 +56,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item">カスタム</string>
   <string name="morphe_settings_name_custom_item_hint">表示名を入力してください</string>
   <string name="morphe_settings_name_empty_warning">表示名は空欄にはできません</string>
+  <string name="morphe_settings_new_indicator_days_title">新しい設定をハイライトする</string>
+  <string name="morphe_settings_new_indicator_days_summary">アップデートで追加された設定やオプションの横にドットを表示する日数</string>
+  <string name="morphe_settings_new_indicator_days_off">オフ</string>
+  <string name="morphe_settings_new_indicator_clear_title">すべての設定を既読にする</string>
+  <string name="morphe_settings_new_indicator_clear_summary">すべての新しい設定とオプションからドットを削除します</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_title">すべての設定を既読にしますか？</string>
+  <string name="morphe_settings_new_indicator_clear_dialog_message">すべての新しい設定とオプションからドットが削除されます。今後のアップデートで追加される設定は引き続き強調表示されます。</string>
   <string name="morphe_show_menu_icons_title">Morphe の設定にアイコンを表示</string>
   <string name="morphe_settings_menu_copy_path">階層をコピーしました (%s)</string>
   <string name="morphe_language_title">Morphe の言語</string>
@@ -252,8 +259,8 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">自動</string>
-  <string name="morphe_video_quality_default_wifi_title">Wi-Fiネットワーク時のデフォルトのビデオ画質</string>
-  <string name="morphe_video_quality_default_mobile_title">モバイルネットワーク時のデフォルトのビデオ画質</string>
+  <string name="morphe_video_quality_default_wifi_title">Wi-Fi ネットワーク接続時のデフォルトの動画画質</string>
+  <string name="morphe_video_quality_default_mobile_title">モバイル ネットワーク接続時のデフォルトの動画画質</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
   <string name="morphe_about_screen_title">このフィルタについて</string>

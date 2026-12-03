@@ -22,6 +22,7 @@ import java.util.concurrent.Executors;
 import app.morphe.extension.music.patches.scrobbling.lastfm.LastFM;
 import app.morphe.extension.music.patches.scrobbling.listenbrainz.ListenBrainz;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.TrackMetadataCleanup;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -97,33 +98,27 @@ public class ScrobbleManager {
         if (title == null) return null;
         String clean = title;
         if (Settings.SCROBBLING_METADATA_CLEANUP.get()) {
-            clean = clean.replaceAll("(?i)\\s*[（(\\[](official\\s+)?(video|audio|music\\s+video|lyric\\s+video|visualizer)[）)\\]]", "");
-            clean = clean.replaceAll("(?i)\\s*[（(\\[](\\d{4}\\s+)?remaster(ed)?(\\s+\\d{4})?[）)\\]]", "");
-            clean = clean.replaceAll("(?i)\\s*[（(\\[]live(\\s+at\\s+.*|\\s+\\d{4})?[）)\\]]", "");
-            clean = clean.replaceAll("(?i)\\s*[（(\\[](mono|stereo|hq|hd)[）)\\]]", "");
-            clean = applyCustomRegex(clean);
+            clean = applyCustomRegex(TrackMetadataCleanup.removeTitleClutter(clean));
         }
-        return clean.replaceAll("\\s+", " ").trim();
+        return TrackMetadataCleanup.normalizeWhitespace(clean);
     }
 
     private String cleanArtist(String artist) {
         if (artist == null) return null;
         String clean = artist;
         if (Settings.SCROBBLING_METADATA_CLEANUP.get()) {
-            clean = clean.replaceAll("(?i)\\s*-\\s*topic$", "");
-            clean = applyCustomRegex(clean);
+            clean = applyCustomRegex(TrackMetadataCleanup.removeArtistClutter(clean));
         }
-        return clean.replaceAll("\\s+", " ").trim();
+        return TrackMetadataCleanup.normalizeWhitespace(clean);
     }
 
     private String cleanAlbum(String album) {
         if (album == null) return null;
         String clean = album;
         if (Settings.SCROBBLING_METADATA_CLEANUP.get()) {
-            clean = clean.replaceAll("(?i)\\s*[（(\\[](\\d{4}\\s+)?remaster(ed)?(\\s+\\d{4})?[）)\\]]", "");
-            clean = applyCustomRegex(clean);
+            clean = applyCustomRegex(TrackMetadataCleanup.removeAlbumClutter(clean));
         }
-        return clean.replaceAll("\\s+", " ").trim();
+        return TrackMetadataCleanup.normalizeWhitespace(clean);
     }
 
     private Pair<String, String> resolveTitleAndArtist(String rawTitle, String rawArtist) {

@@ -1,13 +1,22 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.patches.youtube.interaction.seekbar
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-import app.morphe.patcher.util.findFreeRegister
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -50,19 +59,15 @@ val enableTapToSeekPatch = patch(
                     it.instructionMatches[2].index
                 ).registerD
 
-                val freeRegister = findFreeRegister(
-                    insertIndex, thisInstanceRegister, xAxisRegister
-                )
-
                 val oMethod = tapToSeekMethods[0]
                 val nMethod = tapToSeekMethods[1]
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { }, $EXTENSION_CLASS->tapToSeekEnabled()Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :disabled
+                        move-result t0
+                        if-eqz t0, :disabled
                         invoke-virtual { v$thisInstanceRegister, v$xAxisRegister }, $oMethod
                         invoke-virtual { v$thisInstanceRegister, v$xAxisRegister }, $nMethod
                         :disabled
@@ -82,7 +87,7 @@ val enableTapToSeekPatch = patch(
             val isScrubbingMethod = it.instructionMatches.first().methodReference
             val completeScrubMethod = it.instructionMatches[3].methodReference
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p0, p1 }, $EXTENSION_CLASS->shouldCompleteScrub(Landroid/view/View;Landroid/view/MotionEvent;)Z

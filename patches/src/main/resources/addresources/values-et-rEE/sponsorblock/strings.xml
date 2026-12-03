@@ -33,6 +33,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Määra, kui kaua undo-teavitus jääb nähtavaks</string>
   <string name="morphe_sb_video_length_without_segments_title">Kuva video pikkust ilma segmentiteta</string>
   <string name="morphe_sb_video_length_without_segments_summary">Edenemisribal kuvatavast video kogukestusest lahutatakse kõik segmendid</string>
+  <string name="morphe_sb_chapters_title">Kuva SponsorBlocki peatükid</string>
+  <string name="morphe_sb_chapters_entry_1">Kunagi mitte</string>
+  <string name="morphe_sb_chapters_entry_2">Eelistada originaalpeatükke</string>
+  <string name="morphe_sb_chapters_entry_3">Eelistada SponsorBlocki peatükke</string>
+  <string name="morphe_sb_chapters_entry_4">Ühendada originaalpeatükkidega</string>
+  <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
+  <string name="morphe_sb_chapters_sheet_title">Peatükid</string>
   <string name="morphe_sb_create_segment_category_title">Uute segmentide loomine</string>
   <string name="morphe_sb_create_new_segment_title">Kuva nupp \"Loo uus segment\"</string>
   <string name="morphe_sb_create_new_segment_summary">Lisab videopleierisse nupu, mis võimaldab esitada uusi SponsorBlock segmente</string>
@@ -148,9 +155,11 @@ See on juba olemas"</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <string name="morphe_sb_vote_segment_time_to_from">%1$s kuni %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
-  <string name="morphe_sb_vote_segment_score">Tulemus: %s</string>
+  <string name="morphe_sb_vote_segment_votes">Hääled %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Lukustatud</string>
+  <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
+  <string name="morphe_sb_vote_chapter_title">Peatükk: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Valige segmendi kategooria</string>
   <string name="morphe_sb_new_segment_disabled_category">Kategooria on seadistustes keelatud. Saatmiseks aktiveerige kategooria</string>
   <string name="morphe_sb_new_segment_title">Uus SponsorBlock segment</string>

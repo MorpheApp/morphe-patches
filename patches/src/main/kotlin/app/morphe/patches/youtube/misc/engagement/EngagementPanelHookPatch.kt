@@ -1,6 +1,6 @@
 package app.morphe.patches.youtube.misc.engagement
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -58,7 +58,7 @@ val engagementPanelHookPatch = patch(
                         integrationMethodName = "close"
                     }
 
-                    method.addInstructionsWithLabels(
+                    method.addInstructions(
                         targetInstructionIndex,
                         """
                             if-eqz $smaliIntructionPanelRegister, :null_check
@@ -78,7 +78,7 @@ fun panelIdSmaliInstruction(panelIdRegister: String, panelRegister: String) =
     "iget-object $panelIdRegister, $panelRegister, $panelIdField"
 
 fun addEngagementPanelIdHook(descriptor: String) =
-    panelControllerMethodRef.get()!!.addInstructionsWithLabels(
+    panelControllerMethodRef.get()!!.addInstructions(
         panelIdIndex,
         """
             if-eqz $panelRegister, :null_check

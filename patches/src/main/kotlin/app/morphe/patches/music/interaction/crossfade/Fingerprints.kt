@@ -18,6 +18,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.string
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -60,8 +61,13 @@ internal object PlayerVolumeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * The parameter is the stoppage reason, which tells user and audio focus pauses apart from
+ * internal ones such as seeks and player switches.
+ */
 internal object PauseVideoFingerprint : Fingerprint(
     returnType = "V",
+    parameters = listOf("I"),
     strings = listOf(
         string("MedialibPlayer.pauseVideo()", StringComparisonType.STARTS_WITH)
     )
@@ -87,6 +93,17 @@ internal object LoadVideoFingerprint : Fingerprint(
     filters = listOf(
         string("MedialibPlayer.loadVideo(", StringComparisonType.STARTS_WITH)
     )
+)
+
+/**
+ * The touch handler of the player time bar, in its superclass. A touch arms the shadow player
+ * for the seek that usually follows.
+ */
+internal object TimeBarTouchFingerprint : Fingerprint(
+    definingClass = { classDefBy(MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE).superclass!! },
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
 )
 
 /**
@@ -218,9 +235,14 @@ internal val playerChainField: Field
 internal object PlayerChainDelegateFingerprint : Fingerprint(
     interfaces = { listOf(playerChainField.type) },
     name = "<init>",
-    custom = { _, classDef ->
-        classDef.fields.any { it.type == playerChainField.type }
-    }
+    filters = listOf(
+        // The wrapped player of the chain.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { playerChainField.type }
+        )
+    )
 )
 
 /**
@@ -314,21 +336,34 @@ internal val analyticsCollectorClassType: String
 
 // region ExoPlayer listeners
 
+private val listenerSetConstructorParameters = listOf(
+    COPY_ON_WRITE_SET_TYPE,
+    "Landroid/os/Looper;",
+    "Ljava/lang/Thread;",
+    "L",
+    "L",
+    "Z"
+)
+
+/**
+ * The ExoPlayerImpl constructor, which creates the ListenerSet.
+ */
+private object ExoPlayerImplConstructorFingerprint : Fingerprint(
+    classFingerprint = ExoPlayerImplFingerprint,
+    name = "<init>",
+    filters = listOf(
+        methodCall(name = "<init>", parameters = listenerSetConstructorParameters)
+    )
+)
+
 /**
  * ExoPlayer's ListenerSet. 9.28+ merges it with unrelated classes and types the set field
  * as AbstractCollection, so only its (CopyOnWriteArraySet, Looper, Thread, ...) constructor is stable.
  */
 internal object ListenerSetConstructorFingerprint : Fingerprint(
+    definingClass = { ExoPlayerImplConstructorFingerprint.instructionMatches.first().methodReference.definingClass },
     name = "<init>",
-    custom = { method, classDef ->
-        val parameters = method.parameterTypes.map { it.toString() }
-        parameters.firstOrNull() == COPY_ON_WRITE_SET_TYPE
-                && "Landroid/os/Looper;" in parameters
-                && "Ljava/lang/Thread;" in parameters
-                && ExoPlayerImplFingerprint.originalClassDef.fields.any {
-            !it.isStatic() && it.type == classDef.type
-        }
-    }
+    parameters = listenerSetConstructorParameters
 )
 
 /**
@@ -416,6 +451,19 @@ internal object PlayerSetVideoSurfaceFingerprint : Fingerprint(
     parameters = { listOf("Landroid/view/Surface;") }
 )
 
+/**
+ * BasePlayer.seekTo(positionMs), in the superclass of ExoPlayerImpl. It seeks within the current
+ * item by calling seekTo(mediaItemIndex, positionMs, isRepeatingCurrentItem) on itself.
+ */
+internal object PlayerSeekToFingerprint : Fingerprint(
+    definingClass = { ExoPlayerImplFingerprint.originalClassDef.superclass!! },
+    returnType = "V",
+    parameters = listOf("J"),
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf("I", "J", "Z"), returnType = "V")
+    )
+)
+
 internal object ExoPlayerReleaseFingerprint : Fingerprint(
     definingClass = EXO_PLAYER_TYPE,
     returnType = "V",
@@ -469,11 +517,14 @@ internal object ExoPlayerReleasePostsAnalyticsFingerprint : Fingerprint(
 
 /**
  * PlaybackInfo. The interface check rules out the internal player, which has similar fields.
+ * Its constructor takes a parameter for each field (20 in 9.15, 21 in 9.47),
+ * which is checked first so the other checks run on few constructors.
  */
 internal object PlaybackInfoConstructorFingerprint : Fingerprint(
     name = "<init>",
-    custom = { _, classDef ->
-        classDef.interfaces.isEmpty()
+    custom = { method, classDef ->
+        method.parameterTypes.size >= 20
+                && classDef.interfaces.isEmpty()
                 && classDef.fields.count { it.type == "I" } >= 3
                 && classDef.fields.count { it.type == "J" } >= 1
                 && classHierarchy(ExoPlayerImplFingerprint.originalClassDef.type).any { exoClass ->

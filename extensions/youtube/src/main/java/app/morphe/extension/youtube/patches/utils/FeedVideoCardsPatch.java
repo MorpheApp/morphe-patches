@@ -385,15 +385,43 @@ public final class FeedVideoCardsPatch {
     }
 
     /**
-     * @return If no text of the element that includes ".eml", such as the identifier of the element,
-     *         can include the search text. Every text around ".eml" is checked as a whole, from the
+     * @return The start of the extension of the first template name in the text, such as "lockup.eml-fe|hash"
+     *         or "lockup.e-w|hash" of a newer A/B test, or -1 if the text has no template name.
+     */
+    public static int indexOfTemplateExtension(String text, int start) {
+        for (int index = text.indexOf(".e", start); index >= 0; index = text.indexOf(".e", index + 1)) {
+            if (text.startsWith("ml", index + 2)) {
+                return index;
+            }
+            int end = index + 2;
+            while (end < text.length() && (text.charAt(end) == '-' || (end > index + 2
+                    && Character.isLetterOrDigit(text.charAt(end))))) {
+                end++;
+            }
+            if (end < text.length() && text.charAt(end) == '|') {
+                return index;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * @return If the text has the name of a template, such as the identifier of an element.
+     */
+    public static boolean hasTemplate(String text) {
+        return indexOfTemplateExtension(text, 0) >= 0;
+    }
+
+    /**
+     * @return If no text of the element that includes a template name, such as the identifier of the element,
+     *         can include the search text. Every text around the name is checked as a whole, from the
      *         bytes before and after it that are printable ASCII, so any such text that includes
      *         the search text is found. Faster than parsing the element to read its texts, as words
      *         such as "post" are found in most elements.
      */
-    public static boolean emlTextLacks(byte[] bytes, String search) {
+    public static boolean templateTextLacks(byte[] bytes, String search) {
         String element = getElementText(bytes);
-        int index = element.indexOf(".eml");
+        int index = indexOfTemplateExtension(element, 0);
         // The first search text from the start of the current text. The texts come one after another,
         // so it's searched again only once a text starts after it.
         int found = Integer.MIN_VALUE;
@@ -402,7 +430,7 @@ public final class FeedVideoCardsPatch {
             while (start > 0 && element.charAt(start - 1) >= 0x20 && element.charAt(start - 1) <= 0x7E) {
                 start--;
             }
-            int end = index + 4;
+            int end = index + 2;
             while (end < element.length() && element.charAt(end) >= 0x20 && element.charAt(end) <= 0x7E) {
                 end++;
             }
@@ -416,7 +444,7 @@ public final class FeedVideoCardsPatch {
             if (found + search.length() <= end) {
                 return false;
             }
-            index = element.indexOf(".eml", end);
+            index = indexOfTemplateExtension(element, end);
         }
         return true;
     }
@@ -451,7 +479,7 @@ public final class FeedVideoCardsPatch {
      * main thread while a list loads, and the string search is much faster than a loop over the characters
      * of a char sequence, as most elements include none of the texts and are searched to the end.
      * <p>
-     * Texts with the same end, such as the templates that end with ".eml", are found by searching the element
+     * Texts with the same end, such as the templates that end with ".e", are found by searching the element
      * once for the end, and each text is then compared where the end is found.
      *
      * @return If the text includes none of the texts that are not empty.
@@ -517,7 +545,7 @@ public final class FeedVideoCardsPatch {
     private static boolean isVideoText(String text) {
         return text.length() >= MIN_TEXT_LENGTH
                 && !text.contains("/vi")
-                && !text.contains(".eml")
+                && !hasTemplate(text)
                 && !text.startsWith("http")
                 && !text.contains("://");
     }
@@ -609,7 +637,7 @@ public final class FeedVideoCardsPatch {
             String identifier = null;
             for (ProtoNode node : textNodes) {
                 String text = node.getText();
-                if (identifier == null && text.contains(".eml")) {
+                if (identifier == null && hasTemplate(text)) {
                     identifier = text;
                 }
                 if (!text.contains("/vi")) {

@@ -40,7 +40,7 @@ public final class ReturnYouTubeDislikeVideoDetailsPatch {
     /**
      * Template of the like count element of the likes row.
      */
-    private static final String LIKE_COUNT_TEMPLATE = "list_item_like_count.eml";
+    private static final String LIKE_COUNT_TEMPLATE = "list_item_like_count.e";
 
     /**
      * Linear layout of the section, with a field for each row.

@@ -34,22 +34,11 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class AskLiveStatusFilter extends Filter {
 
     /**
-     * Icons of the 'LIVE' thumbnail badge. Past streams have no badge.
-     */
-    private final ByteArrayFilterGroup liveBadgeIcons = new ByteArrayFilterGroup(
-            null,
-            "yt_outline_live_black",
-            "yt_outline_experimental_live_black"
-    );
-
-    /**
      * Nested components of a list item can include a shared list of many icon names,
      * which has the 'LIVE' badge icon too. The thumbnail with the badge has only a few icon names.
      */
     private static final Pattern ICON_NAME = Pattern.compile("yt_(?:outline|fill)_\\w+?_\\d{2}");
     private static final int MAX_THUMBNAIL_ICONS = 2;
-
-    private static final Pattern THUMBNAIL_VIDEO_ID = Pattern.compile("/vi(?:_\\w+)?/([\\w-]{11})/");
 
     /**
      * The parameters of the 'Notify me' command of the menu of an upcoming video are
@@ -57,6 +46,17 @@ public final class AskLiveStatusFilter extends Filter {
      */
     private static final Pattern REMINDER_PARAMETERS = Pattern.compile("(?<![\\w-])Cg[s-v][\\w-]{20}(?![\\w-])");
     private static final int REMINDER_PARAMETERS_LENGTH = 17;
+
+    private static final Pattern THUMBNAIL_VIDEO_ID = Pattern.compile("/vi(?:_\\w+)?/([\\w-]{11})/");
+
+    /**
+     * Icons of the 'LIVE' thumbnail badge. Past streams have no badge.
+     */
+    private final ByteArrayFilterGroup liveBadgeIcons = new ByteArrayFilterGroup(
+            null,
+            "yt_outline_live_black",
+            "yt_outline_experimental_live_black"
+    );
 
     public AskLiveStatusFilter() {
         addPathCallbacks(

@@ -28,8 +28,12 @@ import androidx.annotation.Nullable;
 import com.reddit.launch.bottomnav.BottomNavScreen;
 import com.reddit.screen.ComposeBottomSheetScreen;
 
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
@@ -181,7 +185,7 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * Draws a soft pill behind the selected bottom navigation bar button.
+     * Draws a soft pill behind the selected bottom navigation bar button or side rail button.
      */
     private static final class BarPillDraw implements Function1<ContentDrawScope, Object> {
         private static final BarPillDraw INSTANCE = new BarPillDraw();
@@ -194,6 +198,8 @@ public final class GlassNavigationBarPatch {
             try {
                 if (isBarPillActive()) {
                     drawNavPill(scope);
+                } else {
+                    drawRailPill(scope);
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "BarPillDraw failure", ex);
@@ -216,6 +222,20 @@ public final class GlassNavigationBarPatch {
         @Override
         public Object invoke() {
             return null;
+        }
+    }
+
+    private static final class BarSelection {
+        final WeakReference<Object> bar;
+        /**
+         * Label of the selected button, or null if the bar has none.
+         */
+        @Nullable
+        String label;
+
+        BarSelection(Object bar, @Nullable String label) {
+            this.bar = new WeakReference<>(bar);
+            this.label = label;
         }
     }
 
@@ -319,8 +339,8 @@ public final class GlassNavigationBarPatch {
     private static final boolean SEARCH_TAB_ADDED = SEARCH_BUTTON_ENABLED
             && HideNavigationButtonsPatch.isSearchTabAdded();
 
-    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             && GLASS_ENABLED
             && Settings.GLASS_NAVIGATION_BAR_STYLE.get() == GlassStyle.FROSTED
             && BLUR_PERCENT > 0;
@@ -347,14 +367,40 @@ public final class GlassNavigationBarPatch {
      * Full glass height of the top bar buttons, in pixels.
      */
     private static float topBarButtonGlassHeightPx;
+    private static float railWidthPx;
 
     @Nullable
     private static Object barButtonShape;
     /**
-     * Label of the selected bottom bar button, used by label beside icon.
+     * Changed to make the bottom bars measure their buttons again, used by label beside icon.
      */
     @Nullable
-    private static MutableState selectedBarLabel;
+    private static MutableState barMeasureState;
+    private static int barMeasureCount;
+    /**
+     * If a change of the measure state is posted to the main thread and not done yet.
+     */
+    private static boolean barMeasureChangePosted;
+    /**
+     * Selected button of each bottom bar, since each activity has its own bar.
+     * A bar is identified by its list of tab items.
+     */
+    private static final List<BarSelection> barSelections = new ArrayList<>();
+    /**
+     * Tab items of the bottom bar that composes its buttons while measuring them.
+     */
+    @Nullable
+    private static Object measuringBar;
+    /**
+     * If the measuring bar composed its buttons. A bar that only measures again keeps its buttons.
+     */
+    private static boolean measuringBarComposed;
+    private static boolean measuringBarHasSelection;
+    /**
+     * Label of the last selected button, used for a bar that has not composed its buttons yet.
+     */
+    @Nullable
+    private static String lastSelectedBarLabel;
     @Nullable
     private static Object barButtonRowPolicy;
     /**
@@ -554,20 +600,32 @@ public final class GlassNavigationBarPatch {
      * @return If the bottom bar button shows its label, when labels are shown.
      */
     public static boolean showBarButtonLabel(BarLabel label, boolean selected) {
-        if (!selected) {
-            return !SELECTED_LABEL_ONLY;
-        }
-
         if (isLabelBesideIconActive()) {
             try {
-                // The bar reads this while measuring, so it measures again when the selection changes.
-                getSelectedBarLabel().patch_setValue(label.patch_getLabel());
+                if (measuringBar == null) {
+                    // A button changed outside a measure pass, and its bar is unknown.
+                    // The bars measure again, which composes their buttons again.
+                    if (selected) {
+                        lastSelectedBarLabel = label.patch_getLabel();
+                    }
+                    measureBarsAgain();
+                } else {
+                    measuringBarComposed = true;
+                    if (selected) {
+                        measuringBarHasSelection = true;
+                        final String text = label.patch_getLabel();
+                        if (setBarSelection(measuringBar, text)) {
+                            lastSelectedBarLabel = text;
+                            measureBarsAgain();
+                        }
+                    }
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "showBarButtonLabel failure", ex);
             }
         }
 
-        return true;
+        return selected || !SELECTED_LABEL_ONLY;
     }
 
     /**
@@ -578,13 +636,17 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     public static Object getBarButtonModifier(boolean selected, @Nullable Modifier modifier) {
-        if (modifier == null || !isBarPillActive()) {
+        if (modifier == null || !GLASS_ENABLED) {
             return modifier;
         }
 
         final Object drawn = selected
                 ? modifier.patch_drawWithContent(BarPillDraw.INSTANCE)
                 : modifier;
+        if (!isBarPillActive()) {
+            // Side rail buttons span the width of the rail, so clipping them would cut the ripple.
+            return drawn;
+        }
 
         try {
             if (barButtonShape == null) {
@@ -666,17 +728,33 @@ public final class GlassNavigationBarPatch {
      */
     public static void setBarItemWidths(int[] widths, int total, List<?> items) {
         barItemWidths = null;
+        measuringBar = null;
 
         if (!isLabelBesideIconActive()) {
             return;
         }
 
         try {
-            final Object selectedLabel = getSelectedBarLabel().patch_getValue();
+            // The bar reads the state while measuring, so it measures again when the state changes.
+            getBarMeasureState().patch_getValue();
+
             final int count = items.size();
+            if (count == 0) {
+                return;
+            }
+
+            measuringBar = items;
+            measuringBarComposed = false;
+            measuringBarHasSelection = false;
+
+            final BarSelection selection = findBarSelection(items);
+            final String label = selection != null ? selection.label : lastSelectedBarLabel;
+            if (label == null) {
+                return;
+            }
 
             for (int i = 0; i < count; i++) {
-                if (((BarLabel) items.get(i)).patch_getLabel().equals(selectedLabel)) {
+                if (label.equals(((BarLabel) items.get(i)).patch_getLabel())) {
                     // The selected button gets two shares of the width.
                     final int width = total / (count + 1);
                     Arrays.fill(widths, width);
@@ -697,6 +775,27 @@ public final class GlassNavigationBarPatch {
      * @param measured Bottom bar buttons that are already measured.
      */
     public static int getBarItemWidth(int original, List<?> measured) {
+        // All buttons are composed before the first one is measured.
+        if (measuringBar != null && measured.isEmpty()) {
+            try {
+                // Buttons that did not compose in this pass did not report the selected button,
+                // so the bar keeps its selection.
+                if (measuringBarComposed && !measuringBarHasSelection) {
+                    // A bar that never had a selected button only needs to measure again
+                    // if it used the label of another bar.
+                    final boolean isNewBar = findBarSelection(measuringBar) == null;
+                    if (setBarSelection(measuringBar, null)
+                            && (!isNewBar || barItemWidths != null)) {
+                        measureBarsAgain();
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getBarItemWidth failure", ex);
+            } finally {
+                measuringBar = null;
+            }
+        }
+
         final int[] widths = barItemWidths;
         return widths == null ? original : widths[measured.size()];
     }
@@ -854,11 +953,10 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * @return If search is a button next to the bottom navigation bar.
+     * @return If search is a round button next to the navigation bar or under the side rail.
      */
     static boolean isSearchButtonActive() {
-        // The window width is checked too, because the top of Home can be shown before the side rail.
-        return SEARCH_BUTTON_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+        return SEARCH_BUTTON_ENABLED;
     }
 
     static boolean isSearchButtonEnabled() {
@@ -873,29 +971,96 @@ public final class GlassNavigationBarPatch {
     }
 
     private static boolean isBarPillActive() {
-        return GLASS_ENABLED && !isRailShown && getScreenWidthDp() < SIDE_RAIL_MIN_WIDTH_DP;
+        return GLASS_ENABLED && !isRailShown && !isWideWindow();
     }
 
     private static boolean isLabelBesideIconActive() {
         return LABEL_BESIDE_ICON && isBarPillActive();
     }
 
-    private static MutableState getSelectedBarLabel() {
-        if (selectedBarLabel == null) {
-            selectedBarLabel = (MutableState) ComposeUtils.newMutableState(null);
+    private static MutableState getBarMeasureState() {
+        if (barMeasureState == null) {
+            barMeasureState = (MutableState) ComposeUtils.newMutableState(barMeasureCount);
         }
-        return selectedBarLabel;
+        return barMeasureState;
+    }
+
+    private static void measureBarsAgain() {
+        if (measuringBar == null) {
+            changeBarMeasureState();
+            return;
+        }
+
+        // A bar does not measure again for a state change made while it measures,
+        // so the state is changed after the measure pass.
+        if (!barMeasureChangePosted) {
+            barMeasureChangePosted = true;
+            Utils.runOnMainThread(() -> {
+                barMeasureChangePosted = false;
+                changeBarMeasureState();
+            });
+        }
+    }
+
+    private static void changeBarMeasureState() {
+        getBarMeasureState().patch_setValue(++barMeasureCount);
+    }
+
+    /**
+     * @param label Label of the selected button of the bar, or null if it has none.
+     * @return If the bar is new or its selected button changed.
+     */
+    private static boolean setBarSelection(Object bar, @Nullable String label) {
+        final BarSelection selection = findBarSelection(bar);
+        if (selection == null) {
+            barSelections.add(new BarSelection(bar, label));
+            return true;
+        }
+        if (Objects.equals(selection.label, label)) {
+            return false;
+        }
+        selection.label = label;
+        return true;
+    }
+
+    @Nullable
+    private static BarSelection findBarSelection(Object bar) {
+        BarSelection found = null;
+        final Iterator<BarSelection> iterator = barSelections.iterator();
+        while (iterator.hasNext()) {
+            final BarSelection selection = iterator.next();
+            final Object selectionBar = selection.bar.get();
+            if (selectionBar == null) {
+                iterator.remove();
+            } else if (selectionBar == bar) {
+                found = selection;
+            }
+        }
+        return found;
     }
 
     static float getTopBarButtonGlassHeightPx() {
         return topBarButtonGlassHeightPx;
     }
 
+    static float getRailWidthPx() {
+        return railWidthPx;
+    }
+
     private static void setRailShown(boolean shown) {
-        if (SEARCH_BUTTON_ENABLED && isRailShown != shown) {
+        if (isRailShown != shown) {
             isRailShown = shown;
-            GlassNavigationBarSearchButton.update();
+            if (SEARCH_BUTTON_ENABLED) {
+                GlassNavigationBarSearchButton.update();
+            }
         }
+    }
+
+    /**
+     * @return If the window is wide enough for the side rail instead of the bottom navigation bar.
+     */
+    static boolean isWideWindow() {
+        return getScreenWidthDp() >= SIDE_RAIL_MIN_WIDTH_DP;
     }
 
     static int getScreenWidthDp() {
@@ -929,7 +1094,7 @@ public final class GlassNavigationBarPatch {
     /**
      * @return How far the bottom bar is lifted up, in pixels.
      */
-    private static float getLift() {
+    static float getLift() {
         return POSITION_DP * getDensity();
     }
 
@@ -1009,11 +1174,21 @@ public final class GlassNavigationBarPatch {
         // If not centered then the buttons use all space below the header.
         final float verticalGap = isRailCentered ? gap : 0;
 
+        railWidthPx = unpackFirst(size);
+        final float capsuleWidth = railWidthPx - 2 * gap;
+        if (isSearchButtonShown()) {
+            // The circle is as wide as the rail capsule and starts where the capsule starts.
+            GlassNavigationBarSearchButton.setRailBounds(
+                    Math.round(capsuleWidth),
+                    Math.round(gap)
+            );
+        }
+
         drawCapsule(
                 scope,
                 gap,
                 -verticalGap,
-                unpackFirst(size) - 2 * gap,
+                capsuleWidth,
                 unpackSecond(size) + 2 * verticalGap,
                 density,
                 false
@@ -1101,7 +1276,10 @@ public final class GlassNavigationBarPatch {
         GlassNavigationBarEdge.drawOutline(canvas, left, top, width, height, radius, dark);
     }
 
-    private static float getBarRowHeightPx(float density) {
+    /**
+     * @return Height of the row of buttons of the bottom bar, in pixels.
+     */
+    static float getBarRowHeightPx(float density) {
         return (BAR_ROW_HEIGHT_DP + BAR_ROW_EXTRA_HEIGHT_DP) * density;
     }
 
@@ -1134,13 +1312,38 @@ public final class GlassNavigationBarPatch {
         drawPill(scope, left, top, pillWidth, pillHeight, radius);
     }
 
+    private static void drawRailPill(ContentDrawScope scope) {
+        final long size = scope.patch_getSize();
+        final float width = unpackFirst(size);
+        final float height = unpackSecond(size);
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+
+        // The pill is inset from the rail capsule, which is inset from the rail.
+        final float density = getDensity();
+        final float inset = BAR_PILL_INSET_DP * density;
+        final float sideInset = RAIL_GAP_DP * density + inset;
+        final float pillWidth = width - 2 * sideInset;
+        final float pillHeight = height - 2 * inset;
+        if (pillWidth <= 0 || pillHeight <= 0) {
+            return;
+        }
+
+        final float radius = Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get()
+                ? Math.min(pillWidth, pillHeight) / 2
+                : (CORNER_RADIUS_DP - BAR_PILL_INSET_DP) * density;
+
+        drawPill(scope, sideInset, inset, pillWidth, pillHeight, radius);
+    }
+
     /**
      * Draws a pill behind a selected button or tab.
      */
     static void drawPill(ContentDrawScope scope, float left, float top,
                          float width, float height, float radius) {
         scope.patch_drawRoundRect(
-                isGlassDark() ? PILL_COLOR_DARK : PILL_COLOR_LIGHT,
+                ThemePatch.getPillColor(isGlassDark() ? PILL_COLOR_DARK : PILL_COLOR_LIGHT),
                 pack(left, top),
                 pack(width, height),
                 pack(radius, radius)

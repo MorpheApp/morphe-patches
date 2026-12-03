@@ -9,7 +9,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
 import android.content.Context;
@@ -36,15 +35,12 @@ import com.facebook.litho.ComponentHost;
 import com.facebook.litho.TextContent;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.CodedInputStream;
-import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 import com.google.protobuf.WireFormat;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.lang.ref.WeakReference;
-import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -63,8 +59,6 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ActionButton;
@@ -152,14 +146,13 @@ import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.theme.SeekbarColorPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
-import app.morphe.extension.youtube.patches.utils.requests.PlaylistRoutes;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
- * YouTube shows the feed videos as cards (lockup.eml) to the accounts of an A/B test,
- * and with the classic layout (video_lockup_with_attachment.eml) to everyone else.
+ * YouTube shows the feed videos as cards (lockup.e) to the accounts of an A/B test,
+ * and with the classic layout (video_lockup_with_attachment.e) to everyone else.
  * Converts the feed videos to the layout chosen in the settings.
  */
 @SuppressWarnings("unused")
@@ -218,28 +211,29 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * Template names, followed by "|hash" or by a suffix and "|hash" (newer app versions), such as "-fe|hash".
+     * Template names without the end of the extension, as YouTube sends the same templates with the extension ".eml",
+     * or ".e" in a newer A/B test, followed by "|hash" or by a suffix and "|hash", such as ".eml-fe|hash" or ".e-w|hash".
      */
-    private static final String CLASSIC_TEMPLATE = "video_lockup_with_attachment.eml";
-    private static final String CARD_TEMPLATE = "lockup.eml";
-    private static final String THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE = "thumbnail_bottom_overlay.eml";
-    private static final String SHELF_HEADER_TEMPLATE = "shelf_header.eml";
-    private static final String HORIZONTAL_SHELF_TEMPLATE = "horizontal_shelf.eml";
-    private static final String SHORTS_VIDEO_CELL_TEMPLATE = "shorts_video_cell.eml";
+    private static final String CLASSIC_TEMPLATE = "video_lockup_with_attachment.e";
+    private static final String CARD_TEMPLATE = "lockup.e";
+    private static final String THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE = "thumbnail_bottom_overlay.e";
+    private static final String SHELF_HEADER_TEMPLATE = "shelf_header.e";
+    private static final String HORIZONTAL_SHELF_TEMPLATE = "horizontal_shelf.e";
+    private static final String SHORTS_VIDEO_CELL_TEMPLATE = "shorts_video_cell.e";
     /** Template of the Shorts of the Shorts shelf of the channel home. */
-    private static final String SHORTS_PIVOT_ITEM_TEMPLATE = "shorts_pivot_item.eml";
-    private static final String SHORTS_SHELF_TEMPLATE = "shorts_shelf.eml";
-    private static final String GRID_VIDEO_TEMPLATE = "grid_video_wrapper.eml";
+    private static final String SHORTS_PIVOT_ITEM_TEMPLATE = "shorts_pivot_item.e";
+    private static final String SHORTS_SHELF_TEMPLATE = "shorts_shelf.e";
+    private static final String GRID_VIDEO_TEMPLATE = "grid_video_wrapper.e";
     /**
      * Template of the playlists and the podcasts of the vertical shelves, such as in the channel home,
      * with the same model as {@link #GRID_VIDEO_TEMPLATE}.
      */
-    private static final String GRID_COLLECTION_TEMPLATE = "grid_video.eml";
+    private static final String GRID_COLLECTION_TEMPLATE = "grid_video.e";
     /**
      * Template of the playlists and the podcasts in a row of a list, such as in the vertical shelves
      * of the channel home, below the playlists of {@link #GRID_COLLECTION_TEMPLATE}.
      */
-    private static final String COMPACT_PLAYLIST_TEMPLATE = "compact_playlist.eml";
+    private static final String COMPACT_PLAYLIST_TEMPLATE = "compact_playlist.e";
 
     private static final int LOCKUP_CONTENT_TYPE_VIDEO = 1;
     private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
@@ -271,9 +265,10 @@ public class FeedCardLayoutPatch {
     private static final VideoTemplate THUMBNAIL_BOTTOM_OVERLAY = new VideoTemplate(
             THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE, null, 413471385, 4, 6);
     /**
-     * Suffix of the template names of newer app versions, before "|hash", such as "-fe".
+     * What follows the template names, before "|hash", such as "-fe" or "-w". Anything can follow the name,
+     * as it changes with the A/B tests, except another variant of the template, such as "-js-fe".
      */
-    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("-\\w+");
+    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("(?!-js-)[^|]*");
 
     /**
      * Title text style of the cards (regular weight).
@@ -357,17 +352,23 @@ public class FeedCardLayoutPatch {
     private static final int SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_FIELD = 2;
     private static final int SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD = 10;
     /**
-     * Fields of the engagement panels of the watch next response.
+     * Fields of the engagement panels, such as the comments panel.
      */
-    private static final int WATCH_NEXT_ENGAGEMENT_PANELS_FIELD = 25;
     private static final int ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD = 138681066;
     private static final int ENGAGEMENT_PANEL_PANEL_ID_FIELD = 1;
     private static final int ENGAGEMENT_PANEL_HEADER_FIELD = 2;
     private static final int ENGAGEMENT_PANEL_TITLE_HEADER_RENDERER_FIELD = 138681548;
-    private static final int ENGAGEMENT_PANEL_TITLE_HEADER_SUBHEADER_FIELD = 19;
+    private static final int ENGAGEMENT_PANEL_CONTENT_FIELD = 3;
+    private static final int ENGAGEMENT_PANEL_VE_TYPE_FIELD = 5;
+    private static final int ENGAGEMENT_PANEL_COMMENTS_VE_TYPE = 76278;
+    private static final int SECTION_LIST_RENDERER_FIELD = 49399797;
+    private static final int SECTION_LIST_TARGET_ID_FIELD = 17;
+    private static final int CONTINUATION_DATA_FIELD = 60487319;
+    private static final int COMMENTS_TOKEN_VIDEO_ID_FIELD = 4;
     private static final int ENGAGEMENT_PANEL_VISIBILITY_FIELD = 9;
     private static final int ENGAGEMENT_PANEL_VISIBILITY_EXPANDED = 1;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_FIELD = 18;
+    private static final int ENGAGEMENT_PANEL_REPLACE_FIELD = 20;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_SURFACE_FIELD = 1;
     private static final int ENGAGEMENT_PANEL_IDENTIFIER_TAG_FIELD = 3;
     /**
@@ -381,6 +382,7 @@ public class FeedCardLayoutPatch {
      * Menu items that the menu of the cards with a save button doesn't have.
      */
     private static final StringRef SAVE_TO_WATCH_LATER = StringRef.sfc("morphe_save_to_watch_later_title");
+    private static final StringRef COMMENTS_TITLE = StringRef.sfc("morphe_feed_card_layout_comments");
     private static final StringRef SAVE_TO_PLAYLIST = StringRef.sfc("accessibility_save_to_playlists");
     private static final String SENDER_VIEW_KEY = "com.google.android.libraries.youtube.rendering.elements.sender_view";
     /**
@@ -1218,7 +1220,7 @@ public class FeedCardLayoutPatch {
                                                     .setLikeCountEnabled(1)))
                                     .addActionButtons(ActionButton.newBuilder()
                                             .setButtonViewModel(button(icons.comment,
-                                                    str("morphe_feed_card_layout_comments")
+                                                    COMMENTS_TITLE.toString()
                                                             + COMMENT_BUTTON_LABEL_MARKER,
                                                     InnertubeCommandHolder.parseFrom(data.getOnTap()))))
                                     .addActionButtons(ActionButton.newBuilder()
@@ -1381,6 +1383,13 @@ public class FeedCardLayoutPatch {
                     VideoThumbnail.Builder thumbnail = VideoThumbnail.newBuilder()
                             .setImage(thumbnailViewModel.getImage());
                     for (ThumbnailOverlay overlay : thumbnailViewModel.getOverlaysList()) {
+                        // The cards have the watched percentage, and the classic layout has the watched fraction.
+                        final float watchedPercentage = overlay.getThumbnailBottomOverlayViewModel().getProgressBar()
+                                .getThumbnailOverlayProgressBarViewModel().getProgress();
+                        if (watchedPercentage > 0) {
+                            thumbnail.setProgress(watchedPercentage / 100);
+                        }
+
                         List<ThumbnailBadge> badges = overlay.hasThumbnailOverlayBadgeViewModel()
                                 ? overlay.getThumbnailOverlayBadgeViewModel().getThumbnailBadgesList()
                                 : overlay.getThumbnailBottomOverlayViewModel().getBadgesList();
@@ -1518,13 +1527,17 @@ public class FeedCardLayoutPatch {
                             .build();
                 }
 
-                // The other cards, such as the posts, have no classic layout. The experiments of the card layout are
-                // sent only to the accounts of the A/B test, so without them the card style is not drawn.
+                // The other cards, such as the posts, have no classic layout, and the videos keep the card layout
+                // while the classic template is not cached, such as after the app data is cleared. The experiments
+                // of the card layout are sent only to the accounts of the A/B test, so without them the card style
+                // is not drawn. The videos also lose the buttons, which the classic layout does not have.
                 ElementsExperiments experiments = card.getContext().getElementsExperiments();
-                if (converted == null && experiments.hasCardLayoutExperiments()) {
+                LockupModel withoutButtons = converted == null ? removeActionButtons(card) : null;
+                if (withoutButtons != null || (converted == null && experiments.hasCardLayoutExperiments())) {
+                    LockupModel classicCard = withoutButtons == null ? card : withoutButtons;
                     converted = componentType.toBuilder()
-                            .setModel(model.toBuilder().setLockupModel(card.toBuilder()
-                                    .setContext(card.getContext().toBuilder()
+                            .setModel(model.toBuilder().setLockupModel(classicCard.toBuilder()
+                                    .setContext(classicCard.getContext().toBuilder()
                                             .setElementsExperiments(experiments.toBuilder().clearCardLayoutExperiments()))))
                             .build();
                 }
@@ -2793,97 +2806,57 @@ public class FeedCardLayoutPatch {
 
             String videoId = videoIdField.getText();
             Logger.printDebug(() -> "Opening the comments panel of: " + videoId);
-            // The headers of the account that is signed in now, not when the request runs.
-            Map<String, String> authHeaders = AuthUtils.getRequestHeader();
 
-            Utils.runOnBackgroundThread(() -> {
-                byte[] panelCommand = null;
-                try {
-                    // The comments panel of the watch page has the token that loads the comments.
-                    byte[] requestBody = PlaylistRoutes.videoBody(videoId);
-                    HttpURLConnection connection = PlaylistRoutes.getConnection(
-                            PlaylistRoutes.GET_ENGAGEMENT_PANELS, authHeaders);
-                    connection.setFixedLengthStreamingMode(requestBody.length);
-                    connection.getOutputStream().write(requestBody);
-
-                    final int responseCode = connection.getResponseCode();
-                    List<ProtoNode> response = responseCode == Requester.HTTP_STATUS_CODE_SUCCESS
-                            ? ProtoNode.parse(Requester.parseBytes(connection))
-                            : null;
-                    if (response == null) {
-                        Logger.printInfo(() -> "Engagement panels request failed with code: " + responseCode);
-                    } else {
-                        for (ProtoNode panel : response) {
-                            if (panel.getFieldNumber() != WATCH_NEXT_ENGAGEMENT_PANELS_FIELD
-                                    || panel.children == null) continue;
-
-                            ProtoNode renderer = ProtoNode.field(panel.children,
-                                    ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD);
-                            ProtoNode panelIdField = renderer == null || renderer.children == null
-                                    ? null
-                                    : ProtoNode.field(renderer.children, ENGAGEMENT_PANEL_PANEL_ID_FIELD);
-                            if (panelIdField == null || !panelIdField.isText()
-                                    || !Utils.equalsAny(panelIdField.getText(), COMMENTS_PANEL_IDS)) continue;
-
-                            String panelId = panelIdField.getText();
-                            // The panel is shown over the feed, which hides the panels of other surfaces.
-                            ByteArrayOutputStream identifier = new ByteArrayOutputStream();
-                            CodedOutputStream identifierOutput = CodedOutputStream.newInstance(identifier);
-                            identifierOutput.writeEnum(ENGAGEMENT_PANEL_IDENTIFIER_SURFACE_FIELD,
-                                    ENGAGEMENT_PANEL_SURFACE_SHORTS);
-                            identifierOutput.writeString(ENGAGEMENT_PANEL_IDENTIFIER_TAG_FIELD, panelId);
-                            identifierOutput.flush();
-
-                            // The sort chips of the header are an Elements component, whose template comes with
-                            // the other templates of the watch page, which the response does not have.
-                            // Without its template, the component is an empty space.
-                            ProtoNode subheader = ProtoNode.field(ProtoNode.message(renderer.children,
-                                            ENGAGEMENT_PANEL_HEADER_FIELD, ENGAGEMENT_PANEL_TITLE_HEADER_RENDERER_FIELD),
-                                    ENGAGEMENT_PANEL_TITLE_HEADER_SUBHEADER_FIELD);
-                            if (subheader != null) {
-                                subheader.remove();
-                            }
-
-                            // The panels of the watch page are hidden until the watch page shows them.
-                            ByteArrayOutputStream shownRenderer = new ByteArrayOutputStream();
-                            CodedOutputStream rendererOutput = CodedOutputStream.newInstance(shownRenderer);
-                            rendererOutput.writeRawBytes(ProtoNode.write(renderer.children));
-                            rendererOutput.writeEnum(ENGAGEMENT_PANEL_VISIBILITY_FIELD,
-                                    ENGAGEMENT_PANEL_VISIBILITY_EXPANDED);
-                            rendererOutput.writeByteArray(ENGAGEMENT_PANEL_IDENTIFIER_FIELD, identifier.toByteArray());
-                            rendererOutput.flush();
-
-                            ByteArrayOutputStream engagementPanel = new ByteArrayOutputStream();
-                            CodedOutputStream panelOutput = CodedOutputStream.newInstance(engagementPanel);
-                            panelOutput.writeByteArray(ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD,
-                                    shownRenderer.toByteArray());
-                            panelOutput.flush();
-
-                            ByteArrayOutputStream endpoint = new ByteArrayOutputStream();
-                            CodedOutputStream endpointOutput = CodedOutputStream.newInstance(endpoint);
-                            endpointOutput.writeString(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_ID_FIELD, panelId);
-                            endpointOutput.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_FIELD,
-                                    engagementPanel.toByteArray());
-                            endpointOutput.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD,
-                                    identifier.toByteArray());
-                            endpointOutput.flush();
-
-                            ByteArrayOutputStream commandBytes = new ByteArrayOutputStream();
-                            CodedOutputStream commandOutput = CodedOutputStream.newInstance(commandBytes);
-                            commandOutput.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint.toByteArray());
-                            commandOutput.flush();
-                            panelCommand = commandBytes.toByteArray();
-                            break;
-                        }
-                    }
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Engagement panels request failed: " + videoId, ex);
-                }
-
-                // Without the comments panel, such as when the comments are turned off, the video is opened.
-                byte[] commandToRun = panelCommand != null ? panelCommand : watchCommand;
-                Utils.runOnMainThread(() -> CommandRouterPatch.executeCommand(commandToRun, new HashMap<>()));
+            // The token of the comments is made only from the video, the same as the token of the cards that
+            // YouTube sends, so no request is needed before the comments are loaded.
+            byte[] encodedId = ProtoNode.encodeString(COMMENTS_TOKEN_VIDEO_ID_FIELD, videoId);
+            byte[] tokenBytes = ProtoNode.encode(output -> {
+                output.writeByteArray(2, ProtoNode.encodeString(2, videoId));
+                output.writeInt32(3, 6);
+                output.writeByteArray(6, ProtoNode.encode(section -> {
+                    section.writeByteArray(4, ProtoNode.encode(comments -> {
+                        comments.writeRawBytes(encodedId);
+                        comments.writeInt32(6, 0);
+                        comments.writeInt32(15, 2);
+                    }));
+                    section.writeInt32(6, 1);
+                }));
             });
+            String token = Base64.encodeToString(tokenBytes, Base64.URL_SAFE | Base64.NO_WRAP).replace("=", "%3D");
+
+            String panelId = COMMENTS_PANEL_IDS[0];
+            // The panel is shown over the feed, which hides the panels of other surfaces.
+            byte[] identifier = ProtoNode.encode(output -> {
+                output.writeEnum(ENGAGEMENT_PANEL_IDENTIFIER_SURFACE_FIELD, ENGAGEMENT_PANEL_SURFACE_SHORTS);
+                output.writeString(ENGAGEMENT_PANEL_IDENTIFIER_TAG_FIELD, panelId);
+            });
+            byte[] title = ProtoNode.encodeMessage(1, ProtoNode.encodeMessage(1,
+                    ProtoNode.encodeString(1, COMMENTS_TITLE.toString())));
+            byte[] continuation = ProtoNode.encodeMessage(2, ProtoNode.encodeMessage(
+                    CONTINUATION_DATA_FIELD, ProtoNode.encodeString(1, token)));
+            byte[] renderer = ProtoNode.encode(output -> {
+                output.writeString(ENGAGEMENT_PANEL_PANEL_ID_FIELD, panelId);
+                output.writeByteArray(ENGAGEMENT_PANEL_HEADER_FIELD, ProtoNode.encodeMessage(
+                        ENGAGEMENT_PANEL_TITLE_HEADER_RENDERER_FIELD, title));
+                output.writeByteArray(ENGAGEMENT_PANEL_CONTENT_FIELD, ProtoNode.encodeMessage(
+                        SECTION_LIST_RENDERER_FIELD, ProtoNode.concat(continuation,
+                                ProtoNode.encodeString(SECTION_LIST_TARGET_ID_FIELD, panelId))));
+                output.writeInt32(ENGAGEMENT_PANEL_VE_TYPE_FIELD, ENGAGEMENT_PANEL_COMMENTS_VE_TYPE);
+                // The panels of the watch page are hidden until the watch page shows them.
+                output.writeEnum(ENGAGEMENT_PANEL_VISIBILITY_FIELD, ENGAGEMENT_PANEL_VISIBILITY_EXPANDED);
+                output.writeByteArray(ENGAGEMENT_PANEL_IDENTIFIER_FIELD, identifier);
+                // The panels of all the videos have the same tag, and without this field the app keeps the panel
+                // that it already has with the tag, which shows the comments of the first video.
+                output.writeBool(ENGAGEMENT_PANEL_REPLACE_FIELD, true);
+            });
+            byte[] endpoint = ProtoNode.encode(output -> {
+                output.writeString(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_ID_FIELD, panelId);
+                output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_PANEL_FIELD, ProtoNode.encodeMessage(
+                        ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD, renderer));
+                output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD, identifier);
+            });
+            CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
+                    SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openCommentsPanel failure", ex);
@@ -3045,29 +3018,13 @@ public class FeedCardLayoutPatch {
                 }
             }
         }
-        // The card layout without buttons removes the buttons of the videos and the Shorts that YouTube
-        // sends as cards with buttons. The other cards, such as the playlists and the promotions,
-        // keep their buttons, as their menu may not have their actions.
-        if (CARD_LAYOUT && !ACTION_BUTTONS && !isCardLabel(label) && metadata.getActionButtonsCount() > 0
-                && (contentType == LOCKUP_CONTENT_TYPE_VIDEO || contentType == LOCKUP_CONTENT_TYPE_SHORT)) {
-            boolean hasSaveButton = false;
-            for (ActionButton button : metadata.getActionButtonsList()) {
-                hasSaveButton |= button.hasAddToPlaylistButtonViewModel();
-            }
-            LockupMetadataViewModel.Builder withoutButtons = metadata.toBuilder().clearActionButtons();
-            if (hasSaveButton) {
-                ButtonViewModel menuButton = metadata.getMenuButton().getButtonViewModel();
-                withoutButtons.setMenuButton(metadata.getMenuButton().toBuilder()
-                        .setButtonViewModel(menuButton.toBuilder().setOnTap(
-                                addSaveMenuItems(menuButton.getOnTap(), lockupViewModel.getContentId()))));
-            }
-            lockupViewModel = lockupViewModel.toBuilder()
-                    .setMetadata(lockupViewModel.getMetadata().toBuilder()
-                            .setLockupMetadataViewModel(withoutButtons))
-                    .build();
-            card = card.toBuilder()
-                    .setViewModel(card.getViewModel().toBuilder().setLockupViewModel(lockupViewModel))
-                    .build();
+        // The card layout without buttons removes the buttons of the cards with buttons.
+        LockupModel withoutButtons = CARD_LAYOUT && !ACTION_BUTTONS && !isCardLabel(label)
+                ? removeActionButtons(card)
+                : null;
+        if (withoutButtons != null) {
+            card = withoutButtons;
+            lockupViewModel = card.getViewModel().getLockupViewModel();
             converted = componentType.toBuilder()
                     .setModel(model.toBuilder().setLockupModel(card))
                     .build();
@@ -3093,6 +3050,41 @@ public class FeedCardLayoutPatch {
                     .build();
         }
         return converted;
+    }
+
+    /**
+     * Removes the buttons of the videos and the Shorts that YouTube sends as cards with buttons.
+     * The other cards, such as the playlists and the promotions, keep their buttons,
+     * as their menu may not have their actions.
+     *
+     * @return The card without the buttons, or null if the card is not changed.
+     */
+    @Nullable
+    private static LockupModel removeActionButtons(LockupModel card) throws InvalidProtocolBufferException {
+        LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
+        LockupMetadataViewModel metadata = lockupViewModel.getMetadata().getLockupMetadataViewModel();
+        final int contentType = lockupViewModel.getContentType();
+        if (metadata.getActionButtonsCount() == 0
+                || (contentType != LOCKUP_CONTENT_TYPE_VIDEO && contentType != LOCKUP_CONTENT_TYPE_SHORT)) {
+            return null;
+        }
+
+        boolean hasSaveButton = false;
+        for (ActionButton button : metadata.getActionButtonsList()) {
+            hasSaveButton |= button.hasAddToPlaylistButtonViewModel();
+        }
+        LockupMetadataViewModel.Builder withoutButtons = metadata.toBuilder().clearActionButtons();
+        if (hasSaveButton) {
+            ButtonViewModel menuButton = metadata.getMenuButton().getButtonViewModel();
+            withoutButtons.setMenuButton(metadata.getMenuButton().toBuilder()
+                    .setButtonViewModel(menuButton.toBuilder().setOnTap(
+                            addSaveMenuItems(menuButton.getOnTap(), lockupViewModel.getContentId()))));
+        }
+        return card.toBuilder()
+                .setViewModel(card.getViewModel().toBuilder().setLockupViewModel(lockupViewModel.toBuilder()
+                        .setMetadata(lockupViewModel.getMetadata().toBuilder()
+                                .setLockupMetadataViewModel(withoutButtons))))
+                .build();
     }
 
     /**
@@ -3326,11 +3318,16 @@ public class FeedCardLayoutPatch {
     }
 
     private static boolean isTemplate(String uri, String template) {
-        if (!uri.startsWith(template)) {
+        // The extension is ".eml" or ".e", and the name of a variant continues after it, such as ".e-js".
+        final int extensionEnd = template.lastIndexOf(".e") + 2;
+        if (!uri.startsWith(template.substring(0, extensionEnd))) {
             return false;
         }
-        final int hashStart = uri.indexOf('|', template.length());
-        return hashStart == template.length() || (hashStart > 0
-                && TEMPLATE_SUFFIX_PATTERN.matcher(uri.substring(template.length(), hashStart)).matches());
+        final int variantStart = uri.startsWith("ml", extensionEnd) ? extensionEnd + 2 : extensionEnd;
+        String variant = template.substring(extensionEnd);
+        final int suffixStart = variantStart + variant.length();
+        final int hashStart = uri.indexOf('|', variantStart);
+        return hashStart >= suffixStart && uri.startsWith(variant, variantStart)
+                && TEMPLATE_SUFFIX_PATTERN.matcher(uri.substring(suffixStart, hashStart)).matches();
     }
 }

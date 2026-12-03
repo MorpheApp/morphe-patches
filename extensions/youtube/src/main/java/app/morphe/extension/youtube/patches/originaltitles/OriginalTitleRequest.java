@@ -59,16 +59,23 @@ final class OriginalTitleRequest {
     private static final int CONNECTION_TIMEOUT_MILLISECONDS = 5000;
 
     /**
-     * Time before a title that failed to fetch because of network errors is fetched again.
+     * Time before an original title that failed to fetch because of network errors is fetched again.
+     * The title is shown as loading meanwhile, so the time is short.
      */
-    private static final long FAILED_FETCH_RETRY_MILLISECONDS = 30_000;
+    private static final long FAILED_FETCH_RETRY_MILLISECONDS = 5000;
+
+    /**
+     * Time before a DeArrow title that failed to fetch is fetched again. The title fetched before
+     * or the original title is shown meanwhile, so the DeArrow server is not requested again at once.
+     */
+    private static final long DEARROW_FAILED_FETCH_RETRY_MILLISECONDS = 10_000;
 
     /**
      * Maximum number of times an original title that failed to fetch because of network errors or temporary
      * errors of the server is fetched again while the title is shown as loading. After that, the translated
      * title is shown, so a failing network does not keep loading, and the title is fetched again when loaded again.
      */
-    private static final int MAX_FAILED_FETCH_RETRIES = 3;
+    private static final int MAX_FAILED_FETCH_RETRIES = 5;
 
     /**
      * Titles that can replace the title of a video.
@@ -187,7 +194,7 @@ final class OriginalTitleRequest {
                         } catch (DeArrowBrandingRequest.DeArrowException ex) {
                             // The DeArrow title is fetched again later,
                             // and the titles fetched before are used meanwhile.
-                            retryTimes.put(videoId, System.currentTimeMillis() + FAILED_FETCH_RETRY_MILLISECONDS);
+                            retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
                             NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
                         }
                     });
@@ -207,7 +214,7 @@ final class OriginalTitleRequest {
                             deArrowTitle = deArrow.titleFor(videoId, originalTitle);
                         } catch (DeArrowBrandingRequest.DeArrowException ex) {
                             // The DeArrow title is fetched again later, and the original title is used meanwhile.
-                            retryTimes.put(videoId, System.currentTimeMillis() + FAILED_FETCH_RETRY_MILLISECONDS);
+                            retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
                             NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
                         }
                     }
@@ -351,12 +358,18 @@ final class OriginalTitleRequest {
      * The original title is fetched again after the requests to the server are no longer paused.
      * The loading texts are laid out again then, which fetches the title again only for the texts
      * that are still loaded, such as the elements that are not scrolled away.
+     * While the requests are paused for longer than a retry, such as after too many requests,
+     * the title is not shown as loading for the whole pause: the translated title is shown,
+     * and the title is fetched again when loaded again after the pause.
      */
     private static void originalTitleFailed(String videoId) {
-        final long delay = Math.max(FAILED_FETCH_RETRY_MILLISECONDS, RequestBackoff.pauseRemainingMilliseconds());
+        final long pause = RequestBackoff.pauseRemainingMilliseconds();
+        final long delay = Math.max(FAILED_FETCH_RETRY_MILLISECONDS, pause);
         retryTimes.put(videoId, System.currentTimeMillis() + delay);
         NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
-        if (failedFetchCounts.merge(videoId, 1, Integer::sum) <= MAX_FAILED_FETCH_RETRIES) {
+        if (pause > FAILED_FETCH_RETRY_MILLISECONDS) {
+            failedFetchCounts.put(videoId, MAX_FAILED_FETCH_RETRIES + 1);
+        } else if (failedFetchCounts.merge(videoId, 1, Integer::sum) <= MAX_FAILED_FETCH_RETRIES) {
             Utils.runOnMainThreadDelayed(LithoRelayoutPatch::relayoutOutdatedTexts, delay);
         }
     }
