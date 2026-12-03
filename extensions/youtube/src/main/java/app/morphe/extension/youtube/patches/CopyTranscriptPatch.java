@@ -149,7 +149,7 @@ public final class CopyTranscriptPatch {
         if (background != null && background.getConstantState() != null) {
             button.setBackground(background.getConstantState().newDrawable().mutate());
         }
-        button.setOnClickListener(view -> copyTranscript(VideoInformation.getVideoId()));
+        button.setOnClickListener(view -> copyTranscript());
 
         ViewGroup.LayoutParams closeParams = closeButton.getLayoutParams();
         ViewGroup.LayoutParams params = header instanceof LinearLayout
@@ -179,7 +179,8 @@ public final class CopyTranscriptPatch {
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
-                    copyTranscript(videoId, captions::get);
+                    // Shorts have no chapters.
+                    copyTranscript(videoId, captions::get, List.of());
                 },
                 nextButtonIndex,
                 new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions))
@@ -201,34 +202,41 @@ public final class CopyTranscriptPatch {
     }
 
     /**
-     * @return The chapters of the video, titled like the headings of the transcript panel,
-     *         such as "Chapter 2: Title", with the translation of the app.
+     * @return The chapters of the video that is playing, titled like the headings of the
+     *         transcript panel, such as "Chapter 2: Title", with the translation of the app.
      */
-    private static List<TranscriptFormat.Chapter> chapterHeadings(String videoId) {
-        List<TranscriptFormat.Chapter> chapters = ChaptersHookPatch.getChapters(videoId);
+    private static List<TranscriptFormat.Chapter> chapterHeadings() {
+        ChaptersHookPatch.TimelineMarker[] markers = ChaptersHookPatch.getChapterMarkers();
+        if (markers == null) return List.of();
+
         final String number = ResourceUtils.getString(ID_CHAPTER_NUMBER);
-        List<TranscriptFormat.Chapter> headings = new ArrayList<>(chapters.size());
-        for (int i = 0, size = chapters.size(); i < size; i++) {
-            TranscriptFormat.Chapter chapter = chapters.get(i);
-            headings.add(new TranscriptFormat.Chapter(chapter.startMs(),
-                    String.format(Requester.getAppLocale(), number, i + 1) + ": " + chapter.title()));
+        List<TranscriptFormat.Chapter> headings = new ArrayList<>(markers.length);
+        for (int i = 0; i < markers.length; i++) {
+            CharSequence title = markers[i].patch_getTitle();
+            if (Utils.isNotEmpty(title)) {
+                headings.add(new TranscriptFormat.Chapter(markers[i].patch_getStartMillis(),
+                        String.format(Requester.getAppLocale(), number, i + 1) + ": " + title));
+            }
         }
         return headings;
     }
 
-    private static void copyTranscript(String videoId) {
-        copyTranscript(videoId, () -> CaptionTrackRequest.fetchCaptions(videoId));
+    /**
+     * Copies the transcript of the video that is playing.
+     */
+    private static void copyTranscript() {
+        String videoId = VideoInformation.getVideoId();
+        copyTranscript(videoId, () -> CaptionTrackRequest.fetchCaptions(videoId),
+                Settings.COPY_TRANSCRIPT_CHAPTERS.get() ? chapterHeadings() : List.of());
     }
 
     /**
      * @param captions Captions of the video, called on a background thread.
+     * @param chapters Chapter headings to add, or empty.
      */
-    private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Captions> captions) {
+    private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Captions> captions,
+                                       List<TranscriptFormat.Chapter> chapters) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
-        // Only the video that is playing has known chapters.
-        final List<TranscriptFormat.Chapter> chapters = Settings.COPY_TRANSCRIPT_CHAPTERS.get()
-                ? chapterHeadings(videoId)
-                : List.of();
 
         Utils.runOnBackgroundThread(() -> {
             try {

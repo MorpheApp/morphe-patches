@@ -9,13 +9,10 @@ package app.morphe.extension.youtube.patches;
 
 import androidx.annotation.Nullable;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.utils.TranscriptFormat.Chapter;
 
 @SuppressWarnings("unused")
 public class ChaptersHookPatch {
@@ -27,7 +24,6 @@ public class ChaptersHookPatch {
 
     @Nullable
     private static volatile TimelineMarker[] chapterMarkers;
-    private static volatile String chapterMarkersVideoId = "";
     private static boolean heatMapPeakPoint = false;
 
     @Nullable
@@ -46,21 +42,11 @@ public class ChaptersHookPatch {
     }
 
     /**
-     * @return The chapters of the video, or empty if the video has none or is not the video
-     *         that the chapters were loaded for, such as a Short opened from a menu of the feed.
+     * @return The chapters of the video that is playing, or null if it has none.
      */
-    public static List<Chapter> getChapters(String videoId) {
-        List<Chapter> chapters = new ArrayList<>();
-        TimelineMarker[] markers = chapterMarkers;
-        if (markers != null && videoId.equals(chapterMarkersVideoId)) {
-            for (TimelineMarker marker : markers) {
-                CharSequence title = marker.patch_getTitle();
-                if (Utils.isNotEmpty(title)) {
-                    chapters.add(new Chapter(marker.patch_getStartMillis(), title.toString()));
-                }
-            }
-        }
-        return chapters;
+    @Nullable
+    public static TimelineMarker[] getChapterMarkers() {
+        return chapterMarkers;
     }
 
     /**
@@ -68,7 +54,6 @@ public class ChaptersHookPatch {
      */
     public static void newVideoLoaded(@Nullable String videoId) {
         chapterMarkers = null;
-        chapterMarkersVideoId = videoId == null ? "" : videoId;
     }
 
     /**
