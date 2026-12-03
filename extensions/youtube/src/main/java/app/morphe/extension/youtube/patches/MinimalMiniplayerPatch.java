@@ -1276,6 +1276,12 @@ public final class MinimalMiniplayerPatch {
      */
     private static final Rect restingBounds = new Rect();
 
+    /**
+     * The bounds a miniplayer other than the bar was last moved to above the keyboard,
+     * or empty if it was not moved.
+     */
+    private static final Rect liftedBounds = new Rect();
+
     private static WeakReference<View> otherWatchPlayerRef = new WeakReference<>(null);
 
     /**
@@ -1325,11 +1331,23 @@ public final class MinimalMiniplayerPatch {
     private static Rect aboveWindowBottom(Rect bounds, @Nullable View playerLayout) {
         // The margin YouTube itself keeps around its floating miniplayer.
         final int lowestBottom = windowBottomFor(playerLayout) - BAR_MARGIN;
-        if (bounds.bottom <= lowestBottom) return bounds;
+        if (bounds.bottom <= lowestBottom) {
+            liftedBounds.setEmpty();
+            return bounds;
+        }
 
         Rect moved = new Rect(bounds);
         moved.offset(0, lowestBottom - bounds.bottom);
+        liftedBounds.set(moved);
         return moved;
+    }
+
+    /**
+     * @return The bounds YouTube gave a miniplayer other than the bar, if the bounds are where it was
+     *         moved to above the keyboard, otherwise the bounds.
+     */
+    public static Rect getRestingBounds(Rect bounds) {
+        return !restingBounds.isEmpty() && bounds.equals(liftedBounds) ? restingBounds : bounds;
     }
 
     @Nullable
