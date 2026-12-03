@@ -1,3 +1,58 @@
+## [2.5.0-dev.10](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.9...v2.5.0-dev.10) (2026-12-03)
+
+### ✨ New Features
+
+* **Reddit - Customize navigation bar:** Search button, Home tabs and selected button pill on tablets ([#5716](https://github.com/MorpheApp/morphe-patches/issues/5716)) ([d80a86d](https://github.com/MorpheApp/morphe-patches/commit/d80a86d4f3b0432972dee19c8de2b71550f9aca3))
+* **Reddit - Customize post layout:** Add options to hide the username, avatar, subreddit icon, mod badge and header of feed posts ([#5693](https://github.com/MorpheApp/morphe-patches/issues/5693)) ([d8356f2](https://github.com/MorpheApp/morphe-patches/commit/d8356f2e60a0ed915ab7b4e2c21eee38f6e6dec7))
+* **Reddit - Download location:** Add {index} token to download file name pattern ([#5709](https://github.com/MorpheApp/morphe-patches/issues/5709)) ([b7d7fec](https://github.com/MorpheApp/morphe-patches/commit/b7d7fec8c91c1ec5cbc3ae8a7979709c50fb0f5e))
+* **Reddit - Post quick buttons:** Choose the actions of the two buttons right of the comment button ([#5758](https://github.com/MorpheApp/morphe-patches/issues/5758)) ([ccb3d54](https://github.com/MorpheApp/morphe-patches/commit/ccb3d5421bf8ae27593681682be8e31089002282))
+* **Reddit - Theme:** Add wallpaper colors, Material You color strength and more accent colors ([#5717](https://github.com/MorpheApp/morphe-patches/issues/5717)) ([75b7fe6](https://github.com/MorpheApp/morphe-patches/commit/75b7fe6a7d55c651ed070be3dd74b91110b573e2))
+* **Reddit:** Add "Permanent NSFW disabling" and "Fix NSFW warnings and unintended reveals" functionalities ([#4869](https://github.com/MorpheApp/morphe-patches/issues/4869)) ([697ac61](https://github.com/MorpheApp/morphe-patches/commit/697ac61106a065f50da5480bd1b70a59e98ec9b3))
+* **Spoof video streams:** Add scriptlets for the JavaScript engine and for the website page of the Web clients ([28af243](https://github.com/MorpheApp/morphe-patches/commit/28af243dd4ed3af8b5d551a0f98bbbbe40ef8f71))
+* **YouTube - Downloads:** Preferred audio language of in-app downloads ([#5664](https://github.com/MorpheApp/morphe-patches/issues/5664)) ([e2b4abe](https://github.com/MorpheApp/morphe-patches/commit/e2b4abeadde9d5e04f5fab8ae14fe6d9c0ec22ab))
+* **YouTube - Miniplayer:** Minimal miniplayer contents fade in while the player is dragged ([b162b36](https://github.com/MorpheApp/morphe-patches/commit/b162b361af16002c46748e820972529e9af65a21))
+* **YouTube - Restore old video action bar:** Add "Show full video title" option ([#5730](https://github.com/MorpheApp/morphe-patches/issues/5730)) ([a9b1925](https://github.com/MorpheApp/morphe-patches/commit/a9b1925429df255f899c0ec17346e63c4e6ba14c))
+* **YouTube Music - Enable audio/video switch:** Add optional background audio/video search ([#5607](https://github.com/MorpheApp/morphe-patches/issues/5607)) ([c2b7bd9](https://github.com/MorpheApp/morphe-patches/commit/c2b7bd9787b84e2f6ae1e0a1f98f2fec038afce5))
+* **YouTube Music - Open other music player links:** Open Apple Music and Deezer links ([#5713](https://github.com/MorpheApp/morphe-patches/issues/5713)) ([e2be67e](https://github.com/MorpheApp/morphe-patches/commit/e2be67e9ade9d3e236b31964fc5a80393ac45a02))
+* **YouTube Music:** Add `No automatic mix` patch ([#5712](https://github.com/MorpheApp/morphe-patches/issues/5712)) ([1b6574e](https://github.com/MorpheApp/morphe-patches/commit/1b6574e097af1b8f8acb720c27f5b0009ecf677e))
+* **YouTube, YouTube Music - Settings:** Group the settings into sections ([#5751](https://github.com/MorpheApp/morphe-patches/issues/5751)) ([8aaa11e](https://github.com/MorpheApp/morphe-patches/commit/8aaa11ef6c4261c08bbf6d07f47a2583a359e1a1))
+* **YouTube:** Mark as watched from the menus of feed videos, and mark in-app downloads as watched ([#5754](https://github.com/MorpheApp/morphe-patches/issues/5754)) ([ced778e](https://github.com/MorpheApp/morphe-patches/commit/ced778eb2c8037d5fd076c5fcd4aa6477229224e))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Customize navigation bar:** Label beside icon widens the previously selected button after switching tabs ([#5725](https://github.com/MorpheApp/morphe-patches/issues/5725)) ([fe88181](https://github.com/MorpheApp/morphe-patches/commit/fe8818173b33f95a38bd4772e9d9b3194d387ce5))
+* **Reddit - Settings in sidebar:** Open the settings after a link was opened in the app ([#5714](https://github.com/MorpheApp/morphe-patches/issues/5714)) ([f4c6ed4](https://github.com/MorpheApp/morphe-patches/commit/f4c6ed431c90d0faba11a24de1d202b705327630))
+* **Spoof video streams:** Start the first video of the Web and Mobile Web clients sooner ([1149ee3](https://github.com/MorpheApp/morphe-patches/commit/1149ee36b5bc4ec96bf6f51e9620d717ad156526))
+* **YouTube - Advanced quality menu:** List of the qualities is as wide as the screen in landscape, instead of as wide as the player menu ([43f94de](https://github.com/MorpheApp/morphe-patches/commit/43f94de1010286c65357c1b65dc9f2ebc86eda34))
+* **YouTube - Advanced quality menu:** List of the qualities is as wide as the screen when the screen rotates to landscape while the list is open ([8b74c0a](https://github.com/MorpheApp/morphe-patches/commit/8b74c0a11943c871a56a329df228f838aab5a302))
+* **YouTube - Captions:** App crashes at startup, as a getter of the caption tracks fails to verify when it returns null ([eb99272](https://github.com/MorpheApp/morphe-patches/commit/eb99272c4fbad46afc4915eb3f748ad63faef645))
+* **YouTube - Disable auto feed refresh:** Do not delay the reload of pages that are always reloaded, such as the watch history ([9eeafdc](https://github.com/MorpheApp/morphe-patches/commit/9eeafdcd37d7c422749023046308a8d323657452))
+* **YouTube - Downloads:** Do not show "Export to device" for videos removed from the downloads ([ac73286](https://github.com/MorpheApp/morphe-patches/commit/ac732866f9dc2e1f880e9e854f9e49df8c126fe2))
+* **YouTube - Hide layout components:** "Disable collapsing of replies" does not ask to restart the app when it is changed ([988a8ca](https://github.com/MorpheApp/morphe-patches/commit/988a8ca4b1d53f34b0a4db7095b21bb56d8275b2))
+* **YouTube - Miniplayer:** Glass minimal miniplayer appears only once the player is minimized, instead of following the video while the player is dragged ([bd962fb](https://github.com/MorpheApp/morphe-patches/commit/bd962fb6868958ff833bc38497f5966bf7dbd750))
+* **YouTube - Miniplayer:** Keep the miniplayer at the bottom corner when the navigation bar hides with "Disable miniplayer moving on scroll" ([e800c90](https://github.com/MorpheApp/morphe-patches/commit/e800c90841fc515850b0c71020e1c4a3ebfbbd00))
+* **YouTube - Miniplayer:** Let the minimal miniplayer follow the drag all the way to the bar ([a9eaf0d](https://github.com/MorpheApp/morphe-patches/commit/a9eaf0dda99b01b41cef77bd51a8fb0ad0ca8a16))
+* **YouTube - Miniplayer:** Title and channel of the minimal miniplayer can disappear once the player has settled in the bar ([78686f1](https://github.com/MorpheApp/morphe-patches/commit/78686f10de2ea88c1cbdad5a31a82d0b8c7772c4))
+* **YouTube - Miniplayer:** Video of the glass minimal miniplayer loses its rounded corners once the player is dragged down to the bar ([23f0710](https://github.com/MorpheApp/morphe-patches/commit/23f07101b4687e48a9974105cd6fe394852db3fc))
+* **YouTube - Playback speed:** Do not show the tap and hold speed twice in downloaded videos played after an online video ([cd1953e](https://github.com/MorpheApp/morphe-patches/commit/cd1953e15956ae141ea470a554c2bcd4a15c7735)), closes [#5750](https://github.com/MorpheApp/morphe-patches/issues/5750)
+* **YouTube - Playlist improvements:** Playlist below the player is opened with the round button also on the accounts that do not have it, such as on YouTube 21.30 ([94d54bd](https://github.com/MorpheApp/morphe-patches/commit/94d54bd351f5397a9447abefb469cb89ee82a437))
+* **YouTube - Restore old video action bar:** "Classic Two-Rows" has no channel row after the app dropped the version of the channel bar found before ([0397d21](https://github.com/MorpheApp/morphe-patches/commit/0397d21b69827aadbc1ae32599ed95aca8123e3e))
+* **YouTube - Restore original titles:** The minimal miniplayer and the fullscreen overlay can show the title of the previous video, when its title is fetched while the title of the new video is loading ([857b511](https://github.com/MorpheApp/morphe-patches/commit/857b5119a911e0863bf36ad350bfa2fb8a906f5f))
+* **YouTube - Restore original titles:** Titles stay loading for the whole pause of the requests after too many requests, up to 10 minutes ([4c59390](https://github.com/MorpheApp/morphe-patches/commit/4c59390322cf441a5a8471d696d0d14f088b0c8d))
+* **YouTube - Restore original titles:** Titles that failed to fetch stay loading for up to two minutes, as they are fetched again every 30 seconds ([2f42c90](https://github.com/MorpheApp/morphe-patches/commit/2f42c90ce6c5ace399f2d0d2d49ca47aa0317767))
+* **YouTube - Seekbar:** Smooth seekbar thumb jumps past the new time for a moment when it is dragged forward ([34b7d85](https://github.com/MorpheApp/morphe-patches/commit/34b7d855f4ebcde56647e5d4803504c3fbbecab2))
+* **YouTube - Translate live chat:** New messages are not translated while a translation request is slow, such as on a slow connection ([82faae3](https://github.com/MorpheApp/morphe-patches/commit/82faae3d3852d4fa551833b709569dd094f2756a))
+* **YouTube - Video quality:** Some Shorts do not play, or play with only one quality and no quality menu, such as Shorts whose 1080p and 720p formats are 1078x1920 and 718x1280 ([2ff279c](https://github.com/MorpheApp/morphe-patches/commit/2ff279c89b63037ebe076ac8bbc2fb265eb478ee))
+* **YouTube - Video quality:** Some Shorts play with only one quality and the quality menu does not open, when YouTube saved an offline copy of them by itself ([#5744](https://github.com/MorpheApp/morphe-patches/issues/5744)) ([870a110](https://github.com/MorpheApp/morphe-patches/commit/870a110371ef93a040cc99317c2c1bc15f3de6b9))
+* **YouTube Music - Glass miniplayer:** Hide text-fade scrim, keep swipe artwork rounded, and prevent text overlap ([#5759](https://github.com/MorpheApp/morphe-patches/issues/5759)) ([04996ac](https://github.com/MorpheApp/morphe-patches/commit/04996ac3edcd68c12b122244cdd9e407af3d0613))
+* **YouTube:** Background audio is muted on Android 17 when the app goes to the background ([611d078](https://github.com/MorpheApp/morphe-patches/commit/611d078c601d0853dc0409ca2bb1943a058f9527))
+* **YouTube:** Skip Cast initialization when the controller service is missing ([#5743](https://github.com/MorpheApp/morphe-patches/issues/5743)) ([25fff98](https://github.com/MorpheApp/morphe-patches/commit/25fff987991f21a69099e29ebcfb1807e50e5e6f))
+
+### 🚀 Updated App Support
+
+* **YouTube Music:** Add support for `9.35.54` ([ceee127](https://github.com/MorpheApp/morphe-patches/commit/ceee1270e0da699b2b8cc5e8d89dcad5da253c20))
+* **YouTube:** Add support for `21.35.448` ([bdcd2db](https://github.com/MorpheApp/morphe-patches/commit/bdcd2db53043f0afb365f4d51a71fdd7d2f91a48))
+
 ## [2.5.0-dev.9](https://github.com/MorpheApp/morphe-patches/compare/v2.5.0-dev.8...v2.5.0-dev.9) (2026-12-02)
 
 ### ✨ New Features
