@@ -254,8 +254,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_POST_SHARE_COUNT = new BooleanSetting("morphe_hide_post_share_count", FALSE, true);
     public static final BooleanSetting HIDE_POST_VOTE_BUTTONS = new BooleanSetting("morphe_hide_post_vote_buttons", FALSE, true);
     public static final BooleanSetting HIDE_POST_VOTE_COUNT = new BooleanSetting("morphe_hide_post_vote_count", FALSE, true);
-    public static final EnumSetting<QuickButton> QUICK_BUTTON_1 = new EnumSetting<>("morphe_quick_button_1", QuickButton.REPOST);
-    public static final EnumSetting<QuickButton> QUICK_BUTTON_2 = new EnumSetting<>("morphe_quick_button_2", QuickButton.SHARE);
+    public static final EnumSetting<QuickButton> QUICK_BUTTON_1 = new EnumSetting<>("morphe_quick_button_1", QuickButton.REPOST, true);
+    public static final EnumSetting<QuickButton> QUICK_BUTTON_2 = new EnumSetting<>("morphe_quick_button_2", QuickButton.SHARE, true);
 
     // Sidebar
     public static final BooleanSetting CUSTOM_FEEDS_SIDEBAR_ROW = new BooleanSetting("morphe_custom_feeds_sidebar_row", FALSE, true);

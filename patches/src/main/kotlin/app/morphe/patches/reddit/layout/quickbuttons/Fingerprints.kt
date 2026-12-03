@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.quickbuttons
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
@@ -26,6 +27,10 @@ import com.android.tools.smali.dexlib2.Opcode
 
 private val shareActionHandlerType get() = ShareActionDownloadMediaFingerprint.originalClassDef.type
 
+/**
+ * Constructor of the state of an action bar button, which sets its content description, label,
+ * modifier, enabled state, click and a long value.
+ */
 internal object ActionBarActionFieldsFingerprint : Fingerprint(
     classFingerprint = ActionBarActionToStringFingerprint,
     name = "<init>",
@@ -47,32 +52,36 @@ internal object ActionBarActionFieldsFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IPUT_BOOLEAN,
             definingClass = "this",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
             type = "Lkotlin/jvm/functions/Function0;",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IPUT_WIDE,
             definingClass = "this",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         )
     )
 )
 
+/**
+ * The normal end of loading the post of the share sheet, once its actions and media are ready.
+ * The first match reads the share sheet event handler.
+ */
 internal object ShareSheetLoadLinkEndFingerprint : Fingerprint(
     classFingerprint = ShareSheetLoadLinkFingerprint,
     name = "invokeSuspend",
@@ -83,6 +92,9 @@ internal object ShareSheetLoadLinkEndFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Constructor of the share sheet event handler, which sets its share action handler.
+ */
 internal object ShareSheetEventHandlerConstructorFingerprint : Fingerprint(
     definingClass = { ShareSheetLoadLinkEndFingerprint.instructionMatches.first().fieldReference.type },
     name = "<init>",
@@ -91,6 +103,10 @@ internal object ShareSheetEventHandlerConstructorFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Constructor of the coroutine that downloads the media of the share sheet.
+ * Parameters: share action handler, item index since 2026.46.0, continuation.
+ */
 internal object DownloadMediaConstructorFingerprint : Fingerprint(
     definingClass = $$"Lcom/reddit/sharing/actions/handler/ActionsScreenShareActionHandler$downloadMedia$1;",
     name = "<init>",
@@ -103,6 +119,9 @@ internal object DownloadMediaConstructorFingerprint : Fingerprint(
     }
 )
 
+/**
+ * End of the constructor of the share sheet view model. The first match sets its event handler.
+ */
 internal object ShareSheetViewModelConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/sharing/actions/ActionsViewModel;",
     name = "<init>",
@@ -131,6 +150,9 @@ internal object ActionItemClickedToStringFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Id of a share sheet item, which is the hash code of the object matched third.
+ */
 private fun sheetItemIdFilters(label: String, iconName: String) = listOf(
     resourceLiteral(ResourceType.STRING, label),
     fieldAccess(
@@ -141,12 +163,12 @@ private fun sheetItemIdFilters(label: String, iconName: String) = listOf(
     ),
     fieldAccess(
         opcode = Opcode.SGET_OBJECT,
-        location = MatchAfterImmediately()
+        location = MatchAfterWithin(5)
     ),
     methodCall(
         definingClass = "Ljava/lang/Object;",
         name = "hashCode",
-        location = MatchAfterImmediately()
+        location = MatchAfterWithin(5)
     )
 )
 
@@ -167,6 +189,10 @@ internal object AwardItemIdFingerprint : Fingerprint(
     filters = sheetItemIdFilters("label_overflow_award_post", "Award")
 )
 
+/**
+ * Click of the Repost button of a post in the feeds, which sends an event with the ids of the post.
+ * The Share button can use the same class.
+ */
 internal object FeedRepostClickFingerprint : Fingerprint(
     name = "invoke",
     parameters = emptyList(),
@@ -178,16 +204,16 @@ internal object FeedRepostClickFingerprint : Fingerprint(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Ljava/lang/String;",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IGET_BOOLEAN,
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Ljava/lang/String;",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(5)
         ),
         newInstance(
             "Lcom/reddit/feeds/impl/ui/events/OnClickRepost;",
@@ -249,6 +275,9 @@ internal object FeedPostIdFieldFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Coroutine that shows the post menu of the feeds.
+ */
 internal object ShowActionSheetFingerprint : Fingerprint(
     definingClass = $$"Lcom/reddit/feeds/impl/ui/actions/OnOverflowMenuOpenedEventHandler$showActionSheet$2;",
     name = "invokeSuspend",
@@ -259,6 +288,9 @@ internal object ShowActionSheetFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Runs the post menu item of an id.
+ */
 internal object HandleActionFingerprint : Fingerprint(
     definingClass = { ShowActionSheetFingerprint.instructionMatches.first().fieldReference.type },
     name = "handleAction",
@@ -268,6 +300,9 @@ internal object HandleActionFingerprint : Fingerprint(
     )
 )
 
+/**
+ * toString of an item of the post menu, which logs its text and content description.
+ */
 internal object OverflowItemToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
@@ -281,6 +316,9 @@ internal object OverflowItemToStringFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Handles the events of the post page.
+ */
 internal object PostDetailEventFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/postdetail/refactor/RedditPostDetailViewModel;",
     returnType = "V",
@@ -290,12 +328,15 @@ internal object PostDetailEventFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Gets the post of the post page from its state.
+ */
 internal object PostDetailLinkFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/postdetail/refactor/events/handlers/topappbar/TopAppBarOnOverflowMenuClickedEventHandler;",
     name = "handleEvent",
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", name = "stateProducer"),
-        methodCall(returnType = "Lcom/reddit/domain/model/Link;", location = MatchAfterImmediately())
+        methodCall(returnType = "Lcom/reddit/domain/model/Link;", location = MatchAfterWithin(5))
     )
 )
 
@@ -311,7 +352,30 @@ internal object PostDetailViewModelStateFingerprint : Fingerprint(
     )
 )
 
-internal object KotlinUnitFingerprint : Fingerprint(
-    definingClass = "Lapp/morphe/extension/reddit/patches/QuickButtonsPatch;",
-    name = "kotlinUnit"
+internal const val ICON_STYLE_CLASS = "Lcom/reddit/ui/compose/icons/IconStyle;"
+
+/**
+ * Icon of the Download button of the media viewer, which reads the current icon style.
+ */
+internal object IconStyleFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/fullbleedplayer/composables/IconType$Download;",
+    name = "toIcon",
+    filters = listOf(
+        // Icon style composition local.
+        fieldAccess(opcode = Opcode.SGET_OBJECT),
+        // Composer.consume
+        methodCall(returnType = "Ljava/lang/Object;", location = MatchAfterWithin(3)),
+        checkCast(ICON_STYLE_CLASS, location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * Static initializer of the outlined or filled icons, which sets the icon of the drawable.
+ */
+internal fun iconFingerprint(drawableName: String, iconType: String) = Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        resourceLiteral(ResourceType.DRAWABLE, drawableName),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, type = iconType, location = MatchAfterWithin(5))
+    )
 )

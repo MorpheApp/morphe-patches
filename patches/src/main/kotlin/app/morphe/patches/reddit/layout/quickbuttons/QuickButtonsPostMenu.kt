@@ -17,12 +17,12 @@ import app.morphe.patches.reddit.layout.postbuttons.PostDetailActionBarFingerpri
 
 private const val EXTENSION_FEED_CLICK_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostClick;"
-private const val EXTENSION_FEED_OVERFLOW_SHEET_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedOverflowSheet;"
-private const val EXTENSION_FEED_OVERFLOW_HANDLER_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedOverflowHandler;"
-private const val EXTENSION_FEED_OVERFLOW_ITEM_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedOverflowItem;"
+private const val EXTENSION_FEED_POST_MENU_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostMenu;"
+private const val EXTENSION_FEED_POST_MENU_HANDLER_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostMenuHandler;"
+private const val EXTENSION_FEED_POST_MENU_ITEM_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostMenuItem;"
 private const val EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$PostDetailViewModel;"
 
@@ -31,6 +31,9 @@ private const val OVERFLOW_MENU_TYPE = "Lcom/reddit/feeds/ui/OverflowMenuType;"
 private const val OVERFLOW_MENU_TRIGGER = "Lcom/reddit/feeds/ui/OverflowMenuTrigger;"
 private const val FUNCTION1_TYPE = "Lkotlin/jvm/functions/Function1;"
 
+/**
+ * Adds to the click of the buttons of posts in the feeds a method that opens the menu of its post.
+ */
 internal fun hookFeedPostClick() {
     val repostMatches = FeedRepostClickFingerprint.instructionMatches
     val sinkField = repostMatches[0].fieldReference
@@ -44,7 +47,7 @@ internal fun hookFeedPostClick() {
 
     FeedRepostClickFingerprint.classDef.addPatchInterface(
         EXTENSION_FEED_CLICK_INTERFACE,
-        "patch_openOverflowMenu",
+        "patch_openPostMenu",
         """
             iget-object v8, p0, $holderField
             if-eqz v8, :not_feed
@@ -62,41 +65,36 @@ internal fun hookFeedPostClick() {
             const/4 v7, 0x0
             invoke-direct/range { v0 .. v7 }, $overflowCtor
             invoke-interface { v8, v0 }, $FUNCTION1_TYPE->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-            const/4 v0, 0x1
-            return v0
+            move-result-object v0
+            return-object v0
             :not_feed
             const/4 v0, 0x0
-            return v0
+            return-object v0
         """
     )
 }
 
-internal fun hookFeedOverflowSheet() = ShowActionSheetFingerprint.let {
+/**
+ * Runs the chosen action in place of showing the post menu.
+ */
+internal fun hookFeedPostMenu() = ShowActionSheetFingerprint.let {
     val handlerField = it.instructionMatches.first().fieldReference
     val unitField = it.instructionMatches[1].fieldReference
 
-    KotlinUnitFingerprint.method.addInstructions(
-        0,
-        """
-            sget-object v0, $unitField
-            return-object v0
-        """
-    )
-
     it.classDef.addPatchInterface(
-        EXTENSION_FEED_OVERFLOW_SHEET_INTERFACE,
+        EXTENSION_FEED_POST_MENU_INTERFACE,
         "patch_getHandler",
         handlerField
     )
 
     mutableClassDefBy(handlerField.type).apply {
         addPatchInterface(
-            EXTENSION_FEED_OVERFLOW_HANDLER_INTERFACE,
+            EXTENSION_FEED_POST_MENU_HANDLER_INTERFACE,
             "patch_getMenuItems",
             HandleActionFingerprint.instructionMatches.first().fieldReference
         )
         addPatchInterface(
-            EXTENSION_FEED_OVERFLOW_HANDLER_INTERFACE,
+            EXTENSION_FEED_POST_MENU_HANDLER_INTERFACE,
             "patch_handleAction",
             HandleActionFingerprint.method
         )
@@ -105,7 +103,7 @@ internal fun hookFeedOverflowSheet() = ShowActionSheetFingerprint.let {
     it.method.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onFeedOverflowReady($EXTENSION_FEED_OVERFLOW_SHEET_INTERFACE)Z
+            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->runFeedMenuAction($EXTENSION_FEED_POST_MENU_INTERFACE)Z
             move-result t0
             if-eqz t0, :show
             sget-object t0, $unitField
@@ -116,22 +114,25 @@ internal fun hookFeedOverflowSheet() = ShowActionSheetFingerprint.let {
     )
 }
 
-internal fun hookFeedOverflowItems() = OverflowItemToStringFingerprint.let {
+internal fun hookFeedPostMenuItems() = OverflowItemToStringFingerprint.let {
     val matches = it.instructionMatches
     it.classDef.apply {
         addPatchInterface(
-            EXTENSION_FEED_OVERFLOW_ITEM_INTERFACE,
+            EXTENSION_FEED_POST_MENU_ITEM_INTERFACE,
             "patch_getText",
             matches[2].fieldReference
         )
         addPatchInterface(
-            EXTENSION_FEED_OVERFLOW_ITEM_INTERFACE,
+            EXTENSION_FEED_POST_MENU_ITEM_INTERFACE,
             "patch_getContentDescription",
             matches[4].fieldReference
         )
     }
 }
 
+/**
+ * Remembers the clicks of the buttons of post pages, and replaces their events with the chosen action.
+ */
 internal fun hookPostDetail() {
     PostDetailActionBarFingerprint.let {
         it.clearMatch()
@@ -143,7 +144,7 @@ internal fun hookPostDetail() {
         it.method.addInstructionsAtControlFlowLabel(
             actionBarIndex,
             "invoke-static/range { v$repostRegister .. v$shareRegister }, " +
-                "$EXTENSION_CLASS->setPostDetailActions(Ljava/lang/Object;Ljava/lang/Object;)V"
+                "$EXTENSION_CLASS->setPostDetailButtons(Ljava/lang/Object;Ljava/lang/Object;)V"
         )
         it.clearMatch()
     }
@@ -152,7 +153,7 @@ internal fun hookPostDetail() {
         addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onPostDetailEvent(${EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
+                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->replacePostDetailEvent(${EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object p1
                 check-cast p1, ${parameterTypes[0]}
             """

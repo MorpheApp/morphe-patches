@@ -28,64 +28,100 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import kotlin.jvm.functions.Function0;
 
+/**
+ * Replaces the two buttons right of the comment button of posts, which are Repost and Share.
+ * <p>
+ * The other actions are not reimplemented. A click of a replaced button runs the stock Repost or
+ * Share click, remembers the chosen action, and runs it once the app has opened the share sheet
+ * or the post menu, or sent the click event of the post page.
+ */
 @SuppressWarnings("unused")
 public final class QuickButtonsPatch {
 
     public enum QuickButton {
         NONE(null, null),
-        REPOST(null, "Crosspost"),
-        SHARE(null, "Share"),
-        DOWNLOAD("action_download", "Download"),
-        COPY_LINK("label_copy_link_v2", "Link"),
-        COPY_TEXT("label_copy_text", "Duplicate"),
-        AWARD("label_overflow_award_post", "Award"),
-        SAVE("action_save", "Save"),
-        FOLLOW("action_subscribe_to_post", "Notifications"),
-        HIDE("action_hide", "Hide");
+        REPOST("icon_crosspost", null),
+        SHARE("icon_share", null),
+        DOWNLOAD("icon_download", "action_download"),
+        COPY_LINK("icon_link", "label_copy_link_v2"),
+        COPY_TEXT("icon_duplicate", "label_copy_text"),
+        AWARD("icon_award", "label_overflow_award_post"),
+        SAVE("icon_save", "action_save",
+                "label_save_post", "label_unsave_post", "action_save", "action_unsave"),
+        FOLLOW("icon_notifications", "action_subscribe_to_post",
+                "action_subscribe_to_post", "action_unsubscribe_from_post"),
+        HIDE("icon_hide", "action_hide",
+                "label_hide_post", "action_hide");
 
+        /**
+         * Drawable of the app. The patch has the same names.
+         */
         @Nullable
-        final String labelResName;
-        @Nullable
-        final String iconName;
+        private final String iconName;
 
-        QuickButton(@Nullable String labelResName, @Nullable String iconName) {
-            this.labelResName = labelResName;
+        /**
+         * String of the app that describes the button.
+         */
+        @Nullable
+        private final String labelName;
+
+        /**
+         * Strings of the app that the item of the post menu can have, if the action is in that menu.
+         */
+        private final String[] menuLabelNames;
+
+        QuickButton(@Nullable String iconName, @Nullable String labelName, String... menuLabelNames) {
             this.iconName = iconName;
+            this.labelName = labelName;
+            this.menuLabelNames = menuLabelNames;
         }
 
-        boolean isOverflow() {
-            return this == SAVE || this == FOLLOW || this == HIDE;
+        private boolean isPostMenuAction() {
+            return menuLabelNames.length > 0;
         }
     }
 
+    /**
+     * Added during patching to the state of an action bar button.
+     */
     public interface ActionBarAction {
         @Nullable
         Function0<?> patch_getOnClick();
 
-        @Nullable
-        String patch_getContentDescription();
+        /**
+         * @return A button without a label, with the modifier of this button.
+         */
+        Object patch_newAction(String contentDescription, Function0<?> onClick);
 
-        Object patch_newAction(@Nullable String contentDescription, Function0<?> onClick);
-
+        /**
+         * @return A copy of this button with another click.
+         */
         Object patch_copyWithOnClick(Function0<?> onClick);
     }
 
+    /**
+     * Added during patching to the coroutine that loads the post of the share sheet.
+     */
     public interface ShareSheetLinkLoader {
         @Nullable
         ShareActionHandler patch_getShareActionHandler();
 
-        @Nullable
         Object patch_getEventHandler();
     }
 
+    /**
+     * Added during patching to the share sheet action handler.
+     */
     public interface ShareActionHandler {
         Object patch_newDownloadMedia();
 
         void patch_launchMediaDownload(Object block);
     }
 
+    /**
+     * Added during patching to the view model of the share sheet.
+     */
     public interface ShareSheetViewModel {
-        @Nullable
         Object patch_getEventHandler();
 
         int patch_getCopyLinkId();
@@ -97,23 +133,38 @@ public final class QuickButtonsPatch {
         void patch_clickItem(int id, String label);
     }
 
+    /**
+     * Added during patching to the click of the Repost and Share buttons of posts in the feeds.
+     */
     public interface FeedPostClick {
-        boolean patch_openOverflowMenu();
+        /**
+         * @return The result of the click, or null if the post menu cannot be opened.
+         */
+        @Nullable
+        Object patch_openPostMenu();
     }
 
-    public interface FeedOverflowSheet {
-        @Nullable
+    /**
+     * Added during patching to the coroutine that shows the post menu of the feeds.
+     */
+    public interface FeedPostMenu {
         Object patch_getHandler();
     }
 
-    public interface FeedOverflowHandler {
+    /**
+     * Added during patching to the handler of the post menu of the feeds.
+     */
+    public interface FeedPostMenuHandler {
         @Nullable
         Map<?, ?> patch_getMenuItems();
 
         void patch_handleAction(int id);
     }
 
-    public interface FeedOverflowItem {
+    /**
+     * Added during patching to the items of the post menu of the feeds.
+     */
+    public interface FeedPostMenuItem {
         @Nullable
         String patch_getText();
 
@@ -121,212 +172,241 @@ public final class QuickButtonsPatch {
         String patch_getContentDescription();
     }
 
+    /**
+     * Added during patching to the view model of the post page.
+     */
     public interface PostDetailViewModel {
         @Nullable
         Link patch_getLink();
     }
 
-    private static final long PENDING_ACTION_TIMEOUT_MILLIS = 10_000L;
+    /**
+     * The action chosen by a click, until the app is ready to run it.
+     */
+    private static final class PendingAction {
+        /**
+         * A share sheet or menu that fails to open must not run the action on a later click.
+         */
+        private static final long TIMEOUT_MILLISECONDS = 10_000;
 
-    private static final String[] SAVE_LABELS = {
-        "label_save_post",
-        "label_unsave_post",
-        "action_save",
-        "action_unsave"
-    };
-    private static final String[] FOLLOW_LABELS = {
-        "action_subscribe_to_post",
-        "action_unsubscribe_from_post"
-    };
-    private static final String[] HIDE_LABELS = {
-        "label_hide_post",
-        "action_hide"
-    };
+        @Nullable
+        private QuickButton button;
+        private long clickTime;
 
-    private static final Map<String, String> STRING_CACHE = new ConcurrentHashMap<>();
-    private static final Map<String, Boolean> FOLLOW_OVERRIDES = new ConcurrentHashMap<>();
-    private static final Set<Object> POST_DETAIL_CLICKS =
+        synchronized void set(QuickButton button) {
+            this.button = button;
+            clickTime = SystemClock.elapsedRealtime();
+        }
+
+        @Nullable
+        synchronized QuickButton take() {
+            QuickButton taken = button;
+            button = null;
+            return SystemClock.elapsedRealtime() - clickTime > TIMEOUT_MILLISECONDS
+                    ? null
+                    : taken;
+        }
+    }
+
+    private static final PendingAction pendingShareSheetAction = new PendingAction();
+    private static final PendingAction pendingFeedMenuAction = new PendingAction();
+    private static final PendingAction pendingPostDetailAction = new PendingAction();
+
+    /**
+     * Clicks of the Repost and Share buttons of post pages.
+     */
+    private static final Set<Function0<?>> postDetailClicks =
             Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
-    @Nullable
-    private static volatile Object originalShare;
-    @Nullable
-    private static volatile WeakReference<ShareSheetViewModel> shareSheetViewModelRef;
+    /**
+     * Followed state of posts changed on the post page, as {@link Link#getFollowed()} is not updated.
+     */
+    private static final Map<String, Boolean> followedPosts = new ConcurrentHashMap<>();
 
-    @Nullable
-    private static volatile QuickButton pendingShareChoice;
-    private static volatile long pendingShareTime;
+    private static volatile WeakReference<ShareSheetViewModel> shareSheetViewModelRef = new WeakReference<>(null);
 
-    @Nullable
-    private static volatile QuickButton pendingFeedChoice;
-    private static volatile long pendingFeedTime;
-
-    @Nullable
-    private static volatile QuickButton pendingDetailChoice;
-    private static volatile long pendingDetailTime;
-
-    private abstract static class QuickButtonClick implements Function0<Object> {
-        final Function0<?> target;
-        final ActionBarAction originalAction;
-        final QuickButton choice;
-
-        QuickButtonClick(Function0<?> target, ActionBarAction originalAction, QuickButton choice) {
-            this.target = target;
-            this.originalAction = originalAction;
-            this.choice = choice;
-        }
-
+    /**
+     * Click of a replaced button. A record, as Compose compares the buttons
+     * and recompositions must stay equal.
+     *
+     * @param target Stock Repost or Share click.
+     * @param button Action of the button.
+     */
+    private record QuickButtonClick(Function0<?> target, QuickButton button) implements Function0<Object> {
         @Override
-        public boolean equals(@Nullable Object obj) {
-            if (this == obj) {
-                return true;
-            }
-            if (obj == null || getClass() != obj.getClass()) {
-                return false;
-            }
-            QuickButtonClick other = (QuickButtonClick) obj;
-            return choice == other.choice && target.equals(other.target);
-        }
-
-        @Override
-        public int hashCode() {
-            return 31 * target.hashCode() + choice.hashCode();
-        }
-    }
-
-    private static final class ForwardClick extends QuickButtonClick {
-        ForwardClick(Function0<?> target, ActionBarAction originalAction, QuickButton choice) {
-            super(target, originalAction, choice);
-        }
-
-        @Override
+        @Nullable
         public Object invoke() {
+            if (button.isPostMenuAction()) {
+                return runPostMenuAction(target, button);
+            }
+
+            // Repost and Share moved to the other position only run their own click.
+            if (button != QuickButton.REPOST && button != QuickButton.SHARE) {
+                pendingShareSheetAction.set(button);
+            }
             return target.invoke();
-        }
-    }
-
-    private static final class ShareSheetClick extends QuickButtonClick {
-        ShareSheetClick(Function0<?> target, ActionBarAction originalAction, QuickButton choice) {
-            super(target, originalAction, choice);
-        }
-
-        @Override
-        public Object invoke() {
-            pendingShareChoice = choice;
-            pendingShareTime = SystemClock.elapsedRealtime();
-            return target.invoke();
-        }
-    }
-
-    private static final class OverflowClick extends QuickButtonClick {
-        OverflowClick(Function0<?> target, ActionBarAction originalAction, QuickButton choice) {
-            super(target, originalAction, choice);
-        }
-
-        @Override
-        public Object invoke() {
-            try {
-                if (POST_DETAIL_CLICKS.contains(target)) {
-                    pendingDetailChoice = choice;
-                    pendingDetailTime = SystemClock.elapsedRealtime();
-                    target.invoke();
-                    return kotlinUnit();
-                }
-                if (target instanceof FeedPostClick feedClick) {
-                    pendingFeedChoice = choice;
-                    pendingFeedTime = SystemClock.elapsedRealtime();
-                    boolean opened = false;
-                    try {
-                        opened = feedClick.patch_openOverflowMenu();
-                    } finally {
-                        if (!opened) {
-                            pendingFeedChoice = null;
-                            pendingFeedTime = 0;
-                        }
-                    }
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "OverflowClick failure", ex);
-            }
-            return kotlinUnit();
         }
     }
 
     private QuickButtonsPatch() {
     }
 
+    /**
+     * @return If this patch was included during patching.
+     */
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
 
+    private static boolean isEnabled() {
+        return Settings.QUICK_BUTTON_1.get() != QuickButton.REPOST
+                || Settings.QUICK_BUTTON_2.get() != QuickButton.SHARE;
+    }
+
+    /**
+     * Injection point. Called by the action bar of posts.
+     *
+     * @return The button to show in place of the Repost button.
+     */
     @Nullable
-    public static Object secondSlot(@Nullable Object repost, @Nullable Object share) {
-        originalShare = share;
+    public static Object getFirstButton(@Nullable Object repost, @Nullable Object share) {
+        return getButton(Settings.QUICK_BUTTON_1.get(), repost, repost, share);
+    }
+
+    /**
+     * Injection point. Called by the action bar of posts.
+     *
+     * @return The button to show in place of the Share button.
+     */
+    @Nullable
+    public static Object getSecondButton(@Nullable Object repost, @Nullable Object share) {
+        return getButton(Settings.QUICK_BUTTON_2.get(), share, repost, share);
+    }
+
+    @Nullable
+    private static Object getButton(QuickButton button,
+                                    @Nullable Object stock,
+                                    @Nullable Object repost,
+                                    @Nullable Object share) {
+        if (!isEnabled()) {
+            return stock;
+        }
+
         try {
-            if (isOurAction(share)) {
-                return share;
+            // A recomposition of the action bar passes the buttons that were already replaced.
+            if (getQuickButtonClick(repost) != null || getQuickButtonClick(share) != null) {
+                return stock;
             }
-            return build(Settings.QUICK_BUTTON_2.get(), share, repost, share, false);
+
+            return switch (button) {
+                case NONE -> null;
+                case REPOST -> stock == repost ? repost : copyButton(repost, button);
+                case SHARE -> stock == share ? share : copyButton(share, button);
+                default -> newButton(button, stock, repost, share);
+            };
         } catch (Exception ex) {
-            Logger.printException(() -> "secondSlot failure", ex);
-            return share;
+            Logger.printException(() -> "getButton failure", ex);
+            return stock;
         }
     }
 
+    /**
+     * @return A Repost or Share button to show in the other position, which needs its own icon.
+     */
     @Nullable
-    public static Object firstSlot(@Nullable Object repost, @Nullable Object newShare) {
-        Object share = originalShare;
-        originalShare = null;
-        try {
-            if (isOurAction(repost)) {
-                return repost;
+    private static Object copyButton(@Nullable Object source, QuickButton button) {
+        Function0<?> onClick = getOnClick(source);
+        return onClick == null
+                ? source
+                : ((ActionBarAction) source).patch_copyWithOnClick(new QuickButtonClick(onClick, button));
+    }
+
+    /**
+     * @return The button of the action, or the stock button if the action cannot run on this post.
+     */
+    @Nullable
+    private static Object newButton(QuickButton button,
+                                    @Nullable Object stock,
+                                    @Nullable Object repost,
+                                    @Nullable Object share) {
+        Object source = share;
+        if (button.isPostMenuAction()) {
+            if (canOpenPostMenu(getOnClick(repost))) {
+                source = repost;
+            } else if (!canOpenPostMenu(getOnClick(share))) {
+                return stock;
             }
-            return build(Settings.QUICK_BUTTON_1.get(), repost, repost, share, true);
-        } catch (Exception ex) {
-            Logger.printException(() -> "firstSlot failure", ex);
-            return repost;
         }
+
+        Function0<?> onClick = getOnClick(source);
+        if (onClick == null) {
+            return stock;
+        }
+
+        Object template = stock == null ? source : stock;
+        return ((ActionBarAction) template).patch_newAction(
+                ResourceUtils.getString(button.labelName), new QuickButtonClick(onClick, button));
+    }
+
+    /**
+     * The media viewer and the older feed layout have clicks that cannot open the post menu.
+     */
+    private static boolean canOpenPostMenu(@Nullable Function0<?> onClick) {
+        return onClick instanceof FeedPostClick
+                || (onClick != null && postDetailClicks.contains(onClick));
     }
 
     @Nullable
-    private static Object kotlinUnit() {
-        return null; // Modified during patching.
+    private static Function0<?> getOnClick(@Nullable Object action) {
+        return action == null ? null : ((ActionBarAction) action).patch_getOnClick();
     }
 
+    @Nullable
+    private static QuickButtonClick getQuickButtonClick(@Nullable Object action) {
+        return getOnClick(action) instanceof QuickButtonClick click ? click : null;
+    }
+
+    /**
+     * Injection point. Called by the action bar buttons of posts and comments.
+     *
+     * @return The drawable name of the icon of a replaced button, or null to keep the icon.
+     */
     @Nullable
     public static String getIconName(@Nullable Object action) {
+        if (!isEnabled()) {
+            return null;
+        }
+
         try {
-            if (action instanceof ActionBarAction barAction
-                    && barAction.patch_getOnClick() instanceof QuickButtonClick click) {
-                return click.choice.iconName;
-            }
+            QuickButtonClick click = getQuickButtonClick(action);
+            return click == null ? null : click.button().iconName;
         } catch (Exception ex) {
             Logger.printException(() -> "getIconName failure", ex);
-        }
-        return null;
-    }
-
-    public static void onShareSheetViewModel(@Nullable ShareSheetViewModel vm) {
-        if (vm != null) {
-            shareSheetViewModelRef = new WeakReference<>(vm);
+            return null;
         }
     }
 
-    public static void onShareSheetLinkLoaded(@Nullable ShareSheetLinkLoader loader) {
-        QuickButton choice = pendingShareChoice;
-        final long clickTime = pendingShareTime;
-        pendingShareChoice = null;
-        pendingShareTime = 0;
-        if (choice == null
-                || loader == null
-                || clickTime == 0
-                || SystemClock.elapsedRealtime() - clickTime > PENDING_ACTION_TIMEOUT_MILLIS) {
-            return;
+    /**
+     * Injection point. Called when the view model of a share sheet is created.
+     */
+    public static void onShareSheetViewModel(ShareSheetViewModel viewModel) {
+        if (isEnabled()) {
+            shareSheetViewModelRef = new WeakReference<>(viewModel);
         }
+    }
 
+    /**
+     * Injection point. Called when the share sheet has loaded its post.
+     */
+    public static void onShareSheetLinkLoaded(ShareSheetLinkLoader loader) {
         try {
-            if (choice == QuickButton.DOWNLOAD) {
+            QuickButton button = pendingShareSheetAction.take();
+            if (button == null) {
+                return;
+            }
+
+            if (button == QuickButton.DOWNLOAD) {
                 ShareActionHandler handler = loader.patch_getShareActionHandler();
                 if (handler == null) {
                     return;
@@ -334,6 +414,7 @@ public final class QuickButtonsPatch {
 
                 Object block = handler.patch_newDownloadMedia();
                 if (handler instanceof DownloadAllFromGalleryPatch.ShareActionHandler galleryHandler) {
+                    // Galleries then get the dialog of 'Download all from gallery'.
                     DownloadAllFromGalleryPatch.launchDownload(galleryHandler, block);
                 } else {
                     handler.patch_launchMediaDownload(block);
@@ -341,291 +422,162 @@ public final class QuickButtonsPatch {
                 return;
             }
 
-            dispatchSheetAction(loader.patch_getEventHandler(), choice);
+            ShareSheetViewModel viewModel = shareSheetViewModelRef.get();
+            if (viewModel == null || viewModel.patch_getEventHandler() != loader.patch_getEventHandler()) {
+                Logger.printDebug(() -> "No view model of the share sheet");
+                return;
+            }
+
+            final int id = switch (button) {
+                case COPY_LINK -> viewModel.patch_getCopyLinkId();
+                case COPY_TEXT -> viewModel.patch_getCopyTextId();
+                case AWARD -> viewModel.patch_getAwardId();
+                default -> throw new IllegalStateException("Not a share sheet action: " + button);
+            };
+            viewModel.patch_clickItem(id, ResourceUtils.getString(button.labelName));
         } catch (Exception ex) {
             Logger.printException(() -> "onShareSheetLinkLoaded failure", ex);
         }
     }
 
-    public static boolean onFeedOverflowReady(@Nullable FeedOverflowSheet sheet) {
-        QuickButton choice = pendingFeedChoice;
-        final long clickTime = pendingFeedTime;
-        pendingFeedChoice = null;
-        pendingFeedTime = 0;
-        if (choice == null
-                || sheet == null
-                || clickTime == 0
-                || SystemClock.elapsedRealtime() - clickTime > PENDING_ACTION_TIMEOUT_MILLIS) {
-            return false;
-        }
-
+    @Nullable
+    private static Object runPostMenuAction(Function0<?> target, QuickButton button) {
         try {
-            String[] resNames = targetResourceNames(choice);
-            if (resNames == null) {
+            if (target instanceof FeedPostClick feedClick) {
+                pendingFeedMenuAction.set(button);
+                Object result = feedClick.patch_openPostMenu();
+                if (result == null) {
+                    pendingFeedMenuAction.take();
+                }
+                return result;
+            }
+
+            // The stock click of the post page sends an event, which is replaced with the action.
+            pendingPostDetailAction.set(button);
+            return target.invoke();
+        } catch (Exception ex) {
+            Logger.printException(() -> "runPostMenuAction failure", ex);
+            return null;
+        }
+    }
+
+    /**
+     * Injection point. Called before the post menu of the feeds is shown.
+     *
+     * @return If the chosen action was run, and the menu is not to be shown.
+     */
+    public static boolean runFeedMenuAction(FeedPostMenu menu) {
+        try {
+            QuickButton button = pendingFeedMenuAction.take();
+            if (button == null) {
                 return false;
             }
-            List<String> targetLabels = new ArrayList<>(resNames.length);
-            for (String resName : resNames) {
-                String label = getRedditString(resName);
-                if (label != null) {
-                    targetLabels.add(label);
+
+            List<String> labels = new ArrayList<>(button.menuLabelNames.length);
+            for (String name : button.menuLabelNames) {
+                labels.add(ResourceUtils.getString(name));
+            }
+
+            FeedPostMenuHandler handler = (FeedPostMenuHandler) menu.patch_getHandler();
+            Map<?, ?> menuItems = handler.patch_getMenuItems();
+            if (menuItems == null) {
+                return false;
+            }
+
+            for (Map.Entry<?, ?> entry : menuItems.entrySet()) {
+                if (entry.getKey() instanceof Integer id
+                        && entry.getValue() instanceof FeedPostMenuItem item
+                        && (containsIgnoreCase(labels, item.patch_getText())
+                        || containsIgnoreCase(labels, item.patch_getContentDescription()))) {
+                    handler.patch_handleAction(id);
+                    return true;
                 }
             }
-            if (targetLabels.isEmpty()) {
-                return false;
-            }
-            if (!(sheet.patch_getHandler() instanceof FeedOverflowHandler handler)) {
-                return false;
-            }
-            Integer actionId = findMenuActionId(handler.patch_getMenuItems(), targetLabels);
-            if (actionId == null) {
-                return false;
-            }
-            handler.patch_handleAction(actionId);
-            return true;
+
+            Logger.printDebug(() -> "Post menu has no item for: " + button);
         } catch (Exception ex) {
-            Logger.printException(() -> "onFeedOverflowReady failure", ex);
-            return false;
+            Logger.printException(() -> "runFeedMenuAction failure", ex);
         }
+
+        return false;
     }
 
-    public static void setPostDetailActions(@Nullable Object repost, @Nullable Object share) {
-        try {
-            addPostDetailClick(repost);
-            addPostDetailClick(share);
-        } catch (Exception ex) {
-            Logger.printException(() -> "setPostDetailActions failure", ex);
-        }
-    }
-
-    @Nullable
-    public static Object onPostDetailEvent(@Nullable PostDetailViewModel vm, @Nullable Object event) {
-        if (pendingDetailChoice == null) {
-            return event;
-        }
-        if (!(event instanceof PostUnitEvents.RepostButton)
-                && !(event instanceof PostUnitEvents.Share.ShareButton)) {
-            return event;
-        }
-
-        QuickButton choice = pendingDetailChoice;
-        final long clickTime = pendingDetailTime;
-        pendingDetailChoice = null;
-        pendingDetailTime = 0;
-        if (vm == null
-                || clickTime == 0
-                || SystemClock.elapsedRealtime() - clickTime > PENDING_ACTION_TIMEOUT_MILLIS) {
-            return event;
-        }
-
-        try {
-            Link link = vm.patch_getLink();
-            if (link == null) {
-                return event;
-            }
-            Object replacement = resolveDetailEvent(link, choice);
-            return replacement != null ? replacement : event;
-        } catch (Exception ex) {
-            Logger.printException(() -> "onPostDetailEvent failure", ex);
-            return event;
-        }
-    }
-
-    @Nullable
-    private static Object build(
-            QuickButton choice,
-            @Nullable Object stock,
-            @Nullable Object repost,
-            @Nullable Object share,
-            final boolean isFirstSlot) {
-        if (choice == QuickButton.NONE) {
-            return null;
-        }
-        if (choice == QuickButton.REPOST) {
-            return isFirstSlot ? repost : buildForwardCopy(unwrapOriginal(repost), choice);
-        }
-        if (choice == QuickButton.SHARE) {
-            return isFirstSlot ? buildForwardCopy(unwrapOriginal(share), choice) : share;
-        }
-        if (choice.labelResName == null) {
-            return stock;
-        }
-
-        final boolean overflowChoice = choice.isOverflow();
-        Object sourceShare = unwrapOriginal(share);
-        Object sourceAction = overflowChoice
-                ? (repost != null ? unwrapOriginal(repost) : sourceShare)
-                : sourceShare;
-        if (!(sourceAction instanceof ActionBarAction barAction)) {
-            return null;
-        }
-
-        Function0<?> stockOnClick = barAction.patch_getOnClick();
-        if (overflowChoice && stockOnClick == null
-                && sourceShare instanceof ActionBarAction shareBarAction
-                && sourceShare != sourceAction) {
-            barAction = shareBarAction;
-            stockOnClick = barAction.patch_getOnClick();
-        }
-        if (stockOnClick == null) {
-            return overflowChoice ? null : stock;
-        }
-        if (stockOnClick instanceof QuickButtonClick) {
-            return stock;
-        }
-
-        ActionBarAction source = stock instanceof ActionBarAction stockAction ? stockAction : barAction;
-        String contentDescription = getRedditString(choice.labelResName);
-        if (contentDescription == null) {
-            contentDescription = source.patch_getContentDescription();
-        }
-        Function0<?> click = overflowChoice
-                ? new OverflowClick(stockOnClick, barAction, choice)
-                : new ShareSheetClick(stockOnClick, barAction, choice);
-        return source.patch_newAction(contentDescription, click);
-    }
-
-    @Nullable
-    private static Object buildForwardCopy(@Nullable Object source, QuickButton choice) {
-        if (!(source instanceof ActionBarAction barAction)) {
-            return source;
-        }
-        Function0<?> stockOnClick = barAction.patch_getOnClick();
-        if (stockOnClick == null || stockOnClick instanceof QuickButtonClick) {
-            return source;
-        }
-        return barAction.patch_copyWithOnClick(new ForwardClick(stockOnClick, barAction, choice));
-    }
-
-    private static boolean isOurAction(@Nullable Object action) {
-        return action instanceof ActionBarAction barAction
-                && barAction.patch_getOnClick() instanceof QuickButtonClick;
-    }
-
-    @Nullable
-    private static Object unwrapOriginal(@Nullable Object action) {
-        if (action instanceof ActionBarAction barAction
-                && barAction.patch_getOnClick() instanceof QuickButtonClick click) {
-            return click.originalAction;
-        }
-        return action;
-    }
-
-    private static void dispatchSheetAction(@Nullable Object eventHandler, QuickButton choice) {
-        if (eventHandler == null) {
-            return;
-        }
-        WeakReference<ShareSheetViewModel> vmRef = shareSheetViewModelRef;
-        ShareSheetViewModel vm = vmRef != null ? vmRef.get() : null;
-        if (vm == null || vm.patch_getEventHandler() != eventHandler) {
-            return;
-        }
-
-        final int id;
-        switch (choice) {
-            case COPY_LINK -> id = vm.patch_getCopyLinkId();
-            case COPY_TEXT -> id = vm.patch_getCopyTextId();
-            case AWARD -> id = vm.patch_getAwardId();
-            default -> {
-                return;
-            }
-        }
-        String label = choice.labelResName != null ? getRedditString(choice.labelResName) : null;
-        if (label == null) {
-            label = "";
-        }
-        vm.patch_clickItem(id, label);
-    }
-
-    @Nullable
-    private static String[] targetResourceNames(QuickButton choice) {
-        return switch (choice) {
-            case SAVE -> SAVE_LABELS;
-            case FOLLOW -> FOLLOW_LABELS;
-            case HIDE -> HIDE_LABELS;
-            default -> null;
-        };
-    }
-
-    @Nullable
-    private static Integer findMenuActionId(@Nullable Map<?, ?> menuItems, List<String> targetLabels) {
-        if (menuItems == null) {
-            return null;
-        }
-        for (Map.Entry<?, ?> entry : menuItems.entrySet()) {
-            if (entry.getKey() instanceof Integer key
-                    && entry.getValue() instanceof FeedOverflowItem item
-                    && matchesOverflowItem(item, targetLabels)) {
-                return key;
-            }
-        }
-        return null;
-    }
-
-    private static boolean matchesOverflowItem(FeedOverflowItem item, List<String> targetLabels) {
-        return matchesAnyTarget(item.patch_getText(), targetLabels)
-                || matchesAnyTarget(item.patch_getContentDescription(), targetLabels);
-    }
-
-    private static boolean matchesAnyTarget(@Nullable String value, List<String> targetLabels) {
-        if (value == null) {
-            return false;
-        }
-        for (String target : targetLabels) {
-            if (value.equalsIgnoreCase(target)) {
+    private static boolean containsIgnoreCase(List<String> labels, @Nullable String text) {
+        for (String label : labels) {
+            if (label.equalsIgnoreCase(text)) {
                 return true;
             }
         }
         return false;
     }
 
+    /**
+     * Injection point. Called before the action bar of a post page.
+     */
+    public static void setPostDetailButtons(@Nullable Object repost, @Nullable Object share) {
+        if (!isEnabled()) {
+            return;
+        }
+
+        try {
+            addPostDetailClick(repost);
+            addPostDetailClick(share);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setPostDetailButtons failure", ex);
+        }
+    }
+
     private static void addPostDetailClick(@Nullable Object action) {
-        Object original = unwrapOriginal(action);
-        if (original instanceof ActionBarAction barAction) {
-            Function0<?> onClick = barAction.patch_getOnClick();
-            if (onClick != null) {
-                POST_DETAIL_CLICKS.add(onClick);
-            }
+        Function0<?> onClick = getOnClick(action);
+        if (onClick != null) {
+            postDetailClicks.add(onClick);
         }
     }
 
-    @Nullable
-    private static Object resolveDetailEvent(Link link, QuickButton choice) {
-        return switch (choice) {
-            case SAVE -> link.getSaved()
-                    ? PostUnitEvents.UnsavePost.INSTANCE
-                    : PostUnitEvents.SavePost.INSTANCE;
-            case FOLLOW -> {
-                String id = link.getId();
-                Boolean override = id != null ? FOLLOW_OVERRIDES.get(id) : null;
-                final boolean followed = override != null ? override : link.getFollowed();
-                if (id != null) {
-                    // Link.followed stays stale after following, so remember the toggled state.
-                    FOLLOW_OVERRIDES.put(id, !followed);
-                }
-                yield followed
-                        ? PostUnitEvents.Subscription.Unsubscribe.INSTANCE
-                        : PostUnitEvents.Subscription.Subscribe.INSTANCE;
+    /**
+     * Injection point. Called for every event of a post page.
+     *
+     * @return The event to handle.
+     */
+    public static Object replacePostDetailEvent(PostDetailViewModel viewModel, Object event) {
+        if (!(event instanceof PostUnitEvents.RepostButton)
+                && !(event instanceof PostUnitEvents.Share.ShareButton)) {
+            return event;
+        }
+
+        try {
+            QuickButton button = pendingPostDetailAction.take();
+            if (button == null) {
+                return event;
             }
-            case HIDE -> PostUnitEvents.HidePost.INSTANCE;
-            default -> null;
-        };
+
+            Link link = viewModel.patch_getLink();
+            if (link == null) {
+                return event;
+            }
+
+            return switch (button) {
+                case SAVE -> link.getSaved()
+                        ? PostUnitEvents.UnsavePost.INSTANCE
+                        : PostUnitEvents.SavePost.INSTANCE;
+                case FOLLOW -> toggleFollow(link);
+                case HIDE -> PostUnitEvents.HidePost.INSTANCE;
+                default -> event;
+            };
+        } catch (Exception ex) {
+            Logger.printException(() -> "replacePostDetailEvent failure", ex);
+            return event;
+        }
     }
 
-    @Nullable
-    private static String getRedditString(String resName) {
-        String cached = STRING_CACHE.get(resName);
-        if (cached != null) {
-            return cached;
-        }
-        if (ResourceUtils.getStringIdentifier(resName) == 0) {
-            return null;
-        }
-        String text = ResourceUtils.getString(resName);
-        if (!text.isEmpty()) {
-            STRING_CACHE.put(resName, text);
-            return text;
-        }
-        return null;
+    private static Object toggleFollow(Link link) {
+        String id = link.getId();
+        Boolean changed = followedPosts.get(id);
+        final boolean followed = changed == null ? link.getFollowed() : changed;
+        followedPosts.put(id, !followed);
+
+        return followed
+                ? PostUnitEvents.Subscription.Unsubscribe.INSTANCE
+                : PostUnitEvents.Subscription.Subscribe.INSTANCE;
     }
 }

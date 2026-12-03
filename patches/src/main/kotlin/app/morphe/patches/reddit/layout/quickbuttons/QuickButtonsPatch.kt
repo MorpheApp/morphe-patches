@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patches.reddit.layout.collapseall.ActionBarActionConstructorFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.PostFooterFingerprint
@@ -36,6 +35,22 @@ private const val EXTENSION_SHARE_ACTION_HANDLER_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareActionHandler;"
 private const val EXTENSION_VIEW_MODEL_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareSheetViewModel;"
+private const val FUNCTION0_TYPE = "Lkotlin/jvm/functions/Function0;"
+
+/**
+ * Drawables of the icons of the buttons. The extension has the same names.
+ */
+private val QUICK_BUTTON_ICONS = listOf(
+    "icon_crosspost",
+    "icon_share",
+    "icon_download",
+    "icon_link",
+    "icon_duplicate",
+    "icon_award",
+    "icon_save",
+    "icon_notifications",
+    "icon_hide"
+)
 
 @Suppress("unused")
 val quickButtonsPatch = patch(
@@ -56,14 +71,14 @@ val quickButtonsPatch = patch(
         }
 
         addActionBarActionInterface()
-        hookActionBarSlots()
+        hookActionBar()
         hookActionBarIcons()
         hookShareSheetLinkLoader()
         hookShareSheetDownload()
         hookShareSheetViewModel()
         hookFeedPostClick()
-        hookFeedOverflowSheet()
-        hookFeedOverflowItems()
+        hookFeedPostMenu()
+        hookFeedPostMenuItems()
         hookPostDetail()
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
@@ -71,94 +86,119 @@ val quickButtonsPatch = patch(
 }
 
 private fun addActionBarActionInterface() = ActionBarActionFieldsFingerprint.let {
-    val ctor = it.method
-    val matches = it.instructionMatches
-    val contentDescField = matches[0].fieldReference
-    val labelField = matches[1].fieldReference
-    val modifierField = matches[2].fieldReference
-    val enabledField = matches[3].fieldReference
-    val longField = matches[5].fieldReference
+    val constructor = it.method
+    val (contentDescription, label, modifier, enabled, onClick) =
+        it.instructionMatches.map { match -> match.fieldReference }
+    val longValue = it.instructionMatches.last().fieldReference
 
     it.classDef.apply {
-        addPatchInterface(
-            EXTENSION_ACTION_INTERFACE,
-            "patch_getOnClick",
-            ActionBarActionConstructorFingerprint.instructionMatches.first().fieldReference
-        )
-        addPatchInterface(EXTENSION_ACTION_INTERFACE, "patch_getContentDescription", contentDescField)
+        addPatchInterface(EXTENSION_ACTION_INTERFACE, "patch_getOnClick", onClick)
+
+        // No label, enabled, and no defaults.
         addPatchInterface(
             EXTENSION_ACTION_INTERFACE,
             "patch_newAction",
             """
-                new-instance v0, ${ctor.definingClass}
+                new-instance v0, ${constructor.definingClass}
                 move-object v1, p1
                 const/4 v2, 0x0
-                iget-object v3, p0, $modifierField
+                iget-object v3, p0, $modifier
                 const/4 v4, 0x1
                 move-object v5, p2
-                check-cast v5, Lkotlin/jvm/functions/Function0;
+                check-cast v5, $FUNCTION0_TYPE
                 const-wide/16 v6, 0x0
                 const/4 v8, 0x0
-                invoke-direct/range { v0 .. v8 }, $ctor
+                invoke-direct/range { v0 .. v8 }, $constructor
                 return-object v0
             """
         )
+
         addPatchInterface(
             EXTENSION_ACTION_INTERFACE,
             "patch_copyWithOnClick",
             """
-                new-instance v0, ${ctor.definingClass}
-                iget-object v1, p0, $contentDescField
-                iget-object v2, p0, $labelField
-                iget-object v3, p0, $modifierField
-                iget-boolean v4, p0, $enabledField
+                new-instance v0, ${constructor.definingClass}
+                iget-object v1, p0, $contentDescription
+                iget-object v2, p0, $label
+                iget-object v3, p0, $modifier
+                iget-boolean v4, p0, $enabled
                 move-object v5, p1
-                check-cast v5, Lkotlin/jvm/functions/Function0;
-                iget-wide v6, p0, $longField
+                check-cast v5, $FUNCTION0_TYPE
+                iget-wide v6, p0, $longValue
                 const/4 v8, 0x0
-                invoke-direct/range { v0 .. v8 }, $ctor
+                invoke-direct/range { v0 .. v8 }, $constructor
                 return-object v0
             """
         )
     }
 }
 
-private fun hookActionBarSlots() {
-    // Second slot runs first so it sees the original repost action before slot 1 overwrites p4.
+/**
+ * Replaces the repost and share buttons of post action bars.
+ * Parameters: vote state, comment, modifier, appearance, repost, share, mod, composer, flags.
+ */
+private fun hookActionBar() {
     val actionType = ActionBarActionToStringFingerprint.originalClassDef.type
+
     PostFooterFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
         0,
         """
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->secondSlot(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object t0
+            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p5
             check-cast p5, $actionType
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->firstSlot(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-            move-result-object p4
-            check-cast p4, $actionType
+            check-cast t0, $actionType
+            move-object/from16 p4, t0
         """
     )
 }
 
+/**
+ * Replaces the icons of the replaced buttons, in the outlined or filled style of the other buttons.
+ * The style is read without a composable call, as this runs before the button starts its restart group.
+ */
 private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
+    // Parameters: action, icon, appearance, modifier, ..., composer, flags.
     val iconType = it.method.parameterTypes[1].toString()
     val composerType = it.method.parameterTypes[7].toString()
-    val getQuickButtonIconMethod = it.classDef.addMethod(
+
+    val iconStyleMatches = IconStyleFingerprint.instructionMatches
+    val consumeMethod = iconStyleMatches[1].methodReference
+
+    val iconBranches = QUICK_BUTTON_ICONS.withIndex().joinToString("\n") { (index, name) ->
+        val outlined = iconFingerprint(name, iconType).instructionMatches.last().fieldReference
+        val filled = iconFingerprint("${name}_fill", iconType).instructionMatches.last().fieldReference
+
+        """
+            const-string v2, "$name"
+            invoke-virtual { v2, p1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+            move-result v2
+            if-eqz v2, :next_$index
+            if-eq v0, v1, :filled_$index
+            sget-object p0, $outlined
+            return-object p0
+            :filled_$index
+            sget-object p0, $filled
+            return-object p0
+            :next_$index
+        """
+    }
+
+    // Returns the icon of the given name, or the given icon if there is none.
+    val getIconMethod = it.classDef.addMethod(
         name = "patch_getQuickButtonIcon",
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
         returnType = iconType,
-        parameters = listOf("Ljava/lang/String;", composerType),
+        parameters = listOf(iconType, "Ljava/lang/String;", composerType),
         smali = """
-            invoke-static { p0 }, Lcom/reddit/ui/compose/icons/IconEnum;->valueOf(Ljava/lang/String;)Lcom/reddit/ui/compose/icons/IconEnum;
+            check-cast p2, ${consumeMethod.definingClass}
+            sget-object v0, ${iconStyleMatches[0].fieldReference}
+            invoke-virtual { p2, v0 }, $consumeMethod
             move-result-object v0
-            invoke-virtual { v0 }, Lcom/reddit/ui/compose/icons/IconEnum;->getIcon()Lkotlin/jvm/functions/Function2;
-            move-result-object v0
-            const/4 v1, 0x0
-            invoke-static { v1 }, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-            move-result-object v1
-            invoke-interface { v0, p1, v1 }, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-            move-result-object v0
-            check-cast v0, $iconType
-            return-object v0
+            sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
+            $iconBranches
+            return-object p0
         """
     )
 
@@ -166,10 +206,11 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
         0,
         """
             invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
-            move-result-object t0
-            if-eqz t0, :keep_icon
-            move-object/from16 t1, p7
-            invoke-static { t0, t1 }, $getQuickButtonIconMethod
+            move-result-object t1
+            if-eqz t1, :keep_icon
+            move-object/from16 t0, p1
+            move-object/from16 t2, p7
+            invoke-static/range { t0 .. t2 }, $getIconMethod
             move-result-object t0
             move-object/from16 p1, t0
             :keep_icon
@@ -178,6 +219,9 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
     )
 }
 
+/**
+ * Runs the chosen action once the share sheet has loaded its post.
+ */
 private fun hookShareSheetLinkLoader() = ShareSheetLoadLinkEndFingerprint.let {
     val eventHandlerField = it.instructionMatches.first().fieldReference
     val shareActionHandlerField =
@@ -278,6 +322,10 @@ private fun hookShareSheetViewModel() {
     }
 }
 
+/**
+ * Sends the event of a click of a share sheet item. The item only needs its id (the first int)
+ * and its title (the first string), and the parameters of its constructor differ between versions.
+ */
 private fun buildClickItemSmali(clickEventType: String): String {
     val actionItemCtor = ActionItemConstructorFingerprint.method
     var reg = 1
