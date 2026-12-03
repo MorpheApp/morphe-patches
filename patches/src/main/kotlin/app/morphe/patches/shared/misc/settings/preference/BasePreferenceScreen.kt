@@ -6,6 +6,8 @@ import java.io.Closeable
 abstract class BasePreferenceScreen(
     // Layout of the screens of the root screen, which show an icon.
     private val rootScreenLayout: String,
+    // Class of the titled sections of the root screen.
+    private val groupTag: String = "app.morphe.extension.shared.settings.preference.SettingsGroupCategory",
     private val root: MutableSet<Screen> = mutableSetOf(),
 ) : Closeable {
     private val declaredScreens = mutableListOf<Screen>()
@@ -23,7 +25,7 @@ abstract class BasePreferenceScreen(
 
         declaredGroups.forEach { group ->
             val screens = insertedScreens.filter { it.group == group }
-            if (screens.isNotEmpty()) {
+            if (screens.isNotEmpty() || group.preferences.isNotEmpty()) {
                 commit(group.transform(screens))
             }
         }
@@ -75,6 +77,25 @@ abstract class BasePreferenceScreen(
     )
 
     /**
+     * Adds the About dialog to the end of a group, shown with an icon like the screens of the root screen.
+     * The extension removes it if the settings show the About button in the toolbar.
+     */
+    fun addAboutPreference(group: Group) {
+        group.addPreferences(
+            NonInteractivePreference(
+                key = "morphe_about",
+                titleKey = "morphe_about_screen_title",
+                summaryKey = null,
+                icon = "@drawable/morphe_settings_screen_about",
+                iconBold = "@drawable/morphe_settings_screen_about_bold",
+                layout = rootScreenLayout,
+                tag = "app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference",
+                selectable = true
+            )
+        )
+    }
+
+    /**
      * A screen or a category of a screen, that preferences can be added to.
      */
     interface PreferenceContainer {
@@ -87,17 +108,26 @@ abstract class BasePreferenceScreen(
     open inner class Group(
         val key: String,
         val titleKey: String = "${key}_title",
-    ) {
+    ) : PreferenceContainer {
+        /**
+         * Preferences that are not screens, shown after the screens of the group.
+         */
+        val preferences = mutableListOf<BasePreference>()
+
         init {
             declaredGroups += this
+        }
+
+        override fun addPreferences(vararg preferences: BasePreference) {
+            this.preferences.addAll(preferences)
         }
 
         fun transform(screens: List<Screen>) = PreferenceCategory(
             key = key,
             titleKey = titleKey,
             sorting = Sorting.UNSORTED,
-            tag = "app.morphe.extension.shared.settings.preference.SettingsGroupCategory",
-            preferences = screens.mapTo(linkedSetOf()) { it.transform() },
+            tag = groupTag,
+            preferences = (screens.map { it.transform() } + preferences).toCollection(linkedSetOf()),
         )
     }
 
@@ -135,9 +165,12 @@ abstract class BasePreferenceScreen(
                 // Screens and preferences are sorted at runtime by extension code,
                 // so title sorting uses the localized language in use.
                 // Categories are shown in the order they are declared, if anything was added to them.
-                preferences = preferences +
-                        declaredCategories.filter { it.preferences.isNotEmpty() }.map { it.transform() } +
-                        nestedScreens.map { it.transform() },
+                preferences = buildSet {
+                    addAll(this@Screen.preferences)
+                    this@Screen.declaredCategories.filter {
+                        it.preferences.isNotEmpty() }.mapTo(this) { it.transform() }
+                    nestedScreens.mapTo(this) { it.transform() }
+                },
             )
         }
 

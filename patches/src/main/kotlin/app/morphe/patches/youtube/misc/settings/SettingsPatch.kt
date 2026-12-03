@@ -236,6 +236,7 @@ val settingsPatch = patch(
         }
 
         PreferenceScreen.MORPHE_SETTINGS.addPreferences(
+            SwitchPreference("morphe_settings_search_bar", summary = true),
             SwitchPreference("morphe_settings_search_history"),
             SwitchPreference("morphe_show_menu_icons"),
             SwitchPreference("morphe_native_snackbar", summary = true),
@@ -265,6 +266,8 @@ val settingsPatch = patch(
             ),
             ListPreference("morphe_patches_update_notice")
         )
+
+        PreferenceScreen.addAboutPreference(PreferenceScreen.MISCELLANEOUS)
 
         // Update shared dark mode status based on YT theme.
         // This is needed because YT allows forcing light/dark mode
@@ -405,14 +408,18 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
     setOrGetFallbackPackageName("com.google.android.youtube")
 }
 
-object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/preference_with_icon") {
+object PreferenceScreen : BasePreferenceScreen(
+    rootScreenLayout = "@layout/preference_with_icon",
+    // Sections with a line above them, like the YouTube settings.
+    groupTag = "app.morphe.extension.youtube.settings.preference.YouTubeSettingsGroupCategory"
+) {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
     private val CONTENT = Group("morphe_settings_group_content")
     private val PLAYBACK = Group("morphe_settings_group_playback")
     private val INTEGRATIONS = Group("morphe_settings_group_integrations")
     private val APP = Group("morphe_settings_group_app")
-    private val MORPHE = Group("morphe_settings_group_morphe")
+    val MISCELLANEOUS = Group("morphe_settings_group_miscellaneous", titleKey = "morphe_misc_screen_title")
 
     val ADS = rootScreen(
         key = "morphe_ads_screen",
@@ -511,13 +518,13 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/prefe
     val MORPHE_SETTINGS = rootScreen(
         key = "morphe_morphe_settings_screen",
         icon = "morphe",
-        group = MORPHE
+        group = MISCELLANEOUS
     )
     val MISC = rootScreen(
         key = "morphe_advanced_screen",
         icon = "advanced",
         titleKey = "morphe_captions_advanced_title",
-        group = MORPHE,
+        group = MISCELLANEOUS,
         legacyKey = "morphe_settings_screen_05_misc"
     )
 

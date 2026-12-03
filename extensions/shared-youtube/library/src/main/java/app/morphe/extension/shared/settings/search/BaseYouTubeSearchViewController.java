@@ -15,6 +15,7 @@ import android.widget.Toolbar;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BaseActivityHook;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategoryPreference;
 
 /**
@@ -37,12 +38,12 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
 
     @Override
     protected boolean showLanguageAndAboutButtons() {
-        return true;
+        return SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get();
     }
 
     @Override
     protected boolean useWideSearchBar() {
-        return true;
+        return SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get();
     }
 
     @Override

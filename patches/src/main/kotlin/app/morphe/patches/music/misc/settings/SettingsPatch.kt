@@ -141,6 +141,7 @@ val settingsPatch = patch(
         addAppResources("music")
 
         PreferenceScreen.MORPHE_SETTINGS.addPreferences(
+            SwitchPreference("morphe_settings_search_bar", summary = true),
             SwitchPreference("morphe_settings_search_history"),
             SwitchPreference("morphe_show_menu_icons"),
             customSettingsNamePreference(),
@@ -169,6 +170,8 @@ val settingsPatch = patch(
             ),
             ListPreference("morphe_patches_update_notice")
         )
+
+        PreferenceScreen.addAboutPreference(PreferenceScreen.MISCELLANEOUS)
 
         PreferenceScreen.GENERAL.addPreferences(
             NonInteractivePreference(
@@ -253,7 +256,7 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
     private val PLAYBACK = Group("morphe_settings_group_playback")
     private val INTEGRATIONS = Group("morphe_settings_group_integrations")
     private val APP = Group("morphe_settings_group_app")
-    private val MORPHE = Group("morphe_settings_group_morphe")
+    val MISCELLANEOUS = Group("morphe_settings_group_miscellaneous", titleKey = "morphe_misc_screen_title")
 
     val ADS = rootScreen(
         key = "morphe_ads_screen",
@@ -342,13 +345,13 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
     val MORPHE_SETTINGS = rootScreen(
         key = "morphe_morphe_settings_screen",
         icon = "morphe",
-        group = MORPHE
+        group = MISCELLANEOUS
     )
     val MISC = rootScreen(
         key = "morphe_advanced_screen",
         icon = "advanced",
         titleKey = "morphe_advanced_screen_title",
-        group = MORPHE,
+        group = MISCELLANEOUS,
         legacyKey = "morphe_settings_music_screen_05_misc"
     )
 
