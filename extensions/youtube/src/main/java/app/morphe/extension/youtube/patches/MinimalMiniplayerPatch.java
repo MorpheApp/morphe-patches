@@ -338,6 +338,8 @@ public final class MinimalMiniplayerPatch {
     private static final List<View> viewsBehind = new ArrayList<>();
     private static final int[] glassPlayerLocation = new int[2];
     private static final int[] glassContainerLocation = new int[2];
+    private static final Rect lastGlassBounds = new Rect();
+    private static float lastGlassCornerRadius = Float.NaN;
     private static final int[] navigationCapsuleSpan = new int[2];
     private static final int[] seekbarLocation = new int[2];
 
@@ -1621,6 +1623,8 @@ public final class MinimalMiniplayerPatch {
         glassRef = new WeakReference<>(glass);
         glassContainerRef = new WeakReference<>(container);
         glassOriginalBackground = null;
+        lastGlassBounds.setEmpty();
+        lastGlassCornerRadius = Float.NaN;
 
         // A new glass is made for every new container, and again for the same container once the old
         // glass is garbage collected, so the listener is moved instead of added again. A view that is not
@@ -1669,8 +1673,43 @@ public final class MinimalMiniplayerPatch {
         if (container.getBackground() == glass) {
             // The theme may have changed, and the glass follows the player while it moves.
             glass.updateStyle();
-            container.invalidate();
+            if (hasGlassGeometryChanged(container)) {
+                container.invalidate();
+            }
+        } else {
+            lastGlassBounds.setEmpty();
+            lastGlassCornerRadius = Float.NaN;
         }
+    }
+
+    private static boolean hasGlassGeometryChanged(View container) {
+        View player = watchPlayer();
+        final int left;
+        final int top;
+        final int width;
+        final int height;
+        if (player == null || player.getWidth() <= 0 || player.getHeight() <= 0) {
+            left = 0;
+            top = 0;
+            width = container.getWidth();
+            height = container.getHeight();
+        } else {
+            player.getLocationInWindow(glassPlayerLocation);
+            container.getLocationInWindow(glassContainerLocation);
+            left = glassPlayerLocation[0] - glassContainerLocation[0];
+            top = glassPlayerLocation[1] - glassContainerLocation[1];
+            width = player.getWidth();
+            height = player.getHeight();
+        }
+        final float cornerRadius = glassCornerRadius(height) * slideCornerFraction();
+        if (lastGlassBounds.left == left && lastGlassBounds.top == top
+                && lastGlassBounds.width() == width && lastGlassBounds.height() == height
+                && Float.compare(lastGlassCornerRadius, cornerRadius) == 0) {
+            return false;
+        }
+        lastGlassBounds.set(left, top, left + width, top + height);
+        lastGlassCornerRadius = cornerRadius;
+        return true;
     }
 
     /**

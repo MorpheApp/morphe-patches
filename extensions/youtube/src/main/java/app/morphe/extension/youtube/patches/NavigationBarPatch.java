@@ -978,7 +978,8 @@ public final class NavigationBarPatch {
      * <p>
      * With {@link NavigationBarStyle#TRANSPARENT} and {@link NavigationBarStyle#OPAQUE} the copy of the
      * watch layout is not drawn, so the bar keeps its translucent color, without the blur. On Android 12
-     * and 13 it is also left out while the player slides or covers the bar, where it can still crash the app.
+     * and 13 it is also left out while the player slides or covers the bar, where it can still crash the app,
+     * and while another backdrop is recording the window so the blur node of the bar is not recorded empty.
      *
      * @param hardwareAccelerated If the canvas is hardware accelerated, which the blur is drawn for.
      */
@@ -987,7 +988,7 @@ public final class NavigationBarPatch {
                 && !(translucentNavigationBarBackgroundForced
                 && (NAVIGATION_BAR_STYLE == NavigationBarStyle.TRANSPARENT
                 || NAVIGATION_BAR_STYLE == NavigationBarStyle.OPAQUE))
-                && !(BLUR_WITHOUT_SURFACES && isPlayerMovingOrCoveringBar());
+                && !(BLUR_WITHOUT_SURFACES && (isPlayerMovingOrCoveringBar() || GlassBackdrop.isRecording()));
     }
 
     private static boolean isPlayerMovingOrCoveringBar() {
