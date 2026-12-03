@@ -43,12 +43,12 @@ public final class MarkAsWatchedPatch {
     /**
      * Called by {@link FlyoutUtils} for the menus of videos in the feeds.
      *
-     * @param videoId The video of the menu.
+     * @param videoId The video of the menu, not empty.
      */
     public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex, String videoId) {
         try {
             // Without an account there is no watch history to add the video to.
-            if (!Settings.MARK_AS_WATCHED_FLYOUT_BUTTON.get() || videoId.isEmpty() || AuthUtils.isNotLoggedIn()) {
+            if (!Settings.MARK_AS_WATCHED_FLYOUT_BUTTON.get() || AuthUtils.isNotLoggedIn()) {
                 return nextButtonIndex;
             }
             if (icon == null) {

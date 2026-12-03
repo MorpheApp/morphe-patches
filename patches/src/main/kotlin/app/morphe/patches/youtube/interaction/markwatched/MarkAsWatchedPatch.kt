@@ -22,15 +22,6 @@ import app.morphe.util.setExtensionIsPatchIncluded
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/MarkAsWatchedPatch;"
 
-private val markAsWatchedResourcePatch = patch {
-    execute {
-        copyResources(
-            "markaswatched",
-            ResourceGroup("drawable", "morphe_mark_as_watched_flyout.xml")
-        )
-    }
-}
-
 @Suppress("unused")
 val markAsWatchedPatch = patch(
     name = "Mark as watched",
@@ -38,7 +29,6 @@ val markAsWatchedPatch = patch(
         "without playing it.",
 ) {
     dependsOn(
-        markAsWatchedResourcePatch,
         settingsPatch,
         sharedExtensionPatch,
         // Requests are sent with the account that is signed in.
@@ -51,6 +41,11 @@ val markAsWatchedPatch = patch(
     execute {
         PreferenceScreen.FEED.addPreferences(
             SwitchPreference("morphe_mark_as_watched_flyout_button", summary = true)
+        )
+
+        copyResources(
+            "markaswatched",
+            ResourceGroup("drawable", "morphe_mark_as_watched_flyout.xml")
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
