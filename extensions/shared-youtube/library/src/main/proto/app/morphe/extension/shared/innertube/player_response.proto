@@ -116,6 +116,17 @@ message AudioTrack {
   optional bool isAutoDubbed = 7;
 }
 
+// Extra tags (xtags) of a stream, which the app keeps as base64url text, such as drc=1 for
+// stable volume audio, or lang=ru and acont=dubbed for a dubbed audio track.
+message StreamTags {
+  repeated StreamTag tags = 1;
+}
+
+message StreamTag {
+  optional string key = 1;
+  optional string value = 2;
+}
+
 message PlayerConfig {
   optional AudioConfig audioConfig = 55405814;
   optional ExoPlayerConfig exoPlayerConfig = 57825011;
