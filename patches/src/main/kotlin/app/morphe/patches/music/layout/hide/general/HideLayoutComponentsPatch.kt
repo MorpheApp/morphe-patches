@@ -8,6 +8,7 @@
 package app.morphe.patches.music.layout.hide.general
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -50,6 +51,7 @@ val hideLayoutComponentsPatch = patch(
 
     execute {
         PreferenceScreen.FEED.addPreferences(
+            SwitchPreference("morphe_music_hide_ask_for_music_shelf"),
             SwitchPreference(
                 "morphe_music_hide_podcast_episode_download_button",
                 titleKey = "morphe_music_hide_download_button_title",
@@ -148,6 +150,15 @@ val hideLayoutComponentsPatch = patch(
                 "invoke-static { v$targetRegister }, $LAYOUT_COMPONENTS_FILTER->hideFilterBar(Landroid/view/View;)V"
             )
         }
+
+        // Pull to refresh restores the height of the hidden filter bar, which leaves an empty space.
+        ChipCloudSetHeightFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1 }, $LAYOUT_COMPONENTS_FILTER->getFilterBarHeight(I)I
+                move-result p1
+            """
+        )
         // endregion
 
         // region hide comments info button

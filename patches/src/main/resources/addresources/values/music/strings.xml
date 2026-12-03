@@ -174,7 +174,7 @@ Export folder: %s"</string>
     <string name="morphe_music_hide_music_premium_promotions_title">Hide Music Premium promotions</string>
 
     <!-- layout.hide.general.hideLayoutComponentsPatch -->
-    <string name="morphe_music_hide_audio_video_toggle_title">Hide Audio / Video toggle</string>
+    <string name="morphe_music_hide_ask_for_music_shelf_title">Hide \'Ask for music\' shelf</string>
     <string name="morphe_music_hide_podcast_episode_download_button_summary">Hides the Download button in podcast show</string>
     <string name="morphe_music_hide_explore_shelf_title">Hide Explore shelf</string>
     <string name="morphe_music_hide_filter_bar_title">Hide filter bar</string>
@@ -185,11 +185,13 @@ Export folder: %s"</string>
     <string name="morphe_music_hide_lyrics_panel_category_title">Lyrics panel</string>
     <string name="morphe_music_hide_new_from_shelf_title">Hide \'New from\' shelf</string>
     <string name="morphe_music_hide_playlist_shelves_title">Hide playlist shelves</string>
-    <string name="morphe_music_hide_repeat_button_title">Hide Repeat button</string>
-    <string name="morphe_music_hide_shuffle_button_title">Hide Shuffle button</string>
     <string name="morphe_music_hide_speed_dial_shelf_title">Hide \'Speed dial\' shelf</string>
     <string name="morphe_music_hide_you_may_also_like_section_title">Hide \'You may also like\' section</string>
     <string name="morphe_music_hide_your_downloads_shelf_title">Hide \'Your downloads\' shelf</string>
+
+    <string name="morphe_music_hide_audio_video_toggle_title">Hide Audio / Video toggle</string>
+    <string name="morphe_music_hide_repeat_button_title">Hide Repeat button</string>
+    <string name="morphe_music_hide_shuffle_button_title">Hide Shuffle button</string>
 
     <string name="morphe_music_hide_comments_context_title">Hide context message</string>
 
@@ -1150,4 +1152,17 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_audio_video_switch_search_again">Search again</string>
     <string name="morphe_music_audio_video_switch_current_picture">Show current video</string>
     <string name="morphe_music_audio_video_switch_queue_failed">Could not switch versions in the current queue</string>
+
+    <!-- video.audio.loudness.smartLoudnessPatch -->
+    <string name="morphe_music_smart_loudness_title">Smart loudness control</string>
+    <string name="morphe_music_smart_loudness_summary">Adds Smart loudness control to the player menu to change the loudness target. Has no effect while streaming to a Sonos speaker or with loudness normalization disabled</string>
+    <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+    <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+    <string name="morphe_music_smart_loudness_target_title">Loudness target</string>
+    <string name="morphe_music_smart_loudness_max_gain">Maximum boost</string>
+    <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+    <string name="morphe_music_smart_loudness_gain_warning">A boost above +3 dB can distort. The current maximum boost is +%1$d dB</string>
+    <string name="morphe_music_smart_loudness_auto_limit">Reduce distortion automatically</string>
+    <string name="morphe_music_smart_loudness_auto_limit_summary">Limits the boost to +2 dB. A higher boost without this needs to be confirmed</string>
+    <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$d dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
 </resources>

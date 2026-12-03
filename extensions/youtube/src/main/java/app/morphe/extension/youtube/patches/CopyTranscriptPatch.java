@@ -8,7 +8,6 @@
 package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.youtube.patches.AutoTranslateCaptionsPatch.getLanguageKey;
 
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -38,6 +37,9 @@ import app.morphe.extension.youtube.shared.EngagementPanel;
 /**
  * Copies the transcript of a video, from a button in the transcript panel
  * and from an item in the Shorts menus.
+ * <p>
+ * The copy is in the language that the transcript panel opens with, which can differ from the
+ * captions, and is never a translation. See {@link CaptionTrackRequest.Captions#transcriptTrack}.
  */
 @SuppressWarnings("unused")
 public final class CopyTranscriptPatch {
@@ -170,7 +172,7 @@ public final class CopyTranscriptPatch {
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
-                    copyTranscript(captions::get);
+                    copyTranscript(videoId, captions::get);
                 },
                 nextButtonIndex,
                 new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions))
@@ -192,22 +194,24 @@ public final class CopyTranscriptPatch {
     }
 
     private static void copyTranscript(String videoId) {
-        copyTranscript(() -> CaptionTrackRequest.fetchCaptions(videoId));
+        copyTranscript(videoId, () -> CaptionTrackRequest.fetchCaptions(videoId));
     }
 
     /**
-     * @param captions Called on a background thread.
+     * @param captions Captions of the video, called on a background thread.
      */
-    private static void copyTranscript(Callable<CaptionTrackRequest.Captions> captions) {
+    private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Captions> captions) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
-        final String language = transcriptLanguage();
 
         Utils.runOnBackgroundThread(() -> {
             try {
-                String trackUrl = selectTrackUrl(captions.call(), language);
-                List<CaptionTrackRequest.Line> lines = trackUrl == null
+                CaptionTrackRequest.Track track = captions.call()
+                        .transcriptTrack(Requester.getAppLocale());
+                Logger.printDebug(() -> "Copying transcript of " + videoId + " with track "
+                        + (track == null ? null : track.languageCode()));
+                List<CaptionTrackRequest.Line> lines = track == null
                         ? List.of()
-                        : CaptionTrackRequest.fetchLines(trackUrl);
+                        : CaptionTrackRequest.fetchLines(track.url());
                 String text = format(lines, withTimestamps);
 
                 Utils.runOnMainThread(() -> {
@@ -227,49 +231,6 @@ public final class CopyTranscriptPatch {
                 Utils.runOnMainThread(() -> Utils.showSnackbarShort(str("morphe_copy_transcript_error")));
             }
         });
-    }
-
-    /**
-     * @return Language of the captions shown in the player, otherwise the preferred caption language,
-     *         or null to use the default caption track.
-     */
-    @Nullable
-    private static String transcriptLanguage() {
-        String selected = PreferredCaptionLanguagePatch.getSelectedLanguage();
-        if (selected != null) return selected;
-
-        String preferred = Settings.PREFERRED_CAPTION_LANGUAGE.get();
-        if ("off".equalsIgnoreCase(preferred)) return null;
-        return "default".equalsIgnoreCase(preferred)
-                ? Requester.getAppLocale().toLanguageTag()
-                : preferred;
-    }
-
-    /**
-     * @return Url of the uploaded or auto-generated track of the language, or a translation of
-     *         the default track to the language, or the default track.
-     */
-    @Nullable
-    private static String selectTrackUrl(CaptionTrackRequest.Captions captions, @Nullable String language) {
-        List<CaptionTrackRequest.Track> tracks = captions.tracks();
-        if (tracks.isEmpty()) return null;
-
-        CaptionTrackRequest.Track defaultTrack = tracks.get(Math.max(captions.defaultIndex(), 0));
-        if (language == null) return defaultTrack.url();
-
-        String key = getLanguageKey(language);
-        CaptionTrackRequest.Track automatic = null;
-        for (CaptionTrackRequest.Track track : tracks) {
-            if (!key.equals(getLanguageKey(track.languageCode()))) continue;
-            if (!track.automatic()) return track.url();
-            if (automatic == null || (automatic.gemini() && !track.gemini())) automatic = track;
-        }
-        if (automatic != null) return automatic.url();
-
-        String translation = AutoTranslateCaptionsPatch.translationLanguage(language);
-        return translation != null && defaultTrack.translatable()
-                ? defaultTrack.url() + "&tlang=" + translation
-                : defaultTrack.url();
     }
 
     private static String format(List<CaptionTrackRequest.Line> lines, boolean withTimestamps) {

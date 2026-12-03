@@ -7,26 +7,16 @@
 
 package app.morphe.patches.music.video.effects
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.addMethod
-import app.morphe.patches.music.interaction.downloads.MenuItemClickFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playermenu.addPlayerMenuItem
+import app.morphe.patches.music.misc.playermenu.playerMenuItemPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoIdHook
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
-import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
-import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.videoeffects.videoEffectsPatch
-import app.morphe.util.findInstructionIndicesReversedOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/VideoEffectMenuPatch;"
@@ -39,7 +29,7 @@ val videoEffectsPatch = videoEffectsPatch(
             sharedExtensionPatch,
             settingsPatch,
             musicVideoInformationPatch,
-            fixProtoLibraryPatch
+            playerMenuItemPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -52,57 +42,6 @@ val videoEffectsPatch = videoEffectsPatch(
         )
 
         // Add the video effect item after the Quality item, which the app adds only while a video plays.
-        PlayerMenuAppItemsFingerprint.let {
-            val menuItemType = it.instructionMatches.last().methodReference.returnType
-            val menuItemDefaultInstance =
-                protoDefaultInstanceFingerprint(menuItemType).instructionMatches.first().fieldReference
-
-            val addVideoEffectMenuItemMethod = it.classDef.addMethod(
-                name = "patch_addVideoEffectMenuItem",
-                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-                returnType = "Ljava/util/List;",
-                parameters = listOf("Ljava/util/List;"),
-                smali = """
-                    invoke-static { p0 }, $EXTENSION_CLASS->getVideoEffectMenuItem(Ljava/util/List;)[B
-                    move-result-object v0
-                    if-eqz v0, :no_item
-                    sget-object v1, $menuItemDefaultInstance
-                    invoke-static { v1, v0 }, ${parseByteArrayMethodRef.get()!!}
-                    move-result-object v0
-                    invoke-static { p0, v0 }, $EXTENSION_CLASS->addVideoEffectMenuItem(Ljava/util/List;Ljava/lang/Object;)Ljava/util/List;
-                    move-result-object p0
-                    :no_item
-                    return-object p0
-                """
-            )
-
-            it.method.apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                    val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                    // The loop jumps to the return when it ends, so the code goes at its label.
-                    addInstructionsAtControlFlowLabel(
-                        index,
-                        """
-                            invoke-static { v$register }, $addVideoEffectMenuItemMethod
-                            move-result-object v$register
-                        """
-                    )
-                }
-            }
-        }
-
-        // The item has no command, so the app only closes the menu when it is clicked.
-        MenuItemClickFingerprint.let {
-            val menuItemField = it.instructionMatches.first().fieldReference
-
-            it.method.addInstructions(
-                0,
-                """
-                    iget-object v0, p0, $menuItemField
-                    invoke-static { v0 }, $EXTENSION_CLASS->onMenuItemClick(Ljava/lang/Object;)V
-                """
-            )
-        }
+        addPlayerMenuItem(EXTENSION_CLASS, "VideoEffect")
     }
 )
