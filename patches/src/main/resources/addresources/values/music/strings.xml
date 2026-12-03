@@ -1147,23 +1147,16 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_audio_video_switch_current_picture">Show current video</string>
     <string name="morphe_music_audio_video_switch_queue_failed">Could not switch versions in the current queue</string>
 
-
-
-
-
-
-
-
-
-
-    <string name="morphe_music_smart_loudness_title">Smart Loudness Control</string>
-    <string name="morphe_music_smart_loudness_summary">Adjust the loudness target from the player menu. Experimental. Uses native loudness when streaming to a Sonos speaker or when loudness normalization is disabled.</string>
+    <!-- video.audio.loudness.smartLoudnessPatch -->
+    <string name="morphe_music_smart_loudness_title">Smart loudness control</string>
+    <string name="morphe_music_smart_loudness_summary">Adds Smart loudness control to the player menu to change the loudness target. Has no effect while streaming to a Sonos speaker or with loudness normalization disabled</string>
+    <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
     <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
     <string name="morphe_music_smart_loudness_target_title">Loudness target</string>
-    <string name="morphe_music_smart_loudness_max_gain">Maximum gain</string>
+    <string name="morphe_music_smart_loudness_max_gain">Maximum boost</string>
     <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-    <string name="morphe_music_smart_loudness_gain_warning">Gain above +3 dB can distort. The current boost ceiling is +%1$d dB.</string>
-    <string name="morphe_music_smart_loudness_auto_limit">Automatically reduce distortion risk</string>
-    <string name="morphe_music_smart_loudness_auto_limit_summary">Automatic mode caps boost at +2 dB without verified true peak. Higher manual gain requires confirmation.</string>
-    <string name="morphe_music_smart_loudness_confirm_gain">Try up to +%1$d dB with automatic protection off? LoudnessEnhancer compression and Crossfade protection remain active, but clipping and distortion can still occur.</string>
+    <string name="morphe_music_smart_loudness_gain_warning">A boost above +3 dB can distort. The current maximum boost is +%1$d dB</string>
+    <string name="morphe_music_smart_loudness_auto_limit">Reduce distortion automatically</string>
+    <string name="morphe_music_smart_loudness_auto_limit_summary">Limits the boost to +2 dB. A higher boost without this needs to be confirmed</string>
+    <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$d dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
 </resources>

@@ -42,9 +42,25 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
-@SuppressWarnings("unused")
+/**
+ * Adds Smart loudness control to the player menu.
+ */
+@SuppressWarnings({"unused", "deprecation"})
 public final class SmartLoudnessMenuPatch {
-    private static final int ICON_TYPE_SETTINGS = 189;
+
+    /**
+     * Icon of a gear.
+     */
+    private static final int ICON_TYPE_SETTINGS_MATERIAL = 189;
+
+    private static final int TEXT_SIZE_TITLE = 16;
+    private static final int TEXT_SIZE_BODY = 14;
+    private static final int TEXT_SIZE_CAPTION = 12;
+
+    /**
+     * Font scale above which the gain options are listed vertically.
+     */
+    private static final float LARGE_FONT_SCALE = 1.5f;
 
     private SmartLoudnessMenuPatch() {
     }
@@ -54,64 +70,102 @@ public final class SmartLoudnessMenuPatch {
                 && MenuItem.parseFrom(message.toByteArray()).getMenuNavigationItemRenderer().getMorpheSmartLoudness();
     }
 
+    /**
+     * Injection point.
+     *
+     * @param items The items that the app adds to the end of the player menu.
+     * @return The menu item renderer of the Smart loudness item, or null if the menu gets none.
+     */
     @Nullable
-    public static byte[] getMenuItem(List<?> items) {
+    public static byte[] getSmartLoudnessMenuItem(List<?> items) {
         try {
             if (!Settings.SMART_LOUDNESS.get()) return null;
             for (Object item : items) {
                 if (isSmartLoudnessItem(item)) return null;
             }
+
+            // No command, so the app only closes the menu when the item is clicked.
             return MenuItem.newBuilder()
                     .setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
-                            .setText(MenuText.newBuilder().addRuns(MenuTextRun.newBuilder()
-                                    .setText(str("morphe_music_smart_loudness_title"))))
-                            .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_SETTINGS))
+                            .setText(MenuText.newBuilder()
+                                    .addRuns(MenuTextRun.newBuilder().setText(str("morphe_music_smart_loudness_title"))))
+                            .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_SETTINGS_MATERIAL))
                             .setMorpheSmartLoudness(true))
-                    .build().toByteArray();
+                    .build()
+                    .toByteArray();
         } catch (Exception ex) {
-            Logger.printException(() -> "getMenuItem failure", ex);
+            Logger.printException(() -> "getSmartLoudnessMenuItem failure", ex);
             return null;
         }
     }
 
-    public static List<?> appendMenuItem(List<?> items, Object item) {
-        var result = new ArrayList<Object>(items);
-        result.add(item);
-        return result;
+    /**
+     * Injection point.
+     *
+     * @param item The item of {@link #getSmartLoudnessMenuItem(List)}.
+     * @return The items with the Smart loudness item at the end.
+     */
+    public static List<?> addSmartLoudnessMenuItem(List<?> items, Object item) {
+        List<Object> newItems = new ArrayList<>(items);
+        newItems.add(item);
+        return newItems;
     }
 
+    /**
+     * Injection point.
+     * Called on the main thread when an item of a menu is clicked, before the app closes the menu.
+     */
     public static void onMenuItemClick(@Nullable Object item) {
         try {
             if (Settings.SMART_LOUDNESS.get() && isSmartLoudnessItem(item)) {
-                Utils.runOnMainThread(SmartLoudnessMenuPatch::showTargetDialog);
+                // After the menu is closed.
+                Utils.runOnMainThread(SmartLoudnessMenuPatch::showDialog);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onMenuItemClick failure", ex);
         }
     }
 
-    private static void showTargetDialog() {
-        Activity activity = Utils.getActivity();
-        if (activity == null || activity.isFinishing() || !Settings.SMART_LOUDNESS.get()) return;
+    private static void showDialog() {
+        try {
+            Activity activity = Utils.getActivity();
+            if (activity == null) {
+                Logger.printException(() -> "No activity to show the Smart loudness dialog in");
+                return;
+            }
 
-        var dialog = CustomDialog.create(activity, str("morphe_music_smart_loudness_title"),
-                null, null, str("morphe_settings_close"), () -> {}, null, null, null, false);
-        var scroll = new ScrollView(activity);
-        var content = new LinearLayout(activity);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, 0, 0, Dim.dp16);
-        scroll.addView(content);
-        dialog.second.addView(scroll, 1);
+            LinearLayout content = new LinearLayout(activity);
+            content.setOrientation(LinearLayout.VERTICAL);
+            content.setPadding(0, 0, 0, Dim.dp16);
 
-        var targetRow = new LinearLayout(activity);
-        var targetLabel = label(activity, str("morphe_music_smart_loudness_target_title"), 16);
+            addTargetViews(activity, content);
+            addGainViews(activity, content);
+
+            ScrollView scroll = new ScrollView(activity);
+            scroll.addView(content);
+            LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
+
+            new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_music_smart_loudness_title"))
+                    .addContent(scroll, scrollParams)
+                    .setOkButton(str("morphe_settings_close"))
+                    .show();
+        } catch (Exception ex) {
+            Logger.printException(() -> "showDialog failure", ex);
+        }
+    }
+
+    private static void addTargetViews(Context context, LinearLayout content) {
+        LinearLayout targetRow = new LinearLayout(context);
+        TextView targetLabel = label(context, str("morphe_music_smart_loudness_target_title"), TEXT_SIZE_TITLE);
         targetLabel.setTypeface(Typeface.DEFAULT_BOLD);
         targetRow.addView(targetLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        var targetValue = label(activity, str("morphe_music_smart_loudness_target_value", SmartLoudnessPatch.target()), 16);
+        TextView targetValue = label(context, targetText(SmartLoudnessPatch.target()), TEXT_SIZE_TITLE);
         targetRow.addView(targetValue);
         content.addView(targetRow);
 
-        var slider = new SeekBar(activity);
+        SeekBar slider = new SeekBar(context);
         slider.setContentDescription(str("morphe_music_smart_loudness_target_title"));
         slider.setMax(SmartLoudnessPatch.MAX_TARGET - SmartLoudnessPatch.MIN_TARGET);
         slider.setProgress(SmartLoudnessPatch.target() - SmartLoudnessPatch.MIN_TARGET);
@@ -119,54 +173,65 @@ public final class SmartLoudnessMenuPatch {
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 if (!fromUser) return;
-                int target = SmartLoudnessPatch.MIN_TARGET + progress;
+                final int target = SmartLoudnessPatch.MIN_TARGET + progress;
                 Settings.SMART_LOUDNESS_TARGET.save(target);
-                targetValue.setText(str("morphe_music_smart_loudness_target_value", target));
+                targetValue.setText(targetText(target));
             }
 
-            @Override public void onStartTrackingTouch(SeekBar bar) {}
-            @Override public void onStopTrackingTouch(SeekBar bar) {}
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+            }
         });
         content.addView(slider);
 
-        var limits = new LinearLayout(activity);
-        limits.addView(label(activity, str("morphe_music_smart_loudness_target_value",
-                SmartLoudnessPatch.MIN_TARGET), 12), new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        var maxLabel = label(activity, str("morphe_music_smart_loudness_target_value",
-                SmartLoudnessPatch.MAX_TARGET), 12);
+        LinearLayout limits = new LinearLayout(context);
+        limits.addView(label(context, targetText(SmartLoudnessPatch.MIN_TARGET), TEXT_SIZE_CAPTION),
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        TextView maxLabel = label(context, targetText(SmartLoudnessPatch.MAX_TARGET), TEXT_SIZE_CAPTION);
         maxLabel.setGravity(Gravity.END);
         limits.addView(maxLabel);
         content.addView(limits);
+    }
 
-        var gainLabel = label(activity, str("morphe_music_smart_loudness_max_gain"), 16);
+    private static void addGainViews(Activity activity, LinearLayout content) {
+        TextView gainLabel = label(activity, str("morphe_music_smart_loudness_max_gain"), TEXT_SIZE_TITLE);
         gainLabel.setTypeface(Typeface.DEFAULT_BOLD);
         gainLabel.setPadding(0, Dim.dp16, 0, 0);
         content.addView(gainLabel);
 
-        var gains = new RadioGroup(activity);
-        gains.setOrientation(activity.getResources().getConfiguration().fontScale >= 1.5f
-                ? RadioGroup.VERTICAL : RadioGroup.HORIZONTAL);
-        var warning = label(activity, "", 14);
+        TextView warning = label(activity, "", TEXT_SIZE_BODY);
         warning.setPadding(0, 0, 0, Dim.dp8);
         warning.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        for (int gain : new int[]{SmartLoudnessPatch.DEFAULT_MAX_GAIN_DB, 6, SmartLoudnessPatch.MAX_GAIN_DB}) {
-            var button = new RadioButton(activity);
-            button.setId(View.generateViewId());
+
+        RadioGroup gains = new RadioGroup(activity);
+        gains.setOrientation(activity.getResources().getConfiguration().fontScale >= LARGE_FONT_SCALE
+                ? RadioGroup.VERTICAL
+                : RadioGroup.HORIZONTAL);
+        final int[] buttonIds = new int[SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB.length];
+        for (int i = 0; i < buttonIds.length; i++) {
+            final int gain = SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB[i];
+            RadioButton button = new RadioButton(activity);
+            final int buttonId = View.generateViewId();
+            buttonIds[i] = buttonId;
+            button.setId(buttonId);
             button.setText(str("morphe_music_smart_loudness_gain_value", gain));
             button.setTextColor(ThemeUtils.getDialogTextColor());
             gains.addView(button);
-            if (gain == SmartLoudnessPatch.maximumGainDb()) gains.check(button.getId());
+            if (gain == SmartLoudnessPatch.maximumGainDb()) gains.check(buttonId);
+
             button.setOnClickListener(view -> {
                 Runnable apply = () -> {
                     Settings.SMART_LOUDNESS_MAX_GAIN.save(gain);
-                    gains.check(button.getId());
+                    gains.check(buttonId);
                     updateGainWarning(warning);
                 };
                 if (needsHighGainConfirmation(gain)) {
-                    int saved = SmartLoudnessPatch.maximumGainDb();
-                    int index = (saved - SmartLoudnessPatch.DEFAULT_MAX_GAIN_DB) / 3;
-                    gains.check(gains.getChildAt(index).getId());
+                    // Keep the saved option checked until the gain is confirmed.
+                    gains.check(buttonIds[indexOfGainOption(SmartLoudnessPatch.maximumGainDb())]);
                     confirmHighGain(activity, gain, apply);
                 } else {
                     apply.run();
@@ -177,49 +242,63 @@ public final class SmartLoudnessMenuPatch {
         content.addView(warning);
         updateGainWarning(warning);
 
-        var limit = new Switch(activity);
-        limit.setText(str("morphe_music_smart_loudness_auto_limit"));
-        limit.setTextColor(ThemeUtils.getDialogTextColor());
-        limit.setMinHeight(Dim.dp48);
-        limit.setSwitchPadding(Dim.dp8);
-        limit.setChecked(Settings.SMART_LOUDNESS_AUTO_LIMIT.get());
-        limit.setOnClickListener(view -> {
-            final boolean checked = limit.isChecked();
+        Switch autoLimit = new Switch(activity);
+        autoLimit.setText(str("morphe_music_smart_loudness_auto_limit"));
+        autoLimit.setTextColor(ThemeUtils.getDialogTextColor());
+        autoLimit.setMinHeight(Dim.dp48);
+        autoLimit.setSwitchPadding(Dim.dp8);
+        autoLimit.setChecked(Settings.SMART_LOUDNESS_AUTO_LIMIT.get());
+        autoLimit.setOnClickListener(view -> {
+            final boolean checked = autoLimit.isChecked();
             Runnable apply = () -> {
                 Settings.SMART_LOUDNESS_AUTO_LIMIT.save(checked);
-                limit.setChecked(checked);
+                autoLimit.setChecked(checked);
                 updateGainWarning(warning);
             };
             final int gain = SmartLoudnessPatch.maximumGainDb();
             if (!checked && needsHighGainConfirmation(gain)) {
-                limit.setChecked(true);
+                // Keep it on until the gain is confirmed.
+                autoLimit.setChecked(true);
                 confirmHighGain(activity, gain, apply);
             } else {
                 apply.run();
             }
         });
-        content.addView(limit);
-        content.addView(label(activity, str("morphe_music_smart_loudness_auto_limit_summary"), 14));
-        Utils.showDialog(activity, dialog.first);
+        content.addView(autoLimit);
+        content.addView(label(activity, str("morphe_music_smart_loudness_auto_limit_summary"), TEXT_SIZE_BODY));
+    }
+
+    private static int indexOfGainOption(int gain) {
+        for (int i = 0; i < SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB.length; i++) {
+            if (SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB[i] == gain) return i;
+        }
+        return 0;
     }
 
     private static boolean needsHighGainConfirmation(int gain) {
         return gain > SmartLoudnessPatch.DEFAULT_MAX_GAIN_DB && gain > Settings.SMART_LOUDNESS_CONFIRMED_GAIN.get();
     }
 
-    private static void confirmHighGain(Activity activity, int gain, Runnable apply) {
-        var confirmation = CustomDialog.create(activity, str("morphe_music_smart_loudness_max_gain"),
-                str("morphe_music_smart_loudness_confirm_gain", gain), null, null, () -> {
+    private static void confirmHighGain(Context context, int gain, Runnable apply) {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_smart_loudness_max_gain"))
+                .setMessage(str("morphe_music_smart_loudness_confirm_gain", gain))
+                .setOkButton(() -> {
                     Settings.SMART_LOUDNESS_CONFIRMED_GAIN.save(gain);
                     apply.run();
-                }, () -> {}, null, null, false);
-        Utils.showDialog(activity, confirmation.first);
+                })
+                .setCancelButton()
+                .show();
     }
 
-    private static TextView label(Context context, String text, int size) {
-        var view = new TextView(context);
+    private static String targetText(int target) {
+        return str("morphe_music_smart_loudness_target_value", target);
+    }
+
+    private static TextView label(Context context, String text, int textSizeSp) {
+        TextView view = new TextView(context);
         view.setText(text);
-        view.setTextSize(size);
+        view.setTextSize(textSizeSp);
         view.setTextColor(ThemeUtils.getDialogTextColor());
         return view;
     }
@@ -227,6 +306,7 @@ public final class SmartLoudnessMenuPatch {
     private static void updateGainWarning(TextView warning) {
         warning.setText(str("morphe_music_smart_loudness_gain_warning", SmartLoudnessPatch.effectiveMaxGainDb()));
         warning.setVisibility(SmartLoudnessPatch.maximumGainDb() > SmartLoudnessPatch.DEFAULT_MAX_GAIN_DB
-                ? View.VISIBLE : View.GONE);
+                ? View.VISIBLE
+                : View.GONE);
     }
 }

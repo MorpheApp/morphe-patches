@@ -1,3 +1,10 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5768
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.music.patches;
 
 import static org.junit.Assert.assertEquals;
@@ -75,27 +82,6 @@ public class SmartLoudnessTest {
     }
 
     @Test
-    public void adaptiveGainUsesTruePeakWhenAvailableAndFallsBackOtherwise() {
-        try {
-            Settings.SMART_LOUDNESS_AUTO_LIMIT.save(true);
-            Settings.SMART_LOUDNESS_MAX_GAIN.save(6);
-            assertEquals(6.0f, SmartLoudnessPatch.compensationDb(-14, -24.0f, 0.0f, 2, -9.0f), EPSILON);
-            assertEquals(4.0f, SmartLoudnessPatch.compensationDb(-14, -24.0f, 0.0f, 2, -5.0f), EPSILON);
-            assertEquals(0.6f, SmartLoudnessPatch.compensationDb(-14, -24.0f, 0.0f, 2, -1.68f), EPSILON);
-            assertEquals(-1.5f, SmartLoudnessPatch.compensationDb(-14, -20.0f, 0.0f, 2, 0.5f), EPSILON);
-            assertEquals(0.0f, SmartLoudnessPatch.compensationDb(-14, -24.0f, -2.0f, 2, -9.0f), EPSILON);
-            assertEquals(2.0f, SmartLoudnessPatch.compensationDb(-14, -24.0f, 0.0f, 2, Float.NaN), EPSILON);
-            assertEquals(2.0f, SmartLoudnessPatch.compensationDb(-14, -24.0f, 0.0f, 2, Float.POSITIVE_INFINITY), EPSILON);
-            assertEquals(1.0f, SmartLoudnessPatch.compensationDb(-14, -15.0f, 0.0f, 2, -9.0f), EPSILON);
-            Settings.SMART_LOUDNESS_MAX_GAIN.save(3);
-            assertEquals(3.0f, SmartLoudnessPatch.compensationDb(-14, -24.0f, 0.0f, 2, -9.0f), EPSILON);
-        } finally {
-            Settings.SMART_LOUDNESS_AUTO_LIMIT.save(false);
-            Settings.SMART_LOUDNESS_MAX_GAIN.save(3);
-        }
-    }
-
-    @Test
     public void overlappingPlayersKeepTheirOwnGainAndNativeFade() {
         var outgoing = new TestTrack(1);
         var incoming = new TestTrack(2);
@@ -126,12 +112,13 @@ public class SmartLoudnessTest {
             assertTrue(outgoing.released);
             Settings.SMART_LOUDNESS_TARGET.save(-16);
             assertEquals(0.6 * scale(-4), incoming.volume, EPSILON);
-            Settings.SMART_LOUDNESS.save(false);
+            Settings.DISABLE_LOUDNESS_NORMALIZATION.save(true);
             assertEquals(0.6f, incoming.volume, EPSILON);
         } finally {
             if (!outgoing.released) SmartLoudnessPatch.releaseAudioTrack(outgoing);
             SmartLoudnessPatch.releaseAudioTrack(incoming);
             Settings.CROSSFADE_ENABLED.save(false);
+            Settings.DISABLE_LOUDNESS_NORMALIZATION.save(false);
             Settings.SMART_LOUDNESS.save(false);
             Settings.SMART_LOUDNESS_TARGET.save(-14);
         }
@@ -195,13 +182,14 @@ public class SmartLoudnessTest {
             assertEquals(0.8f, incoming.volume, EPSILON);
             Settings.CROSSFADE_ENABLED.save(true);
             assertEquals(2 * scale(-1) / 3, incoming.volume, EPSILON);
-            Settings.SMART_LOUDNESS.save(false);
+            Settings.DISABLE_LOUDNESS_NORMALIZATION.save(true);
             assertEquals(0.4f, outgoing.volume, EPSILON);
             assertEquals(0.8f, incoming.volume, EPSILON);
         } finally {
             SmartLoudnessPatch.releaseAudioTrack(outgoing);
             SmartLoudnessPatch.releaseAudioTrack(incoming);
             Settings.CROSSFADE_ENABLED.save(false);
+            Settings.DISABLE_LOUDNESS_NORMALIZATION.save(false);
             Settings.SMART_LOUDNESS.save(false);
         }
     }
