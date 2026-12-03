@@ -1,12 +1,11 @@
 /*
  * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
  * https://github.com/MorpheApp/morphe-patches/pull/3837
  * https://github.com/MorpheApp/morphe-patches/pull/3891
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -188,7 +187,8 @@ public class TranslatedCaptionPensPatch {
         if (pens != null) {
             try {
                 if (pens.contains(Integer.parseInt(attributes.getValue("id")))) return "#ffffff";
-            } catch (NumberFormatException ignored) {
+            } catch (NumberFormatException ex) {
+                Logger.printDebug(() -> "Invalid pen id", ex);
                 // Leave the native default in place for an undefined pen.
             }
         }

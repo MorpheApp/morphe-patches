@@ -1,6 +1,9 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -85,6 +88,7 @@ public final class NekoCap {
                 tracks = readTracks(call("findCaptions", new JSONObject().put("videoId", requested)
                         .put("videoSource", 0)).getJSONArray("result"));
             } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not find community captions", ex);
                 tracks = List.of();
             }
             synchronized (NekoCap.class) {

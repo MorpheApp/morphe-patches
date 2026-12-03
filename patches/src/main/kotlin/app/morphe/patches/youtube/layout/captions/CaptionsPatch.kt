@@ -1,7 +1,7 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/5739
- * Additional adaptations from https://github.com/itolkien/morphe-universal-captions
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -32,8 +32,7 @@ val captionsPatch = patch(
     description = "Adds options to disable captions from being automatically enabled, " +
             "select a preferred and a secondary caption language, add more auto-translate languages, " +
             "show captions in stable blocks and in picture-in-picture, and copy the transcript. " +
-            "Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer. " +
-            "YouTube 21.30.216 also supports captions in the miniplayer and automatic hiding for known audio languages.",
+            "Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -128,20 +127,13 @@ val captionsPatch = patch(
             "morphe_copy_transcript_shorts_flyout",
         )
 
-        // Optional contributions describe themselves only when their UI is installed.
-        val hasTranscriptExport = resourceXml("AndroidManifest.xml").use { manifest ->
-            manifest.elements("application").first().elements("activity").any {
-                it.attribute("android:name") ==
-                        "app.morphe.extension.youtube.patches.captions.TranscriptExportActivity"
-            }
-        }
         val infoSections = linkedSetOf(
             "visibility", "languages", "bilingual", "stable", "appearance", "publisher",
         )
-        if (languages.any { it.key == "morphe_community_captions" }) {
+        if (is_21_15_or_greater) {
             infoSections += "community"
         }
-        if (hasTranscriptExport) infoSections += "export"
+        infoSections += "export"
         infoSections += listOf("playback", "limitations", "credit")
 
         PreferenceScreen.CAPTIONS.addPreferences(

@@ -17,6 +17,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.hookVideoStarted
@@ -47,7 +48,8 @@ internal val autoCaptionsPatch = patch(
             tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionVisibilityPreference",
         ))
 
-        if (supportedKnownCaptionLanguages()) {
+        // Known languages use the audio accepted for playback, which is hooked in 21.30+.
+        if (is_21_30_or_greater) {
             installKnownCaptionAudioHooks()
             settingsMenuCaptionGroup.add(NonInteractivePreference(
                 "morphe_caption_known_audio_languages",
@@ -62,8 +64,8 @@ internal val autoCaptionsPatch = patch(
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
 
-                val call = if (supportedKnownCaptionLanguages()) {
-                    installKnownCaptionDispatch(DefaultCaptionTrackFingerprint.originalMethod.returnType, index, register)
+                val call = if (is_21_30_or_greater) {
+                    installKnownCaptionDispatch(index, register)
                 } else {
                     "invoke-static { v$register }, $EXTENSION_CLASS->disableAutoCaptions(Z)Z"
                 }
@@ -75,7 +77,7 @@ internal val autoCaptionsPatch = patch(
                     """
                 )
 
-                if (!supportedKnownCaptionLanguages()) {
+                if (!is_21_30_or_greater) {
                     // Older targets still use the native selection reason recorded at method entry.
                     val reasonIndex = it.instructionMatches.first().index
                     val reasonRegister = getInstruction<TwoRegisterInstruction>(reasonIndex).registerA

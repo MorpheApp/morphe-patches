@@ -1,6 +1,9 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -25,6 +28,7 @@ import androidx.annotation.Nullable;
 import java.util.Arrays;
 import java.util.StringJoiner;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 
 /** Per-field overrides. An absent override leaves the native/publisher result intact. */
@@ -95,6 +99,7 @@ public final class CaptionAppearanceStyle {
                 if (value >= INHERIT && value <= field.max) style.values[field.ordinal()] = value;
             }
         } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid caption appearance style: " + setting, ex);
             return DEFAULT;
         }
         return style;

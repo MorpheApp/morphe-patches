@@ -1,3 +1,10 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
@@ -7,6 +14,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.misc.videoformat.HookAdaptiveFormatsFingerprint
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -16,10 +24,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21t
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -69,7 +77,7 @@ class CaptionOriginalLanguagePatchTest {
                 )
 
                 // The confirmed playback observer belongs to the narrower Known Languages hook.
-                if (!supportedKnownCaptionLanguages()) return@execute
+                if (!is_21_30_or_greater) return@execute
 
                 val stats = object : Fingerprint(strings = listOf("Null multiAudioTrackId")) {}
                 val trace = stats.classDef.methods.single { it.name == "patch_observeCaptionAudioFormat" }

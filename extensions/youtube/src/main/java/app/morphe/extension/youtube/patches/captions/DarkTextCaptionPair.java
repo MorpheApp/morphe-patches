@@ -1,9 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 package app.morphe.extension.youtube.patches.captions;
 
@@ -19,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+
+import app.morphe.extension.shared.Logger;
 
 /** Recognizes YTSubConverter's ExpandLineForDarkText output before native sampling. */
 public final class DarkTextCaptionPair {
@@ -224,6 +226,7 @@ public final class DarkTextCaptionPair {
         try {
             return Integer.parseInt(value.substring(1), 16);
         } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid pen color: " + value + "", ex);
             return -1;
         }
     }
@@ -232,6 +235,7 @@ public final class DarkTextCaptionPair {
         try {
             return Integer.parseInt(element.getAttribute(name));
         } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid number: " + name + "", ex);
             return -1;
         }
     }

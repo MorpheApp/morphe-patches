@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 
 import java.util.Map;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
@@ -55,6 +56,8 @@ public class AuthUtils {
         if (newlyPageIDHeaderValue != null && !pageId.equals(newlyPageIDHeaderValue)) {
             pageId = newlyPageIDHeaderValue;
             accountEpoch = new Object();
+
+            Logger.printDebug(() -> "new PageID Header value loaded: " + newlyPageIDHeaderValue);
         }
     }
 

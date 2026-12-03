@@ -1,9 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -51,6 +51,7 @@ import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field;
 
@@ -223,7 +224,8 @@ public final class NativeCaptionFormatting {
             try {
                 edgeColor = Color.parseColor(rawEdgeColor);
                 edge = Math.min(edge, 4);
-            } catch (IllegalArgumentException ignored) {
+            } catch (IllegalArgumentException ex) {
+                Logger.printDebug(() -> "Invalid pen edge color: " + rawEdgeColor + "", ex);
                 edge = 0;
             }
         } else {
@@ -272,7 +274,8 @@ public final class NativeCaptionFormatting {
                 text.setSpan(new AuthorEdge(edge, Color.parseColor(pen.patch_getPenEdgeColor()),
                                 Math.min(255, opacity)),
                         0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            } catch (IllegalArgumentException ignored) {
+            } catch (IllegalArgumentException ex) {
+                Logger.printDebug(() -> "Invalid pen edge color", ex);
                 // Keep the native user edge if the authored color is invalid.
             }
         }
@@ -512,7 +515,8 @@ public final class NativeCaptionFormatting {
             if (hex.length() == 6 && !hex.startsWith("+")) {
                 try {
                     rgb = Integer.parseInt(hex, 16);
-                } catch (NumberFormatException ignored) {
+                } catch (NumberFormatException ex) {
+                    Logger.printDebug(() -> "Invalid segment background color: " + raw + "", ex);
                     // Keep the inherited color.
                 }
             }
@@ -636,7 +640,8 @@ public final class NativeCaptionFormatting {
                     case 7 -> Typeface.createFromAsset(context.getAssets(), "fonts/CarroisGothicSC-Regular.ttf");
                     default -> Fonts.DEFAULT;
                 };
-            } catch (RuntimeException ignored) {
+            } catch (RuntimeException ex) {
+                Logger.printDebug(() -> "Could not load caption font: " + id + "", ex);
                 // A missing optional asset should not affect cue parsing.
                 Fonts.families[id] = Fonts.DEFAULT;
             }
@@ -748,7 +753,8 @@ public final class NativeCaptionFormatting {
         try {
             int value = Integer.parseInt(raw);
             if (value >= 0 && value <= max) return value;
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid attribute: " + name + "", ex);
         }
         return fallback;
     }

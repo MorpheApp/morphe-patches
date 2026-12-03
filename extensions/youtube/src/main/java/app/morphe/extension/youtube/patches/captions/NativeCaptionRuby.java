@@ -1,9 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;

@@ -1,6 +1,9 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.settings.preference.captions;
@@ -13,6 +16,7 @@ import android.util.AttributeSet;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
 
 @SuppressWarnings({"unused", "deprecation"})
@@ -47,6 +51,7 @@ public final class CaptionAppearancePreference extends Preference {
             if (!bilingual.isEmpty()) values.put("bilingual_caption_style_profile", bilingual);
             return values.toString();
         } catch (JSONException ex) {
+            Logger.printInfo(() -> "Could not migrate caption appearance", ex);
             return migrated;
         }
     }
@@ -72,6 +77,7 @@ public final class CaptionAppearancePreference extends Preference {
             copyProfileValue(values, "caption_position", "bilingual_caption_position");
             return values.toString();
         } catch (JSONException ex) {
+            Logger.printInfo(() -> "Could not migrate caption appearance import", ex);
             // Let the normal import path handle an invalid backup.
             return settings;
         }

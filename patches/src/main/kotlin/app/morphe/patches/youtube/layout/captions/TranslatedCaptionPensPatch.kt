@@ -22,6 +22,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -54,13 +55,11 @@ internal val translatedCaptionPensPatch = patch(
         CaptionFileParserFingerprint.let {
             val trackField = it.instructionMatches[1].fieldReference
 
-            mutableClassDefBy(trackField.definingClass).apply {
-                addPatchInterface(
-                    EXTENSION_CAPTION_REQUEST_INTERFACE,
-                    "patch_getCaptionTrack",
-                    trackField
-                )
-            }
+            mutableClassDefBy(trackField.definingClass).addPatchInterface(
+                EXTENSION_CAPTION_REQUEST_INTERFACE,
+                "patch_getCaptionTrack",
+                trackField
+            )
 
             it.method.addInstruction(
                 0,
@@ -99,12 +98,11 @@ internal val translatedCaptionPensPatch = patch(
                 move-result p1
             """
         )
-        val penEdits = mutableListOf<() -> Unit>()
-        try {
+        // Publisher pen colors and script offsets are restored by the span builder of 21.15+.
+        if (is_21_15_or_greater) {
             val parser = TimedTextPenDefinitionFingerprint
             val fields = parser.instructionMatches
             val offset = fields[1].fieldReference
-            check(offset.definingClass == penLookup.returnType)
             val color = fields[5].getInstruction<OneRegisterInstruction>().registerA
             val attributes = fields[4].getInstruction<FiveRegisterInstruction>().registerC
 
@@ -119,33 +117,27 @@ internal val translatedCaptionPensPatch = patch(
                     methodCall(parameters = listOf(penLookup.returnType), returnType = "I",
                         location = MatchAfterImmediately()),
                     opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-                ),
+                )
             )
             val spanFields = spans.instructionMatches
             val builder = spanFields[1].getInstruction<FiveRegisterInstruction>().registerC
             val pen = spanFields[2].getInstruction<FiveRegisterInstruction>().registerC
             val scratch = spanFields[3].getInstruction<OneRegisterInstruction>().registerA
-            check(scratch != pen && scratch != builder && builder != pen)
-            penEdits.add {
-                parser.method.addInstructions(
-                    fields[6].index,
-                    """
-                        invoke-static { v$color, v$attributes }, $EXTENSION_CLASS->explicitForegroundColor(Ljava/lang/String;Lorg/xml/sax/Attributes;)Ljava/lang/String;
-                        move-result-object v$color
-                    """,
-                )
-                spans.method.addInstructionsAtControlFlowLabel(
-                    spanFields[2].index,
-                    """
-                        iget v$scratch, v$pen, $offset
-                        invoke-static { v$builder, v$scratch }, $EXTENSION_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V
-                    """,
-                )
-            }
-        } catch (e: Exception) {
-            penEdits.clear()
-            println("Caption pen restoration capability unavailable: ${e.message}")
+
+            parser.method.addInstructions(
+                fields[6].index,
+                """
+                    invoke-static { v$color, v$attributes }, $EXTENSION_CLASS->explicitForegroundColor(Ljava/lang/String;Lorg/xml/sax/Attributes;)Ljava/lang/String;
+                    move-result-object v$color
+                """
+            )
+            spans.method.addInstructionsAtControlFlowLabel(
+                spanFields[2].index,
+                """
+                    iget v$scratch, v$pen, $offset
+                    invoke-static { v$builder, v$scratch }, $EXTENSION_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V
+                """
+            )
         }
-        penEdits.forEach { it() }
     }
 }

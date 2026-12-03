@@ -1,7 +1,8 @@
 /*
  * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
  * https://github.com/MorpheApp/morphe-patches/pull/4149
- * Additional adaptations from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -17,9 +18,8 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
@@ -37,12 +37,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.util.logging.Logger
@@ -65,6 +60,10 @@ private const val EXTENSION_WINDOW_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Window;"
 private const val EXTENSION_VIEWPORT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/CaptionPosition$Viewport;"
+private const val EXTENSION_DARK_PAIR_CLASS =
+    "Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair;"
+private const val EXTENSION_DARK_PAIR_HISTORY_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair$TextHistory;"
 private const val EXTENSION_TIMELINE_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Timeline;"
 
@@ -157,15 +156,11 @@ internal val stableCaptionBlocksPatch = patch(
                 """
             )
 
-            val authoredBackground = getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type)
-                .matchAllOrNull()?.singleOrNull()
-            if (authoredBackground != null) {
-                val background = authoredBackground.instructionMatches
-                check(background[1].fieldReference == settingsField)
-                val style = background[2].fieldReference
-                val color = background[3].fieldReference
-                val opacity = background[5].fieldReference
-                check(style.type == color.definingClass && style.type == opacity.definingClass && color != opacity)
+            getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type).let {
+                val style = it.instructionMatches[2].fieldReference
+                val color = it.instructionMatches[3].fieldReference
+                val opacity = it.instructionMatches[5].fieldReference
+
                 addPatchInterface(
                     EXTENSION_CUE_INTERFACE,
                     "patch_hasAuthoredCaptionBackground",
@@ -184,7 +179,7 @@ internal val stableCaptionBlocksPatch = patch(
                         :absent
                         const/4 v0, 0x0
                         return v0
-                    """,
+                    """
                 )
             }
 
@@ -194,7 +189,7 @@ internal val stableCaptionBlocksPatch = patch(
                     $read v2, v0, $field
                     $read v3, v1, $field
                     if-ne v2, v3, :authored
-                """.trimIndent()
+                """
             }
             addPatchInterface(
                 EXTENSION_CUE_INTERFACE,
@@ -552,95 +547,8 @@ internal val stableCaptionBlocksPatch = patch(
                         return-object v1
                     """
                 )
-                run {
-                    fun unavailableDarkPair(reason: String) {
-                        check(!app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater) {
-                            "Required transparent caption history capability is missing: $reason"
-                        }
-                        Logger.getLogger(this::class.java.name).warning(reason)
-                    }
-                    val ext = "Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair;"
-                    val history = $$"Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair$TextHistory;"
-                    val code = sampler.implementation!!.instructions
-                    val searchCalls = code.indices.filter { index ->
-                        code[index].opcode == Opcode.INVOKE_VIRTUAL &&
-                            code[index].getReference<MethodReference>()?.let {
-                                it.parameterTypes == listOf("J", "Z") && it.returnType == "I"
-                            } == true
-                    }
-                    // Only the non-scrolling branch reads two decoded records after the final search.
-                    if (searchCalls.size != 2) unavailableDarkPair("Transparent caption capability unavailable: search count ${searchCalls.size}")
-                    if (searchCalls.size == 2) run darkPairHook@{
-                        val normalSearch = searchCalls.last()
-                        val search = code[normalSearch].getReference<MethodReference>()!!
-                        val argument = code[normalSearch - 1]
-                        if (code[searchCalls.first()].getReference<MethodReference>() != search ||
-                            argument.opcode != Opcode.CONST_4 ||
-                            (argument as NarrowLiteralInstruction).narrowLiteral != 0 ||
-                            (argument as OneRegisterInstruction).registerA !=
-                                (code[normalSearch] as FiveRegisterInstruction).registerF) {
-                            unavailableDarkPair("Transparent caption capability unavailable: normal search argument")
-                            return@darkPairHook
-                        }
-                        val reads = (searchCalls.last() + 3 until code.size).filter { index ->
-                            val item = code[index].getReference<MethodReference>()
-                            code[index].opcode == Opcode.INVOKE_INTERFACE &&
-                                item?.definingClass == "Ljava/util/List;" && item.name == "get" &&
-                                code.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT &&
-                                code.getOrNull(index + 2)?.opcode == Opcode.CHECK_CAST &&
-                                code.getOrNull(index + 3)?.getReference<MethodReference>()?.let {
-                                    it.definingClass == search.definingClass &&
-                                        it.parameterTypes == listOf("Ljava/lang/CharSequence;") &&
-                                        it.returnType == "Ljava/lang/CharSequence;"
-                                } == true
-                        }
-                        if (reads.size != 2) {
-                            unavailableDarkPair("Transparent caption capability unavailable: decoded read count ${reads.size}")
-                            return@darkPairHook
-                        }
-                        val first = code[reads.first()] as FiveRegisterInstruction
-                        val second = code[reads.last()] as FiveRegisterInstruction
-                        val textRead = code[reads.first() - 1]
-                        val text = textRead.getReference<FieldReference>() ?: run { unavailableDarkPair("Missing history/window operand"); return@darkPairHook }
-                        if (textRead.opcode != Opcode.IGET_OBJECT ||
-                            (textRead as TwoRegisterInstruction).registerA != first.registerC ||
-                            first.registerC != second.registerC ||
-                            text.definingClass != search.definingClass) { unavailableDarkPair("Inconsistent history/window operand"); return@darkPairHook }
-                        val window = code.mapNotNull { it.getReference<FieldReference>() }
-                            .distinct().singleOrNull { it.type == search.definingClass } ?: run { unavailableDarkPair("Missing history/window operand"); return@darkPairHook }
-                        val nativeHistory = mutableClassDefBy(search.definingClass)
-                        val historyConstructor = nativeHistory.methods.singleOrNull {
-                            it.name == "<init>" && it.parameterTypes.take(3) == List(3) { "Ljava/util/List;" } &&
-                                it.parameterTypes.drop(3) in listOf(emptyList<String>(), listOf("Landroid/util/LruCache;"), listOf("Landroid/util/LruCache;", "Z"))
-                        } ?: run { unavailableDarkPair("Missing history/window operand"); return@darkPairHook }
-                        val fields = resolveCaptionHistoryFields(historyConstructor) ?: run {
-                            unavailableDarkPair("Transparent caption capability unavailable: history constructor")
-                            return@darkPairHook
-                        }
-                        if (fields[2] != text) { unavailableDarkPair("Inconsistent history/window operand"); return@darkPairHook }
-                        val windowConstructor = mutableClassDefBy(window.definingClass).methods.singleOrNull {
-                            it.name == "<init>" && it.parameterTypes.size == 3 &&
-                                it.parameterTypes.take(2) == listOf("I", search.definingClass)
-                        } ?: run { unavailableDarkPair("Missing history/window operand"); return@darkPairHook }
-                        val timelineConstructor = CaptionWindowsConstructorFingerprint.method
-                        val endWindow = windowConstructor.singleReturnIndex() ?: run { unavailableDarkPair("Missing history/window operand"); return@darkPairHook }
-                        val endTimeline = timelineConstructor.singleReturnIndex() ?: run { unavailableDarkPair("Missing history/window operand"); return@darkPairHook }
-                        listOf("patch_getDarkPairStarts", "patch_getDarkPairEnds", "patch_getDarkPairText")
-                            .zip(fields).forEach { (name, field) ->
-                                nativeHistory.addPatchInterface(history, name, field)
-                            }
-                        windowConstructor.addInstructionsAtControlFlowLabel(endWindow,
-                            "invoke-static/range { p1 .. p2 }, $ext->bind(I${history})V")
-                        timelineConstructor.addInstructionsAtControlFlowLabel(endTimeline,
-                            "invoke-static {}, $ext->finish()V")
-                        reads.asReversed().forEach { index ->
-                            val call = code[index] as FiveRegisterInstruction
-                            sampler.replaceInstruction(index, "invoke-static { v${call.registerC}, v${call.registerD} }, " +
-                                "$ext->sampleText(Ljava/util/List;I)Ljava/lang/Object;")
-                        }
-                        setExtensionIsPatchIncluded(ext)
-                    }
-                }
+                hookDarkTextCaptionPair(sampler)
+
                 methods.add(sampler.cloneMutable(name = "patch_getOriginalCaptions"))
 
                 sampler.addInstructions(
@@ -662,83 +570,46 @@ internal val stableCaptionBlocksPatch = patch(
     }
 }
 
-private fun com.android.tools.smali.dexlib2.iface.Method.singleReturnIndex(): Int? =
-    implementation?.instructions?.withIndex()?.filter { it.value.opcode == Opcode.RETURN_VOID }
-        ?.singleOrNull()?.index
+/**
+ * Dark text that follows a transparent caption is shown with the text it replaces.
+ */
+private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
+    val reads = getCaptionSamplerTextReadsFingerprint(sampler).instructionMatches
+    val windowType = reads[0].fieldReference.definingClass
+    val historyType = reads[2].methodReference.definingClass
 
-/** Identifies start, end and text lists by the source of each constructor assignment. */
-private fun resolveCaptionHistoryFields(constructor: com.android.tools.smali.dexlib2.iface.Method): List<FieldReference>? {
-    val receiver = constructor.p0Register
-    val origins = mutableMapOf(receiver + 1 to 0, receiver + 2 to 1, receiver + 3 to 2)
-    val fields = mutableMapOf<Int, FieldReference>()
-    // Newer histories retain a native decode cache and its enable flag after the three lists.
-    // They are passed through unchanged; neither field is part of the text/timing identity.
-    val auxiliary = constructor.parameterTypes.drop(3).mapIndexed { index, type ->
-        receiver + 4 + index to type.toString()
-    }.toMap().toMutableMap()
-    val auxiliaryFields = mutableSetOf<FieldReference>()
-    var wrapped: Int? = null
-    val code = constructor.implementation?.instructions ?: return null
-    for (instruction in code) {
-        if (wrapped != null && instruction.opcode != Opcode.MOVE_RESULT_OBJECT) return null
-        when (instruction.opcode) {
-            Opcode.INVOKE_DIRECT -> {
-                val call = instruction as? FiveRegisterInstruction ?: return null
-                val method = instruction.getReference<MethodReference>() ?: return null
-                if (call.registerCount != 1 || call.registerC != receiver ||
-                    method.definingClass != "Ljava/lang/Object;" || method.name != "<init>") return null
-            }
-            Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16 -> {
-                val move = instruction as? TwoRegisterInstruction ?: return null
-                if (move.registerA == receiver) return null
-                val origin = origins[move.registerB]
-                val auxiliaryType = auxiliary[move.registerB]
-                if (origin != null) {
-                    origins[move.registerA] = origin
-                    auxiliary.remove(move.registerA)
-                } else {
-                    if (auxiliaryType == null || auxiliaryType == "Z") return null
-                    auxiliary[move.registerA] = auxiliaryType
-                    origins.remove(move.registerA)
+    getCaptionTextHistoryConstructorFingerprint(historyType).let {
+        mutableClassDefBy(historyType).apply {
+            listOf("patch_getDarkPairStarts", "patch_getDarkPairEnds", "patch_getDarkPairText")
+                .zip(listOf(2, 5, 8)).forEach { (name, index) ->
+                    addPatchInterface(EXTENSION_DARK_PAIR_HISTORY_INTERFACE, name, it.instructionMatches[index].fieldReference)
                 }
-            }
-            Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE -> {
-                val method = instruction.getReference<MethodReference>() ?: return null
-                if (method.definingClass !in setOf("Ljava/util/Collections;", "Lj$/util/DesugarCollections;") ||
-                    method.name != "unmodifiableList" || method.parameterTypes != listOf("Ljava/util/List;") ||
-                    method.returnType != "Ljava/util/List;") return null
-                val argument = when (instruction) {
-                    is FiveRegisterInstruction -> instruction.registerC
-                    is RegisterRangeInstruction -> instruction.startRegister
-                    else -> return null
-                }
-                wrapped = origins[argument] ?: return null
-            }
-            Opcode.MOVE_RESULT_OBJECT -> {
-                val dest = (instruction as? OneRegisterInstruction)?.registerA ?: return null
-                if (dest == receiver) return null
-                origins[dest] = wrapped ?: return null
-                auxiliary.remove(dest)
-                wrapped = null
-            }
-            Opcode.IPUT_OBJECT, Opcode.IPUT_BOOLEAN -> {
-                val store = instruction as? TwoRegisterInstruction ?: return null
-                val field = store.getReference<FieldReference>() ?: return null
-                if (store.registerB != receiver || field.definingClass != constructor.definingClass) return null
-                val origin = origins[store.registerA]
-                if (origin != null) {
-                    if (instruction.opcode != Opcode.IPUT_OBJECT || field.type != "Ljava/util/List;" ||
-                        field in fields.values || fields.put(origin, field) != null) return null
-                } else {
-                    val type = auxiliary[store.registerA] ?: return null
-                    if (field.type != type || (instruction.opcode == Opcode.IPUT_BOOLEAN) != (type == "Z") ||
-                        !auxiliaryFields.add(field)) return null
-                }
-            }
-            Opcode.RETURN_VOID -> return if (fields.size == 3 &&
-                auxiliaryFields.size == constructor.parameterTypes.size - 3) List(3) { fields.getValue(it) } else null
-            else -> return null
         }
     }
-    return null
+
+    getCaptionTimelineWindowConstructorFingerprint(windowType, historyType).method.apply {
+        addInstructionsAtControlFlowLabel(
+            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+            "invoke-static/range { p1 .. p2 }, $EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY_INTERFACE)V"
+        )
+    }
+
+    CaptionWindowsConstructorFingerprint.method.apply {
+        addInstructionsAtControlFlowLabel(
+            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+            "invoke-static {}, $EXTENSION_DARK_PAIR_CLASS->finish()V"
+        )
+    }
+
+    listOf(reads[4], reads[8]).forEach { read ->
+        val call = read.getInstruction<FiveRegisterInstruction>()
+
+        sampler.replaceInstruction(
+            read.index,
+            "invoke-static { v${call.registerC}, v${call.registerD} }, " +
+                    "$EXTENSION_DARK_PAIR_CLASS->sampleText(Ljava/util/List;I)Ljava/lang/Object;"
+        )
+    }
+
+    setExtensionIsPatchIncluded(EXTENSION_DARK_PAIR_CLASS)
 }

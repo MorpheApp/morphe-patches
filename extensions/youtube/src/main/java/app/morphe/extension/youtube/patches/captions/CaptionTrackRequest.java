@@ -1,11 +1,10 @@
 /*
  * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
  * https://github.com/MorpheApp/morphe-patches/pull/5226
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -24,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
@@ -228,7 +228,8 @@ public final class CaptionTrackRequest {
         if (!(value instanceof Number) && !(value instanceof String)) return fallback;
         try {
             return Long.parseLong(value.toString());
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid caption event time: " + key + "", ex);
             return fallback;
         }
     }

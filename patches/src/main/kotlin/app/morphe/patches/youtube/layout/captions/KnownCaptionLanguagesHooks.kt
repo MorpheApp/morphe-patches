@@ -1,6 +1,9 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.patches.youtube.layout.captions
@@ -15,26 +18,20 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
-import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.util.findMethodFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val KNOWN_LANGUAGES =
     "Lapp/morphe/extension/youtube/patches/captions/KnownCaptionLanguages;"
@@ -53,60 +50,23 @@ private const val SABR_AUDIO_FORMAT =
 private const val AUDIO_MODEL =
     $$"Lapp/morphe/extension/youtube/patches/captions/KnownCaptionLanguages$AudioModel;"
 
-private data class KnownCaptionCapability(
-    val dispatchIndex: Int,
-    val dispatchRegister: Int,
-    val audio: List<() -> Unit>,
-    val dispatch: List<() -> Unit>,
-    val dispatchCall: String,
-)
-
-// Fingerprint original methods are tied to the current patch input. Never reuse a plan for another APK.
-private var knownCaptionCapability: KnownCaptionCapability? = null
-private var knownCaptionCapabilityOwner: MethodReference? = null
-
-private fun resolveKnownCaptionCapability(): KnownCaptionCapability? {
-    if (!is_21_30_or_greater) return null
-    val dispatcher = SubtitleManagerFingerprint.originalMethod
-    if (knownCaptionCapabilityOwner === dispatcher) return knownCaptionCapability
-    knownCaptionCapabilityOwner = dispatcher
-    knownCaptionCapability = null
-    try {
-        val audio = mutableListOf<() -> Unit>()
-        val dispatch = mutableListOf<() -> Unit>()
-        val last = SubtitleManagerFingerprint.instructionMatches.last()
-        val register = last.getInstruction<OneRegisterInstruction>().registerA
-        prepareKnownCaptionAudioHooks(audio)
-        val call = prepareKnownCaptionDispatch(DefaultCaptionTrackFingerprint.originalMethod.returnType,
-            last.index, register, dispatch)
-        knownCaptionCapability = KnownCaptionCapability(last.index, register, audio, dispatch, call)
-    } catch (e: Exception) {
-        println("Known caption languages capability unavailable: ${e.message}")
-    }
-    return knownCaptionCapability
-}
-
-internal fun supportedKnownCaptionLanguages(): Boolean {
-    if (!is_21_30_or_greater) return false
-    checkNotNull(resolveKnownCaptionCapability()) {
-        "Required Known languages audio/dispatcher capability is missing on YouTube 21.30+"
-    }
-    return true
-}
-
+/**
+ * Installs the hooks of the audio that is accepted for playback, which is the evidence
+ * of the audio language. Requires YouTube 21.30+.
+ */
 internal fun installKnownCaptionAudioHooks() {
-    checkNotNull(resolveKnownCaptionCapability()).audio.forEach { it() }
+    hookPlaybackAudioFormat()
+    hookAcceptedAudioBuffer()
 }
 
-internal fun installKnownCaptionDispatch(trackType: String, index: Int, resultRegister: Int): String {
-    val capability = checkNotNull(resolveKnownCaptionCapability())
-    check(trackType == DefaultCaptionTrackFingerprint.originalMethod.returnType &&
-            index == capability.dispatchIndex && resultRegister == capability.dispatchRegister)
-    capability.dispatch.forEach { it() }
-    return capability.dispatchCall
-}
-
-private fun prepareKnownCaptionDispatch(trackType: String, index: Int, resultRegister: Int, edits: MutableList<() -> Unit>): String {
+/**
+ * Hooks the native caption events of the subtitle manager. Requires YouTube 21.30+.
+ *
+ * @return The call that decides if the captions of an event are disabled,
+ *         for the subtitle manager method at [index] with the result in [resultRegister].
+ */
+internal fun installKnownCaptionDispatch(index: Int, resultRegister: Int): String {
+    val trackType = DefaultCaptionTrackFingerprint.originalMethod.returnType
     val dispatcher = SubtitleManagerFingerprint
     val dispatcherMethod = dispatcher.method
     val eventType = dispatcherMethod.parameterTypes.single().toString()
@@ -121,7 +81,6 @@ private fun prepareKnownCaptionDispatch(trackType: String, index: Int, resultReg
         filters = listOf(fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = eventType, type = "Ljava/lang/String;")),
     ).instructionMatches.single().fieldReference
     val eventReason = dispatcher.instructionMatches.first().fieldReference
-    check(eventReason.definingClass == eventType)
     // The subtitle manager supplies the last constructor argument when producing native CC events.
     val eventCreator = Fingerprint(
         definingClass = dispatcher.classDef.type,
@@ -136,21 +95,15 @@ private fun prepareKnownCaptionDispatch(trackType: String, index: Int, resultReg
         ),
     ).instructionMatches
     val nonceGetter = eventCreator.first().methodReference
-    check(eventCreator[1].getInstruction<OneRegisterInstruction>().registerA ==
-            eventCreator[2].getInstruction<FiveRegisterInstruction>().registerG)
-    edits.add {
-        mutableClassDefBy(eventType).apply {
-            addPatchInterface(EVENT, "patch_captionPlaybackNonce", eventNonce)
-            addPatchInterface(EVENT, "patch_captionSelectionReason", eventReason)
-        }
+    mutableClassDefBy(eventType).apply {
+        addPatchInterface(EVENT, "patch_captionPlaybackNonce", eventNonce)
+        addPatchInterface(EVENT, "patch_captionSelectionReason", eventReason)
     }
-    edits.add {
-        dispatcher.classDef.addPatchInterface(DISPATCHER, "patch_captionPlaybackNonce", """
-            invoke-virtual { p0 }, $nonceGetter
-            move-result-object v0
-            return-object v0
-        """)
-    }
+    dispatcher.classDef.addPatchInterface(DISPATCHER, "patch_captionPlaybackNonce", """
+        invoke-virtual { p0 }, $nonceGetter
+        move-result-object v0
+        return-object v0
+    """)
 
     val builder = CaptionTrackBuilderSetterFingerprint("Null videoId")
     val builderVideoId = Fingerprint(
@@ -167,9 +120,7 @@ private fun prepareKnownCaptionDispatch(trackType: String, index: Int, resultReg
             fieldAccess(reference = builderVideoId, opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
         ),
     ).instructionMatches.first().fieldReference
-    edits.add {
-        mutableClassDefBy(trackType).addPatchInterface(CAPTION_TRACK, "patch_getCaptionTrackVideoId", trackVideoId)
-    }
+    mutableClassDefBy(trackType).addPatchInterface(CAPTION_TRACK, "patch_getCaptionTrackVideoId", trackVideoId)
 
     val forcedTrack = Fingerprint(
         definingClass = dispatcher.classDef.type,
@@ -199,45 +150,34 @@ private fun prepareKnownCaptionDispatch(trackType: String, index: Int, resultReg
     val registers = read.getInstruction<TwoRegisterInstruction>()
     val managerRegister = registers.registerB
     val remapRegister = registers.registerA
-    check(managerRegister != remapRegister && managerRegister < 16 && remapRegister < 16) {
-        "Unexpected audio-change caption remap register layout"
-    }
     // Preserve native lookup and its null result if the new audio has no matching caption track.
-    edits.add {
-        audioChange.method.addInstructions(read.index + 1, """
-            invoke-static { v$managerRegister, v$remapRegister }, $KNOWN_LANGUAGES->restoreSuppressedTrackForAudioChange($DISPATCHER$CAPTION_TRACK)$CAPTION_TRACK
-            move-result-object v$remapRegister
-            check-cast v$remapRegister, $trackType
-        """)
-    }
+    audioChange.method.addInstructions(read.index + 1, """
+        invoke-static { v$managerRegister, v$remapRegister }, $KNOWN_LANGUAGES->restoreSuppressedTrackForAudioChange($DISPATCHER$CAPTION_TRACK)$CAPTION_TRACK
+        move-result-object v$remapRegister
+        check-cast v$remapRegister, $trackType
+    """)
 
     val helper = "patch_disableKnownLanguageCaptions"
-    edits.add {
-        dispatcher.classDef.addPatchInterface(
-            DISPATCHER, "patch_dispatchCaptionEvent",
-            """
-                check-cast p1, $eventType
-                invoke-virtual { p0, p1 }, $dispatcherMethod
-                return-void
-            """
-        )
-    }
-    edits.add {
-        dispatcher.classDef.addMethod(
-            name = helper,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "Z",
-            parameters = listOf(eventType, trackType, "Z"),
-            smali = """
-            invoke-static { p2 }, $forcedTrack
-            move-result v0
-            invoke-static { p0, p1, p2, p3, v0 }, $AUTO_CAPTIONS->disableAutoCaptionsForTrack($DISPATCHER$EVENT${CAPTION_TRACK}ZZ)Z
-            move-result v0
-            return v0
-        """)
-    }
-    check(dispatcherMethod.p0Register < 15 && trackRegister < 16 && resultRegister < 16 &&
-            selectionStore.instructionMatches.last().index < index) { "Unexpected caption dispatcher register layout" }
+    dispatcher.classDef.addPatchInterface(
+        DISPATCHER, "patch_dispatchCaptionEvent",
+        """
+            check-cast p1, $eventType
+            invoke-virtual { p0, p1 }, $dispatcherMethod
+            return-void
+        """
+    )
+    dispatcher.classDef.addMethod(
+        name = helper,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "Z",
+        parameters = listOf(eventType, trackType, "Z"),
+        smali = """
+        invoke-static { p2 }, $forcedTrack
+        move-result v0
+        invoke-static { p0, p1, p2, p3, v0 }, $AUTO_CAPTIONS->disableAutoCaptionsForTrack($DISPATCHER$EVENT${CAPTION_TRACK}ZZ)Z
+        move-result v0
+        return v0
+    """)
     return "invoke-virtual { p0, p1, v$trackRegister, v$resultRegister }, " +
             "${dispatcher.classDef.type}->$helper($eventType${trackType}Z)Z"
 }
@@ -265,13 +205,10 @@ private object AudioSinkInputFormatFingerprint : Fingerprint(
     )
 )
 
-private const val FORMAT_ID =
-    $$"Lcom/google/android/apps/youtube/proto/streaming/FormatIdOuterClass$FormatId;"
+private const val FORMAT_ID = SABR_FORMAT_ID_CLASS
 private fun installSabrAudioFormat(
     formatTrack: FieldReference,
     builderTrack: FieldReference,
-    trackId: MethodReference,
-    edits: MutableList<() -> Unit>,
 ): FieldReference {
     val formatType = formatTrack.definingClass
     val builderType = builderTrack.definingClass
@@ -281,67 +218,37 @@ private fun installSabrAudioFormat(
     val formatId = ImmutableField(formatType, fieldName, FORMAT_ID, AccessFlags.PUBLIC.value, null, null, null)
     val builderId = ImmutableField(builderType, fieldName, FORMAT_ID, AccessFlags.PUBLIC.value, null, null, null)
 
-    val publish = Fingerprint(
-        parameters = listOf(formatType),
-        returnType = "V",
-        filters = listOf(
-            fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = FORMAT_ID),
-            methodCall(definingClass = formatType, name = "<init>", parameters = listOf(builderType)),
-        ),
-    )
+    val publish = getSabrFormatPublishFingerprint(formatType, builderType)
     // The parser is shared by video and audio. Only audio participates in caption identity.
     val parser = publish.classDef
     val parserId = publish.instructionMatches.first().fieldReference
-    val (holder, trackType, audioType) = parser.fields.flatMap { holder ->
-        val holderClass = classDefByOrNull(holder.type) ?: return@flatMap emptyList()
-        holderClass.fields.mapNotNull { trackType ->
-            val enum = classDefByOrNull(trackType.type) ?: return@mapNotNull null
-            if (!AccessFlags.ENUM.isSet(enum.accessFlags)) return@mapNotNull null
-            val audioType = Fingerprint(
-                definingClass = trackType.type,
-                name = "<clinit>",
-                filters = listOf(
-                    string("TRACK_TYPE_AUDIO"),
-                    methodCall(definingClass = trackType.type, name = "<init>", location = MatchAfterWithin(4)),
-                    fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = trackType.type,
-                        type = trackType.type, location = MatchAfterImmediately()),
-                ),
-            ).matchAllOrNull()?.singleOrNull()?.instructionMatches?.last()?.fieldReference
-                ?: return@mapNotNull null
-            Triple(holder, trackType, audioType)
-        }
-    }.single()
-    edits.add {
-        format.fields.add(formatId.toMutable())
-    }
-    edits.add {
-        builder.fields.add(builderId.toMutable())
-    }
+    val holder = publish.instructionMatches.last().fieldReference
+    val audioType = SabrTrackTypeEnumFingerprint.instructionMatches.last().fieldReference
+    val trackType = getSabrStreamTrackTypeFingerprint(holder.type, audioType.type)
+        .instructionMatches.first().fieldReference
+
+    format.fields.add(formatId.toMutable())
+    builder.fields.add(builderId.toMutable())
     val tag = "patch_tagSabrCaptionAudioFormat"
-    edits.add {
-        parser.addMethod(
-            name = tag,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "V",
-            parameters = listOf(formatType),
-            smali = """
-            iget-object v0, p0, $holder
-            iget-object v0, v0, $trackType
-            sget-object v1, $audioType
-            if-ne v0, v1, :done
-            iget-object v0, p0, $parserId
-            iput-object v0, p1, $formatId
-            :done
-            return-void
-        """)
-    }
-    val constructor = publish.instructionMatches.last()
+    parser.addMethod(
+        name = tag,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "V",
+        parameters = listOf(formatType),
+        smali = """
+        iget-object v0, p0, $holder
+        iget-object v0, v0, $trackType
+        sget-object v1, $audioType
+        if-ne v0, v1, :done
+        iget-object v0, p0, $parserId
+        iput-object v0, p1, $formatId
+        :done
+        return-void
+    """)
+    val constructor = publish.instructionMatches[1]
     val formatRegister = constructor.getInstruction<FiveRegisterInstruction>().registerC
-    check(publish.method.p0Register < 16 && formatRegister < 16)
-    edits.add {
-        publish.method.addInstruction(constructor.index + 1,
-            "invoke-virtual { p0, v$formatRegister }, ${parser.type}->$tag($formatType)V")
-    }
+    publish.method.addInstruction(constructor.index + 1,
+        "invoke-virtual { p0, v$formatRegister }, ${parser.type}->$tag($formatType)V")
 
     val init = Fingerprint(
         definingClass = formatType,
@@ -352,64 +259,40 @@ private fun installSabrAudioFormat(
     val initialized = init.instructionMatches.single()
     // The native constructor still uses the normalized language in the store's source register.
     val initName = "patch_initSabrCaptionFormat"
-    edits.add {
-        format.addMethod(
-            name = initName,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "V",
-            parameters = listOf(builderType),
-            smali = """
-            iget-object v0, p1, $builderId
-            iput-object v0, p0, $formatId
-            return-void
-        """)
-    }
-    check(init.method.p0Register < 15 &&
-            initialized.getInstruction<TwoRegisterInstruction>().registerB == init.method.p0Register)
-    edits.add {
-        init.method.addInstruction(initialized.index + 1,
-            "invoke-virtual { p0, p1 }, $formatType->$initName($builderType)V")
-    }
+    format.addMethod(
+        name = initName,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "V",
+        parameters = listOf(builderType),
+        smali = """
+        iget-object v0, p1, $builderId
+        iput-object v0, p0, $formatId
+        return-void
+    """)
+    init.method.addInstruction(initialized.index + 1,
+        "invoke-virtual { p0, p1 }, $formatType->$initName($builderType)V")
 
     // Format.buildUpon and both decoder PCM builders carry the same native language field.
-    val copy = Fingerprint(
-        returnType = "V",
-        filters = listOf(
-            fieldAccess(reference = formatTrack, opcode = Opcode.IGET_OBJECT),
-            fieldAccess(reference = builderTrack, opcode = Opcode.IPUT_OBJECT, location = MatchAfterImmediately()),
-        ),
-    ).matchAll()
-    check(copy.any { it.method.name == "<init>" && it.method.definingClass == builderType } &&
-            copy.count { it.method.name != "<init>" } >= 2) { "Missing native audio format copies" }
+    val copy = getSabrFormatCopyFingerprint(formatTrack, builderTrack).matchAll()
     val copyName = "patch_copySabrCaptionFormat"
-    edits.add {
-        builder.addMethod(
-            name = copyName,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "V",
-            parameters = listOf(formatType),
-            smali = """
-            iget-object v0, p1, $formatId
-            iput-object v0, p0, $builderId
-            return-void
-        """)
-    }
-    for (match in copy) {
-        val code = match.method.implementation!!.instructions.toList()
-        for (index in code.indices.reversed()) {
-            val put = code[index]
-            val get = code.getOrNull(index - 1)
-            if (put.opcode != Opcode.IPUT_OBJECT || (put as ReferenceInstruction).reference != builderTrack ||
-                get?.opcode != Opcode.IGET_OBJECT || (get as ReferenceInstruction).reference != formatTrack) continue
-            val input = get as TwoRegisterInstruction
-            val output = put as TwoRegisterInstruction
-            check(input.registerA == output.registerA && input.registerA != input.registerB &&
-                    output.registerA != output.registerB)
-            edits.add {
-                match.method.addInstruction(index + 1,
-                    "invoke-virtual { v${output.registerB}, v${input.registerB} }, $builderType->$copyName($formatType)V")
-            }
-        }
+    builder.addMethod(
+        name = copyName,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "V",
+        parameters = listOf(formatType),
+        smali = """
+        iget-object v0, p1, $formatId
+        iput-object v0, p0, $builderId
+        return-void
+    """)
+    copy.forEach { match ->
+        val input = match.instructionMatches[0].getInstruction<TwoRegisterInstruction>()
+        val output = match.instructionMatches[1].getInstruction<TwoRegisterInstruction>()
+
+        match.method.addInstruction(
+            match.instructionMatches[1].index + 1,
+            "invoke-virtual { v${output.registerB}, v${input.registerB} }, $builderType->$copyName($formatType)V"
+        )
     }
 
     // The sample queue deduplicates Formats before publishing them. Two SABR representations
@@ -421,49 +304,36 @@ private fun installSabrAudioFormat(
             fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterImmediately()),
             opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
             fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I", location = MatchAfterImmediately()),
-        ),
+        )
     )
     val sameFormat = equals.instructionMatches
     val other = sameFormat.first().getInstruction<OneRegisterInstruction>().registerA
     val first = sameFormat[1].getInstruction<TwoRegisterInstruction>().registerA
     val second = sameFormat.last().getInstruction<TwoRegisterInstruction>().registerA
-    check(first != second && first != other && second != other)
-    edits.add {
-        equals.method.addInstructions(sameFormat.first().index + 1, """
-            iget-object v$first, p0, $formatId
-            iget-object v$second, v$other, $formatId
-            if-eq v$first, v$second, :same
-            invoke-static { v$first, v$second }, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
-            move-result v$first
-            if-nez v$first, :same
-            return v$first
-            :same
-            nop
-        """)
-    }
+    equals.method.addInstructions(sameFormat.first().index + 1, """
+        iget-object v$first, p0, $formatId
+        iget-object v$second, v$other, $formatId
+        if-eq v$first, v$second, :same
+        invoke-static { v$first, v$second }, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+        move-result v$first
+        if-nez v$first, :same
+        return v$first
+        :same
+        nop
+    """)
     return formatId
 }
 
-private fun installAcceptedAudioBufferHook(edits: MutableList<() -> Unit>) {
+private fun hookAcceptedAudioBuffer() {
     val output = AudioSinkWriteFingerprint
     val matches = output.instructionMatches
     // The write-error path identifies the active configuration and its input format.
     // The sink drains the current buffer before replacing this configuration with a pending one.
     val error = AudioSinkInputFormatFingerprint
-    check(error.originalMethod == output.originalMethod)
     val errorMatches = error.instructionMatches
     val activeConfig = errorMatches[1].fieldReference
     val inputFormat = errorMatches[2].fieldReference
-    val configRead = errorMatches[1].getInstruction<TwoRegisterInstruction>()
-    val formatRead = errorMatches[2].getInstruction<TwoRegisterInstruction>()
-    val exception = errorMatches[3].getInstruction<FiveRegisterInstruction>()
-    check(configRead.registerB == output.method.p0Register &&
-            configRead.registerA == formatRead.registerB && formatRead.registerA == exception.registerE)
     val formatType = inputFormat.type
-    check(activeConfig.type == inputFormat.definingClass &&
-            errorMatches[3].methodReference.parameterTypes[1].toString() == formatType) {
-        "Audio write error does not refer to the active input format"
-    }
     val streamModel = FormatStreamModelToStringFingerprint
     val trackId = streamModel.originalMethod.findMethodFromToString("audioTrackId=")
 
@@ -493,7 +363,7 @@ private fun installAcceptedAudioBufferHook(edits: MutableList<() -> Unit>) {
                 location = MatchAfterImmediately()),
         )
     ).instructionMatches.last().fieldReference
-    val sabrFormat = installSabrAudioFormat(formatField, builderField, trackId, edits)
+    val sabrFormat = installSabrAudioFormat(formatField, builderField)
 
     // The native sink already resolves the MediaPeriod UID of its active configuration.
     val sinkTimeline = Fingerprint(
@@ -514,8 +384,6 @@ private fun installAcceptedAudioBufferHook(edits: MutableList<() -> Unit>) {
     val periodUid = sinkTimeline[2].fieldReference
     val getPeriod = sinkTimeline[3].methodReference
     val periodType = getPeriod.returnType
-    check(getPeriod.definingClass == timeline.type &&
-            getPeriod.parameterTypes[1].toString() == periodType)
     val indexOfPeriod = Fingerprint(
         definingClass = timeline.type,
         returnType = "I",
@@ -580,7 +448,6 @@ private fun installAcceptedAudioBufferHook(edits: MutableList<() -> Unit>) {
     ).instructionMatches
     val ownerCatalog = nativeLookup[0].fieldReference
     val catalogList = nativeLookup[1].fieldReference
-    check(ownerCatalog.type == catalogList.definingClass)
     val catalogMatcher = Fingerprint(
         definingClass = nativeLookup[2].methodReference.definingClass,
         name = nativeLookup[2].methodReference.name,
@@ -588,134 +455,119 @@ private fun installAcceptedAudioBufferHook(edits: MutableList<() -> Unit>) {
         filters = listOf(methodCall(opcode = Opcode.INVOKE_STATIC,
             parameters = listOf(FORMAT_ID, trackId.definingClass), returnType = "Z")),
     ).instructionMatches.single().methodReference
-    edits.add {
-        mutableClassDefBy(FORMAT_ID).addPatchInterface(SABR_AUDIO_FORMAT, "patch_matchesSabrAudioFormat", """
-            check-cast p1, ${trackId.definingClass}
-            invoke-static { p0, p1 }, $catalogMatcher
-            move-result v0
-            return v0
-        """, listOf(AUDIO_MODEL))
-    }
-    edits.add {
-        mutableClassDefBy(trackId.definingClass).addPatchInterface(AUDIO_MODEL, "patch_captionAudioTrackId", """
-            invoke-virtual { p0 }, $trackId
-            move-result-object v0
-            return-object v0
-        """)
-    }
+    mutableClassDefBy(FORMAT_ID).addPatchInterface(SABR_AUDIO_FORMAT, "patch_matchesSabrAudioFormat", """
+        check-cast p1, ${trackId.definingClass}
+        invoke-static { p0, p1 }, $catalogMatcher
+        move-result v0
+        return v0
+    """, listOf(AUDIO_MODEL))
+    mutableClassDefBy(trackId.definingClass).addPatchInterface(AUDIO_MODEL, "patch_captionAudioTrackId", """
+        invoke-virtual { p0 }, $trackId
+        move-result-object v0
+        return-object v0
+    """)
 
     val config = mutableClassDefBy(inputFormat.definingClass)
     val cachedNonce = ImmutableField(config.type, "patch_captionAudioNonce", "Ljava/lang/String;",
         AccessFlags.PRIVATE.value, null, null, null)
-    edits.add {
-        config.fields.add(cachedNonce.toMutable())
-    }
+    config.fields.add(cachedNonce.toMutable())
     val cachedOwner = ImmutableField(config.type, "patch_captionAudioOwner", ownerType,
         AccessFlags.PUBLIC.value, null, null, null)
-    edits.add {
-        config.fields.add(cachedOwner.toMutable())
-    }
+    config.fields.add(cachedOwner.toMutable())
     val ownerGetter = "patch_getCaptionAudioNonce"
-    edits.add {
-        config.addMethod(
-            name = ownerGetter,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "Ljava/lang/String;",
-            smali = """
-            iget-object v1, p0, $cachedNonce
-            if-nez v1, :done
-            iget-object v0, p0, $timeline
-            iget-object v1, p0, $periodUid
-            const/4 v5, 0x0
-            if-eqz v0, :unavailable
-            const/4 v5, 0x1
-            if-eqz v1, :unavailable
-            :resolve
-            const/4 v5, 0x2
-            invoke-virtual { v0, v1 }, $indexOfPeriod
-            move-result v2
-            if-ltz v2, :unavailable
-            new-instance v2, $periodType
-            invoke-direct { v2 }, $periodType-><init>()V
-            invoke-virtual { v0, v1, v2 }, $getPeriod
-            move-result-object v2
-            iget v2, v2, $windowIndex
-            new-instance v1, $windowType
-            invoke-direct { v1 }, $windowType-><init>()V
-            const-wide/16 v3, 0x0
-            invoke-virtual { v0, v2, v1, v3, v4 }, $getWindow
-            move-result-object v1
-            invoke-static { v1 }, $windowOwner
-            move-result-object v1
-            const/4 v5, 0x3
-            if-eqz v1, :unavailable
-            move-object v0, v1
-            iget-object v1, v1, $ownerNonce
-            const/4 v5, 0x4
-            if-eqz v1, :unavailable
-            iput-object v0, p0, $cachedOwner
-            :resolved
-            goto :cache
-            .catch Ljava/lang/RuntimeException; {:resolve .. :resolved} :failed
-            :failed
-            move-exception v0
-            const/4 v5, 0x5
-            :unavailable
-            invoke-static { v5 }, $PLAYBACK_TRACE->audioOwnerUnavailable(I)V
-            const-string v1, ""
-            :cache
-            iput-object v1, p0, $cachedNonce
-            :done
-            return-object v1
-        """)
-    }
+    config.addMethod(
+        name = ownerGetter,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "Ljava/lang/String;",
+        smali = """
+        iget-object v1, p0, $cachedNonce
+        if-nez v1, :done
+        iget-object v0, p0, $timeline
+        iget-object v1, p0, $periodUid
+        const/4 v5, 0x0
+        if-eqz v0, :unavailable
+        const/4 v5, 0x1
+        if-eqz v1, :unavailable
+        :resolve
+        const/4 v5, 0x2
+        invoke-virtual { v0, v1 }, $indexOfPeriod
+        move-result v2
+        if-ltz v2, :unavailable
+        new-instance v2, $periodType
+        invoke-direct { v2 }, $periodType-><init>()V
+        invoke-virtual { v0, v1, v2 }, $getPeriod
+        move-result-object v2
+        iget v2, v2, $windowIndex
+        new-instance v1, $windowType
+        invoke-direct { v1 }, $windowType-><init>()V
+        const-wide/16 v3, 0x0
+        invoke-virtual { v0, v2, v1, v3, v4 }, $getWindow
+        move-result-object v1
+        invoke-static { v1 }, $windowOwner
+        move-result-object v1
+        const/4 v5, 0x3
+        if-eqz v1, :unavailable
+        move-object v0, v1
+        iget-object v1, v1, $ownerNonce
+        const/4 v5, 0x4
+        if-eqz v1, :unavailable
+        iput-object v0, p0, $cachedOwner
+        :resolved
+        goto :cache
+        .catch Ljava/lang/RuntimeException; {:resolve .. :resolved} :failed
+        :failed
+        move-exception v0
+        const/4 v5, 0x5
+        :unavailable
+        invoke-static { v5 }, $PLAYBACK_TRACE->audioOwnerUnavailable(I)V
+        const-string v1, ""
+        :cache
+        iput-object v1, p0, $cachedNonce
+        :done
+        return-object v1
+    """)
 
     val helper = "patch_captionAudioWritten"
-    edits.add {
-        output.classDef.addMethod(
-            name = helper,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "V",
-            parameters = listOf("I"),
-            smali = """
-            if-lez p1, :done
-            invoke-static {}, $KNOWN_LANGUAGES->observeAudio()Z
-            move-result v0
-            if-eqz v0, :done
-            iget-object v0, p0, $activeConfig
-            if-eqz v0, :done
-            iget-object v2, v0, $inputFormat
-            if-eqz v2, :done
-            iget-object v3, v2, $sabrFormat
-            if-nez v3, :sabr
-            iget-object v1, v2, $formatField
-            invoke-virtual { v0 }, ${config.type}->$ownerGetter()Ljava/lang/String;
-            move-result-object v0
-            invoke-static { p0, v0, v1 }, $KNOWN_LANGUAGES->onAudioBuffer(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
-            goto :done
-            :sabr
-            invoke-virtual { v0 }, ${config.type}->$ownerGetter()Ljava/lang/String;
-            move-result-object v1
-            iget-object v2, v0, $cachedOwner
-            const/4 v0, 0x0
-            if-eqz v2, :publish
-            iget-object v2, v2, $ownerCatalog
-            if-eqz v2, :publish
-            iget-object v0, v2, $catalogList
-            :publish
-            invoke-static { p0, v1, v3, v0 }, $KNOWN_LANGUAGES->onSabrAudioBuffer(Ljava/lang/Object;Ljava/lang/String;${SABR_AUDIO_FORMAT}Ljava/util/List;)V
-            :done
-            return-void
-        """)
-    }
+    output.classDef.addMethod(
+        name = helper,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "V",
+        parameters = listOf("I"),
+        smali = """
+        if-lez p1, :done
+        invoke-static {}, $KNOWN_LANGUAGES->observeAudio()Z
+        move-result v0
+        if-eqz v0, :done
+        iget-object v0, p0, $activeConfig
+        if-eqz v0, :done
+        iget-object v2, v0, $inputFormat
+        if-eqz v2, :done
+        iget-object v3, v2, $sabrFormat
+        if-nez v3, :sabr
+        iget-object v1, v2, $formatField
+        invoke-virtual { v0 }, ${config.type}->$ownerGetter()Ljava/lang/String;
+        move-result-object v0
+        invoke-static { p0, v0, v1 }, $KNOWN_LANGUAGES->onAudioBuffer(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
+        goto :done
+        :sabr
+        invoke-virtual { v0 }, ${config.type}->$ownerGetter()Ljava/lang/String;
+        move-result-object v1
+        iget-object v2, v0, $cachedOwner
+        const/4 v0, 0x0
+        if-eqz v2, :publish
+        iget-object v2, v2, $ownerCatalog
+        if-eqz v2, :publish
+        iget-object v0, v2, $catalogList
+        :publish
+        invoke-static { p0, v1, v3, v0 }, $KNOWN_LANGUAGES->onSabrAudioBuffer(Ljava/lang/Object;Ljava/lang/String;${SABR_AUDIO_FORMAT}Ljava/util/List;)V
+        :done
+        return-void
+    """)
     val method = output.method
     val result = matches[1]
     val written = result.getInstruction<OneRegisterInstruction>().registerA
-    check(method.p0Register < 16 && written < 16) { "Unexpected audio sink register layout" }
-    edits.add {
-        method.addInstruction(result.index + 1,
-            "invoke-virtual { p0, v$written }, ${output.classDef.type}->$helper(I)V")
-    }
+    method.addInstruction(result.index + 1,
+        "invoke-virtual { p0, v$written }, ${output.classDef.type}->$helper(I)V")
 }
 
 private object PlaybackStatsFingerprint : Fingerprint(
@@ -756,42 +608,37 @@ private object PlaybackStatsAudioFormatFingerprint : Fingerprint(
     ),
 )
 
-private fun prepareKnownCaptionAudioHooks(edits: MutableList<() -> Unit>) {
+private fun hookPlaybackAudioFormat() {
     val idField = PlaybackStatsVideoIdFingerprint.instructionMatches[1].fieldReference
     val nonceField = PlaybackStatsNonceFingerprint.instructionMatches[0].fieldReference
     val event = PlaybackStatsAudioFormatFingerprint
     val format = event.instructionMatches[1].fieldReference
     val trackId = FormatStreamModelToStringFingerprint.originalMethod.findMethodFromToString("audioTrackId=")
     val helper = "patch_observeCaptionAudioFormat"
-    edits.add {
-        event.classDef.addMethod(
-            name = helper,
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "V",
-            parameters = listOf(format.definingClass),
-            smali = """
-            invoke-static {}, $KNOWN_LANGUAGES->observeAudio()Z
-            move-result v0
-            if-eqz v0, :done
-            const/4 v1, 0x0
-            iget-object v0, p1, $format
-            if-eqz v0, :publish
-            invoke-virtual { v0 }, $trackId
-            move-result-object v1
-            if-nez v1, :publish
-            const-string v1, ""
-            :publish
-            iget-object v0, p0, $idField
-            iget-object v2, p0, $nonceField
-            invoke-static { v0, v2, v1 }, $KNOWN_LANGUAGES->onPlaybackAudioFormat(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-            :done
-            return-void
-        """)
-    }
-    edits.add {
-        event.method.addInstruction(
-            0, "invoke-virtual/range { p0 .. p1 }, ${event.classDef.type}->$helper(${format.definingClass})V"
-        )
-    }
-    installAcceptedAudioBufferHook(edits)
+    event.classDef.addMethod(
+        name = helper,
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "V",
+        parameters = listOf(format.definingClass),
+        smali = """
+        invoke-static {}, $KNOWN_LANGUAGES->observeAudio()Z
+        move-result v0
+        if-eqz v0, :done
+        const/4 v1, 0x0
+        iget-object v0, p1, $format
+        if-eqz v0, :publish
+        invoke-virtual { v0 }, $trackId
+        move-result-object v1
+        if-nez v1, :publish
+        const-string v1, ""
+        :publish
+        iget-object v0, p0, $idField
+        iget-object v2, p0, $nonceField
+        invoke-static { v0, v2, v1 }, $KNOWN_LANGUAGES->onPlaybackAudioFormat(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        :done
+        return-void
+    """)
+    event.method.addInstruction(
+        0, "invoke-virtual/range { p0 .. p1 }, ${event.classDef.type}->$helper(${format.definingClass})V"
+    )
 }

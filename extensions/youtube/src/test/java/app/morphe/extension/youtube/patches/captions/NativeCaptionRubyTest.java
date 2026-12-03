@@ -1,5 +1,7 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
@@ -33,7 +35,7 @@ public class NativeCaptionRubyTest {
 
     @Test
     public void legacyPenPreservesRolesFromTheYtSubConverterRubyGolden() {
-        // Ruby.ytt: Ru(ル) with rb=4 and the ytruby2 example with rb=5.
+        // Ruby.ytt: base text "Ru" with a katakana reading and rb=4, and the ytruby2 example with rb=5.
         for (int readingRole : new int[]{4, 5}) {
             int[] roles = {1, 2, readingRole, 2};
             for (int i = 0; i < roles.length; i++) {

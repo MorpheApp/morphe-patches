@@ -1,7 +1,7 @@
 /*
  * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
  * https://github.com/MorpheApp/morphe-patches/pull/4149
- * Additional adaptations from https://github.com/itolkien/morphe-universal-captions
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -22,6 +22,7 @@ import app.morphe.patches.youtube.video.format.videoFormatPatch
 import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
 import app.morphe.util.setExtensionIsPatchIncluded
+import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPatch;"
@@ -33,7 +34,7 @@ internal val captionViewportPatch = patch(
 
     execute {
         if (!is_21_10_or_greater) {
-            return@execute java.util.logging.Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).warning(
                 "Caption viewport requires YouTube 21.10+"
             )
         }

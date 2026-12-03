@@ -1,9 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayDeque;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.SegmentBackground;
 
 /** Carries pen styles through the legacy HTML decoders and cumulative text assembly. */
@@ -85,7 +86,8 @@ public final class LegacyCaptionPen {
             SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
             return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
                     offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size);
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Not a legacy pen tag", ex);
             // Leave unrelated tags to the existing decoders.
         }
         return null;

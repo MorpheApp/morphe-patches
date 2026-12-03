@@ -1,6 +1,9 @@
 /*
- * Caption system enhancements contributed by itolkien.
- * https://github.com/itolkien
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches.captions;
@@ -24,6 +27,7 @@ import java.io.IOException;
 import java.util.Locale;
 import java.util.concurrent.FutureTask;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -55,6 +59,7 @@ public final class NekoCapActivity extends Activity {
             context.startActivity(new Intent(context, NekoCapActivity.class).putExtra(TOKEN, next));
             return true;
         } catch (RuntimeException ex) {
+            Logger.printInfo(() -> "Could not open community captions", ex);
             synchronized (NekoCapActivity.class) {
                 if (generation == next) pendingCommunity = null;
             }
@@ -183,6 +188,7 @@ public final class NekoCapActivity extends Activity {
                         ? "morphe_community_captions_raw_format" : "morphe_community_captions_error";
                 Utils.runOnMainThread(() -> done(messageKey));
             } catch (IOException | org.json.JSONException ex) {
+                Logger.printInfo(() -> "Could not load community captions", ex);
                 NekoCap.trace(ex instanceof IOException ? "transport" : "parse-schema");
                 Utils.runOnMainThread(() -> done("morphe_community_captions_error"));
             }

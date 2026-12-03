@@ -1,5 +1,7 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
@@ -18,6 +20,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
+
+import app.morphe.extension.shared.Logger;
 
 /** Keep cue-wide presentation from the delivered translation without matching source words. */
 final class TranslatedPublisherPenPolicy {
@@ -123,7 +127,8 @@ final class TranslatedPublisherPenPolicy {
         if (!element.hasAttribute(attribute)) return fallback;
         try {
             return Integer.parseInt(element.getAttribute(attribute));
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid number: " + attribute + "", ex);
             return -1;
         }
     }
