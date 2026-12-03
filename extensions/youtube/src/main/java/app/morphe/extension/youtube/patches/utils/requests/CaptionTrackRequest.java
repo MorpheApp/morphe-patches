@@ -7,6 +7,10 @@
 
 package app.morphe.extension.youtube.patches.utils.requests;
 
+import static app.morphe.extension.youtube.patches.AutoTranslateCaptionsPatch.getLanguageKey;
+
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -17,6 +21,7 @@ import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.shared.Utils;
@@ -54,11 +59,46 @@ public final class CaptionTrackRequest {
     }
 
     /**
-     * @param defaultIndex Index of the default track of the default audio track, or -1 if there is none.
+     * @param defaultIndex Index of the default track of the default audio track,
+     *                     otherwise of its first track, or -1 if there is none.
      */
     public record Captions(List<Track> tracks, int defaultIndex) {
         public Captions {
             tracks = List.copyOf(tracks);
+        }
+
+        /**
+         * Mirrors how YouTube picks the track that the transcript panel opens with, so a copied
+         * transcript matches the panel, and the Shorts, which have no panel, use the same track.
+         * <p>
+         * YouTube picks the track on its servers. It was seen to pick (2026-12, YouTube 21.30):
+         * <ol>
+         *   <li>An uploaded track of the app language.</li>
+         *   <li>Otherwise the default caption track.</li>
+         * </ol>
+         * Auto-generated tracks of the app language are not picked, because AI dubbed videos have an
+         * auto-generated track for every dubbed language, and the panel shows the original language.
+         * <p>
+         * A language selected in the menu of the panel is not followed. The panel loads its
+         * transcript with a {@code get_panel} request (panel id {@code PAmodern_transcript_view}),
+         * and after a selection the request only has a server token, without the language.
+         * Following the selection would need the transcript from the response of that request,
+         * such as by hooking the parsing of the response, which is internal to the panel and was
+         * not tested across versions.
+         *
+         * @return The track, or null if there are no tracks.
+         */
+        @Nullable
+        public Track transcriptTrack(Locale appLocale) {
+            if (tracks.isEmpty()) return null;
+
+            String appLanguage = getLanguageKey(appLocale.toLanguageTag());
+            for (Track track : tracks) {
+                if (!track.automatic() && appLanguage.equals(getLanguageKey(track.languageCode()))) {
+                    return track;
+                }
+            }
+            return tracks.get(Math.max(defaultIndex, 0));
         }
     }
 
@@ -104,8 +144,11 @@ public final class CaptionTrackRequest {
             throw new IOException("Player response code: " + responseCode);
         }
 
-        JSONObject renderer = Requester.parseJSONObjectAndDisconnect(connection)
-                .optJSONObject("captions");
+        return parseCaptions(Requester.parseJSONObjectAndDisconnect(connection));
+    }
+
+    static Captions parseCaptions(JSONObject playerResponse) throws JSONException {
+        JSONObject renderer = playerResponse.optJSONObject("captions");
         if (renderer != null) {
             renderer = renderer.optJSONObject("playerCaptionsTracklistRenderer");
         }
@@ -133,6 +176,12 @@ public final class CaptionTrackRequest {
             JSONObject audioTrack = audioTracks.optJSONObject(renderer.optInt("defaultAudioTrackIndex"));
             if (audioTrack != null && audioTrack.optBoolean("hasDefaultTrack")) {
                 defaultIndex = audioTrack.optInt("defaultCaptionTrackIndex", -1);
+            } else if (audioTrack != null) {
+                // AI dubbed videos can have no default track. The tracks of the audio track
+                // start with the track of the original language, while the caption tracks
+                // are sorted by name, such as with Arabic first.
+                JSONArray indices = audioTrack.optJSONArray("captionTrackIndices");
+                if (indices != null) defaultIndex = indices.optInt(0, -1);
             }
         }
 
