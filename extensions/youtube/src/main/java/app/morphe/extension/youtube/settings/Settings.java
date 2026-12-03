@@ -330,7 +330,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting KEYWORD_HIDES_24H = new StringSetting("morphe_keyword_hides_24h", "", false, false);
 
     // Mark as watched (Feed)
-    public static final BooleanSetting MARK_AS_WATCHED_FLYOUT_BUTTON = new BooleanSetting("morphe_mark_as_watched_flyout_button", TRUE);
+    public static final BooleanSetting MARK_AS_WATCHED_FLYOUT_BUTTON = new BooleanSetting("morphe_mark_as_watched_flyout_button", FALSE);
 
     // Post buttons (Feed)
     public static final EnumSetting<PostButtonsLayout> POST_BUTTONS_LAYOUT = new EnumSetting<>("morphe_post_buttons_layout", PostButtonsLayout.SERVER);
