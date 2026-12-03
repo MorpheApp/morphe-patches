@@ -33,6 +33,10 @@ internal object Constants {
                 isExperimental = true
             ),
             AppTarget(
+                version = "21.35.448",
+                minSdk = 29
+            ),
+            AppTarget(
                 version = "21.30.216",
                 minSdk = 29
             ),
