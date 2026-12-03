@@ -75,6 +75,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
@@ -357,15 +358,19 @@ public class ThemePatch extends BaseThemePatch {
      * <p>
      * The colors of a linear gradient of an Elements component, which the server gives as values and which
      * are not passed through {@link #getValue(int)} like the colors of the other Litho components.
-     * A gradient that fades into a background of the app, such as a header that fades into the page, then ends
-     * in the selected background color. Each color keeps its own alpha.
+     * A gradient that fades into a background of the app, such as the fade at the end of the collapsed text
+     * of a description, then ends in the selected background color. Each color keeps its own alpha.
+     * <p>
+     * Only the gradients made while the description panel is open are changed. Elsewhere the same colors are
+     * the colors of things that keep their own color, such as the gradient over the blurred avatar at the bottom
+     * of the feed video cards, which fades into the color of the card.
      *
      * @return The colors, or a new array with the changed colors. The array of the app is not changed,
      *         because the app can use it elsewhere.
      */
     public static int[] getGradientColors(int[] colors) {
         try {
-            if (colors == null || ThemeColorPatch.isAppDefaultColor()) {
+            if (colors == null || ThemeColorPatch.isAppDefaultColor() || !EngagementPanel.isDescription()) {
                 return colors;
             }
 
@@ -443,6 +448,10 @@ public class ThemePatch extends BaseThemePatch {
     public static void setGradientColors(Object gradient, float angle, @Nullable PointF startPoint,
                                          @Nullable PointF endPoint, int[] colors) {
         try {
+            // Gradients made elsewhere are not changed, see getGradientColors.
+            if (!EngagementPanel.isDescription()) {
+                return;
+            }
             if (isBackgroundFade(colors)) {
                 backgroundFadeGradients.add(gradient);
             }
@@ -508,10 +517,10 @@ public class ThemePatch extends BaseThemePatch {
      * Until the layers are used, from the next frame, and where the eraser cannot be used, the fade is drawn
      * with the colors of {@link #getGradientColors(int[])}.
      * <p>
-     * A gradient in a feed video card, such as the gradient over the blurred avatar at the bottom of the card,
-     * keeps the color of the card, which the card keeps as well, see {@link #getFeedCardColor}. Where the image
-     * is drawn is known only now, so the color of the card is put back into the colors the gradient was made
-     * with, and the gradient is made again with them.
+     * A gradient in a feed video card made while the description panel is open, such as the gradient over the
+     * blurred avatar at the bottom of the card, keeps the color of the card, which the card keeps as well, see
+     * {@link #getFeedCardColor}. Where the image is drawn is known only now, so the color of the card is put back
+     * into the colors the gradient was made with, and the gradient is made again with them.
      *
      * @return If the colors of the gradient changed, and the gradient has to be made again before it is drawn.
      */
