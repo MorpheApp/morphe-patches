@@ -333,6 +333,38 @@ internal object MiniplayerSnapToCornerFingerprint : Fingerprint(
 )
 
 /**
+ * Moves the miniplayer with the animation:
+ * `destination.set(rect); if (animator.isRunning()) animator.cancel(); animator.start();`
+ */
+internal object MiniplayerAnimateToFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;"
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterWithin(3)
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/animation/ValueAnimator;",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            smali = "Landroid/animation/ValueAnimator;->isRunning()Z",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(smali = "Landroid/animation/ValueAnimator;->start()V")
+    )
+)
+
+/**
  * Sets the size of the area the miniplayer is in, and moves the miniplayer to its corner.
  */
 internal object MiniplayerLayoutFingerprint : Fingerprint(

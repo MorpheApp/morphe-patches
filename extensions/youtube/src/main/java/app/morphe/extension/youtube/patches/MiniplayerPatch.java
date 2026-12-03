@@ -115,6 +115,12 @@ public final class MiniplayerPatch {
         Rect patch_getMiniplayerRect();
 
         /**
+         * @return The rect the miniplayer moves to at the end of its animation,
+         *         or the rect it has now if it is not moving.
+         */
+        Rect patch_getMiniplayerDestinationRect();
+
+        /**
          * @param corner Index of the corner: top left, top right, bottom left or bottom right.
          * @return A new rect of the miniplayer at the corner.
          */
@@ -388,25 +394,27 @@ public final class MiniplayerPatch {
         if (PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) return;
         if (!corners.isFloatingOnScreen()) return;
 
-        Rect current = corners.current;
         final int width = bounds.width();
         // A different width is a rotation, a split screen or a size change, and not a scroll.
-        if (width != current.width()) return;
+        if (width != corners.current.width()) return;
 
+        // Where the miniplayer is going, and not where the animation started by the previous
+        // change of the bottom bar has moved it so far, which also overshoots the corner.
+        Rect destination = controller.patch_getMiniplayerDestinationRect();
         final int left = keepHorizontalPosition
-                ? clamp(current.left,
+                ? clamp(destination.left,
                         Math.min(corners.topLeft.left, corners.topRight.left),
                         Math.max(corners.topLeft.left, corners.topRight.left))
                 : bounds.left;
         final boolean leftSide = corners.isLeftSide(
-                keepHorizontalPosition ? current.centerX() : bounds.centerX());
+                keepHorizontalPosition ? destination.centerX() : bounds.centerX());
         // A miniplayer at the bottom corner stays at the bottom corner when the navigation bar
         // hides or shows, as it does without this setting.
         final boolean atBottomCorner = previousCorners != null
-                && current.top == (leftSide ? previousCorners.bottomLeft : previousCorners.bottomRight).top;
+                && destination.top == (leftSide ? previousCorners.bottomLeft : previousCorners.bottomRight).top;
         final int top = atBottomCorner
                 ? (leftSide ? corners.bottomLeft : corners.bottomRight).top
-                : corners.clampTop(leftSide, current.top);
+                : corners.clampTop(leftSide, destination.top);
 
         bounds.offsetTo(left, top);
     }

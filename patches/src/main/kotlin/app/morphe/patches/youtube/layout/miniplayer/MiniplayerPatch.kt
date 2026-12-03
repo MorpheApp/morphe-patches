@@ -473,10 +473,30 @@ val miniplayerPatch = patch(
         }
 
         MiniplayerOffscreenHandlerFingerprint.classDef.apply {
+            val miniplayerRectField = MiniplayerOffscreenHandlerFingerprint.instructionMatches.first().fieldReference
             addPatchInterface(
                 CORNER_CONTROLLER_INTERFACE,
                 "patch_getMiniplayerRect",
-                MiniplayerOffscreenHandlerFingerprint.instructionMatches.first().fieldReference
+                miniplayerRectField
+            )
+
+            // The end of the running animation, or the rect the miniplayer has now.
+            val destinationField = MiniplayerAnimateToFingerprint.instructionMatches[0].fieldReference
+            val animatorField = MiniplayerAnimateToFingerprint.instructionMatches[2].fieldReference
+            addPatchInterface(
+                CORNER_CONTROLLER_INTERFACE,
+                "patch_getMiniplayerDestinationRect",
+                """
+                    iget-object v0, p0, $animatorField
+                    invoke-virtual { v0 }, Landroid/animation/ValueAnimator;->isRunning()Z
+                    move-result v0
+                    if-eqz v0, :not_animating
+                    iget-object v0, p0, $destinationField
+                    return-object v0
+                    :not_animating
+                    iget-object v0, p0, $miniplayerRectField
+                    return-object v0
+                """
             )
 
             // The corner index is the ordinal of the corner enum.
