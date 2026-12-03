@@ -234,10 +234,9 @@ final class LyricsProviderConfigDialog {
                 "morphe_music_lyrics_ai_config_deepl_key_label",
                 Settings.LYRICS_DEEPL_API_KEY.get(), true);
 
-        final Button getKeyButton = CustomDialog.createButton(context, null,
+        final Button getKeyButton = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
-                () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"),
-                false, false);
+                () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"));
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
         getKeyParams.topMargin = Dim.dp12;

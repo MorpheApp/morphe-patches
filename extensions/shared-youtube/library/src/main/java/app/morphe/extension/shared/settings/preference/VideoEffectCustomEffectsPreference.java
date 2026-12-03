@@ -92,9 +92,11 @@ public class VideoEffectCustomEffectsPreference extends Preference {
                     new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
             if (isDefaultEffectMissing()) {
-                Button restore = CustomDialog.createButton(context, dialog,
-                        str("morphe_video_effects_custom_restore"),
-                        this::restoreDefaultEffects, false, true);
+                Button restore = CustomDialog.createButton(context,
+                        str("morphe_video_effects_custom_restore"), () -> {
+                            restoreDefaultEffects();
+                            dialog.dismiss();
+                        });
                 LinearLayout.LayoutParams restoreParams = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp36);
                 restoreParams.setMargins(0, Dim.dp8, 0, 0);

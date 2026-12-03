@@ -144,13 +144,12 @@ public class ListenBrainzTokenPreference extends Preference {
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
 
-        Button getBtn = CustomDialog.createButton(context, null,
+        Button getBtn = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
                 () -> ThemedInput.openInBrowser(context,
-                        "https://listenbrainz.org/profile/", "ListenBrainz token button"),
-                false, false);
+                        "https://listenbrainz.org/profile/", "ListenBrainz token button"));
 
-        Button verifyBtn = CustomDialog.createButton(context, null,
+        Button verifyBtn = CustomDialog.createButton(context,
                 str("morphe_music_listenbrainz_token_dialog_verify"),
                 () -> {
                     String token = tokenInput.getText().toString().trim();
@@ -183,8 +182,7 @@ public class ListenBrainzTokenPreference extends Preference {
                                             STATUS_COLOR_ERROR));
                         }
                     });
-                },
-                false, false);
+                });
 
         LinearLayout actionRow = new LinearLayout(context);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);

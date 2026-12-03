@@ -139,7 +139,7 @@ public class LastFMTokenPreference extends Preference {
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
 
-        Button loginBtn = CustomDialog.createButton(context, null,
+        Button loginBtn = CustomDialog.createButton(context,
                 str("morphe_music_lastfm_token_dialog_login"),
                 () -> {
                     String username = usernameInput.getText().toString().trim();
@@ -173,8 +173,7 @@ public class LastFMTokenPreference extends Preference {
                                             ex.getMessage()), STATUS_COLOR_ERROR));
                         }
                     });
-                },
-                false, false);
+                });
 
         LinearLayout.LayoutParams loginParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);

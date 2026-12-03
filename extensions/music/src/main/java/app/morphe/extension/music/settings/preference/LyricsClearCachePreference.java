@@ -352,8 +352,8 @@ public class LyricsClearCachePreference extends Preference {
 
         Button clearBtn;
         clearBtn = CustomDialog.createButton(
-                context, null, str("morphe_settings_clear"),
-                null, false, false);
+                context, str("morphe_settings_clear"),
+                null);
         clearBtn.setTextSize(13);
         clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
         clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));

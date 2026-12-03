@@ -392,20 +392,33 @@ public class CustomDialog {
     }
 
     /**
-     * Creates a styled button for use inside a {@link CustomDialog} layout.
-     * Can be called externally to create additional buttons that match the dialog's visual style.
+     * Creates a button styled like the secondary buttons of the dialog,
+     * for dialogs that add buttons of their own.
      *
-     * @param context       Context used to create the button.
+     * @param onClick The action to perform on button click, or null for no action.
+     */
+    public static Button createButton(Context context, CharSequence text, @Nullable Runnable onClick) {
+        return createButton(context, null, text, onClick, false, false);
+    }
+
+    /**
+     * Creates a button styled like the OK button of the dialog, with the accent background,
+     * for dialogs that add buttons of their own.
+     *
+     * @param onClick The action to perform on button click, or null for no action.
+     */
+    public static Button createAccentButton(Context context, CharSequence text, @Nullable Runnable onClick) {
+        return createButton(context, null, text, onClick, true, false);
+    }
+
+    /**
      * @param dialog        The dialog to dismiss on click, or null if no dismissal is needed.
-     * @param text          The button text to display.
-     * @param onClick       The action to perform on button click, or null for no action.
      * @param isOkButton    If true, uses the OK button style (accent background); otherwise uses the secondary style.
      * @param dismissDialog If true, dismisses the dialog when the button is clicked.
-     * @return The created Button.
      */
-    public static Button createButton(Context context, @Nullable Dialog dialog,
-                                      CharSequence text, @Nullable Runnable onClick,
-                                      boolean isOkButton, boolean dismissDialog) {
+    private static Button createButton(Context context, @Nullable Dialog dialog,
+                                       CharSequence text, @Nullable Runnable onClick,
+                                       boolean isOkButton, boolean dismissDialog) {
         Button button = new Button(context, null, 0);
         button.setText(text);
         button.setTextSize(14);

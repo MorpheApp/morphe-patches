@@ -278,10 +278,9 @@ public class LyricsTokenDialogPreference extends Preference {
         LinearLayout mainLayout = dialogPair.second;
 
         if (getTokenUrl != null) {
-            Button getTokenBtn = CustomDialog.createButton(context, null,
+            Button getTokenBtn = CustomDialog.createButton(context,
                     str("morphe_music_token_dialog_get_token"),
-                    () -> ThemedInput.openInBrowser(context, getTokenUrl, "Get token button"),
-                    false, false);
+                    () -> ThemedInput.openInBrowser(context, getTokenUrl, "Get token button"));
 
             LinearLayout.LayoutParams getTokenParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);

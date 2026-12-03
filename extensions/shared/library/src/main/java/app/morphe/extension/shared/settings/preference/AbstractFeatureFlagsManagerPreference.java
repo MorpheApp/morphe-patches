@@ -555,8 +555,8 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
      * Creates a button that applies a state to the selected flags.
      */
     private Button createStateButton(Context context, String stringKey, FlagState state) {
-        Button button = CustomDialog.createButton(context, null, str(stringKey),
-                () -> applyStateToSelection(state), false, false);
+        Button button = CustomDialog.createButton(context, str(stringKey),
+                () -> applyStateToSelection(state));
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp36, 1f);
         params.setMargins(Dim.dp4, Dim.dp8, Dim.dp4, Dim.dp8);
@@ -659,11 +659,11 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
     }
 
     private LinearLayout createFileButtons(Context context, EditText editText) {
-        Button buttonExport = CustomDialog.createButton(context, null,
+        Button buttonExport = CustomDialog.createButton(context,
                 str("morphe_settings_export_file"),
-                () -> exportToFile(editText.getText().toString()), false, false);
-        Button buttonImport = CustomDialog.createButton(context, null,
-                str("morphe_settings_import_file"), () -> importFromFile(editText), false, false);
+                () -> exportToFile(editText.getText().toString()));
+        Button buttonImport = CustomDialog.createButton(context,
+                str("morphe_settings_import_file"), () -> importFromFile(editText));
 
         return CustomDialog.createButtonRow(context, buttonExport, buttonImport);
     }
@@ -849,7 +849,13 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
 
     private Button createBisectButton(Context context, Dialog dialog, String stringKey,
                                       boolean isOkButton, Runnable action) {
-        Button button = CustomDialog.createButton(context, dialog, str(stringKey), action, isOkButton, true);
+        Runnable onClick = () -> {
+            action.run();
+            dialog.dismiss();
+        };
+        Button button = isOkButton
+                ? CustomDialog.createAccentButton(context, str(stringKey), onClick)
+                : CustomDialog.createButton(context, str(stringKey), onClick);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);

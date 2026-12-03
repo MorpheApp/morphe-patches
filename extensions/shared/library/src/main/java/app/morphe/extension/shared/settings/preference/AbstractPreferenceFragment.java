@@ -462,10 +462,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
             currentImportExportDialog = dialogPair.first;
 
-            Button buttonExport = CustomDialog.createButton(context, null,
-                    str("morphe_settings_export_file"), this::exportActivity, false, false);
-            Button buttonImport = CustomDialog.createButton(context, null,
-                    str("morphe_settings_import_file"), this::importActivity, false, false);
+            Button buttonExport = CustomDialog.createButton(context,
+                    str("morphe_settings_export_file"), this::exportActivity);
+            Button buttonImport = CustomDialog.createButton(context,
+                    str("morphe_settings_import_file"), this::importActivity);
 
             dialogPair.second.addView(
                     CustomDialog.createButtonRow(context, buttonExport, buttonImport), 2);
@@ -894,10 +894,11 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             fbParams.setMargins(0, margin, 0, 0);
             fileButtonsContainer.setLayoutParams(fbParams);
 
-            Button buttonExport = CustomDialog.createButton(context, dialogPair.first,
-                    str("morphe_settings_export_file"),
-                    () -> exportToFile(logAdapter.filteredLogs),
-                    false, true);
+            Button buttonExport = CustomDialog.createButton(context,
+                    str("morphe_settings_export_file"), () -> {
+                        exportToFile(logAdapter.filteredLogs);
+                        dialogPair.first.dismiss();
+                    });
 
             LinearLayout.LayoutParams buttonExportParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
@@ -1061,8 +1062,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             if (preference instanceof PreferenceGroup subGroup) {
                 sortPreferenceGroups(subGroup);
 
-                if (groupSort != Sort.UNSORTED && preference instanceof PreferenceCategory
-                        && !(preference instanceof NoTitlePreferenceCategory)) {
+                if (groupSort != Sort.UNSORTED && preference instanceof PreferenceCategory) {
                     // Titled sections keep the order they are declared in, below the other preferences.
                     titledCategories.add(preference);
                     continue;

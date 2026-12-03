@@ -183,6 +183,19 @@ public final class DownloadLocationPreference extends Preference {
             }
         };
 
+        ListView listView = createLocationList(context, locations, adapter);
+
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_download_location_title"))
+                .setOkButton()
+                .build();
+        LinearLayout mainLayout = dialogPair.second;
+        mainLayout.addView(listView, mainLayout.getChildCount() - 1,
+                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
+        dialogPair.first.show();
+    }
+
+    private ListView createLocationList(Context context, List<Location> locations, BaseAdapter adapter) {
         ListView listView = new ListView(context);
         listView.setAdapter(adapter);
         listView.setDivider(null);
@@ -194,15 +207,7 @@ public final class DownloadLocationPreference extends Preference {
                     adapter.notifyDataSetChanged();
                     refreshSummary();
                 }));
-
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
-                .setTitle(str("morphe_download_location_title"))
-                .setOkButton()
-                .build();
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
-        dialogPair.first.show();
+        return listView;
     }
 
     private static void showLocationDialog(Context context, Location location, Runnable onSaved) {
@@ -497,7 +502,7 @@ public final class DownloadLocationPreference extends Preference {
     }
 
     private static TextView createChip(Context context, String text) {
-        Button chip = CustomDialog.createButton(context, null, text, null, false, false);
+        Button chip = CustomDialog.createButton(context, text, null);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp36);
         params.setMarginEnd(Dim.dp8);

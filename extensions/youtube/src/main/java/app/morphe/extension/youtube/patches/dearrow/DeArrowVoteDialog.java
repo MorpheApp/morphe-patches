@@ -253,14 +253,12 @@ final class DeArrowVoteDialog {
 
         // The original title is filled in when fetched.
         final String[] originalTitle = {null};
-        Button newTitleButton = CustomDialog.createButton(context, null,
+        Button newTitleButton = CustomDialog.createAccentButton(context,
                 str("morphe_dearrow_vote_new_title"),
-                () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength),
-                true, false);
-        Button newThumbnailButton = CustomDialog.createButton(context, null,
+                () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength));
+        Button newThumbnailButton = CustomDialog.createButton(context,
                 str("morphe_dearrow_vote_new_thumbnail"),
-                () -> showNewThumbnailDialog(context, dialog, playerButton, videoId, videoLength),
-                false, false);
+                () -> showNewThumbnailDialog(context, dialog, playerButton, videoId, videoLength));
         // The new thumbnail dialog shows the frame in the player, which is elsewhere while missing frames are copied.
         missingFrames.setDisabledWhileCopying(newThumbnailButton);
 
@@ -691,9 +689,8 @@ final class DeArrowVoteDialog {
                     stepRow.setOrientation(LinearLayout.HORIZONTAL);
                     for (int i = 0, count = steps.length; i < count; i++) {
                         final long step = steps[i];
-                        Button button = CustomDialog.createButton(context, null, formatFrameStep(step),
-                                () -> stepFrame(playerButton, chosen, step, videoLength, updateViews),
-                                false, false);
+                        Button button = CustomDialog.createButton(context, formatFrameStep(step),
+                                () -> stepFrame(playerButton, chosen, step, videoLength, updateViews));
                         LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
                         buttonParams.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == count - 1 ? 0 : Dim.dp4, 0);
                         stepRow.addView(button, buttonParams);

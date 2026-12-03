@@ -531,14 +531,10 @@ public final class JamUI {
             boolean dismiss,
             Runnable action
     ) {
-        Button button = CustomDialog.createButton(
-                ui.second.getContext(),
-                ui.first,
-                label,
-                action,
-                false,
-                dismiss
-        );
+        Button button = CustomDialog.createButton(ui.second.getContext(), label, () -> {
+            action.run();
+            if (dismiss) ui.first.dismiss();
+        });
         button.setMinHeight(dp(ui.second.getContext(), 48));
         button.setSingleLine(false);
         button.setEllipsize(null);

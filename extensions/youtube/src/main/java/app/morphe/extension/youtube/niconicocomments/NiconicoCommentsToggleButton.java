@@ -223,7 +223,7 @@ public final class NiconicoCommentsToggleButton {
                     context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
             PipDismissHelper.dismissOnPip(dialog);
 
-            Button settingsButton = CustomDialog.createButton(context, dialog,
+            Button settingsButton = CustomDialog.createButton(context,
                     str("morphe_all_settings"),
                     () -> {
                         // A second tap while the sheet slides away would open the settings twice.
@@ -231,9 +231,9 @@ public final class NiconicoCommentsToggleButton {
                             quickSettingsRef = new WeakReference<>(null);
                             YouTubeActivityHook.openSettings(context, "morphe_niconico_comments_screen");
                         }
-                    },
-                    false, true);
-            Button resetButton = CustomDialog.createButton(context, null,
+                        dialog.dismiss();
+                    });
+            Button resetButton = CustomDialog.createButton(context,
                     str("morphe_settings_reset"),
                     () -> new CustomDialog.Builder(context)
                             .setTitle(str("morphe_niconico_comments_reset_title"))
@@ -249,8 +249,7 @@ public final class NiconicoCommentsToggleButton {
                                 dialog.dismiss();
                             })
                             .setCancelButton()
-                            .show(),
-                    false, false);
+                            .show());
             contentLayout.addView(CustomDialog.createButtonRow(context, settingsButton, resetButton));
 
             quickSettingsRef = new WeakReference<>(dialog);

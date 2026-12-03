@@ -121,10 +121,9 @@ public class LyricsTranscribeKeyPreference extends Preference {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        final Button getKeyButton = CustomDialog.createButton(context, null,
+        final Button getKeyButton = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
-                () -> ThemedInput.openInBrowser(context, DASHBOARD_URL, "QuickLRC dashboard button"),
-                false, false);
+                () -> ThemedInput.openInBrowser(context, DASHBOARD_URL, "QuickLRC dashboard button"));
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
         getKeyParams.topMargin = Dim.dp12;

@@ -167,8 +167,8 @@ final class SponsorBlockMusicSubmitDialog {
             categoryKeys[i] = CATEGORIES[i].keyValue;
         }
 
-        final Button categoryButton = CustomDialog.createButton(context, null,
-                categoryTitles[selected[0]], null, false, false);
+        final Button categoryButton = CustomDialog.createButton(context,
+                categoryTitles[selected[0]], null);
         categoryButton.setOnClickListener(v -> {
             final Dialog picker = CustomDialogListPreference.createListDialog(
                     context, str("morphe_sb_new_segment_choose_category"),
@@ -226,9 +226,9 @@ final class SponsorBlockMusicSubmitDialog {
         LinearLayout buttonRow = new LinearLayout(context);
         buttonRow.setOrientation(LinearLayout.HORIZONTAL);
 
-        Button copyButton = CustomDialog.createButton(context, dialog,
-                str("morphe_settings_copy"), () -> copySpan(context, videoId, times), false, false);
-        Button submitButton = CustomDialog.createButton(context, dialog,
+        Button copyButton = CustomDialog.createButton(context,
+                str("morphe_settings_copy"), () -> copySpan(context, videoId, times));
+        Button submitButton = CustomDialog.createAccentButton(context,
                 str("morphe_submit"),
                 () -> {
                     final long start = times[0];
@@ -243,7 +243,7 @@ final class SponsorBlockMusicSubmitDialog {
                     dialog.dismissImmediately();
                     Utils.runOnBackgroundThread(() -> submitSegment(
                             videoId, category, start, end, videoLength, manager));
-                }, true, false);
+                });
         for (Button button : new Button[]{copyButton, submitButton}) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp36, 1f);
             params.setMargins(Dim.dp4, 0, Dim.dp4, 0);
@@ -369,8 +369,7 @@ final class SponsorBlockMusicSubmitDialog {
     }
 
     private static Button createCircleButton(Context context, String text) {
-        final Button button = CustomDialog.createButton(context, null, text, null,
-                false, false);
+        final Button button = CustomDialog.createButton(context, text, null);
         final GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
         circle.setColor(ThemeUtils.getCancelOrNeutralButtonBackgroundColor());
