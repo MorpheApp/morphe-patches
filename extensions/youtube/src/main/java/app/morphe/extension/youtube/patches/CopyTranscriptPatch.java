@@ -12,6 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
@@ -19,6 +20,8 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -50,6 +53,13 @@ public final class CopyTranscriptPatch {
 
     private static final int ID_CLOSE_BUTTON = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "close_button");
+
+    /**
+     * Menu button of the panel header, such as the track menu of the transcript panel.
+     * It is inside the header view left of the close button, not next to the close button.
+     */
+    private static final int ID_ACTION_BUTTON = ResourceUtils.getIdentifierOrThrow(
+            ResourceType.ID, "action_button");
 
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
@@ -89,10 +99,14 @@ public final class CopyTranscriptPatch {
             return;
         }
 
-        LinearLayout header = (LinearLayout) closeButton.getParent();
-        View copyButton = header.findViewWithTag(COPY_BUTTON_TAG);
+        if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
+            Logger.printDebug(() -> "Close button has no parent layout");
+            return;
+        }
+
+        View copyButton = headerRow.findViewWithTag(COPY_BUTTON_TAG);
         if (copyButton == null) {
-            copyButton = createCopyButton(header, closeButton);
+            copyButton = createCopyButton(headerRow, closeButton);
         }
         copyButton.setVisibility(isTranscriptPanel(EngagementPanel.getLastOpenedPanelId())
                 ? View.VISIBLE
@@ -105,9 +119,17 @@ public final class CopyTranscriptPatch {
     }
 
     /**
-     * @return A button that looks like the close button, added before it.
+     * @param headerRow Parent of the close button.
+     * @return A button that looks like the close button, added before the menu button of the
+     *         header, otherwise before the close button.
      */
-    private static View createCopyButton(LinearLayout header, ImageView closeButton) {
+    private static View createCopyButton(ViewGroup headerRow, ImageView closeButton) {
+        View anchor = headerRow.findViewById(ID_ACTION_BUTTON);
+        if (anchor == null) {
+            anchor = closeButton;
+        }
+        ViewGroup header = (ViewGroup) anchor.getParent();
+
         ImageView button = new ImageView(header.getContext());
         button.setTag(COPY_BUTTON_TAG);
         button.setContentDescription(str("morphe_copy_transcript_title"));
@@ -122,8 +144,12 @@ public final class CopyTranscriptPatch {
         }
         button.setOnClickListener(view -> copyTranscript(VideoInformation.getVideoId()));
 
-        header.addView(button, header.indexOfChild(closeButton),
-                new LinearLayout.LayoutParams((LinearLayout.LayoutParams) closeButton.getLayoutParams()));
+        ViewGroup.LayoutParams closeParams = closeButton.getLayoutParams();
+        ViewGroup.LayoutParams params = header instanceof LinearLayout
+                && closeParams instanceof LinearLayout.LayoutParams linearParams
+                ? new LinearLayout.LayoutParams(linearParams)
+                : new ViewGroup.LayoutParams(closeParams.width, closeParams.height);
+        header.addView(button, header.indexOfChild(anchor), params);
         return button;
     }
 
@@ -136,24 +162,50 @@ public final class CopyTranscriptPatch {
             return nextButtonIndex;
         }
 
+        // Disabled until the captions are loaded, and stays disabled without captions,
+        // like the Captions item of the menu.
+        Future<CaptionTrackRequest.Captions> captions = Utils.submitOnBackgroundThread(
+                () -> CaptionTrackRequest.fetchCaptions(videoId));
         return FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 ResourceUtils.getDrawable(COPY_ICON),
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
-                    copyTranscript(videoId);
+                    copyTranscript(videoId, captions::get);
                 },
-                nextButtonIndex
+                nextButtonIndex,
+                new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions))
         );
     }
 
+    /**
+     * @param captions Loaded captions.
+     * @return If the video has captions, or if loading them failed, so that a copy shows the error.
+     */
+    private static boolean hasCaptions(Future<CaptionTrackRequest.Captions> captions) {
+        try {
+            return !captions.get().tracks().isEmpty();
+        } catch (Exception ex) {
+            // Such as no connection. Copying shows the error.
+            Logger.printInfo(() -> "Could not load the captions", ex);
+            return true;
+        }
+    }
+
     private static void copyTranscript(String videoId) {
+        copyTranscript(videoId, () -> CaptionTrackRequest.fetchCaptions(videoId));
+    }
+
+    /**
+     * @param captions Captions of the video, called on a background thread.
+     */
+    private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Captions> captions) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
 
         Utils.runOnBackgroundThread(() -> {
             try {
-                CaptionTrackRequest.Track track = CaptionTrackRequest.fetchCaptions(videoId)
+                CaptionTrackRequest.Track track = captions.call()
                         .transcriptTrack(Requester.getAppLocale());
                 Logger.printDebug(() -> "Copying transcript of " + videoId + " with track "
                         + (track == null ? null : track.languageCode()));
