@@ -46,9 +46,10 @@ public final class CaptionTrackRequest {
 
     /**
      * @param url       Timedtext url of the track.
+     * @param name      Name of the track in the app language, such as "English (auto-generated)".
      * @param automatic If the track is auto-generated.
      */
-    public record Track(String url, String languageCode, boolean automatic) {
+    public record Track(String url, String languageCode, String name, boolean automatic) {
         /**
          * @return If the track is an AI enhanced variant of an auto-generated track.
          */
@@ -108,7 +109,8 @@ public final class CaptionTrackRequest {
 
         JSONObject client = new JSONObject()
                 .put("clientName", "ANDROID")
-                .put("clientVersion", CLIENT_VERSION);
+                .put("clientVersion", CLIENT_VERSION)
+                .put("hl", Requester.getAppLocale().toLanguageTag());
         JSONObject body = new JSONObject()
                 .put("context", new JSONObject().put("client", client))
                 .put("videoId", videoId);
@@ -136,6 +138,22 @@ public final class CaptionTrackRequest {
         return parseCaptions(Requester.parseJSONObjectAndDisconnect(connection));
     }
 
+    private static String trackName(@Nullable JSONObject name, String languageCode) {
+        if (name == null) return languageCode;
+
+        String text = name.optString("simpleText");
+        JSONArray runs = name.optJSONArray("runs");
+        if (text.isEmpty() && runs != null) {
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0, length = runs.length(); i < length; i++) {
+                JSONObject run = runs.optJSONObject(i);
+                if (run != null) builder.append(run.optString("text"));
+            }
+            text = builder.toString();
+        }
+        return text.isEmpty() ? languageCode : text;
+    }
+
     static Captions parseCaptions(JSONObject playerResponse) throws JSONException {
         JSONObject renderer = playerResponse.optJSONObject("captions");
         if (renderer != null) {
@@ -150,9 +168,11 @@ public final class CaptionTrackRequest {
         if (captionTracks != null) {
             for (int i = 0, length = captionTracks.length(); i < length; i++) {
                 JSONObject track = captionTracks.getJSONObject(i);
+                String languageCode = track.getString("languageCode");
                 tracks.add(new Track(
                         track.getString("baseUrl"),
-                        track.getString("languageCode"),
+                        languageCode,
+                        trackName(track.optJSONObject("name"), languageCode),
                         "asr".equals(track.optString("kind"))
                 ));
             }

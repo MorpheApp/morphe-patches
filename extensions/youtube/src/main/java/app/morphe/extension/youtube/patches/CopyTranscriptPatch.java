@@ -8,13 +8,22 @@
 package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_CHECK_ICON;
+import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_CHECK_ICON_PLACEHOLDER;
+import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_ITEM_TEXT;
+import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.createCheckedListItem;
 
+import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Switch;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -29,11 +38,16 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.TranscriptFormat;
 import app.morphe.extension.youtube.patches.utils.requests.CaptionTrackRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
+import app.morphe.extension.youtube.shared.PipDismissHelper;
 
 /**
  * Copies the transcript of a video, from a button in the transcript panel
@@ -41,6 +55,8 @@ import app.morphe.extension.youtube.shared.EngagementPanel;
  * <p>
  * The copy is in the language that the transcript panel opens with, which can differ from the
  * captions, and is never a translation. See {@link CaptionTrackRequest.Captions#transcriptTrack}.
+ * <p>
+ * A long press on the button opens a sheet to change the options and the language of one copy.
  */
 @SuppressWarnings("unused")
 public final class CopyTranscriptPatch {
@@ -150,6 +166,10 @@ public final class CopyTranscriptPatch {
             button.setBackground(background.getConstantState().newDrawable().mutate());
         }
         button.setOnClickListener(view -> copyTranscript());
+        button.setOnLongClickListener(view -> {
+            showOptionsSheet(view.getContext());
+            return true;
+        });
 
         ViewGroup.LayoutParams closeParams = closeButton.getLayoutParams();
         ViewGroup.LayoutParams params = header instanceof LinearLayout
@@ -236,12 +256,19 @@ public final class CopyTranscriptPatch {
      */
     private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Captions> captions,
                                        List<TranscriptFormat.Chapter> chapters) {
-        final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
+        copyTranscript(videoId, () -> captions.call().transcriptTrack(Requester.getAppLocale()), chapters,
+                Settings.COPY_TRANSCRIPT_TIMESTAMPS.get());
+    }
 
+    /**
+     * @param transcriptTrack Track to copy, called on a background thread. Null if the video has no captions.
+     * @param chapters        Chapter headings to add, or empty.
+     */
+    private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Track> transcriptTrack,
+                                       List<TranscriptFormat.Chapter> chapters, boolean withTimestamps) {
         Utils.runOnBackgroundThread(() -> {
             try {
-                CaptionTrackRequest.Track track = captions.call()
-                        .transcriptTrack(Requester.getAppLocale());
+                CaptionTrackRequest.Track track = transcriptTrack.call();
                 Logger.printDebug(() -> "Copying transcript of " + videoId + " with track "
                         + (track == null ? null : track.languageCode()));
                 List<CaptionTrackRequest.Line> lines = track == null
@@ -273,5 +300,109 @@ public final class CopyTranscriptPatch {
                 Utils.runOnMainThread(() -> Utils.showSnackbarShort(str("morphe_copy_transcript_error")));
             }
         });
+    }
+
+    /**
+     * Opens a sheet with the options of one copy, which do not change the settings.
+     */
+    private static void showOptionsSheet(Context context) {
+        final String videoId = VideoInformation.getVideoId();
+        final List<TranscriptFormat.Chapter> headings = chapterHeadings();
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                CaptionTrackRequest.Captions captions = CaptionTrackRequest.fetchCaptions(videoId);
+                Utils.runOnMainThread(() -> {
+                    if (captions.tracks().isEmpty()) {
+                        Utils.showSnackbarShort(str("morphe_copy_transcript_empty"));
+                    } else {
+                        createOptionsSheet(context, videoId, captions, headings).show();
+                    }
+                });
+            } catch (Exception ex) {
+                Logger.printException(() -> "showOptionsSheet failure", ex);
+                Utils.runOnMainThread(() -> Utils.showSnackbarShort(str("morphe_copy_transcript_error")));
+            }
+        });
+    }
+
+    private static SheetBottomDialog.SlideDialog createOptionsSheet(Context context, String videoId,
+            CaptionTrackRequest.Captions captions, List<TranscriptFormat.Chapter> headings) {
+        SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, null);
+        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+        mainLayout.addView(SheetBottomDialog.createTitle(context,
+                str("morphe_copy_transcript_title"), ThemeUtils.getDialogTextColor()));
+
+        Switch timestamps = createSwitch(context, str("morphe_copy_transcript_timestamps_title"),
+                Settings.COPY_TRANSCRIPT_TIMESTAMPS.get());
+        mainLayout.addView(timestamps);
+        Switch chapters = headings.isEmpty()
+                ? null
+                : createSwitch(context, str("morphe_copy_transcript_chapters_title"),
+                        Settings.COPY_TRANSCRIPT_CHAPTERS.get());
+        if (chapters != null) mainLayout.addView(chapters);
+
+        TextView languageTitle = new TextView(context);
+        languageTitle.setText(str("morphe_copy_transcript_language_title"));
+        languageTitle.setTextColor(ThemeUtils.getDialogTextColor());
+        languageTitle.setPadding(Dim.dp16, Dim.dp16, Dim.dp16, Dim.dp4);
+        mainLayout.addView(languageTitle);
+
+        List<CaptionTrackRequest.Track> tracks = captions.tracks();
+        final int[] selected = {Math.max(tracks.indexOf(captions.transcriptTrack(Requester.getAppLocale())), 0)};
+        List<View> rows = new ArrayList<>(tracks.size());
+        LinearLayout languageList = new LinearLayout(context);
+        languageList.setOrientation(LinearLayout.VERTICAL);
+        for (int i = 0, size = tracks.size(); i < size; i++) {
+            final int index = i;
+            View row = createCheckedListItem(context);
+            TextView text = row.findViewById(ID_MORPHE_ITEM_TEXT);
+            text.setText(tracks.get(i).name());
+            text.setTextColor(ThemeUtils.getDialogTextColor());
+            ((ImageView) row.findViewById(ID_MORPHE_CHECK_ICON)).setColorFilter(ThemeUtils.getDialogTextColor());
+            setChecked(row, i == selected[0]);
+            row.setOnClickListener(view -> {
+                selected[0] = index;
+                for (int j = 0; j < rows.size(); j++) setChecked(rows.get(j), j == index);
+            });
+            rows.add(row);
+            languageList.addView(row);
+        }
+
+        // The list can be long, such as for videos with many uploaded tracks.
+        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
+        scrollView.addView(languageList);
+        scrollView.post(() -> scrollView.scrollTo(0, rows.get(selected[0]).getTop()));
+        mainLayout.addView(scrollView, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout, 300);
+        Button copyButton = CustomDialog.createAccentButton(context, str("morphe_settings_copy"), () -> {
+            dialog.dismiss();
+            CaptionTrackRequest.Track track = tracks.get(selected[0]);
+            copyTranscript(videoId, () -> track,
+                    chapters != null && chapters.isChecked() ? headings : List.of(),
+                    timestamps.isChecked());
+        });
+        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
+        copyParams.topMargin = Dim.dp8;
+        mainLayout.addView(copyButton, copyParams);
+        PipDismissHelper.dismissOnPip(dialog);
+        return dialog;
+    }
+
+    private static Switch createSwitch(Context context, String text, boolean checked) {
+        Switch view = new Switch(context);
+        view.setText(text);
+        view.setTextColor(ThemeUtils.getDialogTextColor());
+        view.setChecked(checked);
+        view.setMinimumHeight(Dim.dp48);
+        view.setPadding(Dim.dp16, 0, Dim.dp16, 0);
+        return view;
+    }
+
+    private static void setChecked(View row, boolean checked) {
+        row.findViewById(ID_MORPHE_CHECK_ICON).setVisibility(checked ? View.VISIBLE : View.GONE);
+        row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER).setVisibility(checked ? View.GONE : View.VISIBLE);
     }
 }

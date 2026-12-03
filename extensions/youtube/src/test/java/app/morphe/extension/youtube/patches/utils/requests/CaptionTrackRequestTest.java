@@ -13,6 +13,7 @@ import static org.junit.Assert.assertNull;
 import org.json.JSONObject;
 import org.junit.Test;
 
+import java.util.List;
 import java.util.Locale;
 
 public class CaptionTrackRequestTest {
@@ -97,5 +98,21 @@ public class CaptionTrackRequestTest {
     @Test
     public void videoWithoutCaptionsHasNoTranscriptTrack() throws Exception {
         assertNull(transcriptTrackUrl("{}", "en"));
+    }
+
+    @Test
+    public void trackNamesAreTheNamesOfYouTube() throws Exception {
+        List<CaptionTrackRequest.Track> tracks = captions("""
+                {"captions": {"playerCaptionsTracklistRenderer": {"captionTracks": [
+                  {"baseUrl": "https://www.youtube.com/api/timedtext?v=kJQP7kiw5Fk&lang=en", "languageCode": "en",
+                    "name": {"runs": [{"text": "English - en"}]}},
+                  {"baseUrl": "https://www.youtube.com/api/timedtext?v=HdE9xc8QrdE&lang=es&kind=asr", "languageCode": "es",
+                    "kind": "asr", "name": {"simpleText": "Spanish (auto-generated)"}},
+                  {"baseUrl": "https://www.youtube.com/api/timedtext?v=kJQP7kiw5Fk&lang=ja", "languageCode": "ja"}
+                ]}}}
+                """).tracks();
+        assertEquals("English - en", tracks.get(0).name());
+        assertEquals("Spanish (auto-generated)", tracks.get(1).name());
+        assertEquals("ja", tracks.get(2).name());
     }
 }
