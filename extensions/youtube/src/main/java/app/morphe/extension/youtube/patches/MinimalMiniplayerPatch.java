@@ -1491,6 +1491,15 @@ public final class MinimalMiniplayerPatch {
         if (!GLASS) return;
 
         View rounded = roundedPlayerRef.get();
+        // YouTube gives the player an outline of its own when it changes state, such as when it is minimized
+        // after a slide the video was rounded in. That outline is the one to put back, and the video is
+        // rounded again over it.
+        if (rounded != null && (rounded.getOutlineProvider() != VIDEO_OUTLINE || !rounded.getClipToOutline())) {
+            roundedPlayerRef = new WeakReference<>(null);
+            playerOutline = null;
+            rounded = null;
+        }
+
         if (clip == null || clip.isEmpty() || radius <= 0) {
             if (rounded != null) {
                 rounded.setOutlineProvider(playerOutline);
