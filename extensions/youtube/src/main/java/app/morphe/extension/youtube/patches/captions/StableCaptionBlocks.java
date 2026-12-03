@@ -330,7 +330,7 @@ public final class StableCaptionBlocks {
             State state = parsing.get();
             if (state != null && state.automatic && Settings.STABLE_CAPTION_BLOCKS.get()) {
                 state.policy = StableCaptionBlockPolicy.parseForStableBlocks(
-                        document, "21.30.216".equals(Utils.getAppVersionName()), CaptionWidthTrace.enabled());
+                        document, CaptionWidthTrace.enabled());
             }
             if (CaptionWidthTrace.enabled()) {
                 CaptionWidthTrace.log("capture", "request=" + CaptionWidthTrace.parserRequest()

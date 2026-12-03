@@ -44,7 +44,7 @@ public class CaptionSessionTest {
     public void bilingualWidthUsesExistingPairSpaceWithoutRetimingOrTranslatingAgain() throws Exception {
         try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
             assertNotNull(fixture);
-            var policy = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(fixture.readAllBytes()), true);
+            var policy = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(fixture.readAllBytes()));
             assertNotNull(policy);
             String translation = "Eine kurze deutsche Übersetzung im Beispiel.";
             AtomicInteger requests = new AtomicInteger();

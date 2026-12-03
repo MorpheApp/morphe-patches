@@ -240,12 +240,11 @@ final class StableCaptionBlockPolicy {
         return parse(d, false, false, true);
     }
 
-    static StableCaptionBlockPolicy parseForStableBlocks(Document d, boolean verifiedWindowSchema) {
-        return parseForStableBlocks(d, verifiedWindowSchema, false);
+    static StableCaptionBlockPolicy parseForStableBlocks(Document d) {
+        return parseForStableBlocks(d, false);
     }
 
-    static StableCaptionBlockPolicy parseForStableBlocks(Document d, boolean verifiedWindowSchema,
-                                                         boolean traceFit) {
+    static StableCaptionBlockPolicy parseForStableBlocks(Document d, boolean traceFit) {
         StableCaptionBlockPolicy strict = parse(d, false, false, true, traceFit);
         if (strict != null || d == null) return strict;
         NodeList windows = d.getElementsByTagName("w");
@@ -253,7 +252,7 @@ final class StableCaptionBlockPolicy {
         Element window = (Element) windows.item(0);
         if (!attributes(window, "id", "t", "wp", "ws") || !children(window).isEmpty()) return null;
         if ((window.hasAttribute("wp") || window.hasAttribute("ws"))
-                && (!verifiedWindowSchema || !compatibleWrapWindow(d, window))) return null;
+                && !compatibleWrapWindow(d, window)) return null;
         return parse(d, true, false, true, traceFit);
     }
 

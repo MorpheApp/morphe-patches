@@ -39,8 +39,8 @@ public class StableCaptionBlockPolicyTest {
     @Test
     public void fitRejectionReportsTimingAndOverflowWithoutCueText() {
         var document = CaptionXml.read(xml(p(1000, 3500, "<s>Private</s>" + s(0, " sample"))));
-        var traced = StableCaptionBlockPolicy.parseForStableBlocks(document, false, true);
-        var normal = StableCaptionBlockPolicy.parseForStableBlocks(document, false);
+        var traced = StableCaptionBlockPolicy.parseForStableBlocks(document, true);
+        var normal = StableCaptionBlockPolicy.parseForStableBlocks(document);
         StableCaptionBlockPolicy.Measure measure = (text, width, source) ->
                 new StableCaptionBlockPolicy.Lines(4, 52);
         var block = traced.planDisplay(50, measure).get(0);
@@ -63,7 +63,7 @@ public class StableCaptionBlockPolicyTest {
     @Test
     public void fitRejectionDistinguishesShapedTextFromMissingSplitBoundary() {
         var document = CaptionXml.read(xml(p(1000, 3500, s(0, "un") + s(1000, "split"))));
-        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, false, true);
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, true);
         StableCaptionBlockPolicy.Measure measure = (text, width, source) ->
                 new StableCaptionBlockPolicy.Lines(text.length() <= 2 ? 1 : 3, 40);
         var block = policy.planDisplay(50, measure).get(0);
@@ -80,7 +80,7 @@ public class StableCaptionBlockPolicyTest {
                 <p w='1' t='1000' d='2500'><s t='0'>One</s><s>\n line</s><s t='1200'> today.</s></p>
                 </body></timedtext>
                 """).getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, false);
+        var policy = StableCaptionBlockPolicy.parseForStableBlocks(document);
         assertNotNull(policy);
         assertEquals("One line today.", policy.sourceBlocks("en").get(0).text);
         var blocks = policy.planDisplay(30, (text, limit, source) -> {
@@ -115,12 +115,12 @@ public class StableCaptionBlockPolicyTest {
             var paragraphs = document.getElementsByTagName("p");
             assertEquals(atomLimit + 1, paragraphs.getLength());
 
-            assertNull(StableCaptionBlockPolicy.parseForStableBlocks(document, true));
+            assertNull(StableCaptionBlockPolicy.parseForStableBlocks(document));
             assertNull(StableCaptionBlockPolicy.parseSource(document));
 
             var extra = paragraphs.item(atomLimit);
             extra.getParentNode().removeChild(extra);
-            var stable = StableCaptionBlockPolicy.parseForStableBlocks(document, true);
+            var stable = StableCaptionBlockPolicy.parseForStableBlocks(document);
             var source = StableCaptionBlockPolicy.parseSource(document);
             assertNotNull(stable);
             assertTrue(stable.preserveNativeWindow);
@@ -139,8 +139,7 @@ public class StableCaptionBlockPolicyTest {
             String original = document.getElementsByTagName("s").item(0).getTextContent();
             assertTrue(original.contains("\n"));
             assertNull(StableCaptionBlockPolicy.parse(document));
-            assertNull(StableCaptionBlockPolicy.parseForStableBlocks(document, false));
-            var policy = StableCaptionBlockPolicy.parseForStableBlocks(document, true);
+            var policy = StableCaptionBlockPolicy.parseForStableBlocks(document);
             assertNotNull("Safe native ASR window must produce a Stable policy", policy);
             assertTrue(policy.preserveNativeWindow);
             var plan = policy.planDisplay(50, (text, limit, source) -> {
@@ -184,11 +183,11 @@ public class StableCaptionBlockPolicyTest {
             var document = CaptionXml.read(("<timedtext format='3'><head>" + unsupported + "</head>" + body)
                     .getBytes(StandardCharsets.UTF_8));
             assertNotNull(document);
-            assertNull(unsupported, StableCaptionBlockPolicy.parseForStableBlocks(document, true));
+            assertNull(unsupported, StableCaptionBlockPolicy.parseForStableBlocks(document));
         }
         var standard = CaptionXml.read(("<timedtext format='3'><head>" + header + "</head>" + body)
                 .getBytes(StandardCharsets.UTF_8));
-        assertTrue(StableCaptionBlockPolicy.parseForStableBlocks(standard, true).preserveNativeWindow);
+        assertTrue(StableCaptionBlockPolicy.parseForStableBlocks(standard).preserveNativeWindow);
     }
 
     @Test public void sharedSourceFallbackDoesNotJoinPunctuationAcrossClear() {
@@ -582,7 +581,7 @@ public class StableCaptionBlockPolicyTest {
     public void automaticWidthExpandsForTheWrappedAsrRowWithoutRetiming() throws Exception {
         try (var fixture = getClass().getResourceAsStream("/captions/asr-native-wrap.srv3")) {
             assertNotNull(fixture);
-            var source = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(fixture.readAllBytes()), true);
+            var source = StableCaptionBlockPolicy.parseForStableBlocks(CaptionXml.read(fixture.readAllBytes()));
             assertNotNull(source);
             var manual = source.planDisplay(25, StableCaptionBlockPolicyTest::measureDisplayText);
             var automatic = source.planDisplay(50, 32, true, StableCaptionBlockPolicyTest::measureDisplayText);
