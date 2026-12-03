@@ -129,8 +129,6 @@ Second \"item\" text"</string>
     <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
     <string name="morphe_music_enable_audio_video_switch_title">Enable audio/video switch</string>
     <string name="morphe_music_enable_audio_video_switch_summary">Try to switch Audio Track Version and Official Music Video</string>
-    <string name="morphe_music_audio_video_switch_no_video">No music video found for this song</string>
-    <string name="morphe_music_audio_video_switch_no_audio">No song found for this music video</string>
     <string name="morphe_music_auto_song_version_title">Always play the song version</string>
     <string name="morphe_music_auto_song_version_summary">Replaces official music videos in the queue with the matching song. Requires the app setting \'Don\'t play music videos\' to be on. Tracks without an exact match are left unchanged</string>
 
@@ -1140,4 +1138,12 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_open_music_links_searching">Searching YouTube Music</string>
     <string name="morphe_music_open_music_links_not_found">Not found on YouTube Music</string>
     <string name="morphe_music_open_music_links_no_link">No Spotify, Apple Music or Deezer link found</string>
+    <string name="morphe_music_background_audio_video_search_title">Search in the background</string>
+    <string name="morphe_music_background_audio_video_search_summary">Looks for the other version of each track while it plays, so switching is faster and a dot on the switch shows a music video was found. Uses more data and battery</string>
+    <string name="morphe_music_background_audio_video_wifi_only_title">Search on Wi-Fi only</string>
+    <string name="morphe_music_background_audio_video_wifi_only_summary">Searching in the background is paused on mobile data. Tapping the switch still searches</string>
+    <string name="morphe_music_audio_video_switch_versions">Choose a version</string>
+    <string name="morphe_music_audio_video_switch_search_again">Search again</string>
+    <string name="morphe_music_audio_video_switch_current_picture">Show current video</string>
+    <string name="morphe_music_audio_video_switch_queue_failed">Could not switch versions in the current queue</string>
 </resources>
