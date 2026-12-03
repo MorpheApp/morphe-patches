@@ -25,7 +25,6 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.support.v7.widget.RecyclerView;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -52,6 +51,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.ViewAnimations;
@@ -586,13 +586,10 @@ public class CustomPlaybackSpeedPatch {
     }
 
     private static ShapeDrawable createButtonBackground() {
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(20), null, null));
         // The background color adjusted to the current theme for visual contrast:
         // lightened for dark themes (1.115f), or darkened by 5% for light themes (0.95f).
-        background.getPaint().setColor(Utils.adjustColorBrightness(
+        return CustomDialog.createRoundedBackground(20, Utils.adjustColorBrightness(
                 LegacyPlayerControlButton.getDialogBackgroundColor(), 0.95f, 1.115f));
-        return background;
     }
 
     /**

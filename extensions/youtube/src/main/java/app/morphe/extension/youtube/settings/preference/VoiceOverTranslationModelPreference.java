@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -260,9 +259,7 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
             }
         });
 
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(10), null, null));
-        background.getPaint().setColor(ThemeUtils.getEditTextBackground());
+        ShapeDrawable background = CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground());
         editText.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
         editText.setBackground(background);
         editText.setClipToOutline(true);

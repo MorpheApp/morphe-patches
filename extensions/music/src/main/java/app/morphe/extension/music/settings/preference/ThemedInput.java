@@ -9,8 +9,6 @@ package app.morphe.extension.music.settings.preference;
 
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.net.Uri;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +19,7 @@ import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /** The single line input the endpoint and token dialogs share. */
@@ -30,16 +29,10 @@ public final class ThemedInput {
     }
 
     public static EditText create(Context context) {
-        EditText editText = new EditText(context);
+        EditText editText = CustomDialog.createEditText(context);
         editText.setSingleLine(true);
-        editText.setTextSize(16);
         editText.setTextColor(ThemeUtils.getAppForegroundColor());
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(10), null, null));
-        background.getPaint().setColor(ThemeUtils.getEditTextBackground());
         editText.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
-        editText.setBackground(background);
-        editText.setClipToOutline(true);
         return editText;
     }
 

@@ -18,7 +18,6 @@ import android.content.res.ColorStateList;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.OvalShape;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.text.InputFilter;
 import android.text.InputType;
 import android.util.Pair;
@@ -182,6 +181,7 @@ public class LoopCountFlyoutButton {
             view.setOrientation(LinearLayout.HORIZONTAL);
             view.setGravity(Gravity.CENTER_VERTICAL);
             // The arrows point to lower and higher numbers, which do not change direction with the language.
+            //noinspection WrongConstant
             view.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
 
             decreaseButton = createArrowButton(context, foregroundColor, false);
@@ -193,8 +193,7 @@ public class LoopCountFlyoutButton {
             valueView.setGravity(Gravity.CENTER);
             valueView.setMinWidth(Dim.dp(40));
             valueView.setPadding(Dim.dp8, Dim.dp4, Dim.dp8, Dim.dp4);
-            ShapeDrawable background = new ShapeDrawable(new RoundRectShape(Dim.roundedCorners(8), null, null));
-            background.getPaint().setColor(ThemeUtils.getEditTextBackground());
+            ShapeDrawable background = CustomDialog.createRoundedBackground(8, ThemeUtils.getEditTextBackground());
             // The ripple is drawn over the box and stays inside it.
             valueView.setBackground(new RippleDrawable(getRippleColor(foregroundColor), background, null));
             valueView.setOnClickListener(v -> showInputDialog());

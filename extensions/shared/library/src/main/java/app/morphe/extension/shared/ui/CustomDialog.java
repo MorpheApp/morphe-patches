@@ -40,7 +40,6 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.*;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -115,11 +114,8 @@ public class CustomDialog {
         editText.setTextSize(16);
         editText.setTextColor(ThemeUtils.getDialogTextColor());
 
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(10), null, null));
-        background.getPaint().setColor(ThemeUtils.getEditTextBackground());
         editText.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
-        editText.setBackground(background);
+        editText.setBackground(createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
         editText.setClipToOutline(true);
 
         return editText;
@@ -285,35 +281,28 @@ public class CustomDialog {
         buttonContainer.setLayoutParams(buttonContainerParams);
 
         List<Button> buttons = new ArrayList<>();
-        List<Integer> buttonWidths = new ArrayList<>();
 
         // Create buttons in order: Neutral, Cancel, OK.
         if (neutralButtonText != null && onNeutralClick != null) {
-            Button neutralButton = createButton(context, dialog, neutralButtonText,
-                    onNeutralClick, false, dismissDialogOnNeutralClick);
-            buttons.add(neutralButton);
-            buttonWidths.add(measureButtonWidth(neutralButton));
+            buttons.add(createButton(context, dialog, neutralButtonText,
+                    onNeutralClick, false, dismissDialogOnNeutralClick));
         }
         if (onCancelClick != null) {
             String localizedCancelString = ResourceUtils.getSystemStringByLocale("cancel",
                     BaseSettings.MORPHE_LANGUAGE.get().getLocale());
-            Button cancelButton = createButton(context, dialog, localizedCancelString,
-                    onCancelClick, false, true);
-            buttons.add(cancelButton);
-            buttonWidths.add(measureButtonWidth(cancelButton));
+            buttons.add(createButton(context, dialog, localizedCancelString,
+                    onCancelClick, false, true));
         }
         if (onOkClick != null) {
             CharSequence localizedOkString = okButtonText != null ? okButtonText
                     : ResourceUtils.getSystemStringByLocale("ok",
                     BaseSettings.MORPHE_LANGUAGE.get().getLocale());
-            Button okButton = createButton(context, dialog, localizedOkString,
-                    onOkClick, accentOkButton, true);
-            buttons.add(okButton);
-            buttonWidths.add(measureButtonWidth(okButton));
+            buttons.add(createButton(context, dialog, localizedOkString,
+                    onOkClick, accentOkButton, true));
         }
 
         // Handle button layout.
-        layoutButtons(buttonContainer, buttons, buttonWidths);
+        layoutButtons(buttonContainer, buttons);
         mainLayout.addView(buttonContainer);
     }
 
@@ -415,26 +404,27 @@ public class CustomDialog {
      * Arranges buttons in the dialog, either in a single row or multiple rows based on their total width.
      *
      * @param buttonContainer The container for the buttons.
-     * @param buttons         The list of buttons to arrange.
-     * @param buttonWidths    The measured widths of the buttons.
+     * @param buttons         The buttons to arrange, ordered Neutral, Cancel, OK.
      */
-    private void layoutButtons(LinearLayout buttonContainer, List<Button> buttons, List<Integer> buttonWidths) {
+    private void layoutButtons(LinearLayout buttonContainer, List<Button> buttons) {
         if (buttons.isEmpty()) return;
-
-        // Check if buttons fit in one row.
-        int totalWidth = 0;
-        for (Integer width : buttonWidths) {
-            totalWidth += width;
-        }
-        if (buttonWidths.size() > 1) {
-            // Add margins for gaps.
-            totalWidth += (buttonWidths.size() - 1) * Dim.dp8;
-        }
 
         // Single button: stretch to full width.
         if (buttons.size() == 1) {
-            layoutSingleButton(buttonContainer, buttons.get(0));
-        } else if (totalWidth <= buttonAreaWidth()) {
+            buttonContainer.addView(buttons.get(0), new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36));
+            return;
+        }
+
+        // Check if buttons fit in one row, with the gaps between them.
+        int[] buttonWidths = new int[buttons.size()];
+        int totalWidth = (buttons.size() - 1) * Dim.dp8;
+        for (int i = 0; i < buttons.size(); i++) {
+            buttonWidths[i] = measureButtonWidth(buttons.get(i));
+            totalWidth += buttonWidths[i];
+        }
+
+        if (totalWidth <= buttonAreaWidth()) {
             // Single row: Neutral, Cancel, OK.
             layoutButtonsInRow(buttonContainer, buttons, buttonWidths);
         } else {
@@ -444,72 +434,27 @@ public class CustomDialog {
     }
 
     /**
-     * Arranges a single button, stretching it to full width.
-     *
-     * @param buttonContainer The container for the button.
-     * @param button          The button to arrange.
-     */
-    private void layoutSingleButton(LinearLayout buttonContainer, Button button) {
-        LinearLayout singleContainer = new LinearLayout(context);
-        singleContainer.setOrientation(LinearLayout.HORIZONTAL);
-        singleContainer.setGravity(Gravity.CENTER);
-
-        ViewGroup parent = (ViewGroup) button.getParent();
-        if (parent != null) parent.removeView(button);
-
-        button.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                Dim.dp36));
-        singleContainer.addView(button);
-        buttonContainer.addView(singleContainer);
-    }
-
-    /**
-     * Arranges buttons in a single horizontal row with proportional widths.
+     * Arranges buttons in a single horizontal row with widths proportional to their text.
      *
      * @param buttonContainer The container for the buttons.
      * @param buttons         The list of buttons to arrange.
      * @param buttonWidths    The measured widths of the buttons.
      */
-    private void layoutButtonsInRow(LinearLayout buttonContainer, List<Button> buttons, List<Integer> buttonWidths) {
+    private void layoutButtonsInRow(LinearLayout buttonContainer, List<Button> buttons, int[] buttonWidths) {
         LinearLayout rowContainer = new LinearLayout(context);
         rowContainer.setOrientation(LinearLayout.HORIZONTAL);
         rowContainer.setGravity(Gravity.CENTER);
-        rowContainer.setLayoutParams(new LinearLayout.LayoutParams(
+
+        int last = buttons.size() - 1;
+        for (int i = 0; i <= last; i++) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp36, buttonWidths[i]);
+            params.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == last ? 0 : Dim.dp4, 0);
+            rowContainer.addView(buttons.get(i), params);
+        }
+
+        buttonContainer.addView(rowContainer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-
-        // Add all buttons with proportional weights and specific margins.
-        for (int i = 0; i < buttons.size(); i++) {
-            Button button = getButton(buttons, buttonWidths, i);
-            rowContainer.addView(button);
-        }
-
-        buttonContainer.addView(rowContainer);
-    }
-
-    @NonNull
-    private Button getButton(List<Button> buttons, List<Integer> buttonWidths, int i) {
-        Button button = buttons.get(i);
-        ViewGroup parent = (ViewGroup) button.getParent();
-        if (parent != null) parent.removeView(button);
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                0, Dim.dp36, buttonWidths.get(i));
-
-        // Set margins based on button type and combination.
-        if (buttons.size() == 2) {
-            // Neutral + OK or Cancel + OK.
-            params.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == 0 ? Dim.dp4 : 0, 0);
-        } else if (buttons.size() == 3) {
-            // Neutral.
-            // Cancel.
-            // OK.
-            params.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == 2 ? 0 : Dim.dp4, 0);
-        }
-
-        button.setLayoutParams(params);
-        return button;
     }
 
     /**
@@ -519,44 +464,12 @@ public class CustomDialog {
      * @param buttons         The list of buttons to arrange.
      */
     private void layoutButtonsInColumns(LinearLayout buttonContainer, List<Button> buttons) {
-        // Reorder: OK, Cancel, Neutral.
-        List<Button> reorderedButtons = new ArrayList<>();
-        if (buttons.size() == 3) {
-            reorderedButtons.add(buttons.get(2)); // OK
-            reorderedButtons.add(buttons.get(1)); // Cancel
-            reorderedButtons.add(buttons.get(0)); // Neutral
-        } else if (buttons.size() == 2) {
-            reorderedButtons.add(buttons.get(1)); // OK or Cancel
-            reorderedButtons.add(buttons.get(0)); // Neutral or Cancel
-        }
-
-        for (int i = 0; i < reorderedButtons.size(); i++) {
-            Button button = reorderedButtons.get(i);
-            LinearLayout singleContainer = new LinearLayout(context);
-            singleContainer.setOrientation(LinearLayout.HORIZONTAL);
-            singleContainer.setGravity(Gravity.CENTER);
-            singleContainer.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    Dim.dp36));
-
-            ViewGroup parent = (ViewGroup) button.getParent();
-            if (parent != null) parent.removeView(button);
-
-            button.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    Dim.dp36));
-            singleContainer.addView(button);
-            buttonContainer.addView(singleContainer);
-
-            // Add a spacer between the buttons (except the last one).
-            if (i < reorderedButtons.size() - 1) {
-                View spacer = new View(context);
-                LinearLayout.LayoutParams spacerParams = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        Dim.dp8);
-                spacer.setLayoutParams(spacerParams);
-                buttonContainer.addView(spacer);
-            }
+        for (int i = buttons.size() - 1; i >= 0; i--) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
+            // Gap below every button but the last one.
+            params.setMargins(0, 0, 0, i == 0 ? 0 : Dim.dp8);
+            buttonContainer.addView(buttons.get(i), params);
         }
     }
 
@@ -614,8 +527,8 @@ public class CustomDialog {
         searchBar.setOnTouchListener((v, event) -> {
             if (event.getAction() == MotionEvent.ACTION_UP) {
                 Drawable[] drawables = searchBar.getCompoundDrawables();
-                if (drawables[2] != null && event.getRawX() >=
-                        (searchBar.getRight() - drawables[2].getBounds().width() - searchBar.getPaddingRight())) {
+                if (drawables[2] != null && event.getX() >=
+                        (searchBar.getWidth() - drawables[2].getBounds().width() - searchBar.getPaddingRight())) {
                     searchBar.setText("");
                     return true;
                 }
