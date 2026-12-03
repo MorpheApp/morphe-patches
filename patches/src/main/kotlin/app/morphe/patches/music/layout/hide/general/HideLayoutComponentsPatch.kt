@@ -51,6 +51,7 @@ val hideLayoutComponentsPatch = patch(
 
     execute {
         PreferenceScreen.FEED.addPreferences(
+            SwitchPreference("morphe_music_hide_ask_for_music_shelf"),
             SwitchPreference(
                 "morphe_music_hide_podcast_episode_download_button",
                 titleKey = "morphe_music_hide_download_button_title",
