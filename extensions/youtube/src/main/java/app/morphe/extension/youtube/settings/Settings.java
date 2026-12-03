@@ -526,22 +526,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<PlayerIcons.Style> PLAYER_ICON_STYLE = new EnumSetting<>("morphe_player_icon_style", PlayerIcons.Style.AUTO, true);
     public static final BooleanSetting RESTORE_OLD_PLAYER_BUTTONS = new BooleanSetting("morphe_restore_old_player_buttons", FALSE, true, new RestoreOldPlayerButtonsAvailability());
     public static final EnumSetting<VideoActionBarLayout> VIDEO_ACTION_BAR_LAYOUT = new EnumSetting<>("morphe_video_action_bar_layout", VersionCheckPatch.IS_21_36_OR_GREATER ? VideoActionBarLayout.DEFAULT : VideoActionBarLayout.CLASSIC, true, "morphe_video_action_bar_layout_user_dialog_message");
+    public static final BooleanSetting SHOW_FULL_VIDEO_TITLE = new BooleanSetting("morphe_show_full_video_title", FALSE);
+    public static final StringSetting VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE = new StringSetting("morphe_video_action_bar_channel_bar_template", "", false, false);
     public static final StringSetting INNERTUBE_COLD_CONFIG_DATA = new StringSetting("morphe_innertube_cold_config_data", "", false, false);
     public static final StringSetting INNERTUBE_COLD_HASH_DATA = new StringSetting("morphe_innertube_cold_hash_data", "", false, false);
     public static final BooleanSetting ON_THE_GO = new BooleanSetting("morphe_on_the_go", TRUE);
     public static final BooleanSetting LOOP_VIDEO = new BooleanSetting("morphe_loop_video", FALSE);
-    public static final BooleanSetting DO_NOT_REMEMBER_LOOP_VIDEO = new BooleanSetting("morphe_do_not_remember_loop_video", FALSE,
-            new Setting.Availability() {
-                @Override
-                public boolean isAvailable() {
-                    return LOOP_VIDEO_BUTTON.get();
-                }
-
-                @Override
-                public List<Setting<?>> getParentSettings() {
-                    return List.of(LOOP_VIDEO_BUTTON);
-                }
-            });
     public static final BooleanSetting SAVE_TO_WATCH_LATER_FLYOUT_BUTTON = new BooleanSetting("morphe_save_to_watch_later_flyout_button", FALSE);
     /**
      * Playlist ID selected in the picker. Empty to keep the stock Watch later playlist.
@@ -783,6 +773,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_PLAYER_PREVIOUS_NEXT_BUTTONS = new BooleanSetting("morphe_hide_player_previous_next_buttons", FALSE, true);
     public static final BooleanSetting HIDE_SETTINGS_BUTTON = new BooleanSetting("morphe_hide_settings_button", FALSE, true);
     public static final BooleanSetting LOOP_VIDEO_BUTTON = new BooleanSetting("morphe_loop_video_button", FALSE, true);
+    public static final BooleanSetting DO_NOT_REMEMBER_LOOP_VIDEO = new BooleanSetting("morphe_do_not_remember_loop_video", FALSE, parent(LOOP_VIDEO_BUTTON));
     public static final BooleanSetting MUTE_VIDEO_BUTTON = new BooleanSetting("morphe_mute_video_button", FALSE, true);
     public static final BooleanSetting REPLAY_VIDEO_BUTTON = new BooleanSetting("morphe_replay_video_button", FALSE, true);
     public static final BooleanSetting REPLAY_VIDEO_SWIPE = new BooleanSetting("morphe_replay_video_swipe", TRUE, parent(REPLAY_VIDEO_BUTTON));
@@ -951,6 +942,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SHORTS_VIDEO_TITLE = new BooleanSetting("morphe_hide_shorts_video_title", FALSE);
     public static final BooleanSetting SHORTS_CLEAR_SCREEN_BUTTON = new BooleanSetting("morphe_shorts_clear_screen_button", TRUE);
     public static final BooleanSetting SHORTS_DOWNLOAD_ACTION_BUTTON = new BooleanSetting("morphe_shorts_download_action_button", TRUE,
+            // TODO: Move this to a patch.
             new Setting.Availability() {
                 private final Setting.Availability downloadModeAvailability = DOWNLOAD_MODE.availability(DownloadMode.EXTERNAL, DownloadMode.IN_APP);
 
