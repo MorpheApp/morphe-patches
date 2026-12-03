@@ -534,6 +534,11 @@ public final class MinimalMiniplayerPatch {
                     final boolean minimized = type == PlayerType.WATCH_WHILE_MINIMIZED;
 
                     Utils.runOnMainThreadNowOrLater(() -> {
+                        // The type is also changed from other threads, so a change can arrive here after
+                        // a newer one, and would undo the bar of a minimized player. The newer one is handled
+                        // on its own.
+                        if (type != PlayerType.getCurrent()) return;
+
                         startTicking(minimized);
 
                         if (minimized) {
