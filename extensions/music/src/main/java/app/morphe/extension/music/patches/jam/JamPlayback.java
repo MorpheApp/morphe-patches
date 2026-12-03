@@ -128,8 +128,11 @@ public final class JamPlayback {
         capture(owner);
         String video = QueueCommand.watchVideo(bytes);
         JSONObject session = JamUI.latest.optJSONObject("session");
-        if (session != null && "Internet listener".equals(session.optString("role"))
-                && session.optBoolean("sessionPlayback")) {
+        boolean guestSelection = session != null && "Internet listener".equals(session.optString("role"))
+                && session.optBoolean("sessionPlayback");
+        boolean hostSong = video != null && session != null && "Host".equals(session.optString("role"))
+                && session.optBoolean("sessionHostPlayback");
+        if (guestSelection || hostSong) {
             String playlist = video == null ? QueueCommand.watchPlaylist(bytes) : null;
             if (playlist == null && video == null) return false;
             Utils.runOnMainThread(() -> {
