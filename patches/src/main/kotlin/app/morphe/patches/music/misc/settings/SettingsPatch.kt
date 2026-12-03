@@ -246,7 +246,7 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
     setOrGetFallbackPackageName(MUSIC_PACKAGE_NAME)
 }
 
-object PreferenceScreen : BasePreferenceScreen() {
+object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morphe_preference_with_icon") {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
     private val CONTENT = Group("morphe_settings_group_content")
@@ -370,25 +370,6 @@ object PreferenceScreen : BasePreferenceScreen() {
     val VIDEO_PICTURE = VIDEO.Category(
         key = "morphe_video_picture_category",
         categorySorting = Sorting.BY_TITLE
-    )
-
-    private fun rootScreen(
-        key: String,
-        icon: String,
-        group: Group,
-        titleKey: String = "${key}_title",
-        sorting: Sorting = Sorting.BY_TITLE,
-        legacyKey: String? = null,
-    ) = Screen(
-        key = key,
-        titleKey = titleKey,
-        summaryKey = null,
-        icon = "@drawable/morphe_settings_screen_$icon",
-        iconBold = "@drawable/morphe_settings_screen_${icon}_bold",
-        layout = "@layout/morphe_preference_with_icon",
-        sorting = sorting,
-        group = group,
-        legacyKey = legacyKey,
     )
 
     override fun commit(preference: BasePreference) {

@@ -405,7 +405,7 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
     setOrGetFallbackPackageName("com.google.android.youtube")
 }
 
-object PreferenceScreen : BasePreferenceScreen() {
+object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/preference_with_icon") {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
     private val CONTENT = Group("morphe_settings_group_content")
@@ -572,25 +572,6 @@ object PreferenceScreen : BasePreferenceScreen() {
     val FEED_VIDEO_MENU = FEED.Category(key = "morphe_feed_video_menu_category")
     val FEED_POSTS = FEED.Category(key = "morphe_feed_posts_category")
     val FEED_PLAYLISTS = FEED.Category(key = "morphe_feed_playlists_category")
-
-    private fun rootScreen(
-        key: String,
-        icon: String,
-        group: Group,
-        titleKey: String = "${key}_title",
-        sorting: Sorting = Sorting.BY_TITLE,
-        legacyKey: String? = null,
-    ) = Screen(
-        key = key,
-        titleKey = titleKey,
-        summaryKey = null,
-        icon = "@drawable/morphe_settings_screen_$icon",
-        iconBold = "@drawable/morphe_settings_screen_${icon}_bold",
-        layout = "@layout/preference_with_icon",
-        sorting = sorting,
-        group = group,
-        legacyKey = legacyKey,
-    )
 
     override fun commit(preference: BasePreference) {
         preferences += preference

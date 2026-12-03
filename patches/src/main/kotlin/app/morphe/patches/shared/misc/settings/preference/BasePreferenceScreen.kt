@@ -4,6 +4,8 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import java.io.Closeable
 
 abstract class BasePreferenceScreen(
+    // Layout of the screens of the root screen, which show an icon.
+    private val rootScreenLayout: String,
     private val root: MutableSet<Screen> = mutableSetOf(),
 ) : Closeable {
     private val declaredScreens = mutableListOf<Screen>()
@@ -48,6 +50,29 @@ abstract class BasePreferenceScreen(
      * Finalize and insert root preference into resource patch
      */
     abstract fun commit(preference: BasePreference)
+
+    /**
+     * A screen of the root screen, shown with its icon in a group.
+     * The icon names the drawables `morphe_settings_screen_<icon>` and `..._bold`.
+     */
+    protected fun rootScreen(
+        key: String,
+        icon: String,
+        group: Group,
+        titleKey: String = "${key}_title",
+        sorting: Sorting = Sorting.BY_TITLE,
+        legacyKey: String? = null,
+    ) = Screen(
+        key = key,
+        titleKey = titleKey,
+        summaryKey = null,
+        icon = "@drawable/morphe_settings_screen_$icon",
+        iconBold = "@drawable/morphe_settings_screen_${icon}_bold",
+        layout = rootScreenLayout,
+        sorting = sorting,
+        group = group,
+        legacyKey = legacyKey,
+    )
 
     /**
      * A screen or a category of a screen, that preferences can be added to.
