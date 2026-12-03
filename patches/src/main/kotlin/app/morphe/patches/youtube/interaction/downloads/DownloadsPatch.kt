@@ -536,6 +536,9 @@ val downloadsPatch = patch(
                         invoke-static/range { p3 .. p5 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$audioStreamRegister
                         check-cast v$audioStreamRegister, $streamType
+
+                        move-object/from16 p3, v$audioStreamRegister
+                        invoke-static/range { p3 .. p3 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->markDownloadWatched(${EXTENSION_FORMAT_STREAM_INTERFACE})V
                     """
                 )
             }
