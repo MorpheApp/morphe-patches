@@ -1073,4 +1073,18 @@ Nếu bài hát không hiển thị, hãy bật \"Chia sẻ hoạt động đư�
   <string name="morphe_music_open_spotify_links_searching">Đang tìm kiếm trên YouTube Music</string>
   <string name="morphe_music_open_spotify_links_not_found">Không tìm thấy trên YouTube Music</string>
   <string name="morphe_music_open_spotify_links_no_link">Không tìm thấy liên kết Spotify</string>
+
+
+
+
+
+
+
+  <string name="morphe_music_smart_loudness_target_title">Loudness mục tiêu</string>
+  <string name="morphe_music_smart_loudness_max_gain">Gain tối đa</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Gain trên +3 dB có thể gây méo tiếng. Trần gain hiện tại là +%1$d dB.</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Tự động hạn chế méo tiếng</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Chế độ tự động giới hạn gain ở +2 dB khi thiếu true peak. Khi tắt tự động, mức gain cao cần xác nhận.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Thử gain tới +%1$d dB khi tắt chế độ tự động? LoudnessEnhancer vẫn nén tín hiệu và Crossfade vẫn giới hạn phần chồng tiếng. Clipping và méo tiếng vẫn có thể xảy ra.</string>
 </resources>

@@ -1146,4 +1146,24 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_audio_video_switch_search_again">Search again</string>
     <string name="morphe_music_audio_video_switch_current_picture">Show current video</string>
     <string name="morphe_music_audio_video_switch_queue_failed">Could not switch versions in the current queue</string>
+
+
+
+
+
+
+
+
+
+
+    <string name="morphe_music_smart_loudness_title">Smart Loudness Control</string>
+    <string name="morphe_music_smart_loudness_summary">Adjust the loudness target from the player menu. Experimental. Uses native loudness when streaming to a Sonos speaker or when loudness normalization is disabled.</string>
+    <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+    <string name="morphe_music_smart_loudness_target_title">Loudness target</string>
+    <string name="morphe_music_smart_loudness_max_gain">Maximum gain</string>
+    <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+    <string name="morphe_music_smart_loudness_gain_warning">Gain above +3 dB can distort. The current boost ceiling is +%1$d dB.</string>
+    <string name="morphe_music_smart_loudness_auto_limit">Automatically reduce distortion risk</string>
+    <string name="morphe_music_smart_loudness_auto_limit_summary">Automatic mode caps boost at +2 dB without verified true peak. Higher manual gain requires confirmation.</string>
+    <string name="morphe_music_smart_loudness_confirm_gain">Try up to +%1$d dB with automatic protection off? LoudnessEnhancer compression and Crossfade protection remain active, but clipping and distortion can still occur.</string>
 </resources>

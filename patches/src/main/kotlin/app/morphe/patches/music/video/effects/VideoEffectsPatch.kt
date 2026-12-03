@@ -51,58 +51,64 @@ val videoEffectsPatch = videoEffectsPatch(
             SwitchPreference("morphe_music_video_effect_menu", titleKey = "morphe_show_video_effect_menu_title", summary = true)
         )
 
-        // Add the video effect item after the Quality item, which the app adds only while a video plays.
-        PlayerMenuAppItemsFingerprint.let {
-            val menuItemType = it.instructionMatches.last().methodReference.returnType
-            val menuItemDefaultInstance =
-                protoDefaultInstanceFingerprint(menuItemType).instructionMatches.first().fieldReference
-
-            val addVideoEffectMenuItemMethod = it.classDef.addMethod(
-                name = "patch_addVideoEffectMenuItem",
-                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-                returnType = "Ljava/util/List;",
-                parameters = listOf("Ljava/util/List;"),
-                smali = """
-                    invoke-static { p0 }, $EXTENSION_CLASS->getVideoEffectMenuItem(Ljava/util/List;)[B
-                    move-result-object v0
-                    if-eqz v0, :no_item
-                    sget-object v1, $menuItemDefaultInstance
-                    invoke-static { v1, v0 }, ${parseByteArrayMethodRef.get()!!}
-                    move-result-object v0
-                    invoke-static { p0, v0 }, $EXTENSION_CLASS->addVideoEffectMenuItem(Ljava/util/List;Ljava/lang/Object;)Ljava/util/List;
-                    move-result-object p0
-                    :no_item
-                    return-object p0
-                """
-            )
-
-            it.method.apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                    val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                    // The loop jumps to the return when it ends, so the code goes at its label.
-                    addInstructionsAtControlFlowLabel(
-                        index,
-                        """
-                            invoke-static { v$register }, $addVideoEffectMenuItemMethod
-                            move-result-object v$register
-                        """
-                    )
-                }
-            }
-        }
-
-        // The item has no command, so the app only closes the menu when it is clicked.
-        MenuItemClickFingerprint.let {
-            val menuItemField = it.instructionMatches.first().fieldReference
-
-            it.method.addInstructions(
-                0,
-                """
-                    iget-object v0, p0, $menuItemField
-                    invoke-static { v0 }, $EXTENSION_CLASS->onMenuItemClick(Ljava/lang/Object;)V
-                """
-            )
-        }
+        // Quality is only present in video mode.
+        addPlayerMenuItem(EXTENSION_CLASS, "VideoEffect", "getVideoEffectMenuItem", "addVideoEffectMenuItem")
     }
 )
+
+/** Appends a native menu provider result and dispatches clicks on its renderer. */
+internal fun addPlayerMenuItem(extension: String, name: String, getItem: String, addItem: String) {
+    PlayerMenuAppItemsFingerprint.let {
+        it.clearMatch()
+        val menuItemType = it.instructionMatches.last().methodReference.returnType
+        val menuItemDefaultInstance =
+            protoDefaultInstanceFingerprint(menuItemType).instructionMatches.first().fieldReference
+
+        val addMenuItemMethod = it.classDef.addMethod(
+            name = "patch_add${name}MenuItem",
+            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+            returnType = "Ljava/util/List;",
+            parameters = listOf("Ljava/util/List;"),
+            smali = """
+                invoke-static { p0 }, $extension->$getItem(Ljava/util/List;)[B
+                move-result-object v0
+                if-eqz v0, :no_item
+                sget-object v1, $menuItemDefaultInstance
+                invoke-static { v1, v0 }, ${parseByteArrayMethodRef.get()!!}
+                move-result-object v0
+                invoke-static { p0, v0 }, $extension->$addItem(Ljava/util/List;Ljava/lang/Object;)Ljava/util/List;
+                move-result-object p0
+                :no_item
+                return-object p0
+            """
+        )
+
+        it.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                // The loop jumps to the return when it ends, so the code goes at its label.
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        invoke-static { v$register }, $addMenuItemMethod
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
+    }
+
+    // The item has no command, so the app only closes the menu when it is clicked.
+    MenuItemClickFingerprint.let {
+        val menuItemField = it.instructionMatches.first().fieldReference
+
+        it.method.addInstructions(
+            0,
+            """
+                iget-object v0, p0, $menuItemField
+                invoke-static { v0 }, $extension->onMenuItemClick(Ljava/lang/Object;)V
+            """
+        )
+    }
+}

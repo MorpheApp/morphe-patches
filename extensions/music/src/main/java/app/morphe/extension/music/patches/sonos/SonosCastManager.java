@@ -204,6 +204,7 @@ final class SonosCastManager {
         streamSeen = false;
 
         applyPlayerVolumes(true);
+        app.morphe.extension.music.patches.SmartLoudnessPatch.onSonosRouteChanged();
         acquireLocks(Utils.getContext());
         syncSessionPlayback();
 
@@ -261,6 +262,7 @@ final class SonosCastManager {
         deliverDeferredFocusChange();
         syncSessionPlayback();
         applyPlayerVolumes(false);
+        app.morphe.extension.music.patches.SmartLoudnessPatch.onSonosRouteChanged();
     }
 
     private static void deliverDeferredFocusChange() {
