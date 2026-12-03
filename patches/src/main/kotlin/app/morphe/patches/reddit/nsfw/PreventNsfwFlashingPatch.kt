@@ -10,17 +10,15 @@ package app.morphe.patches.reddit.nsfw
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 internal const val PREVENT_NSFW_FLASHING_EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/PreventNsfwFlashingPatch;"
@@ -42,10 +40,36 @@ internal val preventNsfwFlashingPatch = patch {
         // Feed images can open the viewer without the post going through the NSFW warning.
         // The handlers do not have a preference repository, so get it from the active session.
         val getUserComponent = ActiveUserComponentFingerprint.instructionMatches.first().getMethodCalled()
-        val getPreferences = userComponentPreferencesFingerprint(
-            getUserComponent.returnType,
-            preferenceRepositoryType
-        ).originalMethod
+        val getPreferences = if (is_2026_47_0_or_greater) {
+            userComponentPreferencesFingerprint(
+                getUserComponent.returnType,
+                preferenceRepositoryType
+            ).let {
+                val (holderField, preferencesField) = it.instructionMatches.take(2).map { match ->
+                    match.getFieldAccessed()
+                }
+                val getValue = it.instructionMatches[2].getMethodCalled()
+
+                it.classDef.addMethod(
+                    name = "patch_getPreferenceRepository",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    returnType = preferenceRepositoryType,
+                    smali = """
+                        iget-object v0, p0, $holderField
+                        iget-object v0, v0, $preferencesField
+                        invoke-virtual { v0 }, $getValue
+                        move-result-object v0
+                        check-cast v0, $preferenceRepositoryType
+                        return-object v0
+                    """
+                )
+            }
+        } else {
+            userComponentPreferencesLegacyFingerprint(
+                getUserComponent.returnType,
+                preferenceRepositoryType
+            ).originalMethod
+        }
         listOf("OnClickImageEventHandler", "OnClickGalleryImageEventHandler").forEach { handler ->
             val fingerprint = feedImageClickFingerprint(handler)
             val (linkField, unitField) = fingerprint.instructionMatches.map { it.getFieldAccessed() }
@@ -86,19 +110,13 @@ internal val preventNsfwFlashingPatch = patch {
         val producerField = constructorFieldFingerprint(POST_DETAIL_VIEW_MODEL_CLASS, mapperField.definingClass)
             .instructionMatches.first().getFieldAccessed()
 
-        val shouldHidePostMethod = ImmutableMethod(
-            POST_DETAIL_VIEW_MODEL_CLASS,
-            "patch_shouldHideNsfw",
-            listOf(ImmutableMethodParameter("Lcom/reddit/domain/model/Link;", null, null)),
-            "Z",
-            AccessFlags.PRIVATE.value,
-            null,
-            null,
-            MutableMethodImplementation(3)
-        ).toMutable().apply {
-            addInstructions(
-                0,
-                """
+        PostUnitViewStateFingerprint.let {
+            val shouldHidePostMethod = it.classDef.addMethod(
+                name = "patch_shouldHideNsfw",
+                accessFlags = listOf(AccessFlags.PRIVATE),
+                returnType = "Z",
+                parameters = listOf("Lcom/reddit/domain/model/Link;"),
+                smali = """
                     if-eqz p1, :show
                     invoke-virtual { p1 }, Lcom/reddit/domain/model/Link;->getOver18()Z
                     move-result v0
@@ -116,10 +134,6 @@ internal val preventNsfwFlashingPatch = patch {
                     return v0
                 """
             )
-        }
-
-        PostUnitViewStateFingerprint.let {
-            it.classDef.methods.add(shouldHidePostMethod)
 
             it.method.apply {
                 val viewModelRegister = getInstruction<FiveRegisterInstruction>(
@@ -173,41 +187,32 @@ internal val preventNsfwFlashingPatch = patch {
         )
         val profilePreferencesField = profilePreferencesFingerprint.instructionMatches.first().getFieldAccessed()
 
-        val showProfileWarningMethod = ImmutableMethod(
-            PROFILE_DETAILS_VIEW_MODEL_CLASS,
-            "patch_showNsfwProfileWarning",
-            listOf(ImmutableMethodParameter(profileNsfwField.definingClass, null, null)),
-            "Z",
-            AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-            null,
-            null,
-            MutableMethodImplementation(3)
-        ).toMutable().apply {
-            addInstructions(
-                0,
-                """
-                    iget-boolean v0, p1, $profileNsfwField
-                    if-eqz v0, :show
-                    iget-object v0, p0, $profilePreferencesField
-                    check-cast v0, ${nsfwViewingPreference.definingClass}
-                    invoke-virtual { v0 }, $nsfwViewingPreference
-                    move-result v0
-                    if-nez v0, :show
-                    iget-object v0, p0, $profileContextField
-                    iget-object v0, v0, $contextProviderField
-                    invoke-interface { v0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-                    move-result-object v0
-                    check-cast v0, Landroid/content/Context;
-                    invoke-static { v0 }, $PREVENT_NSFW_FLASHING_EXTENSION_CLASS->showProfileWarning(Landroid/content/Context;)V
-                    const/4 v0, 0x1
-                    return v0
-                    :show
-                    const/4 v0, 0x0
-                    return v0
-                """
-            )
-        }
-        profilePreferencesFingerprint.classDef.methods.add(showProfileWarningMethod)
+        val showProfileWarningMethod = profilePreferencesFingerprint.classDef.addMethod(
+            name = "patch_showNsfwProfileWarning",
+            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+            returnType = "Z",
+            parameters = listOf(profileNsfwField.definingClass),
+            smali = """
+                iget-boolean v0, p1, $profileNsfwField
+                if-eqz v0, :show
+                iget-object v0, p0, $profilePreferencesField
+                check-cast v0, ${nsfwViewingPreference.definingClass}
+                invoke-virtual { v0 }, $nsfwViewingPreference
+                move-result v0
+                if-nez v0, :show
+                iget-object v0, p0, $profileContextField
+                iget-object v0, v0, $contextProviderField
+                invoke-interface { v0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+                move-result-object v0
+                check-cast v0, Landroid/content/Context;
+                invoke-static { v0 }, $PREVENT_NSFW_FLASHING_EXTENSION_CLASS->showProfileWarning(Landroid/content/Context;)V
+                const/4 v0, 0x1
+                return v0
+                :show
+                const/4 v0, 0x0
+                return v0
+            """
+        )
 
         PublishProfileDetailsFingerprint.let {
             it.method.apply {

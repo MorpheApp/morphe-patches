@@ -11,29 +11,25 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_48_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -165,15 +161,17 @@ val permanentNsfwPatch = patch(
             }
         }
 
-        // Anonymous browsing profile drawer.
-        LeaveIncognitoModeScreenCreateViewFingerprint.method.apply {
-            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-                addInstruction(
-                    index,
-                    "invoke-static/range { v$register .. v$register }, " +
-                            "$EXTENSION_CLASS->hideAnonymousControls(Landroid/view/View;)V"
-                )
+        // Anonymous browsing profile drawer. Reddit 2026.48.0 and newer removed this screen.
+        if (!is_2026_48_0_or_greater) {
+            LeaveIncognitoModeScreenCreateViewFingerprint.method.apply {
+                findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+                    addInstruction(
+                        index,
+                        "invoke-static/range { v$register .. v$register }, " +
+                                "$EXTENSION_CLASS->hideAnonymousControls(Landroid/view/View;)V"
+                    )
+                }
             }
         }
 
@@ -343,54 +341,43 @@ val permanentNsfwPatch = patch(
 
         SearchFilterUiModelFingerprint.let {
             // Returns the safe search value of a dropdown option, or null.
-            val safeSearchParser = it.method.getInstruction<ReferenceInstruction>(
-                it.instructionMatches.first().index
-            ).reference as MethodReference
+            val safeSearchParser = it.instructionMatches.first().getMethodCalled()
             val optionType = safeSearchParser.parameterTypes.single()
 
-            val isSafeSearchDropdownMethod = ImmutableMethod(
-                it.originalClassDef.type,
-                "patch_isSafeSearchDropdown",
-                listOf(ImmutableMethodParameter("Ljava/lang/Object;", null, null)),
-                "Z",
-                AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(3)
-            ).toMutable().apply {
-                addInstructions(
-                    0,
-                    """
-                        instance-of v0, p0, $dropdownType
-                        if-eqz v0, :notSafeSearch
-                        check-cast p0, $dropdownType
-                        iget-object v0, p0, $dropdownOptionsField
-                        invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
-                        move-result v1
-                        if-nez v1, :notSafeSearch
-                        invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
-                        move-result-object v0
-                        :nextOption
-                        invoke-interface { v0 }, Ljava/util/Iterator;->hasNext()Z
-                        move-result v1
-                        if-eqz v1, :safeSearch
-                        invoke-interface { v0 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
-                        move-result-object v1
-                        check-cast v1, $optionType
-                        invoke-static { v1 }, $safeSearchParser
-                        move-result-object v1
-                        if-eqz v1, :notSafeSearch
-                        goto :nextOption
-                        :safeSearch
-                        const/4 v0, 0x1
-                        return v0
-                        :notSafeSearch
-                        const/4 v0, 0x0
-                        return v0
-                    """
-                )
-            }
-            it.classDef.methods.add(isSafeSearchDropdownMethod)
+            val isSafeSearchDropdownMethod = it.classDef.addMethod(
+                name = "patch_isSafeSearchDropdown",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                returnType = "Z",
+                parameters = listOf("Ljava/lang/Object;"),
+                smali = """
+                    instance-of v0, p0, $dropdownType
+                    if-eqz v0, :notSafeSearch
+                    check-cast p0, $dropdownType
+                    iget-object v0, p0, $dropdownOptionsField
+                    invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
+                    move-result v1
+                    if-nez v1, :notSafeSearch
+                    invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
+                    move-result-object v0
+                    :nextOption
+                    invoke-interface { v0 }, Ljava/util/Iterator;->hasNext()Z
+                    move-result v1
+                    if-eqz v1, :safeSearch
+                    invoke-interface { v0 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                    move-result-object v1
+                    check-cast v1, $optionType
+                    invoke-static { v1 }, $safeSearchParser
+                    move-result-object v1
+                    if-eqz v1, :notSafeSearch
+                    goto :nextOption
+                    :safeSearch
+                    const/4 v0, 0x1
+                    return v0
+                    :notSafeSearch
+                    const/4 v0, 0x0
+                    return v0
+                """
+            )
 
             it.method.apply {
                 val register = findFreeRegister(0)
