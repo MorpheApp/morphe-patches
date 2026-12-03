@@ -9,14 +9,11 @@ package app.morphe.patches.reddit.layout.post
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
@@ -157,27 +154,21 @@ private fun hideCardUsername() {
         (1..3).forEach { index -> it.requireParameter(index, "L") }
         it.requireParameter(4, "Ljava/lang/String;")
 
-        it.method.apply {
-            val registerProvider = getFreeRegisterProvider(0, 2, p0Register)
-            val labelRegister = registerProvider.getFreeRegister4Bit()
-            val register = registerProvider.getFreeRegister4Bit()
-
-            addInstructionsWithLabels(
-                0,
-                """
-                    move-object/from16 v$labelRegister, p0
-                    invoke-static { v$labelRegister }, $EXTENSION_CLASS->hideCardPostHeader(Ljava/lang/Object;)Z
-                    move-result v$register
-                    if-eqz v$register, :show_header
-                    return-void
-                    :show_header
-                    move-object/from16 v$register, p4
-                    invoke-static { v$labelRegister, v$register }, $EXTENSION_CLASS->getPostAge(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-                    move-result-object v$register
-                    move-object/16 p4, v$register
-                """
-            )
-        }
+        it.method.addInstructions(
+            0,
+            """
+                move-object/from16 t0, p0
+                invoke-static { t0 }, $EXTENSION_CLASS->hideCardPostHeader(Ljava/lang/Object;)Z
+                move-result t1
+                if-eqz t1, :show_header
+                return-void
+                :show_header
+                move-object/from16 t1, p4
+                invoke-static { t0, t1 }, $EXTENSION_CLASS->getPostAge(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+                move-result-object t1
+                move-object/16 p4, t1
+            """
+        )
     }
 }
 
@@ -188,16 +179,15 @@ private fun hideCompactHeaderRow() {
 
         it.method.apply {
             val labelTextField = it.instructionMatches.first().fieldReference
-            val register = getFreeRegisterProvider(0, 1, p0Register).getFreeRegister4Bit()
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
-                    move-object/from16 v$register, p0
-                    iget-object v$register, v$register, $labelTextField
-                    invoke-static { v$register }, $EXTENSION_CLASS->hideCompactPostHeader(Ljava/lang/String;)Z
-                    move-result v$register
-                    if-eqz v$register, :show_header
+                    move-object/from16 t0, p0
+                    iget-object t0, t0, $labelTextField
+                    invoke-static { t0 }, $EXTENSION_CLASS->hideCompactPostHeader(Ljava/lang/String;)Z
+                    move-result t0
+                    if-eqz t0, :show_header
                     return-void
                     :show_header
                     nop
@@ -214,7 +204,6 @@ private fun hideCompactUsername() {
             // Parameters: label, text.
             val registers = getInstruction(labelIndex).registersUsed
             val textRegister = registers[1]
-            val freeRegister = findFreeRegister(labelIndex, registers)
             // The check after the label of whether the post age is shown. Without it, the post
             // age and the separator before it are not shown.
             val showPostAgeRegister =
@@ -224,8 +213,8 @@ private fun hideCompactUsername() {
                 labelIndex,
                 """
                     invoke-static/range { v$textRegister .. v$textRegister }, $EXTENSION_CLASS->hideCompactLabel(Ljava/lang/String;)Z
-                    move-result v$freeRegister
-                    if-eqz v$freeRegister, :show_label
+                    move-result t0
+                    if-eqz t0, :show_label
                     const-string v$textRegister, ""
                     const/16 v$showPostAgeRegister, 0x0
                     :show_label
