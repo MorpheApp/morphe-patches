@@ -621,8 +621,10 @@ val hideLayoutComponentsPatch = patch(
                     """
                 )
 
+                // Some app targets jump directly to the return. Insert at the
+                // control flow label so the branches run the helper as well.
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-                    addInstruction(
+                    addInstructionsAtControlFlowLabel(
                         index,
                         "invoke-direct/range { p0 .. p0 }, $helperMethod"
                     )
