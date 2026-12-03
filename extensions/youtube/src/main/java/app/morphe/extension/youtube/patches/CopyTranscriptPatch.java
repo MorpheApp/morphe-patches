@@ -21,6 +21,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
@@ -53,8 +54,9 @@ public final class CopyTranscriptPatch {
 
     /**
      * Menu button of the panel header, such as the track menu of the transcript panel.
+     * It is inside the header view left of the close button, not next to the close button.
      */
-    private static final int ID_ACTION_BUTTON = ResourceUtils.getIdentifier(
+    private static final int ID_ACTION_BUTTON = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "action_button");
 
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
@@ -95,10 +97,14 @@ public final class CopyTranscriptPatch {
             return;
         }
 
-        View copyButton = panel.findViewWithTag(COPY_BUTTON_TAG);
+        if (!(closeButton.getParent() instanceof ViewGroup headerRow)) {
+            Logger.printDebug(() -> "Close button has no parent layout");
+            return;
+        }
+
+        View copyButton = headerRow.findViewWithTag(COPY_BUTTON_TAG);
         if (copyButton == null) {
-            copyButton = createCopyButton(panel, closeButton);
-            if (copyButton == null) return;
+            copyButton = createCopyButton(headerRow, closeButton);
         }
         copyButton.setVisibility(isTranscriptPanel(EngagementPanel.getLastOpenedPanelId())
                 ? View.VISIBLE
@@ -111,17 +117,16 @@ public final class CopyTranscriptPatch {
     }
 
     /**
+     * @param headerRow Parent of the close button.
      * @return A button that looks like the close button, added before the menu button of the
-     *         header, otherwise before the close button. Null if the header is not a layout.
+     *         header, otherwise before the close button.
      */
-    @Nullable
-    private static View createCopyButton(View panel, ImageView closeButton) {
-        View anchor = ID_ACTION_BUTTON == 0 ? null : panel.findViewById(ID_ACTION_BUTTON);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) anchor = closeButton;
-        if (!(anchor.getParent() instanceof ViewGroup header)) {
-            Logger.printDebug(() -> "Panel header is not a layout");
-            return null;
+    private static View createCopyButton(ViewGroup headerRow, ImageView closeButton) {
+        View anchor = headerRow.findViewById(ID_ACTION_BUTTON);
+        if (anchor == null) {
+            anchor = closeButton;
         }
+        ViewGroup header = (ViewGroup) anchor.getParent();
 
         ImageView button = new ImageView(header.getContext());
         button.setTag(COPY_BUTTON_TAG);
@@ -139,7 +144,8 @@ public final class CopyTranscriptPatch {
 
         ViewGroup.LayoutParams closeParams = closeButton.getLayoutParams();
         ViewGroup.LayoutParams params = header instanceof LinearLayout
-                ? new LinearLayout.LayoutParams(closeParams.width, closeParams.height)
+                && closeParams instanceof LinearLayout.LayoutParams linearParams
+                ? new LinearLayout.LayoutParams(linearParams)
                 : new ViewGroup.LayoutParams(closeParams.width, closeParams.height);
         header.addView(button, header.indexOfChild(anchor), params);
         return button;
@@ -154,7 +160,8 @@ public final class CopyTranscriptPatch {
             return nextButtonIndex;
         }
 
-        // Disabled until the captions are loaded, like the captions item of the menu without captions.
+        // Disabled until the captions are loaded, and stays disabled without captions,
+        // like the Captions item of the menu.
         Future<CaptionTrackRequest.Captions> captions = Utils.submitOnBackgroundThread(
                 () -> CaptionTrackRequest.fetchCaptions(videoId));
         return FlyoutUtils.addFlyoutButton(
@@ -163,7 +170,7 @@ public final class CopyTranscriptPatch {
                 str("morphe_copy_transcript_title"),
                 v -> {
                     FlyoutUtils.dismissFlyout();
-                    copyTranscript(videoId);
+                    copyTranscript(captions::get);
                 },
                 nextButtonIndex,
                 new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions))
@@ -171,24 +178,33 @@ public final class CopyTranscriptPatch {
     }
 
     /**
-     * @return If the video has captions, or if loading them failed, so that a copy can show the error.
+     * @param captions Loaded captions.
+     * @return If the video has captions, or if loading them failed, so that a copy shows the error.
      */
     private static boolean hasCaptions(Future<CaptionTrackRequest.Captions> captions) {
         try {
             return !captions.get().tracks().isEmpty();
         } catch (Exception ex) {
-            Logger.printException(() -> "hasCaptions failure", ex);
+            // Such as no connection. Copying shows the error.
+            Logger.printInfo(() -> "Could not load the captions", ex);
             return true;
         }
     }
 
     private static void copyTranscript(String videoId) {
+        copyTranscript(() -> CaptionTrackRequest.fetchCaptions(videoId));
+    }
+
+    /**
+     * @param captions Called on a background thread.
+     */
+    private static void copyTranscript(Callable<CaptionTrackRequest.Captions> captions) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
         final String language = transcriptLanguage();
 
         Utils.runOnBackgroundThread(() -> {
             try {
-                String trackUrl = selectTrackUrl(CaptionTrackRequest.fetchCaptions(videoId), language);
+                String trackUrl = selectTrackUrl(captions.call(), language);
                 List<CaptionTrackRequest.Line> lines = trackUrl == null
                         ? List.of()
                         : CaptionTrackRequest.fetchLines(trackUrl);
