@@ -832,3 +832,17 @@ internal object PlaybackStartDescriptorBuilderFingerprint : Fingerprint(
         methodCall(definingClass = "Ljava/util/List;", name = "get")
     )
 )
+
+/**
+ * Brings the children of the watch layout to the front in the order YouTube draws them.
+ */
+internal object WatchLayoutChildrenOrderFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront"),
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront"),
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront")
+    )
+)

@@ -782,6 +782,17 @@ val miniplayerPatch = patch(
             )
         }
 
+        // YouTube puts the children of the watch layout back in its own order, with the player
+        // in front of the bar of type 2, which then has to be moved in front again.
+        WatchLayoutChildrenOrderFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static { }, $MINIMAL_EXTENSION_CLASS->onWatchLayoutChildrenOrdered()V"
+                )
+            }
+        }
+
         // Exposed so the bar shape can be applied on demand. Only this setter runs the
         // pass that lays the player out, the plain one records the rect and nothing redraws.
         MiniplayerHorizontalRepositionFingerprint.let { fingerprint ->

@@ -1025,6 +1025,26 @@ public final class MinimalMiniplayerPatch {
 
     /**
      * Injection point.
+     * <p>
+     * YouTube has put the children of the watch layout back in its own order, with the player in front
+     * of the bar of type 2.
+     */
+    public static void onWatchLayoutChildrenOrdered() {
+        if (!ENABLED || getCurrentMiniplayerType() != MINIMAL_BAR_2) return;
+
+        try {
+            // Not looked up here, the order is only changed once the player has been found.
+            View watchPlayer = watchPlayerRef.get();
+            if (watchPlayer != null) {
+                updateSlide(watchPlayer);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onWatchLayoutChildrenOrdered failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
      */
     public static void setBoundsController(MiniplayerBoundsController controller) {
         // Also kept for the other miniplayer types, to move them above the keyboard.
@@ -1828,18 +1848,25 @@ public final class MinimalMiniplayerPatch {
             // The order is put back when the bar goes away. It also decides who gets a touch first,
             // and a bar left in front swallows the taps that should reach the expanded player.
             // Not from showControls(), which YouTube bypasses when it puts the bar up itself.
-            // Called for every bounds change, tick and frame of a slide, and does nothing once the order is set.
+            // Called for every bounds change, tick and frame of a slide, and only checks the order once it is set.
             final boolean over = inBarMode() || slideContentShown;
-            if (barDrawsOverPlayer != over) {
-                View barContainer = barContainerRef.get();
+            View barContainer = barContainerRef.get();
+            // YouTube can move the player in front of the bar again while the bar is up, which then stays
+            // hidden behind the video, also for the next videos. So the order is checked, not only remembered.
+            final boolean behindPlayer = over && barDrawsOverPlayer && barContainer != null
+                    && barContainer.getParent() instanceof ViewGroup parent
+                    && parent.indexOfChild(barContainer) < parent.indexOfChild(watchPlayer);
+            if (barDrawsOverPlayer != over || behindPlayer) {
                 if (barContainer != null && barContainer.getParent() instanceof ViewGroup parent) {
                     if (over) {
-                        barIndexInParent = parent.indexOfChild(barContainer);
+                        if (!barDrawsOverPlayer) {
+                            barIndexInParent = parent.indexOfChild(barContainer);
 
-                        originalBarBackground = barContainer.getBackground();
-                        // The video is the background, the controls on top of it already dim it.
-                        // The glass is drawn over the video instead, and dims it itself.
-                        barContainer.setBackground(GLASS ? glassFor(barContainer) : null);
+                            originalBarBackground = barContainer.getBackground();
+                            // The video is the background, the controls on top of it already dim it.
+                            // The glass is drawn over the video instead, and dims it itself.
+                            barContainer.setBackground(GLASS ? glassFor(barContainer) : null);
+                        }
                         parent.bringChildToFront(barContainer);
                     } else {
                         barContainer.setBackground(originalBarBackground);
