@@ -524,7 +524,6 @@ object PreferenceScreen : BasePreferenceScreen() {
     val SEEKBAR = Screen(
         key = "morphe_seekbar_screen",
         titleKey = "morphe_settings_screen_07_seekbar_title",
-        summaryKey = null,
         parent = PLAYER,
         legacyKey = "morphe_settings_screen_08_seekbar"
     )
@@ -536,7 +535,6 @@ object PreferenceScreen : BasePreferenceScreen() {
     val SWIPE_CONTROLS = Screen(
         key = "morphe_swipe_controls_screen",
         titleKey = "morphe_settings_screen_08_swipe_controls_title",
-        summaryKey = null,
         sorting = Sorting.UNSORTED,
         parent = GESTURES,
         legacyKey = "morphe_settings_screen_11_swipe_controls"

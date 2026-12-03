@@ -22,5 +22,5 @@ val skipSilencePatch = skipSilencePatch(
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     },
-    preferenceScreen = PreferenceScreen.PLAYER
+    preferenceScreen = PreferenceScreen.VIDEO_AUDIO
 )

@@ -310,6 +310,12 @@ object PreferenceScreen : BasePreferenceScreen() {
         group = INTEGRATIONS,
         legacyKey = "morphe_settings_music_screen_08_scrobbling"
     )
+    val DISCORD_RPC = rootScreen(
+        key = "morphe_music_discord_rpc_screen",
+        icon = "discord_rpc",
+        sorting = Sorting.UNSORTED,
+        group = INTEGRATIONS
+    )
     val GENERAL = rootScreen(
         key = "morphe_general_screen",
         icon = "general",

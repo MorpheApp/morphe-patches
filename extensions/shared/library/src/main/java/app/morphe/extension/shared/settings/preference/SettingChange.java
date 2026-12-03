@@ -20,6 +20,7 @@ import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.ui.CustomDialog;
 
@@ -77,7 +78,11 @@ final class SettingChange {
             P preference, Setting<?> setting, String newValue) {
         try {
             setting.saveFromString(newValue);
-            if (setting.rebootApp) {
+            if (setting == BaseSettings.MORPHE_LANGUAGE) {
+                // The settings keep their language until the app restarts,
+                // so a restart left for later makes the change look ignored.
+                AbstractPreferenceFragment.showRestartDialog(preference.getContext());
+            } else if (setting.rebootApp) {
                 AbstractPreferenceFragment.setRestartNeeded();
             }
         } catch (RuntimeException ex) {
