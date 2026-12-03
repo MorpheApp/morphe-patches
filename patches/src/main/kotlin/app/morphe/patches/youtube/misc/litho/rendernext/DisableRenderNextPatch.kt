@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.youtube.misc.fix.imagegradient.fixImageGradientEdgesPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_47_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
@@ -26,7 +27,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 val disableRenderNextPatch = patch(
     description = "Disables RenderNext, so the app is always rendered with Litho.",
 ) {
-    dependsOn(versionCheckPatch)
+    dependsOn(
+        versionCheckPatch,
+        // Litho does not draw some images as RenderNext does.
+        fixImageGradientEdgesPatch
+    )
 
     execute {
         // Do not provide ElementsServices to the section list, required to convert Litho components.
@@ -47,9 +52,6 @@ val disableRenderNextPatch = patch(
         // or the RenderNext field of its config is true.
         val enablementCheckMethod = RenderNextEnablementCheckFingerprint.method
         enablementCheckMethod.returnEarly(false)
-
-        val configRenderNextField = RenderNextConfigFieldFingerprint
-            .instructionMatches.first().fieldReference
 
         // Every read of the config field decides if an element is RenderNext.
         RenderNextConfigFieldReadFingerprint.matchAll().forEach {
