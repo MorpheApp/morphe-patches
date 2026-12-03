@@ -139,6 +139,11 @@ public final class MiniplayerPatch {
     private static int miniplayerOffscreenState = 0;
     private static float flingVelocityX;
     private static float flingVelocityY;
+    /**
+     * The corners when the layout or the bottom bar last changed.
+     */
+    @Nullable
+    private static MiniplayerCorners lastCorners;
 
     static {
         // YT appears to use the device screen dip width, plus an unknown fixed horizontal padding size.
@@ -374,10 +379,13 @@ public final class MiniplayerPatch {
 
     private static void keepPosition(MiniplayerCornerController controller, Rect bounds,
                                      boolean keepHorizontalPosition) {
+        // Kept also during the transitions, which place the miniplayer at its corner.
+        MiniplayerCorners corners = new MiniplayerCorners(controller);
+        MiniplayerCorners previousCorners = lastCorners;
+        lastCorners = corners;
+
         // Fullscreen, picture in picture and the transitions also change the layout.
         if (PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) return;
-
-        MiniplayerCorners corners = new MiniplayerCorners(controller);
         if (!corners.isFloatingOnScreen()) return;
 
         Rect current = corners.current;
@@ -392,7 +400,13 @@ public final class MiniplayerPatch {
                 : bounds.left;
         final boolean leftSide = corners.isLeftSide(
                 keepHorizontalPosition ? current.centerX() : bounds.centerX());
-        final int top = corners.clampTop(leftSide, current.top);
+        // A miniplayer at the bottom corner stays at the bottom corner when the navigation bar
+        // hides or shows, as it does without this setting.
+        final boolean atBottomCorner = previousCorners != null
+                && current.top == (leftSide ? previousCorners.bottomLeft : previousCorners.bottomRight).top;
+        final int top = atBottomCorner
+                ? (leftSide ? corners.bottomLeft : corners.bottomRight).top
+                : corners.clampTop(leftSide, current.top);
 
         bounds.offsetTo(left, top);
     }
