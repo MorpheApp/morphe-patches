@@ -12,10 +12,12 @@
 
 package app.morphe.patches.youtube.layout.theme
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.listDecodableFiles
@@ -38,7 +40,6 @@ import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.layout.theme.patchedThemeColorDark
 import app.morphe.patches.shared.layout.theme.patchedThemeColorLight
 import app.morphe.patches.shared.layout.theme.usePatchedThemeColor
-import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -47,7 +48,6 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -64,14 +64,13 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.LayoutConstructorFingerprint
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
-
-private const val DESCRIPTION_FADE_FILTER =
-    $$"Lapp/morphe/extension/youtube/patches/theme/ThemePatch$DescriptionFadeFilter;"
 
 /** The background of the light theme, and also the white the app draws over a video. */
 private const val STATIC_WHITE_COLOR_NAME = "yt_white1"
@@ -396,8 +395,6 @@ val themePatch = baseThemePatch(
             settingsPatch,
             seekbarColorPatch,
             versionCheckPatch,
-            // The fade of the collapsed description is removed.
-            lithoFilterPatch,
             // The system bars of the Shorts player get the dark theme color.
             navigationBarHookPatch,
             playerTypeHookPatch,
@@ -420,8 +417,50 @@ val themePatch = baseThemePatch(
         // The feed video cards have the same color as backgrounds that are themed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getFeedCardColor(Landroid/graphics/drawable/Drawable;I)I")
 
-        // The fade at the end of the collapsed description is removed with a theme color.
-        addLithoFilter(DESCRIPTION_FADE_FILTER)
+        // The colors of the linear gradients of Elements components are values the server gives, and they are not
+        // passed through the color hook of the other Litho components. A gradient that fades into the background,
+        // such as the fade at the end of the collapsed description, is composited as an eraser instead.
+        ElementsLinearGradientConstructorFingerprint.matchAll().forEach { constructor ->
+            constructor.method.apply {
+                addInstructions(
+                    0,
+                    """
+                        invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->getGradientColors([I)[I
+                        move-result-object p4
+                    """
+                )
+
+                addInstruction(
+                    indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+                    "invoke-static/range { p0 .. p4 }, $EXTENSION_CLASS->setGradientColors(" +
+                            "Ljava/lang/Object;FLandroid/graphics/PointF;Landroid/graphics/PointF;[I)V"
+                )
+            }
+
+            // The image drawable that draws the gradient over its image.
+            Fingerprint(
+                returnType = "V",
+                parameters = listOf("Landroid/graphics/Canvas;"),
+                filters = listOf(
+                    fieldAccess(
+                        opcode = Opcode.IGET_OBJECT,
+                        definingClass = "this",
+                        type = constructor.classDef.type
+                    )
+                )
+            ).let {
+                val gradientField = it.instructionMatches.first().getFieldAccessed()
+
+                // The registers that are not parameters are free at the start of the method.
+                it.method.addInstructions(
+                    0,
+                    """
+                        iget-object v0, p0, $gradientField
+                        invoke-static { p0, v0 }, $EXTENSION_CLASS->onGradientDraw(Landroid/graphics/drawable/Drawable;Ljava/lang/Object;)V
+                    """
+                )
+            }
+        }
 
         // The view below the ambient mode image is always black, and 21.47+ shows it behind the whole watch page.
         // The extension also screens the ambient mode image and its scrim, which fade to black, with the same color.
