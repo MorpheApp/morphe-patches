@@ -13,6 +13,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -81,6 +82,32 @@ internal object DialogPresentationLegacyFingerprint : Fingerprint(
 )
 
 /**
+ * Creates the bottom sheet presentation, with Reddit's default values for all parameters except the first.
+ */
+internal object BottomSheetPresentationFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/frontpage/presentation/detail/article/ArticleCommentsBottomSheet;",
+    name = "<init>",
+    filters = listOf(
+        methodCall(
+            name = "<init>",
+            parameters = listOf(
+                "Z",
+                "L",
+                "Lkotlin/jvm/functions/Function0;",
+                "Lkotlin/jvm/functions/Function0;",
+                "Z",
+                "Z",
+                "Lkotlin/jvm/functions/Function1;",
+                "Z",
+                "Z",
+                "Z",
+                "I"
+            )
+        )
+    )
+)
+
+/**
  * Opens a post from a feed card with a transition that expands the card.
  */
 internal object OpenPostWithTransitionFingerprint : Fingerprint(
@@ -109,6 +136,44 @@ internal object OpenPostFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_STATIC,
             returnType = "V",
             parameters = listOf("Landroid/content/Context;", "Lcom/reddit/screen/BaseScreen;", "L")
+        )
+    )
+)
+
+/**
+ * Presentation of the profile screen.
+ */
+internal object ProfileDetailsPresentationFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;",
+    returnType = { ScreenCreateViewFingerprint.instructionMatches.first().methodReference.returnType },
+    parameters = listOf()
+)
+
+/**
+ * Pushes a screen, as the main screen or on top of it.
+ */
+internal object ScreenPushFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf(
+        "Lcom/reddit/screen/BaseScreen;",
+        "Lcom/reddit/screen/BaseScreen;",
+        "Z",
+        "I",
+        "Ljava/lang/String;",
+        "L"
+    ),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Lcom/reddit/screen/BaseScreen;",
+            parameters = listOf(),
+            returnType = "L"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("L", "L", "Z"),
+            returnType = "V"
         )
     )
 )

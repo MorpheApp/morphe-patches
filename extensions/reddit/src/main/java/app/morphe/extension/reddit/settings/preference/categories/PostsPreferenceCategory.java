@@ -162,6 +162,10 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.POST_SIDE_PANEL_DIM
             ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.POST_BOTTOM_SHEET
+            ));
         }
 
         if (FullScreenReplyPatch.isPatchIncluded()) {
