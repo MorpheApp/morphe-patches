@@ -169,11 +169,6 @@ Export folder: %s"</string>
     <string name="morphe_external_downloader_quick_options">All options</string>
     <string name="morphe_external_downloader_quick_video">Video</string>
     <string name="morphe_external_downloader_quick_video_quality">Full HD (1080p)</string>
-    <string name="morphe_mark_as_watched_flyout_button_title">Show mark as watched in menus</string>
-    <string name="morphe_mark_as_watched_flyout_button_summary">Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it</string>
-    <string name="morphe_mark_as_watched_flyout_action">Mark as watched</string>
-    <string name="morphe_mark_as_watched_done">Marked as watched</string>
-    <string name="morphe_mark_as_watched_failed">Could not mark as watched</string>
     <string name="morphe_feed_download_flyout_button_title">Force flyout download menu item</string>
     <string name="morphe_feed_download_flyout_button_summary">Adds a download item to the menus of feed videos that have none</string>
     <string name="morphe_shorts_download_flyout_button_title">Show download in Shorts menu</string>
@@ -276,6 +271,13 @@ Export folder: %s"</string>
     <string name="morphe_do_not_remember_loop_video_title">Don\'t remember loop video</string>
     <string name="morphe_do_not_remember_loop_video_summary">Prevent loop video current state from being saved for subsequent videos</string>
     <string name="morphe_loop_video_title">Enable loop video</string>
+
+    <!-- interaction.markwatched.markAsWatchedPatch -->
+    <string name="morphe_mark_as_watched_flyout_button_title">Show mark as watched in menus</string>
+    <string name="morphe_mark_as_watched_flyout_button_summary">Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it</string>
+    <string name="morphe_mark_as_watched_flyout_action">Mark as watched</string>
+    <string name="morphe_mark_as_watched_done">Marked as watched</string>
+    <string name="morphe_mark_as_watched_failed">Could not mark as watched</string>
 
     <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
     <string name="morphe_native_playlist_queue_clear">Clear queue</string>
