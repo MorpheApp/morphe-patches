@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5796
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -37,11 +37,15 @@ public final class AdvancedVideoQualityMenuFilter extends Filter {
      */
     private static final int ITEM_PATH_SEPARATORS = 5;
 
+    // Litho filtering runs off the main thread, and the fields are used on the main thread.
     /**
      * Position of the "Advanced" item in the quick quality menu, or -1 if no menu is shown.
      */
-    // Litho filtering runs off the main thread, and the field is used on the main thread.
     public static volatile int advancedQualityItemIndex = -1;
+    /**
+     * Items of the quick quality menu, to find the views of the menu among the views of other menus.
+     */
+    public static volatile int qualityItemCount;
 
     private final ByteArrayFilterGroup qualityItem = new ByteArrayFilterGroup(
             null,
@@ -52,11 +56,6 @@ public final class AdvancedVideoQualityMenuFilter extends Filter {
             null,
             "quick_quality_sheet_content_option_key_3"
     );
-
-    /**
-     * Items of the quick quality menu found so far. The menu filters its items in the order they are shown.
-     */
-    private int qualityItemCount;
 
     public AdvancedVideoQualityMenuFilter() {
         addPathCallbacks(new StringFilterGroup(
@@ -77,14 +76,15 @@ public final class AdvancedVideoQualityMenuFilter extends Filter {
                               int contentIndex) {
         final int separators = countPathSeparators(path, contentIndex);
         if (separators == ITEM_LIST_PATH_SEPARATORS) {
-            // The list is filtered before its items.
-            qualityItemCount = 0;
+            // The list is filtered before its items, and the items in the order they are shown.
             advancedQualityItemIndex = -1;
+            qualityItemCount = 0;
         } else if (separators == ITEM_PATH_SEPARATORS && qualityItem.check(buffer).isFiltered()) {
+            final int itemIndex = qualityItemCount;
             if (advancedQualityItem.check(buffer).isFiltered()) {
-                advancedQualityItemIndex = qualityItemCount;
+                advancedQualityItemIndex = itemIndex;
             }
-            qualityItemCount++;
+            qualityItemCount = itemIndex + 1;
         }
 
         return false;

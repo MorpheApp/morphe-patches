@@ -23,7 +23,6 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
-import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -88,13 +87,10 @@ public final class AdvancedVideoQualityMenuPatch {
      * Player of Shorts in the menus of the player. The player of regular videos is 1.
      */
     private static final int SHORTS_PLAYER = 2;
-
     /**
-     * Command that shows the quick quality menu for the player of Shorts, or null if no player menu of
-     * regular videos with the quick quality menu was shown since the app started.
+     * Parent of the recycler view of a sheet, such as the quick quality menu, that is the whole sheet.
      */
-    @Nullable
-    private static volatile byte[] shortsQuickQualityMenuCommand;
+    private static final int SHEET_PARENT_DEPTH = 3;
 
     /**
      * Style of the list of the qualities that shows the current quality above the qualities.
@@ -107,12 +103,22 @@ public final class AdvancedVideoQualityMenuPatch {
     private static final int SHEET_MAX_WIDTH_SCREEN_WIDTH_DP = 600;
 
     /**
+     * Command that shows the quick quality menu for the player of Shorts, or null if no player menu of
+     * regular videos has shown the quick quality menu since the app started.
+     */
+    @Nullable
+    private static volatile byte[] shortsQuickQualityMenuCommand;
+
+    /**
      * Injection point.
      * <p>
      * The quality item of the player menu of regular videos, and of Shorts with
      * {@link #setShortsQuickQualityMenu(byte[])}, shows the quick quality menu.
      * Its "Advanced" item shows the list of the qualities, which the menu builds from the qualities
      * of the video, so the quick menu is hidden and the item is tapped.
+     * <p>
+     * The hook is called for every Litho recycler view, such as the feeds and the other sheets,
+     * so the menu is found by its number of items.
      */
     public static void onFlyoutMenuCreate(RecyclerView recyclerView) {
         if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get()) {
@@ -124,8 +130,8 @@ public final class AdvancedVideoQualityMenuPatch {
                 final int advancedItemIndex = AdvancedVideoQualityMenuFilter.advancedQualityItemIndex;
                 if (advancedItemIndex < 0
                         || !(recyclerView.getChildAt(0) instanceof ViewGroup quickQualityMenu)
-                        || quickQualityMenu.getChildCount() <= advancedItemIndex
-                        || !(Utils.getParentView(recyclerView, 3) instanceof ViewGroup sheet)) {
+                        || quickQualityMenu.getChildCount() != AdvancedVideoQualityMenuFilter.qualityItemCount
+                        || !(Utils.getParentView(recyclerView, SHEET_PARENT_DEPTH) instanceof ViewGroup sheet)) {
                     return;
                 }
                 AdvancedVideoQualityMenuFilter.advancedQualityItemIndex = -1;
@@ -143,11 +149,10 @@ public final class AdvancedVideoQualityMenuPatch {
     /**
      * Injection point.
      * <p>
-     * The quality item of the player menu of regular videos shows the quick quality menu,
-     * which the server gives only to some accounts, and only for regular videos.
-     * The quality item of Shorts shows the native quick menu, whose "Advanced" item shows the native list
-     * of the qualities. The quick quality menu gets the qualities of the player its model names,
-     * so its command is kept with the player of Shorts for the quality item of Shorts.
+     * The server gives the quick quality menu only to some accounts, and only in the player menu of
+     * regular videos. The quality item of Shorts opens the old quick menu of the app instead.
+     * The quick quality menu shows the qualities of the player that its model names, so its command is
+     * kept, with the player of Shorts, for {@link #openAvailableQualityMenu(QualityMenu)}.
      * The command is kept only until the app closes, as the server can change the menu.
      */
     public static byte[] setShortsQuickQualityMenu(byte[] bytes) {
@@ -159,12 +164,13 @@ public final class AdvancedVideoQualityMenuPatch {
 
             List<ProtoNode> element = ProtoNode.parse(bytes);
             ProtoNode command = element == null ? null : findQuickQualityMenuCommand(element);
-            if (command != null) {
-                byte[] shortsCommand = getShortsCommand(command.getPayload());
-                if (shortsCommand != null) {
-                    Logger.printDebug(() -> "Quick quality menu found for Shorts");
-                    shortsQuickQualityMenuCommand = shortsCommand;
-                }
+            if (command != null && setPlayer(command.children,
+                    QUICK_QUALITY_MENU_MODEL_FIELD, QUICK_QUALITY_MENU_PLAYER_FIELD)) {
+                // The header shows the current quality of the player.
+                setPlayer(command.children, QUALITY_LIST_HEADER_MODEL_FIELD, QUALITY_LIST_HEADER_PLAYER_FIELD);
+                // The element is returned unchanged, only the copy of the command is for Shorts.
+                shortsQuickQualityMenuCommand = ProtoNode.write(command.children);
+                Logger.printDebug(() -> "Quick quality menu found for Shorts");
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setShortsQuickQualityMenu failure", ex);
@@ -207,20 +213,8 @@ public final class AdvancedVideoQualityMenuPatch {
     }
 
     /**
-     * @return The command for the player of Shorts, or null if the menu does not have the player.
-     */
-    @Nullable
-    private static byte[] getShortsCommand(byte[] command) throws IOException {
-        List<ProtoNode> message = ProtoNode.parse(command);
-        if (message == null || !setPlayer(message, QUICK_QUALITY_MENU_MODEL_FIELD, QUICK_QUALITY_MENU_PLAYER_FIELD)) {
-            return null;
-        }
-        // The header shows the current quality of the player.
-        setPlayer(message, QUALITY_LIST_HEADER_MODEL_FIELD, QUALITY_LIST_HEADER_PLAYER_FIELD);
-        return ProtoNode.write(message);
-    }
-
-    /**
+     * Sets the player of the models to the player of Shorts.
+     *
      * @return If a model has the field of the player.
      */
     private static boolean setPlayer(List<ProtoNode> message, int modelField, int playerField) {
@@ -248,7 +242,6 @@ public final class AdvancedVideoQualityMenuPatch {
      * YouTube has a quality menu for each kind of player. While it knows neither a regular video nor a Short
      * to be open, a server flag can make it open a menu that never gets the qualities. The other menus
      * all have the qualities of the video that is playing.
-     *
      * <p>
      * The quality item of Shorts shows the quick quality menu with {@link #setShortsQuickQualityMenu(byte[])}
      * if a player menu of regular videos has shown it.

@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.recyclerviewtree.addRecyclerViewTreeHook
 import app.morphe.patches.youtube.misc.recyclerviewtree.recyclerViewTreeHookPatch
@@ -45,6 +46,8 @@ internal val advancedVideoQualityMenuPatch = patch {
         recyclerViewTreeHookPatch,
         elementProtoParserHookPatch,
         commandRouterHookPatch,
+        // The quality item of Shorts uses the state of the Shorts player.
+        playerTypeHookPatch,
     )
 
     execute {
