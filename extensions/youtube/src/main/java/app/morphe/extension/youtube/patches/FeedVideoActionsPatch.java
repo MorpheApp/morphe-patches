@@ -65,6 +65,7 @@ import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.requests.GetPlaylistItemsRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.NavigationBar;
 
 /**
  * Feed video actions.
@@ -244,12 +245,6 @@ public final class FeedVideoActionsPatch {
         return false; // Modified during patching.
     }
 
-    /** Implemented on the native browse fragment, which Android tags on its root view. */
-    public interface BrowsePage {
-        @Nullable
-        String patch_getBrowseId();
-    }
-
     /**
      * The page of the view, and not the page that was opened last, decides it,
      * as the related videos below the player are shown on top of the page they were opened from.
@@ -257,7 +252,7 @@ public final class FeedVideoActionsPatch {
     private static boolean isOnPlaylistPage(View view) {
         for (View current = view; current != null;
              current = current.getParent() instanceof View parent ? parent : null) {
-            if (current.getTag(FRAGMENT_VIEW_TAG) instanceof BrowsePage page) {
+            if (current.getTag(FRAGMENT_VIEW_TAG) instanceof NavigationBar.BrowsePage page) {
                 String browseId = page.patch_getBrowseId();
                 return browseId != null && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX);
             }
