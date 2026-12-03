@@ -295,6 +295,24 @@ public final class WebsiteSession {
     private static final String DESKTOP_NO_ADS_PLAYER_PARAMETERS = "eAFgAQ";
 
     /**
+     * Requests the page makes once BotGuard has run, after which its player can make the PoTokens:
+     * the request of the integrity token of the desktop website, and the request with the BotGuard response
+     * of the mobile website. JavaScript regular expression.
+     */
+    private static final String BOTGUARD_DONE_REQUEST_PATTERN = "\\/api\\/jnn\\/v1\\/GenerateIT|\\/youtubei\\/v1\\/att\\/log";
+
+    /**
+     * How long after BotGuard has run the video is loaded again in the player of the page,
+     * so the player has made the PoToken.
+     */
+    private static final long BOTGUARD_DONE_DELAY_MILLISECONDS = 300;
+
+    /**
+     * How long after the video was loaded again it is loaded once more, if the player has not sent the PoToken.
+     */
+    private static final long BOTGUARD_DONE_RETRY_MILLISECONDS = 1500;
+
+    /**
      * Wraps fetch and XMLHttpRequest of the page, and sends its SABR requests to Java.
      * The media requests of the page fail, so the player makes them again, until the session is taken.
      * Then they are held, so the player waits and makes no more requests, until the next video is loaded
@@ -314,6 +332,12 @@ public final class WebsiteSession {
      * When the page shows an ad anyway, which the watch page has in its player response, the ads are removed
      * from the next player responses of the page: the media requests of the page fail, so the ad never ends
      * and the player never asks for the video.
+     * <p>
+     * A new page sends the placeholder PoToken until BotGuard has run ({@link #BOTGUARD_DONE_REQUEST_PATTERN}),
+     * and its media requests fail, so its player waits 4 to 5 seconds before it asks for the video again,
+     * even though it can make the PoToken as soon as BotGuard has run. So the video is loaded again
+     * in the player then, unless the page has made its session, and once more if the player still has not sent
+     * the PoToken. The watch page can have ads in its player response, so they are removed from the next one.
      * <p>
      * It runs with evaluateJavascript, which the content security policy of the page does not limit.
      * The player loads after the page has started, so it uses the wrapped functions.
@@ -345,6 +369,12 @@ public final class WebsiteSession {
             + "return new Response(JSON.stringify(j),{status:r.status,statusText:r.statusText,headers:h});"
             + "}).catch(function(){return r;});}"
             + PLAYER_FUNCTIONS
+            + "function isBotGuardDoneRequest(url){return typeof url==='string'&&/" + BOTGUARD_DONE_REQUEST_PATTERN + "/.test(url);}"
+            + "function loadAfterBotGuard(retries){if(window.__morphePlay||window.__morpheHold)return;"
+            + "var p=player(),v=pageVideoId();if(p&&p.loadVideoById&&v){window.__morphePruneAds=true;p.loadVideoById(v);"
+            + JS_INTERFACE + ".onLog('BotGuard has run, loading the video again');}"
+            + "if(retries>0)setTimeout(function(){loadAfterBotGuard(retries-1);}," + BOTGUARD_DONE_RETRY_MILLISECONDS + ");}"
+            + "function botGuardDone(){setTimeout(function(){loadAfterBotGuard(1);}," + BOTGUARD_DONE_DELAY_MILLISECONDS + ");}"
             + "function adShowing(){var p=player();return !!(p&&p.classList&&(p.classList.contains('ad-showing')||p.classList.contains('ad-interrupting')));}"
             + "function playerVideoId(){try{var p=player();var d=p&&p.getVideoData&&p.getVideoData();return (d&&d.video_id)||'';}catch(e){return '';}}"
             + "function playerResponse(){var p=player();if(!p||!p.getPlayerResponse)return undefined;"
@@ -383,6 +413,8 @@ public final class WebsiteSession {
             + "else if(input instanceof Request){input.clone().arrayBuffer().then(function(a){if(a.byteLength)send(url,a);});}}"
             + "return refuse();}"
             + "if(window.__morphePruneAds&&isPlayerRequest(url)){return of.apply(this,arguments).then(withoutAds);}"
+            + "if(isBotGuardDoneRequest(url)){var t=of.apply(this,arguments);"
+            + "t.then(function(r){if(r.ok)botGuardDone();},function(){});return t;}"
             + "return of.apply(this,arguments);};"
             + "var oo=XMLHttpRequest.prototype.open,os=XMLHttpRequest.prototype.send;"
             + "XMLHttpRequest.prototype.open=function(m,url){this.__u=String(url);return oo.apply(this,arguments);};"
@@ -390,6 +422,7 @@ public final class WebsiteSession {
             + "if(window.__morphePlay&&!window.__morpheHold){return os.apply(this,arguments);}"
             + "if(window.__morpheHold){var x=this;window.__morpheHeld.push(function(){x.abort();});}"
             + "else{if(body){send(this.__u,body);if(plays()){return os.apply(this,arguments);}}this.abort();}return;}"
+            + "if(isBotGuardDoneRequest(this.__u)){this.addEventListener('load',function(){if(this.status===200)botGuardDone();});}"
             + "return os.apply(this,arguments);};"
             + JS_INTERFACE + ".onLog('hook installed');"
             + "})();";
