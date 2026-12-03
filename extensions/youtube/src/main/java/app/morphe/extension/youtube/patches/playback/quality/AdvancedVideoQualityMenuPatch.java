@@ -118,7 +118,7 @@ public final class AdvancedVideoQualityMenuPatch {
      * of the video, so the quick menu is hidden and the item is tapped.
      * <p>
      * The hook is called for every Litho recycler view, such as the feeds and the other sheets,
-     * so the menu is found by its number of items.
+     * so the menu is found by having at least the number of items of the quick quality menu.
      */
     public static void onFlyoutMenuCreate(RecyclerView recyclerView) {
         if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get()) {
@@ -130,7 +130,7 @@ public final class AdvancedVideoQualityMenuPatch {
                 final int advancedItemIndex = AdvancedVideoQualityMenuFilter.advancedQualityItemIndex;
                 if (advancedItemIndex < 0
                         || !(recyclerView.getChildAt(0) instanceof ViewGroup quickQualityMenu)
-                        || quickQualityMenu.getChildCount() != AdvancedVideoQualityMenuFilter.qualityItemCount
+                        || quickQualityMenu.getChildCount() < AdvancedVideoQualityMenuFilter.qualityItemCount
                         || !(Utils.getParentView(recyclerView, SHEET_PARENT_DEPTH) instanceof ViewGroup sheet)) {
                     return;
                 }
