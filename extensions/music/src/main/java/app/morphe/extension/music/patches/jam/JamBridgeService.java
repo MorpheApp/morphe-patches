@@ -341,7 +341,7 @@ public final class JamBridgeService extends Service {
                             }
                         }
                         if (found) {
-                            result = s.put("confirmed", true);
+                            result = ("PLAY_SONG".equals(op) ? snapshot() : s).put("confirmed", true);
                             break;
                         }
                     }
