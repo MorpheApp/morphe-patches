@@ -97,7 +97,7 @@ public final class GhostHistoryDialog {
 
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_ghost_play_screen_title"))
-                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setOkButton(str("morphe_settings_close"))
                     .setNeutralButton(str("morphe_all_settings"),
                             () -> YouTubeActivityHook.openSettings(context, GHOST_SETTINGS_SCREEN_KEY))
                     .build();
@@ -593,7 +593,7 @@ public final class GhostHistoryDialog {
                     .setMessage(hasEntries
                             ? str("morphe_ghost_play_history_subtitle_size", allEntries.size(), sizeText)
                             : str("morphe_ghost_play_history_empty"))
-                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setOkButton(str("morphe_settings_close"))
                     .setNeutralButton(hasEntries ? str("morphe_clear_all") : null,
                             hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null)
                     .build();

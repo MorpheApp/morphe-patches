@@ -63,7 +63,7 @@ public final class GhostChannelManagerDialog {
 
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_ghost_play_manage_channels_title"))
-                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setOkButton(str("morphe_settings_close"))
                     .build();
             Dialog dialog = customDialog.getDialog();
             if (onDismissCallback != null) {

@@ -114,7 +114,7 @@ public final class LyricsRimeDictionaryDialog {
 
         final CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_romanization_provider_rime"))
-                .setOkButton(str("morphe_settings_save"), () -> { })
+                .setOkButton(str("morphe_settings_save"))
                 .setCancelButton()
                 // Closed first, so the list does not stay behind the form it opened.
                 .setNeutralButton(str("morphe_settings_add"), () -> {

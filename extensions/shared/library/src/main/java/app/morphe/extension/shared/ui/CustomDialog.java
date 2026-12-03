@@ -165,7 +165,16 @@ public final class CustomDialog {
          * OK button with the localized "OK" text that only dismisses the dialog.
          */
         public Builder setOkButton() {
-            return setOkButton(null, () -> {});
+            return setOkButton((CharSequence) null);
+        }
+
+        /**
+         * OK button that only dismisses the dialog.
+         *
+         * @param text Button text, or null for the localized "OK" text.
+         */
+        public Builder setOkButton(@Nullable CharSequence text) {
+            return setOkButton(text, () -> {});
         }
 
         /**

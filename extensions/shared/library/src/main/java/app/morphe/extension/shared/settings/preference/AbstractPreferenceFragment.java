@@ -425,7 +425,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(restartDialogTitle)
                 .setMessage(restartDialogMessage)
-                .setOkButton(restartDialogButtonText, () -> {})
+                .setOkButton(restartDialogButtonText)
                 .build();
 
         Dialog dialog = customDialog.getDialog();

@@ -508,7 +508,7 @@ public final class JamUI {
         CustomDialog.Builder builder = new CustomDialog.Builder(c)
                 .setTitle(title)
                 .setMessage(message)
-                .setOkButton(closeLabel, () -> {});
+                .setOkButton(closeLabel);
         if (content != null) {
             ScrollView scroll = new ScrollView(c);
             scroll.setFillViewport(true);

@@ -130,7 +130,7 @@ public class LyricsClearCachePreference extends Preference {
         try {
             final CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_music_lyrics_clear_cache_title"))
-                    .setOkButton(str("morphe_settings_close"), () -> { })
+                    .setOkButton(str("morphe_settings_close"))
                     .setNeutralButton(str("morphe_music_lyrics_cache_clear_all_title"), () -> { })
                     .keepOpenOnNeutralClick()
                     .build();

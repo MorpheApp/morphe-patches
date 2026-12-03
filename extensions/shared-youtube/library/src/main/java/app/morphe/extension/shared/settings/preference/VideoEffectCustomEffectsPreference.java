@@ -74,7 +74,7 @@ public class VideoEffectCustomEffectsPreference extends Preference {
             Context context = getContext();
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(getTitle() != null ? getTitle().toString() : "")
-                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setOkButton(str("morphe_settings_close"))
                     .setNeutralButton(str("morphe_video_effects_custom_add"), () -> showEditDialog(null))
                     .build();
             Dialog dialog = customDialog.getDialog();

@@ -604,7 +604,7 @@ public final class LyricsOrderedListPreference extends Preference {
 
         final CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_romanization_provider_local"))
-                .setOkButton(str("morphe_settings_save"), () -> { })
+                .setOkButton(str("morphe_settings_save"))
                 .setCancelButton()
                 .build();
 

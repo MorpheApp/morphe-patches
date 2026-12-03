@@ -278,14 +278,14 @@ public class AppIconPatch {
             new CustomDialog.Builder(context)
                     .setTitle("Permission Denied")
                     .setMessage("Could not change the app icon. Try reinstalling the patched app: " + ex.getMessage())
-                    .setOkButton(context.getString(android.R.string.ok), () -> {})
+                    .setOkButton(context.getString(android.R.string.ok))
                     .setCancelButton()
                     .show();
         } catch (Exception ex) {
             new CustomDialog.Builder(context)
                     .setTitle("Error")
                     .setMessage("Failed to apply app icon: " + ex.getMessage())
-                    .setOkButton(context.getString(android.R.string.ok), () -> {})
+                    .setOkButton(context.getString(android.R.string.ok))
                     .setCancelButton()
                     .show();
         }
