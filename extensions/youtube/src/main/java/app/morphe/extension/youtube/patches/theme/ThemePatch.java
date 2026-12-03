@@ -132,12 +132,7 @@ public class ThemePatch extends BaseThemePatch {
     @ColorInt
     public static int getFeedCardColor(Drawable drawable, @ColorInt int color) {
         try {
-            if (color == DARK_CHIP_AND_CARD_COLOR
-                    && !ThemeColorPatch.isAppDefaultColor()
-                    // A feed without cards has this color only in places that are themed,
-                    // such as the header of the Shorts shelf.
-                    && (!FeedCardLayoutPatch.isPatchIncluded() || FeedCardLayoutPatch.feedShowsCards())
-                    && isFeedItem(drawable)) {
+            if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(drawable)) {
                 // Only exact colors are themed. The lowest bit of green is not visible, and blue is not used
                 // because the feed card layout hook flips its lowest bit, which would undo the change.
                 return color ^ 0x100;
@@ -146,6 +141,17 @@ public class ThemePatch extends BaseThemePatch {
             Logger.printException(() -> "getFeedCardColor failure", ex);
         }
         return color;
+    }
+
+    /**
+     * @return If the drawable is in a feed video card, which keeps its color with a theme color.
+     */
+    private static boolean keepsFeedCardColor(Drawable drawable) {
+        return !ThemeColorPatch.isAppDefaultColor()
+                // A feed without cards has this color only in places that are themed,
+                // such as the header of the Shorts shelf.
+                && (!FeedCardLayoutPatch.isPatchIncluded() || FeedCardLayoutPatch.feedShowsCards())
+                && isFeedItem(drawable);
     }
 
     /**
@@ -364,6 +370,7 @@ public class ThemePatch extends BaseThemePatch {
             }
 
             int[] themedColors = null;
+            boolean themedCardColor = false;
             for (int i = 0; i < colors.length; i++) {
                 final int color = colors[i];
                 final int opaqueColor = color | 0xFF000000;
@@ -373,9 +380,13 @@ public class ThemePatch extends BaseThemePatch {
                         themedColors = colors.clone();
                     }
                     themedColors[i] = (color & 0xFF000000) | (themedColor & 0x00FFFFFF);
+                    themedCardColor |= opaqueColor == DARK_CHIP_AND_CARD_COLOR;
                 }
             }
             if (themedColors != null) {
+                if (themedCardColor) {
+                    themedCardGradientColors.put(themedColors, colors);
+                }
                 return themedColors;
             }
         } catch (Exception ex) {
@@ -383,6 +394,20 @@ public class ThemePatch extends BaseThemePatch {
         }
         return colors;
     }
+
+    /**
+     * The colors of {@link #getGradientColors(int[])} that have the themed color of the feed video cards,
+     * with the original colors of each. Gradients are created on any thread.
+     */
+    private static final Map<int[], int[]> themedCardGradientColors =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Linear gradients of Elements components with the themed color of the feed video cards, with their colors,
+     * see {@link #onGradientDraw}.
+     */
+    private static final Map<Object, int[]> themedCardGradients =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
      * Linear gradients of Elements components that fade from transparent into an opaque color, see
@@ -420,6 +445,9 @@ public class ThemePatch extends BaseThemePatch {
         try {
             if (isBackgroundFade(colors)) {
                 backgroundFadeGradients.add(gradient);
+            }
+            if (colors != null && themedCardGradientColors.containsKey(colors)) {
+                themedCardGradients.put(gradient, colors);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setGradientColors failure", ex);
@@ -479,10 +507,42 @@ public class ThemePatch extends BaseThemePatch {
      * so the text fades out to whatever is behind the text box, and the second image puts the tint back.
      * Until the layers are used, from the next frame, and where the eraser cannot be used, the fade is drawn
      * with the colors of {@link #getGradientColors(int[])}.
+     * <p>
+     * A gradient in a feed video card, such as the gradient over the blurred avatar at the bottom of the card,
+     * keeps the color of the card, which the card keeps as well, see {@link #getFeedCardColor}. Where the image
+     * is drawn is known only now, so the color of the card is put back into the colors the gradient was made
+     * with, and the gradient is made again with them.
+     *
+     * @return If the colors of the gradient changed, and the gradient has to be made again before it is drawn.
      */
-    public static void onGradientDraw(Drawable drawable, @Nullable Object gradient) {
-        if (gradient == null || !backgroundFadeGradients.contains(gradient)) {
-            return;
+    public static boolean onGradientDraw(Drawable drawable, @Nullable Object gradient) {
+        if (gradient == null) {
+            return false;
+        }
+
+        try {
+            final int[] colors = themedCardGradients.get(gradient);
+            if (colors != null && keepsFeedCardColor(drawable)) {
+                themedCardGradients.remove(gradient);
+                // It no longer fades into the background, and is not an eraser.
+                backgroundFadeGradients.remove(gradient);
+
+                final int[] originalColors = themedCardGradientColors.remove(colors);
+                if (originalColors != null) {
+                    for (int i = 0; i < colors.length; i++) {
+                        if ((originalColors[i] | 0xFF000000) == DARK_CHIP_AND_CARD_COLOR) {
+                            colors[i] = originalColors[i];
+                        }
+                    }
+                    return true;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onGradientDraw card colors failure", ex);
+        }
+
+        if (!backgroundFadeGradients.contains(gradient)) {
+            return false;
         }
 
         try {
@@ -493,7 +553,7 @@ public class ThemePatch extends BaseThemePatch {
                     || backgroundFadeViews.get(view) == drawable
                     || !(view.getParent() instanceof ViewGroup parent)
                     || !isDrawnOverSibling(parent, view)) {
-                return;
+                return false;
             }
 
             // The eraser only erases inside the parent if the parent has a layer of its own.
@@ -526,6 +586,7 @@ public class ThemePatch extends BaseThemePatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onGradientDraw failure", ex);
         }
+        return false;
     }
 
     /**
