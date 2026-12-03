@@ -18,8 +18,8 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
@@ -30,6 +30,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.TranscriptFormat;
 import app.morphe.extension.youtube.patches.utils.requests.CaptionTrackRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
@@ -60,6 +61,12 @@ public final class CopyTranscriptPatch {
      */
     private static final int ID_ACTION_BUTTON = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "action_button");
+
+    /**
+     * Chapter number of the chapter headings, such as "Chapter 2", translated by the app.
+     */
+    private static final int ID_CHAPTER_NUMBER = ResourceUtils.getIdentifierOrThrow(
+            ResourceType.STRING, "chapter_title_overlay_index");
 
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
@@ -193,6 +200,22 @@ public final class CopyTranscriptPatch {
         }
     }
 
+    /**
+     * @return The chapters of the video, titled like the headings of the transcript panel,
+     *         such as "Chapter 2: Title", with the translation of the app.
+     */
+    private static List<TranscriptFormat.Chapter> chapterHeadings(String videoId) {
+        List<TranscriptFormat.Chapter> chapters = ChaptersHookPatch.getChapters(videoId);
+        final String number = ResourceUtils.getString(ID_CHAPTER_NUMBER);
+        List<TranscriptFormat.Chapter> headings = new ArrayList<>(chapters.size());
+        for (int i = 0, size = chapters.size(); i < size; i++) {
+            TranscriptFormat.Chapter chapter = chapters.get(i);
+            headings.add(new TranscriptFormat.Chapter(chapter.startMs(),
+                    String.format(Requester.getAppLocale(), number, i + 1) + ": " + chapter.title()));
+        }
+        return headings;
+    }
+
     private static void copyTranscript(String videoId) {
         copyTranscript(videoId, () -> CaptionTrackRequest.fetchCaptions(videoId));
     }
@@ -202,6 +225,10 @@ public final class CopyTranscriptPatch {
      */
     private static void copyTranscript(String videoId, Callable<CaptionTrackRequest.Captions> captions) {
         final boolean withTimestamps = Settings.COPY_TRANSCRIPT_TIMESTAMPS.get();
+        // Only the video that is playing has known chapters.
+        final List<TranscriptFormat.Chapter> chapters = Settings.COPY_TRANSCRIPT_CHAPTERS.get()
+                ? chapterHeadings(videoId)
+                : List.of();
 
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -212,7 +239,7 @@ public final class CopyTranscriptPatch {
                 List<CaptionTrackRequest.Line> lines = track == null
                         ? List.of()
                         : CaptionTrackRequest.fetchLines(track.url());
-                String text = format(lines, withTimestamps);
+                String text = TranscriptFormat.format(lines, chapters, withTimestamps);
 
                 Utils.runOnMainThread(() -> {
                     if (text.isEmpty()) {
@@ -220,7 +247,14 @@ public final class CopyTranscriptPatch {
                         return;
                     }
 
-                    Utils.setClipboard(text);
+                    try {
+                        Utils.setClipboard(text);
+                    } catch (Exception ex) {
+                        // Such as a transcript over the size limit of the clipboard.
+                        Logger.printInfo(() -> "Could not set the clipboard", ex);
+                        Utils.showSnackbarShort(str("morphe_copy_transcript_error"));
+                        return;
+                    }
                     // Android 13+ shows its own message.
                     if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
                         Utils.showSnackbarShort(str("morphe_copy_transcript_copied"));
@@ -231,30 +265,5 @@ public final class CopyTranscriptPatch {
                 Utils.runOnMainThread(() -> Utils.showSnackbarShort(str("morphe_copy_transcript_error")));
             }
         });
-    }
-
-    private static String format(List<CaptionTrackRequest.Line> lines, boolean withTimestamps) {
-        StringBuilder builder = new StringBuilder();
-        for (CaptionTrackRequest.Line line : lines) {
-            String text = line.text();
-            // Sound descriptions, such as [Music].
-            if ((text.startsWith("[") && text.endsWith("]"))
-                    || (text.startsWith("(") && text.endsWith(")"))) continue;
-
-            if (builder.length() > 0) builder.append('\n');
-            if (withTimestamps) builder.append(formatTimestamp(line.startMs())).append(' ');
-            builder.append(text);
-        }
-        return builder.toString();
-    }
-
-    private static String formatTimestamp(long timeMs) {
-        final long totalSeconds = timeMs / 1000;
-        final long hours = totalSeconds / 3600;
-        final long minutes = (totalSeconds % 3600) / 60;
-        final long seconds = totalSeconds % 60;
-        return hours > 0
-                ? String.format(Locale.US, "[%d:%02d:%02d]", hours, minutes, seconds)
-                : String.format(Locale.US, "[%02d:%02d]", minutes, seconds);
     }
 }

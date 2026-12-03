@@ -55,6 +55,7 @@ val captionsPatch = patch(
         val copyTranscript = take(
             "morphe_copy_transcript",
             "morphe_copy_transcript_timestamps",
+            "morphe_copy_transcript_chapters",
             "morphe_copy_transcript_shorts_flyout",
         )
 
