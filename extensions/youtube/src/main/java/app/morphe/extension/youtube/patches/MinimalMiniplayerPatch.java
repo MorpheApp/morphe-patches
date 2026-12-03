@@ -477,17 +477,23 @@ public final class MinimalMiniplayerPatch {
             controlsLayout.setOnTouchListener(new View.OnTouchListener() {
                 float downX;
                 float downY;
+                boolean ignoreGesture;
 
                 @Override
                 public boolean onTouch(View view, MotionEvent event) {
                     switch (event.getActionMasked()) {
                         case MotionEvent.ACTION_DOWN:
+                            ignoreGesture = !isPlayerMinimized();
+                            if (ignoreGesture) return true;
+
                             downX = event.getRawX();
                             downY = event.getRawY();
                             keepTouchFromParent(view);
                             return true;
 
                         case MotionEvent.ACTION_UP:
+                            if (ignoreGesture || !isPlayerMinimized()) return true;
+
                             final float draggedUp = downY - event.getRawY();
 
                             if (-draggedUp > slop && !barAtTop) {
@@ -1188,12 +1194,24 @@ public final class MinimalMiniplayerPatch {
     @SuppressLint("ClickableViewAccessibility")
     private static void holdTouch(View button) {
         button.setOnTouchListener((view, event) -> {
+            if (!isPlayerMinimized()) return true;
+
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 keepTouchFromParent(view);
             }
 
             return false;
         });
+    }
+
+    /**
+     * The contents fade in while the player is still sliding down to the bar, and acting on a touch
+     * then, such as expanding the player, leaves the player stopped halfway with the app no longer
+     * answering touches. Until the player is minimized the bar and its buttons take the touch and do
+     * nothing with it, and the watch layout, not kept from the gesture, still sees it end.
+     */
+    private static boolean isPlayerMinimized() {
+        return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED;
     }
 
     /**
