@@ -9,11 +9,13 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Point;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
@@ -21,6 +23,7 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.DragEvent;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -141,8 +144,8 @@ public final class LyricsOrderedListPreference extends Preference {
     }
 
     /**
-     * A CheckBox defaults to the dialog theme's own label colour, which the dark app theme leaves
-     * black on a dark dialog. Its box follows the text colour too, so both are set from the app.
+     * A CheckBox defaults to the dialog theme's own label color, which the dark app theme leaves
+     * black on a dark dialog. Its box follows the text color too, so both are set from the app.
      */
     private static void styleCheckBox(CompoundButton box, int fg) {
         box.setTextColor(fg);
@@ -761,11 +764,9 @@ public final class LyricsOrderedListPreference extends Preference {
         loadItems();
         updateSummary();
         Context context = getContext();
-        final int fg = ThemeUtils.getAppForegroundColor();
 
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(Dim.dp20, 0, Dim.dp20, 0);
         root.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.setOnClickListener(v -> {
@@ -774,33 +775,16 @@ public final class LyricsOrderedListPreference extends Preference {
             }
         });
 
-        CharSequence title = getTitle();
-        if (Utils.isNotEmpty(title)) {
-            TextView titleView = new TextView(context);
-            titleView.setText(title);
-            titleView.setTextSize(16);
-            titleView.setTextColor(fg);
-            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            tp.topMargin = Dim.dp4;
-            root.addView(titleView, tp);
-        }
-
-        CharSequence summary = getSummary();
-        if (Utils.isNotEmpty(summary)) {
-            TextView summaryView = new TextView(context);
-            summaryView.setText(summary);
-            summaryView.setTextSize(13);
-            summaryView.setTextColor(withAlpha(fg, 0x99));
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            sp.topMargin = Dim.dp4;
-            root.addView(summaryView, sp);
-        }
+        // The stock layout keeps the title and summary in line with the neighboring preferences.
+        root.addView(super.getView(null, root));
 
         rowsContainer = new LinearLayout(context);
         rowsContainer.setOrientation(LinearLayout.VERTICAL);
-        root.addView(rowsContainer);
+        LinearLayout.LayoutParams rowsParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rowsParams.setMarginStart(Dim.dp20);
+        rowsParams.setMarginEnd(Dim.dp20);
+        root.addView(rowsContainer, rowsParams);
 
         rebuildRows();
 
@@ -967,6 +951,21 @@ public final class LyricsOrderedListPreference extends Preference {
         return spacer;
     }
 
+    private static View createGrip(Context context, int fg) {
+        TextView handle = new TextView(context);
+        handle.setText("⠿");
+        // An icon, so it keeps its size when the system font changes and the
+        // fixed column never has to grow with it.
+        handle.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp20);
+        handle.setGravity(Gravity.CENTER);
+        handle.setTextColor(withAlpha(fg, 0xAA));
+        handle.setLayoutParams(new LinearLayout.LayoutParams(
+                GRIP_COLUMN, LinearLayout.LayoutParams.WRAP_CONTENT));
+        return handle;
+    }
+
+    // The touch listener only records where the drag starts and never consumes the event.
+    @SuppressLint("ClickableViewAccessibility")
     private View createRow(Item item, int itemsIndex) {
         Context context = getContext();
         final int fg = ThemeUtils.getAppForegroundColor();
@@ -981,21 +980,7 @@ public final class LyricsOrderedListPreference extends Preference {
         row.setLongClickable(draggable);
         row.setTag(itemsIndex);
 
-        final View grip;
-        if (draggable) {
-            TextView handle = new TextView(context);
-            handle.setText("⠿");
-            // An icon, so it keeps its size when the system font changes and the
-            // fixed column never has to grow with it.
-            handle.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp20);
-            handle.setGravity(Gravity.CENTER);
-            handle.setTextColor(withAlpha(fg, 0xAA));
-            handle.setLayoutParams(new LinearLayout.LayoutParams(
-                    GRIP_COLUMN, LinearLayout.LayoutParams.WRAP_CONTENT));
-            grip = handle;
-        } else {
-            grip = createGripSpacer(context);
-        }
+        final View grip = draggable ? createGrip(context, fg) : createGripSpacer(context);
 
         TextView name = new TextView(context);
         name.setText(providerLabel(item.id));
@@ -1099,12 +1084,27 @@ public final class LyricsOrderedListPreference extends Preference {
         row.addView(switchV);
 
         if (draggable) {
+            final Point touch = new Point();
+            row.setOnTouchListener((v, event) -> {
+                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    touch.set((int) event.getX(), (int) event.getY());
+                }
+                return false;
+            });
             row.setOnLongClickListener(v -> {
                 dragIndex = (int) v.getTag();
                 dragReordered = false;
                 v.setAlpha(0.4f);
                 v.startDragAndDrop(ClipData.newPlainText("", ""),
-                        new View.DragShadowBuilder(v), null, 0);
+                        new View.DragShadowBuilder(v) {
+                            @Override
+                            public void onProvideShadowMetrics(Point size, Point touchPoint) {
+                                super.onProvideShadowMetrics(size, touchPoint);
+                                // The default centers the row on the finger, which shifts it
+                                // sideways when the grip is held.
+                                touchPoint.set(touch.x, touch.y);
+                            }
+                        }, null, 0);
                 return true;
             });
             row.setOnDragListener((v, event) -> {
