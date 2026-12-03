@@ -67,7 +67,7 @@ val forceAnimationsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             ListPreference("morphe_force_animations")
         )
 

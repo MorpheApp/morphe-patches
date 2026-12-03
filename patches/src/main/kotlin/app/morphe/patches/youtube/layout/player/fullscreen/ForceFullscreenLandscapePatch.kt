@@ -34,7 +34,7 @@ val forceFullscreenLandscapePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_FULLSCREEN.addPreferences(
             SwitchPreference("morphe_force_fullscreen_landscape", summary = true)
         )
 

@@ -19,7 +19,7 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/Disabl
 
 internal fun disableDRCAudioPatch(
     block: PatchDefinition.() -> Unit,
-    preferenceScreen: BasePreferenceScreen.Screen,
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer,
     useLegacyNormalizationFlag: PatchDefinition.() -> Boolean,
     useNormalizationFlag: PatchDefinition.() -> Boolean
 ) = patch(

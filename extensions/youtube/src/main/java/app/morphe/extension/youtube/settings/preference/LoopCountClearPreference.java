@@ -63,20 +63,16 @@ public class LoopCountClearPreference extends Preference {
     @Override
     protected void onClick() {
         try {
-            CustomDialog.create(getContext(),
-                    str("morphe_loop_count_clear_dialog_title"),
-                    str("morphe_loop_count_clear_dialog_message"),
-                    null,
-                    null,
-                    () -> {
+            new CustomDialog.Builder(getContext())
+                    .setTitle(str("morphe_loop_count_clear_dialog_title"))
+                    .setMessage(str("morphe_loop_count_clear_dialog_message"))
+                    .setOkButton(() -> {
                         LoopCountPatch.clearSavedLoopCounts();
                         updateSummary();
                         Utils.showToastShort(str("morphe_loop_count_clear_done"));
-                    },
-                    () -> { },
-                    null,
-                    null,
-                    true).first.show();
+                    })
+                    .setCancelButton()
+                    .show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Could not show the clear loop counts dialog", ex);
         }

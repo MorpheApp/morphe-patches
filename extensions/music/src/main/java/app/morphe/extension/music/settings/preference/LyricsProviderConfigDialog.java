@@ -13,7 +13,6 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.text.InputType;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -234,10 +233,9 @@ final class LyricsProviderConfigDialog {
                 "morphe_music_lyrics_ai_config_deepl_key_label",
                 Settings.LYRICS_DEEPL_API_KEY.get(), true);
 
-        final Button getKeyButton = CustomDialog.createButton(context, null,
+        final Button getKeyButton = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
-                () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"),
-                false, false);
+                () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"));
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
         getKeyParams.topMargin = Dim.dp12;
@@ -258,7 +256,7 @@ final class LyricsProviderConfigDialog {
     }
 
     /**
-     * The prompt box and the setting behind it; a no-op pair when the service takes no prompt.
+     * The prompt box and the setting behind it; a no-op customDialog when the service takes no prompt.
      */
         private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
 
@@ -321,13 +319,9 @@ final class LyricsProviderConfigDialog {
     static Dialog createDialog(Activity context, String title, LinearLayout content,
                                Runnable save, Runnable reset,
                                @Nullable Validator... validators) {
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(
-                context,
-                title,
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     if (validators != null) {
                         for (Validator validator : validators) {
                             if (validator.invalid()) {
@@ -339,25 +333,21 @@ final class LyricsProviderConfigDialog {
                     }
                     save.run();
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_saved"));
-                },
-                null,
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     reset.run();
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_reset"));
-                },
-                true
-        );
+                })
+                .build();
 
-        final Dialog dialog = pair.first;
-        final LinearLayout mainLayout = pair.second;
+        final Dialog dialog = customDialog.getDialog();
         final ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1, scrollParams);
+        customDialog.addContent(scrollView, scrollParams);
         return dialog;
     }
 
@@ -381,11 +371,11 @@ final class LyricsProviderConfigDialog {
                 }
                 // A dialog, because the reason often runs past the two lines a toast shows.
                 try {
-                    CustomDialog.create(context,
-                            ProcessingProviders.OPENAI_COMPATIBLE_LABEL,
-                            str("morphe_music_lyrics_ai_config_status_failed_reason", error),
-                            null, null, () -> { }, null, null, null, false
-                    ).first.show();
+                    new CustomDialog.Builder(context)
+                            .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
+                            .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
+                            .setOkButton()
+                            .show();
                 } catch (WindowManager.BadTokenException ex) {
                     Logger.printException(() -> "Could not show the connection test result", ex);
                 }

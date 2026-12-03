@@ -31,7 +31,6 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -370,13 +369,9 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
         contentScrollView.addView(contentContainer);
 
         final int originalColor = currentColor;
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : str("morphe_settings_color_picker_title"),
-                null,
-                null,
-                null,
-                () -> { // OK button action.
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : str("morphe_settings_color_picker_title"))
+                .setOkButton(() -> {
                     try {
                         String colorString = editText.getText().toString();
                         int expectedLength = opacitySliderEnabled
@@ -393,22 +388,20 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
                         // since the text is validated and fixed while the user types.
                         Logger.printException(() -> "OK button failure", ex);
                     }
-                },
-                () -> { // Cancel button action.
+                })
+                .setCancelButton(() -> {
                     try {
                         setText(getColorString(originalColor, opacitySliderEnabled));
                     } catch (Exception ex) {
                         Logger.printException(() -> "Cancel button failure", ex);
                     }
-                },
-                str("morphe_settings_reset_color"), // Neutral button text.
-                this::onDialogNeutralClicked, // Neutral button action.
-                false // Do not dismiss dialog.
-        );
+                })
+                .setNeutralButton(str("morphe_settings_reset_color"), this::onDialogNeutralClicked)
+                .keepOpenOnNeutralClick()
+                .build();
 
         // Add the ScrollView to the dialog's main layout.
-        LinearLayout dialogMainLayout = dialogPair.second;
-        dialogMainLayout.addView(contentScrollView, dialogMainLayout.getChildCount() - 1);
+        customDialog.addContent(contentScrollView);
 
         // Set up color picker listener with debouncing.
         // Add listener last to prevent callbacks from set calls above.
@@ -430,7 +423,7 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
         });
 
         // Configure and show the dialog.
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
         dialog.setCanceledOnTouchOutside(cancelDialogOnTouchOutside());
         dialog.show();
     }

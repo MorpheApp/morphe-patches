@@ -19,7 +19,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -129,22 +128,15 @@ public class LyricsClearCachePreference extends Preference {
             return;
         }
         try {
-            final Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_music_lyrics_clear_cache_title"),
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> { },
-                    null,
-                    str("morphe_music_lyrics_cache_clear_all_title"),
-                    () -> { },
-                    false
-            );
+            final CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_music_lyrics_clear_cache_title"))
+                    .setOkButton(str("morphe_settings_close"))
+                    .setNeutralButton(str("morphe_music_lyrics_cache_clear_all_title"), () -> { })
+                    .keepOpenOnNeutralClick()
+                    .build();
 
-            final Dialog dialog = dialogPair.first;
+            final Dialog dialog = customDialog.getDialog();
             dialog.setOnDismissListener(d -> dialogOpen = false);
-            final LinearLayout mainLayout = dialogPair.second;
 
             final LinearLayout cardsContainer = new LinearLayout(context);
             cardsContainer.setOrientation(LinearLayout.VERTICAL);
@@ -170,10 +162,9 @@ public class LyricsClearCachePreference extends Preference {
             scrollView.addView(cardsContainer);
             LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
-            mainLayout.addView(scrollView, Math.max(0, mainLayout.getChildCount() - 1), scrollParams);
+            customDialog.addContent(scrollView, scrollParams);
 
-            final Button clearAllBtn = ThemedInput.findButton(
-                    mainLayout, str("morphe_music_lyrics_cache_clear_all_title"));
+            final Button clearAllBtn = customDialog.getNeutralButton();
 
             final CacheStats[] currentStats = {initialStats};
             final boolean[] confirmOpen = {false};
@@ -272,12 +263,10 @@ public class LyricsClearCachePreference extends Preference {
         final String size = megabytes(targetStats.bytes());
         confirmOpen[0] = true;
         try {
-            Dialog confirmDialog = CustomDialog.create(context,
-                    title,
-                    str(confirmKey, size, targetStats.items()),
-                    null,
-                    str("morphe_settings_clear"),
-                    () -> {
+            Dialog confirmDialog = new CustomDialog.Builder(context)
+                    .setTitle(title)
+                    .setMessage(str(confirmKey, size, targetStats.items()))
+                    .setOkButton(str("morphe_settings_clear"), () -> {
                         clearingInProgress[0] = true;
                         Utils.runOnBackgroundThread(() -> {
                             String freed = null;
@@ -307,11 +296,9 @@ public class LyricsClearCachePreference extends Preference {
                                 });
                             }
                         });
-                    },
-                    () -> { },
-                    null,
-                    null,
-                    true).first;
+                    })
+                    .setCancelButton()
+                    .build().getDialog();
             confirmDialog.setOnDismissListener(d -> confirmOpen[0] = false);
             confirmDialog.show();
         } catch (WindowManager.BadTokenException ex) {
@@ -362,8 +349,8 @@ public class LyricsClearCachePreference extends Preference {
 
         Button clearBtn;
         clearBtn = CustomDialog.createButton(
-                context, null, str("morphe_settings_clear"),
-                null, false, false);
+                context, str("morphe_settings_clear"),
+                null);
         clearBtn.setTextSize(13);
         clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
         clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));

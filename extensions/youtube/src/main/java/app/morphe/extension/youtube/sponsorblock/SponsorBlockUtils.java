@@ -13,7 +13,6 @@ package app.morphe.extension.youtube.sponsorblock;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.AlertDialog;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Color;
@@ -26,9 +25,7 @@ import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
@@ -132,19 +129,12 @@ public class SponsorBlockUtils {
         editByHandSaveDialogListener.settingStart = isStart;
         editByHandSaveDialogListener.editTextRef = new WeakReference<>(textView);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str(isStart ? "morphe_sb_new_segment_time_start" : "morphe_sb_new_segment_time_end"),
-                null,
-                textView,
-                null,
-                () -> editByHandSaveDialogListener.saveTime(false),
-                null,
-                str("morphe_sb_new_segment_now"),
-                () -> editByHandSaveDialogListener.saveTime(true),
-                true
-        );
-        dialogPair.first.show();
+        new CustomDialog.Builder(context)
+                .setTitle(str(isStart ? "morphe_sb_new_segment_time_start" : "morphe_sb_new_segment_time_end"))
+                .setEditText(textView)
+                .setOkButton(() -> editByHandSaveDialogListener.saveTime(false))
+                .setNeutralButton(str("morphe_sb_new_segment_now"), () -> editByHandSaveDialogListener.saveTime(true))
+                .show();
     }
     private static CharSequence[] getVoteOptionTitles(SegmentVote[] voteOptions, boolean isLocked) {
         final int voteOptionsLength = voteOptions.length;
@@ -282,27 +272,21 @@ public class SponsorBlockUtils {
             newSponsorSegmentDialogShownMillis = getNewSegmentVideoTime();
             Context context = SponsorBlockViewController.getOverLaysViewGroupContext();
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_new_segment_title"),
-                    str("morphe_sb_new_segment_mark_time_as_question",
-                            formatSegmentTime(newSponsorSegmentDialogShownMillis)),
-                    null,
-                    str("morphe_sb_new_segment_mark_end"),
-                    () -> {
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_new_segment_title"))
+                    .setMessage(str("morphe_sb_new_segment_mark_time_as_question",
+                            formatSegmentTime(newSponsorSegmentDialogShownMillis)))
+                    .setOkButton(str("morphe_sb_new_segment_mark_end"), () -> {
                         final long videoLength = VideoInformation.getVideoLength();
                         newSponsorSegmentEndMillis =
                                 VideoState.getCurrent() == VideoState.ENDED && videoLength > 0
                                         ? videoLength
                                         : newSponsorSegmentDialogShownMillis;
-                    },
-                    null,
-                    str("morphe_sb_new_segment_mark_start"),
-                    () -> newSponsorSegmentStartMillis = newSponsorSegmentDialogShownMillis,
-                    true,
-                    false
-            );
-            dialogPair.first.show();
+                    })
+                    .setOkButtonAccented(false)
+                    .setNeutralButton(str("morphe_sb_new_segment_mark_start"),
+                            () -> newSponsorSegmentStartMillis = newSponsorSegmentDialogShownMillis)
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "onMarkLocationClicked failure", ex);
         }
@@ -323,21 +307,17 @@ public class SponsorBlockUtils {
 
             if (hasStart && !hasEnd) {
                 // Only start marked - offer to submit start as highlight.
-                Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                        context,
-                        str("morphe_sb_new_segment_highlight_title"),
-                        str("morphe_sb_new_segment_highlight_content",
-                                formatSegmentTime(newSponsorSegmentStartMillis)),
-                        null,
-                        str("morphe_sb_new_segment_highlight_title"),
-                        () -> {
+                new CustomDialog.Builder(context)
+                        .setTitle(str("morphe_sb_new_segment_highlight_title"))
+                        .setMessage(str("morphe_sb_new_segment_highlight_content",
+                                formatSegmentTime(newSponsorSegmentStartMillis)))
+                        .setOkButton(str("morphe_sb_new_segment_highlight_title"), () -> {
                             newUserCreatedSegmentCategory = SegmentCategory.HIGHLIGHT;
                             newSponsorSegmentEndMillis = newSponsorSegmentStartMillis;
                             submitNewSegment();
-                        },
-                        () -> {}, null, null, true
-                );
-                dialogPair.first.show();
+                        })
+                        .setCancelButton()
+                        .show();
                 return;
             }
 
@@ -354,16 +334,13 @@ public class SponsorBlockUtils {
 
             // Normal segment submit flow - show confirm then category picker.
             final long segmentLength = (newSponsorSegmentEndMillis - newSponsorSegmentStartMillis) / 1000;
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_new_segment_confirm_title"),
-                    str("morphe_sb_new_segment_confirm_content",
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_new_segment_confirm_title"))
+                    .setMessage(str("morphe_sb_new_segment_confirm_content",
                             formatSegmentTime(newSponsorSegmentStartMillis),
                             formatSegmentTime(newSponsorSegmentEndMillis),
-                            getTimeSavedString(segmentLength)),
-                    null,
-                    str("morphe_submit"),
-                    () -> {
+                            getTimeSavedString(segmentLength)))
+                    .setOkButton(str("morphe_submit"), () -> {
                         SponsorBlockViewController.hideNewSegmentLayout();
                         CharSequence[] titles = getTitlesWithColorDot(
                                 SegmentCategory.categoriesWithoutUnsubmitted());
@@ -376,10 +353,9 @@ public class SponsorBlockUtils {
                                 .show()
                                 .getButton(DialogInterface.BUTTON_POSITIVE)
                                 .setEnabled(false);
-                    },
-                    () -> {}, null, null, true
-            );
-            dialogPair.first.show();
+                    })
+                    .setCancelButton()
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "onPublishClicked failure", ex);
         }
@@ -508,17 +484,13 @@ public class SponsorBlockUtils {
 
     public static void showErrorDialog(String dialogMessage) {
         Utils.runOnMainThreadNowOrLater(() -> {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    SponsorBlockViewController.getOverLaysViewGroupContext(),
-                    null,
-                    dialogMessage,
-                    null,
-                    null,
-                    () -> {},
-                    null, null, null, true
-            );
-            dialogPair.first.setCancelable(false);
-            dialogPair.first.show();
+            CustomDialog customDialog = new CustomDialog.Builder(
+                    SponsorBlockViewController.getOverLaysViewGroupContext())
+                    .setMessage(dialogMessage)
+                    .setOkButton()
+                    .build();
+            customDialog.getDialog().setCancelable(false);
+            customDialog.show();
         });
     }
 
@@ -526,20 +498,14 @@ public class SponsorBlockUtils {
         try {
             Utils.verifyOnMainThread();
             Context context = SponsorBlockViewController.getOverLaysViewGroupContext();
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_new_segment_edit_by_hand_title"),
-                    str("morphe_sb_new_segment_edit_by_hand_content"),
-                    null,
-                    str("morphe_sb_new_segment_mark_end"),
-                    () -> showEditByHandInputDialog(false, context),
-                    null,
-                    str("morphe_sb_new_segment_mark_start"),
-                    () -> showEditByHandInputDialog(true, context),
-                    true,
-                    false
-            );
-            dialogPair.first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_new_segment_edit_by_hand_title"))
+                    .setMessage(str("morphe_sb_new_segment_edit_by_hand_content"))
+                    .setOkButton(str("morphe_sb_new_segment_mark_end"), () -> showEditByHandInputDialog(false, context))
+                    .setOkButtonAccented(false)
+                    .setNeutralButton(str("morphe_sb_new_segment_mark_start"),
+                            () -> showEditByHandInputDialog(true, context))
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "onEditByHandClicked failure", ex);
         }

@@ -181,48 +181,45 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_transcript_section"),
                     SwitchPreference("morphe_hide_video_details_section")
                 )
-            ),
-            PreferenceScreenPreference(
-                "morphe_comments_screen",
-                preferences = setOf(
-                    noTitleUnsortedPreferenceCategory(
-                        SwitchPreference(
-                            "morphe_hide_comments_carousel",
-                            summary = true,
-                            tag = "app.morphe.extension.shared.settings.preference.BulletPointSwitchPreference"
-                        ),
-                        TextPreference(
-                            "morphe_hide_comments_carousel_filter_strings",
-                            inputType = InputType.TEXT_MULTI_LINE
-                        )
-                    ),
-                    SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
-                    SwitchPreference("morphe_hide_comments_channel_guidelines"),
-                    SwitchPreference("morphe_hide_comments_by_members_header"),
-                    SwitchPreference("morphe_hide_comments_section"),
-                    SwitchPreference("morphe_hide_comments_section_in_home_feed"),
-                    SwitchPreference("morphe_hide_comments_community_guidelines"),
-                    SwitchPreference("morphe_hide_comments_contexts"),
-                    SwitchPreference("morphe_hide_comments_create_a_short_button"),
-                    SwitchPreference("morphe_hide_comments_dislike_button", titleKey = "morphe_hide_dislike_button_title"),
-                    SwitchPreference("morphe_hide_comments_emoji_button"),
-                    SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
-                    SwitchPreference("morphe_hide_comments_gif_button"),
-                    SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
-                    SwitchPreference("morphe_hide_comments_info_button"),
-                    SwitchPreference("morphe_hide_comments_menu_button", summary = true),
-                    SwitchPreference("morphe_hide_comments_none_yet"),
-                    SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
-                    SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
-                    SwitchPreference("morphe_hide_comments_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
-                    SwitchPreference("morphe_hide_comments_timestamp_button"),
-                    SwitchPreference("morphe_hide_comments_topics", summary = true),
-                    SwitchPreference("morphe_hide_comments_translate_button", titleKey = "morphe_hide_translate_button_title"),
-                    SwitchPreference("morphe_hide_comments_visit_the_community_section"),
-                    SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true)
+            )
+        )
+
+        PreferenceScreen.COMMENTS.addPreferences(
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference(
+                    "morphe_hide_comments_carousel",
+                    summary = true,
+                    tag = "app.morphe.extension.shared.settings.preference.BulletPointSwitchPreference"
                 ),
-                sorting = Sorting.UNSORTED
+                TextPreference(
+                    "morphe_hide_comments_carousel_filter_strings",
+                    inputType = InputType.TEXT_MULTI_LINE
+                )
             ),
+            SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
+            SwitchPreference("morphe_hide_comments_channel_guidelines"),
+            SwitchPreference("morphe_hide_comments_by_members_header"),
+            SwitchPreference("morphe_hide_comments_section"),
+            SwitchPreference("morphe_hide_comments_section_in_home_feed"),
+            SwitchPreference("morphe_hide_comments_community_guidelines"),
+            SwitchPreference("morphe_hide_comments_contexts"),
+            SwitchPreference("morphe_hide_comments_create_a_short_button"),
+            SwitchPreference("morphe_hide_comments_dislike_button", titleKey = "morphe_hide_dislike_button_title"),
+            SwitchPreference("morphe_hide_comments_emoji_button"),
+            SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
+            SwitchPreference("morphe_hide_comments_gif_button"),
+            SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
+            SwitchPreference("morphe_hide_comments_info_button"),
+            SwitchPreference("morphe_hide_comments_menu_button", summary = true),
+            SwitchPreference("morphe_hide_comments_none_yet"),
+            SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
+            SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
+            SwitchPreference("morphe_hide_comments_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
+            SwitchPreference("morphe_hide_comments_timestamp_button"),
+            SwitchPreference("morphe_hide_comments_topics", summary = true),
+            SwitchPreference("morphe_hide_comments_translate_button", titleKey = "morphe_hide_translate_button_title"),
+            SwitchPreference("morphe_hide_comments_visit_the_community_section"),
+            SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true),
             PreferenceScreenPreference(
                 "morphe_live_chat_screen",
                 preferences = setOf(
@@ -238,7 +235,10 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_live_chat_tooltips", summary = true),
                     SwitchPreference("morphe_hide_live_chat_top_fans_button")
                 )
-            ),
+            )
+        )
+
+        PreferenceScreen.PLAYER_COMPONENTS.addPreferences(
             SwitchPreference("morphe_hide_ask_gemini_button", summary = true),
             SwitchPreference("morphe_hide_auto_generated_chapters"),
             SwitchPreference("morphe_hide_channel_bar"),
@@ -405,28 +405,8 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_album_cards", summary = true),
             SwitchPreference("morphe_hide_artist_cards", summary = true),
             SwitchPreference("morphe_hide_channel_buttons", summary = true),
-            SwitchPreference("morphe_hide_community_posts"),
-            PreferenceScreenPreference(
-                key = "morphe_post_buttons_screen",
-                sorting = Sorting.UNSORTED,
-                preferences = setOf(
-                    ListPreference("morphe_post_buttons_layout"),
-                    SwitchPreference("morphe_hide_post_like_dislike_buttons", titleKey = "morphe_hide_like_dislike_buttons_title"),
-                    SwitchPreference("morphe_hide_post_dislike_button", titleKey = "morphe_hide_dislike_button_title", summary = true),
-                    SwitchPreference("morphe_hide_post_comment_button"),
-                    SwitchPreference("morphe_hide_post_comments_preview", summary = true),
-                    SwitchPreference("morphe_hide_post_share_button", titleKey = "morphe_hide_share_button_title", summary = true)
-                )
-            ),
             SwitchPreference("morphe_hide_compact_banner", summary = true),
             ListPreference("morphe_hide_expandable_card"),
-            noTitleUnsortedPreferenceCategory(
-                SwitchPreference("morphe_hide_feed_flyout_menu"),
-                TextPreference(
-                    "morphe_hide_feed_flyout_menu_filter_strings",
-                    inputType = InputType.TEXT_MULTI_LINE
-                )
-            ),
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_hide_account_menu"),
                 TextPreference(
@@ -440,7 +420,6 @@ val hideLayoutComponentsPatch = patch(
                 SwitchPreference("morphe_hide_account_menu_privacy_tos_footer")
             ),
             SwitchPreference("morphe_hide_floating_microphone_button", summary = true),
-            SwitchPreference("morphe_hide_get_premium_button"),
             SwitchPreference("morphe_hide_history_shelf"),
             SwitchPreference("morphe_hide_horizontal_shelves", summary = true),
             SwitchPreference("morphe_hide_image_shelf", summary = true),
@@ -465,6 +444,22 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_surveys", summary = true),
             SwitchPreference("morphe_hide_ticket_shelf"),
             SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true),
+            SwitchPreference("morphe_hide_web_search_results", summary = true)
+        )
+
+        PreferenceScreen.ADS.addPreferences(
+            SwitchPreference("morphe_hide_get_premium_button")
+        )
+
+        PreferenceScreen.APPEARANCE.addPreferences(
+            SwitchPreference("morphe_hide_youtube_doodles", summary = true)
+        )
+
+        PreferenceScreen.FEED.addPreferences(
+            SwitchPreference("morphe_hide_you_may_like_section")
+        )
+
+        PreferenceScreen.FEED_THUMBNAILS.addPreferences(
             SwitchPreference(
                 "morphe_hide_upload_time",
                 summary = true,
@@ -476,16 +471,36 @@ val hideLayoutComponentsPatch = patch(
                 "morphe_hide_view_count",
                 summary = true,
                 tag = "app.morphe.extension.shared.settings.preference.BulletPointSwitchPreference"
-            ),
-            SwitchPreference("morphe_hide_web_search_results", summary = true),
-            SwitchPreference("morphe_hide_youtube_doodles", summary = true)
+            )
         )
 
-        PreferenceScreen.FEED.addPreferences(
-            SwitchPreference("morphe_hide_you_may_like_section")
+        PreferenceScreen.FEED_POSTS.addPreferences(
+            SwitchPreference("morphe_hide_community_posts"),
+            PreferenceScreenPreference(
+                key = "morphe_post_buttons_screen",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    ListPreference("morphe_post_buttons_layout"),
+                    SwitchPreference("morphe_hide_post_like_dislike_buttons", titleKey = "morphe_hide_like_dislike_buttons_title"),
+                    SwitchPreference("morphe_hide_post_dislike_button", titleKey = "morphe_hide_dislike_button_title", summary = true),
+                    SwitchPreference("morphe_hide_post_comment_button"),
+                    SwitchPreference("morphe_hide_post_comments_preview", summary = true),
+                    SwitchPreference("morphe_hide_post_share_button", titleKey = "morphe_hide_share_button_title", summary = true)
+                )
+            )
         )
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_hide_feed_flyout_menu"),
+                TextPreference(
+                    "morphe_hide_feed_flyout_menu_filter_strings",
+                    inputType = InputType.TEXT_MULTI_LINE
+                )
+            )
+        )
+
+        PreferenceScreen.MISC.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_custom_filter_screen",
                 sorting = Sorting.UNSORTED,

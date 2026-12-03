@@ -61,7 +61,7 @@ val changeHeaderPatch = baseChangeHeaderPatch(
     variants = variants,
     logoResourceNames = logoResourceNames,
     appendVariantToLogo = false,
-    preferenceScreen = PreferenceScreen.GENERAL,
+    preferenceScreen = PreferenceScreen.APPEARANCE,
     block = {
         dependsOn(changeHeaderBytecodePatch)
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)

@@ -30,7 +30,7 @@ val mediaNotificationControlsPatchYouTube = mediaNotificationControlsPatch(
 
         compatibleWith(COMPATIBILITY_YOUTUBE)
     },
-    preferenceScreen = PreferenceScreen.PLAYER,
+    preferenceScreen = PreferenceScreen.PLAYER_BACKGROUND,
     additionalPreferences = setOf(
         noTitleUnsortedPreferenceCategory(
             SwitchPreference("morphe_seek_notification_media_prev_next", summary = true),

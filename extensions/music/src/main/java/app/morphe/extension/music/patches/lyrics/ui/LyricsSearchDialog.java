@@ -264,7 +264,7 @@ final class LyricsSearchDialog {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        Button okButton = CustomDialog.createButton(context, dialog,
+        Button okButton = CustomDialog.createAccentButton(context,
                 ResourceUtils.getSystemStringByLocale("ok",
                         BaseSettings.MORPHE_LANGUAGE.get().getLocale()),
                 () -> {
@@ -277,7 +277,8 @@ final class LyricsSearchDialog {
                     boolean defaultTerms = title.equals(defaultTitle)
                             && artist.equals(defaultArtist);
                     callbacks.onConfirmSearch(title, artist, defaultTerms);
-                }, true, true);
+                    dialog.dismiss();
+                });
         LyricsSheetChrome.stylePrimaryButton(okButton);
         LinearLayout dock = LyricsSheetChrome.createBottomDock(context);
         dock.addView(okButton, new LinearLayout.LayoutParams(

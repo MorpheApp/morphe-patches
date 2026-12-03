@@ -77,7 +77,7 @@ public class BooleanSettingPreference extends SwitchPreference implements Settin
 
     @Override
     protected boolean persistBoolean(boolean value) {
-        if (!savesSetting) {
+        if (!savesSetting || setting == null) {
             return super.persistBoolean(value);
         }
 

@@ -78,7 +78,7 @@ val reversePlaylistAutoplayPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             SwitchPreference("morphe_reverse_playlist_autoplay", summary = true)
         )
     }

@@ -18,7 +18,7 @@ private val hideEndScreenCardsResourcePatch = patch {
     )
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_END_SCREEN.addPreferences(
             SwitchPreference("morphe_hide_end_screen_cards"),
         )
     }

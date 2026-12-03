@@ -15,7 +15,6 @@ import android.graphics.Typeface;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -61,14 +60,14 @@ public class ScreenInfoCategory extends PreferenceCategory {
         }
         Preference linkPreference = link;
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(context, title, null,
-                null, null, () -> {}, null,
-                linkPreference == null ? null : str("gms_core_dialog_open_website_text"),
-                linkPreference == null ? null : () -> linkPreference
-                        .getOnPreferenceClickListener().onPreferenceClick(linkPreference),
-                true);
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setOkButton()
+                .setNeutralButton(linkPreference == null ? null : str("gms_core_dialog_open_website_text"),
+                        linkPreference == null ? null : () -> linkPreference
+                                .getOnPreferenceClickListener().onPreferenceClick(linkPreference))
+                .build();
+        Dialog dialog = customDialog.getDialog();
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -89,7 +88,7 @@ public class ScreenInfoCategory extends PreferenceCategory {
         scrollView.addView(content);
 
         // Between the title and the buttons, which are the last child.
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+        customDialog.addContent(scrollView,
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
         dialog.show();

@@ -40,7 +40,7 @@ val disableScrollSpeedLimitPatch = patch(
             return@execute
         }
 
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.GENERAL.addPreferences(
             SwitchPreference("morphe_disable_scrolling_speed_limit")
         )
 

@@ -99,7 +99,7 @@ private val hideShortsComponentsResourcePatch = patch {
             )
         )
 
-        PreferenceScreen.addShortsPlayerPreferences(
+        PreferenceScreen.SHORTS_PLAYER.addPreferences(
 
                 // Shorts player components.
                 // Ideally each group should be ordered similar to how they appear in the UI

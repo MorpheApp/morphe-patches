@@ -43,7 +43,7 @@ val hideInfoCardsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_COMPONENTS.addPreferences(
             SwitchPreference("morphe_hide_info_cards"),
         )
 

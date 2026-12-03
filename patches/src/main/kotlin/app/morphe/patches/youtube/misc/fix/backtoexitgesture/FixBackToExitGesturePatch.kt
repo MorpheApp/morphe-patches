@@ -45,7 +45,7 @@ internal val fixBackToExitGesturePatch = patch(
     )
 
     execute {
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             SwitchPreference("morphe_back_button_always_exits_feed", summary = true)
         )
 

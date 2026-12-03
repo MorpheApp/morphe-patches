@@ -19,7 +19,6 @@ import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
 import android.util.AttributeSet;
 import android.util.DisplayMetrics;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -247,20 +246,15 @@ public class IconListPreference extends CustomDialogListPreference {
             }
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null, null, null, null,
-                this::clearHighlightedEntriesForDialog,
-                null, null,
-                true
-        );
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setCancelButton(this::clearHighlightedEntriesForDialog)
+                .build();
 
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
         dialog.setOnDismissListener(d -> clearHighlightedEntriesForDialog());
 
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1, new LinearLayout.LayoutParams(
+        customDialog.addContent(listView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
         listView.setOnItemClickListener((parent, view, position, id) -> {

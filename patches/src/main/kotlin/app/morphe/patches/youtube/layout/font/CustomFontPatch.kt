@@ -25,7 +25,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
 val customFontPatch = baseCustomFontPatch(
-    preferenceScreen = PreferenceScreen.GENERAL,
+    preferenceScreen = PreferenceScreen.APPEARANCE,
     applicationInitFingerprint = YouTubeApplicationInitFingerprint,
     block = {
         dependsOn(

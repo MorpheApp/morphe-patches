@@ -92,7 +92,7 @@ val splashAnimationPatch = patch {
             )
         }
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             noTitleUnsortedPreferenceCategory(splashPreferences)
         )
 

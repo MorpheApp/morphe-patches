@@ -27,7 +27,7 @@ val changeStartPagePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 ListPreference(
                     key = "morphe_change_start_page",

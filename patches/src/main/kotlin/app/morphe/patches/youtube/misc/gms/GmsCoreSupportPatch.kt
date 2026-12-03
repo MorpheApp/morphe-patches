@@ -100,6 +100,7 @@ private fun gmsCoreSupportResourcePatch() = gmsCoreSupportResourcePatch(
     toPackageNameDefault = MORPHE_YOUTUBE_PACKAGE_NAME,
     spoofedPackageSignature = YOUTUBE_PACKAGE_SIGNATURE,
     screen = PreferenceScreen.MISC,
+    linkHandlingScreen = PreferenceScreen.PRIVACY,
     block = {
         dependsOn(
             settingsPatch,

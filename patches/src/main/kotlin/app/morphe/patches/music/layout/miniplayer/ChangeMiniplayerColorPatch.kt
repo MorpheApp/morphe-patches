@@ -167,7 +167,7 @@ val changeMiniplayerColorPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.addMiniplayerPreferences(
+        PreferenceScreen.MINIPLAYER.addPreferences(
             SwitchPreference("morphe_music_change_miniplayer_color", summary = true),
             SwitchPreference("morphe_music_change_navigation_bar_color", summary = true)
         )

@@ -71,7 +71,7 @@ val navigationBarPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_navigation_bar_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
@@ -105,7 +105,7 @@ val navigationBarPatch = patch(
             )
         )
 
-        PreferenceScreen.addMiniplayerPreferences(
+        PreferenceScreen.MINIPLAYER.addPreferences(
             SwitchPreference("morphe_music_miniplayer_glass", summary = true),
             // Corner radius, artwork padding, rim brightness and opacity, with a preview.
             NonInteractivePreference(
@@ -280,7 +280,7 @@ val navigationBarPatch = patch(
             )
         )
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_toolbar_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,

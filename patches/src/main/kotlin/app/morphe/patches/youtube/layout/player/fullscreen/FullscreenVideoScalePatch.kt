@@ -80,7 +80,7 @@ val fullscreenVideoScalePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_PICTURE.addPreferences(
             ListPreference("morphe_fullscreen_video_scale"),
             ListPreference("morphe_fullscreen_video_alignment")
         )

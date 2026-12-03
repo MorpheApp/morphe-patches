@@ -64,7 +64,7 @@ public final class DeArrowTitleIcon {
      * Icon of the DeArrow settings, or null if not loaded.
      * Each icon span draws its own copy, so the icons of different titles can have different opacities.
      */
-    private static final Drawable ICON = ResourceUtils.getDrawable("morphe_settings_screen_02_dearrow_bold");
+    private static final Drawable ICON = ResourceUtils.getDrawable("morphe_settings_screen_dearrow_bold");
 
     /**
      * Size of the icon relative to the text size.

@@ -36,7 +36,7 @@ val hideSettingsMenuFilterPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             NonInteractivePreference(
                 key = "morphe_settings_menu_filter",
                 titleKey = "morphe_settings_menu_filter_screen_title",

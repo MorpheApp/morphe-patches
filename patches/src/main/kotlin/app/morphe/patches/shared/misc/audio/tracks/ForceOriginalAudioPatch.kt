@@ -49,7 +49,7 @@ internal fun forceOriginalAudioPatch(
     shortsQualityMenuController: Boolean = false,
     mainActivityOnCreateFingerprint: Fingerprint,
     subclassExtensionClassDescriptor: String,
-    preferenceScreen: BasePreferenceScreen.Screen
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer
 ) = patch(
     name = "Force original audio",
     description = "Adds an option to always use the original audio track.",

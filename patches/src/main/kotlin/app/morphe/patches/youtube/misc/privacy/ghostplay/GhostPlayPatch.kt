@@ -117,7 +117,7 @@ val ghostPlayPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.PRIVACY.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_ghost_play_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,

@@ -35,7 +35,7 @@ val rememberLiveStreamPositionPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_PLAYBACK.addPreferences(
             // Keep the preferences organized together.
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_remember_live_stream_position", summary = true)

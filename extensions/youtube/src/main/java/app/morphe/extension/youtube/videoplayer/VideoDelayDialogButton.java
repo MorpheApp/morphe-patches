@@ -16,7 +16,6 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -40,6 +39,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
@@ -215,16 +215,7 @@ public class VideoDelayDialogButton {
             Button minusButton = CustomPlaybackSpeedPatch.createStyledButton(context, false);
             Button plusButton = CustomPlaybackSpeedPatch.createStyledButton(context, true);
 
-            LinearLayout sliderLayout = new LinearLayout(context);
-            sliderLayout.setOrientation(LinearLayout.HORIZONTAL);
-            sliderLayout.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout.LayoutParams sliderLayoutParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            sliderLayoutParams.setMargins(0, Dim.dp8, 0, Dim.dp16);
-            sliderLayout.setLayoutParams(sliderLayoutParams);
-            sliderLayout.addView(minusButton);
-            sliderLayout.addView(slider);
-            sliderLayout.addView(plusButton);
+            LinearLayout sliderLayout = createSliderLayout(context, minusButton, slider, plusButton);
 
             EditText inputField = new EditText(context);
             inputField.setHint(str("morphe_video_delay_dialog_input_hint"));
@@ -246,9 +237,8 @@ public class VideoDelayDialogButton {
             unitView.setText(config.unit());
             unitView.setTextColor(Color.GRAY);
 
-            ShapeDrawable fieldBackground = new ShapeDrawable(new RoundRectShape(
-                    Dim.roundedCorners(10), null, null));
-            fieldBackground.getPaint().setColor(ThemeUtils.getEditTextBackground());
+            ShapeDrawable fieldBackground = CustomDialog.createRoundedBackground(
+                    10, ThemeUtils.getEditTextBackground());
 
             LinearLayout fieldBox = new LinearLayout(context);
             fieldBox.setOrientation(LinearLayout.HORIZONTAL);
@@ -328,5 +318,20 @@ public class VideoDelayDialogButton {
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }
+    }
+
+    private static LinearLayout createSliderLayout(Context context, Button minusButton,
+                                                   SeekBar slider, Button plusButton) {
+        LinearLayout sliderLayout = new LinearLayout(context);
+        sliderLayout.setOrientation(LinearLayout.HORIZONTAL);
+        sliderLayout.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams sliderLayoutParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        sliderLayoutParams.setMargins(0, Dim.dp8, 0, Dim.dp16);
+        sliderLayout.setLayoutParams(sliderLayoutParams);
+        sliderLayout.addView(minusButton);
+        sliderLayout.addView(slider);
+        sliderLayout.addView(plusButton);
+        return sliderLayout;
     }
 }

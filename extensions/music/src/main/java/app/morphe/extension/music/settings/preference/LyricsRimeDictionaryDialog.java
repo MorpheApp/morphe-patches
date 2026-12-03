@@ -112,22 +112,19 @@ public final class LyricsRimeDictionaryDialog {
         // the progress takes the place of the summary rather than adding a block below.
         final LyricsLocalRomanizationDownloads.ProgressSink sink = guidance::setText;
 
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str("morphe_music_lyrics_romanization_provider_rime"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> { },
-                () -> { },
-                str("morphe_settings_add"),
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_romanization_provider_rime"))
+                .setOkButton(str("morphe_settings_save"))
+                .setCancelButton()
                 // Closed first, so the list does not stay behind the form it opened.
-                () -> {
+                .setNeutralButton(str("morphe_settings_add"), () -> {
                     handover[0] = true;
                     listDialog[0].dismiss();
                     showAddSafely(context, onChanged, onClosed);
-                },
-                false);
-        listDialog[0] = pair.first;
+                })
+                .keepOpenOnNeutralClick()
+                .build();
+        listDialog[0] = customDialog.getDialog();
 
         // The shipped lists come first, unticked: a table is a download, not an arrival.
         for (String code : builtinCodes) {
@@ -160,24 +157,24 @@ public final class LyricsRimeDictionaryDialog {
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        pair.second.addView(scroll, Math.max(0, pair.second.getChildCount() - 1), scrollParams);
+        customDialog.addContent(scroll, scrollParams);
 
         // Save writes the choice and closes; the fetch runs in the background and answers with a
         // toast, the same model the Local dictionary dialog uses.
-        final Button ok = ThemedInput.findButton(pair.second, str("morphe_settings_save"));
+        final Button ok = customDialog.getOkButton();
         if (ok != null) {
             ok.setOnClickListener(v ->
-                    save(rows, builtinCodes, customCodes, pair.first, sink, onChanged));
+                    save(rows, builtinCodes, customCodes, customDialog.getDialog(), sink, onChanged));
         }
 
-        pair.first.setOnDismissListener(d -> {
+        customDialog.getDialog().setOnDismissListener(d -> {
             LyricsLocalRomanizationDownloads.detach(sink);
             if (!handover[0] && onClosed != null) {
                 onClosed.run();
             }
         });
         LyricsLocalRomanizationDownloads.attach(sink);
-        pair.first.show();
+        customDialog.show();
     }
 
     /** A ticked row, in the app's own colors rather than the dialog theme's. */
@@ -418,30 +415,25 @@ public final class LyricsRimeDictionaryDialog {
         final int[] outcome = {0}; // 0 closed by the user, 1 saved, 2 refused
         // The OK action runs after create() returns, so it reaches the dialog through a holder.
         final Dialog[] dialogBox = new Dialog[1];
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str("morphe_music_lyrics_rime_dict_add_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_rime_dict_add_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     final boolean ok = add(codeInput, labelInput, urlInput, charSource[0]);
                     outcome[0] = ok ? 1 : 2;
                     if (ok) dialogBox[0].dismiss();
-                },
-                () -> {},
-                null,
-                null,
-                true);
-        dialogBox[0] = pair.first;
+                })
+                .setCancelButton()
+                .build();
+        dialogBox[0] = customDialog.getDialog();
 
         ScrollView scroll = new ScrollView(context);
         scroll.addView(content);
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        pair.second.addView(scroll, Math.max(0, pair.second.getChildCount() - 1), scrollParams);
+        customDialog.addContent(scroll, scrollParams);
 
-        pair.first.setOnDismissListener(d -> {
+        customDialog.getDialog().setOnDismissListener(d -> {
             if (outcome[0] == 1) {
                 if (onChanged != null) {
                     onChanged.run();
@@ -455,7 +447,7 @@ public final class LyricsRimeDictionaryDialog {
             }
         });
 
-        pair.first.show();
+        customDialog.show();
     }
 
     /** Whether anything was typed, so an empty form that was refused is not reopened. */

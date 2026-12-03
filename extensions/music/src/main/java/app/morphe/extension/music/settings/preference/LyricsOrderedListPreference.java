@@ -18,7 +18,6 @@ import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.DragEvent;
 import android.view.Gravity;
@@ -603,31 +602,25 @@ public final class LyricsOrderedListPreference extends Preference {
         // background and answers with a toast.
         final boolean[] accepted = {false};
 
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str("morphe_music_lyrics_romanization_provider_local"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> { },
-                () -> { },
-                null,
-                null,
-                false);
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_romanization_provider_local"))
+                .setOkButton(str("morphe_settings_save"))
+                .setCancelButton()
+                .build();
 
-        final Dialog dialog = pair.first;
-        final LinearLayout mainLayout = pair.second;
+        final Dialog dialog = customDialog.getDialog();
         final ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1, scrollParams);
+        customDialog.addContent(scrollView, scrollParams);
 
         // Save writes the choice and closes; the download runs in the background and answers with
         // a toast. Cancel closes without changing anything, and the dismiss listener puts the row
         // back if the dialog went away without an agreed choice.
-        final Button ok = Objects.requireNonNull(ThemedInput.findButton(mainLayout, str("morphe_settings_save")));
+        final Button ok = Objects.requireNonNull(customDialog.getOkButton());
         ok.setOnClickListener(v -> {
             final boolean saveKuromoji = jaParent.isChecked() && kuromoji.isChecked();
             final boolean saveSudachi = jaParent.isChecked() && japanese.isChecked();
@@ -719,12 +712,10 @@ public final class LyricsOrderedListPreference extends Preference {
             return;
         }
         try {
-            CustomDialog.create(getContext(),
-                    str("morphe_music_lyrics_source_reset_title"),
-                    str("morphe_music_lyrics_source_reset_message"),
-                    null,
-                    null,
-                    () -> {
+            new CustomDialog.Builder(getContext())
+                    .setTitle(str("morphe_music_lyrics_source_reset_title"))
+                    .setMessage(str("morphe_music_lyrics_source_reset_message"))
+                    .setOkButton(() -> {
                         providerSetting().resetToDefault();
                         if (isLyricsSource()) {
                             Settings.LYRICS_QUICKLRC_ENABLED.resetToDefault();
@@ -732,11 +723,9 @@ public final class LyricsOrderedListPreference extends Preference {
                         loadItems();
                         updateSummary();
                         rebuildRows();
-                    },
-                    () -> { },
-                    null,
-                    null,
-                    true).first.show();
+                    })
+                    .setCancelButton()
+                    .show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Could not show the reset dialog", ex);
         }
