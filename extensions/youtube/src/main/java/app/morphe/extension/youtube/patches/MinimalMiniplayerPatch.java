@@ -483,12 +483,10 @@ public final class MinimalMiniplayerPatch {
                 public boolean onTouch(View view, MotionEvent event) {
                     switch (event.getActionMasked()) {
                         case MotionEvent.ACTION_DOWN:
+                            keepTouchFromParent(view);
                             ignoreGesture = !isPlayerMinimized();
-                            if (ignoreGesture) return true;
-
                             downX = event.getRawX();
                             downY = event.getRawY();
-                            keepTouchFromParent(view);
                             return true;
 
                         case MotionEvent.ACTION_UP:
@@ -1194,13 +1192,11 @@ public final class MinimalMiniplayerPatch {
     @SuppressLint("ClickableViewAccessibility")
     private static void holdTouch(View button) {
         button.setOnTouchListener((view, event) -> {
-            if (!isPlayerMinimized()) return true;
-
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 keepTouchFromParent(view);
             }
 
-            return false;
+            return !isPlayerMinimized();
         });
     }
 
@@ -1208,7 +1204,8 @@ public final class MinimalMiniplayerPatch {
      * The contents fade in while the player is still sliding down to the bar, and acting on a touch
      * then, such as expanding the player, leaves the player stopped halfway with the app no longer
      * answering touches. Until the player is minimized the bar and its buttons take the touch and do
-     * nothing with it, and the watch layout, not kept from the gesture, still sees it end.
+     * nothing with it, and keep it from the watch layout as well, which would otherwise drag the player
+     * along with the finger behind the bar.
      */
     private static boolean isPlayerMinimized() {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED;
@@ -1216,6 +1213,7 @@ public final class MinimalMiniplayerPatch {
 
     /**
      * Otherwise the watch layout intercepts the gesture and acts on it as well.
+     * The watch layout ends its own tracking of the gesture when asked to keep out of it.
      */
     private static void keepTouchFromParent(View view) {
         ViewParent parent = view.getParent();
