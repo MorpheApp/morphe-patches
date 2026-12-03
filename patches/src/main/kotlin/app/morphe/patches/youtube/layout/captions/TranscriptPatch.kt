@@ -9,7 +9,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/TranscriptPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/TranscriptPatch;"
 
 internal val transcriptPatch = patch(
     description = "Adds an option to fix an issue where transcript is unavailable due to a precondition check failure.",

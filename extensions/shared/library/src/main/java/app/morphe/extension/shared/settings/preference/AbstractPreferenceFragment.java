@@ -947,8 +947,13 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
+    protected String prepareImportedSettings(String replacementSettings) {
+        return replacementSettings;
+    }
+
     private void importSettingsText(String replacementSettings) {
         try {
+            replacementSettings = prepareImportedSettings(replacementSettings);
             existingSettings = Setting.exportToJson(null);
             if (replacementSettings.equals(existingSettings)) {
                 return;
