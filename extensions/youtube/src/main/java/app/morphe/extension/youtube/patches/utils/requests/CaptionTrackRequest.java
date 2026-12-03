@@ -7,6 +7,10 @@
 
 package app.morphe.extension.youtube.patches.utils.requests;
 
+import static app.morphe.extension.youtube.patches.AutoTranslateCaptionsPatch.getLanguageKey;
+
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -17,6 +21,7 @@ import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.shared.Utils;
@@ -40,11 +45,10 @@ public final class CaptionTrackRequest {
     private static final long DEFAULT_EVENT_DURATION_MILLISECONDS = 2_000;
 
     /**
-     * @param url          Timedtext url of the track.
-     * @param automatic    If the track is auto-generated.
-     * @param translatable If the track can be machine translated with a {@code tlang} parameter.
+     * @param url       Timedtext url of the track.
+     * @param automatic If the track is auto-generated.
      */
-    public record Track(String url, String languageCode, boolean automatic, boolean translatable) {
+    public record Track(String url, String languageCode, boolean automatic) {
         /**
          * @return If the track is an AI enhanced variant of an auto-generated track.
          */
@@ -54,11 +58,36 @@ public final class CaptionTrackRequest {
     }
 
     /**
-     * @param defaultIndex Index of the default track of the default audio track, or -1 if there is none.
+     * @param defaultIndex Index of the default track of the default audio track,
+     *                     otherwise of its first track, or -1 if there is none.
      */
     public record Captions(List<Track> tracks, int defaultIndex) {
         public Captions {
             tracks = List.copyOf(tracks);
+        }
+
+        /**
+         * The track the transcript panel opens with, which YouTube picks on its servers:
+         * an uploaded track of the app language, otherwise the default track.
+         * Auto-generated tracks of the app language are skipped, because AI dubbed videos have
+         * one for every dubbed language while the panel shows the original language.
+         * <p>
+         * A language selected in the panel menu is not followed. The panel then requests the
+         * transcript with only a server token, so the language is not known here.
+         *
+         * @return The track, or null if there are no tracks.
+         */
+        @Nullable
+        public Track transcriptTrack(Locale appLocale) {
+            if (tracks.isEmpty()) return null;
+
+            String appLanguage = getLanguageKey(appLocale.toLanguageTag());
+            for (Track track : tracks) {
+                if (!track.automatic() && appLanguage.equals(getLanguageKey(track.languageCode()))) {
+                    return track;
+                }
+            }
+            return tracks.get(Math.max(defaultIndex, 0));
         }
     }
 
@@ -104,8 +133,11 @@ public final class CaptionTrackRequest {
             throw new IOException("Player response code: " + responseCode);
         }
 
-        JSONObject renderer = Requester.parseJSONObjectAndDisconnect(connection)
-                .optJSONObject("captions");
+        return parseCaptions(Requester.parseJSONObjectAndDisconnect(connection));
+    }
+
+    static Captions parseCaptions(JSONObject playerResponse) throws JSONException {
+        JSONObject renderer = playerResponse.optJSONObject("captions");
         if (renderer != null) {
             renderer = renderer.optJSONObject("playerCaptionsTracklistRenderer");
         }
@@ -121,8 +153,7 @@ public final class CaptionTrackRequest {
                 tracks.add(new Track(
                         track.getString("baseUrl"),
                         track.getString("languageCode"),
-                        "asr".equals(track.optString("kind")),
-                        track.optBoolean("isTranslatable")
+                        "asr".equals(track.optString("kind"))
                 ));
             }
         }
@@ -133,6 +164,12 @@ public final class CaptionTrackRequest {
             JSONObject audioTrack = audioTracks.optJSONObject(renderer.optInt("defaultAudioTrackIndex"));
             if (audioTrack != null && audioTrack.optBoolean("hasDefaultTrack")) {
                 defaultIndex = audioTrack.optInt("defaultCaptionTrackIndex", -1);
+            } else if (audioTrack != null) {
+                // AI dubbed videos can have no default track. The tracks of the audio track
+                // start with the track of the original language, while the caption tracks
+                // are sorted by name, such as with Arabic first.
+                JSONArray indices = audioTrack.optJSONArray("captionTrackIndices");
+                if (indices != null) defaultIndex = indices.optInt(0, -1);
             }
         }
 
@@ -142,7 +179,7 @@ public final class CaptionTrackRequest {
     /**
      * Must be called off the main thread.
      *
-     * @param trackUrl Url of a {@link Track}, optionally with a {@code tlang} parameter.
+     * @param trackUrl Url of a {@link Track}.
      * @return Caption events with text.
      */
     public static List<Line> fetchLines(String trackUrl) throws IOException, JSONException {
