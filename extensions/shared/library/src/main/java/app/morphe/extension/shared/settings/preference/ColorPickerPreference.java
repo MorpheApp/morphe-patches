@@ -370,13 +370,9 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
         contentScrollView.addView(contentContainer);
 
         final int originalColor = currentColor;
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : str("morphe_settings_color_picker_title"),
-                null,
-                null,
-                null,
-                () -> { // OK button action.
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : str("morphe_settings_color_picker_title"))
+                .setOkButton(() -> {
                     try {
                         String colorString = editText.getText().toString();
                         int expectedLength = opacitySliderEnabled
@@ -393,18 +389,17 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
                         // since the text is validated and fixed while the user types.
                         Logger.printException(() -> "OK button failure", ex);
                     }
-                },
-                () -> { // Cancel button action.
+                })
+                .setCancelButton(() -> {
                     try {
                         setText(getColorString(originalColor, opacitySliderEnabled));
                     } catch (Exception ex) {
                         Logger.printException(() -> "Cancel button failure", ex);
                     }
-                },
-                str("morphe_settings_reset_color"), // Neutral button text.
-                this::onDialogNeutralClicked, // Neutral button action.
-                false // Do not dismiss dialog.
-        );
+                })
+                .setNeutralButton(str("morphe_settings_reset_color"), this::onDialogNeutralClicked)
+                .keepOpenOnNeutralClick()
+                .build();
 
         // Add the ScrollView to the dialog's main layout.
         LinearLayout dialogMainLayout = dialogPair.second;

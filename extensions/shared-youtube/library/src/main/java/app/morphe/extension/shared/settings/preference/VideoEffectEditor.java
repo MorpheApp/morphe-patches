@@ -118,21 +118,18 @@ public final class VideoEffectEditor {
                     | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
             codeText.setText(code);
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str(originalName == null
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str(originalName == null
                             ? "morphe_video_effects_custom_add_title"
-                            : "morphe_video_effects_custom_edit_title"),
-                    null,
-                    codeText,
-                    str("morphe_settings_save"),
-                    () -> saveEffect(context, originalName, nameText.getText().toString(),
-                            codeText.getText().toString(), false, onClosed),
-                    onClosed,
-                    str("morphe_copy_code"),
-                    () -> Utils.setClipboard(codeText.getText().toString()),
-                    false
-            );
+                            : "morphe_video_effects_custom_edit_title"))
+                    .setEditText(codeText)
+                    .setOkButton(str("morphe_settings_save"),
+                            () -> saveEffect(context, originalName, nameText.getText().toString(),
+                                    codeText.getText().toString(), false, onClosed))
+                    .setCancelButton(onClosed)
+                    .setNeutralButton(str("morphe_copy_code"), () -> Utils.setClipboard(codeText.getText().toString()))
+                    .keepOpenOnNeutralClick()
+                    .build();
             Dialog dialog = dialogPair.first;
             // A tap next to the dialog would lose the code.
             dialog.setCanceledOnTouchOutside(false);
@@ -229,19 +226,17 @@ public final class VideoEffectEditor {
      */
     private static void showError(Context context, @Nullable String originalName, String name,
                                   String code, String message, @Nullable String error, Runnable onClosed) {
-        Dialog dialog = CustomDialog.create(
-                context,
-                str("morphe_video_effects_custom_error_title"),
-                message,
-                null,
-                str("morphe_video_effects_custom_save_anyway"),
-                () -> saveEffect(context, originalName, name, code, true, onClosed),
+        Dialog dialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_video_effects_custom_error_title"))
+                .setMessage(message)
+                .setOkButton(str("morphe_video_effects_custom_save_anyway"),
+                        () -> saveEffect(context, originalName, name, code, true, onClosed))
                 // Back to the code.
-                () -> showEditDialog(context, originalName, name, code, onClosed),
-                error == null ? null : str("morphe_video_effects_custom_copy_error"),
-                error == null ? null : () -> Utils.setClipboard(error),
-                false
-        ).first;
+                .setCancelButton(() -> showEditDialog(context, originalName, name, code, onClosed))
+                .setNeutralButton(error == null ? null : str("morphe_video_effects_custom_copy_error"),
+                        error == null ? null : () -> Utils.setClipboard(error))
+                .keepOpenOnNeutralClick()
+                .build().first;
         dialog.setCancelable(false);
         dialog.show();
     }

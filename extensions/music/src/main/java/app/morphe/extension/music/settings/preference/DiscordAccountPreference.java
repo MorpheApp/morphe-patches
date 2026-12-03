@@ -90,32 +90,17 @@ public class DiscordAccountPreference extends Preference {
             return;
         }
 
-        CustomDialog.create(
-                getContext(),
-                // Title.
-                str("morphe_music_discord_rpc_account_title"),
-                // Message.
-                str("morphe_music_discord_rpc_account_summary_logged_in", getUserName()),
-                // No EditText.
-                null,
-                // OK button text.
-                str("morphe_music_scrobbling_log_out"),
-                // OK button action.
-                () -> {
+        new CustomDialog.Builder(getContext())
+                .setTitle(str("morphe_music_discord_rpc_account_title"))
+                .setMessage(str("morphe_music_discord_rpc_account_summary_logged_in", getUserName()))
+                .setOkButton(str("morphe_music_scrobbling_log_out"), () -> {
                     DiscordAuth.logOut();
                     onLoginChanged();
                     Utils.showToastShort(str("morphe_music_scrobbling_logged_out_toast"));
-                },
-                // Cancel button action.
-                () -> {
-                },
-                // Neutral button text.
-                null,
-                // Neutral button action.
-                null,
-                // Dismiss dialog when onNeutralClick.
-                true
-        ).first.show();
+                })
+                .setCancelButton(() -> {
+                })
+                .show();
     }
 
     private void onLoginChanged() {

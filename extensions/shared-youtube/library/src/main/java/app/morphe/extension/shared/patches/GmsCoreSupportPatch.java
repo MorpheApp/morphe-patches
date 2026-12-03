@@ -204,18 +204,11 @@ public class GmsCoreSupportPatch {
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
             // Create the custom dialog.
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("gms_core_dialog_title"), // Title.
-                    str(dialogMessageRef), // Message.
-                    null, // No EditText.
-                    str(positiveButtonTextRef), // OK button text.
-                    () -> onPositiveClickListener.onClick(null, 0), // Convert DialogInterface.OnClickListener to Runnable.
-                    null, // No Cancel button action.
-                    null, // No Neutral button text.
-                    null, // No Neutral button action.
-                    true // Dismiss dialog when onNeutralClick.
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("gms_core_dialog_title"))
+                    .setMessage(str(dialogMessageRef))
+                    .setOkButton(str(positiveButtonTextRef), () -> onPositiveClickListener.onClick(null, 0))
+                    .build();
 
             Dialog dialog = dialogPair.first;
 
@@ -630,19 +623,15 @@ public class GmsCoreSupportPatch {
                 list.append(variant);
             }
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("gms_core_dialog_title"), // Title.
-                    str("gms_core_dialog_conflict_message", list), // Message.
-                    null, // No EditText.
-                    str("gms_core_dialog_uninstall_text"), // Uninstall button text.
-                    () -> uninstallConflictingMicroG(context, conflicts), // Uninstall action.
-                    null, // No Cancel button.
-                    str("gms_core_dialog_ignore_text"), // Ignore button text.
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("gms_core_dialog_title"))
+                    .setMessage(str("gms_core_dialog_conflict_message", list))
+                    .setOkButton(str("gms_core_dialog_uninstall_text"),
+                            () -> uninstallConflictingMicroG(context, conflicts))
                     // Remember which installs were ignored, and only ask again when they change.
-                    () -> GMS_CORE_IGNORED_CONFLICTS.save(conflictsSignature), // Ignore action.
-                    true // Dismiss dialog when the Ignore button is clicked.
-            );
+                    .setNeutralButton(str("gms_core_dialog_ignore_text"),
+                            () -> GMS_CORE_IGNORED_CONFLICTS.save(conflictsSignature))
+                    .build();
 
             Dialog dialog = dialogPair.first;
             dialog.setCancelable(true);
@@ -714,18 +703,14 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("gms_core_dialog_title"), // Title.
-                    str("gms_core_dialog_outdated_message", installedVersion, latestVersion), // Message.
-                    null, // No EditText.
-                    str("morphe_settings_update"), // Update button text.
-                    () -> open(context, getGmsCoreDownload()), // Update action.
-                    null, // No Cancel button.
-                    str("gms_core_dialog_ignore_text"), // Ignore button text.
-                    () -> GMS_CORE_IGNORED_VERSION.save(latestVersion), // Ignore action: persist and dismiss.
-                    true // Dismiss dialog when the Ignore button is clicked.
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("gms_core_dialog_title"))
+                    .setMessage(str("gms_core_dialog_outdated_message", installedVersion, latestVersion))
+                    .setOkButton(str("morphe_settings_update"), () -> open(context, getGmsCoreDownload()))
+                    // Persist and dismiss.
+                    .setNeutralButton(str("gms_core_dialog_ignore_text"),
+                            () -> GMS_CORE_IGNORED_VERSION.save(latestVersion))
+                    .build();
 
             Dialog dialog = dialogPair.first;
             dialog.setCancelable(true);

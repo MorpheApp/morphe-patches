@@ -216,13 +216,10 @@ public class AppIconPatch {
         listView.setDividerHeight(0);
         listView.setAdapter(adapter);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_app_icon_choose_title"),
-                null, null, null, null,
-                () -> {}, // Cancel action
-                null, null, true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_app_icon_choose_title"))
+                .setCancelButton()
+                .build();
 
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
@@ -241,16 +238,12 @@ public class AppIconPatch {
     }
 
     private static void confirmAndApply(Context context, RedditIcon selected) {
-        CustomDialog.create(
-                context,
-                str("morphe_settings_restart_title"),
-                str("morphe_settings_restart_dialog_message"),
-                null,
-                str("morphe_settings_restart"),
-                () -> applyIcon(context, selected),
-                () -> {}, // Cancel action
-                null, null, true
-        ).first.show();
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_settings_restart_title"))
+                .setMessage(str("morphe_settings_restart_dialog_message"))
+                .setOkButton(str("morphe_settings_restart"), () -> applyIcon(context, selected))
+                .setCancelButton()
+                .show();
     }
 
     /**
@@ -284,13 +277,19 @@ public class AppIconPatch {
 
         } catch (SecurityException ex) {
             // Should never happen, no need to localize text.
-            CustomDialog.create(context, "Permission Denied",
-                    "Could not change the app icon. Try reinstalling the patched app: " + ex.getMessage(),
-                    null, context.getString(android.R.string.ok), () -> {}, () -> {}, null, null, true).first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle("Permission Denied")
+                    .setMessage("Could not change the app icon. Try reinstalling the patched app: " + ex.getMessage())
+                    .setOkButton(context.getString(android.R.string.ok), () -> {})
+                    .setCancelButton()
+                    .show();
         } catch (Exception ex) {
-            CustomDialog.create(context, "Error",
-                    "Failed to apply app icon: " + ex.getMessage(),
-                    null, context.getString(android.R.string.ok), () -> {}, () -> {}, null, null, true).first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle("Error")
+                    .setMessage("Failed to apply app icon: " + ex.getMessage())
+                    .setOkButton(context.getString(android.R.string.ok), () -> {})
+                    .setCancelButton()
+                    .show();
         }
     }
 

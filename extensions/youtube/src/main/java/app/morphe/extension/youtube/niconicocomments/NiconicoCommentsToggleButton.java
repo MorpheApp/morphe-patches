@@ -235,10 +235,9 @@ public final class NiconicoCommentsToggleButton {
                     false, true);
             Button resetButton = CustomDialog.createButton(context, null,
                     str("morphe_settings_reset"),
-                    () -> CustomDialog.create(context,
-                            str("morphe_niconico_comments_reset_title"),
-                            null, null, null,
-                            () -> {
+                    () -> new CustomDialog.Builder(context)
+                            .setTitle(str("morphe_niconico_comments_reset_title"))
+                            .setOkButton(() -> {
                                 fontSize.resetToDefault();
                                 Settings.NICONICO_COMMENTS_OPACITY.resetToDefault();
                                 travelDuration.resetToDefault();
@@ -248,8 +247,9 @@ public final class NiconicoCommentsToggleButton {
                                 // Reopen so the sliders show the default values.
                                 showQuickSettings(context);
                                 dialog.dismiss();
-                            },
-                            () -> {}, null, null, true).first.show(),
+                            })
+                            .setCancelButton()
+                            .show(),
                     false, false);
             contentLayout.addView(CustomDialog.createButtonRow(context, settingsButton, resetButton));
 

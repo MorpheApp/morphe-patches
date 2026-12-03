@@ -73,18 +73,11 @@ public final class SeenFlairsPreference extends Preference {
         }
 
         if (choices.isEmpty()) {
-            CustomDialog.create(
-                    context,
-                    str("morphe_flair_filters_seen_title"),
-                    str("morphe_flair_filters_seen_empty"),
-                    null,
-                    null,
-                    () -> {},
-                    null,
-                    null,
-                    null,
-                    false
-            ).first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_flair_filters_seen_title"))
+                    .setMessage(str("morphe_flair_filters_seen_empty"))
+                    .setOkButton()
+                    .show();
             return;
         }
 
@@ -105,13 +98,9 @@ public final class SeenFlairsPreference extends Preference {
             listView.setItemChecked(i, true);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_flair_filters_seen_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_seen_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     SparseBooleanArray checked = listView.getCheckedItemPositions();
                     List<String> selected = new ArrayList<>();
                     for (int i = 0, size = choices.size(); i < size; i++) {
@@ -122,12 +111,9 @@ public final class SeenFlairsPreference extends Preference {
                     if (!Objects.equals(selected, rules)) {
                         FlairFiltersPreference.saveRules(selected);
                     }
-                },
-                () -> {},
-                null,
-                null,
-                false
-        );
+                })
+                .setCancelButton()
+                .build();
 
         LinearLayout mainLayout = dialogPair.second;
         mainLayout.addView(listView, mainLayout.getChildCount() - 1,

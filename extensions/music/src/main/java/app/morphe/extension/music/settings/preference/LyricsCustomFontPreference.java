@@ -95,24 +95,20 @@ public class LyricsCustomFontPreference extends Preference {
         boolean hasActiveFont = !LyricsFontManager.activeFontSummaryName().isEmpty();
         dialogOpen = true;
         Context appContext = context.getApplicationContext();
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_music_lyrics_custom_font_title"),
-                str("morphe_music_lyrics_custom_font_dialog_message"),
-                null,
-                str("morphe_music_lyrics_custom_font_choose"),
-                this::openPicker,
-                () -> {},
-                hasActiveFont ? str("morphe_music_lyrics_custom_font_reset") : null,
-                hasActiveFont ? () -> Utils.runOnBackgroundThread(() -> {
-                    LyricsFontManager.clearCustomFont(appContext);
-                    Utils.runOnMainThread(() -> {
-                        updateSummary();
-                        Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
-                    });
-                }) : null,
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_custom_font_title"))
+                .setMessage(str("morphe_music_lyrics_custom_font_dialog_message"))
+                .setOkButton(str("morphe_music_lyrics_custom_font_choose"), this::openPicker)
+                .setCancelButton()
+                .setNeutralButton(hasActiveFont ? str("morphe_music_lyrics_custom_font_reset") : null,
+                        hasActiveFont ? () -> Utils.runOnBackgroundThread(() -> {
+                            LyricsFontManager.clearCustomFont(appContext);
+                            Utils.runOnMainThread(() -> {
+                                updateSummary();
+                                Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
+                            });
+                        }) : null)
+                .build();
         dialogPair.first.setOnDismissListener(d -> dialogOpen = false);
         try {
             dialogPair.first.show();

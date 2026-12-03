@@ -60,18 +60,12 @@ public final class KeywordFiltersPreference extends Preference {
         Context context = getContext();
         List<String> rules = KeywordFiltersPatch.getRules(Settings.KEYWORD_FILTERS.get());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_keyword_filters_title"),
-                rules.isEmpty() ? str("morphe_keyword_filters_empty") : null,
-                null,
-                str("morphe_settings_add"),
-                () -> showRuleDialog(rules, NEW_RULE, ""),
-                null,
-                str("morphe_settings_close"),
-                () -> {},
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_keyword_filters_title"))
+                .setMessage(rules.isEmpty() ? str("morphe_keyword_filters_empty") : null)
+                .setOkButton(str("morphe_settings_add"), () -> showRuleDialog(rules, NEW_RULE, ""))
+                .setNeutralButton(str("morphe_settings_close"), () -> {})
+                .build();
         Dialog dialog = dialogPair.first;
 
         if (!rules.isEmpty()) {
@@ -121,13 +115,10 @@ public final class KeywordFiltersPreference extends Preference {
         editText.setText(text);
         editText.setSelection(text.length());
 
-        CustomDialog.create(
-                context,
-                str("morphe_keyword_filters_title"),
-                null,
-                editText,
-                str("morphe_settings_save"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_keyword_filters_title"))
+                .setEditText(editText)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String rule = editText.getText().toString().trim();
                     if (rule.isEmpty()) {
                         showRulesDialog();
@@ -148,15 +139,13 @@ public final class KeywordFiltersPreference extends Preference {
                         rules.set(index, rule);
                     }
                     saveRules(rules);
-                },
-                this::showRulesDialog,
-                index == NEW_RULE ? null : str("morphe_settings_remove"),
-                () -> {
+                })
+                .setCancelButton(this::showRulesDialog)
+                .setNeutralButton(index == NEW_RULE ? null : str("morphe_settings_remove"), () -> {
                     rules.remove(index);
                     saveRules(rules);
-                },
-                true
-        ).first.show();
+                })
+                .show();
     }
 
     private void saveRules(List<String> rules) {

@@ -76,18 +76,11 @@ public class VoiceOverTranslationPatch {
         if (activity == null) return;
         if (Settings.VOT_OPENROUTER_API_KEY.get().trim().isEmpty()) return;
         if (Settings.VOT_HIDE_EXPORT_WARNING.get()) return;
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                activity,
-                null,
-                str("morphe_vot_export_api_key_warning"),
-                null,
-                null,
-                () -> {},
-                null,
-                str("morphe_do_not_show_again"),
-                () -> Settings.VOT_HIDE_EXPORT_WARNING.save(true),
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+                .setMessage(str("morphe_vot_export_api_key_warning"))
+                .setOkButton()
+                .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.VOT_HIDE_EXPORT_WARNING.save(true))
+                .build();
         Utils.showDialog(activity, dialogPair.first, false, null);
     }
 
@@ -928,16 +921,11 @@ public class VoiceOverTranslationPatch {
     private static void showOpenRouterCreditsDialog(Activity activity) {
         Utils.verifyOnMainThread();
         try {
-            Pair<Dialog, LinearLayout> pair = CustomDialog.create(
-                    activity,
-                    str("morphe_vot_openrouter_credits_title"),
-                    str("morphe_vot_openrouter_credits_message"),
-                    null,
-                    null,
-                    () -> {},
-                    null,
-                    str("morphe_vot_openrouter_open_website"),
-                    () -> {
+            Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_vot_openrouter_credits_title"))
+                    .setMessage(str("morphe_vot_openrouter_credits_message"))
+                    .setOkButton()
+                    .setNeutralButton(str("morphe_vot_openrouter_open_website"), () -> {
                         try {
                             activity.startActivity(
                                     new Intent(Intent.ACTION_VIEW, Uri.parse("https://openrouter.ai/credits"))
@@ -945,9 +933,8 @@ public class VoiceOverTranslationPatch {
                         } catch (Exception ex) {
                             logError(() -> "Failed to open openrouter.ai", ex);
                         }
-                    },
-                    true
-            );
+                    })
+                    .build();
             pair.first.show();
         } catch (Exception ex) {
             logError(() -> "showOpenRouterCreditsDialog failure", ex);
@@ -997,18 +984,11 @@ public class VoiceOverTranslationPatch {
                 message = str("morphe_vot_mymemory_quota_next_available", nextAvailableAt)
                         + "\n\n" + message;
             }
-            Pair<Dialog, LinearLayout> pair = CustomDialog.create(
-                    activity,
-                    str("morphe_vot_mymemory_quota_title"),
-                    message,
-                    null,
-                    null,
-                    () -> {},
-                    null,
-                    null,
-                    null,
-                    true
-            );
+            Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_vot_mymemory_quota_title"))
+                    .setMessage(message)
+                    .setOkButton()
+                    .build();
             pair.first.show();
         } catch (Exception ex) {
             logError(() -> "showMyMemoryQuotaDialog failure", ex);
@@ -1018,18 +998,13 @@ public class VoiceOverTranslationPatch {
     private static void showHttpErrorDialog(Activity activity, int statusCode) {
         Utils.verifyOnMainThread();
         try {
-            Pair<Dialog, LinearLayout> pair = CustomDialog.create(
-                    activity,
-                    str("morphe_vot_http_error_title"),
-                    str("morphe_vot_http_error_message", statusCode),
-                    null,
-                    null,
-                    () -> { },
-                    null,
-                    str("morphe_do_not_show_again"),
-                    () -> Settings.VOT_SHOW_HTTP_ERROR_DIALOG.save(false),
-                    true
-            );
+            Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_vot_http_error_title"))
+                    .setMessage(str("morphe_vot_http_error_message", statusCode))
+                    .setOkButton(() -> { })
+                    .setNeutralButton(str("morphe_do_not_show_again"),
+                            () -> Settings.VOT_SHOW_HTTP_ERROR_DIALOG.save(false))
+                    .build();
             pair.first.show();
         } catch (Exception ex) {
             logError(() -> "showHttpErrorDialog failure", ex);

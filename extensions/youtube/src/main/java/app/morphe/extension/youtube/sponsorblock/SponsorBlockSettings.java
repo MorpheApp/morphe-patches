@@ -192,18 +192,11 @@ public class SponsorBlockSettings {
         if (activity != null && SponsorBlockHelpers.userHasSBPrivateID()
                 && !Settings.SB_HIDE_EXPORT_WARNING.get()) {
             // Create the custom dialog.
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    null, // No title.
-                    str("morphe_sb_settings_morphe_export_user_id_warning"), // Message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {}, // OK button action (dismiss only).
-                    null, // No cancel button action.
-                    str("morphe_do_not_show_again"), // Neutral button text.
-                    () -> Settings.SB_HIDE_EXPORT_WARNING.save(true), // Neutral button action.
-                    true // Dismiss dialog when onNeutralClick.
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+                    .setMessage(str("morphe_sb_settings_morphe_export_user_id_warning"))
+                    .setOkButton()
+                    .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.SB_HIDE_EXPORT_WARNING.save(true))
+                    .build();
 
             Utils.showDialog(activity, dialogPair.first, false, null);
         }

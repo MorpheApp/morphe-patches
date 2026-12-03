@@ -73,12 +73,12 @@ final class LyricsFieldsDialog {
     }
 
     void show(String titleKey, Runnable onSave, Runnable onReset) {
-        Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str(titleKey), null, null,
-                str("morphe_settings_save"), onSave,
-                () -> {},
-                str("morphe_settings_reset"), onReset,
-                true);
+        Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(context)
+                .setTitle(str(titleKey))
+                .setOkButton(str("morphe_settings_save"), onSave)
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), onReset)
+                .build();
         ScrollView scroll = new ScrollView(context);
         scroll.addView(content);
         // Sizing to content would push the buttons off a short screen.

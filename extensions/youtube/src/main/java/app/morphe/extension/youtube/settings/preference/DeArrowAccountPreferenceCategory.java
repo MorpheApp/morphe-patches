@@ -165,18 +165,10 @@ public class DeArrowAccountPreferenceCategory extends TitledPreferenceCategory {
     }
 
     private static void showErrorDialog(Context context, String message) {
-        CustomDialog.create(
-                context,
-                null,
-                message,
-                null,
-                null,
-                () -> {},
-                null,
-                null,
-                null,
-                true
-        ).first.show();
+        new CustomDialog.Builder(context)
+                .setMessage(message)
+                .setOkButton()
+                .show();
     }
 
     private void addAccountPreference(Preference preference) {

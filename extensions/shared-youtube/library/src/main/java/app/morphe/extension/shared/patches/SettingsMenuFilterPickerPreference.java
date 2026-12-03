@@ -126,25 +126,19 @@ public class SettingsMenuFilterPickerPreference extends Preference {
             content.addView(listView, listViewParams);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null,
-                null,
-                null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setOkButton(() -> {
                     if (changesMade[0]) AbstractPreferenceFragment.setRestartNeeded();
-                },
-                null,
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     if (!selectedLower.isEmpty()) changesMade[0] = true;
                     BaseSettingsMenuFilter.clearFilter();
                     selectedLower.clear();
                     if (adapterRef[0] != null) adapterRef[0].notifyDataSetChanged();
-                },
-                false
-        );
+                })
+                .keepOpenOnNeutralClick()
+                .build();
 
         LinearLayout mainLayout = dialogPair.second;
         mainLayout.addView(content, mainLayout.getChildCount() - 1,

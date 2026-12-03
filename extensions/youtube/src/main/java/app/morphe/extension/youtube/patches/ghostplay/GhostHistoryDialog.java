@@ -96,18 +96,12 @@ public final class GhostHistoryDialog {
                 return;
             }
 
-            Pair<Dialog, LinearLayout> result = CustomDialog.create(
-                    context,
-                    str("morphe_ghost_play_screen_title"),
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    str("morphe_all_settings"),
-                    () -> YouTubeActivityHook.openSettings(context, GHOST_SETTINGS_SCREEN_KEY),
-                    true
-            );
+            Pair<Dialog, LinearLayout> result = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_ghost_play_screen_title"))
+                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setNeutralButton(str("morphe_all_settings"),
+                            () -> YouTubeActivityHook.openSettings(context, GHOST_SETTINGS_SCREEN_KEY))
+                    .build();
             Dialog dialog = result.first;
             LinearLayout mainLayout = result.second;
 
@@ -597,20 +591,15 @@ public final class GhostHistoryDialog {
             boolean hasEntries = !allEntries.isEmpty();
             String sizeText = GhostHistoryStore.getFormattedSize();
 
-            Pair<Dialog, LinearLayout> result = CustomDialog.create(
-                    context,
-                    str("morphe_ghost_play_history_title"),
-                    hasEntries
+            Pair<Dialog, LinearLayout> result = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_ghost_play_history_title"))
+                    .setMessage(hasEntries
                             ? str("morphe_ghost_play_history_subtitle_size", allEntries.size(), sizeText)
-                            : str("morphe_ghost_play_history_empty"),
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    hasEntries ? str("morphe_clear_all") : null,
-                    hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null,
-                    true
-            );
+                            : str("morphe_ghost_play_history_empty"))
+                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setNeutralButton(hasEntries ? str("morphe_clear_all") : null,
+                            hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null)
+                    .build();
             Dialog dialog = result.first;
             LinearLayout mainLayout = result.second;
             if (onDismiss != null) {
@@ -698,22 +687,16 @@ public final class GhostHistoryDialog {
     }
 
     private static void showClearHistoryConfirm(Context context, @Nullable Runnable onCleared) {
-        Pair<Dialog, LinearLayout> confirm = CustomDialog.create(
-                context,
-                str("morphe_ghost_play_history_clear_confirm_title"),
-                str("morphe_ghost_play_history_clear_confirm_message"),
-                null,
-                str("morphe_clear_all"),
-                () -> {
+        Pair<Dialog, LinearLayout> confirm = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_ghost_play_history_clear_confirm_title"))
+                .setMessage(str("morphe_ghost_play_history_clear_confirm_message"))
+                .setOkButton(str("morphe_clear_all"), () -> {
                     GhostHistoryStore.clear();
                     Utils.showSnackbarShort(str("morphe_ghost_play_history_cleared_toast"));
                     if (onCleared != null) onCleared.run();
-                },
-                () -> {},
-                null,
-                null,
-                true
-        );
+                })
+                .setCancelButton()
+                .build();
         confirm.first.show();
     }
 

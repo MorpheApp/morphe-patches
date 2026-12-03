@@ -389,18 +389,13 @@ public final class PatchesUpdateNoticePatch {
                 message.setSpan(new RelativeSizeSpan(MORE_TEXT_SCALE), start, message.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    str("morphe_patches_update_notice_dialog_title"), // Title.
-                    message, // Message.
-                    null, // No EditText.
-                    str("morphe_settings_update"), // OK button text.
-                    () -> openManager(activity), // OK button action.
-                    null, // No cancel button.
-                    str("morphe_patches_update_notice_dialog_dismiss"), // Neutral button text.
-                    () -> SharedSettings.PATCHES_UPDATE_NOTICE_DISMISSED_VERSION.save(info.latestVersion),
-                    true // Dismiss dialog on Neutral button click.
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_patches_update_notice_dialog_title"))
+                    .setMessage(message)
+                    .setOkButton(str("morphe_settings_update"), () -> openManager(activity))
+                    .setNeutralButton(str("morphe_patches_update_notice_dialog_dismiss"),
+                            () -> SharedSettings.PATCHES_UPDATE_NOTICE_DISMISSED_VERSION.save(info.latestVersion))
+                    .build();
 
             Utils.showDialog(activity, dialogPair.first);
         } catch (Exception ex) {

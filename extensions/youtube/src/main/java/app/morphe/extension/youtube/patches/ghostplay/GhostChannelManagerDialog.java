@@ -62,18 +62,10 @@ public final class GhostChannelManagerDialog {
             Context context = GhostHistoryDialog.resolveActivityContext(rawContext);
             if (context == null) return;
 
-            Pair<Dialog, LinearLayout> created = CustomDialog.create(
-                    context,
-                    str("morphe_ghost_play_manage_channels_title"),
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    null,
-                    null,
-                    true
-            );
+            Pair<Dialog, LinearLayout> created = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_ghost_play_manage_channels_title"))
+                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .build();
             Dialog dialog = created.first;
             LinearLayout mainLayout = created.second;
             if (onDismissCallback != null) {

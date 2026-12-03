@@ -603,16 +603,11 @@ public final class LyricsOrderedListPreference extends Preference {
         // background and answers with a toast.
         final boolean[] accepted = {false};
 
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str("morphe_music_lyrics_romanization_provider_local"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> { },
-                () -> { },
-                null,
-                null,
-                false);
+        final Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_romanization_provider_local"))
+                .setOkButton(str("morphe_settings_save"), () -> { })
+                .setCancelButton(() -> { })
+                .build();
 
         final Dialog dialog = pair.first;
         final LinearLayout mainLayout = pair.second;
@@ -719,12 +714,10 @@ public final class LyricsOrderedListPreference extends Preference {
             return;
         }
         try {
-            CustomDialog.create(getContext(),
-                    str("morphe_music_lyrics_source_reset_title"),
-                    str("morphe_music_lyrics_source_reset_message"),
-                    null,
-                    null,
-                    () -> {
+            new CustomDialog.Builder(getContext())
+                    .setTitle(str("morphe_music_lyrics_source_reset_title"))
+                    .setMessage(str("morphe_music_lyrics_source_reset_message"))
+                    .setOkButton(() -> {
                         providerSetting().resetToDefault();
                         if (isLyricsSource()) {
                             Settings.LYRICS_QUICKLRC_ENABLED.resetToDefault();
@@ -732,11 +725,9 @@ public final class LyricsOrderedListPreference extends Preference {
                         loadItems();
                         updateSummary();
                         rebuildRows();
-                    },
-                    () -> { },
-                    null,
-                    null,
-                    true).first.show();
+                    })
+                    .setCancelButton(() -> { })
+                    .show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Could not show the reset dialog", ex);
         }

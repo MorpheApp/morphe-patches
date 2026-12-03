@@ -75,39 +75,25 @@ public class LinkHandlingPreference extends Preference {
     }
 
     private static void showStep1Dialog(Context context, String originalPackage, String patchedPackage) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_link_handling_step1_title"),
-                str("morphe_link_handling_step1_message"),
-                null,
-                str("morphe_link_handling_open"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_link_handling_step1_title"))
+                .setMessage(str("morphe_link_handling_step1_message"))
+                .setOkButton(str("morphe_link_handling_open"), () -> {
                     openAppLinkSettings(context, originalPackage);
                     showStep2Dialog(context, patchedPackage);
-                },
-                null,
-                null,
-                null,
-                true
-        );
+                })
+                .build();
 
         dialogPair.first.show();
     }
 
     private static void showStep2Dialog(Context context, String patchedPackage) {
         Utils.runOnMainThreadDelayed(() -> {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_link_handling_step2_title"),
-                    str("morphe_link_handling_step2_message"),
-                    null,
-                    str("morphe_link_handling_open"),
-                    () -> openAppLinkSettings(context, patchedPackage),
-                    null,
-                    null,
-                    null,
-                    true
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_link_handling_step2_title"))
+                    .setMessage(str("morphe_link_handling_step2_message"))
+                    .setOkButton(str("morphe_link_handling_open"), () -> openAppLinkSettings(context, patchedPackage))
+                    .build();
 
             dialogPair.first.show();
         }, 300);

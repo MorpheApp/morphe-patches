@@ -1581,25 +1581,20 @@ final class LyricsShareDialog {
         pickerView.setOpacitySliderEnabled(false);
         pickerView.setColor(0xFF000000 | (initialColor & 0x00FFFFFF));
 
-        Pair<Dialog, LinearLayout> colorDialog = CustomDialog.create(
-                context,
-                str("morphe_music_lyrics_share_text_color"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        Pair<Dialog, LinearLayout> colorDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_share_text_color"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     Settings.LYRICS_FULLSCREEN_TEXT_COLOR.save("#"
                             + Integer.toHexString(pickerView.getColor() & 0x00FFFFFF));
                     Settings.LYRICS_TEXT_COLOR_SLOT.save(-1);
                     onChanged.run();
-                },
-                () -> { },
-                str("morphe_settings_reset_color"),
-                () -> {
+                })
+                .setCancelButton(() -> { })
+                .setNeutralButton(str("morphe_settings_reset_color"), () -> {
                     Settings.LYRICS_TEXT_COLOR_SLOT.resetToDefault();
                     onChanged.run();
-                },
-                true);
+                })
+                .build();
 
         LinearLayout presetRow = new LinearLayout(context);
         presetRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -1666,18 +1661,13 @@ final class LyricsShareDialog {
         container.addView(pickerView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(240)));
 
-        Pair<Dialog, LinearLayout> colorDialog = CustomDialog.create(
-                context,
-                str("morphe_music_lyrics_share_custom_color"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> onColorSelected.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)),
-                () -> {
-                },
-                null,
-                null,
-                true);
+        Pair<Dialog, LinearLayout> colorDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_share_custom_color"))
+                .setOkButton(str("morphe_settings_save"),
+                        () -> onColorSelected.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)))
+                .setCancelButton(() -> {
+                })
+                .build();
         addScrollableColorContent(context, colorDialog.second, container);
         try {
             colorDialog.first.show();

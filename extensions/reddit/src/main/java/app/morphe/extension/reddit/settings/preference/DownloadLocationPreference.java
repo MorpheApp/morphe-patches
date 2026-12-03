@@ -195,18 +195,10 @@ public final class DownloadLocationPreference extends Preference {
                     refreshSummary();
                 }));
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_download_location_title"),
-                null,
-                null,
-                null,
-                () -> {},
-                null,
-                null,
-                null,
-                false
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_download_location_title"))
+                .setOkButton()
+                .build();
         LinearLayout mainLayout = dialogPair.second;
         mainLayout.addView(listView, mainLayout.getChildCount() - 1,
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
@@ -405,42 +397,32 @@ public final class DownloadLocationPreference extends Preference {
                 onFolderPicked));
 
         final Dialog[] locationDialog = {null};
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                location.label,
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(location.label)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     save(account, tree[0] != null ? tree[0]
                                     : getFolder(rootFolder[0], subfolderInput.getText().toString()),
                             patternInput.getText().toString().trim(), ownLocation.isChecked(), hasOwnOptions);
                     releaseUnusedFolderPermissions();
                     onSaved.run();
-                },
-                () -> {},
-                str(account == null ? "morphe_settings_reset" : "morphe_settings_delete"),
-                () -> CustomDialog.create(
-                        context,
-                        str(account == null ? "morphe_settings_reset" : "morphe_settings_delete"),
-                        str(account == null
-                                ? "morphe_download_location_reset_confirm"
-                                : "morphe_download_location_delete_confirm", location.label),
-                        null,
-                        null,
-                        () -> {
-                            resetOrDelete(account);
-                            releaseUnusedFolderPermissions();
-                            onSaved.run();
-                            locationDialog[0].dismiss();
-                        },
-                        () -> {},
-                        null,
-                        null,
-                        false
-                ).first.show(),
-                false
-        );
+                })
+                .setCancelButton()
+                .setNeutralButton(str(account == null ? "morphe_settings_reset" : "morphe_settings_delete"),
+                        () -> new CustomDialog.Builder(context)
+                                .setTitle(str(account == null ? "morphe_settings_reset" : "morphe_settings_delete"))
+                                .setMessage(str(account == null
+                                        ? "morphe_download_location_reset_confirm"
+                                        : "morphe_download_location_delete_confirm", location.label))
+                                .setOkButton(() -> {
+                                    resetOrDelete(account);
+                                    releaseUnusedFolderPermissions();
+                                    onSaved.run();
+                                    locationDialog[0].dismiss();
+                                })
+                                .setCancelButton()
+                                .show())
+                .keepOpenOnNeutralClick()
+                .build();
         locationDialog[0] = dialogPair.first;
 
         ScrollView scrollView = new ScrollView(context);

@@ -215,23 +215,16 @@ public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategor
         updateStatsSelfSaved.run();
 
         preference.setOnPreferenceClickListener(preference1 -> {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    preference.getContext(),
-                    str("morphe_sb_stats_self_saved_reset_title"), // Title.
-                    null, // No message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(preference.getContext())
+                    .setTitle(str("morphe_sb_stats_self_saved_reset_title"))
+                    .setOkButton(() -> {
                         // OK button action.
                         Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS.resetToDefault();
                         Settings.SB_LOCAL_TIME_SAVED_MILLISECONDS.resetToDefault();
                         updateStatsSelfSaved.run();
-                    },
-                    () -> {}, // Cancel button action (dismiss only).
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true  // Dismiss dialog when onNeutralClick.
-            );
+                    })
+                    .setCancelButton()
+                    .build();
 
             // Show the dialog.
             dialogPair.first.show();

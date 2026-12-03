@@ -223,18 +223,12 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         filter = FlagFilter.ACTIVE;
         chips.clear();
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null,
-                null,
-                str("morphe_settings_save"),
-                this::saveFlags,
-                () -> {},
-                str("morphe_settings_reset"),
-                this::resetFlags,
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setOkButton(str("morphe_settings_save"), this::saveFlags)
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), this::resetFlags)
+                .build();
 
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
@@ -650,18 +644,13 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         editText.setSingleLine(false);
         editText.setText(buildExportText());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_debug_feature_flags_manager_import_export_title"),
-                null,
-                editText,
-                str("morphe_settings_save"),
-                () -> importText(editText.getText().toString()),
-                () -> {},
-                str("morphe_settings_copy"),
-                () -> Utils.setClipboard(editText.getText().toString()),
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_debug_feature_flags_manager_import_export_title"))
+                .setEditText(editText)
+                .setOkButton(str("morphe_settings_save"), () -> importText(editText.getText().toString()))
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_copy"), () -> Utils.setClipboard(editText.getText().toString()))
+                .build();
 
         // Insert the file buttons between the text and the dialog buttons.
         dialogPair.second.addView(createFileButtons(context, editText), 2);
@@ -798,58 +787,38 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         }
 
         if (candidates.isEmpty()) {
-            CustomDialog.create(
-                    context,
-                    str("morphe_debug_feature_flags_manager_bisect_title"),
-                    str("morphe_debug_feature_flags_manager_bisect_no_candidates"),
-                    null,
-                    null,
-                    null,
-                    () -> {},
-                    null,
-                    null,
-                    false
-            ).first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_debug_feature_flags_manager_bisect_title"))
+                    .setMessage(str("morphe_debug_feature_flags_manager_bisect_no_candidates"))
+                    .setCancelButton()
+                    .show();
             return;
         }
 
-        CustomDialog.create(
-                context,
-                str("morphe_debug_feature_flags_manager_bisect_title"),
-                str("morphe_debug_feature_flags_manager_bisect_start_message", candidates.size()),
-                null,
-                str("morphe_debug_feature_flags_manager_bisect_start_button"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_debug_feature_flags_manager_bisect_title"))
+                .setMessage(str("morphe_debug_feature_flags_manager_bisect_start_message", candidates.size()))
+                .setOkButton(str("morphe_debug_feature_flags_manager_bisect_start_button"), () -> {
                     // The search blocks flags on top of what is saved, so save the current list first.
                     persistFlagStates();
                     FeatureFlagsBisect.start(getFeatureFlags(), candidates);
                     managerDialog.dismiss();
                     AbstractPreferenceFragment.showRestartDialog(context);
-                },
-                () -> {},
-                null,
-                null,
-                false
-        ).first.show();
+                })
+                .setCancelButton()
+                .show();
     }
 
     /**
      * Shows the three answers of a binary search in progress.
      */
     private void showBisectDialog(Context context, FeatureFlagsBisect<K> bisect) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_debug_feature_flags_manager_bisect_title"),
-                str("morphe_debug_feature_flags_manager_bisect_status",
-                        bisect.getStep(), bisect.getRemainingCount(), bisect.getTestingCount()),
-                null,
-                null,
-                null,
-                () -> {},
-                null,
-                null,
-                false
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_debug_feature_flags_manager_bisect_title"))
+                .setMessage(str("morphe_debug_feature_flags_manager_bisect_status",
+                        bisect.getStep(), bisect.getRemainingCount(), bisect.getTestingCount()))
+                .setCancelButton()
+                .build();
 
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
@@ -908,18 +877,11 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
                     : "morphe_debug_feature_flags_manager_bisect_exhausted");
         }
 
-        CustomDialog.create(
-                context,
-                str("morphe_debug_feature_flags_manager_bisect_title"),
-                message,
-                null,
-                null,
-                () -> AbstractPreferenceFragment.showRestartDialog(context),
-                null,
-                null,
-                null,
-                false
-        ).first.show();
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_debug_feature_flags_manager_bisect_title"))
+                .setMessage(message)
+                .setOkButton(() -> AbstractPreferenceFragment.showRestartDialog(context))
+                .show();
     }
 
     /**

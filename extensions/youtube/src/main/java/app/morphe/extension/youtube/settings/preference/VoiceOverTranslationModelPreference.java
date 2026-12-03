@@ -221,18 +221,15 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
         editText = createEditText(context, currentModel, isCustom, syncListSelection);
         contentLayout.addView(editText);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null, null, null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setOkButton(() -> {
                     String newValue = editText.getText().toString().trim();
                     if (newValue.isEmpty()) return;
                     if (callChangeListener(newValue)) setValue(newValue);
-                },
-                () -> {},
-                null, null, false
-        );
+                })
+                .setCancelButton()
+                .build();
 
         LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);

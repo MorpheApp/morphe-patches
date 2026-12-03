@@ -63,50 +63,139 @@ public class CustomDialog {
     private final LinearLayout mainLayout;
 
     /**
-     * Creates a custom dialog with a styled layout, including a title, message, buttons, and an optional EditText.
+     * Builds a custom dialog with a styled layout, including a title, message, buttons, and an optional EditText.
      * The dialog's appearance adapts to the app's dark mode setting, with rounded corners and customizable button actions.
      * Buttons adjust dynamically to their text content and are arranged in a single row if they fit within 80% of the
      * screen width, with the Neutral button aligned to the left and OK/Cancel buttons centered on the right.
      * If buttons do not fit, each is placed on a separate row, all aligned to the right.
-     *
-     * @param context                     Context used to create the dialog.
-     * @param title                       Title text of the dialog.
-     * @param message                     Message text of the dialog (supports Spanned for HTML), or null if replaced by EditText.
-     * @param editText                    EditText to include in the dialog, or null if no EditText is needed.
-     * @param okButtonText                OK button text, or null to use the default "OK" string.
-     * @param onOkClick                   Action to perform when the OK button is clicked.
-     * @param onCancelClick               Action to perform when the Cancel button is clicked, or null if no Cancel button is needed.
-     * @param neutralButtonText           Neutral button text, or null if no Neutral button is needed.
-     * @param onNeutralClick              Action to perform when the Neutral button is clicked, or null if no Neutral button is needed.
-     * @param dismissDialogOnNeutralClick If the dialog should be dismissed when the Neutral button is clicked.
-     * @return The Dialog and its main LinearLayout container.
+     * Only the buttons that are set are shown.
      */
-    public static Pair<Dialog, LinearLayout> create(Context context, CharSequence title, CharSequence message,
-                                                    @Nullable EditText editText, CharSequence okButtonText,
-                                                    Runnable onOkClick, Runnable onCancelClick,
-                                                    @Nullable CharSequence neutralButtonText,
-                                                    @Nullable Runnable onNeutralClick,
-                                                    boolean dismissDialogOnNeutralClick) {
-        return create(context, title, message, editText, okButtonText, onOkClick, onCancelClick,
-                neutralButtonText, onNeutralClick, dismissDialogOnNeutralClick, true);
-    }
+    public static final class Builder {
+        private final Context context;
+        @Nullable
+        private CharSequence title;
+        @Nullable
+        private CharSequence message;
+        @Nullable
+        private EditText editText;
+        @Nullable
+        private CharSequence okButtonText;
+        @Nullable
+        private Runnable onOkClick;
+        private boolean accentOkButton = true;
+        @Nullable
+        private Runnable onCancelClick;
+        @Nullable
+        private CharSequence neutralButtonText;
+        @Nullable
+        private Runnable onNeutralClick;
+        private boolean dismissDialogOnNeutralClick = true;
 
-    public static Pair<Dialog, LinearLayout> create(Context context, CharSequence title, CharSequence message,
-                                                    @Nullable EditText editText, CharSequence okButtonText,
-                                                    Runnable onOkClick, Runnable onCancelClick,
-                                                    @Nullable CharSequence neutralButtonText,
-                                                    @Nullable Runnable onNeutralClick,
-                                                    boolean dismissDialogOnNeutralClick,
-                                                    boolean accentOkButton) {
-        Logger.printDebug(() -> "Creating custom dialog with title: " + title);
-        CustomDialog customDialog = new CustomDialog(context, title, message, editText,
-                okButtonText, onOkClick, onCancelClick,
-                neutralButtonText, onNeutralClick, dismissDialogOnNeutralClick, accentOkButton);
-        return new Pair<>(customDialog.dialog, customDialog.mainLayout);
+        public Builder(Context context) {
+            this.context = context;
+        }
+
+        public Builder setTitle(@Nullable CharSequence title) {
+            this.title = title;
+            return this;
+        }
+
+        /**
+         * @param message Supports Spanned for HTML. Shown above the EditText, if one is set.
+         */
+        public Builder setMessage(@Nullable CharSequence message) {
+            this.message = message;
+            return this;
+        }
+
+        /**
+         * Shows an EditText styled to match the dialog.
+         */
+        public Builder setEditText(@Nullable EditText editText) {
+            this.editText = editText;
+            return this;
+        }
+
+        /**
+         * OK button with the localized "OK" text that only dismisses the dialog.
+         */
+        public Builder setOkButton() {
+            return setOkButton(null, () -> {});
+        }
+
+        /**
+         * OK button with the localized "OK" text.
+         */
+        public Builder setOkButton(@Nullable Runnable onClick) {
+            return setOkButton(null, onClick);
+        }
+
+        /**
+         * @param text Button text, or null for the localized "OK" text.
+         */
+        public Builder setOkButton(@Nullable CharSequence text, @Nullable Runnable onClick) {
+            this.okButtonText = text;
+            this.onOkClick = onClick;
+            return this;
+        }
+
+        /**
+         * @param accented If the OK button uses the accent background, which is the default.
+         */
+        public Builder setOkButtonAccented(boolean accented) {
+            this.accentOkButton = accented;
+            return this;
+        }
+
+        /**
+         * Cancel button that only dismisses the dialog.
+         */
+        public Builder setCancelButton() {
+            return setCancelButton(() -> {});
+        }
+
+        public Builder setCancelButton(@Nullable Runnable onClick) {
+            this.onCancelClick = onClick;
+            return this;
+        }
+
+        public Builder setNeutralButton(@Nullable CharSequence text, @Nullable Runnable onClick) {
+            this.neutralButtonText = text;
+            this.onNeutralClick = onClick;
+            return this;
+        }
+
+        /**
+         * Keeps the dialog open when the Neutral button is clicked.
+         */
+        public Builder keepOpenOnNeutralClick() {
+            this.dismissDialogOnNeutralClick = false;
+            return this;
+        }
+
+        /**
+         * @return The Dialog and its main LinearLayout container.
+         */
+        public Pair<Dialog, LinearLayout> build() {
+            Logger.printDebug(() -> "Creating custom dialog with title: " + title);
+            CustomDialog customDialog = new CustomDialog(this);
+            return new Pair<>(customDialog.dialog, customDialog.mainLayout);
+        }
+
+        /**
+         * Builds the dialog and shows it.
+         *
+         * @return The Dialog and its main LinearLayout container.
+         */
+        public Pair<Dialog, LinearLayout> show() {
+            Pair<Dialog, LinearLayout> dialogPair = build();
+            dialogPair.first.show();
+            return dialogPair;
+        }
     }
 
     /**
-     * Creates an EditText styled like the one {@link #create} shows,
+     * Creates an EditText styled like the one {@link Builder#setEditText} shows,
      * for dialogs that build their own content layout.
      */
     public static EditText createEditText(Context context) {
@@ -121,34 +210,17 @@ public class CustomDialog {
         return editText;
     }
 
-    /**
-     * Initializes a custom dialog with the specified parameters.
-     *
-     * @param context                     Context used to create the dialog.
-     * @param title                       Title text of the dialog.
-     * @param message                     Message text of the dialog, or null if replaced by EditText.
-     * @param editText                    EditText to include in the dialog, or null if no EditText is needed.
-     * @param okButtonText                OK button text, or null to use the default "OK" string.
-     * @param onOkClick                   Action to perform when the OK button is clicked.
-     * @param onCancelClick               Action to perform when the Cancel button is clicked, or null if no Cancel button is needed.
-     * @param neutralButtonText           Neutral button text, or null if no Neutral button is needed.
-     * @param onNeutralClick              Action to perform when the Neutral button is clicked, or null if no Neutral button is needed.
-     * @param dismissDialogOnNeutralClick If the dialog should be dismissed when the Neutral button is clicked.
-     */
-    private CustomDialog(Context context, CharSequence title, CharSequence message, @Nullable EditText editText,
-                         CharSequence okButtonText, Runnable onOkClick, Runnable onCancelClick,
-                         @Nullable CharSequence neutralButtonText, @Nullable Runnable onNeutralClick,
-                         boolean dismissDialogOnNeutralClick, boolean accentOkButton) {
-        this.context = context;
+    private CustomDialog(Builder builder) {
+        this.context = builder.context;
         this.dialog = new Dialog(context);
         this.dialog.requestWindowFeature(Window.FEATURE_NO_TITLE); // Remove default title bar.
 
         // Create main layout.
         mainLayout = createMainLayout();
-        addTitle(title);
-        addContent(message, editText);
-        addButtons(okButtonText, onOkClick, onCancelClick, neutralButtonText,
-                onNeutralClick, dismissDialogOnNeutralClick, accentOkButton);
+        addTitle(builder.title);
+        addContent(builder.message, builder.editText);
+        addButtons(builder.okButtonText, builder.onOkClick, builder.onCancelClick, builder.neutralButtonText,
+                builder.onNeutralClick, builder.dismissDialogOnNeutralClick, builder.accentOkButton);
 
         // Set dialog content and window attributes.
         dialog.setContentView(mainLayout);
@@ -200,7 +272,7 @@ public class CustomDialog {
     /**
      * Adds a message or EditText to the dialog within a ScrollView.
      *
-     * @param message  The message text to display (supports Spanned for HTML), or null if replaced by EditText.
+     * @param message  The message text to display (supports Spanned for HTML), or null if there is none.
      * @param editText The EditText to include, or null if no EditText is needed.
      */
     private void addContent(CharSequence message, @Nullable EditText editText) {
@@ -218,6 +290,15 @@ public class CustomDialog {
 
         // EditText (if provided).
         if (editText != null) {
+            if (message != null) {
+                // Above the field, outside its background.
+                LinearLayout.LayoutParams messageParams = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                messageParams.setMargins(0, 0, 0, Dim.dp16);
+                mainLayout.addView(createMessageView(message), messageParams);
+            }
+
             scrollView.setBackground(createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
             scrollView.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
             scrollView.setClipToOutline(true);
@@ -232,18 +313,9 @@ public class CustomDialog {
             contentContainer.addView(editText, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT));
-            // Message (if not replaced by EditText).
+            // Message (if there is no EditText).
         } else {
-            TextView messageView = new TextView(context);
-            // Supports Spanned (HTML).
-            messageView.setText(message);
-            messageView.setTextSize(16);
-            messageView.setTextColor(ThemeUtils.getDialogTextColor());
-            // Enable HTML link clicking if the message contains links.
-            if (message instanceof Spanned) {
-                messageView.setMovementMethod(LinkMovementMethod.getInstance());
-            }
-            contentContainer.addView(messageView, new LinearLayout.LayoutParams(
+            contentContainer.addView(createMessageView(message), new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
         }
@@ -256,6 +328,19 @@ public class CustomDialog {
         scrollView.setLayoutParams(params);
         // Add ScrollView to main layout only if content exist.
         mainLayout.addView(scrollView);
+    }
+
+    private TextView createMessageView(CharSequence message) {
+        TextView messageView = new TextView(context);
+        // Supports Spanned (HTML).
+        messageView.setText(message);
+        messageView.setTextSize(16);
+        messageView.setTextColor(ThemeUtils.getDialogTextColor());
+        // Enable HTML link clicking if the message contains links.
+        if (message instanceof Spanned) {
+            messageView.setMovementMethod(LinkMovementMethod.getInstance());
+        }
+        return messageView;
     }
 
     /**

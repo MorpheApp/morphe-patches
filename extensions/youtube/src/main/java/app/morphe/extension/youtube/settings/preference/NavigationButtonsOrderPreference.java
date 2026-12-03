@@ -161,13 +161,9 @@ public class NavigationButtonsOrderPreference extends Preference {
             rows.addView(row);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle(),
-                null,
-                null,
-                null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle())
+                .setOkButton(() -> {
                     List<String> names = new ArrayList<>(rows.getChildCount());
                     for (int i = 0, count = rows.getChildCount(); i < count; i++) {
                         names.add((String) rows.getChildAt(i).getTag());
@@ -178,17 +174,15 @@ public class NavigationButtonsOrderPreference extends Preference {
                         // The buttons are ordered when the bar is created.
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
-                },
-                () -> {},
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     if (!setting.isSetToDefault()) {
                         setting.resetToDefault();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
-                },
-                true
-        );
+                })
+                .build();
 
         ScrollView scrollView = new ScrollView(context);
         scrollView.addView(rows);

@@ -422,18 +422,11 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             restartDialogButtonText = str("morphe_settings_restart");
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                restartDialogTitle,              // Title.
-                restartDialogMessage,            // Message.
-                null,                            // No EditText.
-                restartDialogButtonText,         // OK button text.
-                () -> {},                        // OK button action (dismiss restarts).
-                null,                            // No Cancel button.
-                null,                            // No Neutral button text.
-                null,                            // No Neutral button action.
-                true                             // Dismiss dialog when onNeutralClick.
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(restartDialogTitle)
+                .setMessage(restartDialogMessage)
+                .setOkButton(restartDialogButtonText, () -> {})
+                .build();
 
         Dialog dialog = dialogPair.first;
         dialog.setOnDismissListener(d -> Utils.restartApp(context));
@@ -456,27 +449,16 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             currentImportExportEditText = getEditText(context);
 
             // Create a custom dialog with the EditText.
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    // Title.
-                    str("morphe_pref_import_export_title"),
-                    // No message (EditText replaces it).
-                    null,
-                    // Pass the EditText.
-                    currentImportExportEditText,
-                    // OK button text.
-                    str("morphe_settings_save"),
-                    // OK button action.
-                    () -> importSettingsText(currentImportExportEditText.getText().toString()),
-                    // Cancel button action (dismiss only).
-                    () -> {},
-                    // Neutral button (Copy) text.
-                    str("morphe_settings_copy"),
-                    // Neutral button (Copy) action. Show the user the settings in JSON format.
-                    () -> Utils.setClipboard(currentImportExportEditText.getText().toString()),
-                    // Dismiss dialog when onNeutralClick.
-                    true
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_pref_import_export_title"))
+                    .setEditText(currentImportExportEditText)
+                    .setOkButton(str("morphe_settings_save"),
+                            () -> importSettingsText(currentImportExportEditText.getText().toString()))
+                    .setCancelButton()
+                    // Show the user the settings in JSON format.
+                    .setNeutralButton(str("morphe_settings_copy"),
+                            () -> Utils.setClipboard(currentImportExportEditText.getText().toString()))
+                    .build();
 
             currentImportExportDialog = dialogPair.first;
 
@@ -872,21 +854,16 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             logViewer.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
             logViewer.setClipToOutline(true);
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_debug_export_logs_title"),
-                    null,
-                    null,
-                    str("morphe_settings_copy"),
-                    () -> exportToClipboard(logAdapter.getFilteredLogsString()),
-                    () -> {},
-                    str("morphe_settings_clear"),
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_debug_export_logs_title"))
+                    .setOkButton(str("morphe_settings_copy"),
+                            () -> exportToClipboard(logAdapter.getFilteredLogsString()))
+                    .setCancelButton()
+                    .setNeutralButton(str("morphe_settings_clear"), () -> {
                         Logger.clearLogBufferData();
                         logAdapter.clearLogs();
-                    },
-                    true
-            );
+                    })
+                    .build();
 
             currentLogDialog = dialogPair.first;
             currentLogDialog.setOnDismissListener(d -> currentLogDialog = null);

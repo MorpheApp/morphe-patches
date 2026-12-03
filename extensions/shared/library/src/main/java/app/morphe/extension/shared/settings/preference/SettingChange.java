@@ -103,19 +103,13 @@ final class SettingChange {
         CharSequence message = BulletPointPreference.formatIntoBulletPoints(
                 Objects.requireNonNull(setting.userDialogMessage).toString());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                preference.getContext(),
-                AbstractPreferenceFragment.confirmDialogTitle, // Title.
-                message,
-                null, // No EditText.
-                null, // OK button text.
-                () -> saveConfirmed(preference, setting, newValue),
-                // Cancel button action. Show the value the setting still has.
-                preference::updateFromSetting,
-                null, // No Neutral button.
-                null, // No Neutral button action.
-                true  // Dismiss dialog when onNeutralClick.
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(preference.getContext())
+                .setTitle(AbstractPreferenceFragment.confirmDialogTitle)
+                .setMessage(message)
+                .setOkButton(() -> saveConfirmed(preference, setting, newValue))
+                // Show the value the setting still has.
+                .setCancelButton(preference::updateFromSetting)
+                .build();
 
         dialogPair.first.setCancelable(false);
         dialogPair.first.show();

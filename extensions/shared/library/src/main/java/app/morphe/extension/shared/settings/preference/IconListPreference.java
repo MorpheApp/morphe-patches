@@ -247,14 +247,10 @@ public class IconListPreference extends CustomDialogListPreference {
             }
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null, null, null, null,
-                this::clearHighlightedEntriesForDialog,
-                null, null,
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setCancelButton(this::clearHighlightedEntriesForDialog)
+                .build();
 
         Dialog dialog = dialogPair.first;
         dialog.setOnDismissListener(d -> clearHighlightedEntriesForDialog());

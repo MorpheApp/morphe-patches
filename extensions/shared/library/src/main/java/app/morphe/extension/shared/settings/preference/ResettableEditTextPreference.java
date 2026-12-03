@@ -121,22 +121,18 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
 
             // Create custom dialog.
             String neutralButtonText = (setting != null) ? str("morphe_settings_reset") : null;
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    getTitle() != null ? getTitle().toString() : "", // Title.
-                    null,     // Message is replaced by EditText.
-                    editText, // Pass the EditText.
-                    null,     // OK button text.
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(getTitle() != null ? getTitle().toString() : "")
+                    .setEditText(editText)
+                    .setOkButton(() -> {
                         // OK button action. Persist the EditText value when OK is clicked.
                         String newValue = editText.getText().toString();
                         if (callChangeListener(newValue)) {
                             setText(newValue);
                         }
-                    },
-                    () -> {}, // Cancel button action (dismiss only).
-                    neutralButtonText, // Neutral button text (Reset).
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(neutralButtonText, () -> {
                         // Neutral button action.
                         if (setting != null) {
                             try {
@@ -147,9 +143,9 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
                                 Logger.printException(() -> "reset failure", ex);
                             }
                         }
-                    },
-                    false // Do not dismiss dialog when onNeutralClick.
-            );
+                    })
+                    .keepOpenOnNeutralClick()
+                    .build();
 
             // Show the dialog.
             dialogPair.first.show();

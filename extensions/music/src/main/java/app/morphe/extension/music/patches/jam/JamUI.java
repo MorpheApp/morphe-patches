@@ -506,18 +506,11 @@ public final class JamUI {
             View content,
             String closeLabel
     ) {
-        Pair<Dialog, LinearLayout> ui = CustomDialog.create(
-                c,
-                title,
-                message,
-                null,
-                closeLabel,
-                () -> {},
-                null,
-                null,
-                null,
-                false
-        );
+        Pair<Dialog, LinearLayout> ui = new CustomDialog.Builder(c)
+                .setTitle(title)
+                .setMessage(message)
+                .setOkButton(closeLabel, () -> {})
+                .build();
         if (content != null) {
             ScrollView scroll = new ScrollView(c);
             scroll.setFillViewport(true);

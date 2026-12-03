@@ -73,18 +73,11 @@ public class VideoEffectCustomEffectsPreference extends Preference {
     private void showEffectsDialog() {
         try {
             Context context = getContext();
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    getTitle() != null ? getTitle().toString() : "",
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    str("morphe_video_effects_custom_add"),
-                    () -> showEditDialog(null),
-                    true
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(getTitle() != null ? getTitle().toString() : "")
+                    .setOkButton(str("morphe_settings_close"), () -> {})
+                    .setNeutralButton(str("morphe_video_effects_custom_add"), () -> showEditDialog(null))
+                    .build();
             Dialog dialog = dialogPair.first;
             LinearLayout mainLayout = dialogPair.second;
 
@@ -197,25 +190,19 @@ public class VideoEffectCustomEffectsPreference extends Preference {
     }
 
     private void confirmDelete(Context context, String name, Runnable onDeleted) {
-        CustomDialog.create(
-                context,
-                str("morphe_video_effects_custom_delete_title"),
-                str("morphe_video_effects_custom_delete_message", name),
-                null,
-                str("morphe_settings_delete"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_video_effects_custom_delete_title"))
+                .setMessage(str("morphe_video_effects_custom_delete_message", name))
+                .setOkButton(str("morphe_settings_delete"), () -> {
                     try {
                         deleteEffect(name);
                         onDeleted.run();
                     } catch (Exception ex) {
                         Logger.printException(() -> "Could not delete custom video effect", ex);
                     }
-                },
-                () -> {},
-                null,
-                null,
-                false
-        ).first.show();
+                })
+                .setCancelButton()
+                .show();
     }
 
     private void deleteEffect(String name) {

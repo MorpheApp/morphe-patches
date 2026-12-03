@@ -239,13 +239,9 @@ public class LyricsTokenDialogPreference extends Preference {
             content.addView(belowHint, belowHintParams);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str(titleRes),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str(titleRes))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String token = tokenInput.getText().toString().trim();
                     if (token.isEmpty()) {
                         clearToken();
@@ -270,16 +266,13 @@ public class LyricsTokenDialogPreference extends Preference {
                         Utils.showToastShort(str(toastSavedRes));
                         if (onDismissed != null) onDismissed.run();
                     }
-                },
-                null,
-                str("morphe_music_scrobbling_log_out"),
-                configured ? () -> {
+                })
+                .setNeutralButton(str("morphe_music_scrobbling_log_out"), configured ? () -> {
                     clearToken();
                     Utils.showToastShort(str(toastClearedRes));
                     if (onDismissed != null) onDismissed.run();
-                } : null,
-                true
-        );
+                } : null)
+                .build();
 
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;

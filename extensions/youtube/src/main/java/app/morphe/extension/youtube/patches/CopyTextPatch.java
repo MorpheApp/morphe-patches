@@ -394,21 +394,15 @@ public final class CopyTextPatch {
      */
     private static void showSelectTextDialog(Context context, String text) {
         try {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_copy_select_text_dialog_title"), // Title.
-                    text, // Message.
-                    null, // No EditText.
-                    str("morphe_copy_select_text_copy_all"), // OK button text.
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_copy_select_text_dialog_title"))
+                    .setMessage(text)
+                    .setOkButton(str("morphe_copy_select_text_copy_all"), () -> {
                         Utils.setClipboard(text);
                         Utils.showSnackbarShort(str("morphe_copy_select_text_success"));
-                    },
-                    () -> {}, // Cancel button action (dismiss only).
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true  // Dismiss dialog when onNeutralClick.
-            );
+                    })
+                    .setCancelButton()
+                    .build();
             TextView messageView = findTextView(dialogPair.second, text);
             if (messageView != null) {
                 messageView.setTextIsSelectable(true);

@@ -616,12 +616,10 @@ final class DeArrowVoteDialog {
                 editText.setSelection(editText.length());
             }
 
-            Dialog dialog = CustomDialog.create(context,
-                    str("morphe_dearrow_vote_new_title"),
-                    null,
-                    editText,
-                    str("morphe_submit"),
-                    () -> {
+            Dialog dialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_dearrow_vote_new_title"))
+                    .setEditText(editText)
+                    .setOkButton(str("morphe_submit"), () -> {
                         String title = editText.getText().toString().trim();
                         if (title.isEmpty()) {
                             return;
@@ -629,12 +627,9 @@ final class DeArrowVoteDialog {
                         final boolean original = title.equals(originalTitle);
                         vote(context, sheet, videoId, false, () -> DeArrowVoteRequest.voteTitle(
                                 videoId, title, original, false, videoLength));
-                    },
-                    () -> {},
-                    null,
-                    null,
-                    false
-            ).first;
+                    })
+                    .setCancelButton()
+                    .build().first;
             // Shows the keyboard, so the title can be edited right away.
             Window window = dialog.getWindow();
             if (window != null) {
@@ -667,17 +662,13 @@ final class DeArrowVoteDialog {
                     chosen.videoTime = videoTime;
                     chosen.image = image;
 
-                    var dialogPair = CustomDialog.create(context,
-                            str("morphe_dearrow_vote_new_thumbnail"),
-                            null,
-                            null,
-                            str("morphe_submit"),
-                            () -> submitFrame(context, sheet, videoId, videoLength, chosen.videoTime, chosen.image),
-                            () -> {},
-                            null,
-                            null,
-                            false
-                    );
+                    var dialogPair = new CustomDialog.Builder(context)
+                            .setTitle(str("morphe_dearrow_vote_new_thumbnail"))
+                            .setOkButton(str("morphe_submit"),
+                                    () -> submitFrame(context, sheet, videoId, videoLength,
+                                            chosen.videoTime, chosen.image))
+                            .setCancelButton()
+                            .build();
 
                     TextView messageView = new TextView(context);
                     messageView.setTextSize(16);
@@ -911,8 +902,11 @@ final class DeArrowVoteDialog {
             // The reason can be about the account of the user, and too long for a snackbar.
             Utils.runOnMainThread(() -> {
                 try {
-                    CustomDialog.create(context, str("morphe_dearrow_vote_title"), error,
-                            null, null, () -> {}, null, null, null, false).first.show();
+                    new CustomDialog.Builder(context)
+                            .setTitle(str("morphe_dearrow_vote_title"))
+                            .setMessage(error)
+                            .setOkButton()
+                            .show();
                 } catch (Exception ex) {
                     Logger.printException(() -> "vote failure", ex);
                 }

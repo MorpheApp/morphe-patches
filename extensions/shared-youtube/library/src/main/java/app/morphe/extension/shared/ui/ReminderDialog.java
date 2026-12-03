@@ -48,8 +48,12 @@ public final class ReminderDialog {
             }
             // Not shown with Utils.showDialog(), because its fragment cannot be restored
             // without the dialog and crashes the app when the activity is recreated.
-            CustomDialog.create(activity, title, message, null, okButtonText, onOkClick,
-                    () -> {}, null, null, true).first.show();
+            new CustomDialog.Builder(activity)
+                    .setTitle(title)
+                    .setMessage(message)
+                    .setOkButton(okButtonText, onOkClick)
+                    .setCancelButton()
+                    .show();
         }, 100);
     }
 }

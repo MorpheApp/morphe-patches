@@ -178,18 +178,11 @@ public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
     }
 
     private void showResetDialog(String title, Runnable onConfirm) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                getContext(),
-                title,
-                null,
-                null,
-                null,
-                onConfirm,
-                () -> {},
-                null,
-                null,
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(getContext())
+                .setTitle(title)
+                .setOkButton(onConfirm)
+                .setCancelButton()
+                .build();
         dialogPair.first.show();
     }
 

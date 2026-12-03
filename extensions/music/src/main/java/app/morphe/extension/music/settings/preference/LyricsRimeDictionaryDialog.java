@@ -112,21 +112,18 @@ public final class LyricsRimeDictionaryDialog {
         // the progress takes the place of the summary rather than adding a block below.
         final LyricsLocalRomanizationDownloads.ProgressSink sink = guidance::setText;
 
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str("morphe_music_lyrics_romanization_provider_rime"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> { },
-                () -> { },
-                str("morphe_settings_add"),
+        final Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_romanization_provider_rime"))
+                .setOkButton(str("morphe_settings_save"), () -> { })
+                .setCancelButton(() -> { })
                 // Closed first, so the list does not stay behind the form it opened.
-                () -> {
+                .setNeutralButton(str("morphe_settings_add"), () -> {
                     handover[0] = true;
                     listDialog[0].dismiss();
                     showAddSafely(context, onChanged, onClosed);
-                },
-                false);
+                })
+                .keepOpenOnNeutralClick()
+                .build();
         listDialog[0] = pair.first;
 
         // The shipped lists come first, unticked: a table is a download, not an arrival.
@@ -418,20 +415,15 @@ public final class LyricsRimeDictionaryDialog {
         final int[] outcome = {0}; // 0 closed by the user, 1 saved, 2 refused
         // The OK action runs after create() returns, so it reaches the dialog through a holder.
         final Dialog[] dialogBox = new Dialog[1];
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str("morphe_music_lyrics_rime_dict_add_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        final Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_rime_dict_add_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     final boolean ok = add(codeInput, labelInput, urlInput, charSource[0]);
                     outcome[0] = ok ? 1 : 2;
                     if (ok) dialogBox[0].dismiss();
-                },
-                () -> {},
-                null,
-                null,
-                true);
+                })
+                .setCancelButton()
+                .build();
         dialogBox[0] = pair.first;
 
         ScrollView scroll = new ScrollView(context);

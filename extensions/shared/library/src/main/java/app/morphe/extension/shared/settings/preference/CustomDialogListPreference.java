@@ -371,18 +371,11 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         }
 
         // Create the custom dialog without OK button.
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                title,
-                null,
-                null,
-                null,
-                null,
-                () -> {}, // Cancel button action.
-                neutralText,
-                neutralClick,
-                true
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setCancelButton()
+                .setNeutralButton(neutralText, neutralClick)
+                .build();
 
         Dialog dialog = dialogPair.first;
 

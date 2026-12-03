@@ -117,13 +117,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         }
         editor.updateEditorState();
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_navigation_bar_tabs_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_navigation_bar_tabs_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     List<String> newVisible = collectTags(editor.visibleContainer);
                     List<String> newRemoved = collectTags(editor.removedContainer);
                     boolean listsChanged = !newVisible.equals(initialVisible) || !newRemoved.equals(initialRemoved);
@@ -151,10 +147,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
-                },
-                () -> {},
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     boolean changed = !Settings.NAVIGATION_BAR_TABS.isSetToDefault()
                             || !Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT.isSetToDefault()
                             || !Settings.NAVIGATION_BAR_CUSTOM_FEED.isSetToDefault()
@@ -166,9 +161,8 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
-                },
-                true
-        );
+                })
+                .build();
 
         LinearLayout mainLayout = dialogPair.second;
 
@@ -439,25 +433,19 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 input.setSelection(pendingFavorite.length());
             }
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_navigation_bar_shortcut_favorite_editor"),
-                    null,
-                    input,
-                    null,
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_navigation_bar_shortcut_favorite_editor"))
+                    .setEditText(input)
+                    .setOkButton(() -> {
                         String raw = input.getText() != null ? input.getText().toString() : "";
                         String normalized = NavigationShortcuts.normalizeSubreddit(raw);
                         if (normalized != null) {
                             pendingFavorite = normalized;
                             onSaved.run();
                         }
-                    },
-                    () -> {},
-                    null,
-                    null,
-                    false
-            );
+                    })
+                    .setCancelButton()
+                    .build();
 
             dialogPair.first.show();
         }

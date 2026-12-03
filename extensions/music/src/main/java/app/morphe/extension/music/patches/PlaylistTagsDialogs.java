@@ -314,9 +314,10 @@ public final class PlaylistTagsDialogs {
         editText.setSingleLine(true);
         editText.setHint(str("morphe_music_playlist_tags_new_tag"));
 
-        Pair<Dialog, LinearLayout> dialog = CustomDialog.create(context,
-                str("morphe_music_playlist_tags_new_tag"), null, editText, null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_playlist_tags_new_tag"))
+                .setEditText(editText)
+                .setOkButton(() -> {
                     String name = PlaylistTagsStore.normalizeTagName(editText.getText().toString());
                     if (name.isEmpty()) return;
                     if (!PlaylistTagsStore.addTag(name)) {
@@ -324,8 +325,9 @@ public final class PlaylistTagsDialogs {
                         return;
                     }
                     onCreated.accept(name);
-                },
-                () -> {}, null, null, false);
+                })
+                .setCancelButton()
+                .build();
         dialog.first.show();
     }
 
@@ -334,10 +336,10 @@ public final class PlaylistTagsDialogs {
         editText.setSingleLine(true);
         editText.setText(tag);
 
-        Pair<Dialog, LinearLayout> dialog = CustomDialog.create(context,
-                str("morphe_music_playlist_tags_edit_tag_title"), null, editText,
-                str("morphe_rename"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_playlist_tags_edit_tag_title"))
+                .setEditText(editText)
+                .setOkButton(str("morphe_rename"), () -> {
                     String name = PlaylistTagsStore.normalizeTagName(editText.getText().toString());
                     if (!PlaylistTagsStore.renameTag(tag, name)) {
                         Utils.showToastShort(str("morphe_music_playlist_tags_tag_exists", name));
@@ -345,15 +347,14 @@ public final class PlaylistTagsDialogs {
                     }
                     PlaylistTagsPatch.reloadLibrary();
                     onDone.run();
-                },
-                () -> {},
-                str("morphe_settings_delete"),
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_delete"), () -> {
                     PlaylistTagsStore.deleteTag(tag);
                     PlaylistTagsPatch.reloadLibrary();
                     onDone.run();
-                },
-                true);
+                })
+                .build();
         dialog.first.show();
     }
 
@@ -442,8 +443,12 @@ public final class PlaylistTagsDialogs {
                                                            Runnable onOk, @Nullable Runnable onCancel,
                                                            @Nullable String neutralText,
                                                            @Nullable Runnable onNeutral) {
-        Pair<Dialog, LinearLayout> dialog = CustomDialog.create(context, title, null, null, null,
-                onOk, onCancel, neutralText, onNeutral, true);
+        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setOkButton(onOk)
+                .setCancelButton(onCancel)
+                .setNeutralButton(neutralText, onNeutral)
+                .build();
 
         // Limit the height, so the buttons stay on screen with many tags or playlists.
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 55);

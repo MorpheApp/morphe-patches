@@ -131,13 +131,9 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         }
         update.run();
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null,
-                null,
-                null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setOkButton(() -> {
                     for (int i = 0; i < settings.length; i++) {
                         if (pending[i] != settings[i].get()) {
                             settings[i].save(pending[i]);
@@ -146,17 +142,16 @@ public abstract class SeekBarsPreviewPreference extends Preference {
                             }
                         }
                     }
-                },
-                () -> {},
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     for (int i = 0; i < settings.length; i++) {
                         seekBars[i].setProgress(SeekBarPreference.valueToProgress(
                                 Objects.requireNonNull(SeekBarPreference.configFor(settings[i])), settings[i].defaultValue));
                     }
-                },
-                false
-        );
+                })
+                .keepOpenOnNeutralClick()
+                .build();
 
         // Insert the content between the title (index 0) and the buttons (index 1).
         dialogPair.second.addView(content, 1);

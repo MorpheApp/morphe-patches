@@ -110,13 +110,9 @@ public class ListenBrainzTokenPreference extends Preference {
         status.setTextColor(ThemeUtils.getAppForegroundColor());
         status.setVisibility(View.GONE);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_music_listenbrainz_token_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_listenbrainz_token_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String token = tokenInput.getText().toString().trim();
                     if (token.isEmpty()) {
                         Settings.LISTENBRAINZ_USER_TOKEN.resetToDefault();
@@ -137,16 +133,13 @@ public class ListenBrainzTokenPreference extends Preference {
                             }
                         });
                     }
-                },
-                null,
-                loggedIn ? str("morphe_music_scrobbling_log_out") : null,
-                loggedIn ? () -> {
+                })
+                .setNeutralButton(loggedIn ? str("morphe_music_scrobbling_log_out") : null, loggedIn ? () -> {
                     Settings.LISTENBRAINZ_USER_TOKEN.resetToDefault();
                     updateSummary();
                     Utils.showToastShort(str("morphe_music_scrobbling_logged_out_toast"));
-                } : null,
-                true
-        );
+                } : null)
+                .build();
 
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;

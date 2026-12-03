@@ -61,12 +61,13 @@ public class ScreenInfoCategory extends PreferenceCategory {
         }
         Preference linkPreference = link;
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(context, title, null,
-                null, null, () -> {}, null,
-                linkPreference == null ? null : str("gms_core_dialog_open_website_text"),
-                linkPreference == null ? null : () -> linkPreference
-                        .getOnPreferenceClickListener().onPreferenceClick(linkPreference),
-                true);
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setOkButton()
+                .setNeutralButton(linkPreference == null ? null : str("gms_core_dialog_open_website_text"),
+                        linkPreference == null ? null : () -> linkPreference
+                                .getOnPreferenceClickListener().onPreferenceClick(linkPreference))
+                .build();
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
 

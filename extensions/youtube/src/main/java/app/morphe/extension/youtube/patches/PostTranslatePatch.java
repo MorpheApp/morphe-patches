@@ -843,18 +843,11 @@ public final class PostTranslatePatch {
 
     private static void showTranslationDialog(Context context, String translation) {
         try {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_post_translate_flyout"), // Title.
-                    translation, // Message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {}, // OK button action (dismiss only).
-                    null, // No cancel button.
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true  // Dismiss dialog when onNeutralClick.
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_post_translate_flyout"))
+                    .setMessage(translation)
+                    .setOkButton()
+                    .build();
             dialogPair.first.show();
         } catch (Exception ex) {
             Logger.printException(() -> "Could not show the translation", ex);

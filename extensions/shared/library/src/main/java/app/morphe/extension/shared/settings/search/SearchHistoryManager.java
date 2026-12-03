@@ -257,18 +257,12 @@ public class SearchHistoryManager {
      * @param confirmAction    The action to perform when the dialog is confirmed.
      */
     protected void createAndShowDialog(String title, String message, Runnable confirmAction) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                activity,
-                title,
-                message,
-                null,
-                null,
-                confirmAction,
-                () -> {},
-                null,
-                null,
-                false
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+                .setTitle(title)
+                .setMessage(message)
+                .setOkButton(confirmAction)
+                .setCancelButton()
+                .build();
 
         Dialog dialog = dialogPair.first;
         dialog.setCancelable(true);

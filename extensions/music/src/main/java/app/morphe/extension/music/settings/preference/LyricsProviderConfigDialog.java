@@ -321,13 +321,9 @@ final class LyricsProviderConfigDialog {
     static Dialog createDialog(Activity context, String title, LinearLayout content,
                                Runnable save, Runnable reset,
                                @Nullable Validator... validators) {
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(
-                context,
-                title,
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        final Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     if (validators != null) {
                         for (Validator validator : validators) {
                             if (validator.invalid()) {
@@ -339,15 +335,12 @@ final class LyricsProviderConfigDialog {
                     }
                     save.run();
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_saved"));
-                },
-                null,
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     reset.run();
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_reset"));
-                },
-                true
-        );
+                })
+                .build();
 
         final Dialog dialog = pair.first;
         final LinearLayout mainLayout = pair.second;
@@ -381,11 +374,11 @@ final class LyricsProviderConfigDialog {
                 }
                 // A dialog, because the reason often runs past the two lines a toast shows.
                 try {
-                    CustomDialog.create(context,
-                            ProcessingProviders.OPENAI_COMPATIBLE_LABEL,
-                            str("morphe_music_lyrics_ai_config_status_failed_reason", error),
-                            null, null, () -> { }, null, null, null, false
-                    ).first.show();
+                    new CustomDialog.Builder(context)
+                            .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
+                            .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
+                            .setOkButton(() -> { })
+                            .show();
                 } catch (WindowManager.BadTokenException ex) {
                     Logger.printException(() -> "Could not show the connection test result", ex);
                 }

@@ -64,18 +64,13 @@ public final class SearchDialog {
             editText.setText(text);
             editText.setSelection(text.length());
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    title,
-                    null,
-                    editText,
-                    str("morphe_search"),
-                    () -> onSearch.accept(editText.getText().toString()),
-                    () -> {},
-                    clearButtonText,
-                    onClear,
-                    true
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(title)
+                    .setEditText(editText)
+                    .setOkButton(str("morphe_search"), () -> onSearch.accept(editText.getText().toString()))
+                    .setCancelButton()
+                    .setNeutralButton(clearButtonText, onClear)
+                    .build();
             Dialog dialog = dialogPair.first;
             Window window = dialog.getWindow();
             if (window != null) {

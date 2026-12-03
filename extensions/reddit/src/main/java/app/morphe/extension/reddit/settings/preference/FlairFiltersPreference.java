@@ -59,18 +59,12 @@ public final class FlairFiltersPreference extends Preference {
         Context context = getContext();
         List<String> rules = FlairFiltersPatch.getRules(Settings.FLAIR_FILTERS.get());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_flair_filters_title"),
-                rules.isEmpty() ? str("morphe_flair_filters_empty") : null,
-                null,
-                str("morphe_settings_add"),
-                () -> showRuleDialog(rules, NEW_RULE, ""),
-                () -> {},
-                null,
-                null,
-                false
-        );
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_title"))
+                .setMessage(rules.isEmpty() ? str("morphe_flair_filters_empty") : null)
+                .setOkButton(str("morphe_settings_add"), () -> showRuleDialog(rules, NEW_RULE, ""))
+                .setCancelButton()
+                .build();
         Dialog dialog = dialogPair.first;
 
         if (!rules.isEmpty()) {
@@ -120,13 +114,10 @@ public final class FlairFiltersPreference extends Preference {
         editText.setText(text);
         editText.setSelection(text.length());
 
-        CustomDialog.create(
-                context,
-                str("morphe_flair_filters_title"),
-                null,
-                editText,
-                str("morphe_settings_save"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_title"))
+                .setEditText(editText)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String rule = editText.getText().toString().trim();
                     if (rule.isEmpty()) {
                         showRulesDialog();
@@ -146,16 +137,14 @@ public final class FlairFiltersPreference extends Preference {
                     }
                     saveRules(rules);
                     showRulesDialog();
-                },
-                this::showRulesDialog,
-                index == NEW_RULE ? null : str("morphe_settings_remove"),
-                () -> {
+                })
+                .setCancelButton(this::showRulesDialog)
+                .setNeutralButton(index == NEW_RULE ? null : str("morphe_settings_remove"), () -> {
                     rules.remove(index);
                     saveRules(rules);
                     showRulesDialog();
-                },
-                true
-        ).first.show();
+                })
+                .show();
     }
 
     /**

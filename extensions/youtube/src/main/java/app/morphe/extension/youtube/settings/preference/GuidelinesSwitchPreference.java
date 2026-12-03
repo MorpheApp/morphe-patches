@@ -74,18 +74,12 @@ public abstract class GuidelinesSwitchPreference extends BooleanSettingPreferenc
     private void showGuidelinesPopup(Context context) {
         try {
             String prefix = getPopupStringPrefix();
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str(prefix + "_title"),
-                    str(prefix + "_content"),
-                    null,
-                    str(prefix + "_open"),
-                    () -> Utils.openLink(getGuidelinesUrl()),
-                    null,
-                    str(prefix + "_already_read"),
-                    () -> {},
-                    true
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str(prefix + "_title"))
+                    .setMessage(str(prefix + "_content"))
+                    .setOkButton(str(prefix + "_open"), () -> Utils.openLink(getGuidelinesUrl()))
+                    .setNeutralButton(str(prefix + "_already_read"), () -> {})
+                    .build();
             dialogPair.first.setCancelable(false);
             dialogPair.first.setOnDismissListener(d -> getSeenGuidelinesSetting().save(true));
             dialogPair.first.show();

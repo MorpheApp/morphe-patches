@@ -55,18 +55,12 @@ public class InitializationPatch {
                     ? () -> {}
                     : null;
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    str("morphe_settings_restart_title"),   // Title.
-                    str("morphe_restart_first_run"),        // Message.
-                    null,                                      // No EditText.
-                    str("morphe_settings_restart"),         // OK button text.
-                    () -> Utils.restartApp(activity),          // OK button action.
-                    cancel,                                    // Cancel button.
-                    null,                                      // No Neutral button text.
-                    null,                                      // No Neutral button action.
-                    true                                       // Dismiss dialog when onNeutralClick.
-            );
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_settings_restart_title"))
+                    .setMessage(str("morphe_restart_first_run"))
+                    .setOkButton(str("morphe_settings_restart"), () -> Utils.restartApp(activity))
+                    .setCancelButton(cancel)
+                    .build();
 
             Dialog dialog = dialogPair.first;
             dialog.setCancelable(false);

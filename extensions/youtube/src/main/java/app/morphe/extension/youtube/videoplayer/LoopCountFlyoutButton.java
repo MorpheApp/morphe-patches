@@ -308,14 +308,12 @@ public class LoopCountFlyoutButton {
                     editText.setSelection(editText.getText().length());
                 }
 
-                Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                        context,
-                        str("morphe_loop_count_screen_title"),
-                        str("morphe_loop_count_dialog_message",
-                                String.valueOf(MIN_LOOP_COUNT), String.valueOf(MAX_LOOP_COUNT)),
-                        editText,
-                        null,
-                        () -> {
+                Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                        .setTitle(str("morphe_loop_count_screen_title"))
+                        .setMessage(str("morphe_loop_count_dialog_message",
+                                String.valueOf(MIN_LOOP_COUNT), String.valueOf(MAX_LOOP_COUNT)))
+                        .setEditText(editText)
+                        .setOkButton(() -> {
                             try {
                                 String text = editText.getText().toString().trim();
                                 final int count = text.isEmpty() ? 0 : Integer.parseInt(text);
@@ -324,12 +322,9 @@ public class LoopCountFlyoutButton {
                             } catch (Exception ex) {
                                 Logger.printException(() -> "Loop count input failure", ex);
                             }
-                        },
-                        () -> {},
-                        null,
-                        null,
-                        false
-                );
+                        })
+                        .setCancelButton()
+                        .build();
 
                 dialogPair.first.show();
             } catch (Exception ex) {

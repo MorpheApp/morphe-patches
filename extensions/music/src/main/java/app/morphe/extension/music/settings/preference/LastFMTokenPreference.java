@@ -125,23 +125,16 @@ public class LastFMTokenPreference extends Preference {
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         statusParams.topMargin = Dim.dp12;
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_music_lastfm_token_title"),
-                null,
-                null,
-                null,
-                null,
-                () -> {},
-                loggedIn ? str("morphe_music_scrobbling_log_out") : null,
-                loggedIn ? () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lastfm_token_title"))
+                .setCancelButton()
+                .setNeutralButton(loggedIn ? str("morphe_music_scrobbling_log_out") : null, loggedIn ? () -> {
                     Settings.LASTFM_SESSION_KEY.resetToDefault();
                     Settings.LASTFM_USERNAME.resetToDefault();
                     updateSummary();
                     Utils.showToastShort(str("morphe_music_scrobbling_logged_out_toast"));
-                } : null,
-                true
-        );
+                } : null)
+                .build();
 
         Dialog dialog = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;

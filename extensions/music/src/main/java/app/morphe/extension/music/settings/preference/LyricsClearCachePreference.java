@@ -129,18 +129,12 @@ public class LyricsClearCachePreference extends Preference {
             return;
         }
         try {
-            final Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_music_lyrics_clear_cache_title"),
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> { },
-                    null,
-                    str("morphe_music_lyrics_cache_clear_all_title"),
-                    () -> { },
-                    false
-            );
+            final Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_music_lyrics_clear_cache_title"))
+                    .setOkButton(str("morphe_settings_close"), () -> { })
+                    .setNeutralButton(str("morphe_music_lyrics_cache_clear_all_title"), () -> { })
+                    .keepOpenOnNeutralClick()
+                    .build();
 
             final Dialog dialog = dialogPair.first;
             dialog.setOnDismissListener(d -> dialogOpen = false);
@@ -272,12 +266,10 @@ public class LyricsClearCachePreference extends Preference {
         final String size = megabytes(targetStats.bytes());
         confirmOpen[0] = true;
         try {
-            Dialog confirmDialog = CustomDialog.create(context,
-                    title,
-                    str(confirmKey, size, targetStats.items()),
-                    null,
-                    str("morphe_settings_clear"),
-                    () -> {
+            Dialog confirmDialog = new CustomDialog.Builder(context)
+                    .setTitle(title)
+                    .setMessage(str(confirmKey, size, targetStats.items()))
+                    .setOkButton(str("morphe_settings_clear"), () -> {
                         clearingInProgress[0] = true;
                         Utils.runOnBackgroundThread(() -> {
                             String freed = null;
@@ -307,11 +299,9 @@ public class LyricsClearCachePreference extends Preference {
                                 });
                             }
                         });
-                    },
-                    () -> { },
-                    null,
-                    null,
-                    true).first;
+                    })
+                    .setCancelButton(() -> { })
+                    .build().first;
             confirmDialog.setOnDismissListener(d -> confirmOpen[0] = false);
             confirmDialog.show();
         } catch (WindowManager.BadTokenException ex) {

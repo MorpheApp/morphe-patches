@@ -56,13 +56,10 @@ public class SponsorBlockApiUrlPreference extends Preference {
             editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
             editText.setText(Settings.SB_API_URL.get());
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_api_url_title"),
-                    null,
-                    editText,
-                    null,
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_api_url_title"))
+                    .setEditText(editText)
+                    .setOkButton(() -> {
                         String serverAddress = editText.getText().toString();
                         if (!SponsorBlockHelpers.isValidSBServerAddress(serverAddress)) {
                             Utils.showSnackbarLong(str("morphe_sb_api_url_invalid"));
@@ -70,15 +67,13 @@ public class SponsorBlockApiUrlPreference extends Preference {
                             Settings.SB_API_URL.save(serverAddress);
                             Utils.showSnackbarLong(str("morphe_sb_api_url_changed"));
                         }
-                    },
-                    () -> {},
-                    str("morphe_settings_reset"),
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(str("morphe_settings_reset"), () -> {
                         Settings.SB_API_URL.resetToDefault();
                         Utils.showSnackbarLong(str("morphe_sb_api_url_reset"));
-                    },
-                    true
-            );
+                    })
+                    .build();
 
             dialogPair.first.show();
             return true;

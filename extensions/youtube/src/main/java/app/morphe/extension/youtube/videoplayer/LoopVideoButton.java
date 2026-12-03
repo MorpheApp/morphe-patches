@@ -155,23 +155,17 @@ public class LoopVideoButton {
                     str("morphe_loop_video_range_hint_end"),
                     endPrefill);
 
-            Pair<Dialog, LinearLayout> result = CustomDialog.create(
-                    context,
-                    str("morphe_loop_video_range_dialog_title"),
-                    null,
-                    null,
-                    str("morphe_set"),
-                    () -> applyRange(startField.getText().toString(),
-                            endField.getText().toString(), videoLength),
-                    () -> { /* dismiss only */ },
-                    str("morphe_settings_clear"),
-                    () -> {
+            Pair<Dialog, LinearLayout> result = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_loop_video_range_dialog_title"))
+                    .setOkButton(str("morphe_set"), () -> applyRange(startField.getText().toString(),
+                            endField.getText().toString(), videoLength))
+                    .setCancelButton(() -> { /* dismiss only */ })
+                    .setNeutralButton(str("morphe_settings_clear"), () -> {
                         LoopVideoPatch.clearRange();
                         Settings.LOOP_VIDEO.save(false);
                         onRangeCleared();
-                    },
-                    true
-            );
+                    })
+                    .build();
 
             Dialog dialog = result.first;
             LinearLayout mainLayout = result.second;

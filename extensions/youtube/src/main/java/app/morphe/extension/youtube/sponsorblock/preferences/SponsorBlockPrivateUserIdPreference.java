@@ -80,29 +80,24 @@ public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPrefe
             editText.setText(initialValue);
             editText.setSelection(initialValue.length());
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    getTitle() != null ? getTitle().toString() : "",
-                    null,
-                    editText,
-                    null,
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(getTitle() != null ? getTitle().toString() : "")
+                    .setEditText(editText)
+                    .setOkButton(() -> {
                         String newValue = editText.getText().toString();
                         if (callChangeListener(newValue)) {
                             setText(newValue);
                         }
-                    },
-                    () -> {},
-                    getCopyButtonText(),
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(getCopyButtonText(), () -> {
                         try {
                             Utils.setClipboard(getEditText().getText());
                         } catch (Exception ex) {
                             Logger.printException(() -> "Copy private user ID failure", ex);
                         }
-                    },
-                    true
-            );
+                    })
+                    .build();
 
             dialogPair.first.setCancelable(true);
             dialogPair.first.show();

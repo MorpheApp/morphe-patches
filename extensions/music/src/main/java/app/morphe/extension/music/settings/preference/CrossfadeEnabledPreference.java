@@ -78,11 +78,11 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
     private void showSetupDialog() {
         Context context = getContext();
         if (!SpoofVideoStreamsPatch.isPatchIncluded()) {
-            Pair<Dialog, LinearLayout> dialog = CustomDialog.create(
-                    context,
-                    str("morphe_music_crossfade_setup_dialog_title"),
-                    str("morphe_music_crossfade_setup_unavailable_message"),
-                    null, null, () -> {}, null, null, null, false);
+            Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_music_crossfade_setup_dialog_title"))
+                    .setMessage(str("morphe_music_crossfade_setup_unavailable_message"))
+                    .setOkButton()
+                    .build();
             dialog.first.show();
             return;
         }
@@ -91,22 +91,19 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
         if (SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.get()) {
             message += "\n\n" + str("morphe_music_crossfade_setup_dialog_potoken");
         }
-        Pair<Dialog, LinearLayout> dialog = CustomDialog.create(
-                context,
-                str("morphe_music_crossfade_setup_dialog_title"),
-                message,
-                null,
-                str("morphe_music_crossfade_setup_dialog_confirm"),
-                () -> {
+        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_crossfade_setup_dialog_title"))
+                .setMessage(message)
+                .setOkButton(str("morphe_music_crossfade_setup_dialog_confirm"), () -> {
                     applyCrossfadeStreaming();
                     // The streaming applies after a restart. Crossfade itself may already be
                     // saved on, which then asks for no restart by itself.
                     AbstractPreferenceFragment.setRestartNeeded();
                     super.onClick();
                     updateSummary();
-                },
-                () -> {},
-                null, null, false);
+                })
+                .setCancelButton()
+                .build();
         dialog.first.show();
     }
 

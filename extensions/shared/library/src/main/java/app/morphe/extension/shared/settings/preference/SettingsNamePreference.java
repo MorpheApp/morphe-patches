@@ -131,30 +131,19 @@ public class SettingsNamePreference extends CustomDialogListPreference {
         editTextParams.topMargin = Dim.dp16;
         contentLayout.addView(editText, editTextParams);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null,
-                null,
-                null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .setOkButton(() -> {
                     String newValue = selectedValue[0];
                     if (newValue.equals(CUSTOM_ENTRY_VALUE)) {
                         newValue = editText.getText().toString().trim();
 
                         if (newValue.isEmpty()) {
-                            CustomDialog.create(
-                                    context,
-                                    str("morphe_settings_name_title"),
-                                    str("morphe_settings_name_empty_warning"),
-                                    null,
-                                    null,
-                                    () -> {}, // OK button does nothing (dismiss only).
-                                    null,
-                                    null,
-                                    null,
-                                    false
-                            ).first.show();
+                            new CustomDialog.Builder(context)
+                                    .setTitle(str("morphe_settings_name_title"))
+                                    .setMessage(str("morphe_settings_name_empty_warning"))
+                                    .setOkButton()
+                                    .show();
                             return;
                         }
                     }
@@ -162,15 +151,14 @@ public class SettingsNamePreference extends CustomDialogListPreference {
                     if (callChangeListener(newValue)) {
                         setValue(newValue);
                     }
-                },
-                () -> {}, // Cancel button action (dismiss only).
-                str("morphe_settings_reset"),
-                () -> { // Reset action.
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     selectedValue[0] = entryValues[0].toString(); // Default is the first row.
                     applySelection.run();
-                },
-                false
-        );
+                })
+                .keepOpenOnNeutralClick()
+                .build();
 
         LinearLayout mainLayout = dialogPair.second;
         LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(

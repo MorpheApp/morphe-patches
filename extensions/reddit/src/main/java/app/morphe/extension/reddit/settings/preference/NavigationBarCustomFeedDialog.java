@@ -125,24 +125,17 @@ final class NavigationBarCustomFeedDialog {
             listLayout.addView(row);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_navigation_bar_shortcut_custom_feed"),
-                null,
-                null,
-                null,
-                () -> {
+        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_navigation_bar_shortcut_custom_feed"))
+                .setOkButton(() -> {
                     String raw = input.getText() != null ? input.getText().toString() : "";
                     String path = CustomFeedShortcut.normalizePath(raw);
                     if (path != null) {
                         onPicked.onPicked(path, CustomFeedShortcut.nameFromPath(path));
                     }
-                },
-                () -> {},
-                null,
-                null,
-                false
-        );
+                })
+                .setCancelButton()
+                .build();
         dialogRef[0] = dialogPair.first;
         LinearLayout mainLayout = dialogPair.second;
         mainLayout.addView(container, mainLayout.getChildCount() - 1,

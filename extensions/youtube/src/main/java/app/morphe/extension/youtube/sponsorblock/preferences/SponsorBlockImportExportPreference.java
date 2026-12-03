@@ -91,29 +91,24 @@ public class SponsorBlockImportExportPreference extends EditTextPreference {
             editText.setInputType(editText.getInputType() | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
             editText.setTextSize(14);
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_settings_ie_title"),
-                    null,
-                    editText,
-                    str("morphe_settings_import"),
-                    () -> {
+            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_settings_ie_title"))
+                    .setEditText(editText)
+                    .setOkButton(str("morphe_settings_import"), () -> {
                         String newValue = editText.getText().toString();
                         if (getOnPreferenceChangeListener() != null) {
                             getOnPreferenceChangeListener().onPreferenceChange(this, newValue);
                         }
-                    },
-                    () -> {},
-                    str("morphe_settings_copy"),
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(str("morphe_settings_copy"), () -> {
                         try {
                             Utils.setClipboard(editText.getText());
                         } catch (Exception ex) {
                             Logger.printException(() -> "Copy import/export failure", ex);
                         }
-                    },
-                    true
-            );
+                    })
+                    .build();
 
             dialogPair.first.show();
         } catch (Exception ex) {
