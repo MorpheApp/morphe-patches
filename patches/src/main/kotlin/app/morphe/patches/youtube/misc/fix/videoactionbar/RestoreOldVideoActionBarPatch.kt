@@ -10,11 +10,11 @@
 
 package app.morphe.patches.youtube.misc.fix.videoactionbar
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -102,9 +102,11 @@ internal val restoreOldVideoActionBarPatch = patch(
         ).let {
             val sectionsField = it.instructionMatches.first().fieldReference
             val sectionClass = it.instructionMatches.last().fieldReference.definingClass
-            val makeImmutableMethod = classDefBy(sectionsField.type).methods.single { method ->
-                method.returnType == "V" && method.parameterTypes.isEmpty()
-            }
+            val makeImmutableMethod = Fingerprint(
+                definingClass = sectionsField.type,
+                returnType = "V",
+                parameters = listOf()
+            ).originalMethod
 
             it.method.apply {
                 val helperMethod = it.classDef.addMethod(

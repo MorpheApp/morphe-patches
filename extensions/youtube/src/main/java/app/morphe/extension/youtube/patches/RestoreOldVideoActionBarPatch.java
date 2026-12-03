@@ -150,20 +150,21 @@ public class RestoreOldVideoActionBarPatch {
     private static final int TEXT_COMMAND_RUNS_FIELD = 5;
 
     /**
-     * Field paths of the experiment flags in the element context of {@link #VIDEO_METADATA_TEMPLATE},
-     * relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     * Experiments in the element context that make the title compact, relative to {@link #VIDEO_METADATA_MODEL_PATH}.
      */
-    private static final int[] VIDEO_METADATA_EXPERIMENTS_PATH = {4, 1022, 13};
-    private static final int[] VIDEO_METADATA_FLAGS_PATH = {4, 351816585, 1};
+    private static final int[] COMPACT_TITLE_EXPERIMENTS_PATH = {4, 1022, 13};
     private static final int[] COMPACT_TITLE_EXPERIMENT_FIELDS = {450682, 490414};
-    private static final int[] COMPACT_TITLE_FLAG_FIELDS = {12, 19};
-
     /**
-     * Title style field in {@link #VIDEO_METADATA_VIEW_MODEL_PATH}. Compact single-line layouts use 8;
-     * multi-line titles use 5.
+     * Flags in the element context that make the title compact, relative to {@link #VIDEO_METADATA_MODEL_PATH}.
      */
-    private static final int VIDEO_METADATA_TITLE_STYLE_FIELD = 22;
-    private static final long FULL_TITLE_STYLE = 5;
+    private static final int[] COMPACT_TITLE_FLAGS_PATH = {4, 351816585, 1};
+    private static final int[] COMPACT_TITLE_FLAG_FIELDS = {12, 19};
+    /**
+     * Style of the title, relative to {@link #VIDEO_METADATA_VIEW_MODEL_PATH}.
+     * A single line title uses another style than a title with multiple lines.
+     */
+    private static final int TITLE_STYLE_FIELD = 22;
+    private static final long TITLE_STYLE_MULTIPLE_LINES = 5;
     private static final int LAYOUT_STYLE_CLASSIC = 4;
     private static final int LAYOUT_STYLE_MINIMAL = 6;
     /**
@@ -295,8 +296,8 @@ public class RestoreOldVideoActionBarPatch {
      * The channel name below the title of the watch page opens the channel, next to the views
      * and the date that open the description, so the channel opens when the description is meant.
      * The command of the channel name is removed, so the whole subtitle opens the description.
-     * When {@link Settings#VIDEO_ACTION_BAR_SHOW_FULL_TITLE} is enabled, also clears the compact
-     * title flags so long titles are not truncated to one line.
+     * <p>
+     * Also shows the full title if {@link Settings#SHOW_FULL_VIDEO_TITLE} is enabled.
      */
     public static byte[] setVideoMetadata(byte[] bytes) {
         if (!FeedVideoCardsPatch.getElementText(bytes).contains(VIDEO_METADATA_TEMPLATE)) {
@@ -310,57 +311,45 @@ public class RestoreOldVideoActionBarPatch {
             }
 
             List<ProtoNode> metadataModel = ProtoNode.message(element, VIDEO_METADATA_MODEL_PATH);
-            if (metadataModel.isEmpty()) {
-                return bytes;
-            }
-
             List<ProtoNode> viewModel = ProtoNode.message(metadataModel, VIDEO_METADATA_VIEW_MODEL_PATH);
-            boolean modified = removeField(
-                    ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH),
-                    TEXT_COMMAND_RUNS_FIELD
-            );
-
-            if (Settings.VIDEO_ACTION_BAR_SHOW_FULL_TITLE.get()) {
-                modified |= showFullVideoTitle(metadataModel, viewModel);
+            removeFields(ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH), TEXT_COMMAND_RUNS_FIELD);
+            if (Settings.SHOW_FULL_VIDEO_TITLE.get()) {
+                showFullTitle(metadataModel, viewModel);
             }
 
-            return modified ? ProtoNode.write(element) : bytes;
+            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
             Logger.printException(() -> "setVideoMetadata failure", ex);
             return bytes;
         }
     }
 
-    private static boolean showFullVideoTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
-        boolean modified = false;
-        List<ProtoNode> experiments = ProtoNode.message(metadataModel, VIDEO_METADATA_EXPERIMENTS_PATH);
-        for (int fieldNumber : COMPACT_TITLE_EXPERIMENT_FIELDS) {
-            modified |= removeField(experiments, fieldNumber);
+    private static void showFullTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
+        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_EXPERIMENTS_PATH),
+                COMPACT_TITLE_EXPERIMENT_FIELDS);
+        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_FLAGS_PATH),
+                COMPACT_TITLE_FLAG_FIELDS);
+
+        ProtoNode titleStyle = ProtoNode.field(viewModel, TITLE_STYLE_FIELD);
+        if (titleStyle == null) {
+            return;
         }
-        List<ProtoNode> flags = ProtoNode.message(metadataModel, VIDEO_METADATA_FLAGS_PATH);
-        for (int fieldNumber : COMPACT_TITLE_FLAG_FIELDS) {
-            modified |= removeField(flags, fieldNumber);
+        Long style = titleStyle.getVarint();
+        if (style != null && style != TITLE_STYLE_MULTIPLE_LINES) {
+            titleStyle.setVarint(TITLE_STYLE_MULTIPLE_LINES);
         }
-        ProtoNode titleStyle = ProtoNode.field(viewModel, VIDEO_METADATA_TITLE_STYLE_FIELD);
-        if (titleStyle != null) {
-            Long value = titleStyle.getVarint();
-            if (value != null && value != FULL_TITLE_STYLE) {
-                titleStyle.setVarint(FULL_TITLE_STYLE);
-                modified = true;
-            }
-        }
-        return modified;
     }
 
-    private static boolean removeField(List<ProtoNode> message, int fieldNumber) {
-        boolean modified = false;
-        ProtoNode field = ProtoNode.field(message, fieldNumber);
-        while (field != null) {
-            field.remove();
-            modified = true;
-            field = ProtoNode.field(message, fieldNumber);
+    /**
+     * Removes all fields with the field numbers from a message that is not the root message.
+     */
+    private static void removeFields(List<ProtoNode> message, int... fieldNumbers) {
+        for (int fieldNumber : fieldNumbers) {
+            ProtoNode field;
+            while ((field = ProtoNode.field(message, fieldNumber)) != null) {
+                field.remove();
+            }
         }
-        return modified;
     }
 
     /**
