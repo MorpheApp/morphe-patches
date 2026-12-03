@@ -168,7 +168,7 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      */
     public static void hideNewButton(View view) {
-        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+        Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
     }
 
     /**
