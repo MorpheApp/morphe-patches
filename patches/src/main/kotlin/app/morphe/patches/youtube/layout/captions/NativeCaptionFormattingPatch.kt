@@ -19,7 +19,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -346,13 +345,12 @@ private fun hookPublisherPen() {
         getLegacyPenHtmlFingerprint(penType, field, tag).let {
             val builder = it.instructionMatches[0].getInstruction<OneRegisterInstruction>().registerA
             val pen = it.instructionMatches[1].getInstruction<TwoRegisterInstruction>().registerB
-            val closing = it.method.findFreeRegister(it.instructionMatches[1].index, builder, pen)
 
             it.method.addInstructionsAtControlFlowLabel(
                 it.instructionMatches[1].index,
                 """
-                    const/4 v$closing, ${if (closes) "0x1" else "0x0"}
-                    invoke-static { v$builder, v$pen, v$closing }, $EXTENSION_CLASS->appendLegacyEmphasis(Ljava/lang/StringBuilder;Ljava/lang/Object;Z)V
+                    const/4 t0, ${if (closes) "0x1" else "0x0"}
+                    invoke-static { v$builder, v$pen, t0 }, $EXTENSION_CLASS->appendLegacyEmphasis(Ljava/lang/StringBuilder;Ljava/lang/Object;Z)V
                 """
             )
         }
@@ -569,34 +567,23 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
     val matches = create.instructionMatches
     val positionSourceField = matches[0].fieldReference
     val windowStyleSourceField = matches[1].fieldReference
-    // Null that the native code passes as the window style when the flag is off.
-    // The same null is also used after this, so it is set to null again after it is used.
-    val nullRegister = matches[4].getInstruction<TwoRegisterInstruction>().registerB
     val styleConstructor = matches[5]
-    val styleRegisters = styleConstructor.getInstruction<FiveRegisterInstruction>()
-    val alignmentRegister = styleRegisters.registerD
     val settingsConstructor = matches[6]
     val settingsRegisters = settingsConstructor.getInstruction<RegisterRangeInstruction>()
-    val windowStyleRegister = settingsRegisters.startRegister + settingsRegisters.registerCount - 1
+    val settingsRegister = settingsRegisters.startRegister
+    val windowStyleRegister = settingsRegister + settingsRegisters.registerCount - 1
     val settingsType = settingsConstructor.methodReference.definingClass
 
     create.method.apply {
-        val nullArgument = findFreeRegister(
-            settingsConstructor.index,
-            (settingsRegisters.startRegister..windowStyleRegister).toList() +
-                    listOf(nullRegister, alignmentRegister, p0Register + 1)
-        )
-
         // Window settings record whether the publisher placed the window.
         val placementField = publicField(settingsType, PUBLISHER_PLACEMENT_FIELD, "Z")
         mutableClassDefBy(settingsType).instanceFields.add(placementField)
         addInstructions(
             settingsConstructor.index + 1,
             """
-                iget-object v$nullRegister, p1, $positionSourceField
-                iget-boolean v$nullRegister, v$nullRegister, $authoredField
-                iput-boolean v$nullRegister, v${settingsRegisters.startRegister}, $placementField
-                const/4 v$nullRegister, 0x0
+                iget-object t0, p1, $positionSourceField
+                iget-boolean t0, t0, $authoredField
+                iput-boolean t0, v$settingsRegister, $placementField
             """
         )
 
@@ -605,37 +592,32 @@ private fun hookPublisherWindowStyle(cueWindowStyleField: FieldReference): Field
             settingsConstructor.index,
             """
                 if-nez v$windowStyleRegister, :existing_style
-                iget-object v$nullRegister, p1, $windowStyleSourceField
-                iget-object v$nullRegister, v$nullRegister, $definitionStyleField
-                if-eqz v$nullRegister, :existing_style
-                invoke-static { v$nullRegister }, $EXTENSION_CLASS->rowAlignment($EXTENSION_WINDOW_STYLE_CLASS)I
-                move-result v$alignmentRegister
-                const/4 v$nullArgument, 0x0
+                iget-object t0, p1, $windowStyleSourceField
+                iget-object t0, t0, $definitionStyleField
+                if-eqz t0, :existing_style
+                invoke-static { t0 }, $EXTENSION_CLASS->rowAlignment($EXTENSION_WINDOW_STYLE_CLASS)I
+                move-result t1
+                const/4 t2, 0x0
                 new-instance v$windowStyleRegister, ${cueWindowStyleField.definingClass}
-                invoke-direct { v$windowStyleRegister, v$alignmentRegister, v$nullArgument, v$nullArgument }, ${styleConstructor.methodReference}
-                iput-object v$nullRegister, v$windowStyleRegister, $cueWindowStyleField
-                const/4 v$alignmentRegister, 0x0
+                invoke-direct { v$windowStyleRegister, t1, t2, t2 }, ${styleConstructor.methodReference}
+                iput-object t0, v$windowStyleRegister, $cueWindowStyleField
                 :existing_style
-                const/4 v$nullRegister, 0x0
             """
         )
 
-        addInstructions(
-            styleConstructor.index + 1,
-            """
-                iput-object v$nullRegister, v${styleRegisters.registerC}, $cueWindowStyleField
-                const/4 v$nullRegister, 0x0
-                const/4 v$alignmentRegister, 0x0
-            """
-        )
-
-        addInstructionsAtControlFlowLabel(
+        // The native window style uses the row alignment of the publisher window style, and keeps that style.
+        val style = styleConstructor.getInstruction<FiveRegisterInstruction>()
+        check(style.registerCount == 4) { "Unexpected caption window style constructor arguments" }
+        replaceInstructionsAtControlFlowLabel(
             styleConstructor.index,
+            1,
             """
-                iget-object v$nullRegister, p1, $windowStyleSourceField
-                iget-object v$nullRegister, v$nullRegister, $definitionStyleField
-                invoke-static { v$nullRegister }, $EXTENSION_CLASS->rowAlignment($EXTENSION_WINDOW_STYLE_CLASS)I
-                move-result v$alignmentRegister
+                iget-object t0, p1, $windowStyleSourceField
+                iget-object t0, t0, $definitionStyleField
+                invoke-static { t0 }, $EXTENSION_CLASS->rowAlignment($EXTENSION_WINDOW_STYLE_CLASS)I
+                move-result t1
+                invoke-direct { v${style.registerC}, t1, v${style.registerE}, v${style.registerF} }, ${styleConstructor.methodReference}
+                iput-object t0, v${style.registerC}, $cueWindowStyleField
             """
         )
 

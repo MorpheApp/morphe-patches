@@ -8,8 +8,13 @@
 
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -157,4 +162,23 @@ val captionsPatch = patch(
             ),
         )
     }
+}
+
+/**
+ * Replace [count] instructions at [index] with [smaliInstructions], keeping the control flow label
+ * of the first replaced instruction on the new code.
+ *
+ * Unlike separate edits before and after an instruction, the new code is added in one call,
+ * so a temporary register keeps its value from before the replaced instructions to after them.
+ * The new code must include the replaced instructions, if they should still run.
+ */
+internal fun MutableMethod.replaceInstructionsAtControlFlowLabel(
+    index: Int,
+    count: Int,
+    smaliInstructions: String,
+) {
+    val first = getInstruction(index)
+    addInstructionsAtControlFlowLabel(index, smaliInstructions)
+    // The replaced instructions are now after the new code.
+    removeInstructions(instructions.indexOfFirst { it === first }, count)
 }

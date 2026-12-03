@@ -17,7 +17,6 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -84,8 +83,6 @@ internal val captionTrackCapturePatch = patch(
             "Unexpected native caption request arguments"
         }
         val request = call.registerD
-        val owner = handlerSelect.method.findFreeRegister(load.index, request)
-        check(owner < 16) { "No register encodable for native caption request owner" }
 
         val selectedTrackField = SubtitleManagerSelectedTrackFingerprint(trackType)
             .instructionMatches.last().fieldReference
@@ -153,8 +150,8 @@ internal val captionTrackCapturePatch = patch(
         }
 
         handlerSelect.method.addInstructions(load.index, """
-            move-object/from16 v$owner, p0
-            invoke-static { v$owner, v$request }, $EXTENSION_CLASS->onNativeRequest(Ljava/lang/Object;Ljava/lang/Object;)V
+            move-object/from16 t0, p0
+            invoke-static { t0, v$request }, $EXTENSION_CLASS->onNativeRequest(Ljava/lang/Object;Ljava/lang/Object;)V
         """)
 
         handlerSelect.method.addInstructions(
