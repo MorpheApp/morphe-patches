@@ -160,6 +160,13 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      */
+    public static int getFilterBarHeight(int height) {
+        return Settings.HIDE_FILTER_BAR.get() ? 0 : height;
+    }
+
+    /**
+     * Injection point.
+     */
     public static void hideNewButton(View view) {
         Utils.hideViewBy0dpUnderCondition(Settings.HIDE_NEW_BUTTON, view);
     }
