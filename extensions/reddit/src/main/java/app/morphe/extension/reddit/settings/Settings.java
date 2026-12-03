@@ -33,6 +33,7 @@ import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.FeedDim;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.PanelWidth;
 import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch.PrivateBrowsingMode;
+import app.morphe.extension.reddit.patches.QuickButtonsPatch.QuickButton;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.CustomShareLinkDomainAvailability;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDomain;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
@@ -258,7 +259,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_POST_SHARE_COUNT = new BooleanSetting("morphe_hide_post_share_count", FALSE, true);
     public static final BooleanSetting HIDE_POST_VOTE_BUTTONS = new BooleanSetting("morphe_hide_post_vote_buttons", FALSE, true);
     public static final BooleanSetting HIDE_POST_VOTE_COUNT = new BooleanSetting("morphe_hide_post_vote_count", FALSE, true);
-    public static final BooleanSetting REPOST_BUTTON_DOWNLOAD = new BooleanSetting("morphe_repost_button_download", FALSE);
+    public static final EnumSetting<QuickButton> QUICK_BUTTON_1 = new EnumSetting<>("morphe_quick_button_1", QuickButton.REPOST, true);
+    public static final EnumSetting<QuickButton> QUICK_BUTTON_2 = new EnumSetting<>("morphe_quick_button_2", QuickButton.SHARE, true);
 
     // Sidebar
     public static final BooleanSetting CUSTOM_FEEDS_SIDEBAR_ROW = new BooleanSetting("morphe_custom_feeds_sidebar_row", FALSE, true);
@@ -280,6 +282,7 @@ public class Settings extends BaseSettings {
     private static final BooleanSetting DEPRECATED_HIDE_GAMES_BUTTON = new BooleanSetting("morphe_hide_games_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_RECOMMENDED_COMMUNITIES_SHELF = new BooleanSetting("morphe_hide_recommended_communities_shelf", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_TRENDING_TODAY_SHELF = new BooleanSetting("morphe_hide_trending_today_shelf", FALSE, true);
+    private static final BooleanSetting DEPRECATED_REPOST_BUTTON_DOWNLOAD = new BooleanSetting("morphe_repost_button_download", FALSE, true);
     private static final BooleanSetting DEPRECATED_SANITIZE_URL_QUERY = new BooleanSetting("morphe_sanitize_url_query", TRUE);
     private static final BooleanSetting DEPRECATED_SHOW_VIEW_COUNT = new BooleanSetting("morphe_show_view_count", FALSE, true);
 
@@ -307,6 +310,10 @@ public class Settings extends BaseSettings {
         if (DEPRECATED_SHOW_VIEW_COUNT.get()) {
             VIEW_COUNT.save(ViewCount.SHOW);
             DEPRECATED_SHOW_VIEW_COUNT.resetToDefault();
+        }
+        if (DEPRECATED_REPOST_BUTTON_DOWNLOAD.get()) {
+            QUICK_BUTTON_1.save(QuickButton.DOWNLOAD);
+            DEPRECATED_REPOST_BUTTON_DOWNLOAD.resetToDefault();
         }
 
         // Hide button switches were replaced by the navigation bar editor.

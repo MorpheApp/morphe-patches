@@ -393,9 +393,21 @@ Second \"item\" text"</string>
     <string name="morphe_full_screen_reply_title">Full-screen reply</string>
     <string name="morphe_full_screen_reply_summary">Replies open in the older full-screen editor, which shows the comment you are replying to. Tap Quote under it to quote the whole comment, or select part of it to quote that. Image cropping is not available there</string>
 
-    <!-- layout.repostdownload.repostButtonDownloadPatch -->
-    <string name="morphe_repost_button_download_title">Repost button downloads</string>
-    <string name="morphe_repost_button_download_summary">The Repost button below posts downloads the image, video or gallery item in one tap. Repost is still in the Share menu</string>
+    <!-- layout.quickbuttons.quickButtonsPatch -->
+    <string name="morphe_quick_button_1_title">First quick button</string>
+    <string name="morphe_quick_button_1_summary">The first of the two buttons after the comment button, which is Repost in the app</string>
+    <string name="morphe_quick_button_2_title">Second quick button</string>
+    <string name="morphe_quick_button_2_summary">The second of the two buttons after the comment button, which is Share in the app</string>
+    <string name="morphe_quick_button_entry_none">None (hide)</string>
+    <string name="morphe_quick_button_entry_repost">Repost</string>
+    <string name="morphe_quick_button_entry_share">Share</string>
+    <string name="morphe_quick_button_entry_download">Download</string>
+    <string name="morphe_quick_button_entry_copy_link">Copy link</string>
+    <string name="morphe_quick_button_entry_copy_text">Copy text</string>
+    <string name="morphe_quick_button_entry_award">Award</string>
+    <string name="morphe_quick_button_entry_save">Save</string>
+    <string name="morphe_quick_button_entry_follow">Follow post</string>
+    <string name="morphe_quick_button_entry_hide">Hide</string>
 
     <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
