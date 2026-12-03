@@ -13,12 +13,10 @@ import static app.morphe.extension.shared.settings.preference.CustomDialogListPr
 import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_ITEM_TEXT;
 import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.createCheckedListItem;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -126,8 +124,13 @@ public class SettingsMenuFilterPickerPreference extends Preference {
             content.addView(listView, listViewParams);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .addContent(content,
+                        new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        1.0f))
                 .setOkButton(() -> {
                     if (changesMade[0]) AbstractPreferenceFragment.setRestartNeeded();
                 })
@@ -138,16 +141,7 @@ public class SettingsMenuFilterPickerPreference extends Preference {
                     if (adapterRef[0] != null) adapterRef[0].notifyDataSetChanged();
                 })
                 .keepOpenOnNeutralClick()
-                .build();
-
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        1.0f));
-
-        dialogPair.first.show();
+                .show();
     }
 
     private static List<Row> buildRows(List<BaseSettingsMenuFilter.DiscoveredNode> tree) {

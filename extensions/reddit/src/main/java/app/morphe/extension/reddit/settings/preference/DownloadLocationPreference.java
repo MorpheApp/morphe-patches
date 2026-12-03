@@ -22,7 +22,6 @@ import android.provider.DocumentsContract;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -185,14 +184,12 @@ public final class DownloadLocationPreference extends Preference {
 
         ListView listView = createLocationList(context, locations, adapter);
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_download_location_title"))
+                .addContent(listView,
+                        new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f))
                 .setOkButton()
-                .build();
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
-        dialogPair.first.show();
+                .show();
     }
 
     private ListView createLocationList(Context context, List<Location> locations, BaseAdapter adapter) {
@@ -402,7 +399,7 @@ public final class DownloadLocationPreference extends Preference {
                 onFolderPicked));
 
         final Dialog[] locationDialog = {null};
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(location.label)
                 .setOkButton(str("morphe_settings_save"), () -> {
                     save(account, tree[0] != null ? tree[0]
@@ -428,21 +425,20 @@ public final class DownloadLocationPreference extends Preference {
                                 .show())
                 .keepOpenOnNeutralClick()
                 .build();
-        locationDialog[0] = dialogPair.first;
+        locationDialog[0] = customDialog.getDialog();
 
         ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content);
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+        customDialog.addContent(scrollView,
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
-        dialogPair.first.setOnDismissListener(dialog -> {
+        customDialog.getDialog().setOnDismissListener(dialog -> {
             if (pendingFolderPick.get() == onFolderPicked) {
                 pendingFolderPick = new WeakReference<>(null);
             }
             releaseUnusedFolderPermissions();
         });
-        dialogPair.first.show();
+        customDialog.show();
     }
 
     private static void releaseUnusedFolderPermissions() {

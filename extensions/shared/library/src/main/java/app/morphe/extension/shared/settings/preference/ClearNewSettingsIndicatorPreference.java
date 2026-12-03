@@ -48,7 +48,7 @@ public class ClearNewSettingsIndicatorPreference extends Preference {
                     .setTitle(str("morphe_settings_new_indicator_clear_dialog_title"))
                     .setMessage(str("morphe_settings_new_indicator_clear_dialog_message"))
                     .setOkButton(this::clear)
-                    .setCancelButton(() -> { })
+                    .setCancelButton()
                     .show();
         } catch (Exception ex) {
             Logger.printException(() -> "onClick failure", ex);

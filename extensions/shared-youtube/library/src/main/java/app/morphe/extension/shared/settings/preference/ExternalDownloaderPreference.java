@@ -20,7 +20,6 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -411,7 +410,7 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
         contentLayout.addView(editText);
 
         // Create the custom dialog.
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
                 .setOkButton(() -> {
                     String newValue = editText.getText().toString().trim();
@@ -446,14 +445,13 @@ public class ExternalDownloaderPreference extends CustomDialogListPreference {
                 .build();
 
         // Add the content layout directly to the dialog's main layout.
-        LinearLayout mainLayout = dialogPair.second;
         LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
 
         // Insert content before the dialog button row.
-        mainLayout.addView(contentLayout, mainLayout.getChildCount() - 1, contentParams);
+        customDialog.addContent(contentLayout, contentParams);
 
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
         dialog.show();
     }
 

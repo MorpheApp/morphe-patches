@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -29,14 +28,12 @@ import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
-import android.util.Pair;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -1874,7 +1871,7 @@ public class CrossfadePatch {
         Runnable continueToCastDialog = () ->
                 mainHandler.post(() -> continueToCastDialog(castButton, fromSpeakerSheet));
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+        CustomDialog dialog = new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_music_crossfade_cast_disclaimer_dialog_title"))
                 .setMessage(str("morphe_music_crossfade_cast_disclaimer_message"))
                 .setOkButton(continueToCastDialog)
@@ -1884,7 +1881,7 @@ public class CrossfadePatch {
                 })
                 .build();
 
-        Utils.showDialog(activity, dialogPair.first, true, null);
+        Utils.showDialog(activity, dialog.getDialog(), true, null);
     }
 
     // endregion

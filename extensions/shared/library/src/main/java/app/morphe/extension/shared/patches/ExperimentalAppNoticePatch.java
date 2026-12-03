@@ -3,10 +3,7 @@ package app.morphe.extension.shared.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.text.Html;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -44,7 +41,7 @@ public class ExperimentalAppNoticePatch {
             String appVersionName = Utils.getAppVersionName();
             String recommendedAppVersion = Utils.getRecommendedAppVersion();
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+            CustomDialog dialog = new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_experimental_app_version_dialog_title"))
                     .setMessage(Html.fromHtml(str("morphe_experimental_app_version_dialog_message",
                             appVersionName, recommendedAppVersion), Html.FROM_HTML_MODE_LEGACY))
@@ -56,7 +53,7 @@ public class ExperimentalAppNoticePatch {
                             () -> SharedSettings.EXPERIMENTAL_APP_CONFIRMED.save(appVersionName))
                     .build();
 
-            Utils.showDialog(activity, dialogPair.first, false, null);
+            Utils.showDialog(activity, dialog.getDialog(), false, null);
         } catch (Exception ex) {
             Logger.printException(() -> "showExperimentalNoticeIfNeeded failure", ex);
         }

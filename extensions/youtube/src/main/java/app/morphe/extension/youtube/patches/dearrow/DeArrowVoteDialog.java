@@ -627,7 +627,7 @@ final class DeArrowVoteDialog {
                                 videoId, title, original, false, videoLength));
                     })
                     .setCancelButton()
-                    .build().first;
+                    .build().getDialog();
             // Shows the keyboard, so the title can be edited right away.
             Window window = dialog.getWindow();
             if (window != null) {
@@ -660,7 +660,7 @@ final class DeArrowVoteDialog {
                     chosen.videoTime = videoTime;
                     chosen.image = image;
 
-                    var dialogPair = new CustomDialog.Builder(context)
+                    CustomDialog dialog = new CustomDialog.Builder(context)
                             .setTitle(str("morphe_dearrow_vote_new_thumbnail"))
                             .setOkButton(str("morphe_submit"),
                                     () -> submitFrame(context, sheet, videoId, videoLength,
@@ -712,12 +712,9 @@ final class DeArrowVoteDialog {
                     scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
                     scrollView.addView(contentLayout);
 
-                    // Below the title and above the buttons.
-                    LinearLayout mainLayout = dialogPair.second;
-                    mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+                    dialog.addContent(scrollView,
                             new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
-
-                    dialogPair.first.show();
+                    dialog.show();
                 } catch (Exception ex) {
                     Logger.printException(() -> "showNewThumbnailDialog result failure", ex);
                 }

@@ -10,12 +10,9 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.Html;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -47,7 +44,7 @@ public class AppDowngradeNoticePatch {
 
             Logger.printInfo(() -> "App was downgraded from: " + highestAppVersion + " to: " + appVersionName);
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+            CustomDialog dialog = new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_app_downgrade_dialog_title"))
                     .setMessage(Html.fromHtml(str("morphe_app_downgrade_dialog_message",
                             highestAppVersion, appVersionName), Html.FROM_HTML_MODE_LEGACY))
@@ -60,7 +57,7 @@ public class AppDowngradeNoticePatch {
                     })
                     .build();
 
-            Utils.showDialog(activity, dialogPair.first, false, null);
+            Utils.showDialog(activity, dialog.getDialog(), false, null);
         } catch (Exception ex) {
             Logger.printException(() -> "showDowngradeNoticeIfNeeded failure", ex);
         }

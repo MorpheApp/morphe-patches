@@ -9,14 +9,11 @@ package app.morphe.extension.youtube.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import java.text.NumberFormat;
 import java.util.List;
@@ -178,12 +175,11 @@ public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
     }
 
     private void showResetDialog(String title, Runnable onConfirm) {
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(getContext())
+        new CustomDialog.Builder(getContext())
                 .setTitle(title)
                 .setOkButton(onConfirm)
                 .setCancelButton()
-                .build();
-        dialogPair.first.show();
+                .show();
     }
 
     private static int countHandles(String raw) {

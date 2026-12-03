@@ -13,9 +13,6 @@ package app.morphe.extension.youtube.sponsorblock;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -192,13 +189,13 @@ public class SponsorBlockSettings {
         if (activity != null && SponsorBlockHelpers.userHasSBPrivateID()
                 && !Settings.SB_HIDE_EXPORT_WARNING.get()) {
             // Create the custom dialog.
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+            CustomDialog customDialog = new CustomDialog.Builder(activity)
                     .setMessage(str("morphe_sb_settings_morphe_export_user_id_warning"))
                     .setOkButton()
                     .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.SB_HIDE_EXPORT_WARNING.save(true))
                     .build();
 
-            Utils.showDialog(activity, dialogPair.first, false, null);
+            Utils.showDialog(activity, customDialog.getDialog(), false, null);
         }
     }
 }

@@ -12,8 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Dialog;
 import android.os.Build;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -55,14 +53,14 @@ public class InitializationPatch {
                     ? () -> {}
                     : null;
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+            CustomDialog customDialog = new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_settings_restart_title"))
                     .setMessage(str("morphe_restart_first_run"))
                     .setOkButton(str("morphe_settings_restart"), () -> Utils.restartApp(activity))
                     .setCancelButton(cancel)
                     .build();
 
-            Dialog dialog = dialogPair.first;
+            Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(false);
             dialog.show();
         }, 1000);

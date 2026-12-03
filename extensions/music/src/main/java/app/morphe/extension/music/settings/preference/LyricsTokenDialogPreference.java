@@ -14,7 +14,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -239,7 +238,7 @@ public class LyricsTokenDialogPreference extends Preference {
             content.addView(belowHint, belowHintParams);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str(titleRes))
                 .setOkButton(str("morphe_settings_save"), () -> {
                     String token = tokenInput.getText().toString().trim();
@@ -274,8 +273,7 @@ public class LyricsTokenDialogPreference extends Preference {
                 } : null)
                 .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
         if (getTokenUrl != null) {
             Button getTokenBtn = CustomDialog.createButton(context,
@@ -288,7 +286,7 @@ public class LyricsTokenDialogPreference extends Preference {
             content.addView(getTokenBtn, getTokenParams);
         }
 
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

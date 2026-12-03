@@ -10,12 +10,7 @@ package app.morphe.extension.music.settings.preference;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
-
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -45,24 +40,5 @@ public final class ThemedInput {
         } catch (Exception ex) {
             Logger.printDebug(() -> tag + " failure", ex);
         }
-    }
-
-    /** Found by label because the button row is reordered when the labels do not fit. */
-    @Nullable
-    public static Button findButton(ViewGroup layout, CharSequence text) {
-        for (int i = 0; i < layout.getChildCount(); i++) {
-            final View child = layout.getChildAt(i);
-            if (child instanceof Button candidate
-                    && text.toString().contentEquals(candidate.getText())) {
-                return candidate;
-            }
-            if (child instanceof ViewGroup group) {
-                final Button found = findButton(group, text);
-                if (found != null) {
-                    return found;
-                }
-            }
-        }
-        return null;
     }
 }

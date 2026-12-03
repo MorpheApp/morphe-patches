@@ -11,11 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.settings.preference.ColorPickerPreference.DISABLED_ALPHA;
 
 import android.annotation.SuppressLint;
-import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -161,7 +159,7 @@ public class NavigationButtonsOrderPreference extends Preference {
             rows.addView(row);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog dialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle())
                 .setOkButton(() -> {
                     List<String> names = new ArrayList<>(rows.getChildCount());
@@ -189,9 +187,8 @@ public class NavigationButtonsOrderPreference extends Preference {
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1, scrollParams);
+        dialog.addContent(scrollView, scrollParams);
 
-        dialogPair.first.show();
+        dialog.show();
     }
 }

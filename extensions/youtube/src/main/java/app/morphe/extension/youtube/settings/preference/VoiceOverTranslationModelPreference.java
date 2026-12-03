@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ShapeDrawable;
@@ -19,7 +18,6 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -221,7 +219,7 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
         editText = createEditText(context, currentModel, isCustom, syncListSelection);
         contentLayout.addView(editText);
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog dialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
                 .setOkButton(() -> {
                     String newValue = editText.getText().toString().trim();
@@ -233,8 +231,8 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
 
         LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        dialogPair.second.addView(contentLayout, dialogPair.second.getChildCount() - 1, contentParams);
-        dialogPair.first.show();
+        dialog.addContent(contentLayout, contentParams);
+        dialog.show();
     }
 
     private EditText createEditText(Context context, String initialValue, boolean isCustom,

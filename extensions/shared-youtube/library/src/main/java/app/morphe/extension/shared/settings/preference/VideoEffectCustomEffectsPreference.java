@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -73,13 +72,12 @@ public class VideoEffectCustomEffectsPreference extends Preference {
     private void showEffectsDialog() {
         try {
             Context context = getContext();
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(getTitle() != null ? getTitle().toString() : "")
                     .setOkButton(str("morphe_settings_close"), () -> {})
                     .setNeutralButton(str("morphe_video_effects_custom_add"), () -> showEditDialog(null))
                     .build();
-            Dialog dialog = dialogPair.first;
-            LinearLayout mainLayout = dialogPair.second;
+            Dialog dialog = customDialog.getDialog();
 
             LinearLayout rows = new LinearLayout(context);
             rows.setOrientation(LinearLayout.VERTICAL);
@@ -88,7 +86,7 @@ public class VideoEffectCustomEffectsPreference extends Preference {
             addEffectRows(context, dialog, rows);
 
             // Before the dialog buttons.
-            mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+            customDialog.addContent(scrollView,
                     new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
             if (isDefaultEffectMissing()) {
@@ -100,7 +98,7 @@ public class VideoEffectCustomEffectsPreference extends Preference {
                 LinearLayout.LayoutParams restoreParams = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp36);
                 restoreParams.setMargins(0, Dim.dp8, 0, 0);
-                mainLayout.addView(restore, mainLayout.getChildCount() - 1, restoreParams);
+                customDialog.addContent(restore, restoreParams);
             }
 
             dialog.show();

@@ -12,15 +12,12 @@ package app.morphe.extension.youtube.sponsorblock.ui;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.preference.Preference;
 import android.text.Html;
 import android.util.AttributeSet;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -215,7 +212,7 @@ public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategor
         updateStatsSelfSaved.run();
 
         preference.setOnPreferenceClickListener(preference1 -> {
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(preference.getContext())
+            CustomDialog customDialog = new CustomDialog.Builder(preference.getContext())
                     .setTitle(str("morphe_sb_stats_self_saved_reset_title"))
                     .setOkButton(() -> {
                         // OK button action.
@@ -227,7 +224,7 @@ public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategor
                     .build();
 
             // Show the dialog.
-            dialogPair.first.show();
+            customDialog.show();
             return true;
         });
 

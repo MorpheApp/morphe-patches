@@ -22,7 +22,6 @@ import android.preference.Preference;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.SparseBooleanArray;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -223,21 +222,20 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         filter = FlagFilter.ACTIVE;
         chips.clear();
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
                 .setOkButton(str("morphe_settings_save"), this::saveFlags)
                 .setCancelButton()
                 .setNeutralButton(str("morphe_settings_reset"), this::resetFlags)
                 .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
         LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
 
         // Insert content before the dialog button row.
         View contentView = createContentView(context, dialog);
-        mainLayout.addView(contentView, mainLayout.getChildCount() - 1, contentParams);
+        customDialog.addContent(contentView, contentParams);
 
         dialog.show();
 
@@ -644,18 +642,14 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         editText.setSingleLine(false);
         editText.setText(buildExportText());
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_debug_feature_flags_manager_import_export_title"))
                 .setEditText(editText)
+                .addContent(createFileButtons(context, editText))
                 .setOkButton(str("morphe_settings_save"), () -> importText(editText.getText().toString()))
                 .setCancelButton()
                 .setNeutralButton(str("morphe_settings_copy"), () -> Utils.setClipboard(editText.getText().toString()))
-                .build();
-
-        // Insert the file buttons between the text and the dialog buttons.
-        dialogPair.second.addView(createFileButtons(context, editText), 2);
-
-        dialogPair.first.show();
+                .show();
     }
 
     private LinearLayout createFileButtons(Context context, EditText editText) {
@@ -813,15 +807,14 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
      * Shows the three answers of a binary search in progress.
      */
     private void showBisectDialog(Context context, FeatureFlagsBisect<K> bisect) {
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_debug_feature_flags_manager_bisect_title"))
                 .setMessage(str("morphe_debug_feature_flags_manager_bisect_status",
                         bisect.getStep(), bisect.getRemainingCount(), bisect.getTestingCount()))
                 .setCancelButton()
                 .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
         LinearLayout buttons = new LinearLayout(context);
         buttons.setOrientation(LinearLayout.VERTICAL);
@@ -840,7 +833,7 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
                 }));
 
         // Insert the answers before the dialog button row.
-        mainLayout.addView(buttons, mainLayout.getChildCount() - 1,
+        customDialog.addContent(buttons,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 

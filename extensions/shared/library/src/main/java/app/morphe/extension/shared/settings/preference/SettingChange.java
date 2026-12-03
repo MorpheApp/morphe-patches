@@ -9,10 +9,7 @@ package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.preference.Preference;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -103,7 +100,7 @@ final class SettingChange {
         CharSequence message = BulletPointPreference.formatIntoBulletPoints(
                 Objects.requireNonNull(setting.userDialogMessage).toString());
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(preference.getContext())
+        CustomDialog dialog = new CustomDialog.Builder(preference.getContext())
                 .setTitle(AbstractPreferenceFragment.confirmDialogTitle)
                 .setMessage(message)
                 .setOkButton(() -> saveConfirmed(preference, setting, newValue))
@@ -111,7 +108,7 @@ final class SettingChange {
                 .setCancelButton(preference::updateFromSetting)
                 .build();
 
-        dialogPair.first.setCancelable(false);
-        dialogPair.first.show();
+        dialog.getDialog().setCancelable(false);
+        dialog.show();
     }
 }

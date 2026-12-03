@@ -9,11 +9,8 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.util.AttributeSet;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.music.patches.CrossfadePatch.CrossfadeAvailability;
 import app.morphe.extension.music.settings.Settings;
@@ -78,12 +75,11 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
     private void showSetupDialog() {
         Context context = getContext();
         if (!SpoofVideoStreamsPatch.isPatchIncluded()) {
-            Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+            new CustomDialog.Builder(context)
                     .setTitle(str("morphe_music_crossfade_setup_dialog_title"))
                     .setMessage(str("morphe_music_crossfade_setup_unavailable_message"))
                     .setOkButton()
-                    .build();
-            dialog.first.show();
+                    .show();
             return;
         }
 
@@ -91,7 +87,7 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
         if (SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.get()) {
             message += "\n\n" + str("morphe_music_crossfade_setup_dialog_potoken");
         }
-        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_crossfade_setup_dialog_title"))
                 .setMessage(message)
                 .setOkButton(str("morphe_music_crossfade_setup_dialog_confirm"), () -> {
@@ -103,8 +99,7 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
                     updateSummary();
                 })
                 .setCancelButton()
-                .build();
-        dialog.first.show();
+                .show();
     }
 
     /**

@@ -71,7 +71,7 @@ public class LoopCountClearPreference extends Preference {
                         updateSummary();
                         Utils.showToastShort(str("morphe_loop_count_clear_done"));
                     })
-                    .setCancelButton(() -> { })
+                    .setCancelButton()
                     .show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Could not show the clear loop counts dialog", ex);

@@ -33,7 +33,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
-import android.util.Pair;
 import android.util.Size;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -1558,7 +1557,7 @@ final class LyricsShareDialog {
     }
 
     /** Keeps palette content reachable on short or narrow screens. */
-    private static void addScrollableColorContent(Context context, LinearLayout main, View content) {
+    private static void addScrollableColorContent(Context context, CustomDialog dialog, View content) {
         ScrollView scroll = new ScrollView(context);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -1566,7 +1565,7 @@ final class LyricsShareDialog {
                 ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
         int maxHeight = Math.min(Dim.dp(420),
                 context.getResources().getDisplayMetrics().heightPixels * 2 / 3);
-        main.addView(scroll, main.getChildCount() - 1,
+        dialog.addContent(scroll,
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, maxHeight));
     }
 
@@ -1581,7 +1580,7 @@ final class LyricsShareDialog {
         pickerView.setOpacitySliderEnabled(false);
         pickerView.setColor(0xFF000000 | (initialColor & 0x00FFFFFF));
 
-        Pair<Dialog, LinearLayout> colorDialog = new CustomDialog.Builder(context)
+        CustomDialog colorDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_share_text_color"))
                 .setOkButton(str("morphe_settings_save"), () -> {
                     Settings.LYRICS_FULLSCREEN_TEXT_COLOR.save("#"
@@ -1589,7 +1588,7 @@ final class LyricsShareDialog {
                     Settings.LYRICS_TEXT_COLOR_SLOT.save(-1);
                     onChanged.run();
                 })
-                .setCancelButton(() -> { })
+                .setCancelButton()
                 .setNeutralButton(str("morphe_settings_reset_color"), () -> {
                     Settings.LYRICS_TEXT_COLOR_SLOT.resetToDefault();
                     onChanged.run();
@@ -1633,7 +1632,7 @@ final class LyricsShareDialog {
             target.setOnClickListener(v -> {
                 Settings.LYRICS_TEXT_COLOR_SLOT.save(slot);
                 onChanged.run();
-                colorDialog.first.dismiss();
+                colorDialog.dismiss();
             });
             presetRow.addView(target, new LinearLayout.LayoutParams(Dim.dp(48), Dim.dp(48)));
         }
@@ -1641,9 +1640,9 @@ final class LyricsShareDialog {
         container.addView(pickerView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(220)));
 
-        addScrollableColorContent(context, colorDialog.second, container);
+        addScrollableColorContent(context, colorDialog, container);
         try {
-            colorDialog.first.show();
+            colorDialog.show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Failed to show lyrics text colour picker", ex);
         }
@@ -1661,16 +1660,16 @@ final class LyricsShareDialog {
         container.addView(pickerView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(240)));
 
-        Pair<Dialog, LinearLayout> colorDialog = new CustomDialog.Builder(context)
+        CustomDialog colorDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_share_custom_color"))
                 .setOkButton(str("morphe_settings_save"),
                         () -> onColorSelected.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)))
                 .setCancelButton(() -> {
                 })
                 .build();
-        addScrollableColorContent(context, colorDialog.second, container);
+        addScrollableColorContent(context, colorDialog, container);
         try {
-            colorDialog.first.show();
+            colorDialog.show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Failed to show custom color picker dialog", ex);
         }

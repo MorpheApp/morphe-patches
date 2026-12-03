@@ -9,15 +9,10 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.util.Pair;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -394,39 +389,19 @@ public final class CopyTextPatch {
      */
     private static void showSelectTextDialog(Context context, String text) {
         try {
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            new CustomDialog.Builder(context)
                     .setTitle(str("morphe_copy_select_text_dialog_title"))
                     .setMessage(text)
+                    .setMessageSelectable()
                     .setOkButton(str("morphe_copy_select_text_copy_all"), () -> {
                         Utils.setClipboard(text);
                         Utils.showSnackbarShort(str("morphe_copy_select_text_success"));
                     })
                     .setCancelButton()
-                    .build();
-            TextView messageView = findTextView(dialogPair.second, text);
-            if (messageView != null) {
-                messageView.setTextIsSelectable(true);
-            }
-            dialogPair.first.show();
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "showSelectTextDialog failure", ex);
         }
-    }
-
-    @Nullable
-    private static TextView findTextView(View view, String text) {
-        if (view instanceof TextView textView && text.contentEquals(textView.getText())) {
-            return textView;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                TextView found = findTextView(group.getChildAt(i), text);
-                if (found != null) {
-                    return found;
-                }
-            }
-        }
-        return null;
     }
 
     /**

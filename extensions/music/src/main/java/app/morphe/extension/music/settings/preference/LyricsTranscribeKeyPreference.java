@@ -15,7 +15,6 @@ import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -129,7 +128,7 @@ public class LyricsTranscribeKeyPreference extends Preference {
         getKeyParams.topMargin = Dim.dp12;
         content.addView(getKeyButton, getKeyParams);
 
-        final Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_transcribe_key_title"))
                 .setOkButton(str("morphe_settings_save"), () -> {
                     final String key = keyInput.getText().toString().trim();
@@ -162,9 +161,8 @@ public class LyricsTranscribeKeyPreference extends Preference {
                 .keepOpenOnNeutralClick()
                 .build();
 
-        final Dialog dialog = dialogPair.first;
-        final LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        final Dialog dialog = customDialog.getDialog();
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

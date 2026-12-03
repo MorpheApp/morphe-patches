@@ -17,9 +17,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.provider.Settings;
-import android.util.Pair;
 import android.webkit.WebView;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -120,7 +118,7 @@ public final class WebViewCheck {
                     ? str("morphe_spoof_video_streams_webview_dialog_message_missing")
                     : str("morphe_spoof_video_streams_webview_dialog_message_outdated", webView.versionName);
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+            CustomDialog customDialog = new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_spoof_video_streams_webview_dialog_title"))
                     .setMessage(message)
                     .setOkButton(() -> {
@@ -135,7 +133,7 @@ public final class WebViewCheck {
 
             // Not shown with Utils.showDialog(), because its dialog fragment crashes
             // when the activity is recreated during startup. The recreated activity shows this again.
-            Dialog dialog = dialogPair.first;
+            Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(false);
             dialog.show();
         } catch (Exception ex) {

@@ -422,13 +422,13 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             restartDialogButtonText = str("morphe_settings_restart");
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(restartDialogTitle)
                 .setMessage(restartDialogMessage)
                 .setOkButton(restartDialogButtonText, () -> {})
                 .build();
 
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
         dialog.setOnDismissListener(d -> Utils.restartApp(context));
         dialog.show();
     }
@@ -448,10 +448,16 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             existingSettings = Setting.exportToJson(context);
             currentImportExportEditText = getEditText(context);
 
+            Button buttonExport = CustomDialog.createButton(context,
+                    str("morphe_settings_export_file"), this::exportActivity);
+            Button buttonImport = CustomDialog.createButton(context,
+                    str("morphe_settings_import_file"), this::importActivity);
+
             // Create a custom dialog with the EditText.
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_pref_import_export_title"))
                     .setEditText(currentImportExportEditText)
+                    .addContent(CustomDialog.createButtonRow(context, buttonExport, buttonImport))
                     .setOkButton(str("morphe_settings_save"),
                             () -> importSettingsText(currentImportExportEditText.getText().toString()))
                     .setCancelButton()
@@ -460,24 +466,16 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                             () -> Utils.setClipboard(currentImportExportEditText.getText().toString()))
                     .build();
 
-            currentImportExportDialog = dialogPair.first;
+            currentImportExportDialog = customDialog.getDialog();
 
-            Button buttonExport = CustomDialog.createButton(context,
-                    str("morphe_settings_export_file"), this::exportActivity);
-            Button buttonImport = CustomDialog.createButton(context,
-                    str("morphe_settings_import_file"), this::importActivity);
-
-            dialogPair.second.addView(
-                    CustomDialog.createButtonRow(context, buttonExport, buttonImport), 2);
-
-            dialogPair.first.setOnDismissListener(d -> {
+            customDialog.getDialog().setOnDismissListener(d -> {
                 currentImportExportEditText = null;
                 currentImportExportDialog = null;
             });
 
             // If there are no settings yet, then show the on-screen keyboard and bring focus to
             // the edit text. This makes it easier to paste saved settings after a reinstallation.
-            dialogPair.first.setOnShowListener(dialogInterface -> {
+            customDialog.getDialog().setOnShowListener(dialogInterface -> {
                 if (existingSettings.isEmpty() && currentImportExportEditText != null) {
                     currentImportExportEditText.postDelayed(() -> {
                         if (currentImportExportEditText != null) {
@@ -492,7 +490,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             });
 
             // Show the dialog.
-            dialogPair.first.show();
+            customDialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showImportExportTextDialog failure", ex);
         }
@@ -854,7 +852,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             logViewer.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
             logViewer.setClipToOutline(true);
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_debug_export_logs_title"))
                     .setOkButton(str("morphe_settings_copy"),
                             () -> exportToClipboard(logAdapter.getFilteredLogsString()))
@@ -865,7 +863,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                     })
                     .build();
 
-            currentLogDialog = dialogPair.first;
+            currentLogDialog = customDialog.getDialog();
             currentLogDialog.setOnDismissListener(d -> currentLogDialog = null);
 
             int margin = Dim.dp(16);
@@ -897,7 +895,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             Button buttonExport = CustomDialog.createButton(context,
                     str("morphe_settings_export_file"), () -> {
                         exportToFile(logAdapter.filteredLogs);
-                        dialogPair.first.dismiss();
+                        customDialog.dismiss();
                     });
 
             LinearLayout.LayoutParams buttonExportParams = new LinearLayout.LayoutParams(
@@ -910,12 +908,11 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             listParams.setMargins(0, 0, 0, 0);
             logViewer.setLayoutParams(listParams);
 
-            LinearLayout mainLayout = dialogPair.second;
-            mainLayout.addView(searchBar, 1);
-            mainLayout.addView(logViewer, 2);
-            mainLayout.addView(fileButtonsContainer, 3);
+            customDialog.addContent(searchBar);
+            customDialog.addContent(logViewer);
+            customDialog.addContent(fileButtonsContainer);
 
-            dialogPair.first.show();
+            customDialog.show();
 
         } catch (Exception ex) {
             Logger.printException(() -> "showLogDialog failure", ex);

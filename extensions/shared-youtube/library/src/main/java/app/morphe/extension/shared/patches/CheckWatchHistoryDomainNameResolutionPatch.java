@@ -3,10 +3,7 @@ package app.morphe.extension.shared.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.text.Html;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -77,7 +74,7 @@ public class CheckWatchHistoryDomainNameResolutionPatch {
                         Logger.printInfo(() -> "Activity is finishing, skipping watch history dialog warning");
                         return;
                     }
-                    Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                    CustomDialog customDialog = new CustomDialog.Builder(context)
                             .setTitle(str("morphe_check_watch_history_domain_name_dialog_title"))
                             .setMessage(Html.fromHtml(str("morphe_check_watch_history_domain_name_dialog_message"),
                                     Html.FROM_HTML_MODE_LEGACY))
@@ -86,7 +83,7 @@ public class CheckWatchHistoryDomainNameResolutionPatch {
                                     () -> SharedYouTubeSettings.CHECK_WATCH_HISTORY_DOMAIN_NAME.save(false))
                             .build();
 
-                    Utils.showDialog(context, dialogPair.first, false, null);
+                    Utils.showDialog(context, customDialog.getDialog(), false, null);
                 });
             } catch (Exception ex) {
                 Logger.printException(() -> "checkDnsResolver failure", ex);

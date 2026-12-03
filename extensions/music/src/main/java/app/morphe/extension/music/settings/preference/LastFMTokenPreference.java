@@ -14,7 +14,6 @@ import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
@@ -125,7 +124,7 @@ public class LastFMTokenPreference extends Preference {
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         statusParams.topMargin = Dim.dp12;
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lastfm_token_title"))
                 .setCancelButton()
                 .setNeutralButton(loggedIn ? str("morphe_music_scrobbling_log_out") : null, loggedIn ? () -> {
@@ -136,8 +135,7 @@ public class LastFMTokenPreference extends Preference {
                 } : null)
                 .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
         Button loginBtn = CustomDialog.createButton(context,
                 str("morphe_music_lastfm_token_dialog_login"),
@@ -183,7 +181,7 @@ public class LastFMTokenPreference extends Preference {
         content.addView(status, statusParams);
 
         // CustomDialog layout order: [title, content, buttonContainer]. Insert before the buttons.
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

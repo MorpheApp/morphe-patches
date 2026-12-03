@@ -17,7 +17,6 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -206,7 +205,7 @@ public final class PlaylistTagsDialogs {
                 content.addView(tagSwitch);
             }
 
-            Pair<Dialog, LinearLayout> dialog = createDialog(context,
+            CustomDialog dialog = createDialog(context,
                     str("morphe_music_playlist_tags_filter_title"),
                     content,
                     () -> {
@@ -219,7 +218,7 @@ public final class PlaylistTagsDialogs {
                     () -> {},
                     str("morphe_music_manage"),
                     () -> showManagerDialog(context));
-            dialog.first.show();
+            dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showFilterDialog failure", ex);
         }
@@ -296,11 +295,11 @@ public final class PlaylistTagsDialogs {
                 }
             }
 
-            Pair<Dialog, LinearLayout> dialog = createDialog(context,
+            CustomDialog dialog = createDialog(context,
                     str("morphe_music_playlist_tags_manage_title"),
                     content, () -> {}, null, null, null);
-            managerDialog[0] = dialog.first;
-            dialog.first.show();
+            managerDialog[0] = dialog.getDialog();
+            dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showManagerDialog failure", ex);
         }
@@ -314,7 +313,7 @@ public final class PlaylistTagsDialogs {
         editText.setSingleLine(true);
         editText.setHint(str("morphe_music_playlist_tags_new_tag"));
 
-        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_playlist_tags_new_tag"))
                 .setEditText(editText)
                 .setOkButton(() -> {
@@ -327,8 +326,7 @@ public final class PlaylistTagsDialogs {
                     onCreated.accept(name);
                 })
                 .setCancelButton()
-                .build();
-        dialog.first.show();
+                .show();
     }
 
     private static void showEditTagDialog(Context context, String tag, Runnable onDone) {
@@ -336,7 +334,7 @@ public final class PlaylistTagsDialogs {
         editText.setSingleLine(true);
         editText.setText(tag);
 
-        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_playlist_tags_edit_tag_title"))
                 .setEditText(editText)
                 .setOkButton(str("morphe_rename"), () -> {
@@ -354,8 +352,7 @@ public final class PlaylistTagsDialogs {
                     PlaylistTagsPatch.reloadLibrary();
                     onDone.run();
                 })
-                .build();
-        dialog.first.show();
+                .show();
     }
 
     // endregion
@@ -439,11 +436,11 @@ public final class PlaylistTagsDialogs {
         return row;
     }
 
-    private static Pair<Dialog, LinearLayout> createDialog(Context context, String title, View content,
+    private static CustomDialog createDialog(Context context, String title, View content,
                                                            Runnable onOk, @Nullable Runnable onCancel,
                                                            @Nullable String neutralText,
                                                            @Nullable Runnable onNeutral) {
-        Pair<Dialog, LinearLayout> dialog = new CustomDialog.Builder(context)
+        CustomDialog dialog = new CustomDialog.Builder(context)
                 .setTitle(title)
                 .setOkButton(onOk)
                 .setCancelButton(onCancel)
@@ -456,7 +453,7 @@ public final class PlaylistTagsDialogs {
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         // Insert before the button row.
-        dialog.second.addView(scroll, dialog.second.getChildCount() - 1, scrollParams);
+        dialog.addContent(scroll, scrollParams);
         return dialog;
     }
 

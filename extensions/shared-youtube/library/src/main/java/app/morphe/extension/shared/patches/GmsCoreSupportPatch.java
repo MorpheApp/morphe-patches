@@ -31,8 +31,6 @@ import android.os.Process;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -204,13 +202,13 @@ public class GmsCoreSupportPatch {
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
             // Create the custom dialog.
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str(dialogMessageRef))
                     .setOkButton(str(positiveButtonTextRef), () -> onPositiveClickListener.onClick(null, 0))
                     .build();
 
-            Dialog dialog = dialogPair.first;
+            Dialog dialog = customDialog.getDialog();
 
             // Do not set cancelable too false to allow using back button to skip the action,
             // just in case the battery change can never be satisfied.
@@ -623,7 +621,7 @@ public class GmsCoreSupportPatch {
                 list.append(variant);
             }
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str("gms_core_dialog_conflict_message", list))
                     .setOkButton(str("gms_core_dialog_uninstall_text"),
@@ -633,7 +631,7 @@ public class GmsCoreSupportPatch {
                             () -> GMS_CORE_IGNORED_CONFLICTS.save(conflictsSignature))
                     .build();
 
-            Dialog dialog = dialogPair.first;
+            Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(true);
             Utils.showDialog(context, dialog);
         }, 100);
@@ -703,7 +701,7 @@ public class GmsCoreSupportPatch {
         // Use a delay to allow the activity to finish initializing.
         // Otherwise, if device is in dark mode the dialog is shown with wrong color scheme.
         Utils.runOnMainThreadDelayed(() -> {
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str("gms_core_dialog_outdated_message", installedVersion, latestVersion))
                     .setOkButton(str("morphe_settings_update"), () -> open(context, getGmsCoreDownload()))
@@ -712,7 +710,7 @@ public class GmsCoreSupportPatch {
                             () -> GMS_CORE_IGNORED_VERSION.save(latestVersion))
                     .build();
 
-            Dialog dialog = dialogPair.first;
+            Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(true);
             Utils.showDialog(context, dialog);
         }, 100);

@@ -12,16 +12,13 @@ package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.preference.EditTextPreference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -88,7 +85,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
 
     @Override
     protected boolean persistString(String value) {
-        if (!savesSetting) {
+        if (!savesSetting || setting == null) {
             return super.persistString(value);
         }
 
@@ -121,7 +118,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
 
             // Create custom dialog.
             String neutralButtonText = (setting != null) ? str("morphe_settings_reset") : null;
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(getTitle() != null ? getTitle().toString() : "")
                     .setEditText(editText)
                     .setOkButton(() -> {
@@ -148,7 +145,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
                     .build();
 
             // Show the dialog.
-            dialogPair.first.show();
+            customDialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }

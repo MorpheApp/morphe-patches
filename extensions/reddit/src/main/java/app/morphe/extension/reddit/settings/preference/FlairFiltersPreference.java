@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -59,19 +58,18 @@ public final class FlairFiltersPreference extends Preference {
         Context context = getContext();
         List<String> rules = FlairFiltersPatch.getRules(Settings.FLAIR_FILTERS.get());
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_flair_filters_title"))
                 .setMessage(rules.isEmpty() ? str("morphe_flair_filters_empty") : null)
                 .setOkButton(str("morphe_settings_add"), () -> showRuleDialog(rules, NEW_RULE, ""))
                 .setCancelButton()
                 .build();
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
 
         if (!rules.isEmpty()) {
             ListView listView = createListView(context, rules, dialog);
 
-            LinearLayout mainLayout = dialogPair.second;
-            mainLayout.addView(listView, mainLayout.getChildCount() - 1,
+            customDialog.addContent(listView,
                     new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
         }
 

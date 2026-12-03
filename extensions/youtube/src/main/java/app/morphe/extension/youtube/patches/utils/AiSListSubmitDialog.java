@@ -10,10 +10,7 @@ package app.morphe.extension.youtube.patches.utils;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.graphics.drawable.Drawable;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -114,7 +111,7 @@ public final class AiSListSubmitDialog {
             return;
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+        CustomDialog dialog = new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_aislist_submit_title"))
                 .setMessage(BulletPointPreference.formatIntoBulletPoints(
                         str("morphe_aislist_submit_dialog_message", handle)))
@@ -122,7 +119,7 @@ public final class AiSListSubmitDialog {
                 .setCancelButton()
                 .build();
 
-        Utils.showDialog(activity, dialogPair.first, false, null);
+        Utils.showDialog(activity, dialog.getDialog(), false, null);
     }
 
     private static void submit(String videoId, String handle, String username) {

@@ -9,11 +9,9 @@ package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -131,7 +129,7 @@ public class SettingsNamePreference extends CustomDialogListPreference {
         editTextParams.topMargin = Dim.dp16;
         contentLayout.addView(editText, editTextParams);
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
                 .setOkButton(() -> {
                     String newValue = selectedValue[0];
@@ -160,13 +158,12 @@ public class SettingsNamePreference extends CustomDialogListPreference {
                 .keepOpenOnNeutralClick()
                 .build();
 
-        LinearLayout mainLayout = dialogPair.second;
         LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
 
         // Insert content before the dialog button row.
-        mainLayout.addView(contentLayout, mainLayout.getChildCount() - 1, contentParams);
+        customDialog.addContent(contentLayout, contentParams);
 
-        dialogPair.first.show();
+        customDialog.show();
     }
 }

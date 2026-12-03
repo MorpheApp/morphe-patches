@@ -18,7 +18,6 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.preference.Preference;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -216,18 +215,17 @@ public class AppIconPatch {
         listView.setDividerHeight(0);
         listView.setAdapter(adapter);
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_app_icon_choose_title"))
                 .setCancelButton()
                 .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
         LinearLayout.LayoutParams listViewParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
 
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1, listViewParams);
+        customDialog.addContent(listView, listViewParams);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             dialog.dismiss();

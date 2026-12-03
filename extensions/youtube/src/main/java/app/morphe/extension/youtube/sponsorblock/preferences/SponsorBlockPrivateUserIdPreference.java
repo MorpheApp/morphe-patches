@@ -9,13 +9,10 @@ package app.morphe.extension.youtube.sponsorblock.preferences;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -80,7 +77,7 @@ public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPrefe
             editText.setText(initialValue);
             editText.setSelection(initialValue.length());
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(getTitle() != null ? getTitle().toString() : "")
                     .setEditText(editText)
                     .setOkButton(() -> {
@@ -99,8 +96,8 @@ public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPrefe
                     })
                     .build();
 
-            dialogPair.first.setCancelable(true);
-            dialogPair.first.show();
+            customDialog.getDialog().setCancelable(true);
+            customDialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }

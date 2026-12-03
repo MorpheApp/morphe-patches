@@ -9,14 +9,11 @@ package app.morphe.extension.youtube.sponsorblock.preferences;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockHelpers;
@@ -56,7 +53,7 @@ public class SponsorBlockApiUrlPreference extends Preference {
             editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
             editText.setText(Settings.SB_API_URL.get());
 
-            Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            new CustomDialog.Builder(context)
                     .setTitle(str("morphe_sb_api_url_title"))
                     .setEditText(editText)
                     .setOkButton(() -> {
@@ -73,9 +70,7 @@ public class SponsorBlockApiUrlPreference extends Preference {
                         Settings.SB_API_URL.resetToDefault();
                         Utils.showSnackbarLong(str("morphe_sb_api_url_reset"));
                     })
-                    .build();
-
-            dialogPair.first.show();
+                    .show();
             return true;
         });
     }

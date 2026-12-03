@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.settings.preference.ColorPickerPrefere
 import static app.morphe.extension.youtube.patches.LoopCountPatch.MAX_LOOP_COUNT;
 import static app.morphe.extension.youtube.patches.LoopCountPatch.MIN_LOOP_COUNT;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.RippleDrawable;
@@ -20,7 +19,6 @@ import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.OvalShape;
 import android.text.InputFilter;
 import android.text.InputType;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
@@ -308,7 +306,7 @@ public class LoopCountFlyoutButton {
                     editText.setSelection(editText.getText().length());
                 }
 
-                Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+                new CustomDialog.Builder(context)
                         .setTitle(str("morphe_loop_count_screen_title"))
                         .setMessage(str("morphe_loop_count_dialog_message",
                                 String.valueOf(MIN_LOOP_COUNT), String.valueOf(MAX_LOOP_COUNT)))
@@ -324,9 +322,7 @@ public class LoopCountFlyoutButton {
                             }
                         })
                         .setCancelButton()
-                        .build();
-
-                dialogPair.first.show();
+                        .show();
             } catch (Exception ex) {
                 Logger.printException(() -> "showInputDialog failure", ex);
             }

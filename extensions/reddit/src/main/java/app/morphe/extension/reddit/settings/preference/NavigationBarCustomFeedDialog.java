@@ -14,7 +14,6 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -125,7 +124,7 @@ final class NavigationBarCustomFeedDialog {
             listLayout.addView(row);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_navigation_bar_shortcut_custom_feed"))
                 .setOkButton(() -> {
                     String raw = input.getText() != null ? input.getText().toString() : "";
@@ -136,11 +135,10 @@ final class NavigationBarCustomFeedDialog {
                 })
                 .setCancelButton()
                 .build();
-        dialogRef[0] = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(container, mainLayout.getChildCount() - 1,
+        dialogRef[0] = customDialog.getDialog();
+        customDialog.addContent(container,
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        dialogPair.first.show();
+        customDialog.show();
     }
 
     private static LinearLayout buildFeedRow(

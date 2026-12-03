@@ -9,12 +9,10 @@ package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -131,8 +129,9 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         }
         update.run();
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .addContent(content)
                 .setOkButton(() -> {
                     for (int i = 0; i < settings.length; i++) {
                         if (pending[i] != settings[i].get()) {
@@ -151,10 +150,6 @@ public abstract class SeekBarsPreviewPreference extends Preference {
                     }
                 })
                 .keepOpenOnNeutralClick()
-                .build();
-
-        // Insert the content between the title (index 0) and the buttons (index 1).
-        dialogPair.second.addView(content, 1);
-        dialogPair.first.show();
+                .show();
     }
 }

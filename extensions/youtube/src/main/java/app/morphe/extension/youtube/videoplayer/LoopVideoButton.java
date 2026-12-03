@@ -21,7 +21,6 @@ import android.text.InputType;
 import android.text.Selection;
 import android.text.TextWatcher;
 import android.text.method.DigitsKeyListener;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -155,7 +154,7 @@ public class LoopVideoButton {
                     str("morphe_loop_video_range_hint_end"),
                     endPrefill);
 
-            Pair<Dialog, LinearLayout> result = new CustomDialog.Builder(context)
+            CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_loop_video_range_dialog_title"))
                     .setOkButton(str("morphe_set"), () -> applyRange(startField.getText().toString(),
                             endField.getText().toString(), videoLength))
@@ -167,11 +166,8 @@ public class LoopVideoButton {
                     })
                     .build();
 
-            Dialog dialog = result.first;
-            LinearLayout mainLayout = result.second;
-
-            // Insert the two time fields between title (index 0) and buttons (index 1).
-            mainLayout.addView(buildFieldsLayout(context, startField, endField), 1);
+            Dialog dialog = customDialog.getDialog();
+            customDialog.addContent(buildFieldsLayout(context, startField, endField));
 
             dialog.show();
         } catch (Exception ex) {

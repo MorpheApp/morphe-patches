@@ -282,8 +282,7 @@ public final class VOTBottomSheet {
                             .setTitle(str("morphe_vot_openrouter_not_configured_title"))
                             .setMessage(str("morphe_vot_openrouter_not_configured_message"))
                             .setOkButton()
-                            .build()
-                            .first.show();
+                            .show();
                     return;
                 }
                 Settings.VOT_TRANSLATION_SERVICE.save(value);

@@ -32,7 +32,6 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -54,16 +53,23 @@ import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
- * A utility class for creating a customizable dialog with a title, message or EditText, and up to three buttons (OK, Cancel, Neutral).
+ * A dialog with a title, content, and up to three buttons (OK, Cancel, Neutral), built with {@link Builder}.
  * The dialog supports themed colors, rounded corners, and dynamic button layout based on screen width. It is dismissible by default.
  */
-public class CustomDialog {
+public final class CustomDialog {
     private final Context context;
     private final Dialog dialog;
     private final LinearLayout mainLayout;
+    private final LinearLayout buttonContainer;
+    @Nullable
+    private Button okButton;
+    @Nullable
+    private Button cancelButton;
+    @Nullable
+    private Button neutralButton;
 
     /**
-     * Builds a custom dialog with a styled layout, including a title, message, buttons, and an optional EditText.
+     * Builds a custom dialog with a styled layout, including a title, content, and buttons.
      * The dialog's appearance adapts to the app's dark mode setting, with rounded corners and customizable button actions.
      * Buttons adjust dynamically to their text content and are arranged in a single row if they fit within 80% of the
      * screen width, with the Neutral button aligned to the left and OK/Cancel buttons centered on the right.
@@ -76,8 +82,14 @@ public class CustomDialog {
         private CharSequence title;
         @Nullable
         private CharSequence message;
+        private boolean messageSelectable;
         @Nullable
         private EditText editText;
+        /**
+         * Content in the order it is shown. A null view marks where the message and EditText go.
+         */
+        private final List<ContentView> content = new ArrayList<>();
+        private boolean hasTextContent;
         @Nullable
         private CharSequence okButtonText;
         @Nullable
@@ -105,6 +117,15 @@ public class CustomDialog {
          */
         public Builder setMessage(@Nullable CharSequence message) {
             this.message = message;
+            addTextContent();
+            return this;
+        }
+
+        /**
+         * Lets the user select and copy any part of the message.
+         */
+        public Builder setMessageSelectable() {
+            this.messageSelectable = true;
             return this;
         }
 
@@ -113,6 +134,30 @@ public class CustomDialog {
          */
         public Builder setEditText(@Nullable EditText editText) {
             this.editText = editText;
+            addTextContent();
+            return this;
+        }
+
+        private void addTextContent() {
+            if (!hasTextContent) {
+                hasTextContent = true;
+                content.add(new ContentView(null, null));
+            }
+        }
+
+        /**
+         * Adds a view below the content added before it, with the layout params it has,
+         * or at the full width of the dialog if it has none.
+         */
+        public Builder addContent(View view) {
+            return addContent(view, null);
+        }
+
+        /**
+         * Adds a view below the content added before it.
+         */
+        public Builder addContent(View view, @Nullable LinearLayout.LayoutParams params) {
+            content.add(new ContentView(view, params));
             return this;
         }
 
@@ -173,25 +218,22 @@ public class CustomDialog {
             return this;
         }
 
-        /**
-         * @return The Dialog and its main LinearLayout container.
-         */
-        public Pair<Dialog, LinearLayout> build() {
+        public CustomDialog build() {
             Logger.printDebug(() -> "Creating custom dialog with title: " + title);
-            CustomDialog customDialog = new CustomDialog(this);
-            return new Pair<>(customDialog.dialog, customDialog.mainLayout);
+            return new CustomDialog(this);
         }
 
         /**
          * Builds the dialog and shows it.
-         *
-         * @return The Dialog and its main LinearLayout container.
          */
-        public Pair<Dialog, LinearLayout> show() {
-            Pair<Dialog, LinearLayout> dialogPair = build();
-            dialogPair.first.show();
-            return dialogPair;
+        public CustomDialog show() {
+            CustomDialog customDialog = build();
+            customDialog.show();
+            return customDialog;
         }
+    }
+
+    private record ContentView(@Nullable View view, @Nullable LinearLayout.LayoutParams params) {
     }
 
     /**
@@ -218,9 +260,17 @@ public class CustomDialog {
         // Create main layout.
         mainLayout = createMainLayout();
         addTitle(builder.title);
-        addContent(builder.message, builder.editText);
-        addButtons(builder.okButtonText, builder.onOkClick, builder.onCancelClick, builder.neutralButtonText,
-                builder.onNeutralClick, builder.dismissDialogOnNeutralClick, builder.accentOkButton);
+        for (ContentView item : builder.content) {
+            if (item.view() == null) {
+                addTextContent(builder.message, builder.messageSelectable, builder.editText);
+            } else {
+                addContentAt(mainLayout.getChildCount(), item.view(), item.params());
+            }
+        }
+        buttonContainer = createButtonContainer(builder.okButtonText, builder.onOkClick, builder.onCancelClick,
+                builder.neutralButtonText, builder.onNeutralClick, builder.dismissDialogOnNeutralClick,
+                builder.accentOkButton);
+        mainLayout.addView(buttonContainer);
 
         // Set dialog content and window attributes.
         dialog.setContentView(mainLayout);
@@ -229,6 +279,76 @@ public class CustomDialog {
             Utils.setDialogWindowParameters(window, Gravity.CENTER, 0, 90, false);
             window.setWindowAnimations(android.R.style.Animation_Dialog);
         }
+    }
+
+    public Dialog getDialog() {
+        return dialog;
+    }
+
+    public Context getContext() {
+        return context;
+    }
+
+    public void show() {
+        dialog.show();
+    }
+
+    public void dismiss() {
+        dialog.dismiss();
+    }
+
+    /**
+     * Adds a view below the content, above the buttons, with the layout params it has,
+     * or at the full width of the dialog if it has none.
+     */
+    public void addContent(View view) {
+        addContent(view, null);
+    }
+
+    /**
+     * Adds a view below the content, above the buttons.
+     */
+    public void addContent(View view, @Nullable LinearLayout.LayoutParams params) {
+        addContentAt(mainLayout.indexOfChild(buttonContainer), view, params);
+    }
+
+    private void addContentAt(int index, View view, @Nullable LinearLayout.LayoutParams params) {
+        if (params == null) {
+            // Keeps the layout params the view already has.
+            mainLayout.addView(view, index);
+        } else {
+            mainLayout.addView(view, index, params);
+        }
+    }
+
+    /**
+     * @return The OK button, or null if the dialog has none.
+     */
+    @Nullable
+    public Button getOkButton() {
+        return okButton;
+    }
+
+    /**
+     * @return The Cancel button, or null if the dialog has none.
+     */
+    @Nullable
+    public Button getCancelButton() {
+        return cancelButton;
+    }
+
+    /**
+     * @return The Neutral button, or null if the dialog has none.
+     */
+    @Nullable
+    public Button getNeutralButton() {
+        return neutralButton;
+    }
+
+    private static LinearLayout.LayoutParams fullWidthParams() {
+        return new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     /**
@@ -272,10 +392,11 @@ public class CustomDialog {
     /**
      * Adds a message or EditText to the dialog within a ScrollView.
      *
-     * @param message  The message text to display (supports Spanned for HTML), or null if there is none.
-     * @param editText The EditText to include, or null if no EditText is needed.
+     * @param message           The message text to display (supports Spanned for HTML), or null if there is none.
+     * @param messageSelectable If the user can select and copy any part of the message.
+     * @param editText          The EditText to include, or null if no EditText is needed.
      */
-    private void addContent(CharSequence message, @Nullable EditText editText) {
+    private void addTextContent(CharSequence message, boolean messageSelectable, @Nullable EditText editText) {
         // Create content container (message/EditText) inside a ScrollView only if message or editText is provided.
         if (message == null && editText == null) return;
 
@@ -292,11 +413,9 @@ public class CustomDialog {
         if (editText != null) {
             if (message != null) {
                 // Above the field, outside its background.
-                LinearLayout.LayoutParams messageParams = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                LinearLayout.LayoutParams messageParams = fullWidthParams();
                 messageParams.setMargins(0, 0, 0, Dim.dp16);
-                mainLayout.addView(createMessageView(message), messageParams);
+                mainLayout.addView(createMessageView(message, messageSelectable), messageParams);
             }
 
             scrollView.setBackground(createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
@@ -310,14 +429,10 @@ public class CustomDialog {
             editText.setTextColor(ThemeUtils.getDialogTextColor());
             editText.setBackgroundColor(Color.TRANSPARENT);
             editText.setPadding(0, 0, 0, 0);
-            contentContainer.addView(editText, new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT));
+            contentContainer.addView(editText, fullWidthParams());
             // Message (if there is no EditText).
         } else {
-            contentContainer.addView(createMessageView(message), new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            contentContainer.addView(createMessageView(message, messageSelectable), fullWidthParams());
         }
 
         // Weight to take available space.
@@ -325,12 +440,11 @@ public class CustomDialog {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 0,
                 1.0f);
-        scrollView.setLayoutParams(params);
         // Add ScrollView to main layout only if content exist.
-        mainLayout.addView(scrollView);
+        mainLayout.addView(scrollView, params);
     }
 
-    private TextView createMessageView(CharSequence message) {
+    private TextView createMessageView(CharSequence message, boolean selectable) {
         TextView messageView = new TextView(context);
         // Supports Spanned (HTML).
         messageView.setText(message);
@@ -340,11 +454,14 @@ public class CustomDialog {
         if (message instanceof Spanned) {
             messageView.setMovementMethod(LinkMovementMethod.getInstance());
         }
+        if (selectable) {
+            messageView.setTextIsSelectable(true);
+        }
         return messageView;
     }
 
     /**
-     * Adds buttons to the dialog, arranging them dynamically based on their widths.
+     * Creates the buttons of the dialog, arranging them dynamically based on their widths.
      *
      * @param okButtonText                OK button text, or null to use the default "OK" string.
      * @param onOkClick                   Action for the OK button click.
@@ -353,42 +470,43 @@ public class CustomDialog {
      * @param onNeutralClick              Action for the Neutral button click, or null if no Neutral button.
      * @param dismissDialogOnNeutralClick If the dialog should dismiss on Neutral button click.
      */
-    private void addButtons(CharSequence okButtonText, Runnable onOkClick, Runnable onCancelClick,
-                            @Nullable CharSequence neutralButtonText, @Nullable Runnable onNeutralClick,
-                            boolean dismissDialogOnNeutralClick, boolean accentOkButton) {
-        // Button container.
-        LinearLayout buttonContainer = new LinearLayout(context);
-        buttonContainer.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams buttonContainerParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        buttonContainerParams.setMargins(0, Dim.dp16, 0, 0);
-        buttonContainer.setLayoutParams(buttonContainerParams);
+    private LinearLayout createButtonContainer(CharSequence okButtonText, Runnable onOkClick,
+                                               Runnable onCancelClick, @Nullable CharSequence neutralButtonText,
+                                               @Nullable Runnable onNeutralClick, boolean dismissDialogOnNeutralClick,
+                                               boolean accentOkButton) {
+        LinearLayout container = new LinearLayout(context);
+        container.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams containerParams = fullWidthParams();
+        containerParams.setMargins(0, Dim.dp16, 0, 0);
+        container.setLayoutParams(containerParams);
 
         List<Button> buttons = new ArrayList<>();
 
         // Create buttons in order: Neutral, Cancel, OK.
         if (neutralButtonText != null && onNeutralClick != null) {
-            buttons.add(createButton(context, dialog, neutralButtonText,
-                    onNeutralClick, false, dismissDialogOnNeutralClick));
+            neutralButton = createButton(context, dialog, neutralButtonText,
+                    onNeutralClick, false, dismissDialogOnNeutralClick);
+            buttons.add(neutralButton);
         }
         if (onCancelClick != null) {
             String localizedCancelString = ResourceUtils.getSystemStringByLocale("cancel",
                     BaseSettings.MORPHE_LANGUAGE.get().getLocale());
-            buttons.add(createButton(context, dialog, localizedCancelString,
-                    onCancelClick, false, true));
+            cancelButton = createButton(context, dialog, localizedCancelString,
+                    onCancelClick, false, true);
+            buttons.add(cancelButton);
         }
         if (onOkClick != null) {
             CharSequence localizedOkString = okButtonText != null ? okButtonText
                     : ResourceUtils.getSystemStringByLocale("ok",
                     BaseSettings.MORPHE_LANGUAGE.get().getLocale());
-            buttons.add(createButton(context, dialog, localizedOkString,
-                    onOkClick, accentOkButton, true));
+            okButton = createButton(context, dialog, localizedOkString,
+                    onOkClick, accentOkButton, true);
+            buttons.add(okButton);
         }
 
         // Handle button layout.
-        layoutButtons(buttonContainer, buttons);
-        mainLayout.addView(buttonContainer);
+        layoutButtons(container, buttons);
+        return container;
     }
 
     /**

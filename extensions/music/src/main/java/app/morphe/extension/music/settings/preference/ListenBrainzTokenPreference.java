@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
@@ -110,7 +109,7 @@ public class ListenBrainzTokenPreference extends Preference {
         status.setTextColor(ThemeUtils.getAppForegroundColor());
         status.setVisibility(View.GONE);
 
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_listenbrainz_token_title"))
                 .setOkButton(str("morphe_settings_save"), () -> {
                     String token = tokenInput.getText().toString().trim();
@@ -141,8 +140,7 @@ public class ListenBrainzTokenPreference extends Preference {
                 } : null)
                 .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
         Button getBtn = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
@@ -205,7 +203,7 @@ public class ListenBrainzTokenPreference extends Preference {
         content.addView(status, statusParams);
 
         // CustomDialog layout order: [title, buttonContainer]. Insert custom content before the buttons.
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

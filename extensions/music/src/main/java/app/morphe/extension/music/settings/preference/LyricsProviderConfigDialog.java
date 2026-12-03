@@ -13,7 +13,6 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.text.InputType;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -257,7 +256,7 @@ final class LyricsProviderConfigDialog {
     }
 
     /**
-     * The prompt box and the setting behind it; a no-op pair when the service takes no prompt.
+     * The prompt box and the setting behind it; a no-op customDialog when the service takes no prompt.
      */
         private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
 
@@ -320,7 +319,7 @@ final class LyricsProviderConfigDialog {
     static Dialog createDialog(Activity context, String title, LinearLayout content,
                                Runnable save, Runnable reset,
                                @Nullable Validator... validators) {
-        final Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(context)
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(title)
                 .setOkButton(str("morphe_settings_save"), () -> {
                     if (validators != null) {
@@ -341,15 +340,14 @@ final class LyricsProviderConfigDialog {
                 })
                 .build();
 
-        final Dialog dialog = pair.first;
-        final LinearLayout mainLayout = pair.second;
+        final Dialog dialog = customDialog.getDialog();
         final ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1, scrollParams);
+        customDialog.addContent(scrollView, scrollParams);
         return dialog;
     }
 
@@ -376,7 +374,7 @@ final class LyricsProviderConfigDialog {
                     new CustomDialog.Builder(context)
                             .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
                             .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
-                            .setOkButton(() -> { })
+                            .setOkButton()
                             .show();
                 } catch (WindowManager.BadTokenException ex) {
                     Logger.printException(() -> "Could not show the connection test result", ex);

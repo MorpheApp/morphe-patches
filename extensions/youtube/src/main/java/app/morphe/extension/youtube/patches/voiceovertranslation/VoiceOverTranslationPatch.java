@@ -12,15 +12,12 @@ import static app.morphe.extension.youtube.patches.voiceovertranslation.Transcri
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_OPENROUTER;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Intent;
 import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -76,12 +73,12 @@ public class VoiceOverTranslationPatch {
         if (activity == null) return;
         if (Settings.VOT_OPENROUTER_API_KEY.get().trim().isEmpty()) return;
         if (Settings.VOT_HIDE_EXPORT_WARNING.get()) return;
-        Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(activity)
+        CustomDialog customDialog = new CustomDialog.Builder(activity)
                 .setMessage(str("morphe_vot_export_api_key_warning"))
                 .setOkButton()
                 .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.VOT_HIDE_EXPORT_WARNING.save(true))
                 .build();
-        Utils.showDialog(activity, dialogPair.first, false, null);
+        Utils.showDialog(activity, customDialog.getDialog(), false, null);
     }
 
     public static class MyMemoryServiceAvailability implements Setting.Availability {
@@ -921,7 +918,7 @@ public class VoiceOverTranslationPatch {
     private static void showOpenRouterCreditsDialog(Activity activity) {
         Utils.verifyOnMainThread();
         try {
-            Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(activity)
+            new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_vot_openrouter_credits_title"))
                     .setMessage(str("morphe_vot_openrouter_credits_message"))
                     .setOkButton()
@@ -934,8 +931,7 @@ public class VoiceOverTranslationPatch {
                             logError(() -> "Failed to open openrouter.ai", ex);
                         }
                     })
-                    .build();
-            pair.first.show();
+                    .show();
         } catch (Exception ex) {
             logError(() -> "showOpenRouterCreditsDialog failure", ex);
         }
@@ -984,12 +980,11 @@ public class VoiceOverTranslationPatch {
                 message = str("morphe_vot_mymemory_quota_next_available", nextAvailableAt)
                         + "\n\n" + message;
             }
-            Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(activity)
+            new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_vot_mymemory_quota_title"))
                     .setMessage(message)
                     .setOkButton()
-                    .build();
-            pair.first.show();
+                    .show();
         } catch (Exception ex) {
             logError(() -> "showMyMemoryQuotaDialog failure", ex);
         }
@@ -998,14 +993,13 @@ public class VoiceOverTranslationPatch {
     private static void showHttpErrorDialog(Activity activity, int statusCode) {
         Utils.verifyOnMainThread();
         try {
-            Pair<Dialog, LinearLayout> pair = new CustomDialog.Builder(activity)
+            new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_vot_http_error_title"))
                     .setMessage(str("morphe_vot_http_error_message", statusCode))
-                    .setOkButton(() -> { })
+                    .setOkButton()
                     .setNeutralButton(str("morphe_do_not_show_again"),
                             () -> Settings.VOT_SHOW_HTTP_ERROR_DIALOG.save(false))
-                    .build();
-            pair.first.show();
+                    .show();
         } catch (Exception ex) {
             logError(() -> "showHttpErrorDialog failure", ex);
         }

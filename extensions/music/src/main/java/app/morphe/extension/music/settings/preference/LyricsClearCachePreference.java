@@ -19,7 +19,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -129,16 +128,15 @@ public class LyricsClearCachePreference extends Preference {
             return;
         }
         try {
-            final Pair<Dialog, LinearLayout> dialogPair = new CustomDialog.Builder(context)
+            final CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_music_lyrics_clear_cache_title"))
                     .setOkButton(str("morphe_settings_close"), () -> { })
                     .setNeutralButton(str("morphe_music_lyrics_cache_clear_all_title"), () -> { })
                     .keepOpenOnNeutralClick()
                     .build();
 
-            final Dialog dialog = dialogPair.first;
+            final Dialog dialog = customDialog.getDialog();
             dialog.setOnDismissListener(d -> dialogOpen = false);
-            final LinearLayout mainLayout = dialogPair.second;
 
             final LinearLayout cardsContainer = new LinearLayout(context);
             cardsContainer.setOrientation(LinearLayout.VERTICAL);
@@ -164,10 +162,9 @@ public class LyricsClearCachePreference extends Preference {
             scrollView.addView(cardsContainer);
             LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
-            mainLayout.addView(scrollView, Math.max(0, mainLayout.getChildCount() - 1), scrollParams);
+            customDialog.addContent(scrollView, scrollParams);
 
-            final Button clearAllBtn = ThemedInput.findButton(
-                    mainLayout, str("morphe_music_lyrics_cache_clear_all_title"));
+            final Button clearAllBtn = customDialog.getNeutralButton();
 
             final CacheStats[] currentStats = {initialStats};
             final boolean[] confirmOpen = {false};
@@ -300,8 +297,8 @@ public class LyricsClearCachePreference extends Preference {
                             }
                         });
                     })
-                    .setCancelButton(() -> { })
-                    .build().first;
+                    .setCancelButton()
+                    .build().getDialog();
             confirmDialog.setOnDismissListener(d -> confirmOpen[0] = false);
             confirmDialog.show();
         } catch (WindowManager.BadTokenException ex) {
