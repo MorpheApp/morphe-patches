@@ -95,6 +95,7 @@ message VideoWithContextModel {
 
 message VideoWithContextData {
     VideoData videoData = 1;
+    int32 collectionStack = 38; // Non zero for playlists and mixes.
 }
 
 message VideoData {
@@ -261,6 +262,7 @@ message ViewRepliesButtonViewModel {
 message LockupViewModel {
     ContentImage contentImage = 2;
     LockupMetadata metadata = 3;
+    int32 contentType = 5; // 1 is a video. Mixes and playlists have other values.
 }
 
 message ContentImage {

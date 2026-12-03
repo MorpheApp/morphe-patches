@@ -1851,4 +1851,11 @@ public class Settings extends SharedYouTubeSettings {
                 20, LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT, 20, "", 1,
                 StringRef.sf("morphe_no_limit")));
     }
+
+    // Local learning. The profile never leaves the device.
+    public static final BooleanSetting LOCAL_LEARNING = new BooleanSetting("morphe_local_learning", FALSE, true);
+    public static final BooleanSetting LOCAL_LEARNING_HIDE_HOME = new BooleanSetting("morphe_local_learning_hide_home", FALSE, parent(LOCAL_LEARNING));
+    public static final IntegerSetting LOCAL_LEARNING_STRICTNESS = new IntegerSetting("morphe_local_learning_strictness", 3, parent(LOCAL_LEARNING_HIDE_HOME));
+    public static final IntegerSetting LOCAL_LEARNING_MIN_VIDEOS = new IntegerSetting("morphe_local_learning_min_videos", 10, parent(LOCAL_LEARNING_HIDE_HOME));
+    public static final BooleanSetting LOCAL_LEARNING_ERASE = new BooleanSetting("morphe_local_learning_erase", FALSE, true, parent(LOCAL_LEARNING));
 }
