@@ -306,11 +306,6 @@ public final class MinimalMiniplayerPatch {
     private static int bottomUiHeight;
 
     /**
-     * Do not set it to 1.00f, otherwise it will cause artifacts (e.g: with the controls fading).
-     */
-    private static final float maxDragProgress = 0.95f;
-
-    /**
      * The last title and channel shown, kept while a new video has not loaded its own yet.
      */
     private static String videoTitle = "";
@@ -577,12 +572,12 @@ public final class MinimalMiniplayerPatch {
                                             }
                                         }
 
-                                        if (morphFrom.equals(morphTo)) {
+                                        // The slide can end in the bar. The contents are then already faded in,
+                                        // otherwise the morph fades them in, even with no shape left to animate.
+                                        if (afterSlide && morphFrom.equals(morphTo)) {
                                             setBounds(controller, morphTo);
                                             updateVideoClip();
-                                            if (afterSlide) {
-                                                setContentAlpha(1f);
-                                            }
+                                            setContentAlpha(1f);
                                         } else {
                                             morphFadeFrom = afterSlide ? slideContentAlpha : 0f;
                                             setContentAlpha(morphFadeFrom);
@@ -751,10 +746,11 @@ public final class MinimalMiniplayerPatch {
             if (getCurrent == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED) {
                 barBoundsFor(dockedBounds, false);
 
+                // The player follows the drag all the way to the bar.
                 final int maxDragTop = barBounds.top > 0 ? barBounds.top : dockedBounds.top;
                 final float progress = maxDragTop > 0
-                        ? Math.min(maxDragProgress, Math.max(0.0f, (float) original.top / maxDragTop))
-                        : maxDragProgress;
+                        ? Math.min(1.0f, Math.max(0.0f, (float) original.top / maxDragTop))
+                        : 1.0f;
 
                 // YouTube slides from where it rests at the bottom, which is what the progress
                 // is measured against, but a bar moved to the top grows from there.
