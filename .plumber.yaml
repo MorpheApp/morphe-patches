@@ -1,0 +1,35 @@
+# Plumber configuration. Only the differences from the built-in defaults are
+# written here, everything else inherits them.
+extends: plumber:default
+
+github:
+  controls:
+    # The third-party actions the workflows use on purpose.
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        # Caches Gradle in the build, Crowdin pull and release jobs.
+        - burrunan/gradle-cache-action
+        # Cuts the release in release.yml.
+        - cycjimmy/semantic-release-action
+        # Pushes and pulls the translations in the two Crowdin workflows.
+        - crowdin/github-action
+    # Plumber v0.7.24 added this check: tags must be protected by a ruleset.
+    # The one tag ruleset of this repository covers refs/tags/main and not
+    # the release tags, a setting only an admin can change, so the check is
+    # off here. Delete these lines once the release tags are protected.
+    # https://getplumber.io/docs/cli/issues/ISSUE-510
+    tagMustBeProtected:
+      enabled: false
+    # These owners' actions run by their major tags on purpose (the lockfile
+    # was declined for now), so their tags are accepted here. Delete these
+    # lines once the actions are pinned by commit or recorded in a lockfile.
+    # https://getplumber.io/docs/cli/issues/ISSUE-701
+    actionsMustBePinnedByCommitSha:
+      trustedOwners:
+        - actions
+        - github
+        - dependabot
+        - burrunan
+        - cycjimmy
+        - crowdin
