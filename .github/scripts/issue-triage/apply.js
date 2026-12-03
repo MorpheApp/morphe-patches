@@ -8,6 +8,7 @@ const {
   LABEL_QUESTION,
   LABEL_BUG,
   LABEL_FEATURE,
+  LABEL_EXPERIMENTAL,
   MISSING_INFO_MARKER,
   VERSION_CLOSE_MARKER,
   POSSIBLE_DUPLICATE_PREFIX,
@@ -218,6 +219,15 @@ module.exports = async ({ github, getOctokit, context, core }) => {
         run: () => removeLabelIfPresent(github, owner, repo, issueNumber, otherLabel),
       });
     }
+  }
+
+  // Bug reports for an experimental app version, found by check-template.js.
+  if (process.env.EXPERIMENTAL === 'true' && !labels.includes(LABEL_EXPERIMENTAL)) {
+    actions.push({
+      description: `Add label: ${LABEL_EXPERIMENTAL}`,
+      run: () =>
+        github.rest.issues.addLabels({ owner, repo, issue_number: issueNumber, labels: [LABEL_EXPERIMENTAL] }),
+    });
   }
 
   // Duplicates. A sure duplicate is closed without a comment, after the other changes.
