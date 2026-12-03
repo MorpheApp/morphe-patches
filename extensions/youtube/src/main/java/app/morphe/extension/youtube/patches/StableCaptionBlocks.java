@@ -4,8 +4,10 @@
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
+
 package app.morphe.extension.youtube.patches;
 
+import android.annotation.SuppressLint;
 import android.graphics.text.LineBreaker;
 import android.os.Build;
 import android.text.Layout;
@@ -15,7 +17,6 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-import android.annotation.SuppressLint;
 import androidx.annotation.Nullable;
 
 import org.w3c.dom.Document;

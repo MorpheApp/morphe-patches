@@ -7,6 +7,7 @@
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
+
 package app.morphe.patches.youtube.layout.shortsnoresume
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
