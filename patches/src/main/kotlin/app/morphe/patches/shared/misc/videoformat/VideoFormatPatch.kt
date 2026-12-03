@@ -96,6 +96,7 @@ internal fun videoFormatPatch(
             }
         }
 
+        DbgPlayerErrorFingerprint.methodOrNull?.addInstructions(0, "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->dbgPlayerError(Ljava/lang/Object;)V") // DBG
         adaptiveFormatMethod = WeakReference(HookAdaptiveFormatsFingerprint.method)
     }
 }

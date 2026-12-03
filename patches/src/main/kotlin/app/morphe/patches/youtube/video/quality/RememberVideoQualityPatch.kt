@@ -741,5 +741,35 @@ val rememberVideoQualityPatch = patch {
                 }
             }
         }
+
+        // When a video loaded online has an offline copy, the player plays only the streams of the copy,
+        // so the quality menu has only its quality and the default quality is not used.
+        // The offline copies that YouTube saved by itself, without the user downloading the video,
+        // are not used for the videos loaded online, such as some Shorts on some accounts.
+        // The method returns the player response loaded online when there is no offline copy.
+        val offlineVideoOriginField = offlineVideoConstructorFingerprint(
+            OfflineVideoLookupFingerprint.method.returnType
+        ).instructionMatches.first().getFieldAccessed()
+
+        offlineVideoPlayerResponseFingerprint(OfflineVideoLookupFingerprint.method).let {
+            it.method.apply {
+                val moveResultIndex = it.instructionMatches.last().index
+                val offlineVideoRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                addInstructions(
+                    moveResultIndex + 1,
+                    """
+                        if-eqz v$offlineVideoRegister, :use_offline_video
+                        iget-object t0, v$offlineVideoRegister, $offlineVideoOriginField
+                        invoke-static { t0 }, $EXTENSION_CLASS->ignoreOfflineVideo(Ljava/lang/Enum;)Z
+                        move-result t0
+                        if-eqz t0, :use_offline_video
+                        const/4 v$offlineVideoRegister, 0x0
+                        :use_offline_video
+                        nop
+                    """
+                )
+            }
+        }
     }
 }
