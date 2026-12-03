@@ -22,6 +22,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.support.v7.widget.RecyclerView;
 import android.text.TextUtils;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
@@ -121,6 +122,8 @@ public final class FeedVideoActionsPatch {
     /** Allowed overlap of the video details and the thumbnail. */
     private static final int THUMBNAIL_OVERLAP_DP = 8;
     private static final int MENU_BUTTON_MIN_DP = 20;
+    /** The cards of a shelf that scrolls horizontally, such as the news shelf, have a menu button of 18 dp. */
+    private static final int SHELF_MENU_BUTTON_MIN_DP = 16;
     private static final int MENU_BUTTON_MAX_DP = 72;
     /**
      * The menu button is in the end part of the video: the right part, or the left part
@@ -610,7 +613,9 @@ public final class FeedVideoActionsPatch {
         rect.set(0, 0, view.getWidth(), view.getHeight());
         root.offsetDescendantRectToMyCoords(view, rect);
 
-        final int min = dp(root, MENU_BUTTON_MIN_DP);
+        final boolean shelfCard = root.getParent() instanceof View list
+                && (list.canScrollHorizontally(1) || list.canScrollHorizontally(-1));
+        final int min = dp(root, shelfCard ? SHELF_MENU_BUTTON_MIN_DP : MENU_BUTTON_MIN_DP);
         final int max = dp(root, MENU_BUTTON_MAX_DP);
         final int width = root.getWidth();
         // The channel avatar has the same size, at the start side.
@@ -934,7 +939,9 @@ public final class FeedVideoActionsPatch {
                     bestMatch[0] = child;
                 }
             }
-            if (child instanceof ViewGroup childGroup
+            // The buttons of a list in the card, such as the cards of a shelf, are of its items.
+            if (child instanceof ViewGroup childGroup && !(child instanceof RecyclerView)
+                    && !FeedVideoCardsPatch.isHorizontalList(child)
                     && findMenuButton(root, childGroup, learned, videoTexts, rect, bestMatch, sideThumbnail)) {
                 return true;
             }
