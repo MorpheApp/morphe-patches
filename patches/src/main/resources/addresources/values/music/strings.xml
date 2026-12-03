@@ -1167,4 +1167,30 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_smart_loudness_auto_limit">Reduce distortion automatically</string>
     <string name="morphe_music_smart_loudness_auto_limit_summary">Limits the boost to +2 dB. A higher boost without this needs to be confirmed</string>
     <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$d dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
+
+    <!-- interaction.downloads.smartDownloadsPatch -->
+    <string name="morphe_smart_downloads_screen_title">Smart Downloads</string>
+    <string name="morphe_smart_downloads_screen_summary">Automatically cache frequently played songs</string>
+    <string name="morphe_smart_downloads_enabled_title">Enable Smart Downloads</string>
+    <string name="morphe_smart_downloads_play_threshold_title">Play count threshold</string>
+    <string name="morphe_smart_downloads_play_threshold_summary">Number of valid plays before caching a song</string>
+    <string name="morphe_smart_downloads_max_songs_title">Max cached songs</string>
+    <string name="morphe_smart_downloads_max_songs_summary">Maximum number of smart-cached songs (minimum 40)</string>
+    <string name="morphe_smart_downloads_max_storage_mb_title">Max cache storage</string>
+    <string name="morphe_smart_downloads_max_storage_mb_summary">Storage budget for smart-cached songs (minimum 250 MB)</string>
+    <string name="morphe_smart_downloads_optimization_mode_title">Storage optimization mode</string>
+    <string name="morphe_smart_downloads_optimization_mode_summary">Balance between storage savings and song availability</string>
+    <string name="morphe_smart_downloads_cleanup_mode_title">Usage-based cleanup mode</string>
+    <string name="morphe_smart_downloads_cleanup_mode_summary">Controls how inactive low-engagement tracks are removed</string>
+    <string name="morphe_smart_downloads_inactivity_days_title">Auto-remove inactive songs</string>
+    <string name="morphe_smart_downloads_inactivity_days_summary">Remove cached songs not played within the selected period</string>
+    <string name="morphe_smart_downloads_repersonalize_days_title">Periodic re-personalization</string>
+    <string name="morphe_smart_downloads_repersonalize_days_summary">Periodically reset non-pinned smart cache entries</string>
+    <string name="morphe_smart_downloads_wifi_only_title">Wi-Fi only</string>
+    <string name="morphe_smart_downloads_like_boost_title">Instant cache on Like</string>
+    <string name="morphe_smart_downloads_battery_guard_title">Pause on low battery (&lt;15%)</string>
+    <string name="morphe_smart_downloads_status_title">Smart Cache status</string>
+    <string name="morphe_smart_downloads_status_summary">Tap to view or refresh Smart Cache status</string>
+    <string name="morphe_smart_downloads_repersonalize_now_title">Re-personalize / Clear Smart Cache</string>
+    <string name="morphe_smart_downloads_repersonalize_now_summary">Clear non-pinned cached songs and rebuild from upcoming plays</string>
 </resources>
