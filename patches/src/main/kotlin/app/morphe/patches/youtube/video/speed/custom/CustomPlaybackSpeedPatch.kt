@@ -20,6 +20,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
@@ -333,6 +334,46 @@ internal val customPlaybackSpeedPatch = patch(
             methodName = "onSeekEduOverlayLoaded",
             overrideSpan = true
         )
+
+        // endregion
+
+        // region Duplicate tap and hold speed overlay.
+
+        // The player keeps one overlay per key in each of its two overlay layers. Online videos add the
+        // overlay that shows the speed while the player is held to the layer the app keeps across videos,
+        // and saved videos played without a connection add their own to the layer cleared for each video.
+        // A saved video played after an online video then shows the speed twice.
+        PlayerOverlayLayersFingerprint.instructionMatches.let { matches ->
+            val firstLayerField = matches[0].fieldReference
+            val secondLayerField = matches[2].fieldReference
+
+            AddPlayerOverlaysFingerprint.let {
+                val containsOverlayMethod = it.classDef.addMethod(
+                    name = "patch_containsOverlay",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    returnType = "Z",
+                    parameters = listOf("Ljava/util/Set;", "Ljava/lang/Object;"),
+                    smali = """
+                        iget-object v0, p0, $firstLayerField
+                        iget-object v1, p0, $secondLayerField
+                        invoke-static { p1, p2, v0, v1 }, $EXTENSION_CLASS->containsOverlay(Ljava/util/Set;Ljava/lang/Object;Ljava/util/Map;Ljava/util/Map;)Z
+                        move-result v0
+                        return v0
+                    """
+                )
+
+                it.method.apply {
+                    val containsMatch = it.instructionMatches.last()
+                    val keysRegister = containsMatch.instruction.registersUsed[0]
+                    val keyRegister = containsMatch.instruction.registersUsed[1]
+
+                    replaceInstruction(
+                        containsMatch.index,
+                        "invoke-direct { p0, v$keysRegister, v$keyRegister }, $containsOverlayMethod"
+                    )
+                }
+            }
+        }
 
         // endregion
 

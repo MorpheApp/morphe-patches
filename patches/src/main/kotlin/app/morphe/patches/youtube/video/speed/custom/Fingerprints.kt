@@ -11,6 +11,7 @@
 package app.morphe.patches.youtube.video.speed.custom
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.OpcodesFilter
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -157,5 +158,62 @@ internal object AudioOffloadEnabledFingerprint : Fingerprint(
         Opcode.INVOKE_VIRTUAL,
         Opcode.MOVE_RESULT_OBJECT,
         Opcode.IGET_BOOLEAN
+    )
+)
+
+private const val PLAYER_OVERLAYS_LAYOUT_CLASS =
+    "Lcom/google/android/apps/youtube/app/common/player/overlay/YouTubePlayerOverlaysLayout;"
+
+/**
+ * Adds the overlays of a player response to the player. The player has two layers of overlays,
+ * each a map from the overlay key to the overlay, and each layer is added with its own call.
+ */
+internal object PlayerOverlayLayersFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = PLAYER_OVERLAYS_LAYOUT_CLASS,
+            type = "Ljava/util/Map;"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = PLAYER_OVERLAYS_LAYOUT_CLASS,
+            parameters = listOf("Ljava/util/List;", "Ljava/util/Map;"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = PLAYER_OVERLAYS_LAYOUT_CLASS,
+            type = "Ljava/util/Map;",
+            location = MatchAfterWithin(10)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = PLAYER_OVERLAYS_LAYOUT_CLASS,
+            parameters = listOf("Ljava/util/List;", "Ljava/util/Map;"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Adds overlays to one layer of the player, skipping the overlays whose key the layer already has.
+ */
+internal object AddPlayerOverlaysFingerprint : Fingerprint(
+    definingClass = PLAYER_OVERLAYS_LAYOUT_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/util/List;", "Ljava/util/Map;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            smali = "Ljava/util/Map;->keySet()Ljava/util/Set;"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            smali = "Ljava/util/Set;->contains(Ljava/lang/Object;)Z"
+        )
     )
 )

@@ -41,6 +41,8 @@ import android.widget.TextView;
 
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -125,6 +127,11 @@ public class CustomPlaybackSpeedPatch {
      * Tap and hold speed label.
      */
     private static final String tapAndHoldEduText = str("speedmaster_edu_text");
+
+    /**
+     * Key of the player overlay that shows the playback speed while the player is held.
+     */
+    private static final String HOLD_SPEED_OVERLAY_KEY = "player_overlay_player_seek_edu";
 
     /**
      * Custom playback speeds.
@@ -234,6 +241,39 @@ public class CustomPlaybackSpeedPatch {
         }
 
         return original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called for each overlay the player adds to one of its two overlay layers, which skips the overlays
+     * whose key the layer already has. Online videos add the overlay that shows the speed while the player
+     * is held to the layer the app keeps across videos, and saved videos played without a connection add
+     * their own to the other layer. A saved video played after an online video then shows the speed twice,
+     * so the speed overlay is skipped if either layer has it.
+     *
+     * @param layerKeys           Keys of the overlays of the layer the overlay is added to.
+     * @param key                 Key of the overlay.
+     * @param firstLayerOverlays  Overlays of one layer, by key.
+     * @param secondLayerOverlays Overlays of the other layer, by key.
+     * @return If the overlay is not added.
+     */
+    public static boolean containsOverlay(Set<?> layerKeys, Object key,
+                                          Map<?, ?> firstLayerOverlays, Map<?, ?> secondLayerOverlays) {
+        try {
+            if (layerKeys.contains(key)) {
+                return true;
+            }
+
+            if (HOLD_SPEED_OVERLAY_KEY.equals(key)
+                    && (firstLayerOverlays.containsKey(key) || secondLayerOverlays.containsKey(key))) {
+                Logger.printDebug(() -> "Skipping duplicate hold speed overlay");
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "containsOverlay failure", ex);
+        }
+        return false;
     }
 
     private static void showInvalidCustomSpeedToast() {
