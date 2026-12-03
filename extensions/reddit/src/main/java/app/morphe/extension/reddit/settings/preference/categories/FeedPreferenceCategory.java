@@ -27,6 +27,7 @@ import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
 import app.morphe.extension.reddit.patches.HideInteractivePostsPatch;
 import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
+import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
@@ -63,6 +64,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
+                HidePostHeaderElementsPatch.isPatchIncluded() ||
                 ShowFlairsInHomeFeedPatch.isPatchIncluded() ||
                 AlwaysShowHidePatch.isPatchIncluded() ||
                 HideInteractivePostsPatch.isPatchIncluded() ||
@@ -193,6 +195,29 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new CustomDialogListPreference(
                     context,
                     Settings.VIEW_COUNT
+            ));
+        }
+
+        if (HidePostHeaderElementsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_FEED_POST_USERNAME
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_FEED_POST_USER_AVATAR
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_FEED_POST_SUBREDDIT_ICON
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_FEED_POST_MOD_BADGE
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_FEED_POST_HEADER
             ));
         }
 
