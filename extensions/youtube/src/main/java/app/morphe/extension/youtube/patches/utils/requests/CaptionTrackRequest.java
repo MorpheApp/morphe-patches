@@ -45,11 +45,10 @@ public final class CaptionTrackRequest {
     private static final long DEFAULT_EVENT_DURATION_MILLISECONDS = 2_000;
 
     /**
-     * @param url          Timedtext url of the track.
-     * @param automatic    If the track is auto-generated.
-     * @param translatable If the track can be machine translated with a {@code tlang} parameter.
+     * @param url       Timedtext url of the track.
+     * @param automatic If the track is auto-generated.
      */
-    public record Track(String url, String languageCode, boolean automatic, boolean translatable) {
+    public record Track(String url, String languageCode, boolean automatic) {
         /**
          * @return If the track is an AI enhanced variant of an auto-generated track.
          */
@@ -68,23 +67,13 @@ public final class CaptionTrackRequest {
         }
 
         /**
-         * Mirrors how YouTube picks the track that the transcript panel opens with, so a copied
-         * transcript matches the panel, and the Shorts, which have no panel, use the same track.
+         * The track the transcript panel opens with, which YouTube picks on its servers:
+         * an uploaded track of the app language, otherwise the default track.
+         * Auto-generated tracks of the app language are skipped, because AI dubbed videos have
+         * one for every dubbed language while the panel shows the original language.
          * <p>
-         * YouTube picks the track on its servers. It was seen to pick (2026-12, YouTube 21.30):
-         * <ol>
-         *   <li>An uploaded track of the app language.</li>
-         *   <li>Otherwise the default caption track.</li>
-         * </ol>
-         * Auto-generated tracks of the app language are not picked, because AI dubbed videos have an
-         * auto-generated track for every dubbed language, and the panel shows the original language.
-         * <p>
-         * A language selected in the menu of the panel is not followed. The panel loads its
-         * transcript with a {@code get_panel} request (panel id {@code PAmodern_transcript_view}),
-         * and after a selection the request only has a server token, without the language.
-         * Following the selection would need the transcript from the response of that request,
-         * such as by hooking the parsing of the response, which is internal to the panel and was
-         * not tested across versions.
+         * A language selected in the panel menu is not followed. The panel then requests the
+         * transcript with only a server token, so the language is not known here.
          *
          * @return The track, or null if there are no tracks.
          */
@@ -164,8 +153,7 @@ public final class CaptionTrackRequest {
                 tracks.add(new Track(
                         track.getString("baseUrl"),
                         track.getString("languageCode"),
-                        "asr".equals(track.optString("kind")),
-                        track.optBoolean("isTranslatable")
+                        "asr".equals(track.optString("kind"))
                 ));
             }
         }
@@ -191,7 +179,7 @@ public final class CaptionTrackRequest {
     /**
      * Must be called off the main thread.
      *
-     * @param trackUrl Url of a {@link Track}, optionally with a {@code tlang} parameter.
+     * @param trackUrl Url of a {@link Track}.
      * @return Caption events with text.
      */
     public static List<Line> fetchLines(String trackUrl) throws IOException, JSONException {
