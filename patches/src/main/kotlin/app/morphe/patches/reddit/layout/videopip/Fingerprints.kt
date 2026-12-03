@@ -27,7 +27,6 @@ private const val FULL_BLEED_CHROME_STATE_CLASS = "Lcom/reddit/fullbleedplayer/u
 internal object UserLeaveHintFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/legacyactivity/",
     name = "onUserLeaveHint",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf(),
     filters = listOf(

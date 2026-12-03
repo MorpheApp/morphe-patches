@@ -309,7 +309,8 @@ internal object LeaveIncognitoModeScreenCreateViewFingerprint : Fingerprint(
 
 /** The active user component is recreated when Reddit switches sessions. */
 internal object ActiveUserComponentFingerprint : Fingerprint(
-    definingClass = $$"Lcom/reddit/frontpage/di/RedditComponentHolder$asyncInit$1$2;",
+    // asyncInit$1$2 before 2026.49.0, asyncInit$2$2 after.
+    definingClass = $$"Lcom/reddit/frontpage/di/RedditComponentHolder$asyncInit$",
     name = "get",
     filters = listOf(
         methodCall(definingClass = "Lcom/reddit/frontpage/di/", parameters = emptyList(), returnType = "L")

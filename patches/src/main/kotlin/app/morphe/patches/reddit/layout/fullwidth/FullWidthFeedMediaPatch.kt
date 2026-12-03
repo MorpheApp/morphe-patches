@@ -22,6 +22,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_36_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_38_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_49_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -200,8 +201,10 @@ val fullWidthFeedMediaPatch = patch(
             }
             GifAndVideoContentToStringFingerprint.classDef.interfaces.add(EXTENSION_VIDEO_CONTENT_INTERFACE)
 
-            val postContentLambdaConstructorFingerprint = if (is_2026_46_0_or_greater) {
+            val postContentLambdaConstructorFingerprint = if (is_2026_49_0_or_greater) {
                 PostContentLambdaConstructorFingerprint
+            } else if (is_2026_46_0_or_greater) {
+                PostContentLambdaConstructor_2026_46_Fingerprint
             } else {
                 PostContentLambdaConstructorLegacyFingerprint
             }
@@ -279,13 +282,22 @@ val fullWidthFeedMediaPatch = patch(
 
         if (is_2026_36_0_or_greater) {
             // Galleries in the post details. Same register limits as videos.
-            (if (is_2026_43_0_or_greater) PostDetailGalleryFingerprint
-            else PostDetailGalleryLegacyFingerprint).method.addInstructions(
+            // 2026.49.0 removed a parameter before the inset parameter.
+            val insetRegister = if (is_2026_49_0_or_greater) "p12" else "p13"
+            val postDetailGalleryFingerprint = if (is_2026_49_0_or_greater) {
+                PostDetailGalleryFingerprint
+            } else if (is_2026_43_0_or_greater) {
+                PostDetailGallery_2026_43_Fingerprint
+            } else {
+                PostDetailGalleryLegacyFingerprint
+            }
+
+            postDetailGalleryFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p13 .. p13 }, $EXTENSION_CLASS->isMediaInsetEnabled(Z)Z
+                    invoke-static/range { $insetRegister .. $insetRegister }, $EXTENSION_CLASS->isMediaInsetEnabled(Z)Z
                     move-result v0
-                    move/16 p13, v0
+                    move/16 $insetRegister, v0
                 """
             )
         }
