@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Habilita el commutador d\'àudio/vídeo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Intenta canviar entre la versió de la pista d\'àudio i el vídeo musical oficial</string>
-  <string name="morphe_music_audio_video_switch_no_video">No s\'ha trobat cap vídeo musical per a aquesta cançó</string>
-  <string name="morphe_music_audio_video_switch_no_audio">No s\'ha trobat cap cançó per a aquest vídeo musical</string>
   <string name="morphe_music_auto_song_version_title">Reproduir sempre la versió de la cançó</string>
   <string name="morphe_music_auto_song_version_summary">Substitueix els vídeos musicals oficials a la cua per la cançó corresponent. Requereix que l\'ajust de l\'app \'No reproduir vídeos musicals\' estigui activat. Les cançons sense una coincidència exacta es deixen sense canvis</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Mostra el botó de Bucle en lloc del botó d\'Aleatori a la notificació de mitjans i a la pantalla de bloqueig</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Lletres</string>
+  <string name="morphe_advanced_screen_title">Avançats</string>
   <string name="morphe_music_app_language_title">Idioma de YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Idioma del sistema</string>
   <string name="morphe_music_app_language_summary_unsupported">Requireix Android 13 o posterior</string>
@@ -277,6 +276,9 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_ab_loop_toast_start">Inici del bucle establert a %s</string>
   <string name="morphe_music_ab_loop_toast_end">Final del bucle establert a %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Bucle eliminat</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Sense mescla automàtica</string>
+  <string name="morphe_music_no_automatic_mix_summary">Reprodueix una cançó sola en lloc d\'iniciar una mescla. La mescla s\'executarà despré només si la reproducció automàtica està activada</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Acció de tocar una pista de la llista de reproducció</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Reprodueix la llista de reproducció</string>
@@ -1029,7 +1031,6 @@ Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà
   <string name="morphe_music_crossfade_setup_dialog_title">Configura el crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">El crossfade requereix el patch \'Spoof video streams\'. Torna a patchejar l\'aplicació incloent-lo.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Mostra la pista que s\'està reproduint al teu perfil de Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence mostra la cançó que s'està reproduint al teu perfil de Discord
 
 Si l'aplicació de Discord està instal·lada en aquest dispositiu, mostra la cançó al compte on s'ha iniciat la sessió. En cas contrari, inicia la sessió amb el teu compte de Discord
@@ -1067,10 +1068,18 @@ Perquè continuï funcionant durant la reproducció en segon pla, configura l'ú
   <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima les paraules sincronitzades amb suavitat</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ressalta cada paraula amb un barrid suau, un resplendor i un lleuger elevament mentre es canta. Desactiva\'ho per estalviar bateria o per a un ompliment nítid en dispositius més lentos</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Reproduir a YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Cercant a YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">No s\'ha trobat a YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">No s\'ha trobat cap enllaç de Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">Reprodueix a YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Cercant a YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">No s\'ha trobat a YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">No s\'ha trobat cap enllaç de Spotify, Apple Music o Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Cerca en segon pla</string>
+  <string name="morphe_music_background_audio_video_search_summary">Busca l\'altra versió de cada pista mentre es reprodueix, de manera que el canvi sigui més ràpid i un punt a l\'interruptor indiqui que s\'ha trobat un vídeo musical. Consumix més dades i bateria</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Cerca només amb Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">La cerca en segon pla està pausada amb dades mòbils. Si toqueu l\'interruptor, es farà la cerca</string>
+  <string name="morphe_music_audio_video_switch_versions">Tria una versió</string>
+  <string name="morphe_music_audio_video_switch_search_again">Cerca de nou</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Mostra el vídeo actual</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">No s\'han pogut canviar les versions a la cua actual</string>
 </resources>

@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">เปิดใช้งานการสลับเสียง/วิดีโอ</string>
   <string name="morphe_music_enable_audio_video_switch_summary">ลองสลับเวอร์ชันแทร็กเสียงและมิวสิกวิดีโออย่างเป็นทางการ</string>
-  <string name="morphe_music_audio_video_switch_no_video">ไม่พบมิวสิกวิดีโอสำหรับเพลงนี้</string>
-  <string name="morphe_music_audio_video_switch_no_audio">ไม่พบเพลงสำหรับมิวสิกวิดีโอนี้</string>
   <string name="morphe_music_auto_song_version_title">เล่นเวอร์ชันเพลงเสมอ</string>
   <string name="morphe_music_auto_song_version_summary">แทนที่มิวสิกวิดีโออย่างเป็นทางการในคิวด้วยเพลงที่ตรงกัน จำเป็นต้องเปิดการตั้งค่าแอป \'ไม่เล่นมิวสิกวิดีโอ\' เพลงที่ไม่มีคู่ที่ตรงกันเป๊ะจะไม่มีการเปลี่ยนแปลง</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">แสดงปุ่มเล่นซ้ำแทนปุ่มสุ่มในการแจ้งเตือนสื่อและหน้าจอล็อก</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">เนื้อเพลง</string>
+  <string name="morphe_advanced_screen_title">ขั้นสูง</string>
   <string name="morphe_music_app_language_title">ภาษา YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">ภาษาระบบ</string>
   <string name="morphe_music_app_language_summary_unsupported">ต้องใช้ Android 13 หรือใหม่กว่า</string>
@@ -277,6 +276,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">กำหนดจุดเริ่มต้นลูปเป็น %s</string>
   <string name="morphe_music_ab_loop_toast_end">กำหนดจุดสิ้นสุดลูปเป็น %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">ล้างการวนซ้ำแล้ว</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">ไม่มีการมิกซ์อัตโนมัติ</string>
+  <string name="morphe_music_no_automatic_mix_summary">เล่นเพลงเดียวโดยไม่เริ่มการมิกซ์ โดยการมิกซ์จะเล่นต่อเมื่อเปิดใช้งานการเล่นอัตโนมัติเท่านั้น</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">การแตะแทร็กในเพลย์ลิสต์</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">เล่นเพลย์ลิสต์</string>
@@ -1029,7 +1031,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ตั้งค่า crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade จำเป็นต้องใช้แพตช์ \'Spoof video streams\' กรุณาแพตช์แอปอีกครั้งโดยรวมแพตช์นี้เข้าด้วยกัน</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">แสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
 
 หากมีการติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กในบัญชีที่เข้าสู่ระบบอยู่ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
@@ -1067,10 +1068,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">ข้อความ</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">สร้างแอนิเมชันคำที่ซิงค์กันอย่างราบรื่น</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">ไฮไลต์แต่ละคำด้วยการกวาดที่นุ่มนวล ความเปล่งประกาย และการยกขึ้นเล็กน้อยในขณะที่ร้อง ปิดเพื่อประหยัดแบตเตอรี่หรือเพื่อให้แสดงผลแบบคมชัดในอุปกรณ์ที่ช้ากว่า</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">เล่นบน YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">กำลังค้นหาใน YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">ไม่พบใน YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">ไม่พบลิงก์ Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">เล่นบน YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">กำลังค้นหาใน YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">ไม่พบใน YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">ไม่พบลิงก์ Spotify, Apple Music หรือ Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">ค้นหาในพื้นหลัง</string>
+  <string name="morphe_music_background_audio_video_search_summary">ค้นหาเวอร์ชันอื่นของแต่ละแทร็กในขณะที่เล่น เพื่อให้สลับได้เร็วขึ้น และจุดบนสวิตช์จะแสดงว่าพบมิวสิกวิดีโอ ใช้ข้อมูลและแบตเตอรี่มากขึ้น</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">ค้นหาผ่าน Wi-Fi เท่านั้น</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">การค้นหาในพื้นหลังจะถูกหยุดชั่วคราวเมื่อใช้ข้อมูลมือถือ การแตะที่สวิตช์จะยังคงทำการค้นหา</string>
+  <string name="morphe_music_audio_video_switch_versions">เลือกเวอร์ชัน</string>
+  <string name="morphe_music_audio_video_switch_search_again">ค้นหาอีกครั้ง</string>
+  <string name="morphe_music_audio_video_switch_current_picture">แสดงวิดีโอปัจจุบัน</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">ไม่สามารถสลับเวอร์ชันในคิวปัจจุบันได้</string>
 </resources>

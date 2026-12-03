@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Audio-/Video-Umschaltung aktivieren</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Es wird versucht, zwischen Audio-Track-Version und offiziellem Musikvideo umzuschalten</string>
-  <string name="morphe_music_audio_video_switch_no_video">Kein Musikvideo für diesen Song gefunden</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Kein Song für dieses Musikvideo gefunden</string>
   <string name="morphe_music_auto_song_version_title">Immer die Song-Version abspielen</string>
   <string name="morphe_music_auto_song_version_summary">Ersetzt offizielle Musikvideos in der Warteschlange durch den passenden Song. Erfordert, dass die App-Einstellung „Musikvideos nicht abspielen“ aktiviert ist. Tracks ohne exakte Übereinstimmung bleiben unverändert</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Exportordner: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Zeigt den Loop-Button anstelle des Shuffle-Buttons in der Medienbenachrichtigung und auf dem Sperrbildschirm an</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Songtexte</string>
+  <string name="morphe_advanced_screen_title">Erweitert</string>
   <string name="morphe_music_app_language_title">YouTube Music-Sprache</string>
   <string name="morphe_music_app_language_summary_default">Systemsprache</string>
   <string name="morphe_music_app_language_summary_unsupported">Erfordert Android 13 oder höher</string>
@@ -277,6 +276,9 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_ab_loop_toast_start">Loop-Start auf %s gesetzt</string>
   <string name="morphe_music_ab_loop_toast_end">Loop-Ende auf %s gesetzt</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop gelöscht</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Kein automatischer Mix</string>
+  <string name="morphe_music_no_automatic_mix_summary">Spielt ein einzelnes Lied allein, anstatt einen Mix zu starten. Der Mix wird danach nur abgespielt, wenn die Autoplay-Funktion aktiviert ist</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Tippaktion für Wiedergabelistentitel</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Wiedergabeliste abspielen</string>
@@ -1029,7 +1031,6 @@ Das Aktivieren von Crossfade ändert diese Einstellungen für Sie. Die App start
   <string name="morphe_music_crossfade_setup_dialog_title">Nahtlose Wiedergabe einrichten</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Für das Überblenden wird der Patch \"Videostreams vortäuschen\" benötigt. Patche die App erneut und schließe diesen ein.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Zeige den aktuell abgespielten Titel in deinem Discord-Profil an</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zeigt den abgespielten Titel in deinem Discord-Profil an
 
 Wenn die Discord-App auf diesem Gerät installiert ist, wird der Titel auf dem Konto angezeigt, bei dem man angemeldet ist. Andernfalls melde dich mit deinem Discord-Konto an
@@ -1067,10 +1068,18 @@ Damit dies während der Wiedergabe im Hintergrund funktioniert, setze die Akkunu
   <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Synchronisierte Wörter fließend animieren</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hebt jedes Wort beim Singen mit einem sanften Wischer, Leuchten und leichtem Anheben hervor. Zum Energiesparen oder für eine scharfe Darstellung auf langsameren Geräten ausschalten</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Auf YouTube Music abspielen</string>
-  <string name="morphe_music_open_spotify_links_searching">Suche auf YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Auf YouTube Music nicht gefunden</string>
-  <string name="morphe_music_open_spotify_links_no_link">Kein Spotify-Link gefunden</string>
+  <string name="morphe_music_open_music_links_share_label">Auf YouTube Music abspielen</string>
+  <string name="morphe_music_open_music_links_searching">Suche auf YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Auf YouTube Music nicht gefunden</string>
+  <string name="morphe_music_open_music_links_no_link">Kein Spotify-, Apple Music- oder Deezer-Link gefunden</string>
+  <string name="morphe_music_background_audio_video_search_title">Im Hintergrund suchen</string>
+  <string name="morphe_music_background_audio_video_search_summary">Sucht während der Wiedergabe nach der anderen Version jedes Titels, sodass der Wechsel schneller erfolgt und ein Punkt am Schalter anzeigt, dass ein Musikvideo gefunden wurde. Verbraucht mehr Daten und Akku</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Nur über WLAN suchen</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Die Suche im Hintergrund ist bei mobilen Daten pausiert. Durch Tippen auf den Schalter wird trotzdem gesucht</string>
+  <string name="morphe_music_audio_video_switch_versions">Version auswählen</string>
+  <string name="morphe_music_audio_video_switch_search_again">Erneut suchen</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Aktuelles Video anzeigen</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Versionen in der aktuellen Warteschlange konnten nicht gewechselt werden</string>
 </resources>

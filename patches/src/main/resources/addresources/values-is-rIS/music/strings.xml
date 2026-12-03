@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Virkja hljóð-/myndskipti</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Reyna að skipta á milli hljóðútgáfu og opinbers tónlistarmyndbands</string>
-  <string name="morphe_music_audio_video_switch_no_video">Enginn tónlistvídeó fannst fyrir þessari lögn</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Engin lög fundust fyrir þennan tónlistvídeó</string>
   <string name="morphe_music_auto_song_version_title">Spila alltaf útgáfu lagsins</string>
   <string name="morphe_music_auto_song_version_summary">Kemur í stað opinberra tónlistmyndbanda í raðgreiningu með viðeigandi laguðu útgáfu. Krefst þess að stillingin „Ekki spila tónlistmyndbönd“ sé virk í forritinu. Lög án nákvæmrar samsvarandi útgáfur verða óbreytt</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Sýnir Loop hnapp í stað Shuffle hnapps í miðlatilkynningu og á læsingarskjá</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Textar</string>
+  <string name="morphe_advanced_screen_title">Ítarlegar stillingar</string>
   <string name="morphe_music_app_language_title">Tungumál YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Tungumál kerfisins</string>
   <string name="morphe_music_app_language_summary_unsupported">Krefst Android 13 eða nýrri</string>
@@ -277,6 +276,9 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_ab_loop_toast_start">Upphaf lykkju stillt á %s</string>
   <string name="morphe_music_ab_loop_toast_end">Lok lykkju stillt á %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Hringrás hreinsuð</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Engin sjálfvirk blanda</string>
+  <string name="morphe_music_no_automatic_mix_summary">Spilar einu lagu í stað þess að hefja blöndu. Blandan spilar eftir því aðeins ef sjálfspilun er virk</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Aðgerð þegar smellt er á lag í spilunarlista</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Spila spilunarlistann</string>
@@ -1029,7 +1031,6 @@ Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið e
   <string name="morphe_music_crossfade_setup_dialog_title">Setja upp crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade þarf \'Spoof video streams\' patchið. Patchið appið aftur með því.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Sýna núverandi lag á Discord-prófílnum þínum</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence sýnir lagið sem spilar á Discord-prófílnum þínum
 
 Ef Discord-appið er uppsett á þessu tæki sýnir það lagið á þeirri aðgerð sem skráð er inn. Að annan vegna, skráðu þig inn með Discord-aðgerð þinni
@@ -1067,10 +1068,18 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_music_discord_rpc_templates_category_title">Texti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anímera samstillt orð smjöðlega</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hágæfir hverju orði með mjúkum sveiflu, glóa og örlitlu lyftingu þegar það er sungið. Slökktu til að spara rafhlöðu eða fyrir skarplegra fyllingu á hægari tækjum</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Spila á YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Leita í YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Fannst ekki á YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Enginn Spotify-hlekkur fannst</string>
+  <string name="morphe_music_open_music_links_share_label">Spila á YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Leita í YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Fannst ekki á YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Enginn tengill fannst hjá Spotify, Apple Music eða Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Leita í bakgrunni</string>
+  <string name="morphe_music_background_audio_video_search_summary">Leitar að öðru útgáfu af hverju lagi á meðan það spilar, svo skipti gangi hraðar og punktur á rofan sýnir að tónlistmyndvarð var fundin. Notað er meira gögn og rafmagn</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Leita eingöngu með Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Leit í bakgrunni er stöðvuð á farsímagögnum. Með því að smella á rofan er samt leitað</string>
+  <string name="morphe_music_audio_video_switch_versions">Veldu útgáfu</string>
+  <string name="morphe_music_audio_video_switch_search_again">Leita aftur</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Sýna núverandi myndband</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Gat ekki skipt um útgáfu í núverandi raðliðun</string>
 </resources>

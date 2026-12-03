@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activer le bouton de bascule audio/vidéo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Essayez de basculer entre la Version Audio et le Clip Vidéo Officiel</string>
-  <string name="morphe_music_audio_video_switch_no_video">Aucun clip vidéo trouvé pour cette chanson</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Aucune chanson trouvée pour ce clip vidéo</string>
   <string name="morphe_music_auto_song_version_title">Toujours lire la version audio de la chanson</string>
   <string name="morphe_music_auto_song_version_summary">Remplace les clips vidéo officiels dans la file d\'attente par la chanson correspondante. Nécessite que le paramètre de l\'application \'Ne pas lire les clips vidéo\' soit activé. Les morceaux sans correspondance exacte restent inchangés.</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Affiche le bouton \'Boucle\' à la place du bouton \'Aléatoire\' dans la notification multimédia et l\'écran de verrouillage</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Paroles</string>
+  <string name="morphe_advanced_screen_title">Avancé</string>
   <string name="morphe_music_app_language_title">Langue de YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Langue du système</string>
   <string name="morphe_music_app_language_summary_unsupported">Nécessite Android 13 ou version ultérieure</string>
@@ -277,6 +276,9 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_ab_loop_toast_start">Début de la boucle défini à %s</string>
   <string name="morphe_music_ab_loop_toast_end">Fin de la boucle définie à %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Boucle effacée</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Pas de mix automatique</string>
+  <string name="morphe_music_no_automatic_mix_summary">Joue une seule chanson seule au lieu de lancer un mix. Le mix est diffusé après seulement si la lecture automatique est activée</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Action lors de l\'appui sur un morceau de la playlist</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Lire la playlist</string>
@@ -1029,7 +1031,6 @@ L'activation du fondu enchaîné modifie ces paramètres pour vous. L'applicatio
   <string name="morphe_music_crossfade_setup_dialog_title">Configurer le fondu enchaîné</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Le fondu enchaîné nécessite le patch \'Spoof video streams\'. Patchez à nouveau l\'application en l\'incluant</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Afficher le morceau en cours de lecture sur votre profil Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence affiche le morceau en cours de lecture sur votre profil Discord
 
 Si l'application Discord est installée sur cet appareil, le morceau s'affiche sur le compte auquel vous êtes connecté. Sinon, connectez-vous avec votre compte Discord
@@ -1067,10 +1068,18 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_music_discord_rpc_templates_category_title">Texte</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animer fluidement les mots synchronisés</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Met chaque mot en évidence avec un balayage doux, une lueur et un léger soulèvement lorsqu\'il est chanté. Désactivez pour économiser la batterie ou pour obtenir un remplissage net sur les appareils plus lents</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Lire sur YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Recherche sur YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Introuvable sur YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Aucun lien Spotify trouvé</string>
+  <string name="morphe_music_open_music_links_share_label">Lire sur YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Recherche sur YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Introuvable sur YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Aucun lien Spotify, Apple Music ou Deezer trouvé</string>
+  <string name="morphe_music_background_audio_video_search_title">Recherche en arrière-plan</string>
+  <string name="morphe_music_background_audio_video_search_summary">Recherche l\'autre version de chaque morceau pendant sa lecture afin d\'accélérer le basculement et qu\'un point sur le bouton de bascule indique qu\'un clip vidéo a été trouvé. Consomme davantage de données mobiles et de batterie</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Rechercher uniquement en Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">La recherche en arrière-plan est suspendue sur les données mobiles. Appuyer sur le bouton de bascule lance tout de même la recherche</string>
+  <string name="morphe_music_audio_video_switch_versions">Choisir une version</string>
+  <string name="morphe_music_audio_video_switch_search_again">Rechercher à nouveau</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Afficher la vidéo actuelle</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Impossible de changer de version dans la file d\'attente actuelle</string>
 </resources>

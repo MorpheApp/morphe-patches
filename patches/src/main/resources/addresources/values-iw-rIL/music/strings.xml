@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">הפעל החלפת אודיו/וידאו</string>
   <string name="morphe_music_enable_audio_video_switch_summary">נסה להחליף בין גרסת רצועת האודיו לבין הקליפ המוזיקלי הרשמי</string>
-  <string name="morphe_music_audio_video_switch_no_video">לא נמצא וידאו קליפ לשיר זה</string>
-  <string name="morphe_music_audio_video_switch_no_audio">לא נמצא שיר לווידאו קליפ זה</string>
   <string name="morphe_music_auto_song_version_title">נגן תמיד את גרסת השיר.</string>
   <string name="morphe_music_auto_song_version_summary">מחליף סרטוני מוזיקה רשמיים בתור בשיר התואם. דורש שהגדרת האפליקציה \'אל תנגן סרטוני מוזיקה\' תהיה מופעלת. רצועות ללא התאמה מדויקת נשארות ללא שינוי.</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">מציג את כפתור הלולאה במקום את כפתור השמירה באקראי בהודעת המדיה ובמסך הנעילה</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">מילים</string>
+  <string name="morphe_advanced_screen_title">מתקדם</string>
   <string name="morphe_music_app_language_title">שפת YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">שפת המערכת</string>
   <string name="morphe_music_app_language_summary_unsupported">דורש Android 13 ומעלה</string>
@@ -277,6 +276,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">תחילת הלולאה הוגדרה ל-%s</string>
   <string name="morphe_music_ab_loop_toast_end">סוף הלולאה הוגדר ל-%s</string>
   <string name="morphe_music_ab_loop_toast_cleared">הלופ נוקה</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">ללא מיקס אוטומטי</string>
+  <string name="morphe_music_no_automatic_mix_summary">משמיע שיר בודד במקום להתחיל מיקס. המיקס יתנגן אחריו רק אם הניגון האוטומטי פועל</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">פעולת הקשה על שיר ברשימת השמעה</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">הפעל את רשימת ההשמעה</string>
@@ -1029,7 +1031,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">הגדר מעבר הדרגתי</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade דורש את הפאץ\' \'Spoof video streams\'. בצע פאץ\' לאפליקציה שוב כאשר הוא כלול.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">הצג את הרצועה שמתנגנת בפרופיל ה-Discord שלך</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence מציג את הרצועה המנוגנת בפרופיל ה-Discord שלך
 
 אם אפליקציית Discord מותקנת במכשיר זה, היא תציג את הרצועה בחשבון שאליו היא מחוברת. אחרת, התחבר עם חשבון ה-Discord שלך
@@ -1067,10 +1068,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">טקסט</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">הנפש מילים מסונכרנות בצורה חלקה</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">מדגיש כל מילה עם מעבר רך, זוהר והרמה קלה בזמן השירתה. כבה כדי לחסוך בסוללה או למילוי חד במכשירים איטיים יותר</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">נגן ב-YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">מחפש ב-YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">לא נמצא ב-YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">לא נמצא קישור ל-Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">נגן ב-YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">מחפש ב-YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">לא נמצא ב-YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">לא נמצא קישור ל-Spotify, Apple Music או Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">חיפוש ברקע</string>
+  <string name="morphe_music_background_audio_video_search_summary">מחפש את הגרסה השנייה של כל רצועה בזמן שהיא מתנגנת, כדי שהמעבר יהיה מהיר יותר ונקודה על המתג תראה ש נמצא וידאו מוזיקלי. צורך יותר נתונים וסוללה</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">חיפוש ב-Wi-Fi בלבד</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">החיפוש ברקע מושהה בנתוני גלישה. לחיצה על המתג עדיין תבצע חיפוש</string>
+  <string name="morphe_music_audio_video_switch_versions">בחר גרסה</string>
+  <string name="morphe_music_audio_video_switch_search_again">חפש שוב</string>
+  <string name="morphe_music_audio_video_switch_current_picture">הצג סרטון נוכחי</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">לא ניתן היה להחליף גרסאות בתור הנוכחי</string>
 </resources>

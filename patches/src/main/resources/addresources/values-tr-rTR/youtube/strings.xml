@@ -33,10 +33,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Bu video için Soru açılamadı</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Soru ögesini açılır menüye ekle</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Akış açılır menüsüne bir video özetlendirme ögesi ekler</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Sor için oturum açmış bir hesap gerekiyor.
-
-Sor'un kullanılamadığı ülkelerde özet ve önerilen sorular gösterilir ancak soru yazılamaz."</string>
   <string name="morphe_ask_summarize_loading">Video özetleniyor...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Soru, hesabınız veya bulunduğunuz ülke için mevcut değil</string>
@@ -126,8 +122,12 @@ Sor'un kullanılamadığı ülkelerde özet ve önerilen sorular gösterilir anc
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Üçüncü taraf indirme uygulamalarıyla videolar, podcast\'ler veya şarkılar indirin</string>
   <string name="morphe_download_force_4k_summary">YouTube bu cihazın oynatamayacağına karar verse bile 1440p ve 4K indirmeler sunar</string>
+  <string name="morphe_download_audio_language_title">Tercih edilen ses indirme dili</string>
+  <string name="morphe_download_audio_language_summary">Bu dilde ses izi bulunmayan videolar varsayılan izi kaydeder</string>
+  <string name="morphe_download_audio_language_summary_default">İndirmeler videonun varsayılan ses izini kaydeder</string>
+  <string name="morphe_download_audio_language_entry_default">Varsayılan ses izi</string>
   <string name="morphe_download_quality_about_title">1080p mevcut değil</string>
-  <string name="morphe_download_quality_about_summary">Uygulama içi indirmeler 1080p sunmuyorsa, Çeşitli ayarlarından \'Cihaz boyutlarını taklit et\' seçeneğini açın</string>
+  <string name="morphe_download_quality_about_summary">Uygulama içi indirmeler 1080p sunmuyorsa, Gelişmiş ayarlar\'dan \'Cihaz boyutlarını taklit et\' seçeneğini açın</string>
   <string name="morphe_export_download_failed">Video dışa aktarılamadı</string>
   <string name="morphe_export_download_folder_title">Kaydedilen videoları dışa aktar</string>
   <string name="morphe_export_download_folder_summary">"Uygulama içi indirmeler açılır menüsünü kullanarak uygulama içinde kaydedilen videoları cihaz depolama alanınıza aktarın. Dışa aktarma klasörünü değiştirmek için buraya dokunun
@@ -138,7 +138,7 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_export_download_saved">Video %s konumuna dışa aktarıldı</string>
   <string name="morphe_export_download_started">Video dışa aktarılıyor</string>
   <string name="morphe_external_downloader_mark_watched_title">İndirilenleri izlendi olarak işaretle</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Harici indirici ile indirilen videolar YouTube izleme geçmişinize eklenir</string>
+  <string name="morphe_external_downloader_mark_watched_summary">İndirdiğiniz videolar YouTube izleme geçmişinize eklenir</string>
   <string name="morphe_external_downloader_overlay_button_title">Oynatıcı paneli indirme düğmesini göster</string>
   <string name="morphe_external_downloader_overlay_button_summary">Video oynatıcısında harici indiricinizi açan bir düğme gösterir</string>
   <string name="morphe_external_downloader_quick_audio">Ses</string>
@@ -245,6 +245,12 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">Döngü videosunu hatırlama</string>
   <string name="morphe_do_not_remember_loop_video_summary">Döngüdeki videonun mevcut durumunun sonraki videolar için kaydedilmesini engelle</string>
   <string name="morphe_loop_video_title">Videoyu döngüye almayı etkinleştir</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Menülerde \'İzlendi olarak işaretle\' seçeneğini göster</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Akışlardaki videoların menülerine, videoyu oynatmadan izleme geçmişinize ekleyen bir seçenek ekler</string>
+  <string name="morphe_mark_as_watched_flyout_action">İzlendi olarak işaretle</string>
+  <string name="morphe_mark_as_watched_done">İzlendi olarak işaretlendi</string>
+  <string name="morphe_mark_as_watched_failed">İzlendi olarak işaretlenemedi</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Sırayı temizle</string>
   <string name="morphe_native_playlist_queue_cleared">Sıra temizlendi</string>
@@ -426,6 +432,10 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <string name="morphe_smooth_seekbar_title">Akıcı arama çubuğunu etkinleştir</string>
   <string name="morphe_smooth_seekbar_summary">Arama çubuğu ilerlemesi, saniyede bir kez atlamak yerine video oynatılırken sürekli hareket eder</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Bölgeler</string>
+  <string name="morphe_swipe_seek_category_title">Arama</string>
+  <string name="morphe_swipe_behavior_category_title">Davranış</string>
+  <string name="morphe_swipe_overlay_category_title">Üst Katman</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Parlaklık kaydırma hassasiyeti</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Daha yüksek değerler, her parlaklık adımı için daha fazla kaydırma gerektirir</string>
   <string name="morphe_swipe_change_video_title">Kaydırarak video değiştirmeyi etkinleştir</string>
@@ -565,7 +575,7 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <string name="morphe_hide_home_button_title">Ana Sayfa düğmesini gizle</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu, 'Siz' sekmesi de dahil olmak üzere gezinti çubuğunu tamamen gizler.
 
-Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Genel → Araç çubuğu → Ayarlar düğmesini göster"</string>
+Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti → Araç çubuğu → Ayarlar düğmesini göster"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Yeni içerik noktasını gizle</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Bildirimler düğmesini gizle</string>
@@ -646,7 +656,6 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Genel → 
 'Altyazı çerezleri' sağlanmalıdır"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Altyazılar</string>
-  <string name="morphe_captions_screen_summary">Otomatik altyazıları ve altyazı çerezlerini yönetin</string>
   <string name="morphe_captions_advanced_title">Gelişmiş</string>
   <string name="morphe_captions_advanced_summary">Çerez ve transkript seçenekleri</string>
   <string name="morphe_captions_languages_title">Dil ve çeviri</string>
@@ -1671,6 +1680,8 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_video_action_bar_layout_entry_3">Minimalist</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klasik İki Satır</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Kısıtlama: Klasik düzen, eski tip \'Daha fazla video\' paneline geri döner</string>
+  <string name="morphe_show_full_video_title_title">Tam video başlığını göster</string>
+  <string name="morphe_show_full_video_title_summary">Uzun video başlıklarını oynatıcının altında tek satır yerine iki satır halinde gösterir</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Yakın zamanda hesap giriş bilgilerinizi değiştirdiyseniz MicroG\'yi kaldırıp yeniden yükleyin</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1802,20 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_native_snackbar_summary">Bir oynatıcı düğmesinin onay bildirimi gibi Morphe mesajları, açılır pencere yerine YouTube snackbarında gösterilir</string>
   <string name="morphe_restore_old_settings_menus_title">Eski YouTube ayarlar ekranını geri yükle</string>
   <string name="morphe_settings_screen_07_seekbar_title">Sardırma çubuğu</string>
+  <string name="morphe_seekbar_screen_summary">Video ilerleme çubuğunun görünümünü ve davranışını özelleştirin</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Kaydırma denetimleri</string>
+  <string name="morphe_swipe_controls_screen_summary">Parlaklığı, sesi ve hızı değiştirmek veya arama yapmak için video oynatıcı üzerinde kaydırın</string>
+  <string name="morphe_gestures_screen_title">Hareketler</string>
+  <string name="morphe_video_speed_category_title">Oynatma hızı</string>
+  <string name="morphe_player_fullscreen_category_title">Tam ekran</string>
+  <string name="morphe_player_autoplay_category_title">Otomatik oynatma ve döngü</string>
+  <string name="morphe_player_background_category_title">Arka planda oynatma</string>
+  <string name="morphe_player_end_screen_category_title">Bitiş ekranı</string>
+  <string name="morphe_player_components_category_title">Oynatıcı bileşenleri</string>
+  <string name="morphe_feed_thumbnails_category_title">Küçük resimler</string>
+  <string name="morphe_feed_video_menu_category_title">Video menüsü</string>
+  <string name="morphe_feed_posts_category_title">Gönderiler</string>
+  <string name="morphe_feed_playlists_category_title">Oynatma listeleri</string>
   <string name="morphe_shorts_player_screen_title">Shorts oynatıcı</string>
   <string name="morphe_shorts_player_screen_summary">Shorts oynatıcısında hangi bileşenlerin görüneceğini seçin</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

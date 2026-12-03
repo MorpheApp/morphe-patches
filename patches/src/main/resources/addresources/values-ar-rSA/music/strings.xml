@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">تفعيل تبديل الصوت/الفيديو</string>
   <string name="morphe_music_enable_audio_video_switch_summary">محاولة التبديل بين إصدار المسار الصوتي والفيديو الموسيقي الرسمي</string>
-  <string name="morphe_music_audio_video_switch_no_video">لم يتم العثور على فيديو موسيقي لهذه الأغنية</string>
-  <string name="morphe_music_audio_video_switch_no_audio">لم يتم العثور على أغنية لهذا الفيديو الموسيقي</string>
   <string name="morphe_music_auto_song_version_title">تشغيل نسخة الأغنية دائماً</string>
   <string name="morphe_music_auto_song_version_summary">يستبدل مقاطع الفيديو الموسيقية الرسمية في قائمة الانتظار بالأغنية المطابقة. يتطلب تفعيل إعداد التطبيق \"عدم تشغيل مقاطع الفيديو الموسيقية\". تظل المسارات التي لا تملك تطابقاً تاماً دون تغيير</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">يظهر زر التكرار بدلاً من زر التشغيل العشوائي في إشعارات الوسائط وشاشة القفل</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">كلمات الأغاني</string>
+  <string name="morphe_advanced_screen_title">الإعدادات المتقدمة</string>
   <string name="morphe_music_app_language_title">لغة YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">لغة النظام</string>
   <string name="morphe_music_app_language_summary_unsupported">يتطلب Android 13 أو أحدث</string>
@@ -277,6 +276,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">تم تعيين بداية الحلقة عند %s</string>
   <string name="morphe_music_ab_loop_toast_end">تم تعيين نهاية الحلقة عند %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">تم مسح الحلقة</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">بدون مزج تلقائي</string>
+  <string name="morphe_music_no_automatic_mix_summary">يتم تشغيل أغنية واحدة بمفردها بدلاً من بدء مزج. يبدأ المزج بعدها فقط إذا كان التشغيل التلقائي مفعلًا</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">إجراء النقر على أغنية في قائمة التشغيل</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">تشغيل قائمة التشغيل</string>
@@ -767,7 +769,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">الأسماء المستبعدة من سحابة الكلمات المحلية. اضغط للتعديل</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">الأسماء العلم (مفصولة بفاصلة أو مسافة أو سطر)</string>
   <string name="morphe_music_lyrics_cover_style_params_title">معلمات نمط الغلاف</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">جميع معلمات الإعداد المسبق للغلاف في ملف JSON واحد. اضغط للتعديل</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">All cover preset parameters in one JSON. Tap to edit</string>
   <string name="morphe_music_lyrics_cover_style_params_label">ملف JSON للمعلمات</string>
   <string name="morphe_music_lyrics_share_story_loading">جاري إنشاء القصة…</string>
   <string name="morphe_music_lyrics_share_story_failed">تعذر إنشاء القصة</string>
@@ -1029,7 +1031,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتداخل رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت رقعة التطبيق مرة أخرى مع تضمينها.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">إظهار المسار الذي يتم تشغيله على ملفك الشخصي في Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"تعرض خاصية Discord Rich Presence المسار الذي يتم تشغيله على ملفك الشخصي في Discord
 
 إذا كان تطبيق Discord مثبتًا على هذا الجهاز، فسيتم عرض المسار على الحساب المسجل به الدخول. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
@@ -1067,10 +1068,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">النص</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">تحريك الكلمات المتزامنة بسلاسة</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">يبرز كل كلمة بمسحة ناعمة وتوهج ورفع طفيف أثناء غنائها. قم بإيقاف التشغيل لتوفير البطارية أو للحصول على تعبئة حادة على الأجهزة الأبطأ</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">التشغيل على YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">جارٍ البحث في YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">لم يتم العثور عليه في YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">لم يتم العثور على رابط Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">تشغيل على YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">جارٍ البحث في YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">لم يتم العثور عليه في YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">لم يتم العثور على رابط Spotify أو Apple Music أو Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">البحث في الخلفية</string>
+  <string name="morphe_music_background_audio_video_search_summary">يبحث عن الإصدار الآخر من كل مقطع أثناء تشغيله، بحيث يكون التبديل أسرع وتظهر نقطة على مفتاح التبديل تشير إلى العثور على فيديو موسيقي. يستهلك المزيد من البيانات والبطارية</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">البحث عبر Wi-Fi فقط</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">يتم إيقاف البحث في الخلفية مؤقتًا عند استخدام بيانات الهاتف. يؤدي النقر على مفتاح التبديل إلى البحث يدويًا</string>
+  <string name="morphe_music_audio_video_switch_versions">اختر إصدارًا</string>
+  <string name="morphe_music_audio_video_switch_search_again">بحث مرة أخرى</string>
+  <string name="morphe_music_audio_video_switch_current_picture">عرض الفيديو الحالي</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">تعذر تبديل الإصدارات في قائمة الانتظار الحالية</string>
 </resources>

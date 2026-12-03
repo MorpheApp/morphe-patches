@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">აუდიო/ვიდეო გადამრთველის ჩართვა</string>
   <string name="morphe_music_enable_audio_video_switch_summary">სცადეთ აუდიო ტრეკის ვერსიისა და ოფიციალური მუსიკალური ვიდეოს გადართვა</string>
-  <string name="morphe_music_audio_video_switch_no_video">ამ სიმღერისთვის მუსიკალური ვიდეო ვერ მოიძებნა</string>
-  <string name="morphe_music_audio_video_switch_no_audio">ამ მუსიკალური ვიდეოსთვის სიმღერა ვერ მოიძებნა</string>
   <string name="morphe_music_auto_song_version_title">სიმღერის ვერსიის მუდმივი დაკვრა</string>
   <string name="morphe_music_auto_song_version_summary">ნაცვლებს ოფიციალურ მუსიკალურ ვიდეოებს რიგში შესაბამისი სიმღერით. საჭიროებს აპლიკაციის პარამეტრის „ნუ ჩართავ მუსიკალურ ვიდეოებს“ ჩართვას. ტრეკები, რომლებსაც ზუსტი შესაბამისობა არ გააჩნიათ, უცვლელად რჩება</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">მედია შეტყობინებაში და ჩაკეტილ ეკრანზე აჩვენებს ციკლის ღილაკს ართმაგების ღილაკის ნაცვლად</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">ლირიკა</string>
+  <string name="morphe_advanced_screen_title">გაფართოებული</string>
   <string name="morphe_music_app_language_title">YouTube Music-ის ენა</string>
   <string name="morphe_music_app_language_summary_default">სისტემის ენა</string>
   <string name="morphe_music_app_language_summary_unsupported">საჭიროა Android 13 ან უფრო ახალი ვერსია</string>
@@ -277,6 +276,9 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_ab_loop_toast_start">ციკლის დასაწყისი დაყენებულია %s-ზე</string>
   <string name="morphe_music_ab_loop_toast_end">ციკლის დასასრული დაყენებულია %s-ზე</string>
   <string name="morphe_music_ab_loop_toast_cleared">ციკლი გასუფთავებულია</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">ავტომატური მიქსირების გარეშე</string>
+  <string name="morphe_music_no_automatic_mix_summary">ნაცვლად მიქსის დაწყებისა, სრულდება მხოლოდ ერთი სიმღერა. მიქსი ჩაირთვება მხოლოდ იმ შემთხვევაში, თუ ავტომატური დაკვრა ჩართულია</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">პლეილისტის ტრეკზე დაჭერის მოქმედება</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">პლეილისტის დაკვრა</string>
@@ -1029,7 +1031,6 @@ Crossfade-ის ჩართვა თქვენთვის შეცვლ�
   <string name="morphe_music_crossfade_setup_dialog_title">crossfade-ის გამართვა</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ს სჭირდება \'Spoof video streams\' პატჩი. დააპატჩეთ აპლიკაცია თავიდან ამის ჩართვით.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">აჩვენეთ დაკვრილი ტრეკი თქვენს Discord პროფილზე</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence თქვენს Discord პროფილზე აჩვენებს დაკვრილი ტრეკის შესახებ ინფორმაციას
 
 თუ ამ მოწყობილობაზე დაინსტალირებულია Discord-ის აპლიკაცია, ის აჩვენებს ტრეკს იმ ანგარიშზე, რომელზეც მომხმარებელი ავტორიზირებულია. წინააღმდეგ შემთხვევაში, გაიარეთ ავტორიზაცია თქვენი Discord ანგარიშით
@@ -1067,10 +1068,18 @@ Crossfade-ის ჩართვა თქვენთვის შეცვლ�
   <string name="morphe_music_discord_rpc_templates_category_title">ტექსტი</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">სინქრონიზებული სიტყვების გლუვი ანიმაცია</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">თითოეულ სიტყვას სინგირებისას ახლავს რბილი გადასვლა, განათება და მსუბუქი ამაღლება. გამორთეთ ელემენტის დასაზოგად ან უფრო ნელი მოწყობილობების შემთხვევაში მკვეთრი შევსებისთვის</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">გამოიყენეთ YouTube Music-ზე</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Music-ზე ძებნა</string>
-  <string name="morphe_music_open_spotify_links_not_found">ვერ მოიძებნა YouTube Music-ზე</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify-ის ბმული ვერ მოიძებნა</string>
+  <string name="morphe_music_open_music_links_share_label">განათიბეთ YouTube Music-ზე</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music-ზე ძებნა</string>
+  <string name="morphe_music_open_music_links_not_found">ვერ მოიძებნა YouTube Music-ზე</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify-ის, Apple Music-ის ან Deezer-ის ბმული ვერ მოიძებნა</string>
+  <string name="morphe_music_background_audio_video_search_title">ძებნა ფონურ რეჟიმში</string>
+  <string name="morphe_music_background_audio_video_search_summary">თრეკის უკვრით დაკვრისას ეძებს მის სხვა ვერსიას, რათა გადართვის პროცესი იყოს უფრო სწრაფი. გადამრთველზე წერტილი მიუთითებს, რომ მოიძებნა მუსიკალური ვიდეო. მოიხმარება მეტი მონაცემი და ელემენტის სისტემური რესურსი</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">ძებნა მხოლოდ Wi-Fi-ით</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">ფონური რეჟიმში ძებნა შეჩერებულია მობილური მონაცემების გამოყენებისას. გადამრთველზე დაჭერით ძებნა მაინც განხორციელდება</string>
+  <string name="morphe_music_audio_video_switch_versions">აირჩიეთ ვერსია</string>
+  <string name="morphe_music_audio_video_switch_search_again">კვლავ მოძებნეთ</string>
+  <string name="morphe_music_audio_video_switch_current_picture">აჩვენეთ მიმდინარე ვიდეო</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">ვერსიების შეცვლა მიმდინარე რიგში ვერ მოხერხდა</string>
 </resources>

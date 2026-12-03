@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Аудио/видео которууну күйгүзүү</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Аудио трегинин версиясын жана расмий музыкалык видеону алмаштырып көрүңүз</string>
-  <string name="morphe_music_audio_video_switch_no_video">Бул ыр үчүн музыкалык клип табылган жок</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Бул музыкалык клип үчүн ыр табылган жок</string>
   <string name="morphe_music_auto_song_version_title">Ар дайым ырдын версиясын ойнотуу</string>
   <string name="morphe_music_auto_song_version_summary">Кезектеги расмий музыкалык клиптерди тиешелүү ыр менен алмаштырат. Тиркеменин «Музыкалык клиптерди ойнотпоо» жөндөөсү күйгүзүлгөн болушу керек. Такык дал келбеген тректер өзгөрүлбөй калат</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Медиа билдирүүлөрүндө жана кулпулоо экранында Аралаштыруу баскычынын ордуна Кайталоо баскычын көрсөтөт</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Сөздөр</string>
+  <string name="morphe_advanced_screen_title">Өркүндөтүлгөн</string>
   <string name="morphe_music_app_language_title">YouTube Music тили</string>
   <string name="morphe_music_app_language_summary_default">Системалык тил</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 же андан кийинки версиясы талап кылынат</string>
@@ -277,6 +276,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">Циклдин башталышы %s белгиленди</string>
   <string name="morphe_music_ab_loop_toast_end">Циклдин аягы %s белгиленди</string>
   <string name="morphe_music_ab_loop_toast_cleared">Цикл тазаланды</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Автоматтык микс жок</string>
+  <string name="morphe_music_no_automatic_mix_summary">Миксти баштоонун ордуна бир гана ырды ойнотот. Эгерде авто-ойнотуу күйүк болсо, микс андан кийин ойнолот</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Плейлисттин тректерин басуу аракети</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Плейлистти ойнотуу</string>
@@ -1029,7 +1031,6 @@ SponsorBlock сегментинин жазылышы үчүн төмөндү э�
   <string name="morphe_music_crossfade_setup_dialog_title">Кросфейдди жөндөө</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Кроссфейд үчүн \'Spoof video streams\' патчы керек. Тиркемени бул патч менен кайра патчтаңыз.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Сиздин Discord профилиңизде ойноп жаткан тректи көрсөтүү</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence сиздин Discord профилиңизде ойноп жаткан тректи көрсөтөт
 
 Эгерде бул түзүлүшкө Discord тиркемеси орнотулган болсо, ал кирген аккаунтта тректи көрсөтөт. Болбосо, Discord аккаунтуңуз менен кириңиз
@@ -1067,10 +1068,18 @@ SponsorBlock сегментинин жазылышы үчүн төмөндү э�
   <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Синхрондолгон сөздөрдү жумшак анимациялоо</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ар бир сөздү ырдаган учурда жумшак жылышы, жаркырашы жана бир аз көтөрүлүшү менен белгилейт. Батареяны үнөмдөө үчүн же жайыраак түзүлүштөрдө так толтуруу үчүн өчүрүңүз</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Music\'те ойнотсоңуз</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Music\'тен издеп жатат</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Music\'тен табылган жок</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify шилтемеси табылган жок</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music\'те унатыңыз</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music\'тен издеп жатат</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music\'тен табылган жок</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music же Deezer шилтемеси табылган жок</string>
+  <string name="morphe_music_background_audio_video_search_title">Фондо издөө</string>
+  <string name="morphe_music_background_audio_video_search_summary">Трек ойноп жатканда анын башка версияларын издейт, ошондо которуу тезирээк болот жана которуучудагы чекит музыкалык видео табылганын көрсөтөт. Көбүрөөк маалыматты жана батареяны колдонот</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Тек гана Wi-Fi аркылуу издөө</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Мобилдик маалыматтарда фондо издөө токтотулат. Которуучуну бассаңыз, баары бир издөө жүргүзүлөт</string>
+  <string name="morphe_music_audio_video_switch_versions">Версиясын тандаңыз</string>
+  <string name="morphe_music_audio_video_switch_search_again">Кайра издөө</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Учурдагы видеону көрсөтүү</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Учурдагы кезекте версияларды алмаштыруу мүмкүн болгон жок</string>
 </resources>

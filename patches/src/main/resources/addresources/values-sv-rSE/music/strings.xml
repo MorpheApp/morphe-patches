@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktivera ljud/videoväxling</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Försök att byta ljudspårsversion och officiell musikvideo</string>
-  <string name="morphe_music_audio_video_switch_no_video">Ingen musikvideo hittades för den här låten</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Ingen låt hittades för den här musikvideon</string>
   <string name="morphe_music_auto_song_version_title">Spara alltid låtversionen</string>
   <string name="morphe_music_auto_song_version_summary">Ersätter officiella musikvideor i kön med motsvarande låt. Kräver att appinställningen \'Spela inte musikvideor\' är aktiverad. Spår utan en exakt matchning förblir oförändrade</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Exportmapp: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Visar Loop-knappen istället för Slumpa-knappen i medianaviseringar och på låsskärmen</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Texter</string>
+  <string name="morphe_advanced_screen_title">Avancerat</string>
   <string name="morphe_music_app_language_title">YouTube Music-språk</string>
   <string name="morphe_music_app_language_summary_default">Systemspråk</string>
   <string name="morphe_music_app_language_summary_unsupported">Kräver Android 13 eller senare</string>
@@ -277,6 +276,9 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_ab_loop_toast_start">Loopstart inställd på %s</string>
   <string name="morphe_music_ab_loop_toast_end">Loopslut inställt på %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop rensad</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Ingen automatisk mix</string>
+  <string name="morphe_music_no_automatic_mix_summary">Spelar en enstaka låt ensam istället för att starta en mix. Mixen spelas efteråt endast om autouppspelning är aktiverad</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Åtgärd vid tryck på låt i spellista</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Spela spellistan</string>
@@ -1024,7 +1026,6 @@ Att aktivera övertoningar ändrar dessa inställningar åt dig. Appen startas o
   <string name="morphe_music_crossfade_setup_dialog_title">Konfigurera övertoningar</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Övertoning kräver patchen \'Spoof video streams\'. Patcha appen igen med denna inkluderad.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Visa det spår som spelas på din Discord-profil</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence visar den spelade låten på din Discord-profil
 
 Om Discord-appen är installerad på den här enheten visas låten på det konto som är inloggat. Logga annars in med ditt Discord-konto
@@ -1062,10 +1063,18 @@ För att det ska fortsätta fungera under uppspelning i bakgrunden, ställ in ba
   <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animera synkroniserade ord mjukt</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Markerar varje ord med en mjuk svepning, glöd och ett lätt lyft när det sjungs. Stäng av för att spara batteri eller för en skarpare fyllning på långsammare enheter</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Spela på YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Söker på YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Hittades inte på YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Ingen Spotify-länk hittades</string>
+  <string name="morphe_music_open_music_links_share_label">Spela på YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Söker i YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Hittades inte på YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Ingen länk till Spotify, Apple Music eller Deezer hittades</string>
+  <string name="morphe_music_background_audio_video_search_title">Sök i bakgrunden</string>
+  <string name="morphe_music_background_audio_video_search_summary">Letar efter den andra versionen av varje spår medan det spelas, så att bytet går snabbare och en prick på växlingen visar att en musikvideo hittades. Använder mer data och batteri</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Sök endast via Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Sökning i bakgrunden är pausad vid mobildata. Att trycka på växlingen utför fortfarande sökningen</string>
+  <string name="morphe_music_audio_video_switch_versions">Välj en version</string>
+  <string name="morphe_music_audio_video_switch_search_again">Sök igen</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Visa nuvarande video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Kunde inte byta versioner i den nuvarande kön</string>
 </resources>

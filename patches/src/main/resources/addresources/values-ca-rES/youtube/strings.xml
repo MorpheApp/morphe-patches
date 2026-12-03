@@ -33,10 +33,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">No s\'ha pogut obrir Ask per a aquest vídeo</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Afegeix l\'element Pregunta al menú desplegable</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Afegeix un element de resum de vídeo al menú desplegable del feed</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Per utilitzar Ask cal tenir un compte iniciat.
-
-Als països on Ask no està disponible, es mostren el resum i les preguntes suggerides, però no es pot escriure cap pregunta."</string>
   <string name="morphe_ask_summarize_loading">Resumint el vídeo...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask no està disponible per al teu compte o per al teu país actual</string>
@@ -126,8 +122,12 @@ Als països on Ask no està disponible, es mostren el resum i les preguntes sugg
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Descarrega vídeos, podcasts o cançons amb aplicacions de descàrrega de tercers</string>
   <string name="morphe_download_force_4k_summary">Ofereix descàrregues en 1440p i 4K encara que YouTube decideixi que aquest dispositiu no pot reproduir-les</string>
+  <string name="morphe_download_audio_language_title">Idioma d\'àudio de descàrrega preferit</string>
+  <string name="morphe_download_audio_language_summary">Els vídeos sense una pista d\'àudio en aquest idioma descarreguen la pista per defecte</string>
+  <string name="morphe_download_audio_language_summary_default">Les descàrregues guarden la pista d\'àudio per defecte del vídeo</string>
+  <string name="morphe_download_audio_language_entry_default">Pista d\'àudio per defecte</string>
   <string name="morphe_download_quality_about_title">1080p no disponible</string>
-  <string name="morphe_download_quality_about_summary">Si les descàrregues a l\'app no ofereixen 1080p, activa \'Simular dimensions del dispositiu\' a l\'apartat de Configuració diversa</string>
+  <string name="morphe_download_quality_about_summary">Si les descàrregues a l\'app no ofereixen 1080p, activa \'Simular dimensions del dispositiu\' a l\'ajust Advanced</string>
   <string name="morphe_export_download_failed">No s\'ha pogut exportar el vídeo</string>
   <string name="morphe_export_download_folder_title">Exporta els vídeos descarregats</string>
   <string name="morphe_export_download_folder_summary">"Exporta els vídeos descarregats a l'aplicació a l'emmagatzematge del teu dispositiu mitjançant el menú desplegable de descàrregues de l'aplicació. Toca aquí per canviar la carpeta d'exportació
@@ -138,7 +138,7 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_export_download_saved">Vídeo exportat a %s</string>
   <string name="morphe_export_download_started">Exportant el vídeo</string>
   <string name="morphe_external_downloader_mark_watched_title">Marcar descàrregues com a vist</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Els vídeos descarregats amb un descarregador extern s\'afegeixen a l\'historial de reproducció de YouTube</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Els vídeos que descarregues s\'afegeixen a l\'historial de reproducció de YouTube</string>
   <string name="morphe_external_downloader_overlay_button_title">Mostra el botó de descàrrega de la capa del reproductor</string>
   <string name="morphe_external_downloader_overlay_button_summary">Mostra un botó al reproductor de vídeo que obre el teu descarregador extern</string>
   <string name="morphe_external_downloader_quick_audio">Àudio</string>
@@ -245,6 +245,12 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">No recordis la repetició del vídeo</string>
   <string name="morphe_do_not_remember_loop_video_summary">Evita que l\'estat actual de la repetició del vídeo es desi per als vídeos posteriors</string>
   <string name="morphe_loop_video_title">Habilitar la repetició del vídeo</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Mostra \"Marcar com a vist\" als menus</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Afegeix un element als menus dels vídeos dels feeds que afegeix el vídeo al teu historial de reproducció sense reproduir-lo</string>
+  <string name="morphe_mark_as_watched_flyout_action">Marcar com a vist</string>
+  <string name="morphe_mark_as_watched_done">Marcat com a vist</string>
+  <string name="morphe_mark_as_watched_failed">No s\'ha pogut marcar com a vist</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Neteja la cua</string>
   <string name="morphe_native_playlist_queue_cleared">Cua netejada</string>
@@ -426,6 +432,10 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <string name="morphe_smooth_seekbar_title">Activa la barra de cerca suau</string>
   <string name="morphe_smooth_seekbar_summary">El progrés de la barra de cerca es mou contínuament mentre es reprodueix el vídeo, en lloc de saltar una vegada per segon</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Zones</string>
+  <string name="morphe_swipe_seek_category_title">Cerca</string>
+  <string name="morphe_swipe_behavior_category_title">Comportament</string>
+  <string name="morphe_swipe_overlay_category_title">Superposició</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Sensibilitat del desllisament de brillantor</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Els valors més alts requereixen més desllisament per cada pas de brillantor</string>
   <string name="morphe_swipe_change_video_title">Habilita el desllisament per canviar de vídeo</string>
@@ -563,9 +573,9 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Mostra les Subscripcions a la barra de navegació si YouTube les mou a una pestanya a la part superior de l\'Inici</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Amaga el botó d\'Inici</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"Això oculta completament la barra de navegació, incloent la pestanya \"Tu\".
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"Això amaga completament la barra de navigació, incloent la pestanya \"Tu\".
 
-Per accedir a la Configuració, activeu el botó de Configuració a través de General → Barra d'eines → Mostrar botó de Configuració"</string>
+Per accedir a la Configuració, activa el botó de Configuració a través de Navegació $\rightarrow$ Barra d'eines $\rightarrow$ Mostrar botó de Configuració"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Amaga el punt de contingut nou</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Amaga el botó de Notificacions</string>
@@ -646,7 +656,6 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de G
 Cal proporcionar les 'cookies de subtítols'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Subtítols</string>
-  <string name="morphe_captions_screen_summary">Gestiona els subtítols automàtics i les cookies de subtítols</string>
   <string name="morphe_captions_advanced_title">Avançats</string>
   <string name="morphe_captions_advanced_summary">Opcions de cookies i transcripcions</string>
   <string name="morphe_captions_languages_title">Idioma i traducció</string>
@@ -1671,6 +1680,8 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_video_action_bar_layout_entry_3">Minimalista</string>
   <string name="morphe_video_action_bar_layout_entry_4">Dues files clàssiques</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Limitació: els dissenys clàssics tornen a l\'estil antic de la capa superposada \"Més vídeos\"</string>
+  <string name="morphe_show_full_video_title_title">Mostra el títol complet del vídeo</string>
+  <string name="morphe_show_full_video_title_summary">Mostra els títols de vídeos llargs sota el reproductor en dues línies en lloc d\'una</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Si has canviat recentment les dades d\'accés del teu compte, desinstal·la i torna a instal·lar MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1802,20 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_native_snackbar_summary">Els missatges de Morphe, com la confirmació d\'un botó del reproductor, es mostren a la barra de notificacions de YouTube en lloc d\'una finestra emergent</string>
   <string name="morphe_restore_old_settings_menus_title">Restaurar la pantalla de configuració antiga de YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Barra de cerca</string>
+  <string name="morphe_seekbar_screen_summary">Personalitza l\'aparença i el comportament de la barra de progressió del vídeo</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Controls de lliscada</string>
+  <string name="morphe_swipe_controls_screen_summary">Desllisa sobre el reproductor de vídeo per canviar la luminositat, el volum i la velocitat, o per moure\'t pel vídeo</string>
+  <string name="morphe_gestures_screen_title">Gestos</string>
+  <string name="morphe_video_speed_category_title">Velocitat de reproducció</string>
+  <string name="morphe_player_fullscreen_category_title">Pantalla completa</string>
+  <string name="morphe_player_autoplay_category_title">Reproducció automàtica i bucle</string>
+  <string name="morphe_player_background_category_title">Reproducció en segon pla</string>
+  <string name="morphe_player_end_screen_category_title">Pantalla final</string>
+  <string name="morphe_player_components_category_title">Components del reproductor</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniatures</string>
+  <string name="morphe_feed_video_menu_category_title">Menú del vídeo</string>
+  <string name="morphe_feed_posts_category_title">Publicacions</string>
+  <string name="morphe_feed_playlists_category_title">Llistes de reproducció</string>
   <string name="morphe_shorts_player_screen_title">Reproductor de Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Tria quins components apareixen al reproductor de Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Ota ääni-/videovaihto käyttöön</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Yritä vaihtaa ääniraidan versiota ja virallista musiikkivideota</string>
-  <string name="morphe_music_audio_video_switch_no_video">Tälle kappaleelle ei löytynyt musiikkivideota</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Tälle musiikkivideolle ei löytynyt kappaletta</string>
   <string name="morphe_music_auto_song_version_title">Toista aina kappaleversio</string>
   <string name="morphe_music_auto_song_version_summary">Korvaa jonossa olevat viralliset musiikkivideot vastaavalla kappaleella. Edellyttää, että sovelluksen asetus \"Älä toista musiikkivideoita\" on päällä. Kappaleet, joille ei löydy tarkkaa vastinetta, jätetään ennalleen</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Vientikansio: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Näyttää toistopainikkeen satunnaistoistopainikkeen sijasta mediainformasioissa ja lukitusnäytöllä</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Sanoitukset</string>
+  <string name="morphe_advanced_screen_title">Lisäasetukset</string>
   <string name="morphe_music_app_language_title">YouTube Music -kieli</string>
   <string name="morphe_music_app_language_summary_default">Järjestelmän kieli</string>
   <string name="morphe_music_app_language_summary_unsupported">Vaatii Android 13:n tai uudemman</string>
@@ -277,6 +276,9 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_ab_loop_toast_start">Silmukan alku asetettu kohtaan %s</string>
   <string name="morphe_music_ab_loop_toast_end">Silmukan loppu asetettu kohtaan %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Silmukka tyhjennetty</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Ei automaattista miksausta</string>
+  <string name="morphe_music_no_automatic_mix_summary">Toistaa yhden kappaleen yksin miksauksen aloittamisen sijaan. Miksaus alkaa sen jälkeen vain, jos automaattinen toisto on päällä</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Soittolistan kappaleen napautustoiminto</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Toista soittolista</string>
@@ -1029,7 +1031,6 @@ Crossfaden aktivoiminen muuttaa nämä asetukset puolestasi. Sovellus käynnisty
   <string name="morphe_music_crossfade_setup_dialog_title">Määritä crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ristihäivytys vaatii \'Spoof video streams\' -paikkauksen. Paikkaa sovellus uudelleen tämän sisällyttämällä.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Näytä toistuva kappale Discord-profiilissasi</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence näyttää toistettavan kappaleen Discord-profiilissasi
 
 Jos Discord-sovellus on asennettu tälle laitteelle, se näyttää kappaleen tilillä, jolla on kirjauduttu sisään. Muussa tapauksessa kirjaudu sisään Discord-tililläsi
@@ -1067,10 +1068,18 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTube Musicin aku
   <string name="morphe_music_discord_rpc_templates_category_title">Teksti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animoi synkronoidut sanat sulavasti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Korostaa jokaisen sanan pehmeällä pyyhkäisyllä, hehkulla ja pienellä kohotuksella sen tullessa lauletuksi. Kytke pois päältä säästääksesi akkua tai saadaksesi terävän täytön hitaammilla laitteilla</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Toista YouTube Musicissa</string>
-  <string name="morphe_music_open_spotify_links_searching">Etsitään YouTube Musicista</string>
-  <string name="morphe_music_open_spotify_links_not_found">Ei löytynyt YouTube Musicista</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify-linkkiä ei löytynyt</string>
+  <string name="morphe_music_open_music_links_share_label">Toista YouTube Musicissa</string>
+  <string name="morphe_music_open_music_links_searching">Etsitään YouTube Musicista</string>
+  <string name="morphe_music_open_music_links_not_found">Ei löytynyt YouTube Musicista</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify-, Apple Music- tai Deezer-linkkiä ei löytynyt</string>
+  <string name="morphe_music_background_audio_video_search_title">Hae taustalla</string>
+  <string name="morphe_music_background_audio_video_search_summary">Etsii kappaleen toista versiota sen soittaessa, jotta vaihtaminen on nopeampaa ja kytkimen piste osoittaa, että musiikkivideo löytyi. Kuluttaa enemmän dataa ja akkua</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Hae vain Wi-Fi-verkossa</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Taustahaku on keskeytetty mobiilidatan käytön aikana. Kytkimen napauttaminen hakee silti</string>
+  <string name="morphe_music_audio_video_switch_versions">Valitse versio</string>
+  <string name="morphe_music_audio_video_switch_search_again">Hae uudelleen</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Näytä nykyinen video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Versioita ei voitu vaihtaa nykyisessä jonossa</string>
 </resources>

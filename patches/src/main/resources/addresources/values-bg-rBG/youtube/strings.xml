@@ -33,10 +33,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Не може да се отвори Ask за това видео</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Добавяне на елемент Ask в изплъзгащото се меню</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Добавяне на елемент за обобщение на видео към изплъзгащото се меню на емисията</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"За функцията „Запитай“ е необходим профил с вход. 
-
-В държавите, където „Запитай“ не е налична, се показват резюмето и препоръчаните въпроси, но не може да се въвежда въпрос."</string>
   <string name="morphe_ask_summarize_loading">Създаване на резюме на видеото...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask не е наличен за вашия акаунт или текуща държава</string>
@@ -126,8 +122,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Изтегляйте видеа, подкасти или песни чрез външни приложения за изтегляне</string>
   <string name="morphe_download_force_4k_summary">Предлага изтегляния в 1440p и 4K, дори ако YouTube реши, че това устройство не може да ги възпроизвежда</string>
+  <string name="morphe_download_audio_language_title">Предпочитан език за изтегляне на аудио</string>
+  <string name="morphe_download_audio_language_summary">Видеата без аудиописта на този език ще запазят пистата по подразбиране</string>
+  <string name="morphe_download_audio_language_summary_default">При изтегляне се запазва аудиопистата по подразбиране на видеото</string>
+  <string name="morphe_download_audio_language_entry_default">Аудиописта по подразбиране</string>
   <string name="morphe_download_quality_about_title">1080p не е налично</string>
-  <string name="morphe_download_quality_about_summary">Ако изтеглянията в приложението не предлагат 1080p, включете \"Симулиране на размерите на устройството\" в Разни настройки</string>
+  <string name="morphe_download_quality_about_summary">Ако изтеглянията в приложението не предлагат 1080p, включете \"Симулиране на размерите на устройството\" в Разширени настройки</string>
   <string name="morphe_export_download_failed">Неуспешно експортиране на видеоклипа</string>
   <string name="morphe_export_download_folder_title">Експортиране на запазени видеоклипове</string>
   <string name="morphe_export_download_folder_summary">"Експортирайте видеата, запазени в приложението, в паметта на вашето устройство чрез менюто за изтегляне в приложението. Докоснете тук, за да промените папката за експорт
@@ -138,7 +138,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">Видеоклипът е експортиран в %s</string>
   <string name="morphe_export_download_started">Експортиране на видеоклип</string>
   <string name="morphe_external_downloader_mark_watched_title">Маркиране на изтеглянията като гледани</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Видеата, изтеглени с външен инструмент за изтегляне, се добавят към вашата история на гледане в YouTube</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Видеата, които изтегляте, се добавят към вашата история на гледане в YouTube</string>
   <string name="morphe_external_downloader_overlay_button_title">Показване на бутона за изтегляне в припокриването на плеъра</string>
   <string name="morphe_external_downloader_overlay_button_summary">Показва бутон във видео плеъра, който отваря външния ви изтегляч</string>
   <string name="morphe_external_downloader_quick_audio">Аудио</string>
@@ -245,6 +245,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">Не запомняй повторението на видеото</string>
   <string name="morphe_do_not_remember_loop_video_summary">Предотвратяване на запазването на текущото състояние на повторението на видеото за следващи видеа</string>
   <string name="morphe_loop_video_title">Активиране на повторение на видеото</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Показване на \"Отбележи като гледано\" в менютата</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Добавя елемент в менютата на видеата в фидовете, който добавя видеото към вашата история на гледане, без да го възпроизвежда</string>
+  <string name="morphe_mark_as_watched_flyout_action">Отбележи като гледано</string>
+  <string name="morphe_mark_as_watched_done">Отбелязано като гледано</string>
+  <string name="morphe_mark_as_watched_failed">Не успяхме да отбележим като гледано</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Изчистване на опашката</string>
   <string name="morphe_native_playlist_queue_cleared">Опашката е изчистена</string>
@@ -426,6 +432,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">Активиране на плавен индикатор за прогрес</string>
   <string name="morphe_smooth_seekbar_summary">Прогресът на индикатора за прогрес се движи непрекъснато, докато видеото се възпроизвежда, вместо да скача веднъж в секунда</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Зони</string>
+  <string name="morphe_swipe_seek_category_title">Превъртване</string>
+  <string name="morphe_swipe_behavior_category_title">Поведение</string>
+  <string name="morphe_swipe_overlay_category_title">Послойност</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Чувствителност при плъзгане за яркост</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">По-високите стойности изискват повече плъзгане за всяка стъпка на яркостта.</string>
   <string name="morphe_swipe_change_video_title">Включване на плъзгане за смяна на видеата</string>
@@ -563,9 +573,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Показва \"Абонати\" в навигационната лента, ако YouTube ги премести в раздел в горната част на Начало</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Скриване на бутона „Начало“</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"Това напълно скрива навигационната лента, включително раздела \"Вие\".
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"Това напълно скрива навигационния панел, включително раздела \"Вие\".
 
-За достъп до Настройки активирайте бутона Настройки чрез Общи → Инструменти → Показване на бутона Настройки"</string>
+За достъп до Настройки, активирайте бутона Настройки чрез Навигация $\rightarrow$ Инструментариум $\rightarrow$ Показване на бутона Настройки"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Скриване на точката за ново съдържание</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Скриване на бутона „Известия“</string>
@@ -631,7 +641,7 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Показване при изключен звук</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Допълнителни езици за автоматичен превод</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Добавя повече езици в менюто за автоматичен превод</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Добавя повече езици към менюто за автоматичен превод</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Бисквитки за субтитрите</string>
   <string name="morphe_caption_cookies_summary">Бисквитките, които трябва да бъдат зададени в заявките към Timed Text API (Caption Data API)</string>
@@ -646,7 +656,6 @@ Second \"item\" text"</string>
 Трябва да се предоставят „Caption cookies“"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитри</string>
-  <string name="morphe_captions_screen_summary">Управление на автоматичните субтитри и бисквитките за субтитри</string>
   <string name="morphe_captions_advanced_title">Разширени настройки</string>
   <string name="morphe_captions_advanced_summary">Опции за бисквитки и транскрипции</string>
   <string name="morphe_captions_languages_title">Език и превод</string>
@@ -666,8 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_title">Включване на времеви отпечатъци</string>
   <string name="morphe_copy_transcript_timestamps_summary">Всеки ред от копираната транскрипция започва с времево menandване</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Предпочитан език на субтитрите</string>
-  <string name="morphe_preferred_caption_language_summary">Автоматично избира език на субтитрите за всяко видео</string>
+  <string name="morphe_preferred_caption_language_title">Предпочитан език за субтитри</string>
+  <string name="morphe_preferred_caption_language_summary">Автоматично избира език за субтитрите на всяко видео</string>
   <string name="morphe_preferred_caption_language_entry_off">Изключено</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Някои преводи на субтитрите не са налични. Показват се наличните субтитри.</string>
@@ -1671,6 +1680,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">Минималистичен</string>
   <string name="morphe_video_action_bar_layout_entry_4">Класически два реда</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Ограничение: Класическите оформления се връщат към стария стил на панела \"Още видеоклипове\"</string>
+  <string name="morphe_show_full_video_title_title">Покажи пълното заглавие на видеото</string>
+  <string name="morphe_show_full_video_title_summary">Показва дългите заглавия на видеата под плейъра в два реда вместо в един</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ако скоро сте променили входните данни за акаунта си, деинсталирайте и преинсталирайте MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1802,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">Съобщенията от Morphe, като например потвърждението при натискане на бутон в плейъра, се показват в изскачащата лента на YouTube вместо в изскачащ прозорец.</string>
   <string name="morphe_restore_old_settings_menus_title">Възстановяване на старите менюта за настройки</string>
   <string name="morphe_settings_screen_07_seekbar_title">Лента на прогрес</string>
+  <string name="morphe_seekbar_screen_summary">Персонализиране на външния вид и поведението на лентата за прогрес на видеото</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Плъзгащи контроли</string>
+  <string name="morphe_swipe_controls_screen_summary">Плъзгайте по видеоплейъра, за да промените яркостта, силата на звука и скоростта или за превъртане</string>
+  <string name="morphe_gestures_screen_title">Жестове</string>
+  <string name="morphe_video_speed_category_title">Скорост на възпроизвеждане</string>
+  <string name="morphe_player_fullscreen_category_title">Пълен екран</string>
+  <string name="morphe_player_autoplay_category_title">Автоматично възпроизвеждане и повторение</string>
+  <string name="morphe_player_background_category_title">Възпроизвеждане във фонов режим</string>
+  <string name="morphe_player_end_screen_category_title">Краен екран</string>
+  <string name="morphe_player_components_category_title">Компоненти на плейъра</string>
+  <string name="morphe_feed_thumbnails_category_title">Миниатюри</string>
+  <string name="morphe_feed_video_menu_category_title">Видео меню</string>
+  <string name="morphe_feed_posts_category_title">Публикации</string>
+  <string name="morphe_feed_playlists_category_title">Плейлисти</string>
   <string name="morphe_shorts_player_screen_title">Плейър на Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Изберете кои компоненти да се показват в плейъра на Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

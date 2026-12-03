@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">音声/動画切り替えを有効にする</string>
   <string name="morphe_music_enable_audio_video_switch_summary">音声トラックのバージョンと公式ミュージックビデオの切り替えを試みます</string>
-  <string name="morphe_music_audio_video_switch_no_video">この曲のミュージックビデオは見つかりませんでした</string>
-  <string name="morphe_music_audio_video_switch_no_audio">このミュージックビデオの曲は見つかりませんでした</string>
   <string name="morphe_music_auto_song_version_title">常に曲バージョンを再生する</string>
   <string name="morphe_music_auto_song_version_summary">キュー内の公式ミュージックビデオを、一致する楽曲に置き換えます。アプリ設定の「ミュージックビデオを再生しない」がオンである必要があります。完全な一致がないトラックは変更されません</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">メディア通知およびロック画面で、シャッフルボタンの代わりにリピートボタンを表示します</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">歌詞</string>
+  <string name="morphe_advanced_screen_title">高度な設定</string>
   <string name="morphe_music_app_language_title">YouTube Music の言語</string>
   <string name="morphe_music_app_language_summary_default">デバイスの言語</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 以降が必要です</string>
@@ -277,6 +276,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">ループ開始点を %s に設定しました</string>
   <string name="morphe_music_ab_loop_toast_end">ループ終了点を %s に設定しました</string>
   <string name="morphe_music_ab_loop_toast_cleared">ループを解除しました</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">自動ミックスなし</string>
+  <string name="morphe_music_no_automatic_mix_summary">ミックスを開始せずに、単曲のみを再生します。オートプレイがオンの場合のみ、その後にミックスが再生されます</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">プレイリストのトラックタップアクション</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">プレイリストを再生する</string>
@@ -1030,7 +1032,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めて、アプリを再度パッチしてください。</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Discordのプロフィールに再生中のトラックを表示します</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
 
 このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
@@ -1068,10 +1069,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">テキスト</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">同期した単語をスムーズにアニメーションさせる</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">歌われるタイミングに合わせて、各単語をソフトなスイープ、グロー、およびわずかなリフトでハイライトします。バッテリーを節約する場合や、低スペックデバイスでシャープな塗りつぶしを希望する場合はオフにしてください</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Musicで再生</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Musicで検索中</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Musicで見つかりませんでした</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotifyリンクが見つかりません</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music を検索中</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music で見つかりませんでした</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify、Apple Music、または Deezer のリンクが見つかりませんでした</string>
+  <string name="morphe_music_background_audio_video_search_title">バックグラウンドで検索</string>
+  <string name="morphe_music_background_audio_video_search_summary">再生中に各トラックの別バージョンを検索します。これにより切り替えが高速になり、切り替えスイッチ上のドットでミュージックビデオが見つかったことがわかります。データ通信量とバッテリー消費量が増加します</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi接続時のみ検索</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">モバイルデータ通信中はバックグラウンド検索が一時停止されます。スイッチをタップすると引き続き検索されます</string>
+  <string name="morphe_music_audio_video_switch_versions">バージョンを選択</string>
+  <string name="morphe_music_audio_video_switch_search_again">再検索</string>
+  <string name="morphe_music_audio_video_switch_current_picture">現在の動画を表示</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">現在のキュー内でバージョンを切り替えることができませんでした</string>
 </resources>

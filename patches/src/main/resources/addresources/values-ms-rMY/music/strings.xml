@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Dayakan suis audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Cuba tukar Versi Trek Audio dan Video Muzik Rasmi</string>
-  <string name="morphe_music_audio_video_switch_no_video">Tiada video muzik ditemui untuk lagu ini</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Tiada lagu ditemui untuk video muzik ini</string>
   <string name="morphe_music_auto_song_version_title">Sentiasa mainkan versi lagu</string>
   <string name="morphe_music_auto_song_version_summary">Menggantikan video muzik rasmi dalam barisan dengan lagu yang sepadan. Memerlukan tetapan aplikasi \'Jangan mainkan video muzik\' diaktifkan. Trek tanpa padanan tepat tidak akan diubah</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Folder eksport: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Menunjukkan butang Gelung dan bukannya butang Rawak dalam pemberitahuan media dan skrin kunci</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Lirik</string>
+  <string name="morphe_advanced_screen_title">Lanjutan</string>
   <string name="morphe_music_app_language_title">Bahasa YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Bahasa sistem</string>
   <string name="morphe_music_app_language_summary_unsupported">Memerlukan Android 13 atau yang lebih baharu</string>
@@ -277,6 +276,9 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_ab_loop_toast_start">Permulaan gelung ditetapkan kepada %s</string>
   <string name="morphe_music_ab_loop_toast_end">Akhir gelung ditetapkan kepada %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Gelung dikosongkan</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Tiada campuran automatik</string>
+  <string name="morphe_music_no_automatic_mix_summary">Memainkan satu lagu secara bersendirian dan bukannya memulakan campuran. Campuran akan dimainkan selepasnya hanya jika main automatik dihidupkan</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Tindakan ketik trek senarai main</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Mainkan senarai main</string>
@@ -1029,7 +1031,6 @@ Mengaktifkan pudar silang akan mengubah tetapan ini untuk anda. Aplikasi akan di
   <string name="morphe_music_crossfade_setup_dialog_title">Sediakan pudar silang</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Pudar silang memerlukan tampalan \'Spoof video streams\'. Tampal semula aplikasi dengan menyertakannya.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Paparkan trek yang sedang dimainkan pada profil Discord anda</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence memaparkan trek yang sedang dimainkan pada profil Discord anda
 
 Jika aplikasi Discord dipasang pada peranti ini, ia memaparkan trek pada akaun yang telah log masuk. Jika tidak, log masuk dengan akaun Discord anda
@@ -1067,10 +1068,18 @@ Untuk memastikan ia terus berfungsi semasa mainan latar belakang, tetapkan pengg
   <string name="morphe_music_discord_rpc_templates_category_title">Teks</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animasikan perkataan yang disinkronkan dengan lancar</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Menyerlahkan setiap perkataan dengan sapuan lembut, cahaya, dan sedikit angkatan semasa ia dinyanyikan. Matikan untuk menjimatkan bateri atau untuk pengisian tajam pada peranti yang lebih perlahan</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Mainkan di YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Mencari di YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Tidak ditemui di YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Tiada pautan Spotify ditemui</string>
+  <string name="morphe_music_open_music_links_share_label">Mainkan di YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Mencari YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Tidak dijumpai di YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Tiada pautan Spotify, Apple Music atau Deezer dijumpai</string>
+  <string name="morphe_music_background_audio_video_search_title">Cari di latar belakang</string>
+  <string name="morphe_music_background_audio_video_search_summary">Mencari versi lain bagi setiap trek semasa ia dimainkan, supaya pertukaran menjadi lebih pantas dan titik pada suis menunjukkan video muzik telah ditemui. Menggunakan lebih banyak data dan bateri</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Cari menggunakan Wi-Fi sahaja</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Carian di latar belakang dihentikan sementara pada data mudah alih. Mengetik suis tetap akan melakukan carian</string>
+  <string name="morphe_music_audio_video_switch_versions">Pilih versi</string>
+  <string name="morphe_music_audio_video_switch_search_again">Cari lagi</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Tunjukkan video semasa</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Tidak dapat menukar versi dalam giliran semasa</string>
 </resources>

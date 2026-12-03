@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">فعال‌سازی تعویض صدا/ویدئو</string>
   <string name="morphe_music_enable_audio_video_switch_summary">تلاش برای جابه‌جایی بین نسخهٔ ترک صوتی و موزیک‌ویدئوی رسمی</string>
-  <string name="morphe_music_audio_video_switch_no_video">هیچ موزیک ویدئویی برای این آهنگ یافت نشد</string>
-  <string name="morphe_music_audio_video_switch_no_audio">هیچ آهنگی برای این موزیک ویدئو یافت نشد</string>
   <string name="morphe_music_auto_song_version_title">همیشه پخش نسخه آهنگ</string>
   <string name="morphe_music_auto_song_version_summary">ویدیوهای رسمی موسیقی در صف را با آهنگ متناظر جایگزین می‌کند. این قابلیت نیازمند فعال بودن تنظیمات اپلیکیشن «پخش نکردن ویدیوهای موسیقی» است. آهنگ‌هایی که تطابق دقیق ندارند، بدون تغییر باقی می‌مانند</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">در اعلان رسانه و صفحه قفل، دکمه تکرار را به جای دکمه پخش تصادفی نمایش می‌دهد</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">متن آهنگ</string>
+  <string name="morphe_advanced_screen_title">پیشرفته</string>
   <string name="morphe_music_app_language_title">زبان YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">زبان سیستم</string>
   <string name="morphe_music_app_language_summary_unsupported">نیازمند Android 13 یا بالاتر</string>
@@ -277,6 +276,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">شروع حلقه روی %s تنظیم شد</string>
   <string name="morphe_music_ab_loop_toast_end">پایان حلقه روی %s تنظیم شد</string>
   <string name="morphe_music_ab_loop_toast_cleared">حلقه پاک شد</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">بدون میکس خودکار</string>
+  <string name="morphe_music_no_automatic_mix_summary">به جای شروع یک میکس، تنها یک آهنگ واحد پخش می‌شود. میکس تنها در صورتی پس از آن پخش می‌شود که پخش خودکار روشن باشد</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">عمل ضربه روی آهنگ فهرست پخش</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">پخش فهرست پخش</string>
@@ -1029,7 +1031,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">تنظیم محو متقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">برای کراس‌فید به پچ \'Spoof video streams\' نیاز است. برنامه را دوباره به همراه این پچ پچ کنید.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">نمایش آهنگ در حال پخش در پروفایل دیسکورد شما</string>
   <string name="morphe_music_discord_rpc_about_summary">"قابلیت Discord Rich Presence آهنگ در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
 
 اگر اپلیکیشن دیسکورد روی این دستگاه نصب باشد، آهنگ را در حسابی که وارد شده است نمایش می‌دهد. در غیر این صورت، با حساب دیسکورد خود وارد شوید
@@ -1067,10 +1068,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">متن</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">انیمیشن نرم کلمات همگام‌سازی شده</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">هر کلمه را با یک حرکت نرم، درخشش و کمی بالا بردن صدا هنگام خواندن، هایلایت می‌کند. برای صرفه‌جویی در مصرف باتری یا برای پر کردن دقیق صدا در دستگاه‌های کندتر، آن را خاموش کنید.</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">پخش در YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">در حال جستجو در YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">در YouTube Music یافت نشد</string>
-  <string name="morphe_music_open_spotify_links_no_link">هیچ لینک Spotify یافت نشد</string>
+  <string name="morphe_music_open_music_links_share_label">پخش در YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">در حال جستجو در YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">در YouTube Music یافت نشد</string>
+  <string name="morphe_music_open_music_links_no_link">هیچ لینکی برای Spotify، Apple Music یا Deezer یافت نشد</string>
+  <string name="morphe_music_background_audio_video_search_title">جست‌وجو در پس‌زمینه</string>
+  <string name="morphe_music_background_audio_video_search_summary">در حین پخش، به‌دنبال نسخهٔ دیگر هر قطعه می‌گردد تا جابه‌جایی سریع‌تر شود و یک نقطه روی دکمه جابه‌جایی نشان می‌دهد که موزیک‌ویدئویی پیدا شده است. این کار باعث مصرف بیشتر داده و باتری می‌شود</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">جست‌وجو فقط در Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">جست‌وجو در پس‌زمینه هنگام استفاده از داده‌های موبایل متوقف می‌شود. ضربه زدن روی دکمه جابه‌جایی همچنان جست‌وجو می‌کند</string>
+  <string name="morphe_music_audio_video_switch_versions">انتخاب یک نسخه</string>
+  <string name="morphe_music_audio_video_switch_search_again">جستجوی مجدد</string>
+  <string name="morphe_music_audio_video_switch_current_picture">نمایش ویدیو فعلی</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">تغییر نسخه‌ها در صف فعلی امکان‌پذیر نبود</string>
 </resources>

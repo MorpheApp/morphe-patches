@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Ses/görüntü geçişini etkinleştir</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Ses Parçası Sürümü ile Resmi Müzik Videosu arasında geçiş yapmayı deneyin.</string>
-  <string name="morphe_music_audio_video_switch_no_video">Bu şarkı için müzik videosu bulunamadı</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Bu müzik videosu için şarkı bulunamadı</string>
   <string name="morphe_music_auto_song_version_title">Her zaman şarkı versiyonunu oynat</string>
   <string name="morphe_music_auto_song_version_summary">Kuyruktaki resmi müzik videolarını eşleşen şarkıyla değiştirir. Uygulama ayarlarındaki \'Müzik videolarını oynatma\' seçeneğinin açık olması gerekir. Tam eşleşmesi olmayan parçalar değiştirilmez</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Medya bildiriminde ve kilit ekranında Karıştır butonu yerine Döngü butonunu gösterir</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Şarkı Sözleri</string>
+  <string name="morphe_advanced_screen_title">Gelişmiş</string>
   <string name="morphe_music_app_language_title">YouTube Music dili</string>
   <string name="morphe_music_app_language_summary_default">Sistem dili</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 veya sonraki sürüm gerekir</string>
@@ -277,6 +276,9 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_ab_loop_toast_start">Döngü başlangıcı %s olarak ayarlandı</string>
   <string name="morphe_music_ab_loop_toast_end">Döngü bitişi %s olarak ayarlandı</string>
   <string name="morphe_music_ab_loop_toast_cleared">Döngü temizlendi</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Otomatik miksleme yok</string>
+  <string name="morphe_music_no_automatic_mix_summary">Bir miks başlatmak yerine tek bir şarkıyı tek başına çalar. Eğer otomatik oynatma açıksa, miks ondan sonra başlar</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Çalma listesi parça dokunma eylemi</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Çalma listesini çal</string>
@@ -1029,7 +1031,6 @@ Crossfade'i açmak, bu ayarları sizin için değiştirir. Ayarlardan çıktığ
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade\'i ayarla</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Çapraz geçiş için \'Video akışlarını taklit et\' yaması gerekiyor. Uygulamayı bu yamayı da ekleyerek tekrar yamalayın.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Çalan parçayı Discord profilinizde gösterin</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Zengin Varlık, çalan parçayı Discord profilinizde gösterir
 
 Eğer Discord uygulaması bu cihaza yüklüyse, parçayı oturum açtığı hesapta gösterir. Aksi takdirde, Discord hesabınızla giriş yapın
@@ -1067,10 +1068,18 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube Music'in
   <string name="morphe_music_discord_rpc_templates_category_title">Metin</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Senkronize edilen kelimeleri pürüzsüzce hareketlendir</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Söylendiği sırada her kelimeyi yumuşak bir geçiş, parlama ve hafif bir yükselme ile vurgular. Pil tasarrufu yapmak veya daha yavaş cihazlarda keskin bir dolgu sağlamak için kapatın</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Music\'te oynat</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Music\'te aranıyor</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Music\'te bulunamadı</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify bağlantısı bulunamadı</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music\'te oynat</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music\'te aranıyor</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music\'te bulunamadı</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music veya Deezer bağlantısı bulunamadı</string>
+  <string name="morphe_music_background_audio_video_search_title">Arka planda ara</string>
+  <string name="morphe_music_background_audio_video_search_summary">Parça çalarken diğer versiyonunu arar, böylece geçiş daha hızlı olur ve geçiş anahtarındaki bir nokta müzik videosu bulunduğunu gösterir. Daha fazla veri ve pil tüketir</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Yalnızca Wi-Fi üzerinden ara</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Mobil veride arka planda arama duraklatıldı. Anahtara dokunmak yine de arama yapar</string>
+  <string name="morphe_music_audio_video_switch_versions">Bir sürüm seçin</string>
+  <string name="morphe_music_audio_video_switch_search_again">Tekrar ara</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Geçerli videoyu göster</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Geçerli kuyrukta sürümler değiştirilemedi</string>
 </resources>

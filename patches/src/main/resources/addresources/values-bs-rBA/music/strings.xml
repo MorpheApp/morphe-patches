@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Omogući prebacivanje audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Pokušaj prebacivanja između audio verzije pjesme i službenog muzičkog videa</string>
-  <string name="morphe_music_audio_video_switch_no_video">Nije pronađen muzički video za ovu pjesmu</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Nije pronađena pjesma za ovaj muzički video</string>
   <string name="morphe_music_auto_song_version_title">Uvijek pusti verziju pjesme</string>
   <string name="morphe_music_auto_song_version_summary">Zamjenjuje zvanične muzičke spotove u redu čeka-njem odgovarajućom pjesmom. Zahtijeva da postavka aplikacije \'Ne pusti muzičke spotove\' bude uključena. Trake bez tačnog poklapanja ostaju nepromijenjene</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Folder za izvoz: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Prikazuje Loop dugme umjesto Shuffle dugmeta u medijskim obavijestima i na zaključanom ekranu</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Tekst pjesme</string>
+  <string name="morphe_advanced_screen_title">Napredno</string>
   <string name="morphe_music_app_language_title">Jezik YouTube Music-a</string>
   <string name="morphe_music_app_language_summary_default">Sistemski jezik</string>
   <string name="morphe_music_app_language_summary_unsupported">Zahtijeva Android 13 ili noviji</string>
@@ -277,6 +276,9 @@ Pauziranje crossfade-a radi gledanja muzičkog spota može ostaviti neke video z
   <string name="morphe_music_ab_loop_toast_start">Početak petlje postavljen na %s</string>
   <string name="morphe_music_ab_loop_toast_end">Kraj petlje postavljen na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Petlja je obrisana</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Bez automatskog miksa</string>
+  <string name="morphe_music_no_automatic_mix_summary">Reprodukuje jednu pjesmu samu umjesto pokretanja miksa. Miks se reproducuje nakon nje samo ako je automatsko puštanje uključeno</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Akcija pri dodiru pjesme u plejlisti</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Reprodukuj plejlistu</string>
@@ -1028,7 +1030,6 @@ Uključivanje crossfade-a će promijeniti ove postavke za vas. Aplikacija će se
   <string name="morphe_music_crossfade_setup_dialog_title">Postavite crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Za Crossfade je potreban patch \'Spoof video streams\'. Ponovo patch-ujte aplikaciju sa uključenim patch-om.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Prikaži pjesmu koja se reproducira na tvom Discord profilu</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence prikazuje pjesmu koja se pušta na vašem Discord profilu
 
 Ako je Discord aplikacija instalirana na ovom uređaju, prikazat će pjesmu na računu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord računom
@@ -1066,10 +1067,18 @@ Da bi ovo radilo tokom reprodukcije u pozadini, postavite potrošnju baterije za
   <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Glatka animacija sinhronizovanih riječi</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ističe svaku riječ mekim prelazom, sjajem i blagim podizanjem dok se pjeva. Isključite kako biste uštedjeli bateriju ili za oštrije prikazivanje na sporijim uređajima</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Reprodukuj na YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Pretraživanje YouTube Music-a</string>
-  <string name="morphe_music_open_spotify_links_not_found">Nije pronađeno na YouTube Music-u</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify link nije pronađen</string>
+  <string name="morphe_music_open_music_links_share_label">Pusti na YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Pretraživanje YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Nije pronađeno na YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Nije pronađen link za Spotify, Apple Music ili Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Pretraživanje u pozadini</string>
+  <string name="morphe_music_background_audio_video_search_summary">Traži drugu verziju svakog zapisa dok se on reproducira, tako da je prebacivanje brže, a tačka na prekidaču pokazuje da je pronađen muzički video. Troši više podataka i baterije</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Pretražuj samo putem Wi-Fi mreže</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Pretraživanje u pozadini je pauzirano pri korištenju mobilnih podataka. Dodirivanje prekidača i dalje pokreće pretragu</string>
+  <string name="morphe_music_audio_video_switch_versions">Odaberite verziju</string>
+  <string name="morphe_music_audio_video_switch_search_again">Pretraži ponovo</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Prikaži trenutni video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Nije bilo moguće promijeniti verzije u trenutnom redu čekanja</string>
 </resources>

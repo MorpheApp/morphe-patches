@@ -118,8 +118,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Povoliť prepínanie audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Pokúsiť sa prepnúť verziu zvukovej stopy a oficiálne hudobné video</string>
-  <string name="morphe_music_audio_video_switch_no_video">Pre túto skladbu nebol nájdený žiadny hudobný klip</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Pre tento hudobný klip nebola nájdená žiadna skladba</string>
   <string name="morphe_music_auto_song_version_title">Vždy hrať verziu skladby</string>
   <string name="morphe_music_auto_song_version_summary">Nahrádza oficiálne hudobné videá v zozname skladob zodpovedajúcou skladbou. Vyžaduje zapnuté nastavenie aplikácie „Nehrať hudobné videá“. Skladby bez presnej shody zostanú nezmenené</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +148,7 @@ Priečinok na export: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">V oznamení o médiách a na uzamknutej obrazovke zobrazí tlačidlo Opakovanie namiesto tlačidla Presmievať</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Texty piesní</string>
+  <string name="morphe_advanced_screen_title">Pokročilé</string>
   <string name="morphe_music_app_language_title">Jazyk YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Jazyk systému</string>
   <string name="morphe_music_app_language_summary_unsupported">Vyžaduje Android 13 alebo novší</string>
@@ -277,6 +276,9 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <string name="morphe_music_ab_loop_toast_start">Začiatok smyčky nastavený na %s</string>
   <string name="morphe_music_ab_loop_toast_end">Koniec smyčky nastavený na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Smyčka vymazaná</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Žiadne automatické mixovanie</string>
+  <string name="morphe_music_no_automatic_mix_summary">Prehrá jednu skladbu samostatne namiesto spustenia mixu. Mix sa spustí až následne, ak je zapnuté automatické prehrávanie</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Akcia po klepnutí na skladbu v zozname skladieb</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Prehrať zoznam skladieb</string>
@@ -1029,7 +1031,6 @@ Zapnutie crossfade tieto nastavenia zmení za vás. Aplikácia sa reštartuje po
   <string name="morphe_music_crossfade_setup_dialog_title">Nastaviť crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Preplývanie vyžaduje patch „Spoof video streams“. Aplikáciu zpatchujte znova s jeho započítaním.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Zobrazovať prehrávanú skladbu vo vašom profile na Discorde</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje prehrávanú skladbu vo vašom profile na Discorde
 
 Ak je aplikácia Discord nainštalovaná v tomto zariadení, zobrazí skladbu na účte, na ktorom je prihlásená. V opačnom prípade sa prihláste svojím účtom Discord
@@ -1067,10 +1068,18 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte používanie bat�
   <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Hladko animovať synchronizované slová</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Každé slovo pri spievaní zvýrazní jemným prechodom, žiarou a miernym zdvihnutím. Vypnite pre úsporu batérie alebo pre ostré vyplnenie na pomalších zariadeniach</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Prehrať na YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Hľadanie v YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Na YouTube Music nenájdené</string>
-  <string name="morphe_music_open_spotify_links_no_link">Nenájdený žiadny odkaz na Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">Prehrať na YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Hľadanie v YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Na YouTube Music nenájdené</string>
+  <string name="morphe_music_open_music_links_no_link">Nenájdený odkaz na Spotify, Apple Music alebo Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Hľadať na pozadí</string>
+  <string name="morphe_music_background_audio_video_search_summary">Počas prehrávania hľadá inú verziu každej skladby, aby bolo prepínanie rýchlejšie. Bod na prepínači signalizuje, že bol nájdený hudobný klip. Spotrebuje viac dát a batérie</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Hľadať iba cez Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Hľadanie na pozadí je pri mobilných dátach pozastavené. Klepnutím na prepínač sa hľadá aj tak</string>
+  <string name="morphe_music_audio_video_switch_versions">Vybrať verziu</string>
+  <string name="morphe_music_audio_video_switch_search_again">Hľadať znova</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Zobraziť aktuálne video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">V aktuálnom zozname nebolo možné prepnúť verzie</string>
 </resources>
