@@ -146,7 +146,7 @@ Tap OK to open Android System WebView."</string>
 
 The engine only deobfuscates the video streams of the clients that require it"</string>
     <!-- Translate only the lines that start with //, the other lines are code. -->
-    <string name="morphe_spoof_video_streams_player_js_scriptlets_hint">"// Runs once when the JavaScript engine starts, in the global scope, before the player JavaScript is loaded
+    <string name="morphe_spoof_video_streams_player_js_scriptlets_hint" translatable="false">"// Runs once when the JavaScript engine starts, in the global scope, before the player JavaScript is loaded
 // An error is shown in a toast. Restart the app after a change
 
 // Change the code of the player before it is used
