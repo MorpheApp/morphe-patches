@@ -19,6 +19,29 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+private val queryIntentServicesFilter
+    get() = methodCall(
+        definingClass = "Landroid/content/pm/PackageManager;",
+        name = "queryIntentServices"
+    )
+
+/**
+ * androidx RegisteredMediaRouteProviderWatcher.scan(), with the MediaRouter2
+ * and legacy route provider service queries.
+ */
+internal object MediaRouteProviderScanFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("android.media.MediaRoute2ProviderService"),
+        queryIntentServicesFilter,
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        string("android.media.MediaRouteProviderService"),
+        queryIntentServicesFilter,
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+    )
+)
+
 internal object GnpRegistrationTargetFingerprint : Fingerprint(
     filters = listOf(
         methodCall(

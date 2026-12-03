@@ -18,6 +18,7 @@ import app.morphe.patches.shared.PrimeMethodFingerprint
 import app.morphe.patches.shared.misc.gms.EXTENSION_CLASS
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatch
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportResourcePatch
+import app.morphe.patches.shared.misc.gms.hidePlayServicesCastRouteProviders
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.gms.Constants.MORPHE_YOUTUBE_PACKAGE_NAME
 import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
@@ -47,6 +48,8 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     // 21.34 - 21.38 have no GNP API key code.
     patchGnpApiKeyHeaders = { !is_21_34_or_greater || is_21_39_or_greater },
     executeBlock = {
+        hidePlayServicesCastRouteProviders()
+
         if (is_21_30_or_greater) {
             val initializer = InitializeCastSdkClientFingerprint.match()
             initializer.method.apply {

@@ -23,6 +23,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
@@ -60,10 +61,28 @@ import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings("unused")
 public class GmsCoreSupportPatch {
+    // The patch rewrites the literal Play Services package name to the GmsCore package.
+    private static final String PLAY_SERVICES_PACKAGE = String.join(".", "com", "google", "android", "gms");
     private static final String GMS_CORE_PACKAGE_NAME
             = getGmsCoreVendorGroupId() + ".android.gms";
     private static final Uri GMS_CORE_PROVIDER
             = Uri.parse("content://" + getGmsCoreVendorGroupId() + ".android.gsf.gservices/prefix");
+
+    /** Injection point. Removes Play Services from the app's Cast provider scan. */
+    public static List<ResolveInfo> filterRouteProviderServices(List<ResolveInfo> services) {
+        try {
+            List<ResolveInfo> filtered = new ArrayList<>(services.size());
+            for (ResolveInfo info : services) {
+                if (info.serviceInfo == null || !PLAY_SERVICES_PACKAGE.equals(info.serviceInfo.packageName)) {
+                    filtered.add(info);
+                }
+            }
+            return filtered;
+        } catch (Exception ex) {
+            Logger.printException(() -> "filterRouteProviderServices failure", ex);
+            return services;
+        }
+    }
 
     /**
      * Injection point. Some GmsCore variants do not expose the rewritten Cast controller action.

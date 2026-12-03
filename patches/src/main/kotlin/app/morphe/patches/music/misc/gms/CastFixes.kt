@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.music.misc.playservice.is_9_30_or_greater
+import app.morphe.patches.shared.misc.gms.hidePlayServicesCastRouteProviders
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -35,22 +36,7 @@ internal fun allowCastingToAudioOnlyDevices() {
  * to GmsCore. Its routes and route provider services are filtered out of the app's media router.
  */
 internal fun hidePlayServicesCastRoutes() {
-    MediaRouteProviderScanFingerprint.let {
-        it.method.apply {
-            // Last match first, so the earlier index is still valid.
-            listOf(it.instructionMatches[5].index, it.instructionMatches[2].index).forEach { index ->
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->filterRouteProviderServices(Ljava/util/List;)Ljava/util/List;
-                        move-result-object v$register
-                    """
-                )
-            }
-        }
-    }
+    hidePlayServicesCastRouteProviders()
 
     MediaRoute2ProviderRefreshRoutesFingerprint.let {
         it.method.apply {

@@ -13,6 +13,7 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.InstallerType
@@ -47,6 +48,23 @@ internal const val EXTENSION_CLASS =
  * Old vendor id for maximum backwards compatibility.
  */
 internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
+
+/** Keeps the app from registering both Play Services and GmsCore as Cast providers. */
+internal fun hidePlayServicesCastRouteProviders() {
+    val match = MediaRouteProviderScanFingerprint.match()
+    val method = match.method
+    // Insert from the end so the first query's index stays valid.
+    for (index in listOf(match.instructionMatches[5].index, match.instructionMatches[2].index)) {
+        val register = method.getInstruction<OneRegisterInstruction>(index).registerA
+        method.addInstructions(
+            index + 1,
+            """
+                invoke-static { v$register }, $EXTENSION_CLASS->filterRouteProviderServices(Ljava/util/List;)Ljava/util/List;
+                move-result-object v$register
+            """
+        )
+    }
+}
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
