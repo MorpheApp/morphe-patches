@@ -2315,6 +2315,11 @@ final class LyricsLineView extends TextView {
                         lineEdge = lineLeft + (reach - lineLeft) * lineProgress;
                     }
                     lineMaxSungX[ln] = extendSung(lineMaxSungX[ln], lineEdge, isLnRtl);
+                    if (karaokeMode && !allSung
+                            && currentPos >= timing.startMs() && currentPos < timing.endMs()) {
+                        lineKaraokeStartX[ln] = isLnRtl ? reach : lineLeft;
+                        lineKaraokeEndX[ln] = isLnRtl ? lineRight : reach;
+                    }
                 }
             }
 
@@ -3299,8 +3304,8 @@ final class LyricsLineView extends TextView {
         long livePos = hasAnimatedWordSweep ? getLiveClockPositionMs() : 0L;
         float speed = LyricsManager.getInstance().getPlaybackSpeed();
         boolean playing = LyricsManager.getInstance().isPlaying();
-        // A freshly built line may be drawn before the next panel tick; fall back to the real clock.
-        long nowUptimeMs = animationTickMs > 0L ? animationTickMs : SystemClock.uptimeMillis();
+        // Never fall back to a stale handler tick timestamp between Choreographer frames, or spring dt clamps to 0.001f.
+        long nowUptimeMs = Math.max(animationTickMs, SystemClock.uptimeMillis());
 
         final boolean effectiveActive = hasAnimatedWordSweep && activeLine;
 

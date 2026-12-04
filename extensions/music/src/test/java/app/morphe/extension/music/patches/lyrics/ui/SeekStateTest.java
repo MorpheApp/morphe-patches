@@ -70,5 +70,27 @@ public class SeekStateTest {
         assertFalse(state.isSeekPending());
         assertEquals(0L, state.livePosition());
         assertEquals(-1, state.pendingSeekMainIndex());
+        assertEquals(-1, state.pinnedTappedMainIndex(30_000L, false));
+    }
+
+    @Test
+    public void tappedLineStaysPinnedWhilePausedThenClearsOnPlayOrScrub() {
+        SeekState state = new SeekState();
+        state.requestTappedSeek(30_000L, 1_000L, 7);
+        assertEquals(7, state.pinnedTappedMainIndex(29_000L, false));
+
+        // Settle while paused near the target: pinned index remains available.
+        assertEquals(29_900L, state.resolvePosition(29_900L, 1_200L));
+        assertFalse(state.hasPendingSeek());
+        assertEquals(7, state.pinnedTappedMainIndex(29_900L, false));
+
+        // External paused scrub far from target clears the pin.
+        assertEquals(-1, state.pinnedTappedMainIndex(32_000L, false));
+
+        // Re-pin, settle while paused, then resume playback: pin clears on play.
+        state.requestTappedSeek(40_000L, 2_000L, 9);
+        assertEquals(40_000L, state.resolvePosition(40_000L, 2_200L));
+        assertEquals(9, state.pinnedTappedMainIndex(40_000L, false));
+        assertEquals(-1, state.pinnedTappedMainIndex(40_050L, true));
     }
 }

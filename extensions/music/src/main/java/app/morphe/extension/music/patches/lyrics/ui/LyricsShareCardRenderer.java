@@ -61,7 +61,7 @@ import app.morphe.extension.shared.Utils;
  * {@link DynamicBackgroundView} blurred artwork mesh or curated solid palette and {@link TrackInfo}
  * metadata.
  */
-final class LyricsShareCardRenderer {
+public final class LyricsShareCardRenderer {
 
     static final int DEFAULT_CARD_SIZE_PX = 1440;
     /** Slot 0 is the live album colour, -1 is a custom colour, the rest are fixed presets. */
@@ -161,7 +161,7 @@ final class LyricsShareCardRenderer {
         );
     }
 
-    enum BackgroundMode {
+    public enum BackgroundMode {
         BLUR_MESH,
         ALBUM_COVER,
         SOLID_COLOR,
