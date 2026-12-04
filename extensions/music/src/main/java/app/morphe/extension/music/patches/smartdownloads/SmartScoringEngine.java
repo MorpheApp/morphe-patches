@@ -1,56 +1,84 @@
-package app.morphe.extension.music.patches.smartdownloads;
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
 
-import androidx.annotation.NonNull;
+package app.morphe.extension.music.patches.smartdownloads;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Deterministic on-device recommendation and retention scoring engine (0 to 100).
+ */
 public final class SmartScoringEngine {
+
+    private static final double MAX_SCORE = 100.0;
+    private static final double WEIGHT_FREQUENCY = 0.35;
+    private static final double WEIGHT_RECENCY = 0.30;
+    private static final double WEIGHT_LIKE = 0.20;
+    private static final double WEIGHT_CONSISTENCY = 0.15;
+
+    private static final double FREQUENCY_STEP = 12.5;
+    private static final double RECENCY_DECAY_DAYS = 10.0;
+    private static final double DEFAULT_UNKNOWN_AGE_DAYS = 30.0;
+    private static final double CONSISTENCY_STEP = 20.0;
+
+    private static final double HIGH_SCORE_THRESHOLD = 70.0;
+    private static final double MEDIUM_SCORE_THRESHOLD = 45.0;
+    private static final int HIGH_CONSISTENCY_DAYS = 3;
+
+    private static final double RETENTION_LIKE_BONUS = 35.0;
+    private static final double RETENTION_PLAY_STEP = 2.5;
+    private static final double RETENTION_PLAY_CAP = 25.0;
+    private static final double SCORE_ROUND_SCALE = 10.0;
 
     private SmartScoringEngine() {
     }
 
-    public static double computeRecommendationScore(@NonNull SmartDownloadTrack track, long nowMs) {
-        double frequencyScore = Math.min(100.0, track.playCount * 12.5);
+    public static double computeRecommendationScore(SmartDownloadTrack track, final long nowMs) {
+        final double frequencyScore = Math.min(MAX_SCORE, track.playCount * FREQUENCY_STEP);
 
-        double daysSinceLastPlay = track.lastPlayedMs > 0
-                ? Math.max(0.0, (nowMs - track.lastPlayedMs) / (double) TimeUnit.DAYS.toMillis(1))
-                : 30.0;
-        double recencyScore = 100.0 * Math.exp(-daysSinceLastPlay / 10.0);
+        final double daysSinceLastPlay = track.lastPlayedMs > 0L
+                ? Math.max(0.0, (nowMs - track.lastPlayedMs) / (double) TimeUnit.DAYS.toMillis(1L))
+                : DEFAULT_UNKNOWN_AGE_DAYS;
+        final double recencyScore = MAX_SCORE * Math.exp(-daysSinceLastPlay / RECENCY_DECAY_DAYS);
 
-        double likeScore = track.isLiked ? 100.0 : 0.0;
+        final double likeScore = track.isLiked ? MAX_SCORE : 0.0;
+        final double consistencyScore = Math.min(MAX_SCORE, Math.max(0, track.activeDayCount) * CONSISTENCY_STEP);
 
-        double consistencyScore = Math.min(100.0, Math.max(0, track.activeDayCount) * 20.0);
+        final double total = (frequencyScore * WEIGHT_FREQUENCY)
+                + (recencyScore * WEIGHT_RECENCY)
+                + (likeScore * WEIGHT_LIKE)
+                + (consistencyScore * WEIGHT_CONSISTENCY);
 
-        double total = (frequencyScore * 0.35)
-                + (recencyScore * 0.30)
-                + (likeScore * 0.20)
-                + (consistencyScore * 0.15);
-
-        return Math.round(Math.max(0.0, Math.min(100.0, total)) * 10.0) / 10.0;
+        final double clamped = Math.max(0.0, Math.min(MAX_SCORE, total));
+        return Math.round(clamped * SCORE_ROUND_SCALE) / SCORE_ROUND_SCALE;
     }
 
-    public static int computePriority(@NonNull SmartDownloadTrack track, boolean explicitUserRequest, int playThreshold) {
+    public static int computePriority(SmartDownloadTrack track, final boolean explicitUserRequest, final int playThreshold) {
         if (explicitUserRequest) {
             return SmartDownloadTrack.PRIORITY_CRITICAL;
         }
-        if (track.recommendationScore >= 70.0
+        if (track.recommendationScore >= HIGH_SCORE_THRESHOLD
                 || (track.isLiked && track.playCount >= playThreshold)
-                || track.activeDayCount >= 3) {
+                || track.activeDayCount >= HIGH_CONSISTENCY_DAYS) {
             return SmartDownloadTrack.PRIORITY_HIGH;
         }
-        if (track.recommendationScore >= 45.0) {
+        if (track.recommendationScore >= MEDIUM_SCORE_THRESHOLD) {
             return SmartDownloadTrack.PRIORITY_MEDIUM;
         }
         return SmartDownloadTrack.PRIORITY_NORMAL;
     }
 
-    public static double computeRetentionScore(@NonNull SmartDownloadTrack track, long nowMs) {
+    public static double computeRetentionScore(SmartDownloadTrack track, final long nowMs) {
         if (track.isEvictionProtected()) {
             return Double.MAX_VALUE;
         }
-        double rec = computeRecommendationScore(track, nowMs);
-        double likeBonus = track.isLiked ? 35.0 : 0.0;
-        double playBonus = Math.min(25.0, track.playCount * 2.5);
+        final double rec = computeRecommendationScore(track, nowMs);
+        final double likeBonus = track.isLiked ? RETENTION_LIKE_BONUS : 0.0;
+        final double playBonus = Math.min(RETENTION_PLAY_CAP, track.playCount * RETENTION_PLAY_STEP);
         return rec + likeBonus + playBonus;
     }
 }
