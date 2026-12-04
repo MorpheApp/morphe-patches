@@ -63,7 +63,7 @@ public class YouTubeSettingsGroupCategory extends SettingsGroupCategory {
                 Color.red(foreground), Color.green(foreground), Color.blue(foreground)));
         LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp1);
-        dividerParams.topMargin = Dim.dp8;
+        dividerParams.bottomMargin = Dim.dp8;
         layout.addView(divider, dividerParams);
 
         layout.addView(category, new LinearLayout.LayoutParams(
