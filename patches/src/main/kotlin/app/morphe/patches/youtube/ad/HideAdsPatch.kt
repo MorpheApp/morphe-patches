@@ -34,6 +34,7 @@ import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -44,6 +45,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/components/AdsFilter;"
 
@@ -239,24 +241,29 @@ val hideAdsPatch = patch(
         }
 
         // Hide player overlay view. This can be hidden with a regular litho filter
-        // but an empty space remains.
+        // but an empty space remains. The layouts of the timely shelf are skipped
+        // where the timely shelf reads them, also when an A/B flag skips the layout id check.
 
         PlayerOverlayTimelyShelfFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches.last().index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
+            val timelyShelfLayoutField = it.instructionMatches.last().getFieldAccessed()
+            val hookFingerprints = buildList {
+                add(it)
+                if (is_21_43_or_greater) add(playerOverlayTimelyShelvesFingerprint(timelyShelfLayoutField))
+            }
 
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->allowAds(Z)Z
-                        move-result v$register
-                        if-nez v$register, :show
-                        return-void
-                        :show
-                        nop
-                    """
-                )
+            hookFingerprints.forEach { fingerprint ->
+                fingerprint.method.apply {
+                    val index = fingerprint.instructionMatches.last().index
+                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                    addInstructions(
+                        index + 1,
+                        """
+                            invoke-static { v$register }, $EXTENSION_CLASS->allowAds(Z)Z
+                            move-result v$register
+                        """
+                    )
+                }
             }
         }
 
