@@ -15,6 +15,7 @@ import android.media.session.PlaybackState;
 import android.view.View;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
@@ -94,6 +95,7 @@ public final class AnimatedArtworkPatch {
             this.key = title + '|' + artist + '|' + album;
         }
 
+        @NonNull
         @Override
         public String toString() {
             return key;
@@ -136,6 +138,7 @@ public final class AnimatedArtworkPatch {
         void onArtworkFileChanged(@Nullable File file);
     }
 
+    /** Must be accessed on main thread. */
     private static final List<WeakReference<ArtworkFileListener>> artworkFileListeners = new ArrayList<>();
 
     public static void addArtworkFileListener(ArtworkFileListener listener) {
@@ -148,7 +151,7 @@ public final class AnimatedArtworkPatch {
     }
 
     private static void notifyArtworkFileChanged() {
-        Utils.runOnMainThread(() -> {
+        Utils.runOnMainThreadNowOrLater(() -> {
             List<ArtworkFileListener> targets = new ArrayList<>();
             for (WeakReference<ArtworkFileListener> ref : artworkFileListeners) {
                 ArtworkFileListener listener = ref.get();
@@ -187,6 +190,7 @@ public final class AnimatedArtworkPatch {
         File file = currentArtworkFile();
         if (file == null) return null;
         try {
+            Utils.verifyOnMainThread();
             AnimatedArtworkView view = AnimatedArtworkView.addAbove(thumbnail, file);
             extraArtworkViews.add(new WeakReference<>(view));
             view.updatePlayback();
@@ -199,6 +203,7 @@ public final class AnimatedArtworkPatch {
 
     public static void detachAnimatedArtwork(@Nullable View view) {
         if (!(view instanceof AnimatedArtworkView animated)) return;
+        Utils.verifyOnMainThread();
         extraArtworkViews.removeIf(ref -> ref.get() == animated);
         animated.remove();
     }
@@ -216,7 +221,7 @@ public final class AnimatedArtworkPatch {
             if (title == null || artist == null) return;
 
             Song song = new Song(title, artist, getMetadataString(metadata, MediaMetadata.METADATA_KEY_ALBUM));
-            Utils.runOnMainThread(() -> setCurrentSong(song));
+            Utils.runOnMainThreadNowOrLater(() -> setCurrentSong(song));
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);
         }
@@ -232,7 +237,7 @@ public final class AnimatedArtworkPatch {
         musicPlaying = playbackState == PlaybackState.STATE_PLAYING
                 || playbackState == PlaybackState.STATE_BUFFERING;
 
-        Utils.runOnMainThread(() -> {
+        Utils.runOnMainThreadNowOrLater(() -> {
             AnimatedArtworkView artworkView = artworkViewRef.get();
             if (artworkView != null) {
                 artworkView.updatePlayback();
@@ -277,6 +282,7 @@ public final class AnimatedArtworkPatch {
      * Adds, replaces or removes the artwork view to match the current artwork and player.
      */
     private static void updateArtworkView() {
+        Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
         final boolean playerBackground = artworkSource == ArtworkSource.SPOTIFY_CANVAS;
@@ -351,7 +357,7 @@ public final class AnimatedArtworkPatch {
                 }
                 if (file == null) continue;
 
-                Utils.runOnMainThread(() -> {
+                Utils.runOnMainThreadNowOrLater(() -> {
                     if (song != currentSong) return;
                     artworkFile = file;
                     artworkSource = source;

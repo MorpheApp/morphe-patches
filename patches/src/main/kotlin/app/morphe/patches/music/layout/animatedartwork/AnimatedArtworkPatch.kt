@@ -48,8 +48,14 @@ val animatedArtworkPatch = patch(
                 key = "morphe_music_animated_artwork_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference("morphe_music_spotify_canvas", summary = true),
                     SwitchPreference("morphe_music_apple_music_artwork", summary = true),
+                    SwitchPreference("morphe_music_spotify_canvas", summary = true),
+                    NonInteractivePreference(
+                        key = "morphe_music_animated_artwork_spotify_token",
+                        tag = "app.morphe.extension.music.settings.preference.SpotifyTokenPreference",
+                        selectable = true,
+                        dependency = "morphe_music_spotify_canvas"
+                    ),
                     ListPreference("morphe_music_animated_artwork_priority"),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_animated_artwork_about_category",
