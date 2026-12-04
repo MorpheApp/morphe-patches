@@ -222,6 +222,7 @@ val libassResources = tasks.register<Sync>("libassResources") {
     val archives = libassJni
     from({ archives.map { zipTree(it) } })
     include("jni/*/*.so")
+    exclude("jni/x86/**")
     eachFile { path = "nekocap-ass/lib/${path.removePrefix("jni/")}" }
     includeEmptyDirs = false
     into(layout.buildDirectory.dir("generated/libass-jni"))
