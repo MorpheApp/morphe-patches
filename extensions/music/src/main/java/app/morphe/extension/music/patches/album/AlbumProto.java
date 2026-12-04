@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -182,101 +183,33 @@ final class AlbumProto {
      */
     @Nullable
     static byte[] rewritePath(byte[] message, int[] path, Transform transform) {
-        return rewritePaths(message, new int[][]{path}, new Transform[]{transform});
+        return rewritePath(message, 0, message.length, path, 0, transform);
     }
 
     /**
-     * Rewrites every message found at each path, and returns null if none was rewritten.
-     * The paths start with different field numbers, and are rewritten in the order given.
-     * <p>
-     * The messages around the rewritten ones are copied only once, into the result.
+     * The messages along the path are parsed in place, so only the rewritten ones are copied.
      */
     @Nullable
-    static byte[] rewritePaths(byte[] message, int[][] paths, Transform[] transforms) {
-        Rewritten rewritten = null;
-        List<Field> fields = parse(message);
-        for (int i = 0; i < paths.length; i++) {
-            for (Field field : fields) {
-                if (field.number != paths[i][0] || !field.isMessage()) continue;
+    private static byte[] rewritePath(byte[] data, int start, int end, int[] path, int depth,
+                                      Transform transform) {
+        if (depth == path.length) return transform.apply(Arrays.copyOfRange(data, start, end));
 
-                Rewritten value = rewriteValue(message, field, paths[i], 1, transforms[i]);
-                if (value == null) continue;
-
-                if (rewritten == null) rewritten = new Rewritten(message, 0, message.length);
-                rewritten.replace(field, value);
-            }
-        }
-        if (rewritten == null) return null;
-
-        byte[] out = new byte[rewritten.length];
-        rewritten.writeTo(out, 0);
-        return out;
-    }
-
-    @Nullable
-    private static Rewritten rewriteValue(byte[] data, Field message, int[] path, int depth, Transform transform) {
-        if (depth == path.length) {
-            byte[] value = transform.apply(value(data, message));
-            return value == null ? null : new Rewritten(value, 0, value.length);
-        }
-
-        Rewritten rewritten = null;
-        for (Field field : parse(data, message)) {
+        ByteArrayOutputStream out = null;
+        int copied = start;
+        for (Field field : parse(data, start, end)) {
             if (field.number != path[depth] || !field.isMessage()) continue;
 
-            Rewritten value = rewriteValue(data, field, path, depth + 1, transform);
-            if (value == null) continue;
+            byte[] rewritten = rewritePath(data, field.valueStart, field.end, path, depth + 1, transform);
+            if (rewritten == null) continue;
 
-            if (rewritten == null) rewritten = new Rewritten(data, message.valueStart, message.end);
-            rewritten.replace(field, value);
+            if (out == null) out = new ByteArrayOutputStream(end - start);
+            out.write(data, copied, field.start - copied);
+            writeBytes(out, field.number, rewritten);
+            copied = field.end;
         }
-        return rewritten;
-    }
-
-    /**
-     * A range of a message with some of its length delimited fields replaced by new values.
-     */
-    private static final class Rewritten {
-        private final byte[] data;
-        private final int start;
-        private final int end;
-        /** The replaced fields, in the order of the message. */
-        private final List<Field> fields = new ArrayList<>();
-        private final List<Rewritten> values = new ArrayList<>();
-        int length;
-
-        Rewritten(byte[] data, int start, int end) {
-            this.data = data;
-            this.start = start;
-            this.end = end;
-            this.length = end - start;
-        }
-
-        void replace(Field field, Rewritten value) {
-            int i = fields.size();
-            while (i > 0 && fields.get(i - 1).start > field.start) i--;
-            fields.add(i, field);
-            values.add(i, value);
-            length += varintLength(((long) field.number << WIRE_TYPE_BITS) | WIRE_LENGTH_DELIMITED)
-                    + varintLength(value.length) + value.length - (field.end - field.start);
-        }
-
-        int writeTo(byte[] out, int position) {
-            int copied = start;
-            for (int i = 0; i < fields.size(); i++) {
-                Field field = fields.get(i);
-                Rewritten value = values.get(i);
-                System.arraycopy(data, copied, out, position, field.start - copied);
-                position += field.start - copied;
-                position = writeVarint(out, position,
-                        ((long) field.number << WIRE_TYPE_BITS) | WIRE_LENGTH_DELIMITED);
-                position = writeVarint(out, position, value.length);
-                position = value.writeTo(out, position);
-                copied = field.end;
-            }
-            System.arraycopy(data, copied, out, position, end - copied);
-            return position + end - copied;
-        }
+        if (out == null) return null;
+        out.write(data, copied, end - copied);
+        return out.toByteArray();
     }
 
     static void writeRaw(ByteArrayOutputStream out, byte[] message, Field field) {
@@ -316,23 +249,5 @@ final class AlbumProto {
             value >>>= VARINT_BITS;
         }
         out.write((int) value);
-    }
-
-    private static int writeVarint(byte[] out, int position, long value) {
-        while ((value & ~VARINT_MASK) != 0) {
-            out[position++] = (byte) ((value & VARINT_MASK) | VARINT_CONTINUE);
-            value >>>= VARINT_BITS;
-        }
-        out[position++] = (byte) value;
-        return position;
-    }
-
-    private static int varintLength(long value) {
-        int length = 1;
-        while ((value & ~VARINT_MASK) != 0) {
-            length++;
-            value >>>= VARINT_BITS;
-        }
-        return length;
     }
 }

@@ -65,7 +65,7 @@ public final class AlbumRequests {
             + ".tabbedRenderer.watchNextTabbedResultsRenderer.tabs.tabRenderer.content.musicQueueRenderer"
             + ".content.playlistPanelRenderer";
 
-    // Only what the queue changes read from the album queue.
+    // Only what the queue changes read from the first page of the album queue.
     private static final Route.CompiledRoute ALBUM_QUEUE_ROUTE = new Route(
             Route.Method.POST,
             "next?alt=proto&fields=" + ALBUM_QUEUE_FIELDS + "(playlistId,continuations"
@@ -73,7 +73,7 @@ public final class AlbumRequests {
                     + ".watchEndpoint(videoId,index,params,watchEndpointMusicSupportedConfigs)))"
     ).compile();
 
-    // The whole album queue, to stand in for the first page of the album queue.
+    // The whole entries of the later pages, which stand in for the first page.
     private static final Route.CompiledRoute FULL_ALBUM_QUEUE_ROUTE = new Route(
             Route.Method.POST,
             "next?alt=proto&fields=" + ALBUM_QUEUE_FIELDS
@@ -183,42 +183,30 @@ public final class AlbumRequests {
         // An album page and a tap of one of its tracks both ask for the same album.
         fetchedAlbums.put(playlistId, System.currentTimeMillis());
         try {
-            PlayAlbumSongsPatch.AlbumQueuePage page = requestAlbumQueue(playlistId, null, false);
+            PlayAlbumSongsPatch.AlbumQueuePage page = requestAlbumQueue(playlistId, null);
             if (page == null) {
                 fetchedAlbums.remove(playlistId);
                 return;
             }
             // Not waited for, so the rest of the album queue is fetched meanwhile.
             getSongs(page.songVideoIds(), 0);
-            final int firstPageMusicVideos = page.songVideoIds().size();
 
             // The server answers a tapped song with the first page of the album queue, so the
-            // tracks past it play as their songs only with a saved album queue that holds them.
-            // The pages overlap.
-            Set<PlayAlbumSongsPatch.QueueTrack> tracksWithoutQueue = new LinkedHashSet<>();
-            for (int i = 1; i < MAX_ALBUM_QUEUE_PAGES && page.next() != null; i++) {
+            // tracks past it play as their songs only with a saved page that holds them.
+            int pages = 1;
+            while (pages < MAX_ALBUM_QUEUE_PAGES && page.next() != null) {
                 final long requestedIndex = page.next().index();
-                page = requestAlbumQueue(playlistId, page.next(), false);
+                page = requestAlbumQueue(playlistId, page.next());
                 if (page == null) break;
 
+                pages++;
                 getSongs(page.songVideoIds(), 0);
-                tracksWithoutQueue.addAll(page.tracksWithoutQueue());
                 // The album queue goes on past the end of the album, with what plays after it.
                 if (page.next() != null && page.next().index() <= requestedIndex) break;
             }
 
-            int savedQueues = 0;
-            for (PlayAlbumSongsPatch.QueueTrack track : tracksWithoutQueue) {
-                // A saved album queue holds the tracks around the one it is requested at.
-                if (PlayAlbumSongsPatch.hasSavedQueue(playlistId, track)) continue;
-                if (requestAlbumQueue(playlistId, track, true) != null) savedQueues++;
-            }
-
-            final int laterMusicVideos = tracksWithoutQueue.size();
-            final int savedQueueCount = savedQueues;
-            Logger.printDebug(() -> "Album " + playlistId + " has " + firstPageMusicVideos
-                    + " music videos in its first page and " + laterMusicVideos
-                    + " after it, saved album queues: " + savedQueueCount);
+            final int fetchedPages = pages;
+            Logger.printDebug(() -> "Album " + playlistId + " fetched pages: " + fetchedPages);
         } catch (Exception ex) {
             fetchedAlbums.remove(playlistId);
             Logger.printException(() -> "fetchAlbumQueue failure", ex);
@@ -226,14 +214,13 @@ public final class AlbumRequests {
     }
 
     /**
-     * @param track       The track to request the album queue at, or null for the first page.
-     * @param isFullQueue If the album queue is requested with the whole entries.
+     * @param track The track to request the album queue at, or null for the first page.
+     *              Other pages are requested with the whole entries, so they can be saved.
      * @return The page of the album queue, or null if the request failed.
      */
     @Nullable
     private static PlayAlbumSongsPatch.AlbumQueuePage requestAlbumQueue(
-            String playlistId, @Nullable PlayAlbumSongsPatch.QueueTrack track, boolean isFullQueue)
-            throws JSONException {
+            String playlistId, @Nullable PlayAlbumSongsPatch.QueueTrack track) throws JSONException {
         JSONObject body = createAppRequestBody();
         body.put("playlistId", playlistId);
         if (track != null) {
@@ -241,10 +228,9 @@ public final class AlbumRequests {
             body.put("index", track.index());
             body.put("playlistSetVideoId", track.entryId());
         }
-        byte[] response = post(YT_API_URL, isFullQueue ? FULL_ALBUM_QUEUE_ROUTE : ALBUM_QUEUE_ROUTE, body, true);
-        return response == null
-                ? null
-                : PlayAlbumSongsPatch.rememberAlbumQueue(response, track == null, isFullQueue);
+        final boolean isFirstPage = track == null;
+        byte[] response = post(YT_API_URL, isFirstPage ? ALBUM_QUEUE_ROUTE : FULL_ALBUM_QUEUE_ROUTE, body, true);
+        return response == null ? null : PlayAlbumSongsPatch.rememberAlbumQueue(response, isFirstPage);
     }
 
     @Nullable
