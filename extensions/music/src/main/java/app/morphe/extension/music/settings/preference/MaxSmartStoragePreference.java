@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.settings.preference;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -11,27 +20,35 @@ import android.widget.Toast;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
 
+/**
+ * List preference with custom MB storage budget input validation.
+ */
 @SuppressWarnings({"deprecation", "unused"})
 public class MaxSmartStoragePreference extends ListPreference {
+
+    private static final String CUSTOM_VALUE = "custom";
+    private static final long BYTES_PER_MB = 1024L * 1024L;
 
     public MaxSmartStoragePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
     @Override
-    protected void onDialogClosed(boolean positiveResult) {
+    protected void onDialogClosed(final boolean positiveResult) {
         super.onDialogClosed(positiveResult);
         if (!positiveResult) return;
 
         String value = getValue();
-        if ("custom".equals(value)) {
+        if (CUSTOM_VALUE.equals(value)) {
             showCustomStorageDialog();
         } else {
             try {
-                int mb = Math.max(SmartCleanupEngine.MIN_STORAGE_MB, Integer.parseInt(value));
+                final int mb = Math.max(SmartCleanupEngine.MIN_STORAGE_MB, Integer.parseInt(value));
                 Settings.SMART_DOWNLOADS_MAX_STORAGE_MB.save(String.valueOf(mb));
-            } catch (NumberFormatException ignored) {
+            } catch (NumberFormatException ex) {
+                Logger.printDebug(() -> "MaxSmartStoragePreference: invalid preset value: " + value, ex);
             }
         }
     }
@@ -40,23 +57,26 @@ public class MaxSmartStoragePreference extends ListPreference {
         Context context = getContext();
         EditText input = new EditText(context);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setText(String.valueOf(SmartDownloadsManager.getMaxStorageBytes() / (1024L * 1024L)));
+        input.setText(String.valueOf(SmartDownloadsManager.getMaxStorageBytes() / BYTES_PER_MB));
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(getTitle())
-                .setMessage("Enter max cache storage in MB (minimum 250 MB):")
+                .setMessage(str("morphe_smart_downloads_custom_storage_msg", SmartCleanupEngine.MIN_STORAGE_MB))
                 .setView(input)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     try {
                         int val = Integer.parseInt(input.getText().toString().trim());
                         if (val < SmartCleanupEngine.MIN_STORAGE_MB) {
-                            Toast.makeText(context, "Minimum is 250 MB", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context,
+                                    str("morphe_smart_downloads_min_storage_toast", SmartCleanupEngine.MIN_STORAGE_MB),
+                                    Toast.LENGTH_SHORT).show();
                             val = SmartCleanupEngine.MIN_STORAGE_MB;
                         }
                         Settings.SMART_DOWNLOADS_MAX_STORAGE_MB.save(String.valueOf(val));
-                        setSummary(val + " MB");
+                        setSummary(str("morphe_smart_downloads_storage_summary", val));
                     } catch (NumberFormatException ex) {
-                        Toast.makeText(context, "Invalid number", Toast.LENGTH_SHORT).show();
+                        Logger.printDebug(() -> "MaxSmartStoragePreference: invalid custom input", ex);
+                        Toast.makeText(context, str("morphe_smart_downloads_invalid_number"), Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
