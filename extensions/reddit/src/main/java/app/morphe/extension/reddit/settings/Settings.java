@@ -179,6 +179,7 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting VIDEO_QUALITY_DEFAULT_MOBILE = new IntegerSetting("morphe_video_quality_default_mobile", -2, true);
     public static final IntegerSetting VIDEO_QUALITY_DEFAULT_WIFI = new IntegerSetting("morphe_video_quality_default_wifi", -2, true);
     public static final EnumSetting<ViewCount> VIEW_COUNT = new EnumSetting<>("morphe_view_count", ViewCount.DEFAULT, true);
+    public static final BooleanSetting VOLUME_KEY_NAVIGATION = new BooleanSetting("morphe_volume_key_navigation", FALSE);
 
     // Miscellaneous
     /**
