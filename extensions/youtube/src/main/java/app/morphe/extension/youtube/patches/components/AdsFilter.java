@@ -357,6 +357,14 @@ public final class AdsFilter extends Filter {
     }
 
     /**
+     * @return If the Hide ads patch is included, so its settings can be changed.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
      * Injection point.
      */
     public static boolean hideGetPremiumView() {
