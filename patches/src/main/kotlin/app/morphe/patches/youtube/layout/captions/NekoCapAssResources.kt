@@ -9,8 +9,6 @@ package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
-import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
 import app.morphe.util.inputStreamFromBundledResource
 
 // libass-jni native libraries, unpacked into the patches bundle by the build.
@@ -24,9 +22,6 @@ private val LIBRARIES = listOf("libass.so", "libcaption_ass_bridge.so")
  * @return If the libraries were added.
  */
 internal fun copyNekoCapAssResources(): Boolean {
-    // Mount installs keep the stock package. Their APK does not supply new native libraries.
-    if (setOrGetFallbackPackageName(YOUTUBE_PACKAGE_NAME) == YOUTUBE_PACKAGE_NAME) return false
-
     val abis = listApkEntries("lib/").mapNotNullTo(mutableSetOf()) { path ->
         path.split('/').getOrNull(1)
     } intersect SUPPORTED_ABIS

@@ -31,6 +31,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.libass.AssSession;
 
 /** Anonymous discovery through the same public-facing Cloud functions as the NekoCap client. */
 public final class NekoCap {
@@ -87,7 +88,7 @@ public final class NekoCap {
             List<Track> tracks;
             try {
                 tracks = readTracks(call("findCaptions", new JSONObject().put("videoId", requested)
-                        .put("videoSource", 0)).getJSONArray("result"));
+                        .put("videoSource", 0)).getJSONArray("result"), AssSession.isAvailable());
             } catch (IOException | JSONException ex) {
                 Logger.printInfo(() -> "Could not find community captions", ex);
                 tracks = List.of();
@@ -125,11 +126,15 @@ public final class NekoCap {
         if (load == task) load = null;
     }
 
-    static List<Track> readTracks(JSONArray result) {
+    /**
+     * @param advancedSupported If ASS/SSA can be rendered. Tracks marked advanced use a raw subtitle file.
+     */
+    static List<Track> readTracks(JSONArray result, boolean advancedSupported) {
         var tracks = new LinkedHashMap<String, Track>();
         for (int i = 0; i < Math.min(result.length(), MAX_TRACKS); i++) {
             var row = result.optJSONObject(i);
             if (row == null || !isPublic(row)) continue;
+            if (!advancedSupported && row.optBoolean("advanced")) continue;
             String id = row.optString("id");
             String language = row.optString("languageCode");
             String author = row.optString("captionerName");

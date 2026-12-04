@@ -30,8 +30,22 @@ public class NekoCapTest {
                   {"id":"id1","languageCode":"en","captionerName":"Duplicate"},
                   {"id":"../bad","languageCode":"en"}
                 ]
-                """));
+                """), true);
         assertEquals(List.of(new NekoCap.Track("id1", "pl_PL", "Draża", true, 3)), tracks);
+    }
+
+    @Test
+    public void advancedTracksAreListedOnlyWhenAssIsSupported() throws Exception {
+        var result = new JSONArray("""
+                [
+                  {"id":"plain","languageCode":"en","captionerName":"A"},
+                  {"id":"advanced","languageCode":"en","captionerName":"B","advanced":true}
+                ]
+                """);
+        assertEquals(List.of("plain", "advanced"),
+                NekoCap.readTracks(result, true).stream().map(NekoCap.Track::id).toList());
+        assertEquals(List.of("plain"),
+                NekoCap.readTracks(result, false).stream().map(NekoCap.Track::id).toList());
     }
 
     @Test
