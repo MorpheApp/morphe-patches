@@ -1,10 +1,18 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.patches.smartdownloads;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.File;
@@ -19,13 +27,26 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 
+/**
+ * Coordinates playback tracking, scoring, priority queuing, cleanup, and offline synchronization.
+ */
 public final class SmartDownloadsManager {
 
     private static final double VALID_PLAY_RATIO = 0.65;
+    private static final double LOOP_RESET_MIN_RATIO = 0.55;
+    private static final long LOOP_RESET_MAX_POS_MS = 5000L;
     private static final long TICK_INTERVAL_MS = 1000L;
-    public static final int MIN_CAPACITY = 40;
+    private static final long MAX_TICK_DELTA_MS = 2500L;
+    private static final long BYTES_PER_MB = 1024L * 1024L;
 
-    private static final SmartDownloadsManager INSTANCE = new SmartDownloadsManager();
+    public static final int MIN_CAPACITY = 40;
+    private static final int DEFAULT_CAPACITY = 60;
+    private static final int MIN_PLAY_THRESHOLD = 3;
+    private static final int DEFAULT_STORAGE_MB = 1024;
+    private static final int DEFAULT_INACTIVITY_DAYS = 14;
+    private static final double EXPLICIT_DEFAULT_SCORE = 50.0;
+
+    private static volatile SmartDownloadsManager instance;
 
     private final SmartDownloadStore store = new SmartDownloadStore();
     private final SmartDownloadWorker worker = new SmartDownloadWorker(this);
@@ -34,17 +55,28 @@ public final class SmartDownloadsManager {
     private volatile String activeVideoId = "";
     private volatile String activeTitle = "";
     private volatile String activeArtist = "";
-    private volatile long accumulatedPlayMs = 0L;
-    private volatile long lastTickWallMs = 0L;
-    private volatile long lastPlaybackPosMs = 0L;
-    private volatile boolean countedCurrentPlay = false;
+    private volatile long accumulatedPlayMs;
+    private volatile long lastTickWallMs;
+    private volatile long lastPlaybackPosMs;
+    private volatile boolean countedCurrentPlay;
 
     private SmartDownloadsManager() {
         VideoInformation.addVideoIdListener(this::onNewVideoId);
     }
 
+    /** Lazy singleton so disabled settings allocate no threads or listeners. */
     public static SmartDownloadsManager getInstance() {
-        return INSTANCE;
+        SmartDownloadsManager current = instance;
+        if (current == null) {
+            synchronized (SmartDownloadsManager.class) {
+                current = instance;
+                if (current == null) {
+                    current = new SmartDownloadsManager();
+                    instance = current;
+                }
+            }
+        }
+        return current;
     }
 
     public static boolean isEnabled() {
@@ -64,44 +96,43 @@ public final class SmartDownloadsManager {
     }
 
     public static int getPlayThreshold() {
-        return Math.max(3, parseIntSafe(Settings.SMART_DOWNLOADS_PLAY_THRESHOLD.get(), 3));
+        return Math.max(MIN_PLAY_THRESHOLD, parseIntSafe(Settings.SMART_DOWNLOADS_PLAY_THRESHOLD.get(), MIN_PLAY_THRESHOLD));
     }
 
     public static int getMaxCapacity() {
-        return Math.max(MIN_CAPACITY, parseIntSafe(Settings.SMART_DOWNLOADS_MAX_SONGS.get(), 60));
+        return Math.max(MIN_CAPACITY, parseIntSafe(Settings.SMART_DOWNLOADS_MAX_SONGS.get(), DEFAULT_CAPACITY));
     }
 
     public static long getMaxStorageBytes() {
-        int mb = Math.max(SmartCleanupEngine.MIN_STORAGE_MB,
-                parseIntSafe(Settings.SMART_DOWNLOADS_MAX_STORAGE_MB.get(), 1024));
-        return mb * 1024L * 1024L;
+        final int mb = Math.max(SmartCleanupEngine.MIN_STORAGE_MB,
+                parseIntSafe(Settings.SMART_DOWNLOADS_MAX_STORAGE_MB.get(), DEFAULT_STORAGE_MB));
+        return mb * BYTES_PER_MB;
     }
 
-    @NonNull
     public static String getOptimizationMode() {
         String mode = Settings.SMART_DOWNLOADS_OPTIMIZATION_MODE.get();
         return mode != null && !mode.isBlank() ? mode : SmartCleanupEngine.OPT_BALANCED;
     }
 
-    @NonNull
     public static String getCleanupMode() {
         String mode = Settings.SMART_DOWNLOADS_CLEANUP_MODE.get();
         return mode != null && !mode.isBlank() ? mode : SmartCleanupEngine.CLEANUP_AUTO;
     }
 
     public static int getInactivityDays() {
-        return parseIntSafe(Settings.SMART_DOWNLOADS_INACTIVITY_DAYS.get(), 14);
+        return parseIntSafe(Settings.SMART_DOWNLOADS_INACTIVITY_DAYS.get(), DEFAULT_INACTIVITY_DAYS);
     }
 
     public static int getRePersonalizeDays() {
         return parseIntSafe(Settings.SMART_DOWNLOADS_REPERSONALIZE_DAYS.get(), 0);
     }
 
-    private static int parseIntSafe(@Nullable String value, int fallback) {
+    private static int parseIntSafe(@Nullable String value, final int fallback) {
         if (value == null || value.isBlank()) return fallback;
         try {
             return Integer.parseInt(value.trim());
         } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "SmartDownloadsManager: invalid integer setting: " + value, ex);
             return fallback;
         }
     }
@@ -109,20 +140,20 @@ public final class SmartDownloadsManager {
     public void syncWithOfflineStorage() {
         try {
             for (SmartDownloadTrack t : store.getAllTracksSorted()) {
-                boolean offlineReady = OfflineVideoExporter.isExportable(t.videoId);
+                final boolean offlineReady = OfflineVideoExporter.isExportable(t.videoId);
                 if (t.isCached && !offlineReady) {
-                    store.markEvicted(t.videoId, "Removed from YT Music Downloads");
+                    store.markEvicted(t.videoId, str("morphe_smart_downloads_reason_removed_ytm"));
                 } else if (t.isDownloading && offlineReady) {
                     store.markCached(t.videoId, System.currentTimeMillis(), 0L);
                 }
             }
         } catch (Exception ex) {
-            Logger.printDebug(() -> "SmartDownloads: syncWithOfflineStorage skipped", ex);
+            Logger.printDebug(() -> "SmartDownloadsManager: syncWithOfflineStorage skipped", ex);
         }
     }
 
     public void onMetadataUpdated(@Nullable MediaMetadata metadata) {
-        if (metadata == null) return;
+        if (!isEnabled() || metadata == null) return;
         String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
         String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
         String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
@@ -148,27 +179,29 @@ public final class SmartDownloadsManager {
                 : VideoInformation.getVideoId();
         if (vid == null || !VideoInformation.isVideoId(vid)) return;
 
-        boolean liked = "like/like".equals(serviceName);
-        boolean unliked = "like/removelike".equals(serviceName) || "like/dislike".equals(serviceName);
+        final boolean liked = "like/like".equals(serviceName);
+        final boolean unliked = "like/removelike".equals(serviceName) || "like/dislike".equals(serviceName);
         if (!liked && !unliked) return;
 
-        long now = System.currentTimeMillis();
+        final long now = System.currentTimeMillis();
         SmartDownloadTrack track = store.markLiked(vid, liked, now, activeTitle, activeArtist);
         worker.reprioritize(store, getPlayThreshold());
 
         if (liked && isLikeBoostEnabled() && !track.isCached && !track.isExcluded) {
-            int prio = SmartDownloadTrack.PRIORITY_CRITICAL;
+            final int prio = SmartDownloadTrack.PRIORITY_CRITICAL;
             store.markQualified(vid, prio);
             worker.enqueue(vid, prio, track.recommendationScore);
             Utils.runOnMainThreadNowOrLater(() -> {
                 if (Utils.getContext() != null) {
-                    Toast.makeText(Utils.getContext(), "Smart Cache: Queued liked song", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Utils.getContext(),
+                            str("morphe_smart_downloads_toast_queued_like"),
+                            Toast.LENGTH_SHORT).show();
                 }
             });
         }
     }
 
-    private void onNewVideoId(@NonNull String videoId) {
+    private void onNewVideoId(String videoId) {
         activeVideoId = videoId;
         activeTitle = "";
         activeArtist = "";
@@ -182,7 +215,7 @@ public final class SmartDownloadsManager {
         }
     }
 
-    public void onPlaybackTick(long currentPlaybackTimeMs) {
+    public void onPlaybackTick(final long currentPlaybackTimeMs) {
         if (!isEnabled()) return;
         String videoId = VideoInformation.getVideoId();
         if (videoId.isEmpty() || !VideoInformation.isVideoId(videoId)) return;
@@ -191,11 +224,11 @@ public final class SmartDownloadsManager {
             onNewVideoId(videoId);
         }
 
-        long lengthMs = VideoInformation.getVideoLength();
+        final long lengthMs = VideoInformation.getVideoLength();
 
-        if (countedCurrentPlay && lengthMs > 0
-                && currentPlaybackTimeMs >= 0 && currentPlaybackTimeMs <= 5000L
-                && lastPlaybackPosMs > (long) (lengthMs * 0.55)) {
+        if (countedCurrentPlay && lengthMs > 0L
+                && currentPlaybackTimeMs >= 0L && currentPlaybackTimeMs <= LOOP_RESET_MAX_POS_MS
+                && lastPlaybackPosMs > (long) (lengthMs * LOOP_RESET_MIN_RATIO)) {
             accumulatedPlayMs = 0L;
             countedCurrentPlay = false;
             lastTickWallMs = System.currentTimeMillis();
@@ -204,44 +237,44 @@ public final class SmartDownloadsManager {
 
         if (countedCurrentPlay) return;
 
-        long now = System.currentTimeMillis();
-        long delta = now - lastTickWallMs;
+        final long now = System.currentTimeMillis();
+        final long delta = now - lastTickWallMs;
         lastTickWallMs = now;
-        if (delta > 0 && delta <= 2500L) {
+        if (delta > 0L && delta <= MAX_TICK_DELTA_MS) {
             accumulatedPlayMs += delta;
         } else {
             accumulatedPlayMs += TICK_INTERVAL_MS;
         }
 
-        if (lengthMs > 0 && accumulatedPlayMs >= (long) (lengthMs * VALID_PLAY_RATIO)) {
+        if (lengthMs > 0L && accumulatedPlayMs >= (long) (lengthMs * VALID_PLAY_RATIO)) {
             countedCurrentPlay = true;
             onValidPlayCompleted(videoId, now);
         }
     }
 
-    private void onValidPlayCompleted(@NonNull String videoId, long nowMs) {
+    private void onValidPlayCompleted(String videoId, final long nowMs) {
         SmartDownloadTrack track = store.recordValidPlay(videoId, nowMs, activeTitle, activeArtist);
         worker.reprioritize(store, getPlayThreshold());
 
         if (!track.isCached && !track.isExcluded && track.playCount >= getPlayThreshold()) {
-            int priority = SmartScoringEngine.computePriority(track, false, getPlayThreshold());
+            final int priority = SmartScoringEngine.computePriority(track, false, getPlayThreshold());
             store.markQualified(videoId, priority);
             worker.enqueue(videoId, priority, track.recommendationScore);
         }
     }
 
-    public void requestExplicitDownload(@NonNull String videoId) {
+    public void requestExplicitDownload(String videoId) {
         SmartDownloadTrack track = store.getTrack(videoId);
-        double score = track != null ? track.recommendationScore : 50.0;
+        final double score = track != null ? track.recommendationScore : EXPLICIT_DEFAULT_SCORE;
         store.markQualified(videoId, SmartDownloadTrack.PRIORITY_CRITICAL);
         worker.enqueue(videoId, SmartDownloadTrack.PRIORITY_CRITICAL, score);
     }
 
     public void runMaintenance() {
         syncWithOfflineStorage();
-        long now = System.currentTimeMillis();
+        final long now = System.currentTimeMillis();
 
-        int resetDays = getRePersonalizeDays();
+        final int resetDays = getRePersonalizeDays();
         if (resetDays > 0 && now - store.getLastPersonalizationResetMs() >= TimeUnit.DAYS.toMillis(resetDays)) {
             rePersonalizeNow();
             return;
@@ -251,30 +284,30 @@ public final class SmartDownloadsManager {
         if (SmartCleanupEngine.CLEANUP_AUTO.equals(cleanupMode)) {
             for (SmartDownloadTrack t : SmartCleanupEngine.findInactivityCandidates(
                     store, getInactivityDays(), getOptimizationMode(), now)) {
-                evictTrack(t.videoId, "Inactive (" + getInactivityDays() + "d)");
+                evictTrack(t.videoId, str("morphe_smart_downloads_reason_inactive", getInactivityDays()));
             }
         }
 
         if (!SmartCleanupEngine.CLEANUP_NEVER.equals(cleanupMode)) {
             for (SmartDownloadTrack t : SmartCleanupEngine.findCapacityEvictionCandidates(
                     store, getMaxCapacity(), getMaxStorageBytes(), getOptimizationMode(), false, now)) {
-                evictTrack(t.videoId, "Storage / Cap optimization");
+                evictTrack(t.videoId, str("morphe_smart_downloads_reason_storage"));
             }
         }
     }
 
     public void ensureCapacityForNewTrack() {
-        long now = System.currentTimeMillis();
+        final long now = System.currentTimeMillis();
         for (SmartDownloadTrack t : SmartCleanupEngine.findCapacityEvictionCandidates(
                 store, getMaxCapacity(), getMaxStorageBytes(), getOptimizationMode(), true, now)) {
-            evictTrack(t.videoId, "Capacity limit");
+            evictTrack(t.videoId, str("morphe_smart_downloads_reason_capacity"));
         }
     }
 
     public int runManualCleanupNow() {
         List<SmartDownloadTrack> candidates = previewCleanupCandidates();
         for (SmartDownloadTrack t : candidates) {
-            evictTrack(t.videoId, "Manual cleanup");
+            evictTrack(t.videoId, str("morphe_smart_downloads_reason_manual"));
         }
         return candidates.size();
     }
@@ -285,32 +318,32 @@ public final class SmartDownloadsManager {
                 getOptimizationMode(), System.currentTimeMillis());
     }
 
-    private void evictTrack(@NonNull String videoId, @NonNull String reason) {
+    private void evictTrack(String videoId, String reason) {
         SmartDownloadsPatch.dispatchOfflineRemove(videoId);
         store.markEvicted(videoId, reason);
     }
 
-    public void deleteSingleTrack(@NonNull String videoId) {
+    public void deleteSingleTrack(String videoId) {
         worker.removeFromQueue(videoId);
         SmartDownloadsPatch.dispatchOfflineRemove(videoId);
         store.removeTrackCompletely(videoId);
     }
 
-    public void excludeTrack(@NonNull String videoId) {
+    public void excludeTrack(String videoId) {
         worker.removeFromQueue(videoId);
         SmartDownloadsPatch.dispatchOfflineRemove(videoId);
         store.excludeTrack(videoId);
     }
 
-    void onTrackDownloadStarted(@NonNull String videoId) {
+    void onTrackDownloadStarted(String videoId) {
         store.markDownloading(videoId, System.currentTimeMillis());
     }
 
-    void onTrackDownloadVerified(@NonNull String videoId) {
+    void onTrackDownloadVerified(String videoId) {
         store.markCached(videoId, System.currentTimeMillis(), 0L);
     }
 
-    void onTrackDownloadFailed(@NonNull String videoId, @NonNull String reason) {
+    void onTrackDownloadFailed(String videoId, String reason) {
         store.recordFailure(videoId, reason);
     }
 
@@ -321,15 +354,15 @@ public final class SmartDownloadsManager {
         }
     }
 
-    public boolean togglePin(@NonNull String videoId, @Nullable String title, @Nullable String artist) {
+    public boolean togglePin(String videoId, @Nullable String title, @Nullable String artist) {
         return store.togglePin(videoId, title, artist);
     }
 
-    public boolean toggleProtected(@NonNull String videoId) {
+    public boolean toggleProtected(String videoId) {
         return store.toggleProtected(videoId);
     }
 
-    public boolean isPinned(@NonNull String videoId) {
+    public boolean isPinned(String videoId) {
         return store.isPinned(videoId);
     }
 
@@ -354,12 +387,12 @@ public final class SmartDownloadsManager {
     }
 
     public long getRemainingStorageBytes() {
-        long budget = SmartCleanupEngine.effectiveStorageBudgetBytes(getMaxStorageBytes(), getOptimizationMode());
+        final long budget = SmartCleanupEngine.effectiveStorageBudgetBytes(getMaxStorageBytes(), getOptimizationMode());
         return Math.max(0L, budget - getUsedStorageBytes());
     }
 
     @Nullable
-    public File getThumbnailFile(@NonNull String videoId) {
+    public File getThumbnailFile(String videoId) {
         return store.getThumbnailFile(videoId);
     }
 
@@ -375,7 +408,7 @@ public final class SmartDownloadsManager {
         for (String vid : result.requeueVideoIds) {
             SmartDownloadTrack t = store.getTrack(vid);
             if (t != null) {
-                int prio = SmartScoringEngine.computePriority(t, false, getPlayThreshold());
+                final int prio = SmartScoringEngine.computePriority(t, false, getPlayThreshold());
                 worker.enqueue(vid, prio, t.recommendationScore);
             }
         }
@@ -383,10 +416,9 @@ public final class SmartDownloadsManager {
     }
 
     public String getStatusSummary() {
-        long usedMb = getUsedStorageBytes() / (1024L * 1024L);
-        long maxMb = getMaxStorageBytes() / (1024L * 1024L);
-        return store.getCachedCount() + "/" + getMaxCapacity() + " songs • "
-                + usedMb + "/" + maxMb + " MB • "
-                + store.getPinnedCount() + " pinned";
+        final long usedMb = getUsedStorageBytes() / BYTES_PER_MB;
+        final long maxMb = getMaxStorageBytes() / BYTES_PER_MB;
+        return str("morphe_smart_downloads_status_summary",
+                store.getCachedCount(), getMaxCapacity(), usedMb, maxMb, store.getPinnedCount());
     }
 }
