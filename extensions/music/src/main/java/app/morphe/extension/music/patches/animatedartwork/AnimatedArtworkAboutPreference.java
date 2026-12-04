@@ -1,9 +1,11 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5858
+ *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.applemusicartwork;
+package app.morphe.extension.music.patches.animatedartwork;
 
 import android.content.Context;
 import android.text.Html;
@@ -11,10 +13,10 @@ import android.text.Spanned;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
-/** Provides formatted motion-artwork information with an inline GitHub link. */
-@SuppressWarnings("unused")
-public final class MotionArtworkAboutPreference extends Preference {
-    public MotionArtworkAboutPreference(Context context, AttributeSet attrs) {
+/** Shows the HTML formatted information of the animated artwork settings. */
+@SuppressWarnings({"unused", "deprecation"})
+public final class AnimatedArtworkAboutPreference extends Preference {
+    public AnimatedArtworkAboutPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         CharSequence summary = getSummary();
         if (summary != null) {

@@ -50,6 +50,8 @@ public final class SpotifyProvider implements LyricsProvider {
             "0dff51c99e552b992377a2a6f40d213dc42b62db86ca0bcf16cf3934aec1aae6",
             "75bbf6bfcfdf85b8fc828417bfad92b7cd66bf7f556d85670f4da8292373ebec",
     };
+    private static final String CANVAS_HASH =
+            "575138ab27cd5c1b3e54da54d0a7cc8d85485402de26340c2145f0f6bb5e7a9f";
     private static final String LYRICS_URL = "https://spclient.wg.spotify.com/color-lyrics/v2/track/";
     private static final String CLIENT_VERSION = "1.2.57.183.g8c1b7eb0";
 
@@ -78,7 +80,7 @@ public final class SpotifyProvider implements LyricsProvider {
     private static String cachedTotpVersion;
     private static long lastSecretFetchTime = 0;
 
-    private static HttpURLConnection openSearchConnection(String accessToken,
+    private static HttpURLConnection openPartnerConnection(String accessToken,
                                                           @Nullable String clientToken,
                                                           byte[] bodyBytes) throws IOException {
         final HttpURLConnection connection = (HttpURLConnection)
@@ -317,49 +319,51 @@ public final class SpotifyProvider implements LyricsProvider {
         return "Spotify";
     }
 
-    /** Resolves and fetches the Canvas video for a track using the existing Spotify session. */
+    /**
+     * @return The url of the Canvas video of the first Spotify search result, or null if it has none.
+     */
     @Nullable
-    public String findCanvasUrl(String title, String artist) {
+    public String findCanvasUrl(String title, String artist) throws Exception {
         final String spDc = Settings.SPOTIFY_TOKEN.get();
-        if (spDc == null || spDc.trim().isEmpty()) return null;
-        HttpURLConnection connection = null;
-        try {
-            SearchHit hit = searchTrack(spDc, title, artist);
-            if (hit == null) return null;
-            String accessToken = getAccessToken(spDc);
-            String clientToken = getClientToken(spDc);
-            if (accessToken == null || clientToken == null) return null;
+        if (spDc.trim().isEmpty()) {
+            return null;
+        }
 
-            JSONObject body = new JSONObject()
-                    .put("operationName", "canvas")
-                    .put("variables", new JSONObject().put("trackUri", "spotify:track:" + hit.id()))
-                    .put("extensions", new JSONObject().put("persistedQuery", new JSONObject()
-                            .put("version", 1)
-                            .put("sha256Hash", "575138ab27cd5c1b3e54da54d0a7cc8d85485402de26340c2145f0f6bb5e7a9f")));
-            connection = (HttpURLConnection) new URL("https://api-partner.spotify.com/pathfinder/v2/query").openConnection();
-            connection.setRequestMethod("POST");
-            connection.setConnectTimeout(8000);
-            connection.setReadTimeout(10000);
-            connection.setDoOutput(true);
-            connection.setRequestProperty("Authorization", "Bearer " + accessToken);
-            connection.setRequestProperty("Client-Token", clientToken);
-            connection.setRequestProperty("Content-Type", "application/json");
-            connection.setRequestProperty("User-Agent", USER_AGENT);
-            try (java.io.OutputStream output = connection.getOutputStream()) {
-                output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+        SearchHit hit = searchTrack(spDc, title, artist);
+        if (hit == null) {
+            return null;
+        }
+
+        final String accessToken = getAccessToken(spDc);
+        if (accessToken == null) {
+            return null;
+        }
+
+        final String body = new JSONObject()
+                .put("extensions", new JSONObject()
+                        .put("persistedQuery", new JSONObject()
+                                .put("sha256Hash", CANVAS_HASH)
+                                .put("version", 1)))
+                .put("operationName", "canvas")
+                .put("variables", new JSONObject()
+                        .put("trackUri", "spotify:track:" + hit.id()))
+                .toString();
+
+        final HttpURLConnection connection = openPartnerConnection(accessToken,
+                getClientToken(spDc), body.getBytes(StandardCharsets.UTF_8));
+        try {
+            if (connection.getResponseCode() != 200) {
+                LyricsRequests.logFailure(name(), connection);
+                return null;
             }
-            if (connection.getResponseCode() != 200) return null;
-            JSONObject root = new JSONObject(Requester.parseString(connection));
-            JSONObject data = root.optJSONObject("data");
+
+            JSONObject data = new JSONObject(Requester.parseString(connection)).optJSONObject("data");
             JSONObject track = data == null ? null : data.optJSONObject("trackUnion");
             JSONObject canvas = track == null ? null : track.optJSONObject("canvas");
-            String url = canvas == null ? null : canvas.optString("url", null);
+            final String url = canvas == null ? null : LyricsRequests.optString(canvas, "url");
             return url == null || url.isEmpty() ? null : url;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch Spotify Canvas", ex);
-            return null;
         } finally {
-            if (connection != null) connection.disconnect();
+            connection.disconnect();
         }
     }
 
@@ -439,7 +443,7 @@ public final class SpotifyProvider implements LyricsProvider {
             }
 
             final HttpURLConnection connection =
-                    openSearchConnection(accessToken, clientToken, bodyBytes);
+                    openPartnerConnection(accessToken, clientToken, bodyBytes);
 
             final int code = connection.getResponseCode();
 

@@ -1,11 +1,12 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5082
+ * https://github.com/MorpheApp/morphe-patches/pull/5858
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.applemusicartwork;
+package app.morphe.extension.music.patches.animatedartwork;
 
 import android.util.Base64;
 
