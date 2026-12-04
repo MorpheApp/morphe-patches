@@ -91,7 +91,6 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting DISABLE_MODERN_HOME = new BooleanSetting("morphe_disable_modern_home", FALSE, true);
     public static final BooleanSetting DISABLE_POST_DETAIL_SWIPE = new BooleanSetting("morphe_disable_post_detail_swipe", FALSE, true);
     public static final BooleanSetting DISABLE_REFRESH_ON_BACK = new BooleanSetting("morphe_disable_refresh_on_back", FALSE);
-    public static final BooleanSetting HIDE_EXIT_HINT = new BooleanSetting("morphe_hide_exit_hint", FALSE);
     public static final BooleanSetting DISABLE_SCREENSHOT_POPUP = new BooleanSetting("morphe_disable_screenshot_popup", TRUE, true);
     public static final BooleanSetting DOUBLE_TAP_UPVOTE = new BooleanSetting("morphe_double_tap_upvote", FALSE, true);
     public static final BooleanSetting FEED_AUTO_SCROLL = new BooleanSetting("morphe_feed_auto_scroll", FALSE, true);
@@ -109,6 +108,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_COMMUNITIES_SHELF = new BooleanSetting("morphe_hide_communities_shelf", FALSE, true);
     public static final BooleanSetting HIDE_COMMUNITY_HIGHLIGHTS = new BooleanSetting("morphe_hide_community_highlights", FALSE, true);
     public static final BooleanSetting HIDE_COMMUNITY_MENU_BADGE = new BooleanSetting("morphe_hide_community_menu_badge", FALSE, true);
+    public static final BooleanSetting HIDE_EXIT_HINT = new BooleanSetting("morphe_hide_exit_hint", FALSE);
     public static final BooleanSetting HIDE_FEED_POST_HEADER = new BooleanSetting("morphe_hide_feed_post_header", FALSE, true);
     public static final BooleanSetting HIDE_FEED_POST_MOD_BADGE = new BooleanSetting("morphe_hide_feed_post_mod_badge", FALSE, true);
     public static final BooleanSetting HIDE_FEED_POST_SUBREDDIT_ICON = new BooleanSetting("morphe_hide_feed_post_subreddit_icon", FALSE, true);

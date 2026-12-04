@@ -8,7 +8,6 @@
 package app.morphe.extension.reddit.patches;
 
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.Logger;
 
 @SuppressWarnings("unused")
 public final class HideExitHintPatch {
@@ -18,20 +17,15 @@ public final class HideExitHintPatch {
      */
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
-        return false; // Modified during patching.
+        return false;  // Modified during patching.
     }
 
     /**
      * Injection point.
-     *
-     * @return If the "swipe again to exit" hint is hidden.
+     * <p>
+     * Called on back press on the home feed, before the "swipe again to exit" hint is shown.
      */
     public static boolean hideExitHint() {
-        try {
-            return Settings.HIDE_EXIT_HINT.get();
-        } catch (Exception ex) {
-            Logger.printException(() -> "hideExitHint failure", ex);
-            return false;
-        }
+        return Settings.HIDE_EXIT_HINT.get();
     }
 }
