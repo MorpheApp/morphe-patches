@@ -8,6 +8,7 @@ androidx-javascriptengine = "1.1.1"
 animalsniffer = "2.0.1"
 annotation = "1.11.0"
 collections4 = "4.6.0"
+fastfilter = "1.0.5"
 gson = "2.15.0"
 guava = "33.6.0-jre"
 hiddenapi = "6.1"
@@ -29,6 +30,7 @@ androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
 androidx-javascriptengine = { module = "androidx.javascriptengine:javascriptengine", version.ref = "androidx-javascriptengine" }
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 collections4 = { module = "org.apache.commons:commons-collections4", version.ref = "collections4" }
+fastfilter = { module = "io.github.fastfilter.fastfilter_java:fastfilter", version.ref = "fastfilter" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 hiddenapi = { module = "org.lsposed.hiddenapibypass:hiddenapibypass", version.ref = "hiddenapi" }
