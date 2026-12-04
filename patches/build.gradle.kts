@@ -213,7 +213,31 @@ tasks {
     }
 }
 
-// External libass binaries and notices. Their source is published by libass-jni.
-val libassDirectory = rootProject.layout.buildDirectory.dir("libass-jni/0.1.0")
-sourceSets.main { resources.srcDir(libassDirectory.map { it.dir("resources") }) }
-tasks.named("processResources") { dependsOn(":prepareLibass") }
+// libass-jni native libraries and license notices for the YouTube captions patch.
+// Their source is published with the libass-jni release.
+val libassJni: Configuration by configurations.creating { isTransitive = false }
+dependencies { libassJni(libs.libass.jni) { artifact { type = "aar" } } }
+
+val libassResources = tasks.register<Sync>("libassResources") {
+    val bundle = "nekocap-ass"
+    val output = layout.buildDirectory.dir("generated/libass-jni")
+    val archives = libassJni
+    from({ archives.map { zipTree(it) } })
+    include("jni/*/*.so", "licenses/**", "LICENSE", "LICENSES_THIRD_PARTY.md", "DISTRIBUTION.md")
+    eachFile {
+        path = when {
+            path.startsWith("jni/") -> "$bundle/lib/${path.removePrefix("jni/")}"
+            path.startsWith("licenses/") -> "$bundle/$path"
+            else -> "$bundle/licenses/$path"
+        }
+    }
+    includeEmptyDirs = false
+    into(output)
+    doLast {
+        val root = output.get().dir(bundle).asFile
+        val notices = root.resolve("licenses").walkTopDown().filter { it.isFile }
+            .map { it.relativeTo(root).invariantSeparatorsPath }.sorted().toList()
+        root.resolve("licenses/manifest.txt").writeText(notices.joinToString("\n", postfix = "\n"))
+    }
+}
+sourceSets.main { resources.srcDir(libassResources) }
