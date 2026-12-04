@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.patches.smartdownloads;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.Intent;
@@ -7,8 +16,6 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.os.BatteryManager;
-
-import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -22,11 +29,16 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 
+/**
+ * Priority-ordered, sequential, throttled background download queue with bounded retries.
+ */
 public final class SmartDownloadWorker {
 
+    private static final long INITIAL_DISPATCH_DELAY_MS = 500L;
     private static final long DELAY_BETWEEN_DOWNLOADS_MS = 7_000L;
     private static final long RETRY_GUARD_DELAY_MS = 30_000L;
-    private static final int MIN_BATTERY_PCT = 15;
+    private static final int MIN_BATTERY_PERCENT = 15;
+    private static final int PERCENT_SCALE = 100;
     private static final int MAX_RETRIES = 3;
     private static final long[] VERIFY_DELAYS_SEC = {5L, 10L, 15L, 25L, 35L, 45L};
 
@@ -37,7 +49,7 @@ public final class SmartDownloadWorker {
         public final long enqueuedAtMs;
         public int attempts;
 
-        QueueItem(String videoId, int priority, double score, long enqueuedAtMs) {
+        QueueItem(String videoId, final int priority, final double score, final long enqueuedAtMs) {
             this.videoId = videoId;
             this.priority = priority;
             this.score = score;
@@ -51,36 +63,36 @@ public final class SmartDownloadWorker {
     private final AtomicBoolean scheduled = new AtomicBoolean(false);
     private final SmartDownloadsManager manager;
 
-    public SmartDownloadWorker(@NonNull SmartDownloadsManager manager) {
+    public SmartDownloadWorker(SmartDownloadsManager manager) {
         this.manager = manager;
     }
 
-    public void enqueue(@NonNull String videoId, int priority, double score) {
+    public void enqueue(String videoId, final int priority, final double score) {
         synchronized (queue) {
             for (QueueItem item : queue) {
                 if (item.videoId.equals(videoId)) {
                     if (priority > item.priority) item.priority = priority;
                     if (score > item.score) item.score = score;
                     sortQueueLocked();
-                    scheduleNext(500L);
+                    scheduleNext(INITIAL_DISPATCH_DELAY_MS);
                     return;
                 }
             }
             queue.add(new QueueItem(videoId, priority, score, System.currentTimeMillis()));
             sortQueueLocked();
         }
-        Logger.printDebug(() -> "SmartDownloadWorker: queued " + videoId + " prio=" + priority);
-        scheduleNext(500L);
+        Logger.printDebug(() -> "SmartDownloadWorker: queued " + videoId + " priority=" + priority);
+        scheduleNext(INITIAL_DISPATCH_DELAY_MS);
     }
 
-    public void reprioritize(@NonNull SmartDownloadStore store, int playThreshold) {
+    public void reprioritize(SmartDownloadStore store, final int playThreshold) {
         synchronized (queue) {
             for (QueueItem item : queue) {
-                SmartDownloadTrack t = store.getTrack(item.videoId);
-                if (t != null) {
-                    item.score = t.recommendationScore;
+                SmartDownloadTrack track = store.getTrack(item.videoId);
+                if (track != null) {
+                    item.score = track.recommendationScore;
                     if (item.priority < SmartDownloadTrack.PRIORITY_CRITICAL) {
-                        item.priority = SmartScoringEngine.computePriority(t, false, playThreshold);
+                        item.priority = SmartScoringEngine.computePriority(track, false, playThreshold);
                     }
                 }
             }
@@ -88,7 +100,7 @@ public final class SmartDownloadWorker {
         }
     }
 
-    public void removeFromQueue(@NonNull String videoId) {
+    public void removeFromQueue(String videoId) {
         synchronized (queue) {
             Iterator<QueueItem> it = queue.iterator();
             while (it.hasNext()) {
@@ -120,15 +132,15 @@ public final class SmartDownloadWorker {
 
     private void sortQueueLocked() {
         queue.sort((a, b) -> {
-            int p = Integer.compare(b.priority, a.priority);
+            final int p = Integer.compare(b.priority, a.priority);
             if (p != 0) return p;
-            int s = Double.compare(b.score, a.score);
+            final int s = Double.compare(b.score, a.score);
             if (s != 0) return s;
             return Long.compare(a.enqueuedAtMs, b.enqueuedAtMs);
         });
     }
 
-    private void scheduleNext(long delayMs) {
+    private void scheduleNext(final long delayMs) {
         synchronized (queue) {
             if (queue.isEmpty()) {
                 scheduled.set(false);
@@ -174,12 +186,12 @@ public final class SmartDownloadWorker {
                 manager.onTrackDownloadVerified(item.videoId);
             } else {
                 manager.ensureCapacityForNewTrack();
-                boolean dispatched = SmartDownloadsPatch.dispatchOfflineAdd(item.videoId);
+                final boolean dispatched = SmartDownloadsPatch.dispatchOfflineAdd(item.videoId);
                 if (dispatched) {
                     manager.onTrackDownloadStarted(item.videoId);
                     scheduleVerify(item, 0);
                 } else {
-                    handleRetry(item, "Offline dispatcher not ready");
+                    handleRetry(item, str("morphe_smart_downloads_err_dispatcher"));
                 }
             }
         } catch (Exception ex) {
@@ -194,9 +206,9 @@ public final class SmartDownloadWorker {
         }
     }
 
-    private void scheduleVerify(QueueItem item, int step) {
+    private void scheduleVerify(QueueItem item, final int step) {
         if (step >= VERIFY_DELAYS_SEC.length) {
-            handleRetry(item, "Download timed out in YT Music");
+            handleRetry(item, str("morphe_smart_downloads_err_timeout"));
             return;
         }
         verifier.schedule(() -> {
@@ -207,6 +219,7 @@ public final class SmartDownloadWorker {
                     scheduleVerify(item, step + 1);
                 }
             } catch (Exception ex) {
+                Logger.printDebug(() -> "SmartDownloadWorker: verify check retry", ex);
                 scheduleVerify(item, step + 1);
             }
         }, VERIFY_DELAYS_SEC[step], TimeUnit.SECONDS);
@@ -243,13 +256,13 @@ public final class SmartDownloadWorker {
         if (context == null) return false;
         Intent battery = context.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (battery == null) return false;
-        int status = battery.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
-        boolean charging = status == BatteryManager.BATTERY_STATUS_CHARGING
+        final int status = battery.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+        final boolean charging = status == BatteryManager.BATTERY_STATUS_CHARGING
                 || status == BatteryManager.BATTERY_STATUS_FULL;
         if (charging) return false;
-        int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-        int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+        final int level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        final int scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
         if (level < 0 || scale <= 0) return false;
-        return ((int) ((level * 100f) / scale)) < MIN_BATTERY_PCT;
+        return ((level * PERCENT_SCALE) / scale) < MIN_BATTERY_PERCENT;
     }
 }
