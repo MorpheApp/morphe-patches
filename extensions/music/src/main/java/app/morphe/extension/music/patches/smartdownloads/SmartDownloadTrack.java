@@ -1,12 +1,21 @@
-package app.morphe.extension.music.patches.smartdownloads;
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
 
-import androidx.annotation.NonNull;
+package app.morphe.extension.music.patches.smartdownloads;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Metadata and state model for a track managed by Smart Downloads.
+ */
 public final class SmartDownloadTrack {
 
+    /** Conservative fallback estimate (~4.5 MB) when exact stream byte size is unknown. */
     public static final long DEFAULT_ESTIMATED_BYTES = 4_500_000L;
 
     public static final int PRIORITY_NORMAL = 0;
@@ -35,14 +44,13 @@ public final class SmartDownloadTrack {
     public int retryCount;
     public String failureReason = "";
 
-    public SmartDownloadTrack(@NonNull String videoId) {
+    public SmartDownloadTrack(String videoId) {
         this.videoId = videoId;
     }
 
-    @NonNull
     public String displayName() {
         if (!title.isEmpty() && !artist.isEmpty()) {
-            return title + " — " + artist;
+            return title + " - " + artist;
         }
         if (!title.isEmpty()) {
             return title;
@@ -83,8 +91,7 @@ public final class SmartDownloadTrack {
         return obj;
     }
 
-    @NonNull
-    public static SmartDownloadTrack fromJson(@NonNull JSONObject obj) throws JSONException {
+    public static SmartDownloadTrack fromJson(JSONObject obj) throws JSONException {
         SmartDownloadTrack track = new SmartDownloadTrack(obj.getString("videoId"));
         track.title = obj.optString("title", "");
         track.artist = obj.optString("artist", "");
