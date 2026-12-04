@@ -406,7 +406,7 @@ final class LyricsAppearanceUi {
         if (selected) {
             bg.setColor(fg);
             bg.setStroke(Dim.dp(1.5f), fg);
-            btn.setTextColor(ThemeUtils.getAppBackgroundColor());
+            btn.setTextColor(ThemeUtils.getDialogBackgroundColor());
         } else {
             bg.setColor(withAlpha(fg, 0x10));
             bg.setStroke(Dim.dp(1), withAlpha(fg, 0x30));

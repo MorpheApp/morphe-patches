@@ -150,9 +150,9 @@ public class LyricsBackgroundPreference extends Preference {
         final Bitmap[] draftPickedPhoto = {null};
         final boolean[] draftRemovePhoto = {false};
 
-        int fg = ThemeUtils.getAppForegroundColor();
+        int fg = ThemeUtils.getDialogTextColor();
         int mutedFg = LyricsAppearanceUi.withAlpha(fg, 0xA8);
-        int dialogBg = ThemeUtils.getAppBackgroundColor();
+        int dialogBg = ThemeUtils.getDialogBackgroundColor();
 
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);

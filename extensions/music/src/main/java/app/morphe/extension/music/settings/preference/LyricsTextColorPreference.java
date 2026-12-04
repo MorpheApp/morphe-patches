@@ -91,8 +91,8 @@ public class LyricsTextColorPreference extends Preference {
         final String[] draftCustom = {Settings.LYRICS_FULLSCREEN_TEXT_COLOR.get()};
         final AppearanceScope[] draftScope = {Settings.LYRICS_TEXT_COLOR_SCOPE.get()};
 
-        int fg = ThemeUtils.getAppForegroundColor();
-        int dialogBg = ThemeUtils.getAppBackgroundColor();
+        int fg = ThemeUtils.getDialogTextColor();
+        int dialogBg = ThemeUtils.getDialogBackgroundColor();
 
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);
