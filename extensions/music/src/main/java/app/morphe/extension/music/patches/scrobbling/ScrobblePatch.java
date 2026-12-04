@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/1856
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -11,6 +11,7 @@ import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
 
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -22,7 +23,9 @@ public class ScrobblePatch {
     public static void onSetMetadata(MediaMetadata metadata) {
         try {
             ScrobbleManager.getInstance().onSetMetadata(metadata);
-            SmartDownloadsManager.getInstance().onMetadataUpdated(metadata);
+            if (Settings.SMART_DOWNLOADS_ENABLED.get()) {
+                SmartDownloadsManager.getInstance().onMetadataUpdated(metadata);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);
         }
@@ -43,7 +46,9 @@ public class ScrobblePatch {
         Utils.runOnMainThreadNowOrLater(() -> {
             try {
                 ScrobbleManager.getInstance().onLikeClicked(serviceName, videoId);
-                SmartDownloadsManager.getInstance().onLikeClicked(serviceName, videoId);
+                if (Settings.SMART_DOWNLOADS_ENABLED.get()) {
+                    SmartDownloadsManager.getInstance().onLikeClicked(serviceName, videoId);
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "onLikeClicked failure", ex);
             }
