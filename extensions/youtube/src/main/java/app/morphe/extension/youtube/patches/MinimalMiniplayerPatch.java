@@ -44,6 +44,7 @@ import android.view.ViewOutlineProvider;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -546,6 +547,18 @@ public final class MinimalMiniplayerPatch {
 
                         if (minimized) {
                             refreshContents();
+
+                            // YouTube shows its progress bar under the bar at once, so it fades in
+                            // on its own. The contents follow the drag or the morph instead.
+                            View timeBar = findInWindow("floaty_bar_time_bar_view");
+                            if (timeBar != null) {
+                                timeBar.animate().cancel();
+                                timeBar.setAlpha(0f);
+                                timeBar.animate()
+                                        .alpha(1f)
+                                        .setDuration(MORPH_MILLIS)
+                                        .setInterpolator(new LinearInterpolator());
+                            }
 
                             // Animates whatever shape the player was left in into the bar. A slow
                             // collapse settles the bounds while the player still reports itself as
