@@ -191,6 +191,12 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String MEMBERS_ONLY_CHIP_ID = "EhAKDgoD6gEACgcaBQoDggEA";
 
+    /**
+     * Browse ID prefix of the playlist of the members only videos of a channel ('VL' + 'UUMO').
+     * The header of the 'Members-only videos' shelf of the channel home tab links to it.
+     */
+    private static final String MEMBERS_ONLY_PLAYLIST_BROWSE_ID_PREFIX = "VLUUMO";
+
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
 
     private static final String FIRST_CONTAINER_PATH = "|CellType|ContainerType|";
@@ -388,6 +394,8 @@ public final class LayoutComponentsFilter extends Filter {
     private final ByteArrayFilterGroupList linearLayoutGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup liveStream;
     private final ByteArrayFilterGroup liveStreamBuffer;
+    private final StringFilterGroup membersOnlyShelfHeader;
+    private final ByteArrayFilterGroup membersOnlyShelfHeaderBuffer;
     private final StringFilterGroup membersOnlyVideo;
     private final ByteArrayFilterGroup membersOnlyVideoBuffer;
     private final StringFilterGroup notificationsMenuHeader;
@@ -509,10 +517,12 @@ public final class LayoutComponentsFilter extends Filter {
         );
 
         // Feed, channel page and related video items. The feed cards of the newer layout are lockups,
-        // and the videos of the channel tabs are compact videos.
+        // the videos of the channel tabs are compact videos, and the videos of the shelves of
+        // the channel home tab are grid videos.
         membersOnlyVideo = new StringFilterGroup(
                 Settings.HIDE_MEMBERS_ONLY_VIDEOS,
                 "compact_video.e",
+                "grid_video_wrapper.e",
                 "lockup.e",
                 "video_lockup_with_attachment.e"
         );
@@ -521,6 +531,17 @@ public final class LayoutComponentsFilter extends Filter {
                 null,
                 MEMBERS_ONLY_BADGE_ICON,
                 MEMBERS_ONLY_BADGE_LEGACY_ICON
+        );
+
+        // Header of the 'Members-only videos' shelf of the channel home tab.
+        membersOnlyShelfHeader = new StringFilterGroup(
+                Settings.HIDE_MEMBERS_ONLY_VIDEOS,
+                "shelf_header.e"
+        );
+
+        membersOnlyShelfHeaderBuffer = new ByteArrayFilterGroup(
+                null,
+                MEMBERS_ONLY_PLAYLIST_BROWSE_ID_PREFIX
         );
 
         final var privacyPolicyToS = new StringFilterGroup(
@@ -541,6 +562,7 @@ public final class LayoutComponentsFilter extends Filter {
                 linearLayout,
                 liveChatReplay,
                 liveStream,
+                membersOnlyShelfHeader,
                 membersOnlyVideo,
                 privacyPolicyToS,
                 seekEduOverlay
@@ -1197,6 +1219,11 @@ public final class LayoutComponentsFilter extends Filter {
             // Only check the whole lockup. The buffers of its nested components include
             // a shared list of icon names that also has the 'LIVE' badge icon.
             return isLockupRoot(path) && liveStreamBuffer.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == membersOnlyShelfHeader) {
+            // The title of the shelf is localized, so the shelf is found by the playlist it links to.
+            return isLockupRoot(path) && membersOnlyShelfHeaderBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == membersOnlyVideo) {
