@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Kuva altekstid pildis-pildis</string>
   <string name="morphe_copy_transcript_title">Kopeeri transkript</string>
-  <string name="morphe_copy_transcript_summary">Lisab transkriptipaneelile nupu, mis kopeerib transkripti vastavalt alapealtekeele</string>
   <string name="morphe_copy_transcript_copied">Transkript kopeeriti lõikelauale</string>
   <string name="morphe_copy_transcript_empty">Transkript pole saadaval</string>
   <string name="morphe_copy_transcript_error">Transkripti ei õnnestunud kopeerida</string>
@@ -674,6 +675,8 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <string name="morphe_copy_transcript_shorts_flyout_summary">Lisab Shorts\'i menüüsse pundi \"Kopeeri transkript\"</string>
   <string name="morphe_copy_transcript_timestamps_title">Lisa ajatemplid</string>
   <string name="morphe_copy_transcript_timestamps_summary">Iga kopeeritud transkripti rida algab ajatsähviga</string>
+  <string name="morphe_copy_transcript_chapters_title">Lisa peatukid</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopeeritud transkriptil on iga peatuki pealkiri enne selle ride</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Eelistatud subtiitrite keel</string>
   <string name="morphe_preferred_caption_language_summary">Valib iga video jaoks automaatselt subtiitrite keele</string>
@@ -799,7 +802,7 @@ Muudatused hõlmavad:
   <string name="morphe_feed_card_layout_comments">Kommentaarid</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Keela voo automaatne värskendamine</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Hoiab ära voode automaatse värskendamise pärast nende aegsumist</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Hoiab kodu ja tellimuste voogu automaatse värskendamise eest, kui need aeguvad</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Keela Avalehe nupu voo värskendamine</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Hoidab Avalehe voogu värskendamisest, kui Avalehe nuppu puudutatakse kaks korda. Voogu keritakse vaid üles</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Seaded → Esituskiirus (või Automaatne esitus) → Järgmise video automaatne 
   <string name="morphe_hide_live_streams_title">Peida otseülekanded</string>
   <string name="morphe_hide_live_streams_summary">Peidab avalehe voos ja otsingutulemustes videod, mis on parajasti otseülekandes</string>
   <string name="morphe_hide_medical_panels_title">Peida meditsiinilisi paneele</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Peida videod \"Ainult liikmetele\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Peidab feedides, kanalite lehtedel ja seotud videote hulgas videod märgisega \"Ainult liikmetele\" ning kanalite filtri riba nupu \"Ainult liikmetele\"</string>
   <string name="morphe_hide_mix_playlists_title">Peida miks-esitusloendid</string>
   <string name="morphe_hide_movies_section_title">Peida filmide jaotis</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Seaded → Esituskiirus (või Automaatne esitus) → Järgmise video automaatne 
   <string name="morphe_hide_join_button_title">Peida liitumisnupp</string>
   <string name="morphe_hide_links_preview_title">Peida linkide eelvaadet</string>
   <string name="morphe_hide_links_preview_summary">Peidab klõpsatavad veebilingid kanali päises</string>
-  <string name="morphe_hide_members_only_chip_title">Peida märkend \"Ainult liikmetele\"</string>
-  <string name="morphe_hide_members_only_chip_summary">Peidab kanali filtri riba märgi \"Ainult liikmetele\" ja valib märgi \"Avalik\"</string>
   <string name="morphe_hide_members_shelf_title">Peida liikmete riiulit</string>
   <string name="morphe_hide_members_shelf_summary">Peidab kanali liikmete nimekirja</string>
   <string name="morphe_hide_posts_shelf_title">Peida postituste riiul</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">شاردنەوەی پلیتی \'Get Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">پڕۆمۆشنەکانی Music Premium بشارەوە</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">گۆڕەری Audio / Video بشارەوە</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">شەلافی \'داواکاری موزیک\' بشارە</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">دوگمەی داگرتنی لە پیشاندانی پۆدکاستدا دەشارێتەوە</string>
   <string name="morphe_music_hide_explore_shelf_title">ڕەفەی Explore بشارەوە</string>
   <string name="morphe_music_hide_filter_bar_title">شریتی فلتەر بشارەوە</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">پانێڵی تێکستەکان</string>
   <string name="morphe_music_hide_new_from_shelf_title">ڕەفەی \'New from\' بشارەوە</string>
   <string name="morphe_music_hide_playlist_shelves_title">ڕەفەکانی لیستی گۆرانییەکان بشارەوە</string>
-  <string name="morphe_music_hide_repeat_button_title">دوگمەی دووبارەکردنەوە بشارەوە</string>
-  <string name="morphe_music_hide_shuffle_button_title">شاردنەوەی دوگمەی تێکەڵکردن</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">شاردنەوەی ڕەفەی \'پەیوەندی خێرا\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">شاردنەوەی بەشی \'ڕەنگە حەزت لێ بێت\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">شەلفی \'داگرتنییەکانت\' بشارە</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">گۆڕەری Audio / Video بشارەوە</string>
+  <string name="morphe_music_hide_repeat_button_title">دوگمەی دووبارەکردنەوە بشارەوە</string>
+  <string name="morphe_music_hide_shuffle_button_title">شاردنەوەی دوگمەی تێکەڵکردن</string>
   <string name="morphe_music_hide_comments_context_title">نامەی کۆنتێکست بشارەوە</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">پەڕینەوە</string>
@@ -1082,4 +1085,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_search_again">دووبارە گەڕان بکە</string>
   <string name="morphe_music_audio_video_switch_current_picture">نیشاندانی ڤیدیۆی ئێستا</string>
   <string name="morphe_music_audio_video_switch_queue_failed">نەتوانرا گۆڕینی وەشانەکان بکرێت لە ڕیزبەندی ئێستادا</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">کۆنترۆلی زیرەکی دەنگ</string>
+  <string name="morphe_music_smart_loudness_summary">کۆنترۆلی زیرەکی دەنگ زیاد دەکات بۆ مینیووی پلەیەر بۆ گۆڕینی ئاستی دەنگی مەبەست. هیچ کاریگەرییەکی نییە لە کاتی سترێمینگ بۆ سپیکەری Sonos یان ئەگەر ئاساییکردنەوەی دەنگ کوژاوە</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">ئاستی دەنگی مەبەست</string>
+  <string name="morphe_music_smart_loudness_max_gain">بەرزکردنەوەی زۆرترین</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">بەرزکردنەوەی سەرووی +3 dB دەبێتە هۆی شێواندن. بەرزکردنەوەی زۆرترینی ئێستا +%1$d dBـە</string>
+  <string name="morphe_music_smart_loudness_auto_limit">کەمکردنەوەی شێواندن بە شێوەیەکی ئۆتۆماتیکی</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">بەرزکردنەوەکە تەنیا بۆ +2 dB سنووردار دەکات. هەر بەرزکردنەوەیەکی زیاتر لەم بڕە پێویستی بە جێگیرکردن هەیە</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">تراکە بێدەنگەکان تا +%1$d dB بەرز بکرێنەوە؟ بەشە بەرزەکان پەست دەکرێنەوە و Crossfade 트راکە تێکهڵاوەکان سنووردار دەکات، بەڵام هێشتا ئەگەری هەیە دەنگەکە شێواندرێت.</string>
 </resources>

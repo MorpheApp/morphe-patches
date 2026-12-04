@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">ສະແດງຄຳບັນຍາຍໃນຮູບພາບໃນຮູບພາບ</string>
   <string name="morphe_copy_transcript_title">ຄັດລອກບົດບັນທຶກ</string>
-  <string name="morphe_copy_transcript_summary">ເພີ່ມປຸ່ມເຂົ້າໃນແຜງບົດບັນທຶກ ເພື່ອຄັດລອກບົດບັນທຶກໃນພາສາຂອງຄຳບັນຍາຍ</string>
   <string name="morphe_copy_transcript_copied">ຄັດລອກບົດບັນທຶກໄປຍັງຄລິບບອດແລ້ວ</string>
   <string name="morphe_copy_transcript_empty">ບໍ່ມີບົດບັນທຶກ</string>
   <string name="morphe_copy_transcript_error">ບໍ່ສາມາດຄັດລອກບົດບັນທຶກໄດ້</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">ເພີ່ມລາຍການຄັດລອກບົດບັນທຶກລົງໃນເມນູຂອງ Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">ລວມຈຸດເວລາ</string>
   <string name="morphe_copy_transcript_timestamps_summary">ແຕ່ລະແຖວຂອງບົດບັນທຶກທີ່ຄັດລອກມາຈະເລີ່ມດ້ວຍເວລາຂອງມັນ</string>
+  <string name="morphe_copy_transcript_chapters_title">ລວມເອົາບົດ</string>
+  <string name="morphe_copy_transcript_chapters_summary">ບົດບັນທຶກທີ່ຄັດລອກມາຈະມີຫົວຂໍ້ຂອງແຕ່ລະບົດຢູ່ກ່ອນແຖວຂອງມັນ</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">ພາສາກຳມະນີທີ່ມັກ</string>
   <string name="morphe_preferred_caption_language_summary">ເລືອກພາສາກຳມະນີສຳລັບແຕ່ລະວິດີໂອໂດຍອັດຕະໂນມັດ</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">ຄຳຄິດເຫັນ</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">ປິດການຣີເຟຣຊຟີດອັດຕະໂນມັດ</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ປ້ອງກັນບໍ່ໃຫ້ຟີດຣີເຟຣຊອັດຕະໂນມັດຫຼັງຈາກທີ່ມັນເກົ່າໄປ</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">ປ້ອງກັນບໍ່ໃຫ້ feed ໜ້າຫຼັກ ແລະ ການຕິດຕາມ ຣີເຟຣຊໂດຍອັດຕະໂນມັດ ຫຼັງຈາກທີ່ພວກມັນຫຼຸ້ດໂມງ</string>
   <string name="morphe_disable_home_button_feed_refresh_title">ປິດການຣີເຟຣຊຟີດຂອງປຸ່ມໜ້າຫຼັກ</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">ປ້ອງກັນບໍ່ໃຫ້ຟີດໜ້າຫຼັກຣີເຟຣຊເມື່ອກົດປຸ່ມໜ້າຫຼັກສອງຄັ້ງ. ຟີດຈະຖືກເລື່ອນໄປດ້ານເທິງເທົ່ານັ້ນ</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">ເຊື່ອງການຖ່າຍທອດສົດ</string>
   <string name="morphe_hide_live_streams_summary">ເຊື່ອງວິດີໂອທີ່ກຳລັງໄລຟ໌ສົດໃນຟີດໜ້າຫຼັກ ແລະ ຜົນການຄົ້ນຫາ</string>
   <string name="morphe_hide_medical_panels_title">ເຊື່ອງແຜງຂໍ້ມູນທາງການແພດ</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">ເຊື່ອງວິດີໂອ \"ສຳລັບສະມາຊິກເທົ່ານັ້ນ\"</string>
+  <string name="morphe_hide_members_only_videos_summary">ເຊື່ອງວິດີໂອທີ່ມີປ້າຍ \"ສຳລັບສະມາຊິກເທົ່ານັ້ນ\" ຂອງການເປັນສະມາຊິກຊ່ອງໃນ feed, ໜ້າຊ່ອງ ແລະ ວິດີໂອທີ່ກ່ຽວຂ້ອງ, ແລະ chip \"ສຳລັບສະມາຊິກເທົ່ານັ້ນ\" ຂອງແຖບຕົວກອງຊ່ອງ</string>
   <string name="morphe_hide_mix_playlists_title">ເຊື່ອງລາຍການເພງມິກ</string>
   <string name="morphe_hide_movies_section_title">ເຊື່ອງພາກສ່ວນຮູບເງົາ</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">ເຊື່ອງປຸ່ມເຂົ້າຮ່ວມ</string>
   <string name="morphe_hide_links_preview_title">ເຊື່ອງການສະແດງຕົວຢ່າງລິງກ໌</string>
   <string name="morphe_hide_links_preview_summary">ເຊື່ອງລິງກ໌ເວັບທີ່ສາມາດຄລິກໄດ້ໃນສ່ວນຫົວຂອງຊ່ອງ</string>
-  <string name="morphe_hide_members_only_chip_title">ເຊື່ອງປ້າຍ \'ສະເພາະສະມາຊິກ\'</string>
-  <string name="morphe_hide_members_only_chip_summary">ເຊື່ອງຊິບ \'ສະເພາະສະມາຊິກ\' ໃນແຖບຕົວຕອງຊ່ອງ ແລະ ເລືອກຊິບ \'ສາທາລະນະ\'</string>
   <string name="morphe_hide_members_shelf_title">ເຊື່ອງຊັ້ນສະມາຊິກ</string>
   <string name="morphe_hide_members_shelf_summary">ເຊື່ອງລາຍຊື່ສະມາຊິກຂອງຊ່ອງ</string>
   <string name="morphe_hide_posts_shelf_title">ເຊື່ອງຊັ້ນໂພສ</string>

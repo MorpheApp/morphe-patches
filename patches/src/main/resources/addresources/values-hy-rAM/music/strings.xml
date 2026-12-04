@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">Թաքցնել \"Ձեռքբերեք Music Premium\" պիտակը</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Թաքցնել Music Premium գովազդները</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Թաքցնել Աուդիո / Վիդեո փոխանցիչը</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Թաքցնել \"Խնդրել երաժշտություն\" դիպակը</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Թաքցնում է «Ներբեռնել» կոճակը պոդկաստ ծրագրում</string>
   <string name="morphe_music_hide_explore_shelf_title">Թաքցնել «Բացահայտել» դարակը</string>
   <string name="morphe_music_hide_filter_bar_title">Թաքցնել զտիչների տողը</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Տեքստերի վահանակ</string>
   <string name="morphe_music_hide_new_from_shelf_title">Թաքցնել «Նորություններ» դարակը</string>
   <string name="morphe_music_hide_playlist_shelves_title">Թաքցնել плейլիստերի դարակները</string>
-  <string name="morphe_music_hide_repeat_button_title">Թաքցնել \"Կրկնել\" կոճակը</string>
-  <string name="morphe_music_hide_shuffle_button_title">Թաքցնել \"Խառնել\" կոճակը</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Թաքցնել \"Արագ հավաքման\" դարակը</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Թաքցնել «Ձեզ դուր կարող է գալ նաև» բաժինը</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Թաքցնել \"Ձեր ներբեռնումները\" դիպակը</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Թաքցնել Աուդիո / Վիդեո փոխանցիչը</string>
+  <string name="morphe_music_hide_repeat_button_title">Թաքցնել \"Կրկնել\" կոճակը</string>
+  <string name="morphe_music_hide_shuffle_button_title">Թաքցնել \"Խառնել\" կոճակը</string>
   <string name="morphe_music_hide_comments_context_title">Թաքցնել համատեքստի հաղորդագրությունը</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -1082,4 +1085,16 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_audio_video_switch_search_again">Փնտրել նորից</string>
   <string name="morphe_music_audio_video_switch_current_picture">Ցուցադրել ընթացիկ տեսանյութը</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Չհաջողվեց փոխել տարբերակները ընթացիկ հերթում</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Ձայնի ուժի խելացի կառավարում</string>
+  <string name="morphe_music_smart_loudness_summary">Ավելացնում է ձայնի ուժի խելացի կառավարումը նվագարկիչի մենյուին՝ ձայնի ուժի թիրախը փոխելու համար: Չի ազդում Sonos բարձրախոսով հոսքի ժամանակ կամ երբ ձայնի ուժի նորմալացումն անջատված է</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Ձայնի ուժի թիրախ</string>
+  <string name="morphe_music_smart_loudness_max_gain">Առավելագույն ուժեղացում</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d դԲ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 դԲ-ից բարձր ուժեղացումը կարող է հանգեցնել աղավաղման։ Այս պահին առավելագույն ուժեղացումն է +%1$d դԲ</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Աղավաղումը նվազեցնել ավտոմատ կերպով</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Սահմանափակում է ուժեղացումը մինչև +2 դԲ։ Առանց սրա ավելի բարձր ուժեղացումը պահանջում է հաստատում</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Ուժեղացնե՞լ թույլ տրեկները մինչև +%1$d դԲ։ Բարձր հատվածները սեղմվում են, իսկ Crossfade-ը սահմանափակում է համընկնող տրեկները, սակայն ձայնը դեռ կարող է կտրվել և աղավաղվել։</string>
 </resources>

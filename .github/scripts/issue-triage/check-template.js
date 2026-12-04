@@ -42,10 +42,11 @@ module.exports = async ({ github, getOctokit, context, core }) => {
       }
     }
 
-    // Manual runs only triage, they never close issues.
-    const problems = context.eventName === 'workflow_dispatch' ? [] : await checkVersions({ github, core, owner, repo, issue });
+    const { problems, experimental } = await checkVersions({ github, core, owner, repo, issue });
     core.setOutput('triage', 'true');
-    core.setOutput('version_problems', JSON.stringify(problems));
+    // Manual runs only triage, they never close issues.
+    core.setOutput('version_problems', JSON.stringify(context.eventName === 'workflow_dispatch' ? [] : problems));
+    core.setOutput('experimental', String(experimental));
     return;
   }
 

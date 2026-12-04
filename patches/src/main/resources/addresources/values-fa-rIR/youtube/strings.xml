@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">نمایش زیرنویس‌ها در تصویر در تصویر</string>
   <string name="morphe_copy_transcript_title">کپی متن پیاده‌شده</string>
-  <string name="morphe_copy_transcript_summary">دکمه‌ای را به پنل متن پیاده‌شده اضافه می‌کند که متن پیاده‌شده را به زبان زیرنویس‌ها کپی می‌کند</string>
   <string name="morphe_copy_transcript_copied">متن در کلیپ‌بورد کپی شد</string>
   <string name="morphe_copy_transcript_empty">هیچ متنی در دسترس نیست</string>
   <string name="morphe_copy_transcript_error">امکان کپی متن وجود نداشت</string>
@@ -674,6 +675,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">یک گزینه «کپی متن» به منوهای Shorts اضافه می‌کند</string>
   <string name="morphe_copy_transcript_timestamps_title">شامل برچسب‌های زمانی</string>
   <string name="morphe_copy_transcript_timestamps_summary">هر خط از متن کپی شده با زمان آن شروع می‌شود</string>
+  <string name="morphe_copy_transcript_chapters_title">شامل فصل‌ها شود</string>
+  <string name="morphe_copy_transcript_chapters_summary">در متن کپی‌شده، عنوان هر فصل پیش از خطوط مربوط به آن قرار می‌گیرد</string>
+  <string name="morphe_copy_transcript_language_title">زبان</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">زبان ترجیحی زیرنویس</string>
   <string name="morphe_preferred_caption_language_summary">به طور خودکار یک زبان زیرنویس برای هر ویدیو انتخاب می‌کند</string>
@@ -799,7 +803,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">دیدگاه‌ها</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">غیرفعال کردن تازه‌سازی خودکار فید</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">جلوگیری از تازه‌سازی خودکار فیدها پس از قدیمی شدن آن‌ها</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">از به‌روزرسانی خودکار فید خانه و اشتراکی پس از قدیمی شدن آن‌ها جلوگیری می‌کند</string>
   <string name="morphe_disable_home_button_feed_refresh_title">غیرفعال کردن به‌روزرسانی فید دکمه خانه</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">جلوگیری از به‌روزرسانی فید خانه هنگام دو بار ضربه زدن روی دکمه خانه. در این حالت فید فقط به بالا اسکرول می‌شود</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -949,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">پنهان کردن پخش‌های زنده</string>
   <string name="morphe_hide_live_streams_summary">ویدیوهایی را که هم‌اکنون به‌صورت زنده پخش می‌شوند در فید خانه و نتایج جستجو پنهان می‌کند</string>
   <string name="morphe_hide_medical_panels_title">پنهان‌کردن پنل‌های پزشکی</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">پنهان‌کردن ویدیوهای «فقط اعضا»</string>
+  <string name="morphe_hide_members_only_videos_summary">ویدیوهای دارای برچسب «فقط اعضا» مربوط به عضویت در کانال را در فیدها، صفحات کانال و ویدیوهای مرتبط، و همچنین برچسب «فقط اعضا» در نوار فیلتر کانال پنهان می‌کند</string>
   <string name="morphe_hide_mix_playlists_title">پنهان‌کردن فهرست‌های پخش ترکیبی</string>
   <string name="morphe_hide_movies_section_title">پنهان‌کردن بخش فیلم‌ها</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1019,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">پنهان‌کردن دکمهٔ پیوستن</string>
   <string name="morphe_hide_links_preview_title">پنهان‌کردن پیش‌نمایش پیوندها</string>
   <string name="morphe_hide_links_preview_summary">پیوندهای وب قابل کلیک در سربرگ کانال را پنهان می‌کند</string>
-  <string name="morphe_hide_members_only_chip_title">پنهان‌کردن برچسب «فقط اعضا»</string>
-  <string name="morphe_hide_members_only_chip_summary">برچسب «فقط اعضا» را در نوار فیلتر کانال پنهان کرده و برچسب «عمومی» را انتخاب می‌کند</string>
   <string name="morphe_hide_members_shelf_title">پنهان‌کردن قفسهٔ اعضا</string>
   <string name="morphe_hide_members_shelf_summary">فهرست اعضای کانال را پنهان می‌کند</string>
   <string name="morphe_hide_posts_shelf_title">پنهان‌کردن قفسهٔ پست‌ها</string>

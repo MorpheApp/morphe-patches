@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">پیشاندانی سەردێڕەکان لە وێنە-لە-ناو-وێنەدا</string>
   <string name="morphe_copy_transcript_title">کۆپیکردنی دەقی نووسراو</string>
-  <string name="morphe_copy_transcript_summary">دوگمەیەک زیاد دەکات بۆ پانێڵی دەقی نووسراو کە دەقەکە بەو زمانەی ژێرنووسەکان کۆپی دەکات</string>
   <string name="morphe_copy_transcript_copied">دەقەکە کۆپی کرا بۆ ڕوونووسگە</string>
   <string name="morphe_copy_transcript_empty">هیچ دەقێک بەردەست نییە</string>
   <string name="morphe_copy_transcript_error">نەتوانرا دەقەکە کۆپی بکرێت</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">بڕگەی کۆپی کردنی دەق زیاد دەکات بۆ مینیوکانى Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">کاتەکان بخاتە ناوەوە</string>
   <string name="morphe_copy_transcript_timestamps_summary">هەر دێڕێکی دەقێکی کۆپی کراو بە کاتەکانی دەست پێ دەکات</string>
+  <string name="morphe_copy_transcript_chapters_title">بەشەکان ببەستە</string>
+  <string name="morphe_copy_transcript_chapters_summary">تێپەڕی کۆپیکراوەکە ناونیشانی هەر بەشێکی پێش هێڵەکانی دەبێت</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">زمانی ژێرنووسی دڵخواز</string>
   <string name="morphe_preferred_caption_language_summary">بەکارهێنانی زمانی ژێرنووس بە شێوەی ئۆتۆماتیکی بۆ هەر ڤیدیۆیەک</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">کۆمێنتەکان</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">ناچالاککردنی نوێکردنەوەی خۆکاری فید</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ڕێگری دەکات لە نوێکردنەوەی خۆکاری فیدەکان دوای ئەوەی کۆن دەبن</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">ڕێگری دەکات لە نوێکردنەوەی خۆکاری فیدەکانی سەکۆ و بەشدارکێرییەکان دوای ئەوەی کۆن دەبن</string>
   <string name="morphe_disable_home_button_feed_refresh_title">ناچالاککردنی نوێکردنەوەی فیدی دوگمەی سەرەکی</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">رێگری دەکات لە نوێکردنەوەی فیدی سەرەکی کاتێک دوو جار کلیک لە دوگمەی سەرەکی دەکرێت. تەنها فیدەکە دەچێت بۆ سەرەوە</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">شاردنەوەی پەخشە ڕاستەوخۆکان</string>
   <string name="morphe_hide_live_streams_summary">ئەو ڤیدیۆیانە دەشارێتەوە کە ئێستا ڕاستەوخۆن لە فیدی سەرەکی و ئەنجامەکانی گەڕان</string>
   <string name="morphe_hide_medical_panels_title">شاردنەوەی پانێڵەکانی پزیشکی</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">شاردنەوەی ڤیدیۆکانی \'تەنها بۆ ئەندامان\'</string>
+  <string name="morphe_hide_members_only_videos_summary">ڤیدیۆکانی نیشان نادات کە نیشانەی \'تەنها بۆ ئەندامان\'ی ئەندامێتی کەناڵیان لێیە لە فیدەکان، لاپەڕەی کەناڵەکان و ڤیدیۆکانی پەیوەندیدار، هەروەها چیپی \'تەنها بۆ ئەندامان\'ی شریتی فلتەری کەناڵەکە دەشارێتەوە</string>
   <string name="morphe_hide_mix_playlists_title">شاردنەوەی لیستی گۆرانییە تێکەڵەکان</string>
   <string name="morphe_hide_movies_section_title">شاردنەوەی بەشی فیلمەکان</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">شاردنەوەی دوگمەی بەشداریکردن</string>
   <string name="morphe_hide_links_preview_title">شاردنەوەی پێشبینینی بەستەرەکان</string>
   <string name="morphe_hide_links_preview_summary">لینکە وەب و کلیککراوەکانی سەرپەڕی کەناڵەکە دەشارێتەوە</string>
-  <string name="morphe_hide_members_only_chip_title">شاردنەوەی چیپی \'تەنها بۆ ئەندامان\'</string>
-  <string name="morphe_hide_members_only_chip_summary">چیپكەی \'تەنها ئەندامان\' لە شریتی فلتەری کەناڵەکەدا دەشارێتەوە و چیپكەی \'گشتی\' هەڵدەبژێرێت</string>
   <string name="morphe_hide_members_shelf_title">شاردنەوەی ڕەفەی ئەندامان</string>
   <string name="morphe_hide_members_shelf_summary">لیستی ئەندامانی کەناڵەکە دەشارێتەوە</string>
   <string name="morphe_hide_posts_shelf_title">ڕەفەی پۆستەکان بشارەوە</string>

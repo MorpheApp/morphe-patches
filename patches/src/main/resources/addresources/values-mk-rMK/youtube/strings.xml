@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Прикажи титлови во слика-во-слика</string>
   <string name="morphe_copy_transcript_title">Копирај го транскриптом</string>
-  <string name="morphe_copy_transcript_summary">Додава копче во панелот за транскрипт кое го копира транскриптом на јазикот на титловите</string>
   <string name="morphe_copy_transcript_copied">Транскриптот е копиран во клипбордот</string>
   <string name="morphe_copy_transcript_empty">Нема достапен транскрипт</string>
   <string name="morphe_copy_transcript_error">Транскриптот не може да се копира</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Додава ставка за копирање транскрипт во менијата на Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Вклучи временски ознаки</string>
   <string name="morphe_copy_transcript_timestamps_summary">Секоја линија од копираниот транскрипт започнува со неговото време</string>
+  <string name="morphe_copy_transcript_chapters_title">Вклучи поглавја</string>
+  <string name="morphe_copy_transcript_chapters_summary">Копираниот транскрипт ја има насловот на секое поглавје пред неговите линии</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Препочитан јазик за титлови</string>
   <string name="morphe_preferred_caption_language_summary">Автоматски избира јазик за титлови за секое видео</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Коментари</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Оневозможи автоматско освежување на фидот</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Спречува фидовите автоматски да се освежуваат откако станат застарени</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Спречува фидовите на Почетна и Претплати автоматски да се освежуваат откако ќе станат застарени</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Оневозможи го освежувањето на фидот преку копчето Home</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Спречува фидот на Home страницата да се освежи кога копчето Home ќе се притисне двапати. Фидот само се скрола до врвот</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Скриј ги во живо емисиите</string>
   <string name="morphe_hide_live_streams_summary">Ги крие видеата што се пренесуваат во живо во моментот во почетниот feed и резултатите од пребарувањето</string>
   <string name="morphe_hide_medical_panels_title">Скриј ги медицинските панели</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Скриј видеа „Само за членови“</string>
+  <string name="morphe_hide_members_only_videos_summary">Крие видеа со ознаката „Само за членови“ од членството на каналите во фидовите, страниците на каналите и поврзаните видеа, како и копчето „Само за членови“ од лентата за филтрирање на каналите</string>
   <string name="morphe_hide_mix_playlists_title">Скриј ги плејлистите со микс</string>
   <string name="morphe_hide_movies_section_title">Скриј ја секцијата со филмови</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Скриј копче за приклучување</string>
   <string name="morphe_hide_links_preview_title">Скриј преглед на врски</string>
   <string name="morphe_hide_links_preview_summary">Прикри ги кликаблите веб-врски во горниот дел од каналот</string>
-  <string name="morphe_hide_members_only_chip_title">Скриј го знакот „Само за членови“</string>
-  <string name="morphe_hide_members_only_chip_summary">Го крие чипот \"Само за членови\" во лентата за филтрирање на канали и го избира чипот \"Јавно\"</string>
   <string name="morphe_hide_members_shelf_title">Скриј полица за членови</string>
   <string name="morphe_hide_members_shelf_summary">Прикри ги членовите на каналот</string>
   <string name="morphe_hide_posts_shelf_title">Прикриј полица со објави</string>

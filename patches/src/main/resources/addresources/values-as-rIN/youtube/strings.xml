@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">পিকচাৰ-ইন-পিকচাৰত কেপচন দেখুৱাওক</string>
   <string name="morphe_copy_transcript_title">ট্ৰেন্সক্ৰিপ্ট কপি কৰক</string>
-  <string name="morphe_copy_transcript_summary">ট্ৰেন্সক্ৰিপ্ট পেনেললৈ এটা বুটাম যোগ কৰে যিয়ে কেপশ্যনৰ ভাষাত থকা ট্ৰেন্সক্ৰিপ্টটো কপি কৰে</string>
+  <string name="morphe_copy_transcript_summary">ট্ৰান্সক্ৰিপ্ট পেনেলত এটা বুটাম যোগ কৰে যিয়ে পেনেলটো খোলা হোৱা ভাষাতে ট্ৰান্সক্ৰিপ্টটো কপি কৰে। এটা কপিৰ বিকল্প আৰু ভাষা সলনি কৰিবলৈ বুটামটোত লং প্ৰেছ কৰক</string>
   <string name="morphe_copy_transcript_copied">ট্ৰান্সক্ৰিপ্টটো ক্লিপবৰ্ডলৈ কপি কৰা হৈছে</string>
   <string name="morphe_copy_transcript_empty">কোনো ট্ৰান্সক্ৰিপ্ট উপলব্ধ নহয়</string>
   <string name="morphe_copy_transcript_error">ট্ৰেন্সক্ৰিপ্ট কপি কৰিব পৰা নগ’ল</string>
@@ -674,6 +676,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts-ৰ মেনুসমূহত এটা Copy transcript আইটেম যোগ কৰে</string>
   <string name="morphe_copy_transcript_timestamps_title">টাইমষ্টেম্পসমূহ অন্তৰ্ভুক্ত কৰক</string>
   <string name="morphe_copy_transcript_timestamps_summary">কপি কৰা ট্ৰান্সক্ৰিপ্টৰ প্ৰতিটো শাৰী ইয়াৰ সময়ৰ সৈতে আৰম্ভ হয়</string>
+  <string name="morphe_copy_transcript_chapters_title">অধ্যায়সমূহ অন্তৰ্ভুক্ত কৰক</string>
+  <string name="morphe_copy_transcript_chapters_summary">কপি কৰা এটা ট্ৰানস্ক্ৰিপ্টত ইয়াৰ লাইনসমূহৰ আগত প্ৰতিটো অধ্যায়ৰ শিৰোনাম থাকে</string>
+  <string name="morphe_copy_transcript_language_title">ভাষা</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">পছন্দৰ কেপচন ভাষা</string>
   <string name="morphe_preferred_caption_language_summary">প্ৰতিটো ভিডিঅ\'ৰ বাবে স্বয়ংক্রিয়ভাৱে এটা কেপচন ভাষা নিৰ্বাচন কৰে</string>
@@ -799,7 +804,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">মন্তব্য</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">অটো ফিড ৰিফ্ৰেছ নিষ্ক্ৰীয় কৰক</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ফিডবোৰ পুৰণি হোৱাৰ পিছত স্বয়ংক্ৰিয়ভাৱে ৰিফ্ৰেছ হোৱাত বাধা দিয়ে</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Home আৰু Subscriptions ফিডবোৰ পুৰণি হোৱাৰ পিছত স্বয়ংক্ৰিয়ভাৱে ৰিফ্ৰেছ হোৱাত বাধা দিয়ে</string>
   <string name="morphe_disable_home_button_feed_refresh_title">হোম বুটামৰ ফিড ৰিফ্ৰেছ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">হোম বুটামটো দুবাৰ টেপ কৰিলে হোম ফিডটো ৰিফ্ৰেছ হোৱাত বাধা দিয়ে। ফিডটো কেৱল একেবাৰে ওপৰলৈ স্ক্ৰল হয়</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_live_streams_title">লাইভ ষ্ট্ৰীমসমূহ লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_live_streams_summary">হোম ফিড আৰু সন্ধানৰ ফলাফলত বৰ্তমান লাইভ থকা ভিডিঅ\'সমূহ লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_medical_panels_title">চিকিৎসা প্যানেলসমূহ লুকুৱাওক</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'সদস্যৰ বাবেহে\' ভিডিঅ\'সমূহ লুকুৱাওক</string>
+  <string name="morphe_hide_members_only_videos_summary">ফিড, চেনেলৰ পৃষ্ঠা আৰু সম্পৰ্কীয় ভিডিঅ\'ত চেনেল সদস্যপদৰ \'সদস্যৰ বাবেহে\' বেজ থকা ভিডিঅ\'সমূহ আৰু চেনেল ফিল্টাৰ বাৰৰ \'সদস্যৰ বাবেহে\' চিপটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_mix_playlists_title">মিক্স প্লেলিষ্টবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_movies_section_title">চিনেমাৰ বিভাগটো লুকুৱাওক</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_join_button_title">Join বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_links_preview_title">লিঙ্কৰ প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_links_preview_summary">চেনেলৰ হেডাৰত থকা ক্লিক কৰিব পৰা ৱেব লিংকবোৰ লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_members_only_chip_title">\'কেৱল সদস্যসকলৰ বাবে\' চিপটো লুকুৱাওক</string>
-  <string name="morphe_hide_members_only_chip_summary">চেনেল ফিল্টাৰ বাৰত \'কেৱল সদস্যসকলৰ বাবে\' চিপটো লুকুৱাই দিয়ে আৰু \'ৰাজহুৱা\' চিপটো নিৰ্বাচন কৰে</string>
   <string name="morphe_hide_members_shelf_title">মেম্বাৰ শ্বেল্ফটো লুকুৱাওক</string>
   <string name="morphe_hide_members_shelf_summary">চেনেলৰ সদস্যৰ তালিকাখন লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_posts_shelf_title">পোষ্ট শ্বেল্ফটো লুকুৱাওক</string>

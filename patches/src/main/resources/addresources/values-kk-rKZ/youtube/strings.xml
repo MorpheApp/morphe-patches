@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Суреттегі сурет режимінде субтитрлерді көрсету</string>
   <string name="morphe_copy_transcript_title">Транскриптты көшіру</string>
-  <string name="morphe_copy_transcript_summary">Транскрипт панеліне субтитрлер тіліндегі транскриптты көшіретін батырманы қосады</string>
   <string name="morphe_copy_transcript_copied">Транскрипт буферге көшірілді</string>
   <string name="morphe_copy_transcript_empty">Транскрипт қолжетімді емес</string>
   <string name="morphe_copy_transcript_error">Транскриптті көшіру мүмкін болмады</string>
@@ -674,6 +675,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts мәзірлеріне «Транскриптті көшіру» тармағын қосады</string>
   <string name="morphe_copy_transcript_timestamps_title">Уақыт белгілерін қосу</string>
   <string name="morphe_copy_transcript_timestamps_summary">Көшірілген транскрипттің әр жолы өз уақытымен басталады</string>
+  <string name="morphe_copy_transcript_chapters_title">Тарауларды қосу</string>
+  <string name="morphe_copy_transcript_chapters_summary">Көшірілген транскриптте әрбір тараудың жолдарынан бұрын оның тақырыбы болады</string>
+  <string name="morphe_copy_transcript_language_title">Тіл</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Таңдаулы субтитр тілі</string>
   <string name="morphe_preferred_caption_language_summary">Әр бейне үшін субтитр тілін автоматты түрде таңдайды</string>
@@ -799,7 +803,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Пікірлер</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Лентаның автоматты жаңартылуын өшіру</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Ленталар ескіргеннен кейін олардың автоматты түрде жаңартылуын болдырмайды</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Басты бет пен Жазылымдар ленталары ескіргеннен кейін олардың автоматты түрде жаңартылуын болдырмайды</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Басты бет батырмасының лентасын жаңартуды өшіру</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Басты бет батырмасын екі рет басқанда Басты бет лентасының жаңартылуын болдырмайды. Лента тек жоғарғы жағына жылжиды</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +954,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Тікелей эфирлерді жасыру</string>
   <string name="morphe_hide_live_streams_summary">Басты лентада және іздеу нәтижелерінде қазір тікелей эфирде жүрген бейнелерді жасырады</string>
   <string name="morphe_hide_medical_panels_title">Медициналық панельдерді жасыру</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\"Тек мүшелерге арналған\" бейнелерді жасыру</string>
+  <string name="morphe_hide_members_only_videos_summary">Та feeds-те, арна беттерінде және ұсынылған бейнелерде арна мүшелігінің \"Тек мүшелерге арналған\" белгісі бар бейнелерді, сондай-ақ арна сүзгісі жолағындағы \"Тек мүшелерге арналған\" чипін жасырады</string>
   <string name="morphe_hide_mix_playlists_title">Микс плейлисттерін жасыру</string>
   <string name="morphe_hide_movies_section_title">Фильмдер бөлімін жасыру</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1027,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Қосылу түймесін жасыру</string>
   <string name="morphe_hide_links_preview_title">Сілтемелер алдын ала қарауын жасыру</string>
   <string name="morphe_hide_links_preview_summary">Арнаның жоғарғы бөлігіндегі басылатын веб-сілтемелерді жасырады</string>
-  <string name="morphe_hide_members_only_chip_title">\"Тек мүшелер үшін\" белгісін жасыру</string>
-  <string name="morphe_hide_members_only_chip_summary">Арна сүзгі жолағындағы \"Тек мүшелерге\" чипін жасырады және \"Жалпыға бірдей\" чипін таңдайды</string>
   <string name="morphe_hide_members_shelf_title">Мүшелер сөресін жасыру</string>
   <string name="morphe_hide_members_shelf_summary">Арна мүшелерінің тізімін жасырады</string>
   <string name="morphe_hide_posts_shelf_title">Жазбалар сөресін жасыру</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sýna texta í mynd-í-mynd</string>
   <string name="morphe_copy_transcript_title">Afrita texta</string>
-  <string name="morphe_copy_transcript_summary">Bætir hnappi við textagluggann sem afritar textann á tungumáli textunum</string>
   <string name="morphe_copy_transcript_copied">Texti afritaður á klippiborðið</string>
   <string name="morphe_copy_transcript_empty">Enginn texti tiltækur</string>
   <string name="morphe_copy_transcript_error">Gat ekki afritað texta</string>
@@ -674,6 +675,8 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_copy_transcript_shorts_flyout_summary">Bætir afritunartexta í valmyndir Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Taka með tíðastempel</string>
   <string name="morphe_copy_transcript_timestamps_summary">Hver lína í afrituðum texta byrjar á tímasetningu</string>
+  <string name="morphe_copy_transcript_chapters_title">Koma með kafla</string>
+  <string name="morphe_copy_transcript_chapters_summary">Afritað textakopy hefur titil hvers kafla fyrir línurnar</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Valið skjátextamál</string>
   <string name="morphe_preferred_caption_language_summary">Velur sjálfkrafa tungumál fyrir texta í hverju myndbandi</string>
@@ -799,7 +802,7 @@ Breytingar fela í sér:
   <string name="morphe_feed_card_layout_comments">Athugasemdir</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Slökkva á sjálfvirkri endurnýjun strauma</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Kemur í veg fyrir að straumar endurnýjist sjálfkrafa eftir að þeir eru orðnir úreltir.</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Kemur í veg fyrir að feed-in fyrir Heima og Áskriftir uppfærist sjálfkrafa þegar efnið er úrelt</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Slökkva á endurnýjun straums á heima-hnappanum</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Kemur í veg fyrir að heimastraumurinn endurnýji sig þegar heima-hnappinn er smelltur tvisvar. Straumurinn er aðeins skrollaður upp í topp</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_live_streams_title">Fela beint streymi</string>
   <string name="morphe_hide_live_streams_summary">Felur myndbönd sem eru í beinni núna á forsíðu og í leitarniðurstöðum</string>
   <string name="morphe_hide_medical_panels_title">Fela lækningaspjöld</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Fela myndbönd sem eru \"aðeins fyrir meðlimi\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Felur myndbönd með merkið \"aðeins fyrir meðlimi\" frá áskrifnum rásum í straumunum, á rássíðum og í tengdum myndböndum, ás well sem merkið \"aðeins fyrir meðlimi\" í síunarrámi rásarinnar</string>
   <string name="morphe_hide_mix_playlists_title">Fela blandaða spilunarlista</string>
   <string name="morphe_hide_movies_section_title">Fela kvikmyndadeild</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_join_button_title">Fela hnappinn Vertu meðlimur</string>
   <string name="morphe_hide_links_preview_title">Fela hlekkjaforskoðun</string>
   <string name="morphe_hide_links_preview_summary">Felur smellanlegar vefslóðir í haus rásar</string>
-  <string name="morphe_hide_members_only_chip_title">Fela merkið \'Aðeins fyrir meðlimi\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Felur merkið \'Aðeins fyrir meðlimi\' í síustiku rásarinnar og velur merkið \'Opinber\'</string>
   <string name="morphe_hide_members_shelf_title">Fela meðlimahluta</string>
   <string name="morphe_hide_members_shelf_summary">Felur lista yfir meðlimi rásar</string>
   <string name="morphe_hide_posts_shelf_title">Fela hluta með færslum</string>

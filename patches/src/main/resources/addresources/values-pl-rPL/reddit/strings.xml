@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -314,13 +316,13 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_username_title">Ukryj nazwy użytkowników w kanałach</string>
   <string name="morphe_hide_feed_post_username_summary">Ukrywa nazwę użytkownika i czas publikacji w nagłówku postów w kanałach</string>
   <string name="morphe_hide_feed_post_user_avatar_title">Ukryj awatary użytkowników w kanałach</string>
-  <string name="morphe_hide_feed_post_user_avatar_summary">Ukrywa awatar użytkownika w nagłówku postów w feedach</string>
-  <string name="morphe_hide_feed_post_subreddit_icon_title">Ukryj ikony subredditów w feedach</string>
-  <string name="morphe_hide_feed_post_subreddit_icon_summary">Ukrywa ikonę subreddita w nagłówku postów w feedach</string>
-  <string name="morphe_hide_feed_post_mod_badge_title">Ukryj odznaki moderatorów w feedach</string>
-  <string name="morphe_hide_feed_post_mod_badge_summary">Ukrywa odznaki moderatora i administratora w nagłówkach postów w feedach</string>
-  <string name="morphe_hide_feed_post_header_title">Ukryj nagłówek posta w feedach subredditów</string>
-  <string name="morphe_hide_feed_post_header_summary">Ukrywa cały nagłówek, w tym przycisk menu, postów wyświetlających autora, np. w feedach subredditów</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Ukrywa nazwę użytkownika i czas publikacji w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Ukryj ikony subredditów w kanałach</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Ukrywa ikonę subreddita w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Ukryj odznaki moderatorów w kanałach</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Ukrywa odznaki moderatorów i administratorów w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_header_title">Ukryj nagłówek posta w kanałach subredditów</string>
+  <string name="morphe_hide_feed_post_header_summary">Ukrywa cały nagłówek, łącznie z przyciskiem menu, w postach pokazujących autora, np. w kanałach subredditów</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ukryj przycisk Nagroda</string>
   <string name="morphe_hide_post_award_button_summary">Ukrywa przycisk Nagroda w postach i komentarzach</string>
@@ -348,18 +350,18 @@ Second \"item\" text"</string>
   <string name="morphe_full_screen_reply_summary">Odpowiedzi otwierają się w starszym pełnoekranowym edytorze, który pokazuje komentowany wpis. Dotknij opcji Cytuj pod nim, aby zacytować cały komentarz, lub zaznacz jego fragment, aby zacytować tylko tę część. Przycinanie obrazów nie jest tam dostępne</string>
   <!-- layout.quickbuttons.quickButtonsPatch -->
   <string name="morphe_quick_button_1_title">Pierwszy szybki przycisk</string>
-  <string name="morphe_quick_button_1_summary">Pierwszy z dwóch przycisków po przycisku komentarza, którym w aplikacji jest Repost</string>
+  <string name="morphe_quick_button_1_summary">Pierwszy z dwóch przycisków za przyciskiem komentarzy, którym w aplikacji jest Repostuj</string>
   <string name="morphe_quick_button_2_title">Drugi szybki przycisk</string>
-  <string name="morphe_quick_button_2_summary">Drugi z dwóch przycisków po przycisku komentarza, którym w aplikacji jest Udostępnij</string>
+  <string name="morphe_quick_button_2_summary">Drugi z dwóch przycisków za przyciskiem komentarzy, którym w aplikacji jest Udostępnij</string>
   <string name="morphe_quick_button_entry_none">Brak (ukryj)</string>
-  <string name="morphe_quick_button_entry_repost">Udostępnij ponownie</string>
+  <string name="morphe_quick_button_entry_repost">Repostuj</string>
   <string name="morphe_quick_button_entry_share">Udostępnij</string>
   <string name="morphe_quick_button_entry_download">Pobierz</string>
   <string name="morphe_quick_button_entry_copy_link">Skopiuj link</string>
-  <string name="morphe_quick_button_entry_copy_text">Kopiuj tekst</string>
+  <string name="morphe_quick_button_entry_copy_text">Skopiuj tekst</string>
   <string name="morphe_quick_button_entry_award">Nagroda</string>
   <string name="morphe_quick_button_entry_save">Zapisz</string>
-  <string name="morphe_quick_button_entry_follow">Obserwuj wpis</string>
+  <string name="morphe_quick_button_entry_follow">Obserwuj post</string>
   <string name="morphe_quick_button_entry_hide">Ukryj</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Wyłącz okienko zrzutu ekranu</string>

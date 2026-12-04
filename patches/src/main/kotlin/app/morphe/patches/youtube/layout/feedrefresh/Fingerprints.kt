@@ -177,10 +177,46 @@ internal object PaneFragmentSaveInstanceStateFingerprint : Fingerprint(
 )
 
 /**
- * When the page starts, it tells the app that it is the current page (first interface call),
- * then, if a flag is on, updates the page style (last interface call).
+ * When the page starts, it updates the page style if it has a page style provider (first interface calls),
+ * then tells the app that it is the current page (last interface call).
+ * 21.49+
  */
 internal fun paneFragmentOnStartFingerprint(paneFragmentType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf(paneFragmentType),
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * When the page starts, it tells the app that it is the current page (first interface call),
+ * then, if a flag is on, updates the page style (last interface call).
+ * 21.48 and older.
+ */
+internal fun paneFragmentOnStartLegacyFingerprint(paneFragmentType: String) = Fingerprint(
     definingClass = paneFragmentType,
     returnType = "V",
     parameters = listOf(),

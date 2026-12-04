@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Bijschriften weergeven in picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Transcript kopiëren</string>
-  <string name="morphe_copy_transcript_summary">Voegt een knop toe aan het transcriptpaneel die het transcript kopieert in de taal van de ondertiteling</string>
   <string name="morphe_copy_transcript_copied">Transcript gekopieerd naar klembord</string>
   <string name="morphe_copy_transcript_empty">Geen transcript beschikbaar</string>
   <string name="morphe_copy_transcript_error">Transcript kon niet worden gekopieerd</string>
@@ -674,6 +675,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_copy_transcript_shorts_flyout_summary">Voegt een item \'Transcript kopiëren\' toe aan de menu\'s van Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Tijdstempels opnemen</string>
   <string name="morphe_copy_transcript_timestamps_summary">Elke regel van een gekopieerd transcript begint met de tijdstempel</string>
+  <string name="morphe_copy_transcript_chapters_title">Hoofdstukken opnemen</string>
+  <string name="morphe_copy_transcript_chapters_summary">Een gekopieerd transcript bevat de titel van elk hoofdstuk voor de bijbehorende regels</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Voorkeurstaal voor ondertiteling</string>
   <string name="morphe_preferred_caption_language_summary">Selecteert automatisch een taal voor ondertiteling voor elke video</string>
@@ -799,7 +802,7 @@ Wijzigingen zijn onder meer:
   <string name="morphe_feed_card_layout_comments">Reacties</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Automatische feedvernieuwing uitschakelen</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Voorkomt dat feeds automatisch worden vernieuwd nadat ze verouderd zijn</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Voorkomt dat de feeds van Home en Abonnementen automatisch worden vernieuwd nadat ze verouderd zijn</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Vernieuwing feed Home-knop uitschakelen</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Voorkomt dat de Home-feed wordt vernieuwd wanneer de Home-knop twee keer wordt aangetikt. De feed wordt alleen naar boven gescrold</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_live_streams_title">Livestreams verbergen</string>
   <string name="morphe_hide_live_streams_summary">Verbergt video\'s die nu live zijn in de homefeed en zoekresultaten.</string>
   <string name="morphe_hide_medical_panels_title">Medische panelen verbergen</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Verberg video\'s voor \"Alleen leden\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Verbergt video\'s met de badge \"Alleen leden\" van kanaallidmaatschappen in de feeds, op kanaalpagina\'s en bij gerelateerde video\'s, en de chip \"Alleen leden\" in de filterbalk van het kanaal</string>
   <string name="morphe_hide_mix_playlists_title">Mix-afspeellijsten verbergen</string>
   <string name="morphe_hide_movies_section_title">Verberg films sectie</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_join_button_title">Verberg de knop \"Word lid\"</string>
   <string name="morphe_hide_links_preview_title">Linksvoorbeeld verbergen</string>
   <string name="morphe_hide_links_preview_summary">Verbergt de klikbare weblinks in de kanaalkoptekst</string>
-  <string name="morphe_hide_members_only_chip_title">Verberg chip \'Alleen leden\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Verbergt de chip \'Alleen voor leden\' in de filterbalk van het kanaal en selecteert de chip \'Openbaar\'</string>
   <string name="morphe_hide_members_shelf_title">Ledenplank verbergen</string>
   <string name="morphe_hide_members_shelf_summary">Verbergt de lijst met kanaalleden</string>
   <string name="morphe_hide_posts_shelf_title">Berichtenplank verbergen</string>

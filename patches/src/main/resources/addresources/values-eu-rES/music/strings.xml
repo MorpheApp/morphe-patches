@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ezkutatu \"Lortu Music Premium\" etiketa</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ezkutatu Music Premium promozioak</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ezkutatu Audio / Bideo aldatzailea</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ezkutatu \'Musika eskatu\' estantea</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Ezkutatzen du Deskargatu botoia podcast saioan</string>
   <string name="morphe_music_hide_explore_shelf_title">Ezkutatu Explore estantea</string>
   <string name="morphe_music_hide_filter_bar_title">Ezkutatu iragazki-barra</string>
@@ -167,11 +169,12 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Letren panela</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ezkutatu \'Berriak\' estantea</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ezkutatu zerrenden estanteak</string>
-  <string name="morphe_music_hide_repeat_button_title">Ezkutatu Errepikatu botoia</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ezkutatu nahasteko botoia</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ezkutatu \'Speed dial\' estantea</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ezkutatu \'Agian gustatuko zaizu\' atala</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ezagutu \'Zure deskargak\' estantea</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ezkutatu Audio / Bideo aldatzailea</string>
+  <string name="morphe_music_hide_repeat_button_title">Ezkutatu Errepikatu botoia</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ezkutatu nahasteko botoia</string>
   <string name="morphe_music_hide_comments_context_title">Ezkutatu testuinguru-mezua</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade-a</string>
@@ -1082,4 +1085,16 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube 
   <string name="morphe_music_audio_video_switch_search_again">Bilatu berriro</string>
   <string name="morphe_music_audio_video_switch_current_picture">Erakutsi egungo bideoa</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Egungo pausedan bertsioak ezin dira aldatu</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Bolumen kontrol smart-a</string>
+  <string name="morphe_music_smart_loudness_summary">Bolumen helburua alda lekuko Bolumen kontrol smart-a gehitzen du sekoialeku menura. Sonos bozgoilutara stream egitean edo bolumen normalizazioa desaktizatuta dagoenean ez du eraginik</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Bolumen helburua</string>
+  <string name="morphe_music_smart_loudness_max_gain">Gehienezko indarkorea</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB-tik goitzeko indarkoreak distortatu dezake. Gaur egungo gehienezko indarkorea +%1$d dB da</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Murriztu distorsioa automatikoki</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Indarkorea +2 dB-ra mugatzen du. Aukera honek gabe indarkora handiago bat izateko konfirmazioa behar da</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Kantu ahosteak +%1$d dB-ra arte indartu? Atal okerrak konprimatzen dira eta Crossfade-k track gaindituen overlappinga mugatzen du, baina audiok oraindik clip egin eta distortatu daiteke.</string>
 </resources>

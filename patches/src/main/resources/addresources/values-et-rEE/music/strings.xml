@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Ekspordikaust: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Peida silt \"Hangi Music Premium\"</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Peida Music Premiumi reklaamid</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Peida heli/video lüliti</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Peida riiul \"Küsi muusikat\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Peidab taskuhäälingusaates allalaadimisnupu</string>
   <string name="morphe_music_hide_explore_shelf_title">Peida jaotis Avasta</string>
   <string name="morphe_music_hide_filter_bar_title">Peida filtririba</string>
@@ -167,11 +169,12 @@ Ekspordikaust: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Laulusõnade paneel</string>
   <string name="morphe_music_hide_new_from_shelf_title">Peida riiul \"Uued...-st\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Peida esitusloendite riiulid</string>
-  <string name="morphe_music_hide_repeat_button_title">Peida kordusnupp</string>
-  <string name="morphe_music_hide_shuffle_button_title">Peida juhuesituse nuppu</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Peida kiirvaliku riba</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Peida jaotis „Võite pidada huvitavaks ka“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Peita riiul \"Sinu allalaaditud failid\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Peida heli/video lüliti</string>
+  <string name="morphe_music_hide_repeat_button_title">Peida kordusnupp</string>
+  <string name="morphe_music_hide_shuffle_button_title">Peida juhuesituse nuppu</string>
   <string name="morphe_music_hide_comments_context_title">Peida kontekstisõnum</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Üleminek</string>
@@ -1083,4 +1086,16 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube Musicu akukasutus se
   <string name="morphe_music_audio_video_switch_search_again">Otsi uuesti</string>
   <string name="morphe_music_audio_video_switch_current_picture">Kuva praegune video</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Praeguses kolejossa ei õnnestunud versioone vahetada</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Nutikas helituge kontroll</string>
+  <string name="morphe_music_smart_loudness_summary">Lisab mängija menüüsse nutika helituge kontrolli, et muuta helituge sihttaset. Puudub mõju Sonos kõlarisse streamimise korral või kui helituge normaliseerimine on keelatud</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Helituge sihttase</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimaalne tõstus</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Tõstus üle +3 dB võib tekitada moonutust. Praegune maksimaalne tõstus on +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Vähenda moonutust automaatselt</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Piirab tõstust +2 dB-ni. Kõrgemat tõstust ilma selle funktsioonita tuleb kinnitada</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Kas tõsta vaiksemaid rajasid kuni +%1$d dB? Valjad osad on kompressioonis ja Crossfade piirab kattuvaid rajasid, kuid heli võib siiski lõikuda ja moonutuda.</string>
 </resources>

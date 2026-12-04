@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Se deben proporcionar 'cookies de subtítulos'"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Mostrar subtítulos en «imagen en imagen»</string>
   <string name="morphe_copy_transcript_title">Copiar transcripción</string>
-  <string name="morphe_copy_transcript_summary">Añade un botón al panel de transcripción que copia la transcripción en el idioma de los subtítulos</string>
   <string name="morphe_copy_transcript_copied">Transcripción copiada al portapapeles</string>
   <string name="morphe_copy_transcript_empty">No hay ninguna transcripción disponible</string>
   <string name="morphe_copy_transcript_error">No se pudo copiar la transcripción</string>
@@ -674,6 +675,9 @@ Se deben proporcionar 'cookies de subtítulos'"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Añade una opción de Copiar transcripción a los menús de Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Incluir marcas de tiempo</string>
   <string name="morphe_copy_transcript_timestamps_summary">Cada línea de una transcripción copiada comienza con su marca de tiempo</string>
+  <string name="morphe_copy_transcript_chapters_title">Incluir capítulos</string>
+  <string name="morphe_copy_transcript_chapters_summary">Una transcripción copiada tiene el título de cada capítulo antes de sus líneas</string>
+  <string name="morphe_copy_transcript_language_title">Idioma</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Idioma preferido para subtítulos</string>
   <string name="morphe_preferred_caption_language_summary">Selecciona automáticamente un idioma para los subtítulos de cada vídeo</string>
@@ -799,7 +803,7 @@ Los cambios incluyen:
   <string name="morphe_feed_card_layout_comments">Comentarios</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Desactivar actualización automática del feed</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Evita que los feeds se actualicen automáticamente cuando quedan desactualizados</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Evita que los feeds de Inicio y Suscripciones se actualicen automáticamente cuando quedan desactualizados</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Desactivar actualización del feed al pulsar el botón de Inicio</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Evita que el feed de Inicio se actualice cuando se pulsa dos veces el botón de Inicio. El feed solo se desplaza hacia arriba</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +954,9 @@ Configuración → Reproducción (o Reproducción automática) → Reproducción
   <string name="morphe_hide_live_streams_title">Ocultar directos</string>
   <string name="morphe_hide_live_streams_summary">Oculta los vídeos que están en directo ahora en el feed de Inicio y en los resultados de búsqueda</string>
   <string name="morphe_hide_medical_panels_title">Ocultar paneles médicos</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ocultar videos \"Solo para miembros\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Oculta los videos con la etiqueta \"Solo para miembros\" de las membresías del canal en los feeds, las páginas del canal y los videos relacionados, y la etiqueta \"Solo para miembros\" de la barra de filtros del canal</string>
   <string name="morphe_hide_mix_playlists_title">Ocultar listas de reproducción Mix</string>
   <string name="morphe_hide_movies_section_title">Ocultar sección de películas</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1027,6 @@ Configuración → Reproducción (o Reproducción automática) → Reproducción
   <string name="morphe_hide_join_button_title">Ocultar botón Unirme</string>
   <string name="morphe_hide_links_preview_title">Ocultar vista previa de enlaces</string>
   <string name="morphe_hide_links_preview_summary">Oculta los enlaces web en la cabecera del canal</string>
-  <string name="morphe_hide_members_only_chip_title">Ocultar etiqueta \'Solo para miembros\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Oculta la etiqueta \'Solo para miembros\' en la barra de filtro del canal y selecciona la etiqueta \'Público\'</string>
   <string name="morphe_hide_members_shelf_title">Ocultar estantería de miembros</string>
   <string name="morphe_hide_members_shelf_summary">Oculta la lista de miembros del canal</string>
   <string name="morphe_hide_posts_shelf_title">Ocultar estantería Publicaciones</string>

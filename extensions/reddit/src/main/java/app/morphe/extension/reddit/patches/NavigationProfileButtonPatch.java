@@ -46,7 +46,7 @@ public final class NavigationProfileButtonPatch {
         @Override
         public Object invoke() {
             try {
-                HideNavigationButtonsPatch.openProfileTab();
+                HideNavigationButtonsPatch.openProfileScreen();
             } catch (Exception ex) {
                 Logger.printException(() -> "Profile button click failure", ex);
             }

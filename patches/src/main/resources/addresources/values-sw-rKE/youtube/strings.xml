@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Onyesha maelezo ya maandishi katika picha-ndani-ya-picha</string>
   <string name="morphe_copy_transcript_title">Nakili nakala ya maandishi</string>
-  <string name="morphe_copy_transcript_summary">Huongeza kitufe kwenye paneli ya nakala ya maandishi kinachonakili nakala katika lugha ya maelezo</string>
   <string name="morphe_copy_transcript_copied">Nakala ya maandishi imenakiliwa kwenye ubao wa kunakili</string>
   <string name="morphe_copy_transcript_empty">Hakuna nakala ya maandishi inayopatikana</string>
   <string name="morphe_copy_transcript_error">Hakuwezekana kunakili nakala ya maandishi</string>
@@ -674,6 +675,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_copy_transcript_shorts_flyout_summary">Huongeza kipengele cha Kunakili nakala ya maandishi kwenye menyu za Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Jumuisha alama za muda</string>
   <string name="morphe_copy_transcript_timestamps_summary">Kila mstari wa nakala ya maandishi iliyonakiliwa huanza na muda wake</string>
+  <string name="morphe_copy_transcript_chapters_title">Jumuisha sura</string>
+  <string name="morphe_copy_transcript_chapters_summary">Nakala ya maandishi iliyanakiliwa ina kichwa cha kila sura kabla ya mistari yake</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Lugha ya maelezo inayopendelewa</string>
   <string name="morphe_preferred_caption_language_summary">Huchagua lugha ya maelezo kiotomatiki kwa kila video</string>
@@ -799,7 +802,7 @@ Mabadiliko ni pamoja na:
   <string name="morphe_feed_card_layout_comments">Maoni</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Zima urejesho wa feed kiotomatiki</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Huzuia feed zisijihuishishe kiotomatiki baada ya kupitwa na wakati</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Huzuia feed za Nyumbani na za Usajili zisijisasishe kiotomatiki baada ya kupitwa na wakati</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Zima upya wa feed ya kitufe cha Nyumbani</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Huzuia feed ya Nyumbani isijisasishe wakati kitufe cha Nyumbani kinapoguswa mara mbili. Feed inasogezwa juu tu</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_live_streams_title">Ficha mirutubisho ya moja kwa moja</string>
   <string name="morphe_hide_live_streams_summary">Huficha video ambazo zinafanya utiririshaji wa moja kwa moja sasa kwenye feed ya nyumbani na matokeo ya utafutaji</string>
   <string name="morphe_hide_medical_panels_title">Ficha paneli za matibabu</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ficha video za \"Wanachama pekee\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Huficha video zenye beji ya \"Wanachama pekee\" ya uanachama wa chaneli katika feed, kurasa za chaneli na video zinazohusiana, na chip ya \"Wanachama pekee\" ya upau wa kichujio cha chaneli</string>
   <string name="morphe_hide_mix_playlists_title">Ficha orodha za nyimbo mchanganyiko</string>
   <string name="morphe_hide_movies_section_title">Ficha sehemu ya sinema</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_join_button_title">Ficha kitufe cha Jiunge</string>
   <string name="morphe_hide_links_preview_title">Ficha muonekano wa viungo</string>
   <string name="morphe_hide_links_preview_summary">Huficha viungo vya wavuti vinavyoweza kubonyeza kwenye kichwa cha chaneli</string>
-  <string name="morphe_hide_members_only_chip_title">Ficha chip ya \"Wanachama pekee\"</string>
-  <string name="morphe_hide_members_only_chip_summary">Huficha chip ya \'Wanachama pekee\' katika baa ya kichujio cha chaneli na kuchagua chip ya \'Umma\'</string>
   <string name="morphe_hide_members_shelf_title">Ficha rafu ya wanachama</string>
   <string name="morphe_hide_members_shelf_summary">Huficha orodha ya wanachama wa chaneli</string>
   <string name="morphe_hide_posts_shelf_title">Ficha rafu ya machapisho</string>

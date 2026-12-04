@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Cal proporcionar les 'cookies de subtítols'"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Mostrar els subtítols en el mode picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Copiar transcripció</string>
-  <string name="morphe_copy_transcript_summary">Afegeix un botó al panell de la transcripció que copia la transcripció en l\'idioma dels subtítols</string>
   <string name="morphe_copy_transcript_copied">Transcripció copiada al porta-retalls</string>
   <string name="morphe_copy_transcript_empty">No hi ha cap transcripció disponible</string>
   <string name="morphe_copy_transcript_error">No s\'ha pogut copiar la transcripció</string>
@@ -674,6 +675,8 @@ Cal proporcionar les 'cookies de subtítols'"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Afegeix un element de Copiar transcripció als menus de Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Incloure marques de temps</string>
   <string name="morphe_copy_transcript_timestamps_summary">Cada línia d\'una transcripció copiada comença amb la seva hora</string>
+  <string name="morphe_copy_transcript_chapters_title">Inclou capítols</string>
+  <string name="morphe_copy_transcript_chapters_summary">Una transcripció copiada té el títol de cada capítol abans de les seves línies</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Idioma de subtítols preferit</string>
   <string name="morphe_preferred_caption_language_summary">Selecciona automàticament un idioma de subtítols per a cada vídeo</string>
@@ -799,7 +802,7 @@ Els canvis inclouen:
   <string name="morphe_feed_card_layout_comments">Comentaris</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Desactiva l\'actualització automàtica del feed</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Evita que els feeds s\'actualitzin automàticament quan queden obsolets</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Evita que els feeds d\'Inici i de Subscripcions es refresquin automàticament quan queden desactualitzats</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Desactivar l\'actualització del flux del botó d\'Inici</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Evita que el flux d\'Inici s\'actualitzi quan es toca el botó d\'Inici dues vegades. El flux només es desplaça cap a dalt</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_live_streams_title">Ocultar retransmissions en directe</string>
   <string name="morphe_hide_live_streams_summary">Oculta els vídeos que estan en directe ara al feed d\'inici i als resultats de cerca</string>
   <string name="morphe_hide_medical_panels_title">Amaga els panells mèdics</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ocultar vídeos \"Només per a membres\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Oculta els vídeos amb l\'insignia \"Només per a membres\" de les membresies del canal als feeds, a les pàgines del canal i als vídeos relacionats, i la fitxa \"Només per a membres\" de la barra de filtres del canal</string>
   <string name="morphe_hide_mix_playlists_title">Amaga llistes de reproducció de Mix</string>
   <string name="morphe_hide_movies_section_title">Amagar secció de pel·lícules</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_join_button_title">Amaga el botó \"Unir-se\"</string>
   <string name="morphe_hide_links_preview_title">Amagar vista prèvia dels enllaços</string>
   <string name="morphe_hide_links_preview_summary">Amaga els enllaços web clicables al capçalet del canal</string>
-  <string name="morphe_hide_members_only_chip_title">Ocultar l\'etiqueta \"Només membres\"</string>
-  <string name="morphe_hide_members_only_chip_summary">Amaga la etiqueta \"Només membres\" a la barra de filtres del canal i selecciona la etiqueta \"Públic\"</string>
   <string name="morphe_hide_members_shelf_title">Amagar prestatge de membres</string>
   <string name="morphe_hide_members_shelf_summary">Amaga la llista de membres del canal</string>
   <string name="morphe_hide_posts_shelf_title">Ocultar la prestatgeria de publicacions</string>

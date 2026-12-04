@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">पिक्चर-इन-पिक्चर में सबटाइटल्स दिखाएं</string>
   <string name="morphe_copy_transcript_title">ट्रांसक्रिप्ट कॉपी करें</string>
-  <string name="morphe_copy_transcript_summary">ट्रांसक्रिप्ट पैनल में एक बटन जोड़ता है जो कैप्शन की भाषा में ट्रांसक्रिप्ट को कॉपी करता है</string>
   <string name="morphe_copy_transcript_copied">ट्रांसक्रिप्ट क्लिपबोर्ड पर कॉपी किया गया</string>
   <string name="morphe_copy_transcript_empty">कोई ट्रांसक्रिप्ट उपलब्ध नहीं है</string>
   <string name="morphe_copy_transcript_error">ट्रांसक्रिप्ट कॉपी नहीं किया जा सका</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts के मेनू में \'ट्रांसक्रिप्ट कॉपी करें\' आइटम जोड़ता है</string>
   <string name="morphe_copy_transcript_timestamps_title">टाइमस्टैम्प शामिल करें</string>
   <string name="morphe_copy_transcript_timestamps_summary">कॉपी किए गए ट्रांसक्रिप्ट की प्रत्येक पंक्ति उसके समय के साथ शुरू होती है</string>
+  <string name="morphe_copy_transcript_chapters_title">अध्यायों को शामिल करें</string>
+  <string name="morphe_copy_transcript_chapters_summary">कॉपी किए गए ट्रांसक्रिप्ट में उसकी लाइनों से पहले प्रत्येक अध्याय का शीर्षक होता है</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">पसंदीदा कैप्शन भाषा</string>
   <string name="morphe_preferred_caption_language_summary">प्रत्येक वीडियो के लिए स्वचालित रूप से एक कैप्शन भाषा चुनता है</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">टिप्पणियाँ</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">फ़ीड का अपने आप रीफ़्रेश होना बंद करें</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">फ़ीड के पुराने होने पर उसे अपने आप रीफ़्रेश होने से रोकता है</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">होम और सब्सक्रिप्शन फ़ीड के पुराने होने पर उन्हें अपने आप रीफ़्रेश होने से रोकता है</string>
   <string name="morphe_disable_home_button_feed_refresh_title">होम बटन फ़ीड रीफ़्रेश को डिसेबल करें</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">होम बटन को दो बार टैप करने पर होम फ़ीड को रीफ़्रेश होने से रोकता है। फ़ीड केवल ऊपर तक स्क्रॉल होता है</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">लाइव स्ट्रीम छिपाएँ</string>
   <string name="morphe_hide_live_streams_summary">होम फ़ीड और सर्च नतीजों में अभी लाइव चल रहे वीडियो छिपाता है</string>
   <string name="morphe_hide_medical_panels_title">मेडिकल पैनल छुपाएं</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'केवल सदस्यों के लिए\' वीडियो छिपाएं</string>
+  <string name="morphe_hide_members_only_videos_summary">फीड, चैनल पेज और संबंधित वीडियो में चैनल मेंबरशिप के \'केवल सदस्यों के लिए\' बैज वाले वीडियो, और चैनल फ़िल्टर बार के \'केवल सदस्यों के लिए\' चिप को छिपाता है</string>
   <string name="morphe_hide_mix_playlists_title">मिश्रित प्लेलिस्ट छुपाएं</string>
   <string name="morphe_hide_movies_section_title">फिल्मों का अनुभाग छुपाएं</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">जॉइन बटन छुपाएं</string>
   <string name="morphe_hide_links_preview_title">लिंक्स का पूर्वावलोकन छुपाएं</string>
   <string name="morphe_hide_links_preview_summary">चैनल हेडर में क्लिक करने योग्य वेब लिंक को छुपाता है</string>
-  <string name="morphe_hide_members_only_chip_title">\'केवल सदस्य\' चिप छिपाएं</string>
-  <string name="morphe_hide_members_only_chip_summary">चैनल फ़िल्टर बार में \'केवल सदस्यों के लिए\' चिप को छिपाता है और \'पब्लिक\' चिप को चुनता है</string>
   <string name="morphe_hide_members_shelf_title">सदस्य शेल्फ छुपाएं</string>
   <string name="morphe_hide_members_shelf_summary">चैनल सदस्यों की सूची को छुपाता है</string>
   <string name="morphe_hide_posts_shelf_title">पोस्ट शेल्फ छिपाएं</string>

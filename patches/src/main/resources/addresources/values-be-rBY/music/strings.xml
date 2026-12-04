@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">Схаваць надпіс \"Набуць Music Premium\"</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Схаваць прапановы Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Схаваць пераключальнік \"Аудыё / Відэа\"</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Схаваць паліцу \"Запыtać музыку\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Схаваць кнопку «Спампаваць» у падкасце</string>
   <string name="morphe_music_hide_explore_shelf_title">Схаваць паліцу \"Даследаванне\"</string>
   <string name="morphe_music_hide_filter_bar_title">Схаваць панэль фільтраў</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Панэль тэкстаў</string>
   <string name="morphe_music_hide_new_from_shelf_title">Схаваць паліцу \"Новае ад\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Схаваць паліцы плейлістаў</string>
-  <string name="morphe_music_hide_repeat_button_title">Схаваць кнопку \"Паўтор\"</string>
-  <string name="morphe_music_hide_shuffle_button_title">Схаваць кнопку \"Перамешаць\"</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Схаваць паліцу \"Хуткі набор\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Схаваць раздзел \"Вам таксама можа спадабацца\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Схаваць паліцу \"Вашы загрузкі\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Схаваць пераключальнік \"Аудыё / Відэа\"</string>
+  <string name="morphe_music_hide_repeat_button_title">Схаваць кнопку \"Паўтор\"</string>
+  <string name="morphe_music_hide_shuffle_button_title">Схаваць кнопку \"Перамешаць\"</string>
   <string name="morphe_music_hide_comments_context_title">Схаваць кантэкстнае паведамленне</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
@@ -1082,4 +1085,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_search_again">Пошукаць зноў</string>
   <string name="morphe_music_audio_video_switch_current_picture">Паказаць бягучае відэа</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Не ўдалося пераключыць версіі ў бягучай чэрзе</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Інтэлектуальнае кіраванне гучнасцю</string>
+  <string name="morphe_music_smart_loudness_summary">Дадае інтэлектуальнае кіраванне гучнасцю ў меню прайгравача для змены мэткі гучнасці. Не дзейнічае пры стрымінгу на дынамік Sonos або калі нармалізацыя гучнасці выключана</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Мэтка гучнасці</string>
+  <string name="morphe_music_smart_loudness_max_gain">Максимальна ўзмацняльнiк</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d дБ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Узмацняльнiк вышэй за +3 дБ можа прывесці да іскажэнняў. Бягучы максімальны узровень: +%1$d дБ</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Зменшваць іскажэнні аўтаматычна</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Агранічвае ўзмацняльнiк да +2 дБ. Більшае ўзмацняльнiк без гэтай функцыі патрабуе пацверджання</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Узмацніць ціхія трэкі да +%1$d дБ? Гучныя часткі сціскаюцца, а Crossfade агранічвае накладанне трэкаў, але аўдыё ўсё роўна можа кліпаць і іскажацца.</string>
 </resources>

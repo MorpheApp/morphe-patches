@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Показувати субтитри в режимі \"Картинка в картинці\"</string>
   <string name="morphe_copy_transcript_title">Копіювати транскрипт</string>
-  <string name="morphe_copy_transcript_summary">Додає на панель транскрипту кнопку, яка копіює транскрипт мовою субтитрів</string>
   <string name="morphe_copy_transcript_copied">Транскрипт скопійовано в буфер обміну</string>
   <string name="morphe_copy_transcript_empty">Транскрипт недоступний</string>
   <string name="morphe_copy_transcript_error">Не вдалося скопіювати транскрипт</string>
@@ -674,6 +675,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Додає пункт \"Копіювати транскрипт\" до меню Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Включити мітки часу</string>
   <string name="morphe_copy_transcript_timestamps_summary">Кожен рядок скопійованого транскрипту починається з часу</string>
+  <string name="morphe_copy_transcript_chapters_title">Додати розділи</string>
+  <string name="morphe_copy_transcript_chapters_summary">У копію транскрипту перед рядками кожного розділу додається його назва</string>
+  <string name="morphe_copy_transcript_language_title">Мова</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Бажана мова субтитрів</string>
   <string name="morphe_preferred_caption_language_summary">Автоматично вибирає мову субтитрів для кожного відео</string>
@@ -799,7 +803,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Коментарі</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Вимкнути автоматичне оновлення стрічки</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Запобігає автоматичному оновленню стрічок після того, як вони застарівають</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Запобігає автоматичному оновленню стрічок \"Головна\" та \"Підписки\" після того, як вони застарівають</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Вимкнути оновлення стрічки кнопкою \"Головна\"</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Запобігає оновленню головної стрічки під час подвійного натискання кнопки \"Головна\". Стрічка лише прокручується вгору</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -949,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Приховати прямі трансляції</string>
   <string name="morphe_hide_live_streams_summary">Приховує відео, що зараз транслюються наживо, у головній стрічці та результатах пошуку</string>
   <string name="morphe_hide_medical_panels_title">Приховати медичні панелі</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Сховати відео \"Лише для спонсорів\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Приховує відео з бейджем \"Лише для спонсорів\" у стрічках, на сторінках каналів та у схожих відео, а також кнопку \"Лише для спонсорів\" на панелі фільтрів каналу</string>
   <string name="morphe_hide_mix_playlists_title">Приховати \"Мікс плейлисти\"</string>
   <string name="morphe_hide_movies_section_title">Приховати секцію фільмів</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1019,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Приховати кнопку \"Підписатися +\"</string>
   <string name="morphe_hide_links_preview_title">Приховати попередній перегляд посилань</string>
   <string name="morphe_hide_links_preview_summary">Приховує клікабельні вебпосилання у шапці каналу</string>
-  <string name="morphe_hide_members_only_chip_title">Сховати кнопку \"Лише для спонсорів\"</string>
-  <string name="morphe_hide_members_only_chip_summary">Приховує кнопку \"Лише для спонсорів\" на панелі фільтрів каналу та вибирає кнопку \"Публічні\"</string>
   <string name="morphe_hide_members_shelf_title">Приховати панель учасників</string>
   <string name="morphe_hide_members_shelf_summary">Приховує список учасників каналу</string>
   <string name="morphe_hide_posts_shelf_title">Приховати панель з дописами</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Tampilkan teks dalam picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Salin transkrip</string>
-  <string name="morphe_copy_transcript_summary">Menambahkan tombol ke panel transkrip yang menyalin transkrip dalam bahasa teks terjemahan</string>
   <string name="morphe_copy_transcript_copied">Transkrip disalin ke papan klip</string>
   <string name="morphe_copy_transcript_empty">Tidak ada transkrip yang tersedia</string>
   <string name="morphe_copy_transcript_error">Tidak dapat menyalin transkrip</string>
@@ -674,6 +675,9 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <string name="morphe_copy_transcript_shorts_flyout_summary">Menambahkan item Salin transkrip ke menu Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Sertakan stempel waktu</string>
   <string name="morphe_copy_transcript_timestamps_summary">Setiap baris transkrip yang disalin dimulai dengan waktunya</string>
+  <string name="morphe_copy_transcript_chapters_title">Sertakan bab</string>
+  <string name="morphe_copy_transcript_chapters_summary">Transkrip yang disalin memiliki judul setiap bab sebelum barisnya</string>
+  <string name="morphe_copy_transcript_language_title">Bahasa</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Bahasa teks pilihan</string>
   <string name="morphe_preferred_caption_language_summary">Memilih bahasa teks secara otomatis untuk setiap video</string>
@@ -799,7 +803,7 @@ Perubahan mencakup:
   <string name="morphe_feed_card_layout_comments">Komentar</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Nonaktifkan penyegaran feed otomatis</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Mencegah feed agar tidak disegarkan secara otomatis setelah kedaluwarsa</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Mencegah feed Beranda dan Subscription disegarkan secara otomatis setelah menjadi usang</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Nonaktifkan penyegaran feed tombol Beranda</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Mencegah feed Beranda disegarkan saat tombol Beranda diketuk dua kali. Feed hanya akan digulir ke atas</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -949,6 +953,9 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_live_streams_title">Sembunyikan siaran langsung</string>
   <string name="morphe_hide_live_streams_summary">Menyembunyikan video yang sedang ditayangkan langsung di feed beranda dan hasil penelusuran</string>
   <string name="morphe_hide_medical_panels_title">Sembunyikan panel medis</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Sembunyikan video \'Khusus pelanggan\'</string>
+  <string name="morphe_hide_members_only_videos_summary">Menyembunyikan video dengan lencana \'Khusus pelanggan\' dari keanggotaan channel di feed, halaman channel dan video terkait, serta chip \'Khusus pelanggan\' pada bilah filter channel</string>
   <string name="morphe_hide_mix_playlists_title">Sembunyikan daftar putar campuran</string>
   <string name="morphe_hide_movies_section_title">Sembunyikan bagian film</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1019,8 +1026,6 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_join_button_title">Sembunyikan tombol Gabung</string>
   <string name="morphe_hide_links_preview_title">Sembunyikan pratinjau tautan</string>
   <string name="morphe_hide_links_preview_summary">Menyembunyikan tautan web yang dapat diklik di header saluran</string>
-  <string name="morphe_hide_members_only_chip_title">Sembunyikan chip \'Khusus pelanggan\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Menyembunyikan chip \'Khusus pelanggan\' di bilah filter saluran dan memilih chip \'Publik\'</string>
   <string name="morphe_hide_members_shelf_title">Sembunyikan rak pelanggan</string>
   <string name="morphe_hide_members_shelf_summary">Menyembunyikan daftar pelanggan saluran</string>
   <string name="morphe_hide_posts_shelf_title">Sembunyikan rak postingan</string>

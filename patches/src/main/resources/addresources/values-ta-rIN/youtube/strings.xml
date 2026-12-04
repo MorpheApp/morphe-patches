@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -345,7 +347,6 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_caption_scale_summary">ஒற்றை-மொழி மற்றும் இருமொழி தலைப்புகளுக்குப் பொருந்தும்</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_copy_transcript_title">டிரான்ஸ்கிரிப்ட்டை நகலெடுங்கள்</string>
-  <string name="morphe_copy_transcript_summary">கேப்ஷன்களின் மொழியில் உள்ள டிரான்ஸ்கிரிப்ட்டை நகலெடுக்கும் பொத்தானை டிரான்ஸ்கிரிப்ட் பேனலில் சேர்க்கிறது</string>
   <string name="morphe_copy_transcript_copied">டிரான்ஸ்கிரிப்ட் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
   <string name="morphe_copy_transcript_empty">டிரான்ஸ்கிரிப்ட் கிடைக்கவில்லை</string>
   <string name="morphe_copy_transcript_error">டிரான்ஸ்கிரிப்ட்டை நகலெடுக்க முடியவில்லை</string>
@@ -353,6 +354,8 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts மெனுக்களில் டிரான்ஸ்கிரிப்ட்டை நகலெடுக்கும் விருப்பத்தைச் சேர்க்கிறது</string>
   <string name="morphe_copy_transcript_timestamps_title">நேர முத்திரைகளைச் சேர்த்துக்கொள்</string>
   <string name="morphe_copy_transcript_timestamps_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டின் ஒவ்வொரு வரியும் அதன் நேரத்துடன் தொடங்கும்</string>
+  <string name="morphe_copy_transcript_chapters_title">அத்தியாயங்களைச் சேர்க்கவும்</string>
+  <string name="morphe_copy_transcript_chapters_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டில், அதன் வரிகளுக்கு முன்னால் ஒவ்வொரு அத்தியாயத்தின் தலைப்பு இருக்கும்</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">விருப்பமான தலைப்பு மொழி</string>
   <string name="morphe_preferred_caption_language_summary">ஒவ்வொரு வீடியோவிற்கும் ஒரு தலைப்பு மொழியைத் தானாகவே தேர்வு செய்கிறது</string>
@@ -437,6 +440,7 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_feed_card_layout_entry_4">அவதார் ஒளியுடன் கூடிய கார்டுகள்</string>
   <string name="morphe_feed_card_layout_entry_5">பிடி, கருத்து மற்றும் சேமிப்பு பொத்தான்கள் மற்றும் அவதார் ஒளியுடன் கூடிய கார்டுகள்</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
+  <string name="morphe_disable_auto_feed_refresh_summary">முகப்பு மற்றும் சந்தாக்கள் ஃபீட்கள் காலாவதியான பிறகு தானாகவே புதுப்பிக்கப்படுவதைத் தடுக்கிறது</string>
   <string name="morphe_disable_home_button_feed_refresh_title">ஹோம் பொத்தான் ஃபீட் புதுப்பிப்பை முடக்கவும்</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">ஹோம் பொத்தானை இருமுறை தட்டும்போது ஹோம் ஃபீட் புதுப்பிக்கப்படுவதைத் தடுக்கிறது. ஃபீட் மேல் பகுதிக்கு மட்டும் ஸ்க்ரோல் செய்யப்படும்</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -491,6 +495,9 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
           for the card in the Messages section at the top of the Notifications tab. -->
   <!-- 'Latest videos' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Home feed for refreshing the feed. -->
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'உறுப்பினர்களுக்கு மட்டும்\' வீடியோக்களை மறைக்கவும்</string>
+  <string name="morphe_hide_members_only_videos_summary">ஃபீட்கள், சேனல் பக்கங்கள் மற்றும் தொடர்புடைய வீடியோக்களில் சேனல் உறுப்பினர் சேர்க்கைகளின் \'உறுப்பினர்களுக்கு மட்டும்\' பேட்ஜ் கொண்ட வீடியோக்களையும், சேனல் வடிகட்டி பட்டியில் உள்ள \'உறுப்பினர்களுக்கு மட்டும்\' சிப்பையும் மறைக்கிறது</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Subscriptions feed for future live streams or unreleased videos. -->
@@ -513,7 +520,6 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <!-- https://logos.fandom.com/wiki/YouTube/Yoodles -->
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
-  <string name="morphe_hide_members_only_chip_summary">சேனல் வடிகட்டி பட்டியில் \'உறுப்பினர்களுக்கு மட்டும்\' சிப்பை மறைத்து \'பொது\' சிப்பைத் தேர்ந்தெடுக்கிறது</string>
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_disable_comment_replies_collapse_title">பதில்கள் சுருக்கப்படுவதை முடக்கவும்</string>
   <string name="morphe_disable_comment_replies_collapse_summary">ஒரு கமெண்ட்டைத் தட்டும்போது அதன் பதில்கள் சுருக்கப்படாது அல்லது அவை தனிப் பக்கத்தில் திறக்கப்படாது, மேலும் ஒரு பதிலைத் தட்டும்போது அது சுருக்கப்படாது</string>
