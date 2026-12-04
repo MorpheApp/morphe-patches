@@ -21,9 +21,8 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * Matches the MediaRouteProviderService scan where AndroidX reads ResolveInfo.serviceInfo
- * and skips to the next provider if it is null. The patch uses that same jump to skip Google
- * Play services before registration so it cannot report the same Cast receiver as MicroG.
+ * androidx RegisteredMediaRouteProviderWatcher.scan(), at the null check of
+ * ResolveInfo.serviceInfo in the loop over the media route provider services.
  */
 internal object MediaRouteProviderScanFingerprint : Fingerprint(
     returnType = "V",

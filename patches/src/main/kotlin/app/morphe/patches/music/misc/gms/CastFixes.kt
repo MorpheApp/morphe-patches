@@ -30,7 +30,9 @@ internal fun allowCastingToAudioOnlyDevices() {
 }
 
 /**
- * MediaRouter2 can also return Cast routes from Play services when Music refreshes its route list.
+ * On a device that also has the real Play services, its MediaRouter2 provider lists every Cast
+ * device a second time. Its routes are filtered out of the app's media router. The legacy route
+ * provider service of Play services is skipped by GmsCore support.
  */
 internal fun hidePlayServicesCastRoutes() {
     MediaRoute2ProviderRefreshRoutesFingerprint.let {

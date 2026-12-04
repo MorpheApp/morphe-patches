@@ -222,7 +222,10 @@ fun gmsCoreSupportPatch(
             }
         }
 
-        // Insert this check after the GmsCore string replacements so it skips the stock Play services package.
+        // On a device that also has the real Play services, its media route provider offers
+        // every Cast device a second time, and picking one of its routes makes Play services
+        // connect to the device too. Skip it like a provider without a service. This must run
+        // after the string replacements, so the package name is not changed to GmsCore.
         MediaRouteProviderScanFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
