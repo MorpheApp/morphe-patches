@@ -142,6 +142,7 @@ public class Settings extends BaseSettings {
             return get();
         }
     };
+    public static final BooleanSetting POST_BOTTOM_SHEET = new BooleanSetting("morphe_post_bottom_sheet", FALSE);
     public static final BooleanSetting POST_SIDE_PANEL = new BooleanSetting("morphe_post_side_panel", TRUE);
     public static final EnumSetting<FeedDim> POST_SIDE_PANEL_DIM =
             new EnumSetting<>("morphe_post_side_panel_dim", FeedDim.MEDIUM, parent(POST_SIDE_PANEL));
