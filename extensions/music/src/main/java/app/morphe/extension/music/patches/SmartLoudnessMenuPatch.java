@@ -139,6 +139,7 @@ public final class SmartLoudnessMenuPatch {
             content.setPadding(0, 0, 0, Dim.dp16);
 
             addTargetViews(activity, content);
+            addSongBoostViews(activity, content);
             addGainViews(activity, content);
 
             ScrollView scroll = new ScrollView(activity);
@@ -195,6 +196,70 @@ public final class SmartLoudnessMenuPatch {
         maxLabel.setGravity(Gravity.END);
         limits.addView(maxLabel);
         content.addView(limits);
+    }
+
+    private static void addSongBoostViews(Context context, LinearLayout content) {
+        String title = str("morphe_music_smart_loudness_song_boost_title");
+        TextView value = label(context, "", TEXT_SIZE_TITLE);
+        value.setTypeface(Typeface.DEFAULT_BOLD);
+        value.setPadding(0, Dim.dp16, 0, 0);
+        content.addView(value);
+
+        SeekBar slider = new SeekBar(context);
+        slider.setContentDescription(title);
+        slider.setMax(SmartLoudnessPatch.MAX_SONG_BOOST_PERCENT);
+        slider.setProgress(SmartLoudnessPatch.songBoostPercent());
+        value.setText(songBoostValue(slider.getProgress()));
+        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            private boolean trackingTouch;
+
+            @Override
+            public void onProgressChanged(SeekBar bar, int percent, boolean fromUser) {
+                value.setText(songBoostValue(percent));
+                // Keyboard and accessibility adjustments may not send a touch-stop event.
+                if (fromUser && !trackingTouch) commitSongBoost(bar);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar bar) {
+                trackingTouch = true;
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar bar) {
+                trackingTouch = false;
+                commitSongBoost(bar);
+            }
+        });
+        content.addView(slider);
+        content.addView(label(context, str("morphe_music_smart_loudness_song_boost_summary"), TEXT_SIZE_BODY));
+    }
+
+    private static String songBoostValue(int percent) {
+        return str("morphe_music_smart_loudness_song_boost_value", percent,
+                SmartLoudnessPatch.postGainMb(percent) / 100.0f);
+    }
+
+    private static void commitSongBoost(SeekBar slider) {
+        int requested = slider.getProgress();
+        int saved = SmartLoudnessPatch.songBoostPercent();
+        if (requested == saved) return;
+        if (requested < saved || requested <= SmartLoudnessPatch.SONG_BOOST_CONFIRM_PERCENT) {
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(requested);
+            return;
+        }
+
+        // Restore the saved value before opening the dialog, including for Back or Cancel.
+        slider.setProgress(saved);
+        new CustomDialog.Builder(slider.getContext())
+                .setTitle(str("morphe_music_smart_loudness_song_boost_title"))
+                .setMessage(str("morphe_music_smart_loudness_song_boost_warning", requested))
+                .setOkButton(str("morphe_music_smart_loudness_song_boost_confirm"), () -> {
+                    Settings.SMART_LOUDNESS_SONG_BOOST.save(requested);
+                    slider.setProgress(requested);
+                })
+                .setCancelButton()
+                .show();
     }
 
     private static void addGainViews(Activity activity, LinearLayout content) {

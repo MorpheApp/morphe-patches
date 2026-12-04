@@ -43,6 +43,33 @@ public class SmartLoudnessTest {
     }
 
     @Test
+    public void songBoostMapsSliderToPostGain() {
+        assertEquals(0, SmartLoudnessPatch.postGainMb(0));
+        assertEquals(83, SmartLoudnessPatch.postGainMb(10));
+        assertEquals(158, SmartLoudnessPatch.postGainMb(20));
+        assertEquals(352, SmartLoudnessPatch.postGainMb(50));
+        assertEquals(602, SmartLoudnessPatch.postGainMb(100));
+        assertEquals(602, SmartLoudnessPatch.postGainMb(110));
+        assertEquals(0, SmartLoudnessPatch.postGainMb(-5));
+        for (int percent = 1; percent <= 100; percent++) {
+            assertTrue(SmartLoudnessPatch.postGainMb(percent) > SmartLoudnessPatch.postGainMb(percent - 1));
+        }
+    }
+
+    @Test
+    public void songBoostGainRampsTowardTheCurrentTarget() {
+        assertEquals(25, SmartLoudnessPatch.nextGainMb(0, 602));
+        assertEquals(602, SmartLoudnessPatch.nextGainMb(600, 602));
+        assertEquals(577, SmartLoudnessPatch.nextGainMb(602, 0));
+        assertEquals(15, SmartLoudnessPatch.nextGainMb(0, 15));
+        assertEquals(125, SmartLoudnessPatch.nextGainMb(150, 0));
+        assertEquals(125, SmartLoudnessPatch.nextGainMb(150, 70));
+        assertEquals(70, SmartLoudnessPatch.nextGainMb(75, 70));
+        assertEquals(0, SmartLoudnessPatch.nextGainMb(15, 0));
+        assertEquals(300, SmartLoudnessPatch.nextGainMb(300, 300));
+    }
+
+    @Test
     public void clampsTargetsSavedWithOlderVersions() {
         try {
             Settings.SMART_LOUDNESS_TARGET.save(-24);
