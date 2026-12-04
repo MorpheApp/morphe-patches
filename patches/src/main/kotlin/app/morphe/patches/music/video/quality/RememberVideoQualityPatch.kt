@@ -49,6 +49,7 @@ val rememberVideoQualityPatch = patch(
         settingsPatch,
         musicVideoInformationPatch,
         prioritizeVideoQualityPatch,
+        modernVideoQualityMenuPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -106,6 +107,15 @@ val rememberVideoQualityPatch = patch(
                 EXTENSION_VIDEO_QUALITY_INTERFACE,
                 "patch_getResolution",
                 resolutionField
+            )
+
+            // Only one string field, the name of the quality, such as "Auto" or "1080p".
+            addPatchInterface(
+                EXTENSION_VIDEO_QUALITY_INTERFACE,
+                "patch_getQualityName",
+                fields.single { field ->
+                    field.type == "Ljava/lang/String;"
+                }
             )
         }
 

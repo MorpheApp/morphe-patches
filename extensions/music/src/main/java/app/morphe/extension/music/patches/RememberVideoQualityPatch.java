@@ -26,6 +26,9 @@ public final class RememberVideoQualityPatch {
     public interface VideoQualityInterface {
         // Method is added during patching.
         int patch_getResolution();
+
+        // Method is added during patching.
+        String patch_getQualityName();
     }
 
     /**
