@@ -140,7 +140,7 @@ val captionsPatch = patch(
             infoSections += "community"
         }
         infoSections += "export"
-        infoSections += listOf("playback", "limitations", "credit")
+        infoSections += listOf("playback", "limitations")
 
         PreferenceScreen.CAPTIONS.addPreferences(
             screenInfoPreferenceCategory(
