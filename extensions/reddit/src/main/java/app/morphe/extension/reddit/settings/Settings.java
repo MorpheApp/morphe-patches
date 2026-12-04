@@ -267,6 +267,8 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<QuickButton> QUICK_BUTTON_2 = new EnumSetting<>("morphe_quick_button_2", QuickButton.SHARE, true);
 
     // Sidebar
+    public static final BooleanSetting CUSTOM_FEEDS_SIDEBAR_COLLAPSED = new BooleanSetting("morphe_custom_feeds_sidebar_collapsed", FALSE);
+    public static final StringSetting CUSTOM_FEEDS_SIDEBAR_FEEDS = new StringSetting("morphe_custom_feeds_sidebar_feeds", "");
     public static final BooleanSetting CUSTOM_FEEDS_SIDEBAR_ROW = new BooleanSetting("morphe_custom_feeds_sidebar_row", FALSE, true);
     public static final BooleanSetting HIDE_ABOUT_SHELF = new BooleanSetting("morphe_hide_about_shelf", FALSE, true);
     public static final BooleanSetting HIDE_DISCOVER_COMMUNITIES_SHELF = new BooleanSetting("morphe_hide_discover_communities_shelf", FALSE, true);
