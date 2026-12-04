@@ -87,40 +87,45 @@ internal object CalculateCrossAxisCellSizesFingerprint : Fingerprint(
 )
 
 /**
- * Compose nested-scroll interop connection builder.
+ * List feed content, which passes the nested scroll interop connection to the feed scroll
+ * connection of community feeds, so the community header collapses and expands.
  */
-internal object NestedScrollInteropConnectionFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "L",
-    parameters = listOf("Landroid/view/View;", "L", "I"),
-    filters = listOf(
-        fieldAccess(definingClass = "Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;")
-    )
-)
-
-/**
- * Grid feed content, which builds the feed scroll connection with no parent.
- */
-internal object GridFeedScrollConnectionFingerprint : Fingerprint(
+internal object ListFeedContentFingerprint : Fingerprint(
     name = "invoke",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
     filters = listOf(
+        string("feed_lazy_column"),
         fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = "this"
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = FEED_TYPE_CLASS,
+            name = "SUBREDDIT"
         ),
+        // Nested scroll interop connection.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Landroid/view/View;", "L", "I")
+        )
+    )
+)
+
+/**
+ * Grid feed content, which creates the feed scroll connection with no interop connection.
+ */
+internal object GridFeedContentFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        string("feed_staggered_grid"),
+        // Feed scroll connection.
         methodCall(
             opcode = Opcode.INVOKE_STATIC_RANGE,
-            definingClass = "Lcom/reddit/feeds/ui/composables/feed/",
-            location = MatchAfterWithin(5)
+            definingClass = "Lcom/reddit/feeds/ui/composables/feed/"
         ),
         methodCall(
             definingClass = "Landroidx/compose/ui/input/nestedscroll/",
-            location = MatchAfterWithin(4)
+            location = MatchAfterWithin(8)
         )
-    ),
-    custom = { _, classDef ->
-        classDef.fields.any { it.type == "Landroidx/compose/foundation/lazy/staggeredgrid/b;" }
-    }
+    )
 )
