@@ -12,6 +12,9 @@ import android.media.MediaMetadata;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.morphe.extension.music.patches.DownloadsPatch;
 import app.morphe.extension.music.patches.downloads.InAppDownloadState;
@@ -49,7 +52,8 @@ public final class SmartDownloadsPatch {
      */
     private static final String SAVED_VIDEOS_PLAYLIST_ID = "PPSV";
 
-    private static volatile WeakReference<CommandResolver> commandResolverRef = new WeakReference<>(null);
+    private static final List<WeakReference<CommandResolver>> commandResolvers =
+            new CopyOnWriteArrayList<>();
 
     /**
      * The app creates a download controller for each user of it,
@@ -66,9 +70,19 @@ public final class SmartDownloadsPatch {
      * Called when the app resolves a command.
      */
     public static void setCommandResolver(CommandResolver resolver) {
-        if (Settings.SMART_DOWNLOADS.get() && commandResolverRef.get() != resolver) {
-            commandResolverRef = new WeakReference<>(resolver);
+        if (resolver == null) return;
+        for (WeakReference<CommandResolver> ref : commandResolvers) {
+            CommandResolver existing = ref.get();
+            if (existing == null) {
+                commandResolvers.remove(ref);
+            } else if (existing == resolver) {
+                return;
+            }
         }
+        commandResolvers.add(new WeakReference<>(resolver));
+        Logger.printDebug(() -> "Captured CommandResolver: " + resolver.getClass().getName()
+                + "@" + Integer.toHexString(System.identityHashCode(resolver))
+                + " (total=" + commandResolvers.size() + ")");
     }
 
     /**
@@ -122,18 +136,40 @@ public final class SmartDownloadsPatch {
      */
     static boolean saveTrack(String videoId) {
         InAppDownloadState.EndpointResolver endpointResolver = InAppDownloadState.getEndpointResolver();
-        CommandResolver commandResolver = commandResolverRef.get();
-        if (endpointResolver == null && commandResolver == null) {
-            return false;
+        List<CommandResolver> resolvers = new ArrayList<>();
+        if (endpointResolver == null) {
+            for (WeakReference<CommandResolver> ref : commandResolvers) {
+                CommandResolver r = ref.get();
+                if (r != null) {
+                    resolvers.add(r);
+                }
+            }
+            if (resolvers.isEmpty()) {
+                Logger.printDebug(() -> "saveTrack: no resolvers for " + videoId);
+                return false;
+            }
         }
 
         byte[] command = DownloadsPatch.saveVideoCommand(videoId);
         Utils.runOnMainThreadNowOrLater(() -> {
             try {
-                if (endpointResolver != null) {
-                    endpointResolver.patch_resolveCommand(command);
-                } else {
-                    commandResolver.patch_resolveCommand(command);
+                InAppDownloadState.EndpointResolver currentEndpoint = InAppDownloadState.getEndpointResolver();
+                if (currentEndpoint != null) {
+                    Logger.printDebug(() -> "saveTrack via EndpointResolver: " + videoId);
+                    currentEndpoint.patch_resolveCommand(command);
+                    return;
+                }
+                for (CommandResolver resolver : resolvers) {
+                    Logger.printDebug(() -> "saveTrack trying CommandResolver "
+                            + Integer.toHexString(System.identityHashCode(resolver)) + " for " + videoId);
+                    resolver.patch_resolveCommand(command);
+                    if (InAppDownloadState.getEndpointResolver() != null) {
+                        Logger.printDebug(() -> "CommandResolver initialized EndpointResolver for " + videoId);
+                        break;
+                    }
+                }
+                if (InAppDownloadState.getEndpointResolver() == null) {
+                    Logger.printDebug(() -> "saveTrack: CommandResolver finished without creating EndpointResolver for " + videoId);
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "saveTrack failure: " + videoId, ex);

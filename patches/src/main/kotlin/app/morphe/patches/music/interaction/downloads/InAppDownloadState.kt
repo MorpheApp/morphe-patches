@@ -2,7 +2,8 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe
+ * contributions.
  */
 
 package app.morphe.patches.music.interaction.downloads
@@ -39,11 +40,11 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState;"
 private const val ENDPOINT_RESOLVER =
-    $$"Lapp/morphe/extension/music/patches/downloads/InAppDownloadState$EndpointResolver;"
+    "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$EndpointResolver;"
 private const val TRACK_STORE =
-    $$"Lapp/morphe/extension/music/patches/downloads/InAppDownloadState$TrackStore;"
+    "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$TrackStore;"
 private const val ALREADY_SAVED_CALLBACK =
-    $$"Lapp/morphe/extension/music/patches/downloads/InAppDownloadState$AlreadySavedCallback;"
+    "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$AlreadySavedCallback;"
 
 private const val STRING = "Ljava/lang/String;"
 private const val OBJECT = "Ljava/lang/Object;"
@@ -59,10 +60,12 @@ private object ElementsDrawableNameFingerprint : Fingerprint(
     returnType = "I",
     parameters = listOf(ANDROID_CONTEXT, "L"),
     strings = listOf("drawable"),
-    filters = listOf(methodCall(
-        parameters = listOf(ANDROID_CONTEXT, STRING, STRING),
-        returnType = "I",
-    )),
+    filters = listOf(
+        methodCall(
+            parameters = listOf(ANDROID_CONTEXT, STRING, STRING),
+            returnType = "I",
+        )
+    ),
 )
 
 private object ElementsImageTargetFingerprint : Fingerprint(
@@ -72,7 +75,8 @@ private object ElementsImageTargetFingerprint : Fingerprint(
     filters = listOf(methodCall(smali = "$DRAWABLE->setAutoMirrored(Z)V")),
 )
 
-private fun Method.calls() = implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }
+private fun Method.calls() =
+    implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }
 
 /**
  * Shows the downloaded songs in their menus, and asks to remove the download
@@ -163,7 +167,7 @@ internal fun hookInAppDownloadState() {
         it.method.addInstruction(
             setText.index + 1,
             "invoke-static/range { v$textViewRegister .. v$textViewRegister }, " +
-                    "$EXTENSION_CLASS->onNativeMenuLabelBound(Landroid/widget/TextView;)V"
+                "$EXTENSION_CLASS->onNativeMenuLabelBound(Landroid/widget/TextView;)V"
         )
 
         // Before 9.44 this is the same method as the menu item, so its match is outdated too.
@@ -177,7 +181,7 @@ internal fun hookInAppDownloadState() {
             0,
             fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Ljava/lang/CharSequence;")
         )
-        val textRegister = getInstruction<TwoRegisterInstruction>(setTextIndex).registerA
+        val textRegister = getInstruction<OneRegisterInstruction>(setTextIndex).registerA
 
         addInstructionsAtControlFlowLabel(
             setTextIndex,
@@ -198,9 +202,13 @@ private fun hookLithoDownloadIcon() {
     val namedResourceMethods = ElementsDrawableNameFingerprint.matchAll().map { it.method }
     val drawableLookupClasses = namedResourceMethods.map { it.definingClass }.distinct()
     val sourceResourceId = drawableLookupClasses.flatMap { classDefBy(it).methods }.single { method ->
-        method.returnType == "I" && method.parameterTypes == listOf(ANDROID_CONTEXT, sourceType)
-                && method.calls().any { call -> namedResourceMethods.any { it.toString() == call.toString() } }
+        method.returnType == "I" &&
+            method.parameterTypes == listOf(ANDROID_CONTEXT, sourceType) &&
+            method.calls().any { call ->
+                namedResourceMethods.any { it.toString() == call.toString() }
+            }
     }
+
     val component = GlideImageFingerprint
     Fingerprint(
         returnType = "L",
