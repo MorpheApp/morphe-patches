@@ -144,9 +144,7 @@ public final class NekoCap {
     record Loaded(@Nullable TimedCaptionCues plain, @Nullable byte[] ass) {}
 
     static Loaded load(String videoId, Track track) throws IOException, JSONException {
-        if (!tracks(videoId).contains(track) || !videoId.equals(VideoInformation.getVideoId())) {
-            throw new LoadRejected(Rejection.SESSION);
-        }
+        checkSession(videoId, track);
         JSONObject result = call("loadCaption", new JSONObject().put("captionId", track.id)).getJSONObject("result");
         String rawUrl = result.optString("rawCaptionUrl");
         if (rawUrl.isEmpty()) return new Loaded(readCaption(result, videoId, track.id), null);
@@ -161,10 +159,16 @@ public final class NekoCap {
         if (!("ass".equals(type) || "ssa".equals(type)) || !NekoCapAssData.allowedUrl(uri)) {
             throw new LoadRejected(Rejection.RAW_FORMAT);
         }
-        if (Thread.currentThread().isInterrupted() || !tracks(videoId).contains(track)
-                || !videoId.equals(VideoInformation.getVideoId())) throw new LoadRejected(Rejection.SESSION);
-        byte[] data = NekoCapAssData.decode(download(uri));
-        return new Loaded(null, data);
+        // The raw file download is a second request, so the track can be stale by now.
+        if (Thread.currentThread().isInterrupted()) throw new LoadRejected(Rejection.SESSION);
+        checkSession(videoId, track);
+        return new Loaded(null, NekoCapAssData.decode(download(uri)));
+    }
+
+    private static void checkSession(String videoId, Track track) throws LoadRejected {
+        if (!tracks(videoId).contains(track) || !videoId.equals(VideoInformation.getVideoId())) {
+            throw new LoadRejected(Rejection.SESSION);
+        }
     }
 
     private static JSONObject validateCaption(JSONObject result, String videoId, String captionId)

@@ -33,6 +33,9 @@ import app.morphe.extension.youtube.shared.PlayerType;
 
 /** Plays normalized NekoCap cues on the local watch player's media clock. UI thread only. */
 final class NekoCapPlayback {
+    private static final long CUE_TICK_MS = 50;
+    // About 30 frames per second, for animated ASS styles.
+    private static final long ASS_TICK_MS = 33;
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static final Runnable tick = NekoCapPlayback::tick;
     private static WeakReference<ViewGroup> host = new WeakReference<>(null);
@@ -180,7 +183,7 @@ final class NekoCapPlayback {
                 }
             }
         }
-        main.postDelayed(tick, active.ass == null ? 50 : 33);
+        main.postDelayed(tick, active.ass == null ? CUE_TICK_MS : ASS_TICK_MS);
     }
 
     private static void hide() {

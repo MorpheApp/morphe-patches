@@ -51,7 +51,7 @@ public class NekoCapTest {
     @Test
     public void missingAssLibraryDoesNotPreventPlainCaptionParsing() throws Exception {
         var unavailable = assertThrows(NekoCap.LoadRejected.class,
-                () -> NekoCapAssLayer.open(null, new byte[0]));
+                () -> NekoCapAssLayer.open(new byte[0]));
         assertEquals(NekoCap.Rejection.RAW_FORMAT, unavailable.reason);
 
         var plain = NekoCap.readCaption(response(0, VIDEO, "id1",

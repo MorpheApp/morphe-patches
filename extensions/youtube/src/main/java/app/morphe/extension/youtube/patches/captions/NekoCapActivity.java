@@ -169,7 +169,7 @@ public final class NekoCapActivity extends Activity {
                 var loaded = NekoCap.load(communitySession.video(), track);
                 if (Thread.currentThread().isInterrupted()) return null;
                 var cues = loaded.plain() == null ? null : loaded.plain().timeline();
-                var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(getApplicationContext(), loaded.ass());
+                var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass());
                 NekoCap.trace(ass == null ? "plain-parsed" : "ass-parsed");
                 Utils.runOnMainThread(() -> {
                     if (isFinishing() || isDestroyed() || communityLoad.isCancelled()) {

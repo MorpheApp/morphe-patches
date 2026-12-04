@@ -16,6 +16,7 @@ import android.view.View;
 
 import java.io.IOException;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.libass.AssSession;
 
@@ -51,16 +52,22 @@ final class NekoCapAssLayer extends View {
 
     static final class Script implements AutoCloseable {
         private final AssSession session;
+        private boolean closed;
         Script(AssSession session) { this.session = session; }
         synchronized int frame(long time, Bitmap bitmap, int storageWidth, int storageHeight, boolean redraw) {
+            // A track change can close the script while a frame is queued.
+            if (closed) return AssSession.ERROR;
             if (!AssSession.isAvailable()) return NATIVE_UNAVAILABLE;
             if (redraw) session.invalidateFrame();
             return session.render(time, bitmap, storageWidth, storageHeight);
         }
-        @Override public synchronized void close() { session.close(); }
+        @Override public synchronized void close() {
+            closed = true;
+            session.close();
+        }
     }
 
-    static Script open(Context context, byte[] data) throws IOException {
+    static Script open(byte[] data) throws IOException {
         if (!AssSession.isAvailable())
             throw new NekoCap.LoadRejected(NekoCap.Rejection.RAW_FORMAT);
         return new Script(AssSession.open(data, new String[0], new byte[0][]));
@@ -105,7 +112,8 @@ final class NekoCapAssLayer extends View {
                 result = script.frame(time, target, storageWidth > 0 ? storageWidth : width,
                         storageHeight > 0 ? storageHeight : height, redraw);
             } catch (RuntimeException | OutOfMemoryError ex) {
-                Utils.runOnMainThread(() -> publish(null, -1, generation));
+                Logger.printException(() -> "ASS frame failure", ex);
+                Utils.runOnMainThread(() -> publish(null, AssSession.ERROR, generation));
                 return;
             }
             Utils.runOnMainThread(() -> publish(target, result, generation));
@@ -123,7 +131,7 @@ final class NekoCapAssLayer extends View {
             NekoCapPlayback.onAssUnavailable(this);
             return;
         }
-        if (result == 1) {
+        if (result == AssSession.CHANGED) {
             spare = front;
             front = target;
             if (!hasLoggedFrame) {
@@ -132,10 +140,10 @@ final class NekoCapAssLayer extends View {
             }
         } else {
             spare = target;
-            if (result != 0) front = null;
+            if (result != AssSession.UNCHANGED) front = null;
             if (result < 0) NekoCap.trace("ass-frame-rejected");
         }
-        if (result != 0) invalidate();
+        if (result != AssSession.UNCHANGED) invalidate();
     }
 
     void release() {
