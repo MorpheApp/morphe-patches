@@ -29,6 +29,7 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
@@ -90,6 +91,12 @@ public final class CopyTranscriptPatch {
     private static final String COPY_ICON = USE_EXPERIMENTAL_ICONS
             ? "yt_outline_experimental_copy_vd_theme_24"
             : "yt_outline_copy_black_24";
+
+    /**
+     * If the captions of the options sheet are loading, so a second long press does not open
+     * a second sheet. Only used on the main thread.
+     */
+    private static boolean loadingOptionsSheet;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -167,7 +174,7 @@ public final class CopyTranscriptPatch {
         }
         button.setOnClickListener(view -> copyTranscript());
         button.setOnLongClickListener(view -> {
-            showOptionsSheet(view.getContext());
+            showOptionsSheet(view);
             return true;
         });
 
@@ -304,25 +311,55 @@ public final class CopyTranscriptPatch {
 
     /**
      * Opens a sheet with the options of one copy, which do not change the settings.
+     * Must be called on the main thread.
+     *
+     * @param button Copy button. The sheet is not shown if the panel is closed while the
+     *               captions load.
      */
-    private static void showOptionsSheet(Context context) {
+    private static void showOptionsSheet(View button) {
+        if (loadingOptionsSheet) return;
+        loadingOptionsSheet = true;
+
         final String videoId = VideoInformation.getVideoId();
         final List<TranscriptFormat.Chapter> headings = chapterHeadings();
         Utils.runOnBackgroundThread(() -> {
             try {
                 CaptionTrackRequest.Captions captions = CaptionTrackRequest.fetchCaptions(videoId);
                 Utils.runOnMainThread(() -> {
+                    loadingOptionsSheet = false;
+                    if (!button.isAttachedToWindow()) return;
+
                     if (captions.tracks().isEmpty()) {
                         Utils.showSnackbarShort(str("morphe_copy_transcript_empty"));
                     } else {
-                        createOptionsSheet(context, videoId, captions, headings).show();
+                        createOptionsSheet(button.getContext(), videoId, captions, headings).show();
                     }
                 });
             } catch (Exception ex) {
                 Logger.printException(() -> "showOptionsSheet failure", ex);
-                Utils.runOnMainThread(() -> Utils.showSnackbarShort(str("morphe_copy_transcript_error")));
+                Utils.runOnMainThread(() -> {
+                    loadingOptionsSheet = false;
+                    Utils.showSnackbarShort(str("morphe_copy_transcript_error"));
+                });
             }
         });
+    }
+
+    /**
+     * @return Name of the track language in the app language, such as "English (auto-generated)".
+     */
+    private static String trackName(CaptionTrackRequest.Track track) {
+        Locale appLocale = Requester.getAppLocale();
+        String language = Locale.forLanguageTag(track.languageCode()).getDisplayName(appLocale);
+        if (language.isEmpty()) {
+            language = track.languageCode();
+        } else {
+            // Such as "español", which the app shows as "Español".
+            language = language.substring(0, 1).toUpperCase(appLocale) + language.substring(1);
+        }
+        return track.automatic()
+                ? str("morphe_copy_transcript_auto_generated", language)
+                : language;
     }
 
     private static SheetBottomDialog.SlideDialog createOptionsSheet(Context context, String videoId,
@@ -356,7 +393,7 @@ public final class CopyTranscriptPatch {
             final int index = i;
             View row = createCheckedListItem(context);
             TextView text = row.findViewById(ID_MORPHE_ITEM_TEXT);
-            text.setText(tracks.get(i).name());
+            text.setText(trackName(tracks.get(i)));
             text.setTextColor(ThemeUtils.getDialogTextColor());
             ((ImageView) row.findViewById(ID_MORPHE_CHECK_ICON)).setColorFilter(ThemeUtils.getDialogTextColor());
             setChecked(row, i == selected[0]);
