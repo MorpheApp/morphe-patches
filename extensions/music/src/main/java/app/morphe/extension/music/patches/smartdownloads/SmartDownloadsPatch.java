@@ -7,72 +7,83 @@
 
 package app.morphe.extension.music.patches.smartdownloads;
 
-import static app.morphe.extension.shared.StringRef.str;
-
-import android.widget.Toast;
+import android.media.MediaMetadata;
 
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
+import app.morphe.extension.music.patches.DownloadsPatch;
+import app.morphe.extension.music.patches.downloads.InAppDownloadState;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.Offline.OfflineCommand;
-import app.morphe.extension.shared.innertube.Offline.OfflineVideoAction;
-import app.morphe.extension.shared.innertube.Offline.OfflineVideoEndpoint;
-import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 
 /**
- * Extension hooks and native offline command dispatch bridge for Smart Downloads.
+ * Injection points of Smart downloads, and the app code that saves and removes the songs.
  */
 @SuppressWarnings("unused")
-public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
+public final class SmartDownloadsPatch {
 
-    private static final int FALLBACK_REMOVE_ACTION_NUMBER = 2;
-
-    public interface CommandDispatcher {
-        void patch_resolveCommand(byte[] commandBytes);
+    /**
+     * Interface added to the command resolver of the app during patching.
+     */
+    public interface CommandResolver {
+        void patch_resolveCommand(byte[] command);
     }
 
-    public interface OfflineHandler {
-        void patch_handleOffline(byte[] commandBytes, byte[] endpointBytes);
+    /**
+     * Interface added to the download controller of songs and videos during patching.
+     */
+    public interface TrackRemover {
+        /**
+         * Removes a song or video from a saved playlist, without asking first.
+         * The app deletes the download when no saved playlist has the song anymore.
+         */
+        void patch_removeTrack(String videoId, String playlistId);
     }
 
-    private static final CopyOnWriteArrayList<WeakReference<CommandDispatcher>> dispatchers =
-            new CopyOnWriteArrayList<>();
-    private static volatile WeakReference<OfflineHandler> offlineHandlerRef = new WeakReference<>(null);
-    private static volatile boolean offlineEntered;
+    /**
+     * Saved playlist of the songs and videos that are saved on their own,
+     * which the offline video endpoint saves to.
+     */
+    private static final String SAVED_VIDEOS_PLAYLIST_ID = "PPSV";
+
+    private static volatile WeakReference<CommandResolver> commandResolverRef = new WeakReference<>(null);
+
+    /**
+     * The app creates a download controller for each user of it,
+     * and all of them remove from the same downloads.
+     */
+    @Nullable
+    private static volatile TrackRemover trackRemover;
 
     private SmartDownloadsPatch() {
     }
 
-    /** Injection point. */
-    public static void setCommandDispatcher(CommandDispatcher dispatcher) {
-        if (!Settings.SMART_DOWNLOADS_ENABLED.get()) return;
-        dispatchers.removeIf(ref -> ref.get() == null);
-        for (WeakReference<CommandDispatcher> ref : dispatchers) {
-            if (ref.get() == dispatcher) return;
+    /**
+     * Injection point.
+     * Called when the app resolves a command.
+     */
+    public static void setCommandResolver(CommandResolver resolver) {
+        if (Settings.SMART_DOWNLOADS.get() && commandResolverRef.get() != resolver) {
+            commandResolverRef = new WeakReference<>(resolver);
         }
-        dispatchers.add(new WeakReference<>(dispatcher));
     }
 
-    /** Injection point. */
-    public static void setOfflineHandler(OfflineHandler handler) {
-        if (!Settings.SMART_DOWNLOADS_ENABLED.get()) return;
-        offlineHandlerRef = new WeakReference<>(handler);
+    /**
+     * Injection point.
+     * Called when a download controller is created, which can be before Smart downloads is turned on.
+     */
+    public static void setTrackRemover(TrackRemover remover) {
+        trackRemover = remover;
     }
 
-    /** Injection point. */
-    public static void onOfflineEndpointEntered() {
-        offlineEntered = true;
-    }
-
-    /** Injection point. */
-    public static void onVideoTimeUpdate(final long currentPlaybackTimeMs) {
-        if (!Settings.SMART_DOWNLOADS_ENABLED.get()) return;
+    /**
+     * Injection point.
+     */
+    public static void onVideoTimeUpdate(long currentPlaybackTimeMs) {
+        if (!Settings.SMART_DOWNLOADS.get()) return;
         try {
             SmartDownloadsManager.getInstance().onPlaybackTick(currentPlaybackTimeMs);
         } catch (Exception ex) {
@@ -80,68 +91,80 @@ public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
         }
     }
 
-    public static boolean dispatchOfflineAdd(String videoId) {
-        OfflineCommand cmd = saveVideoCommand(videoId, List.of());
-        return dispatch(cmd.toByteArray(), cmd.getOfflineVideoEndpoint().toByteArray());
-    }
-
-    public static boolean dispatchOfflineRemove(String videoId) {
-        OfflineVideoAction removeAction = findRemoveAction();
-        if (removeAction == null) return false;
-        OfflineVideoEndpoint endpoint = OfflineVideoEndpoint.newBuilder()
-                .setVideoId(videoId)
-                .setAction(removeAction)
-                .build();
-        OfflineCommand cmd = OfflineCommand.newBuilder()
-                .setOfflineVideoEndpoint(endpoint)
-                .build();
-        return dispatch(cmd.toByteArray(), endpoint.toByteArray());
-    }
-
-    @Nullable
-    private static OfflineVideoAction findRemoveAction() {
-        for (OfflineVideoAction action : OfflineVideoAction.values()) {
-            String name = action.name();
-            if (name.contains("DELETE") || name.contains("REMOVE")) {
-                return action;
-            }
-        }
-        return OfflineVideoAction.forNumber(FALLBACK_REMOVE_ACTION_NUMBER);
-    }
-
-    private static boolean dispatch(byte[] commandBytes, byte[] endpointBytes) {
-        OfflineHandler offlineHandler = offlineHandlerRef.get();
-        if (offlineHandler == null && dispatchers.isEmpty()) {
-            return false;
-        }
+    /**
+     * Injection point.
+     */
+    public static void onSetMetadata(@Nullable MediaMetadata metadata) {
+        if (!Settings.SMART_DOWNLOADS.get() || metadata == null) return;
         try {
-            Utils.runOnMainThreadNowOrLater(() -> {
-                try {
-                    OfflineHandler direct = offlineHandlerRef.get();
-                    if (direct != null) {
-                        direct.patch_handleOffline(commandBytes, endpointBytes);
-                        return;
-                    }
-                    for (WeakReference<CommandDispatcher> ref : dispatchers) {
-                        CommandDispatcher d = ref.get();
-                        if (d == null) continue;
-                        offlineEntered = false;
-                        d.patch_resolveCommand(commandBytes);
-                        if (offlineEntered) break;
-                    }
-                } catch (Throwable ex) {
-                    Logger.printException(() -> "SmartDownloads dispatch error", ex);
-                    if (Utils.getContext() != null) {
-                        Toast.makeText(Utils.getContext(),
-                                str("morphe_smart_downloads_toast_error", ex.getClass().getSimpleName()),
-                                Toast.LENGTH_SHORT).show();
-                    }
-                }
-            });
-            return true;
+            SmartDownloadsManager.getInstance().onMetadataUpdated(metadata);
         } catch (Exception ex) {
-            Logger.printException(() -> "dispatch failure", ex);
+            Logger.printException(() -> "onSetMetadata failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onLikeClicked(@Nullable String serviceName, @Nullable String videoId) {
+        if (!Settings.SMART_DOWNLOADS.get()) return;
+        try {
+            SmartDownloadsManager.getInstance().onLikeClicked(serviceName, videoId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLikeClicked failure", ex);
+        }
+    }
+
+    /**
+     * Saves a song with the offline video endpoint of the app.
+     *
+     * @return If the save was started.
+     */
+    static boolean saveTrack(String videoId) {
+        InAppDownloadState.EndpointResolver endpointResolver = InAppDownloadState.getEndpointResolver();
+        CommandResolver commandResolver = commandResolverRef.get();
+        if (endpointResolver == null && commandResolver == null) {
             return false;
         }
+
+        byte[] command = DownloadsPatch.saveVideoCommand(videoId);
+        Utils.runOnMainThreadNowOrLater(() -> {
+            try {
+                if (endpointResolver != null) {
+                    endpointResolver.patch_resolveCommand(command);
+                } else {
+                    commandResolver.patch_resolveCommand(command);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "saveTrack failure: " + videoId, ex);
+            }
+        });
+        return true;
+    }
+
+    /**
+     * @return If the app created a download controller, which removes the songs.
+     */
+    static boolean canRemoveTracks() {
+        return trackRemover != null;
+    }
+
+    /**
+     * Removes a song that Smart downloads saved. Check {@link #canRemoveTracks()} first.
+     */
+    static void removeTrack(String videoId) {
+        TrackRemover remover = trackRemover;
+        if (remover == null) {
+            Logger.printException(() -> "No download controller to remove: " + videoId);
+            return;
+        }
+
+        Utils.runOnMainThreadNowOrLater(() -> {
+            try {
+                remover.patch_removeTrack(videoId, SAVED_VIDEOS_PLAYLIST_ID);
+            } catch (Exception ex) {
+                Logger.printException(() -> "removeTrack failure: " + videoId, ex);
+            }
+        });
     }
 }

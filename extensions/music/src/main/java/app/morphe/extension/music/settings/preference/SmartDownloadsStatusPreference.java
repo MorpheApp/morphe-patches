@@ -16,7 +16,6 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.preference.Preference;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -39,27 +38,30 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
+
+import androidx.annotation.Nullable;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
-import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadStore;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadTrack;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadWorker;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
 
 /**
- * Interactive animated Smart Cache Insights Dashboard preference.
+ * Status of Smart downloads: the tracks, an overview, the activity log and insights, and the backup.
  */
 @SuppressWarnings({"deprecation", "unused"})
-public class SmartCacheStatusPreference extends Preference {
+public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
 
     private static final int TAB_TRACKS = 0;
     private static final int TAB_OVERVIEW = 1;
@@ -95,11 +97,13 @@ public class SmartCacheStatusPreference extends Preference {
     private static final int MAX_ACTIVITY_DISPLAY = 30;
     private static final int MAX_INSIGHTS_ITEMS = 8;
 
-    public SmartCacheStatusPreference(Context context, AttributeSet attrs) {
+    public SmartDownloadsStatusPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        if (Settings.SMART_DOWNLOADS_ENABLED.get()) {
-            setSummary(SmartDownloadsManager.getInstance().getStatusSummary());
-        }
+    }
+
+    @Override
+    protected void onSmartDownloadsEnabled() {
+        setSummary(SmartDownloadsManager.getInstance().getStatusSummary());
     }
 
     @Override
@@ -121,7 +125,7 @@ public class SmartCacheStatusPreference extends Preference {
         root.setTranslationY(dp(context, SLIDE_OFFSET_DP));
 
         TextView header = new TextView(context);
-        header.setText(str("morphe_smart_downloads_header_summary",
+        header.setText(str("morphe_music_smart_downloads_header_summary",
                 manager.getStatusSummary(), manager.getPendingCount()));
         header.setTextColor(COLOR_ACCENT_GREEN);
         header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
@@ -140,7 +144,7 @@ public class SmartCacheStatusPreference extends Preference {
         controls.setPadding(0, dp(context, 6), 0, dp(context, 6));
 
         EditText searchBox = new EditText(context);
-        searchBox.setHint(str("morphe_smart_downloads_search_hint"));
+        searchBox.setHint(str("morphe_music_smart_downloads_search_hint"));
         searchBox.setHintTextColor(COLOR_HINT_TEXT);
         searchBox.setTextColor(Color.WHITE);
         searchBox.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
@@ -149,7 +153,7 @@ public class SmartCacheStatusPreference extends Preference {
         controls.addView(searchBox);
 
         Button sortBtn = new Button(context);
-        sortBtn.setText(str("morphe_smart_downloads_sort_prefix", str("morphe_smart_downloads_sort_score")));
+        sortBtn.setText(str("morphe_music_smart_downloads_sort_prefix", str("morphe_music_smart_downloads_sort_score")));
         sortBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         sortBtn.setTextColor(Color.WHITE);
         sortBtn.setAllCaps(false);
@@ -198,15 +202,15 @@ public class SmartCacheStatusPreference extends Preference {
                 default -> Double.compare(b.recommendationScore, a.recommendationScore);
             });
             adapter.notifyDataSetChanged();
-            header.setText(str("morphe_smart_downloads_header_summary",
+            header.setText(str("morphe_music_smart_downloads_header_summary",
                     manager.getStatusSummary(), manager.getPendingCount()));
             setSummary(manager.getStatusSummary());
         };
 
-        Button btnTracks = makeTabBtn(context, str("morphe_smart_downloads_tab_tracks"));
-        Button btnOverview = makeTabBtn(context, str("morphe_smart_downloads_tab_overview"));
-        Button btnActivity = makeTabBtn(context, str("morphe_smart_downloads_tab_activity"));
-        Button btnInsights = makeTabBtn(context, str("morphe_smart_downloads_tab_insights"));
+        Button btnTracks = makeTabBtn(context, str("morphe_music_smart_downloads_tab_tracks"));
+        Button btnOverview = makeTabBtn(context, str("morphe_music_smart_downloads_tab_overview"));
+        Button btnActivity = makeTabBtn(context, str("morphe_music_smart_downloads_tab_activity"));
+        Button btnInsights = makeTabBtn(context, str("morphe_music_smart_downloads_tab_insights"));
         tabRow.addView(btnTracks);
         tabRow.addView(btnOverview);
         tabRow.addView(btnActivity);
@@ -246,12 +250,12 @@ public class SmartCacheStatusPreference extends Preference {
         sortBtn.setOnClickListener(v -> {
             state[1] = (state[1] + 1) % SORT_MODE_COUNT;
             String[] names = {
-                    str("morphe_smart_downloads_sort_score"),
-                    str("morphe_smart_downloads_sort_plays"),
-                    str("morphe_smart_downloads_sort_recent"),
-                    str("morphe_smart_downloads_sort_size")
+                    str("morphe_music_smart_downloads_sort_score"),
+                    str("morphe_music_smart_downloads_sort_plays"),
+                    str("morphe_music_smart_downloads_sort_recent"),
+                    str("morphe_music_smart_downloads_sort_size")
             };
-            sortBtn.setText(str("morphe_smart_downloads_sort_prefix", names[state[1]]));
+            sortBtn.setText(str("morphe_music_smart_downloads_sort_prefix", names[state[1]]));
             refreshTracks.run();
             listView.startLayoutAnimation();
         });
@@ -271,24 +275,22 @@ public class SmartCacheStatusPreference extends Preference {
         updateTabUi.run();
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(str("morphe_smart_downloads_dashboard_title"))
+                .setTitle(str("morphe_music_smart_downloads_dashboard_title"))
                 .setView(root)
-                .setNeutralButton(str("morphe_smart_downloads_btn_backup"), (d, w) -> {
+                .setNeutralButton(str("morphe_music_smart_downloads_btn_backup"), (d, w) -> {
                     String path = manager.exportBackup();
-                    String msg = path != null
-                            ? str("morphe_smart_downloads_backup_saved", path)
-                            : str("morphe_smart_downloads_backup_failed");
-                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
+                    Utils.showToastLong(path != null
+                            ? str("morphe_music_smart_downloads_backup_saved", path)
+                            : str("morphe_music_smart_downloads_backup_failed"));
                 })
-                .setNegativeButton(str("morphe_smart_downloads_btn_restore"), (d, w) -> {
-                    SmartDownloadStore.RestoreResult res = manager.importBackupAndRevalidate();
-                    String msg = res != null
-                            ? str("morphe_smart_downloads_restore_ok", res.restoredCount, res.requeueVideoIds.size())
-                            : str("morphe_smart_downloads_restore_none");
-                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
+                .setNegativeButton(str("morphe_music_smart_downloads_btn_restore"), (d, w) -> {
+                    SmartDownloadStore.RestoreResult res = manager.importBackup();
+                    Utils.showToastLong(res != null
+                            ? str("morphe_music_smart_downloads_restore_ok", res.restoredCount, res.requeueVideoIds.size())
+                            : str("morphe_music_smart_downloads_restore_none"));
                     setSummary(manager.getStatusSummary());
                 })
-                .setPositiveButton(str("morphe_smart_downloads_btn_close"), null)
+                .setPositiveButton(str("morphe_music_smart_downloads_btn_close"), null)
                 .show();
 
         root.animate()
@@ -302,47 +304,39 @@ public class SmartCacheStatusPreference extends Preference {
     private void showTrackActions(Context context, SmartDownloadTrack track, Runnable onChanged) {
         SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
         String pinLabel = str(track.isPinned
-                ? "morphe_smart_downloads_action_unpin"
-                : "morphe_smart_downloads_action_pin");
+                ? "morphe_music_smart_downloads_action_unpin"
+                : "morphe_music_smart_downloads_action_pin");
         String protectLabel = str(track.isProtected
-                ? "morphe_smart_downloads_action_unprotect"
-                : "morphe_smart_downloads_action_protect");
+                ? "morphe_music_smart_downloads_action_unprotect"
+                : "morphe_music_smart_downloads_action_protect");
         String[] actions = {
                 pinLabel,
                 protectLabel,
-                str("morphe_smart_downloads_action_cache_now"),
-                str("morphe_smart_downloads_action_exclude"),
-                str("morphe_smart_downloads_action_delete")
+                str("morphe_music_smart_downloads_action_cache_now"),
+                str("morphe_music_smart_downloads_action_exclude"),
+                str("morphe_music_smart_downloads_action_delete")
         };
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(track.displayName())
                 .setItems(actions, (d, which) -> {
                     switch (which) {
-                        case 0 -> {
-                            final boolean p = manager.togglePin(track.videoId, track.title, track.artist);
-                            Toast.makeText(context,
-                                    str(p ? "morphe_smart_downloads_toast_pinned" : "morphe_smart_downloads_toast_unpinned"),
-                                    Toast.LENGTH_SHORT).show();
-                        }
-                        case 1 -> {
-                            final boolean pr = manager.toggleProtected(track.videoId);
-                            Toast.makeText(context,
-                                    str(pr ? "morphe_smart_downloads_toast_protected" : "morphe_smart_downloads_toast_unprotected"),
-                                    Toast.LENGTH_SHORT).show();
-                        }
+                        case 0 -> Utils.showToastShort(str(manager.togglePin(track.videoId, track.title, track.artist)
+                                ? "morphe_music_smart_downloads_toast_pinned"
+                                : "morphe_music_smart_downloads_toast_unpinned"));
+                        case 1 -> Utils.showToastShort(str(manager.toggleProtected(track.videoId)
+                                ? "morphe_music_smart_downloads_toast_protected"
+                                : "morphe_music_smart_downloads_toast_unprotected"));
                         case 2 -> {
-                            manager.requestExplicitDownload(track.videoId);
-                            Toast.makeText(context, str("morphe_smart_downloads_toast_queued_critical"), Toast.LENGTH_SHORT).show();
+                            manager.requestDownload(track.videoId);
+                            Utils.showToastShort(str("morphe_music_smart_downloads_toast_queued_critical"));
                         }
-                        case 3 -> {
-                            manager.excludeTrack(track.videoId);
-                            Toast.makeText(context, str("morphe_smart_downloads_toast_excluded"), Toast.LENGTH_SHORT).show();
-                        }
-                        case 4 -> {
-                            manager.deleteSingleTrack(track.videoId);
-                            Toast.makeText(context, str("morphe_smart_downloads_toast_deleted"), Toast.LENGTH_SHORT).show();
-                        }
+                        case 3 -> Utils.showToastShort(str(manager.excludeTrack(track.videoId)
+                                ? "morphe_music_smart_downloads_toast_excluded"
+                                : "morphe_music_smart_downloads_remove_unavailable"));
+                        case 4 -> Utils.showToastShort(str(manager.deleteTrack(track.videoId)
+                                ? "morphe_music_smart_downloads_toast_deleted"
+                                : "morphe_music_smart_downloads_remove_unavailable"));
                     }
                     onChanged.run();
                 })
@@ -369,12 +363,12 @@ public class SmartCacheStatusPreference extends Preference {
         final long usedMb = manager.getUsedStorageBytes() / BYTES_PER_MB;
         final long maxMb = manager.getMaxStorageBytes() / BYTES_PER_MB;
         final long remMb = manager.getRemainingStorageBytes() / BYTES_PER_MB;
-        final long devMb = SmartCleanupEngine.getAvailableDeviceBytes() / BYTES_PER_MB;
-        final int cleanupCount = manager.previewCleanupCandidates().size();
+        final long devMb = manager.getAvailableDeviceBytes() / BYTES_PER_MB;
+        final int cleanupCount = manager.getCleanupCandidates().size();
 
-        return str("morphe_smart_downloads_overview_text",
+        return str("morphe_music_smart_downloads_overview_text",
                 cached,
-                SmartDownloadsManager.getMaxCapacity(),
+                SmartDownloadsManager.getMaxSongs(),
                 downloading,
                 pinned,
                 prot,
@@ -383,16 +377,18 @@ public class SmartCacheStatusPreference extends Preference {
                 failed,
                 usedMb,
                 maxMb,
-                SmartDownloadsManager.getOptimizationMode(),
+                str("morphe_music_smart_downloads_storage_mode_entry_"
+                        + Settings.SMART_DOWNLOADS_STORAGE_MODE.get().name().toLowerCase(Locale.ROOT)),
                 remMb,
                 devMb,
-                SmartDownloadsManager.getCleanupMode(),
+                str("morphe_music_smart_downloads_cleanup_mode_entry_"
+                        + Settings.SMART_DOWNLOADS_CLEANUP_MODE.get().name().toLowerCase(Locale.ROOT)),
                 cleanupCount);
     }
 
     private static String buildActivityText(SmartDownloadsManager manager) {
         List<SmartDownloadStore.ActivityEvent> events = manager.getActivityLog();
-        if (events.isEmpty()) return str("morphe_smart_downloads_activity_empty");
+        if (events.isEmpty()) return str("morphe_music_smart_downloads_activity_empty");
         SimpleDateFormat fmt = new SimpleDateFormat("MM-dd HH:mm", Locale.getDefault());
         StringBuilder sb = new StringBuilder();
         final int limit = Math.min(MAX_ACTIVITY_DISPLAY, events.size());
@@ -409,7 +405,7 @@ public class SmartCacheStatusPreference extends Preference {
         final int threshold = SmartDownloadsManager.getPlayThreshold();
         StringBuilder sb = new StringBuilder();
 
-        sb.append(str("morphe_smart_downloads_insights_top")).append("\n");
+        sb.append(str("morphe_music_smart_downloads_insights_top")).append("\n");
         List<SmartDownloadTrack> byPlays = new ArrayList<>(all);
         byPlays.sort((a, b) -> Integer.compare(b.playCount, a.playCount));
         for (int i = 0; i < Math.min(MAX_INSIGHTS_ITEMS, byPlays.size()); i++) {
@@ -418,7 +414,7 @@ public class SmartCacheStatusPreference extends Preference {
                     .append(" (").append(t.playCount).append(", ").append(t.recommendationScore).append(")\n");
         }
 
-        sb.append("\n").append(str("morphe_smart_downloads_insights_approaching")).append("\n");
+        sb.append("\n").append(str("morphe_music_smart_downloads_insights_approaching")).append("\n");
         int appCount = 0;
         for (SmartDownloadTrack t : all) {
             if (!t.isCached && !t.isExcluded && t.playCount > 0 && t.playCount < threshold) {
@@ -429,13 +425,13 @@ public class SmartCacheStatusPreference extends Preference {
             }
         }
         if (appCount == 0) {
-            sb.append("- ").append(str("morphe_smart_downloads_insights_none")).append("\n");
+            sb.append("- ").append(str("morphe_music_smart_downloads_insights_none")).append("\n");
         }
 
-        sb.append("\n").append(str("morphe_smart_downloads_insights_queue")).append("\n");
+        sb.append("\n").append(str("morphe_music_smart_downloads_insights_queue")).append("\n");
         List<SmartDownloadWorker.QueueItem> q = manager.getPendingQueue();
         if (q.isEmpty()) {
-            sb.append("- ").append(str("morphe_smart_downloads_insights_queue_empty")).append("\n");
+            sb.append("- ").append(str("morphe_music_smart_downloads_insights_queue_empty")).append("\n");
         } else {
             for (SmartDownloadWorker.QueueItem item : q) {
                 sb.append("- ").append(item.videoId).append(" [P").append(item.priority)
@@ -501,6 +497,10 @@ public class SmartCacheStatusPreference extends Preference {
         private final Context context;
         private final List<SmartDownloadTrack> tracks;
         private final SmartDownloadsManager manager;
+        /**
+         * Covers that were read, or null for tracks without a cover, so the list scrolls without reading them again.
+         */
+        private final Map<String, Bitmap> thumbnails = new HashMap<>();
 
         TrackAdapter(Context context, List<SmartDownloadTrack> tracks, SmartDownloadsManager manager) {
             this.context = context;
@@ -534,11 +534,8 @@ public class SmartCacheStatusPreference extends Preference {
             thumb.setBackground(bg);
             thumb.setClipToOutline(true);
 
-            File f = manager.getThumbnailFile(t.videoId);
-            if (f != null && f.exists()) {
-                Bitmap bmp = BitmapFactory.decodeFile(f.getAbsolutePath());
-                if (bmp != null) thumb.setImageBitmap(bmp);
-            }
+            Bitmap thumbnail = getThumbnail(t.videoId);
+            if (thumbnail != null) thumb.setImageBitmap(thumbnail);
             row.addView(thumb);
 
             LinearLayout col = new LinearLayout(context);
@@ -555,15 +552,15 @@ public class SmartCacheStatusPreference extends Preference {
             col.addView(title);
 
             String statusLabel = t.isCached
-                    ? str("morphe_smart_downloads_state_cached")
+                    ? str("morphe_music_smart_downloads_state_cached")
                     : (t.isDownloading
-                        ? str("morphe_smart_downloads_state_downloading")
-                        : str("morphe_smart_downloads_state_plays", t.playCount, threshold));
+                        ? str("morphe_music_smart_downloads_state_downloading")
+                        : str("morphe_music_smart_downloads_state_plays", t.playCount, threshold));
             StringBuilder meta = new StringBuilder();
             meta.append(statusLabel).append(" - ").append(t.recommendationScore);
-            if (t.isPinned) meta.append(" - ").append(str("morphe_smart_downloads_tag_pinned"));
-            if (t.isProtected) meta.append(" - ").append(str("morphe_smart_downloads_tag_protected"));
-            if (t.isLiked) meta.append(" - ").append(str("morphe_smart_downloads_tag_liked"));
+            if (t.isPinned) meta.append(" - ").append(str("morphe_music_smart_downloads_tag_pinned"));
+            if (t.isProtected) meta.append(" - ").append(str("morphe_music_smart_downloads_tag_protected"));
+            if (t.isLiked) meta.append(" - ").append(str("morphe_music_smart_downloads_tag_liked"));
             if (!t.failureReason.isEmpty()) meta.append(" - ").append(t.failureReason);
 
             TextView sub = new TextView(context);
@@ -578,6 +575,19 @@ public class SmartCacheStatusPreference extends Preference {
 
             row.addView(col);
             return row;
+        }
+
+        @Nullable
+        private Bitmap getThumbnail(String videoId) {
+            if (thumbnails.containsKey(videoId)) {
+                return thumbnails.get(videoId);
+            }
+            File file = manager.getThumbnailFile(videoId);
+            Bitmap thumbnail = file != null && file.exists()
+                    ? BitmapFactory.decodeFile(file.getAbsolutePath())
+                    : null;
+            thumbnails.put(videoId, thumbnail);
+            return thumbnail;
         }
     }
 }

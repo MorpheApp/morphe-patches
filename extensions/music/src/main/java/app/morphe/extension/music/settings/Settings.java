@@ -28,6 +28,9 @@ import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsFormatter;
 import app.morphe.extension.music.patches.soundproof.domain.AiDetectionPolicy;
+import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
+import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
+import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.sponsorblock.MusicSponsorBlockConfig;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.DownloadMode;
@@ -542,19 +545,19 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SB_CATEGORY_MUSIC_OFFTOPIC = new StringSetting("morphe_sb_music_offtopic", SKIP_AUTOMATICALLY.morpheKeyValue, parent(SB_ENABLED));
     public static final StringSetting SB_CATEGORY_MUSIC_OFFTOPIC_COLOR = new StringSetting("morphe_sb_music_offtopic_color", "#FFFF9900", parent(SB_ENABLED));
 
-    // Smart Downloads
-    public static final BooleanSetting SMART_DOWNLOADS_ENABLED = new BooleanSetting("morphe_smart_downloads_enabled", TRUE);
-    public static final StringSetting SMART_DOWNLOADS_PLAY_THRESHOLD = new StringSetting("morphe_smart_downloads_play_threshold", "3", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final StringSetting SMART_DOWNLOADS_MAX_SONGS = new StringSetting("morphe_smart_downloads_max_songs", "60", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final StringSetting SMART_DOWNLOADS_MAX_STORAGE_MB = new StringSetting("morphe_smart_downloads_max_storage_mb", "1024", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final StringSetting SMART_DOWNLOADS_OPTIMIZATION_MODE = new StringSetting("morphe_smart_downloads_optimization_mode", "balanced", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final StringSetting SMART_DOWNLOADS_CLEANUP_MODE = new StringSetting("morphe_smart_downloads_cleanup_mode", "auto", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final StringSetting SMART_DOWNLOADS_INACTIVITY_DAYS = new StringSetting("morphe_smart_downloads_inactivity_days", "14", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final StringSetting SMART_DOWNLOADS_REPERSONALIZE_DAYS = new StringSetting("morphe_smart_downloads_repersonalize_days", "0", false, parent(SMART_DOWNLOADS_ENABLED));
-    public static final BooleanSetting SMART_DOWNLOADS_WIFI_ONLY = new BooleanSetting("morphe_smart_downloads_wifi_only", TRUE, parent(SMART_DOWNLOADS_ENABLED));
-    public static final BooleanSetting SMART_DOWNLOADS_LIKE_BOOST = new BooleanSetting("morphe_smart_downloads_like_boost", TRUE, parent(SMART_DOWNLOADS_ENABLED));
-    public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS_ENABLED));
-   
+    // Smart downloads
+    public static final BooleanSetting SMART_DOWNLOADS = new BooleanSetting("morphe_music_smart_downloads", FALSE);
+    public static final IntegerSetting SMART_DOWNLOADS_PLAY_THRESHOLD = new IntegerSetting("morphe_music_smart_downloads_play_threshold", 3, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_MAX_SONGS = new IntegerSetting("morphe_music_smart_downloads_max_songs", 60, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_MAX_STORAGE = new IntegerSetting("morphe_music_smart_downloads_max_storage", 1000, parent(SMART_DOWNLOADS));
+    public static final EnumSetting<StorageMode> SMART_DOWNLOADS_STORAGE_MODE = new EnumSetting<>("morphe_music_smart_downloads_storage_mode", StorageMode.BALANCED, parent(SMART_DOWNLOADS));
+    public static final EnumSetting<CleanupMode> SMART_DOWNLOADS_CLEANUP_MODE = new EnumSetting<>("morphe_music_smart_downloads_cleanup_mode", CleanupMode.AUTOMATIC, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_INACTIVITY_DAYS = new IntegerSetting("morphe_music_smart_downloads_inactivity_days", 14, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_RESET_DAYS = new IntegerSetting("morphe_music_smart_downloads_reset_days", 0, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_WIFI_ONLY = new BooleanSetting("morphe_music_smart_downloads_wifi_only", TRUE, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_LIKE_BOOST = new BooleanSetting("morphe_music_smart_downloads_like_boost", TRUE, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
+
     // Video
     public static final BooleanSetting VIDEO_EFFECT_MENU = new BooleanSetting("morphe_music_video_effect_menu", TRUE);
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST = new BooleanSetting("morphe_remember_video_quality_last_selected_toast", TRUE, false, parent(REMEMBER_VIDEO_QUALITY_LAST_SELECTED));
@@ -637,6 +640,10 @@ public class Settings extends SharedYouTubeSettings {
                 30, 95, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(LASTFM_DELAY_SECONDS,
                 30, 360, 10, "s"));
+        SeekBarPreference.register(new SeekBarConfig(SMART_DOWNLOADS_MAX_SONGS,
+                SmartDownloadsManager.MIN_MAX_SONGS, 1000, 10, ""));
+        SeekBarPreference.register(new SeekBarConfig(SMART_DOWNLOADS_MAX_STORAGE,
+                SmartDownloadsManager.MIN_MAX_STORAGE_MB, 20000, 250, " MB"));
         SeekBarPreference.register(new SeekBarConfig(SOUNDPROOF_MINIMUM_AI_PERCENT,
                 5, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(SOUNDPROOF_MINIMUM_VOTES,

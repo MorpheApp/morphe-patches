@@ -10,7 +10,7 @@ package app.morphe.extension.music.patches.smartdownloads;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Deterministic on-device recommendation and retention scoring engine (0 to 100).
+ * Scores how often and how recently a song is played, from 0 to 100.
  */
 public final class SmartScoringEngine {
 
@@ -37,7 +37,7 @@ public final class SmartScoringEngine {
     private SmartScoringEngine() {
     }
 
-    public static double computeRecommendationScore(SmartDownloadTrack track, final long nowMs) {
+    static double computeRecommendationScore(SmartDownloadTrack track, final long nowMs) {
         final double frequencyScore = Math.min(MAX_SCORE, track.playCount * FREQUENCY_STEP);
 
         final double daysSinceLastPlay = track.lastPlayedMs > 0L
@@ -57,10 +57,7 @@ public final class SmartScoringEngine {
         return Math.round(clamped * SCORE_ROUND_SCALE) / SCORE_ROUND_SCALE;
     }
 
-    public static int computePriority(SmartDownloadTrack track, final boolean explicitUserRequest, final int playThreshold) {
-        if (explicitUserRequest) {
-            return SmartDownloadTrack.PRIORITY_CRITICAL;
-        }
+    static int computePriority(SmartDownloadTrack track, int playThreshold) {
         if (track.recommendationScore >= HIGH_SCORE_THRESHOLD
                 || (track.isLiked && track.playCount >= playThreshold)
                 || track.activeDayCount >= HIGH_CONSISTENCY_DAYS) {
@@ -72,13 +69,15 @@ public final class SmartScoringEngine {
         return SmartDownloadTrack.PRIORITY_NORMAL;
     }
 
-    public static double computeRetentionScore(SmartDownloadTrack track, final long nowMs) {
+    /**
+     * @return How valuable it is to keep the downloaded song, from its current recommendation score.
+     */
+    static double computeRetentionScore(SmartDownloadTrack track) {
         if (track.isEvictionProtected()) {
             return Double.MAX_VALUE;
         }
-        final double rec = computeRecommendationScore(track, nowMs);
-        final double likeBonus = track.isLiked ? RETENTION_LIKE_BONUS : 0.0;
+        final double likeBonus = track.isLiked ? RETENTION_LIKE_BONUS : 0;
         final double playBonus = Math.min(RETENTION_PLAY_CAP, track.playCount * RETENTION_PLAY_STEP);
-        return rec + likeBonus + playBonus;
+        return track.recommendationScore + likeBonus + playBonus;
     }
 }

@@ -266,3 +266,44 @@ internal object MusicVideoAlreadySavedFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;")
     )
 )
+
+private const val REMOVE_OFFLINE_TRACK_STRING = "Couldn't delete single track through orchestration: %s"
+
+/**
+ * Matches {@code MusicTrackDownloadController.removeSingleTrack(String, String)}.
+ * Removes a saved song or video, after any prompt is confirmed.
+ */
+internal object MusicRemoveOfflineTrackFingerprint : Fingerprint(
+    returnType = "L",
+    parameters = listOf(
+        "Ljava/lang/String;", // Video ID
+        "Ljava/lang/String;"
+    ),
+    filters = listOf(
+        string(REMOVE_OFFLINE_TRACK_STRING)
+    )
+)
+
+/**
+ * Removes a saved song or video with its own copy of the code of [MusicRemoveOfflineTrackFingerprint].
+ * Returns early without removing it if the app cannot remove it right now.
+ */
+internal object MusicRemoveOfflineTrackActionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"), // Video ID
+    filters = listOf(
+        opcode(Opcode.RETURN_VOID), // Early return.
+        string(REMOVE_OFFLINE_TRACK_STRING)
+    )
+)
+
+/**
+ * Constructor of the class of [MusicRemoveOfflineTrackFingerprint].
+ */
+internal object MusicRemoveOfflineTrackConstructorFingerprint : Fingerprint(
+    classFingerprint = MusicRemoveOfflineTrackFingerprint,
+    name = "<init>",
+    filters = listOf(
+        opcode(Opcode.RETURN_VOID)
+    )
+)

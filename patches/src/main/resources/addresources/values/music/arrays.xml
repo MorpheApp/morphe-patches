@@ -403,86 +403,58 @@
     </string-array>
 
     <!-- interaction.downloads.smartDownloadsPatch -->
-    <string-array name="morphe_smart_downloads_play_threshold_entries">
-        <item>3 plays (Default)</item>
-        <item>4 plays</item>
-        <item>5 plays</item>
+    <string-array name="morphe_music_smart_downloads_play_threshold_entries">
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_3</item>
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_4</item>
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_5</item>
     </string-array>
-    <string-array name="morphe_smart_downloads_play_threshold_entry_values">
+    <string-array name="morphe_music_smart_downloads_play_threshold_entry_values">
         <item>3</item>
         <item>4</item>
         <item>5</item>
     </string-array>
 
-    <string-array name="morphe_smart_downloads_max_songs_entries">
-        <item>40 songs (Minimum)</item>
-        <item>60 songs (Default)</item>
-        <item>100 songs</item>
-        <item>Custom…</item>
+    <string-array name="morphe_music_smart_downloads_storage_mode_entries">
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_save_storage</item>
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_balanced</item>
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_keep_more_songs</item>
     </string-array>
-    <string-array name="morphe_smart_downloads_max_songs_entry_values">
-        <item>40</item>
-        <item>60</item>
-        <item>100</item>
-        <item>custom</item>
+    <string-array name="morphe_music_smart_downloads_storage_mode_entry_values">
+        <item>SAVE_STORAGE</item>
+        <item>BALANCED</item>
+        <item>KEEP_MORE_SONGS</item>
     </string-array>
 
-    <string-array name="morphe_smart_downloads_max_storage_mb_entries">
-        <item>250 MB</item>
-        <item>500 MB</item>
-        <item>1 GB (Default)</item>
-        <item>2 GB</item>
-        <item>Custom…</item>
+    <string-array name="morphe_music_smart_downloads_cleanup_mode_entries">
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_automatic</item>
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_manual</item>
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_never</item>
     </string-array>
-    <string-array name="morphe_smart_downloads_max_storage_mb_entry_values">
-        <item>250</item>
-        <item>500</item>
-        <item>1024</item>
-        <item>2048</item>
-        <item>custom</item>
+    <string-array name="morphe_music_smart_downloads_cleanup_mode_entry_values">
+        <item>AUTOMATIC</item>
+        <item>MANUAL</item>
+        <item>NEVER</item>
     </string-array>
 
-    <string-array name="morphe_smart_downloads_optimization_mode_entries">
-        <item>Conservative</item>
-        <item>Balanced (Default)</item>
-        <item>Maximum</item>
+    <string-array name="morphe_music_smart_downloads_inactivity_days_entries">
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_7</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_14</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_30</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_never</item>
     </string-array>
-    <string-array name="morphe_smart_downloads_optimization_mode_entry_values">
-        <item>conservative</item>
-        <item>balanced</item>
-        <item>maximum</item>
-    </string-array>
-
-    <string-array name="morphe_smart_downloads_cleanup_mode_entries">
-        <item>Automatic (Default)</item>
-        <item>Manual only</item>
-        <item>Never</item>
-    </string-array>
-    <string-array name="morphe_smart_downloads_cleanup_mode_entry_values">
-        <item>auto</item>
-        <item>manual</item>
-        <item>never</item>
-    </string-array>
-
-    <string-array name="morphe_smart_downloads_inactivity_days_entries">
-        <item>After 7 days</item>
-        <item>After 14 days (Default)</item>
-        <item>After 30 days</item>
-        <item>Never</item>
-    </string-array>
-    <string-array name="morphe_smart_downloads_inactivity_days_entry_values">
+    <string-array name="morphe_music_smart_downloads_inactivity_days_entry_values">
         <item>7</item>
         <item>14</item>
         <item>30</item>
         <item>0</item>
     </string-array>
 
-    <string-array name="morphe_smart_downloads_repersonalize_days_entries">
-        <item>Off (Default)</item>
-        <item>Every 1 Month (30 days)</item>
-        <item>Every 2 Months (60 days)</item>
+    <string-array name="morphe_music_smart_downloads_reset_days_entries">
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_off</item>
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_30</item>
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_60</item>
     </string-array>
-    <string-array name="morphe_smart_downloads_repersonalize_days_entry_values">
+    <string-array name="morphe_music_smart_downloads_reset_days_entry_values">
         <item>0</item>
         <item>30</item>
         <item>60</item>

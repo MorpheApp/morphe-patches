@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Bitmap;
 import android.os.Environment;
+import android.util.AtomicFile;
 
 import androidx.annotation.Nullable;
 
@@ -22,33 +23,30 @@ import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Thread-safe persistent JSON store for Smart Downloads metadata, thumbnails, and activity logs.
+ * Saves the tracks of Smart downloads, their covers, and the activity log, in the app files.
+ * The tracks are kept as JSON, which is written on every change.
  */
 public final class SmartDownloadStore {
 
-    public static final int BACKUP_SCHEMA_VERSION = 3;
+    private static final int BACKUP_SCHEMA_VERSION = 3;
     private static final int MAX_ACTIVITY_EVENTS = 60;
-    private static final int THUMBNAIL_SIZE_PX = 120;
     private static final int THUMBNAIL_JPEG_QUALITY = 82;
     private static final int BACKUP_JSON_INDENT = 2;
 
     private static final String DIR_NAME = "SmartDownloads";
     private static final String THUMBS_DIR = "thumbs";
     private static final String INDEX_FILE = "index.json";
-    private static final String BACKUP_FILE = "Morphe_SmartCache_Backup.json";
+    private static final String BACKUP_FILE = "Morphe_SmartDownloads_Backup.json";
 
     public static final class ActivityEvent {
         public final String type;
@@ -98,20 +96,19 @@ public final class SmartDownloadStore {
 
     private final Map<String, SmartDownloadTrack> tracks = new HashMap<>();
     private final List<ActivityEvent> activityLog = new ArrayList<>();
-    private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private long lastPersonalizationResetMs;
     private boolean loaded;
 
-    public synchronized void ensureLoaded() {
+    private void ensureLoaded() {
         if (loaded) return;
         loaded = true;
-        File file = indexFile();
-        if (file == null || !file.exists()) {
+        AtomicFile file = indexFile();
+        if (file == null || !file.getBaseFile().exists()) {
             lastPersonalizationResetMs = System.currentTimeMillis();
             return;
         }
         try {
-            String json = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            String json = new String(file.readFully(), StandardCharsets.UTF_8);
             if (json.isEmpty()) return;
             JSONObject root = new JSONObject(json);
             lastPersonalizationResetMs = root.optLong("lastPersonalizationResetMs", System.currentTimeMillis());
@@ -135,30 +132,28 @@ public final class SmartDownloadStore {
         }
     }
 
-    public void saveThumbnailAsync(String videoId, Bitmap bitmap) {
-        File thumb = getThumbnailFile(videoId);
-        if (thumb == null || thumb.exists()) return;
-        Bitmap copy = bitmap.copy(Bitmap.Config.ARGB_8888, false);
-        if (copy == null) return;
-        ioExecutor.submit(() -> {
-            try {
-                Bitmap scaled = Bitmap.createScaledBitmap(copy, THUMBNAIL_SIZE_PX, THUMBNAIL_SIZE_PX, true);
-                try (FileOutputStream fos = new FileOutputStream(thumb)) {
-                    scaled.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_JPEG_QUALITY, fos);
-                }
-                if (scaled != copy) scaled.recycle();
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "SmartDownloadStore: thumb save failed", ex);
-            } finally {
-                copy.recycle();
-            }
-        });
+    /**
+     * Saves the cover of a track, if the track is known and has no cover yet.
+     */
+    public void saveThumbnail(String videoId, Bitmap thumbnail) {
+        synchronized (this) {
+            ensureLoaded();
+            if (!tracks.containsKey(videoId)) return;
+        }
+        File file = getThumbnailFile(videoId);
+        if (file == null || file.exists()) return;
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            thumbnail.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_JPEG_QUALITY, out);
+        } catch (Exception ex) {
+            Logger.printException(() -> "saveThumbnail failure: " + videoId, ex);
+        }
     }
 
     @Nullable
     public File getThumbnailFile(String videoId) {
-        if (Utils.getContext() == null) return null;
-        File dir = new File(new File(Utils.getContext().getFilesDir(), DIR_NAME), THUMBS_DIR);
+        File storeDir = storeDirectory();
+        if (storeDir == null) return null;
+        File dir = new File(storeDir, THUMBS_DIR);
         if (!dir.exists() && !dir.mkdirs()) return null;
         return new File(dir, videoId + ".jpg");
     }
@@ -170,9 +165,13 @@ public final class SmartDownloadStore {
         }
     }
 
+    /**
+     * Updates the title and artist of a track, if the track is known.
+     */
     public synchronized void updateMetadata(String videoId, @Nullable String title, @Nullable String artist) {
         ensureLoaded();
-        SmartDownloadTrack track = getOrCreateLocked(videoId, System.currentTimeMillis());
+        SmartDownloadTrack track = tracks.get(videoId);
+        if (track == null) return;
         boolean changed = false;
         if (title != null && !title.isBlank() && !title.equals(track.title)) {
             track.title = title;
@@ -224,7 +223,7 @@ public final class SmartDownloadStore {
         if (track == null) return;
         track.priorityLevel = priority;
         addActivityLocked("QUALIFIED", videoId, track.displayName(),
-                str("morphe_smart_downloads_activity_score", track.recommendationScore),
+                str("morphe_music_smart_downloads_activity_score", track.recommendationScore),
                 System.currentTimeMillis());
         saveLocked();
     }
@@ -249,7 +248,7 @@ public final class SmartDownloadStore {
         track.failureReason = "";
         track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, nowMs);
         addActivityLocked("CACHED", videoId, track.displayName(),
-                str("morphe_smart_downloads_activity_verified"), nowMs);
+                str("morphe_music_smart_downloads_activity_verified"), nowMs);
         saveLocked();
     }
 
@@ -263,10 +262,6 @@ public final class SmartDownloadStore {
         track.failureReason = reason;
         addActivityLocked("FAILED", videoId, track.displayName(), reason, System.currentTimeMillis());
         saveLocked();
-    }
-
-    public synchronized void markEvicted(String videoId) {
-        markEvicted(videoId, str("morphe_smart_downloads_activity_auto_cleanup"));
     }
 
     public synchronized void markEvicted(String videoId, String reason) {
@@ -290,7 +285,7 @@ public final class SmartDownloadStore {
         if (removed != null) {
             deleteThumbnail(videoId);
             addActivityLocked("REMOVED", videoId, removed.displayName(),
-                    str("morphe_smart_downloads_activity_removed_user"), System.currentTimeMillis());
+                    str("morphe_music_smart_downloads_activity_removed_user"), System.currentTimeMillis());
             saveLocked();
         }
     }
@@ -306,7 +301,7 @@ public final class SmartDownloadStore {
             track.isExcluded = true;
             track.cachedAtMs = 0L;
             addActivityLocked("REMOVED", videoId, track.displayName(),
-                    str("morphe_smart_downloads_activity_excluded_user"), System.currentTimeMillis());
+                    str("morphe_music_smart_downloads_activity_excluded_user"), System.currentTimeMillis());
             saveLocked();
         }
     }
@@ -383,27 +378,6 @@ public final class SmartDownloadStore {
         return list;
     }
 
-    public synchronized List<SmartDownloadTrack> getCachedUnpinnedLruOrder() {
-        ensureLoaded();
-        List<SmartDownloadTrack> list = new ArrayList<>();
-        for (SmartDownloadTrack t : tracks.values()) {
-            if (t.isCached && !t.isEvictionProtected()) list.add(copyOf(t));
-        }
-        list.sort(Comparator.comparingLong(t -> t.lastPlayedMs));
-        return list;
-    }
-
-    public synchronized List<SmartDownloadTrack> getInactiveCachedTracks(final long cutoffMs) {
-        ensureLoaded();
-        List<SmartDownloadTrack> list = new ArrayList<>();
-        for (SmartDownloadTrack t : tracks.values()) {
-            if (t.isCached && !t.isEvictionProtected() && t.lastPlayedMs > 0L && t.lastPlayedMs < cutoffMs) {
-                list.add(copyOf(t));
-            }
-        }
-        return list;
-    }
-
     public synchronized List<ActivityEvent> getActivityLog() {
         ensureLoaded();
         return new ArrayList<>(activityLog);
@@ -412,6 +386,26 @@ public final class SmartDownloadStore {
     public synchronized long getLastPersonalizationResetMs() {
         ensureLoaded();
         return lastPersonalizationResetMs;
+    }
+
+    /**
+     * Forgets the tracks that were not played since the cutoff and are not downloaded,
+     * so the store does not keep every song that was ever played.
+     */
+    public synchronized void removeStaleTracks(long cutoffMs) {
+        ensureLoaded();
+        boolean changed = false;
+        Iterator<SmartDownloadTrack> iterator = tracks.values().iterator();
+        while (iterator.hasNext()) {
+            SmartDownloadTrack track = iterator.next();
+            if (!track.isCached && !track.isDownloading && !track.isEvictionProtected()
+                    && !track.isLiked && !track.isExcluded && track.lastPlayedMs < cutoffMs) {
+                deleteThumbnail(track.videoId);
+                iterator.remove();
+                changed = true;
+            }
+        }
+        if (changed) saveLocked();
     }
 
     public synchronized List<String> clearNonPinned(final long nowMs) {
@@ -427,8 +421,8 @@ public final class SmartDownloadStore {
         }
         lastPersonalizationResetMs = nowMs;
         addActivityLocked("REMOVED", "",
-                str("morphe_smart_downloads_activity_reset_title"),
-                str("morphe_smart_downloads_activity_reset_detail"),
+                str("morphe_music_smart_downloads_activity_reset_title"),
+                str("morphe_music_smart_downloads_activity_reset_detail"),
                 nowMs);
         saveLocked();
         return toDelete;
@@ -491,8 +485,8 @@ public final class SmartDownloadStore {
                 restored++;
             }
             addActivityLocked("QUALIFIED", "",
-                    str("morphe_smart_downloads_activity_restored_title"),
-                    str("morphe_smart_downloads_activity_restored_detail", restored, requeue.size()),
+                    str("morphe_music_smart_downloads_activity_restored_title"),
+                    str("morphe_music_smart_downloads_activity_restored_detail", restored, requeue.size()),
                     now);
             saveLocked();
             return new RestoreResult(restored, requeue);
@@ -503,7 +497,7 @@ public final class SmartDownloadStore {
     }
 
     @Nullable
-    public File backupFile() {
+    private static File backupFile() {
         if (Utils.getContext() == null) return null;
         File outDir = Utils.getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         if (outDir == null) return null;
@@ -544,28 +538,32 @@ public final class SmartDownloadStore {
     }
 
     private void saveLocked() {
-        File file = indexFile();
+        AtomicFile file = indexFile();
         if (file == null) return;
-        File temp = new File(file.getParentFile(), INDEX_FILE + ".tmp");
+        FileOutputStream out = null;
         try {
-            String json = buildIndexJsonLocked().toString();
-            Files.write(temp.toPath(), json.getBytes(StandardCharsets.UTF_8));
-            if (file.exists()) Utils.deleteQuietly(file);
-            if (!temp.renameTo(file)) {
-                Files.write(file.toPath(), json.getBytes(StandardCharsets.UTF_8));
-                Utils.deleteQuietly(temp);
-            }
+            byte[] json = buildIndexJsonLocked().toString().getBytes(StandardCharsets.UTF_8);
+            out = file.startWrite();
+            out.write(json);
+            file.finishWrite(out);
         } catch (Exception ex) {
-            Logger.printException(() -> "SmartDownloadStore: failed to save index.json", ex);
+            if (out != null) file.failWrite(out);
+            Logger.printException(() -> "saveLocked failure", ex);
         }
     }
 
     @Nullable
-    private File indexFile() {
+    private static AtomicFile indexFile() {
+        File dir = storeDirectory();
+        return dir == null ? null : new AtomicFile(new File(dir, INDEX_FILE));
+    }
+
+    @Nullable
+    private static File storeDirectory() {
         if (Utils.getContext() == null) return null;
         File dir = new File(Utils.getContext().getFilesDir(), DIR_NAME);
         if (!dir.exists() && !dir.mkdirs()) return null;
-        return new File(dir, INDEX_FILE);
+        return dir;
     }
 
     private static SmartDownloadTrack copyOf(SmartDownloadTrack src) {
