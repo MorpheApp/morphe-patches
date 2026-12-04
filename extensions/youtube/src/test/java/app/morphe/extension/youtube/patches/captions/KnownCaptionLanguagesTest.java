@@ -1,10 +1,23 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.OFF;
+import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.ON;
+import static app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility.UNSET;
 import static app.morphe.extension.youtube.patches.captions.KnownCaptionLanguages.confirmedTrack;
 import static app.morphe.extension.youtube.patches.captions.KnownCaptionLanguages.matches;
 import static app.morphe.extension.youtube.patches.captions.KnownCaptionLanguages.selectionNonce;
-import static org.junit.Assert.*;
 
 import org.junit.Test;
 

@@ -1,3 +1,11 @@
+/*
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.patches.captions;
 
 import android.os.SystemClock;

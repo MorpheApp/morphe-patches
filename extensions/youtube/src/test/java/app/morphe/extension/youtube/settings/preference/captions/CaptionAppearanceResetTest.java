@@ -1,7 +1,18 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.settings.preference.captions;
 
-import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field.*;
 import static org.junit.Assert.assertEquals;
+import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field.FONT;
+import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field.LINE_OPACITY;
+import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field.TEXT_OPACITY;
+import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field.WINDOW_COLOR;
+import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.Field.WINDOW_OPACITY;
 
 import org.junit.Test;
 
