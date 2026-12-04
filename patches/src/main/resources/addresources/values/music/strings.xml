@@ -1166,10 +1166,9 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_smart_loudness_gain_warning">A boost above +3 dB can distort. The current maximum boost is +%1$d dB</string>
     <string name="morphe_music_smart_loudness_auto_limit">Reduce distortion automatically</string>
     <string name="morphe_music_smart_loudness_auto_limit_summary">Limits the boost to +2 dB. A higher boost without this needs to be confirmed</string>
-    <string name="morphe_music_smart_loudness_song_boost_title">Song Volume Boost</string>
-    <string name="morphe_music_smart_loudness_song_boost_value">Song Volume Boost %1$d%% (+%2$.2f dB requested)</string>
-    <string name="morphe_music_smart_loudness_song_boost_summary">100% requests twice the signal amplitude on supported local audio sessions. Gain added after the limiter can clip. Crossfade can lower the output. While active, Song Volume Boost replaces positive gain from the loudness target.</string>
-    <string name="morphe_music_smart_loudness_song_boost_warning">Request +%1$d%% signal amplitude? Post-gain can clip. High volume can permanently damage your hearing, damage speakers or headphones, and shorten their lifespan.</string>
-    <string name="morphe_music_smart_loudness_song_boost_confirm">Yes, I confirm</string>
     <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$d dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
+    <string name="morphe_music_smart_loudness_song_boost">Song volume boost</string>
+    <string name="morphe_music_smart_loudness_song_boost_value">+%1$d%% (+%2$.1f dB)</string>
+    <string name="morphe_music_smart_loudness_song_boost_summary">Raises the volume of all songs, up to twice the amplitude (+6 dB). Loud parts are compressed</string>
+    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %1$d%%? Loud parts are compressed, but the audio can still distort. High volume can damage your hearing, speakers and headphones.</string>
 </resources>

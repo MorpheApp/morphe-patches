@@ -43,30 +43,22 @@ public class SmartLoudnessTest {
     }
 
     @Test
-    public void songBoostMapsSliderToPostGain() {
-        assertEquals(0, SmartLoudnessPatch.postGainMb(0));
-        assertEquals(83, SmartLoudnessPatch.postGainMb(10));
-        assertEquals(158, SmartLoudnessPatch.postGainMb(20));
-        assertEquals(352, SmartLoudnessPatch.postGainMb(50));
-        assertEquals(602, SmartLoudnessPatch.postGainMb(100));
-        assertEquals(602, SmartLoudnessPatch.postGainMb(110));
-        assertEquals(0, SmartLoudnessPatch.postGainMb(-5));
-        for (int percent = 1; percent <= 100; percent++) {
-            assertTrue(SmartLoudnessPatch.postGainMb(percent) > SmartLoudnessPatch.postGainMb(percent - 1));
-        }
+    public void songBoostRaisesTheAmplitudeByThePercentage() {
+        assertEquals(0.0f, SmartLoudnessPatch.songBoostDb(0), 0.0f);
+        assertEquals(scale(SmartLoudnessPatch.songBoostDb(50)), 1.5, EPSILON);
+        assertEquals(scale(SmartLoudnessPatch.songBoostDb(100)), 2.0, EPSILON);
     }
 
     @Test
-    public void songBoostGainRampsTowardTheCurrentTarget() {
-        assertEquals(25, SmartLoudnessPatch.nextGainMb(0, 602));
-        assertEquals(602, SmartLoudnessPatch.nextGainMb(600, 602));
-        assertEquals(577, SmartLoudnessPatch.nextGainMb(602, 0));
-        assertEquals(15, SmartLoudnessPatch.nextGainMb(0, 15));
-        assertEquals(125, SmartLoudnessPatch.nextGainMb(150, 0));
-        assertEquals(125, SmartLoudnessPatch.nextGainMb(150, 70));
-        assertEquals(70, SmartLoudnessPatch.nextGainMb(75, 70));
-        assertEquals(0, SmartLoudnessPatch.nextGainMb(15, 0));
-        assertEquals(300, SmartLoudnessPatch.nextGainMb(300, 300));
+    public void clampsSavedSongBoost() {
+        try {
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(-5);
+            assertEquals(0, SmartLoudnessPatch.songBoostPercent());
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(150);
+            assertEquals(100, SmartLoudnessPatch.songBoostPercent());
+        } finally {
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(0);
+        }
     }
 
     @Test
@@ -222,6 +214,26 @@ public class SmartLoudnessTest {
     }
 
     @Test
+    public void songBoostOffsetsTheTargetReduction() {
+        var track = new TestTrack(8);
+        Object sink = new Object();
+        try {
+            Settings.SMART_LOUDNESS.save(true);
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(26);
+            SmartLoudnessPatch.onNormalization(player(sink), -9.0f, 0.0f, 2);
+            assertTrue(SmartLoudnessPatch.setVolume(sink, track, 0.5f));
+            assertEquals(0.5 * scale(-5) * 1.26, track.volume, EPSILON);
+
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(0);
+            assertEquals(0.5 * scale(-5), track.volume, EPSILON);
+        } finally {
+            SmartLoudnessPatch.releaseAudioTrack(track);
+            Settings.SMART_LOUDNESS_SONG_BOOST.save(0);
+            Settings.SMART_LOUDNESS.save(false);
+        }
+    }
+
+    @Test
     public void rendererAndAudioTrackShareNormalizationThroughSinkDelegates() {
         var track = new TestTrack(6);
         Object sink = new Object();
@@ -285,7 +297,7 @@ public class SmartLoudnessTest {
         return () -> new Object[]{(SmartLoudnessPatch.RendererAccess) () -> sink};
     }
 
-    private static double scale(int db) {
+    private static double scale(double db) {
         return Math.pow(10.0, db / 20.0);
     }
 
