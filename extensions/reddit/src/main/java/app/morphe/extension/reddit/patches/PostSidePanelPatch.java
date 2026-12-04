@@ -173,19 +173,25 @@ public final class PostSidePanelPatch {
         return false; // Modified during patching.
     }
 
-    private static Presentation getPresentation(Object postScreen) {
+    private static Presentation getPresentation(Object screen) {
+        final boolean sidePanel = Settings.POST_SIDE_PANEL.get();
+        final boolean bottomSheet = Settings.POST_BOTTOM_SHEET.get();
+        if (!sidePanel && !bottomSheet) {
+            return Presentation.FULL_SCREEN;
+        }
+
         synchronized (screenPresentations) {
-            Presentation presentation = screenPresentations.get(postScreen);
+            Presentation presentation = screenPresentations.get(screen);
             if (presentation == null) {
-                if (Settings.POST_SIDE_PANEL.get() && Utils.isTablet() && Utils.getContext().getResources()
+                if (sidePanel && Utils.isTablet() && Utils.getContext().getResources()
                         .getConfiguration().screenWidthDp >= MIN_WINDOW_WIDTH_DP) {
                     presentation = Presentation.PANEL;
-                } else if (Settings.POST_BOTTOM_SHEET.get()) {
+                } else if (bottomSheet) {
                     presentation = Presentation.SHEET;
                 } else {
                     presentation = Presentation.FULL_SCREEN;
                 }
-                screenPresentations.put(postScreen, presentation);
+                screenPresentations.put(screen, presentation);
             }
             return presentation;
         }
@@ -219,6 +225,9 @@ public final class PostSidePanelPatch {
         }
     }
 
+    /**
+     * Marks a profile screen opened from the top bar profile button of "Hide navigation buttons".
+     */
     public static void setOpenedFromProfileButton(Object profileScreen) {
         synchronized (profileButtonScreens) {
             profileButtonScreens.put(profileScreen, Boolean.TRUE);
@@ -253,11 +262,11 @@ public final class PostSidePanelPatch {
      */
     public static boolean pushAsMainScreen(boolean main) {
         try {
-            if (!main) {
-                return false;
-            }
             WeakReference<View> panelViewRef = profilePanelView;
-            View panelView = panelViewRef == null ? null : panelViewRef.get();
+            if (!main || panelViewRef == null) {
+                return main;
+            }
+            View panelView = panelViewRef.get();
             return panelView == null || !panelView.isAttachedToWindow();
         } catch (Exception ex) {
             Logger.printException(() -> "pushAsMainScreen failure", ex);
@@ -281,15 +290,16 @@ public final class PostSidePanelPatch {
     public static void onScreenViewCreated(Object screen, View screenView) {
         try {
             Presentation presentation = getStoredPresentation(screen);
-            if ((presentation == Presentation.PANEL || presentation == Presentation.SHEET)
-                    && isOpenedFromProfileButton(screen)) {
-                profilePanelView = new WeakReference<>(screenView);
-            }
-            if (presentation == Presentation.SHEET) {
-                setupBottomSheet((ModalBackdropView) screenView);
+            if (presentation == null || presentation == Presentation.FULL_SCREEN) {
                 return;
             }
-            if (presentation != Presentation.PANEL) {
+
+            if (isOpenedFromProfileButton(screen)) {
+                profilePanelView = new WeakReference<>(screenView);
+            }
+
+            if (presentation == Presentation.SHEET) {
+                setupBottomSheet((ModalBackdropView) screenView);
                 return;
             }
 
@@ -490,13 +500,7 @@ public final class PostSidePanelPatch {
     private static void setupBottomSheet(ModalBackdropView root) {
         View sheet = root.findViewById(MODAL_BOTTOM_SHEET_LAYOUT_ID);
         ViewGroup container = root.findViewById(MODAL_CONTAINER_ID);
-        if (sheet == null || container == null) {
-            return;
-        }
-        View child = container.getChildAt(0);
-        if (child == null) {
-            return;
-        }
+        View content = container.getChildAt(0);
 
         Activity activity = RedditActivityHook.unwrapActivity(root.getContext());
         Window window = activity != null ? activity.getWindow() : null;
@@ -551,10 +555,10 @@ public final class PostSidePanelPatch {
             }
         });
 
-        container.removeView(child);
+        container.removeView(content);
         PostSheetDragLayout wrapper = new PostSheetDragLayout(context, sheet);
         wrapper.addView(
-                child,
+                content,
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
         );

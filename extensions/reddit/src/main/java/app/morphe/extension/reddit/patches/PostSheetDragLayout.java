@@ -10,7 +10,6 @@ package app.morphe.extension.reddit.patches;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
@@ -26,6 +25,7 @@ import android.widget.FrameLayout;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -131,17 +131,14 @@ final class PostSheetDragLayout extends FrameLayout {
     @Override
     public void onViewAdded(View child) {
         super.onViewAdded(child);
-        if (pill != null && child != pill) {
+        if (child != pill) {
             pill.bringToFront();
         }
     }
 
     @SuppressWarnings("deprecation")
     @Override
-    public WindowInsets dispatchApplyWindowInsets(@Nullable WindowInsets insets) {
-        if (insets == null) {
-            return super.dispatchApplyWindowInsets(null);
-        }
+    public WindowInsets dispatchApplyWindowInsets(WindowInsets insets) {
         // Root already pads for the status bar, so strip top inset before the post toolbar sees it.
         WindowInsets stripped = insets.replaceSystemWindowInsets(
                 insets.getSystemWindowInsetLeft(),
@@ -316,17 +313,9 @@ final class PostSheetDragLayout extends FrameLayout {
 
     @SuppressWarnings("deprecation")
     private void dismissSheet() {
-        Context ctx = getContext();
-        while (ctx instanceof ContextWrapper) {
-            if (ctx instanceof Activity) {
-                ((Activity) ctx).onBackPressed();
-                return;
-            }
-            Context base = ((ContextWrapper) ctx).getBaseContext();
-            if (base == ctx) {
-                break;
-            }
-            ctx = base;
+        Activity activity = RedditActivityHook.unwrapActivity(getContext());
+        if (activity != null) {
+            activity.onBackPressed();
         }
     }
 

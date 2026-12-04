@@ -220,7 +220,7 @@ public final class HideNavigationButtonsPatch {
                 && navigationParams != null;
     }
 
-    public static void openProfileTab() {
+    private static void openProfileTab() {
         Object screen = navigationScreenRef.get();
         Object model = profileTabModel;
         Object params = navigationParams;
@@ -238,7 +238,9 @@ public final class HideNavigationButtonsPatch {
             if (screen instanceof NavigationScreenInterface navigationScreen) {
                 Object profileScreen = navigationScreen.patch_createProfileScreen();
                 if (profileScreen != null) {
-                    PostSidePanelPatch.setOpenedFromProfileButton(profileScreen);
+                    if (PostSidePanelPatch.isPatchIncluded()) {
+                        PostSidePanelPatch.setOpenedFromProfileButton(profileScreen);
+                    }
                     if (navigationScreen.patch_pushScreen(profileScreen)) {
                         return;
                     }

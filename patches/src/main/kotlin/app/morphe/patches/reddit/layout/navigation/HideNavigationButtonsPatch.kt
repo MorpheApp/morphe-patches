@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -232,15 +231,9 @@ val hideNavigationButtonsPatch = patch(
             val clickConstructor = BottomNavTabClickFingerprint.method
             val clickType = clickConstructor.definingClass
             val profileScreenConstructor = ProfileScreenNavigatorFingerprint.instructionMatches[1].methodReference
-            val profileScreenParameters = profileScreenConstructor.parameterTypes
-            if (profileScreenParameters.size < 2 ||
-                profileScreenParameters[0].toString() != "Ljava/lang/String;" ||
-                profileScreenParameters[1].toString() != "Lcom/reddit/profile/navigation/UserProfileDestination;"
-            ) {
-                throw PatchException("Unexpected profile screen constructor: $profileScreenConstructor")
-            }
-            val constructorArgs = (listOf("v1", "v0", "v2") + List(profileScreenParameters.size - 2) { "v3" })
-                .joinToString(", ")
+            // Username and destination, then null for the rest (screen referrer, and CUJ intent since 2026.49.0).
+            val profileScreenArguments = (listOf("v1", "v0", "v2") +
+                    List(profileScreenConstructor.parameterTypes.size - 2) { "v3" }).joinToString()
             val pushScreenMethod = ProfileScreenNavigatorFingerprint.instructionMatches[2].methodReference
 
             BottomNavScreenListBuilderFingerprint.classDef.apply {
@@ -275,7 +268,7 @@ val hideNavigationButtonsPatch = patch(
                         new-instance v1, Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;
                         sget-object v2, Lcom/reddit/profile/navigation/UserProfileDestination;->POSTS:Lcom/reddit/profile/navigation/UserProfileDestination;
                         const/4 v3, 0x0
-                        invoke-direct { $constructorArgs }, $profileScreenConstructor
+                        invoke-direct { $profileScreenArguments }, $profileScreenConstructor
                         return-object v1
                         :signed_out
                         const/4 v0, 0x0

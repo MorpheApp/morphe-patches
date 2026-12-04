@@ -82,7 +82,7 @@ internal object DialogPresentationLegacyFingerprint : Fingerprint(
 )
 
 /**
- * Creates the bottom sheet presentation, with Reddit's default values for all parameters except the first.
+ * Creates the bottom sheet presentation.
  */
 internal object BottomSheetPresentationFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/frontpage/presentation/detail/article/ArticleCommentsBottomSheet;",
@@ -90,19 +90,8 @@ internal object BottomSheetPresentationFingerprint : Fingerprint(
     filters = listOf(
         methodCall(
             name = "<init>",
-            parameters = listOf(
-                "Z",
-                "L",
-                "Lkotlin/jvm/functions/Function0;",
-                "Lkotlin/jvm/functions/Function0;",
-                "Z",
-                "Z",
-                "Lkotlin/jvm/functions/Function1;",
-                "Z",
-                "Z",
-                "Z",
-                "I"
-            )
+            // Kotlin function types are obfuscated in 2026.10.0.
+            parameters = listOf("Z", "L", "L", "L", "Z", "Z", "L", "Z", "Z", "Z", "I")
         )
     )
 )

@@ -14,6 +14,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
+import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_48_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -62,16 +63,9 @@ val postSidePanelPatch = patch(
                 smali = """
                     new-instance v0, ${sheetConstructor.definingClass}
                     const/4 v1, 0x1 # Close when the backdrop is clicked.
-                    const/4 v2, 0x0
-                    const/4 v3, 0x0
-                    const/4 v4, 0x0
-                    const/4 v5, 0x0
-                    const/4 v6, 0x0
-                    const/4 v7, 0x0
-                    const/4 v8, 0x0
-                    const/4 v9, 0x0
-                    const/4 v10, 0x0
-                    const/16 v11, 0x7ffe # Default values for the other parameters, with a gap above the sheet.
+                    ${(2..10).joinToString("\n") { "const/4 v$it, 0x0" }}
+                    # Default values for the other parameters. With these the backdrop leaves a gap above the sheet.
+                    const/16 v11, 0x7ffe
                     invoke-direct/range { v0 .. v11 }, $sheetConstructor
                     return-object v0
                 """
@@ -80,8 +74,8 @@ val postSidePanelPatch = patch(
             createPanelPresentation to createSheetPresentation
         }
 
-        fun presentationHookSmali(usePanelMethod: String) = """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$usePanelMethod(Ljava/lang/Object;)Z
+        fun presentationHookSmali(useModalMethod: String) = """
+            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$useModalMethod(Ljava/lang/Object;)Z
             move-result t0
             if-eqz t0, :full_screen
             invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->useSheet(Ljava/lang/Object;)Z
@@ -99,9 +93,6 @@ val postSidePanelPatch = patch(
         """
 
         PostDetailPresentationFingerprint.method.addInstructions(0, presentationHookSmali("usePanel"))
-
-        // Show the profile opened from the top bar profile button like a post.
-        ProfileDetailsPresentationFingerprint.method.addInstructions(0, presentationHookSmali("useProfilePanel"))
 
         // Lay out the dialog as a panel or bottom sheet.
         ScreenCreateViewFingerprint.let {
@@ -138,21 +129,27 @@ val postSidePanelPatch = patch(
             """
         )
 
-        // Open screens from the profile panel on top of it, instead of replacing the feed behind it.
-        ScreenPushFingerprint.let {
-            val pushMatch = it.instructionMatches.last()
-            val mainRegister = pushMatch.instruction.registersUsed.last()
-            if (mainRegister > 15) {
-                throw PatchException("Register out of range: v$mainRegister")
-            }
-
-            it.method.addInstructions(
-                pushMatch.index,
-                """
-                    invoke-static { v$mainRegister }, $EXTENSION_CLASS->pushAsMainScreen(Z)Z
-                    move-result v$mainRegister
-                """
+        // The top bar profile button of "Hide navigation buttons" exists with 2026.46.0 and newer.
+        if (is_2026_46_0_or_greater) {
+            // Show the profile opened from the top bar profile button like a post.
+            ProfileDetailsPresentationFingerprint.method.addInstructions(
+                0,
+                presentationHookSmali("useProfilePanel")
             )
+
+            // Open screens from the profile panel on top of it, instead of replacing the feed behind it.
+            ScreenPushFingerprint.let {
+                val pushMatch = it.instructionMatches.last()
+                val mainRegister = pushMatch.instruction.registersUsed.last()
+
+                it.method.addInstructions(
+                    pushMatch.index,
+                    """
+                        invoke-static/range { v$mainRegister .. v$mainRegister }, $EXTENSION_CLASS->pushAsMainScreen(Z)Z
+                        move-result v$mainRegister
+                    """
+                )
+            }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
