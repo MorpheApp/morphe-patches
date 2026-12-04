@@ -7,15 +7,11 @@
 
 package app.morphe.patches.music.interaction.downloads
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.instanceOf
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
@@ -30,7 +26,6 @@ import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -46,41 +41,6 @@ private const val ALREADY_SAVED_CALLBACK =
 
 private const val OBJECT = "Ljava/lang/Object;"
 private const val DRAWABLE = "Landroid/graphics/drawable/Drawable;"
-private const val ANDROID_CONTEXT = "Landroid/content/Context;"
-
-private object GlideImageFingerprint : Fingerprint(
-    name = "<init>",
-    strings = listOf("GlideImage"),
-)
-
-/**
- * Checks if the drawable of an Elements image source is a vector drawable.
- * The first call gets the resource id of the image source.
- */
-private object ElementsVectorDrawableFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "Z",
-    parameters = listOf(ANDROID_CONTEXT, "L"),
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf(ANDROID_CONTEXT, "L"),
-            returnType = "I",
-        ),
-        methodCall(
-            smali = "Landroid/content/res/Resources;->getDrawable(ILandroid/content/res/Resources\$Theme;)$DRAWABLE"
-        ),
-        instanceOf("Landroid/graphics/drawable/BitmapDrawable;"),
-        instanceOf("Landroid/graphics/drawable/NinePatchDrawable;"),
-    ),
-)
-
-private object ElementsImageTargetFingerprint : Fingerprint(
-    returnType = DRAWABLE,
-    parameters = listOf(DRAWABLE, "L", "L"),
-    strings = listOf("Failed to parse PB Image Processor Extension in ImageProcessorExtensionResolver."),
-    filters = listOf(methodCall(smali = "$DRAWABLE->setAutoMirrored(Z)V")),
-)
 
 /**
  * Shows the downloaded songs in their menus, and asks to remove the download
@@ -201,22 +161,12 @@ internal fun hookInAppDownloadState() {
 
 private fun hookLithoDownloadIcon() {
     // The converter and Glide target both hold the original Elements image source.
-    val target = ElementsImageTargetFingerprint.method
-    val sourceType = target.parameterTypes[1].toString()
     val sourceResourceId = ElementsVectorDrawableFingerprint.instructionMatches.first().methodReference
+    val androidContextField = LithoComponentContextAndroidContextFingerprint.instructionMatches.first().fieldReference
 
-    val component = GlideImageFingerprint
-    Fingerprint(
-        returnType = "L",
-        filters = listOf(
-            methodCall(reference = component.method),
-            fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = component.classDef.type, type = sourceType),
-        ),
-    ).let { converter ->
+    ElementsImageConverterFingerprint.let { converter ->
         val sourceStore = converter.instructionMatches.last()
         val source = (sourceStore.instruction as TwoRegisterInstruction).registerA
-        val androidContextField = classDefBy(converter.method.parameterTypes.first().toString())
-            .fields.single { it.type == ANDROID_CONTEXT }
 
         converter.method.cloneParameters().apply {
             // The converter reuses its original parameter registers before storing the image source.
@@ -236,7 +186,7 @@ private fun hookLithoDownloadIcon() {
     }
 
     // Wrap the final drawable after the app has applied the native theme and image styling.
-    target.cloneParameters().apply {
+    ElementsImageTargetFingerprint.method.cloneParameters().apply {
         findInstructionIndicesReversedOrThrow(opcode(Opcode.RETURN_OBJECT)).forEach { index ->
             val result = getInstruction<OneRegisterInstruction>(index).registerA
             addInstructionsAtControlFlowLabel(

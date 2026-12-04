@@ -12,6 +12,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.instanceOf
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -306,4 +307,72 @@ internal object MusicRemoveOfflineTrackConstructorFingerprint : Fingerprint(
     filters = listOf(
         opcode(Opcode.RETURN_VOID)
     )
+)
+
+private const val ANDROID_CONTEXT = "Landroid/content/Context;"
+private const val DRAWABLE = "Landroid/graphics/drawable/Drawable;"
+
+internal object GlideImageFingerprint : Fingerprint(
+    name = "<init>",
+    strings = listOf("GlideImage"),
+)
+
+/**
+ * Applies the image processors of an Elements image to its drawable.
+ * Parameter 1 is the Elements image source.
+ */
+internal object ElementsImageTargetFingerprint : Fingerprint(
+    returnType = DRAWABLE,
+    parameters = listOf(DRAWABLE, "L", "L"),
+    strings = listOf("Failed to parse PB Image Processor Extension in ImageProcessorExtensionResolver."),
+    filters = listOf(methodCall(smali = "$DRAWABLE->setAutoMirrored(Z)V")),
+)
+
+/**
+ * Checks if the drawable of an Elements image source is a vector drawable.
+ * The first call gets the resource id of the image source.
+ */
+internal object ElementsVectorDrawableFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
+    parameters = listOf(ANDROID_CONTEXT, "L"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(ANDROID_CONTEXT, "L"),
+            returnType = "I",
+        ),
+        methodCall(
+            smali = "Landroid/content/res/Resources;->getDrawable(ILandroid/content/res/Resources\$Theme;)$DRAWABLE"
+        ),
+        instanceOf("Landroid/graphics/drawable/BitmapDrawable;"),
+        instanceOf("Landroid/graphics/drawable/NinePatchDrawable;"),
+    ),
+)
+
+/**
+ * Converts an Elements image to a Glide image component, and stores the image source in it.
+ * Parameter 0 is the Litho ComponentContext.
+ */
+internal object ElementsImageConverterFingerprint : Fingerprint(
+    returnType = "L",
+    strings = listOf("ImageType.image missing"),
+    filters = listOf(
+        methodCall(reference = { GlideImageFingerprint.method }),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = { GlideImageFingerprint.classDef.type },
+            type = { ElementsImageTargetFingerprint.method.parameterTypes[1] },
+        ),
+    ),
+)
+
+/**
+ * Litho ComponentContext getter of the Android context.
+ */
+internal object LithoComponentContextAndroidContextFingerprint : Fingerprint(
+    definingClass = { ElementsImageConverterFingerprint.method.parameterTypes.first() },
+    returnType = ANDROID_CONTEXT,
+    parameters = listOf(),
+    filters = listOf(fieldAccess(opcode = Opcode.IGET_OBJECT, type = ANDROID_CONTEXT)),
 )
