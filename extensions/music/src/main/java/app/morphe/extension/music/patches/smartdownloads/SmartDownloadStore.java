@@ -1,9 +1,17 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.patches.smartdownloads;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Bitmap;
 import android.os.Environment;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -21,14 +29,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
+/**
+ * Thread-safe persistent JSON store for Smart Downloads metadata, thumbnails, and activity logs.
+ */
 public final class SmartDownloadStore {
 
     public static final int BACKUP_SCHEMA_VERSION = 3;
     private static final int MAX_ACTIVITY_EVENTS = 60;
+    private static final int THUMBNAIL_SIZE_PX = 120;
+    private static final int THUMBNAIL_JPEG_QUALITY = 82;
+    private static final int BACKUP_JSON_INDENT = 2;
 
     private static final String DIR_NAME = "SmartDownloads";
     private static final String THUMBS_DIR = "thumbs";
@@ -42,7 +57,7 @@ public final class SmartDownloadStore {
         public final String detail;
         public final long timestampMs;
 
-        public ActivityEvent(String type, String videoId, String label, String detail, long timestampMs) {
+        public ActivityEvent(String type, String videoId, String label, String detail, final long timestampMs) {
             this.type = type;
             this.videoId = videoId;
             this.label = label;
@@ -75,7 +90,7 @@ public final class SmartDownloadStore {
         public final int restoredCount;
         public final List<String> requeueVideoIds;
 
-        public RestoreResult(int restoredCount, List<String> requeueVideoIds) {
+        public RestoreResult(final int restoredCount, List<String> requeueVideoIds) {
             this.restoredCount = restoredCount;
             this.requeueVideoIds = requeueVideoIds;
         }
@@ -101,7 +116,7 @@ public final class SmartDownloadStore {
             JSONObject root = new JSONObject(json);
             lastPersonalizationResetMs = root.optLong("lastPersonalizationResetMs", System.currentTimeMillis());
             JSONArray array = root.optJSONArray("tracks");
-            long now = System.currentTimeMillis();
+            final long now = System.currentTimeMillis();
             if (array != null) {
                 for (int i = 0; i < array.length(); i++) {
                     SmartDownloadTrack track = SmartDownloadTrack.fromJson(array.getJSONObject(i));
@@ -120,16 +135,16 @@ public final class SmartDownloadStore {
         }
     }
 
-    public void saveThumbnailAsync(@NonNull String videoId, @NonNull Bitmap bitmap) {
+    public void saveThumbnailAsync(String videoId, Bitmap bitmap) {
         File thumb = getThumbnailFile(videoId);
         if (thumb == null || thumb.exists()) return;
         Bitmap copy = bitmap.copy(Bitmap.Config.ARGB_8888, false);
         if (copy == null) return;
         ioExecutor.submit(() -> {
             try {
-                Bitmap scaled = Bitmap.createScaledBitmap(copy, 120, 120, true);
+                Bitmap scaled = Bitmap.createScaledBitmap(copy, THUMBNAIL_SIZE_PX, THUMBNAIL_SIZE_PX, true);
                 try (FileOutputStream fos = new FileOutputStream(thumb)) {
-                    scaled.compress(Bitmap.CompressFormat.JPEG, 82, fos);
+                    scaled.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_JPEG_QUALITY, fos);
                 }
                 if (scaled != copy) scaled.recycle();
             } catch (Exception ex) {
@@ -141,21 +156,21 @@ public final class SmartDownloadStore {
     }
 
     @Nullable
-    public File getThumbnailFile(@NonNull String videoId) {
+    public File getThumbnailFile(String videoId) {
         if (Utils.getContext() == null) return null;
         File dir = new File(new File(Utils.getContext().getFilesDir(), DIR_NAME), THUMBS_DIR);
         if (!dir.exists() && !dir.mkdirs()) return null;
         return new File(dir, videoId + ".jpg");
     }
 
-    private void deleteThumbnail(@NonNull String videoId) {
+    private void deleteThumbnail(String videoId) {
         File thumb = getThumbnailFile(videoId);
         if (thumb != null && thumb.exists()) {
             Utils.deleteQuietly(thumb);
         }
     }
 
-    public synchronized void updateMetadata(@NonNull String videoId, @Nullable String title, @Nullable String artist) {
+    public synchronized void updateMetadata(String videoId, @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, System.currentTimeMillis());
         boolean changed = false;
@@ -170,14 +185,14 @@ public final class SmartDownloadStore {
         if (changed) saveLocked();
     }
 
-    public synchronized SmartDownloadTrack recordValidPlay(@NonNull String videoId, long nowMs,
+    public synchronized SmartDownloadTrack recordValidPlay(String videoId, final long nowMs,
                                                            @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
         if (title != null && !title.isBlank()) track.title = title;
         if (artist != null && !artist.isBlank()) track.artist = artist;
 
-        long dayEpoch = nowMs / 86_400_000L;
+        final long dayEpoch = nowMs / TimeUnit.DAYS.toMillis(1L);
         if (track.lastActiveDayEpoch != dayEpoch) {
             track.activeDayCount++;
             track.lastActiveDayEpoch = dayEpoch;
@@ -190,7 +205,7 @@ public final class SmartDownloadStore {
         return copyOf(track);
     }
 
-    public synchronized SmartDownloadTrack markLiked(@NonNull String videoId, boolean liked, long nowMs,
+    public synchronized SmartDownloadTrack markLiked(String videoId, final boolean liked, final long nowMs,
                                                        @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
@@ -203,17 +218,18 @@ public final class SmartDownloadStore {
         return copyOf(track);
     }
 
-    public synchronized void markQualified(@NonNull String videoId, int priority) {
+    public synchronized void markQualified(String videoId, final int priority) {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         if (track == null) return;
         track.priorityLevel = priority;
         addActivityLocked("QUALIFIED", videoId, track.displayName(),
-                "Score " + track.recommendationScore, System.currentTimeMillis());
+                str("morphe_smart_downloads_activity_score", track.recommendationScore),
+                System.currentTimeMillis());
         saveLocked();
     }
 
-    public synchronized void markDownloading(@NonNull String videoId, long nowMs) {
+    public synchronized void markDownloading(String videoId, final long nowMs) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
         track.isDownloading = true;
@@ -222,7 +238,7 @@ public final class SmartDownloadStore {
         saveLocked();
     }
 
-    public synchronized void markCached(@NonNull String videoId, long nowMs, long sizeBytes) {
+    public synchronized void markCached(String videoId, final long nowMs, final long sizeBytes) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
         track.isDownloading = false;
@@ -232,11 +248,12 @@ public final class SmartDownloadStore {
         track.retryCount = 0;
         track.failureReason = "";
         track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, nowMs);
-        addActivityLocked("CACHED", videoId, track.displayName(), "Verified offline", nowMs);
+        addActivityLocked("CACHED", videoId, track.displayName(),
+                str("morphe_smart_downloads_activity_verified"), nowMs);
         saveLocked();
     }
 
-    public synchronized void recordFailure(@NonNull String videoId, @NonNull String reason) {
+    public synchronized void recordFailure(String videoId, String reason) {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         if (track == null) return;
@@ -248,11 +265,11 @@ public final class SmartDownloadStore {
         saveLocked();
     }
 
-    public synchronized void markEvicted(@NonNull String videoId) {
-        markEvicted(videoId, "Auto cleanup");
+    public synchronized void markEvicted(String videoId) {
+        markEvicted(videoId, str("morphe_smart_downloads_activity_auto_cleanup"));
     }
 
-    public synchronized void markEvicted(@NonNull String videoId, @NonNull String reason) {
+    public synchronized void markEvicted(String videoId, String reason) {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         if (track != null) {
@@ -267,17 +284,18 @@ public final class SmartDownloadStore {
         }
     }
 
-    public synchronized void removeTrackCompletely(@NonNull String videoId) {
+    public synchronized void removeTrackCompletely(String videoId) {
         ensureLoaded();
         SmartDownloadTrack removed = tracks.remove(videoId);
         if (removed != null) {
             deleteThumbnail(videoId);
-            addActivityLocked("REMOVED", videoId, removed.displayName(), "Removed by user", System.currentTimeMillis());
+            addActivityLocked("REMOVED", videoId, removed.displayName(),
+                    str("morphe_smart_downloads_activity_removed_user"), System.currentTimeMillis());
             saveLocked();
         }
     }
 
-    public synchronized void excludeTrack(@NonNull String videoId) {
+    public synchronized void excludeTrack(String videoId) {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         if (track != null) {
@@ -287,12 +305,13 @@ public final class SmartDownloadStore {
             track.isProtected = false;
             track.isExcluded = true;
             track.cachedAtMs = 0L;
-            addActivityLocked("REMOVED", videoId, track.displayName(), "Excluded by user", System.currentTimeMillis());
+            addActivityLocked("REMOVED", videoId, track.displayName(),
+                    str("morphe_smart_downloads_activity_excluded_user"), System.currentTimeMillis());
             saveLocked();
         }
     }
 
-    public synchronized boolean togglePin(@NonNull String videoId, @Nullable String title, @Nullable String artist) {
+    public synchronized boolean togglePin(String videoId, @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, System.currentTimeMillis());
         if (title != null && !title.isBlank()) track.title = title;
@@ -302,7 +321,7 @@ public final class SmartDownloadStore {
         return track.isPinned;
     }
 
-    public synchronized boolean toggleProtected(@NonNull String videoId) {
+    public synchronized boolean toggleProtected(String videoId) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, System.currentTimeMillis());
         track.isProtected = !track.isProtected;
@@ -310,14 +329,14 @@ public final class SmartDownloadStore {
         return track.isProtected;
     }
 
-    public synchronized boolean isPinned(@NonNull String videoId) {
+    public synchronized boolean isPinned(String videoId) {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         return track != null && track.isPinned;
     }
 
     @Nullable
-    public synchronized SmartDownloadTrack getTrack(@NonNull String videoId) {
+    public synchronized SmartDownloadTrack getTrack(String videoId) {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         return track != null ? copyOf(track) : null;
@@ -348,7 +367,7 @@ public final class SmartDownloadStore {
 
     public synchronized List<SmartDownloadTrack> getAllTracksSorted() {
         ensureLoaded();
-        long now = System.currentTimeMillis();
+        final long now = System.currentTimeMillis();
         List<SmartDownloadTrack> list = new ArrayList<>(tracks.size());
         for (SmartDownloadTrack t : tracks.values()) {
             t.recommendationScore = SmartScoringEngine.computeRecommendationScore(t, now);
@@ -357,7 +376,7 @@ public final class SmartDownloadStore {
         list.sort((a, b) -> {
             if (a.isPinned != b.isPinned) return a.isPinned ? -1 : 1;
             if (a.isCached != b.isCached) return a.isCached ? -1 : 1;
-            int scoreCmp = Double.compare(b.recommendationScore, a.recommendationScore);
+            final int scoreCmp = Double.compare(b.recommendationScore, a.recommendationScore);
             if (scoreCmp != 0) return scoreCmp;
             return Long.compare(b.lastPlayedMs, a.lastPlayedMs);
         });
@@ -374,11 +393,11 @@ public final class SmartDownloadStore {
         return list;
     }
 
-    public synchronized List<SmartDownloadTrack> getInactiveCachedTracks(long cutoffMs) {
+    public synchronized List<SmartDownloadTrack> getInactiveCachedTracks(final long cutoffMs) {
         ensureLoaded();
         List<SmartDownloadTrack> list = new ArrayList<>();
         for (SmartDownloadTrack t : tracks.values()) {
-            if (t.isCached && !t.isEvictionProtected() && t.lastPlayedMs > 0 && t.lastPlayedMs < cutoffMs) {
+            if (t.isCached && !t.isEvictionProtected() && t.lastPlayedMs > 0L && t.lastPlayedMs < cutoffMs) {
                 list.add(copyOf(t));
             }
         }
@@ -395,7 +414,7 @@ public final class SmartDownloadStore {
         return lastPersonalizationResetMs;
     }
 
-    public synchronized List<String> clearNonPinned(long nowMs) {
+    public synchronized List<String> clearNonPinned(final long nowMs) {
         ensureLoaded();
         List<String> toDelete = new ArrayList<>();
         Iterator<Map.Entry<String, SmartDownloadTrack>> it = tracks.entrySet().iterator();
@@ -407,7 +426,10 @@ public final class SmartDownloadStore {
             it.remove();
         }
         lastPersonalizationResetMs = nowMs;
-        addActivityLocked("REMOVED", "", "Smart Cache Reset", "Cleared all non-protected tracks", nowMs);
+        addActivityLocked("REMOVED", "",
+                str("morphe_smart_downloads_activity_reset_title"),
+                str("morphe_smart_downloads_activity_reset_detail"),
+                nowMs);
         saveLocked();
         return toDelete;
     }
@@ -421,7 +443,7 @@ public final class SmartDownloadStore {
             JSONObject root = buildIndexJsonLocked();
             root.put("schemaVersion", BACKUP_SCHEMA_VERSION);
             root.put("exportedAtMs", System.currentTimeMillis());
-            Files.write(dst.toPath(), root.toString(2).getBytes(StandardCharsets.UTF_8));
+            Files.write(dst.toPath(), root.toString(BACKUP_JSON_INDENT).getBytes(StandardCharsets.UTF_8));
             return dst.getAbsolutePath();
         } catch (Exception ex) {
             Logger.printException(() -> "SmartDownloadStore: exportBackup failed", ex);
@@ -441,7 +463,7 @@ public final class SmartDownloadStore {
             JSONArray array = root.optJSONArray("tracks");
             if (array == null) return null;
 
-            long now = System.currentTimeMillis();
+            final long now = System.currentTimeMillis();
             int restored = 0;
             List<String> requeue = new ArrayList<>();
             for (int i = 0; i < array.length(); i++) {
@@ -450,7 +472,7 @@ public final class SmartDownloadStore {
                 SmartDownloadTrack incoming = SmartDownloadTrack.fromJson(obj);
                 if (incoming.videoId.isEmpty()) continue;
 
-                boolean wasCachedInBackup = incoming.isCached;
+                final boolean wasCachedInBackup = incoming.isCached;
                 SmartDownloadTrack existing = tracks.get(incoming.videoId);
                 if (existing == null || !existing.isCached) {
                     incoming.isCached = false;
@@ -468,8 +490,10 @@ public final class SmartDownloadStore {
                 tracks.put(incoming.videoId, incoming);
                 restored++;
             }
-            addActivityLocked("QUALIFIED", "", "Backup Restored",
-                    restored + " tracks restored, " + requeue.size() + " queued", now);
+            addActivityLocked("QUALIFIED", "",
+                    str("morphe_smart_downloads_activity_restored_title"),
+                    str("morphe_smart_downloads_activity_restored_detail", restored, requeue.size()),
+                    now);
             saveLocked();
             return new RestoreResult(restored, requeue);
         } catch (Exception ex) {
@@ -487,7 +511,7 @@ public final class SmartDownloadStore {
         return new File(outDir, BACKUP_FILE);
     }
 
-    private SmartDownloadTrack getOrCreateLocked(@NonNull String videoId, long nowMs) {
+    private SmartDownloadTrack getOrCreateLocked(String videoId, final long nowMs) {
         SmartDownloadTrack track = tracks.get(videoId);
         if (track == null) {
             track = new SmartDownloadTrack(videoId);
@@ -498,7 +522,7 @@ public final class SmartDownloadStore {
         return track;
     }
 
-    private void addActivityLocked(String type, String videoId, String label, String detail, long ts) {
+    private void addActivityLocked(String type, String videoId, String label, String detail, final long ts) {
         activityLog.add(0, new ActivityEvent(type, videoId, label, detail, ts));
         while (activityLog.size() > MAX_ACTIVITY_EVENTS) {
             activityLog.remove(activityLog.size() - 1);
