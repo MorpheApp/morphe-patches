@@ -12,6 +12,7 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AlwaysShowHidePatch;
+import app.morphe.extension.reddit.patches.CollapsedHeadersPatch;
 import app.morphe.extension.reddit.patches.ContentTypeFilterPatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
@@ -62,6 +63,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 FeedAutoScrollPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
+                CollapsedHeadersPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
                 HidePostHeaderElementsPatch.isPatchIncluded() ||
@@ -181,6 +183,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.FULL_WIDTH_FEED_MEDIA
+            ));
+        }
+
+        if (CollapsedHeadersPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.COLLAPSED_PAGE_HEADERS
             ));
         }
 
