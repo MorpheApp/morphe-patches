@@ -737,7 +737,7 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <!-- layout.captions.copyTranscriptPatch -->
     <string name="morphe_captions_in_pip_title">Show captions in picture-in-picture</string>
     <string name="morphe_copy_transcript_title">Copy transcript</string>
-    <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language the panel opens with</string>
+    <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language the panel opens with. Long press the button to change the options and language of one copy</string>
     <string name="morphe_copy_transcript_copied">Transcript copied to clipboard</string>
     <string name="morphe_copy_transcript_empty">No transcript available</string>
     <string name="morphe_copy_transcript_error">Could not copy transcript</string>
@@ -747,6 +747,8 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
     <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
     <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
+    <string name="morphe_copy_transcript_language_title">Language</string>
+    <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 
     <!-- layout.captions.preferredCaptionLanguagePatch -->
     <string name="morphe_preferred_caption_language_title">Preferred caption language</string>
