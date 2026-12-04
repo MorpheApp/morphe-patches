@@ -52,6 +52,11 @@ public final class HideNavigationButtonsPatch {
     public interface NavigationScreenInterface {
         // Methods are added during patching.
         void patch_openTab(Object tabModel, Object params);
+
+        @Nullable
+        Object patch_createProfileScreen();
+
+        boolean patch_pushScreen(Object screen);
     }
 
     /**
@@ -222,6 +227,24 @@ public final class HideNavigationButtonsPatch {
         if (screen instanceof NavigationScreenInterface navigationScreen && model != null && params != null) {
             navigationScreen.patch_openTab(model, params);
         }
+    }
+
+    /**
+     * Opens the profile of the signed-in user over the current tab, or the Profile tab if that is not possible.
+     */
+    public static void openProfileScreen() {
+        try {
+            Object screen = navigationScreenRef.get();
+            if (screen instanceof NavigationScreenInterface navigationScreen) {
+                Object profileScreen = navigationScreen.patch_createProfileScreen();
+                if (profileScreen != null && navigationScreen.patch_pushScreen(profileScreen)) {
+                    return;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "openProfileScreen failure", ex);
+        }
+        openProfileTab();
     }
 
     /**
