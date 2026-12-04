@@ -1,14 +1,23 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.patches.smartdownloads;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Offline.OfflineCommand;
@@ -16,8 +25,13 @@ import app.morphe.extension.shared.innertube.Offline.OfflineVideoAction;
 import app.morphe.extension.shared.innertube.Offline.OfflineVideoEndpoint;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 
+/**
+ * Extension hooks and native offline command dispatch bridge for Smart Downloads.
+ */
 @SuppressWarnings("unused")
 public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
+
+    private static final int FALLBACK_REMOVE_ACTION_NUMBER = 2;
 
     public interface CommandDispatcher {
         void patch_resolveCommand(byte[] commandBytes);
@@ -30,12 +44,14 @@ public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
     private static final CopyOnWriteArrayList<WeakReference<CommandDispatcher>> dispatchers =
             new CopyOnWriteArrayList<>();
     private static volatile WeakReference<OfflineHandler> offlineHandlerRef = new WeakReference<>(null);
-    private static volatile boolean offlineEntered = false;
+    private static volatile boolean offlineEntered;
 
     private SmartDownloadsPatch() {
     }
 
-    public static void setCommandDispatcher(@NonNull CommandDispatcher dispatcher) {
+    /** Injection point. */
+    public static void setCommandDispatcher(CommandDispatcher dispatcher) {
+        if (!Settings.SMART_DOWNLOADS_ENABLED.get()) return;
         dispatchers.removeIf(ref -> ref.get() == null);
         for (WeakReference<CommandDispatcher> ref : dispatchers) {
             if (ref.get() == dispatcher) return;
@@ -43,28 +59,33 @@ public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
         dispatchers.add(new WeakReference<>(dispatcher));
     }
 
-    public static void setOfflineHandler(@NonNull OfflineHandler handler) {
+    /** Injection point. */
+    public static void setOfflineHandler(OfflineHandler handler) {
+        if (!Settings.SMART_DOWNLOADS_ENABLED.get()) return;
         offlineHandlerRef = new WeakReference<>(handler);
     }
 
-    public static void onDebugOfflineEntered() {
+    /** Injection point. */
+    public static void onOfflineEndpointEntered() {
         offlineEntered = true;
     }
 
-    public static void onVideoTimeUpdate(long currentPlaybackTimeMs) {
+    /** Injection point. */
+    public static void onVideoTimeUpdate(final long currentPlaybackTimeMs) {
+        if (!Settings.SMART_DOWNLOADS_ENABLED.get()) return;
         try {
             SmartDownloadsManager.getInstance().onPlaybackTick(currentPlaybackTimeMs);
         } catch (Exception ex) {
-            Logger.printException(() -> "SmartDownloads: onVideoTimeUpdate failure", ex);
+            Logger.printException(() -> "onVideoTimeUpdate failure", ex);
         }
     }
 
-    public static boolean dispatchOfflineAdd(@NonNull String videoId) {
+    public static boolean dispatchOfflineAdd(String videoId) {
         OfflineCommand cmd = saveVideoCommand(videoId, List.of());
         return dispatch(cmd.toByteArray(), cmd.getOfflineVideoEndpoint().toByteArray());
     }
 
-    public static boolean dispatchOfflineRemove(@NonNull String videoId) {
+    public static boolean dispatchOfflineRemove(String videoId) {
         OfflineVideoAction removeAction = findRemoveAction();
         if (removeAction == null) return false;
         OfflineVideoEndpoint endpoint = OfflineVideoEndpoint.newBuilder()
@@ -85,7 +106,7 @@ public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
                 return action;
             }
         }
-        return OfflineVideoAction.forNumber(2);
+        return OfflineVideoAction.forNumber(FALLBACK_REMOVE_ACTION_NUMBER);
     }
 
     private static boolean dispatch(byte[] commandBytes, byte[] endpointBytes) {
@@ -109,17 +130,17 @@ public final class SmartDownloadsPatch extends BaseInAppDownloadsPatch {
                         if (offlineEntered) break;
                     }
                 } catch (Throwable ex) {
-                    Logger.printException(() -> "SmartDownloads: dispatch error", ex);
+                    Logger.printException(() -> "SmartDownloads dispatch error", ex);
                     if (Utils.getContext() != null) {
                         Toast.makeText(Utils.getContext(),
-                                "SmartDL Err: " + ex.getClass().getSimpleName(),
+                                str("morphe_smart_downloads_toast_error", ex.getClass().getSimpleName()),
                                 Toast.LENGTH_SHORT).show();
                     }
                 }
             });
             return true;
         } catch (Exception ex) {
-            Logger.printException(() -> "SmartDownloads: dispatch failure", ex);
+            Logger.printException(() -> "dispatch failure", ex);
             return false;
         }
     }
