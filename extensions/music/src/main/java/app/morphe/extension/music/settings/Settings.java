@@ -544,6 +544,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Video
     public static final BooleanSetting VIDEO_EFFECT_MENU = new BooleanSetting("morphe_music_video_effect_menu", TRUE);
+    public static final BooleanSetting MODERN_VIDEO_QUALITY_MENU = new BooleanSetting("morphe_music_modern_video_quality_menu", TRUE);
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST = new BooleanSetting("morphe_remember_video_quality_last_selected_toast", TRUE, false, parent(REMEMBER_VIDEO_QUALITY_LAST_SELECTED));
 
     // Migration

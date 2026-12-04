@@ -26,6 +26,9 @@ public final class RememberVideoQualityPatch {
     public interface VideoQualityInterface {
         // Method is added during patching.
         int patch_getResolution();
+
+        // Method is added during patching.
+        String patch_getQualityName();
     }
 
     /**
@@ -34,6 +37,19 @@ public final class RememberVideoQualityPatch {
     public interface VideoQualityMenuInterface {
         // Method is added during patching.
         void patch_setQuality(int resolution);
+
+        /**
+         * @return Qualities of the menu, with the automatic quality first.
+         */
+        // Method is added during patching.
+        @Nullable
+        VideoQualityInterface[] patch_getQualities();
+
+        /**
+         * @return Index of the quality selected in the menu.
+         */
+        // Method is added during patching.
+        int patch_getQualityIndex();
     }
 
     /**
