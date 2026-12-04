@@ -13,3 +13,6 @@
 }
 -dontwarn java.lang.reflect.AnnotatedType
 -dontwarn javax.lang.model.element.Modifier
+
+# External ASS bridge JNI API names are resolved by the native library.
+-keep class io.github.itolkien.captionass.AssSession { *; }

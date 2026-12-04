@@ -11,6 +11,15 @@ import android.webkit.WebViewClient;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.Logger;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -56,6 +65,9 @@ class LicensesDialog extends AboutWebViewDialog {
      * Dummy url opening a bundled license by its index in {@link #dependencies}, so the rows can be
      * ordinary links and reuse the shared row styling.
      */
+    private static final String NATIVE_CAPTIONS_ROUTE = "https://license/caption-native";
+    private static final String NATIVE_CAPTIONS_ASSETS = "morphe/nekocap-ass/";
+
     private static final String LICENSE_ROUTE_PREFIX = "https://license/";
 
     LicensesDialog(@NonNull Context context) {
@@ -86,6 +98,14 @@ class LicensesDialog extends AboutWebViewDialog {
                     .append("</div></div>")
                     .append(AboutDialogStyle.chevron())
                     .append("</a>");
+        }
+        try (InputStream ignored = context.getAssets().open(NATIVE_CAPTIONS_ASSETS + "licenses/manifest.txt")) {
+            html.append("<a href=\"").append(NATIVE_CAPTIONS_ROUTE).append("\" class=\"settings-item\">")
+                    .append("<span class=\"item-icon\">").append(AboutDialogStyle.linkIcon(LICENSE_ROUTE_PREFIX)).append("</span>")
+                    .append("<div class=\"item-text\"><div class=\"item-title\">ASS/SSA caption renderer</div></div>")
+                    .append(AboutDialogStyle.chevron()).append("</a>");
+        } catch (IOException ignored) {
+            // The native renderer is an optional dependency.
         }
         html.append("</div></div>")
                 .append(AboutDialogStyle.pageEnd(str("morphe_settings_close"), null))
@@ -124,6 +144,36 @@ class LicensesDialog extends AboutWebViewDialog {
         return html.toString();
     }
 
+    static String readNativeNotice(InputStream stream) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        byte[] buffer = new byte[4096];
+        int count;
+        while ((count = stream.read(buffer)) != -1) {
+            if (bytes.size() + count > 2 * 1024 * 1024) throw new IOException("Native notice is too large");
+            bytes.write(buffer, 0, count);
+        }
+        return bytes.toString(StandardCharsets.UTF_8.name());
+    }
+
+    private static List<LicenseContent> nativeCaptionLicenses(Context context) {
+        List<LicenseContent> content = new ArrayList<>();
+        try (BufferedReader manifest = new BufferedReader(new InputStreamReader(context.getAssets()
+                .open(NATIVE_CAPTIONS_ASSETS + "licenses/manifest.txt"), StandardCharsets.UTF_8))) {
+            String path;
+            while ((path = manifest.readLine()) != null) {
+                if (!path.startsWith("licenses/") || path.contains("..")) throw new IOException("Invalid native notice path");
+                if (path.endsWith(".json")) continue;
+                try (InputStream asset = context.getAssets().open(NATIVE_CAPTIONS_ASSETS + path)) {
+                    content.add(new LicenseContent(path.substring("licenses/".length()), readNativeNotice(asset)));
+                }
+            }
+        } catch (IOException ex) {
+            Logger.printException(() -> "Could not read native caption licenses", ex);
+            content.add(new LicenseContent("ASS/SSA caption renderer", "The bundled license notices could not be read."));
+        }
+        return content;
+    }
+
     /**
      * Opens the rows in a license dialog on top of this one, and leaves every other link to the
      * shared handling that sends it to a browser.
@@ -137,6 +187,10 @@ class LicensesDialog extends AboutWebViewDialog {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             final String url = request.getUrl().toString();
+            if (url.equals(NATIVE_CAPTIONS_ROUTE)) {
+                new AboutWebViewDialog(context, buildLicenseHtml(context, nativeCaptionLicenses(context)), true).show();
+                return true;
+            }
             if (url.startsWith(LICENSE_ROUTE_PREFIX)) {
                 License license = licenseForRoute(url);
                 if (license != null) {

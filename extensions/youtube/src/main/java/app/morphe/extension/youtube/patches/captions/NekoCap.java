@@ -17,6 +17,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -140,12 +141,30 @@ public final class NekoCap {
         return List.copyOf(tracks.values());
     }
 
-    static TimedCaptionCues load(String videoId, Track track) throws IOException, JSONException {
+    record Loaded(@Nullable TimedCaptionCues plain, @Nullable byte[] ass) {}
+
+    static Loaded load(String videoId, Track track) throws IOException, JSONException {
         if (!tracks(videoId).contains(track) || !videoId.equals(VideoInformation.getVideoId())) {
             throw new LoadRejected(Rejection.SESSION);
         }
         JSONObject result = call("loadCaption", new JSONObject().put("captionId", track.id)).getJSONObject("result");
-        return readCaption(result, videoId, track.id);
+        String rawUrl = result.optString("rawCaptionUrl");
+        if (rawUrl.isEmpty()) return new Loaded(readCaption(result, videoId, track.id), null);
+        validateCaption(result, videoId, track.id);
+        URI uri;
+        try {
+            uri = URI.create(rawUrl);
+        } catch (IllegalArgumentException ex) {
+            throw new LoadRejected(Rejection.RAW_FORMAT);
+        }
+        String type = new JSONObject(result.getString("rawCaption")).optString("type");
+        if (!("ass".equals(type) || "ssa".equals(type)) || !NekoCapAssData.allowedUrl(uri)) {
+            throw new LoadRejected(Rejection.RAW_FORMAT);
+        }
+        if (Thread.currentThread().isInterrupted() || !tracks(videoId).contains(track)
+                || !videoId.equals(VideoInformation.getVideoId())) throw new LoadRejected(Rejection.SESSION);
+        byte[] data = NekoCapAssData.decode(download(uri));
+        return new Loaded(null, data);
     }
 
     private static JSONObject validateCaption(JSONObject result, String videoId, String captionId)
@@ -191,6 +210,23 @@ public final class NekoCap {
 
     private static boolean isPublic(JSONObject caption) {
         return !caption.has("privacy") || "0".equals(caption.optString("privacy"));
+    }
+
+    private static byte[] download(URI uri) throws IOException {
+        var connection = (HttpURLConnection) uri.toURL().openConnection();
+        try {
+            connection.setInstanceFollowRedirects(false);
+            connection.setConnectTimeout(TIMEOUT_MS);
+            connection.setReadTimeout(TIMEOUT_MS);
+            connection.setRequestProperty("Cookie", "");
+            connection.setUseCaches(false);
+            long start = System.nanoTime();
+            int status = connection.getResponseCode();
+            if (status != 200) throw new IOException("NekoCap raw download failed");
+            return readBody(connection, start);
+        } finally {
+            connection.disconnect();
+        }
     }
 
     private static byte[] readBody(HttpURLConnection connection, long start) throws IOException {

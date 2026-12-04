@@ -14,6 +14,8 @@ configurations.compileOnly { extendsFrom(providedByOtherExtensions) }
 configurations.testImplementation { extendsFrom(providedByOtherExtensions) }
 
 dependencies {
+    implementation(files(rootProject.layout.buildDirectory.file(
+        "libass-jni/0.1.0/caption-ass-bridge.jar")).builtBy(":prepareLibass"))
     // A program dependency, so R8 removes the annotations from the extension.
     implementation(libs.annotation)
     testImplementation(libs.junit)

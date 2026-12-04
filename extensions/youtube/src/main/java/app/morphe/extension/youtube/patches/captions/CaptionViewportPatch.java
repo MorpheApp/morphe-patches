@@ -174,6 +174,10 @@ public final class CaptionViewportPatch {
         NekoCapPlayback.onPlayerLayout(player);
     }
 
+    static CaptionViewportPolicy.VideoSize communityVideoSize() {
+        return policy.videoSize();
+    }
+
     static Bounds communityVideoBounds(ViewGroup host) {
         return resolveBounds(host, host, policy.aspect());
     }

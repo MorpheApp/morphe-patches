@@ -212,3 +212,14 @@ tasks {
         dependsOn("generatePatchesList")
     }
 }
+
+// External libass binaries, notices and matching source are staged together.
+val libassDirectory = rootProject.layout.buildDirectory.dir("libass-jni/0.1.0")
+sourceSets.main { resources.srcDir(libassDirectory.map { it.dir("resources") }) }
+tasks.named("processResources") { dependsOn(":prepareLibass") }
+val copyCaptionNativeSources = tasks.register<Copy>("copyCaptionNativeSources") {
+    dependsOn(":prepareLibass")
+    from(libassDirectory.map { it.dir("corresponding-source") })
+    into(layout.buildDirectory.dir("libs/native-sources"))
+}
+tasks.named("buildAndroid") { dependsOn(copyCaptionNativeSources) }
