@@ -2,8 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe
- * contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
 package app.morphe.patches.music.interaction.downloads
@@ -13,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.instanceOf
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
@@ -20,7 +20,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
@@ -31,11 +30,10 @@ import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState;"
@@ -46,7 +44,6 @@ private const val TRACK_STORE =
 private const val ALREADY_SAVED_CALLBACK =
     "Lapp/morphe/extension/music/patches/downloads/InAppDownloadState\$AlreadySavedCallback;"
 
-private const val STRING = "Ljava/lang/String;"
 private const val OBJECT = "Ljava/lang/Object;"
 private const val DRAWABLE = "Landroid/graphics/drawable/Drawable;"
 private const val ANDROID_CONTEXT = "Landroid/content/Context;"
@@ -56,15 +53,25 @@ private object GlideImageFingerprint : Fingerprint(
     strings = listOf("GlideImage"),
 )
 
-private object ElementsDrawableNameFingerprint : Fingerprint(
-    returnType = "I",
+/**
+ * Checks if the drawable of an Elements image source is a vector drawable.
+ * The first call gets the resource id of the image source.
+ */
+private object ElementsVectorDrawableFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
     parameters = listOf(ANDROID_CONTEXT, "L"),
-    strings = listOf("drawable"),
     filters = listOf(
         methodCall(
-            parameters = listOf(ANDROID_CONTEXT, STRING, STRING),
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(ANDROID_CONTEXT, "L"),
             returnType = "I",
-        )
+        ),
+        methodCall(
+            smali = "Landroid/content/res/Resources;->getDrawable(ILandroid/content/res/Resources\$Theme;)$DRAWABLE"
+        ),
+        instanceOf("Landroid/graphics/drawable/BitmapDrawable;"),
+        instanceOf("Landroid/graphics/drawable/NinePatchDrawable;"),
     ),
 )
 
@@ -74,9 +81,6 @@ private object ElementsImageTargetFingerprint : Fingerprint(
     strings = listOf("Failed to parse PB Image Processor Extension in ImageProcessorExtensionResolver."),
     filters = listOf(methodCall(smali = "$DRAWABLE->setAutoMirrored(Z)V")),
 )
-
-private fun Method.calls() =
-    implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }
 
 /**
  * Shows the downloaded songs in their menus, and asks to remove the download
@@ -199,15 +203,7 @@ private fun hookLithoDownloadIcon() {
     // The converter and Glide target both hold the original Elements image source.
     val target = ElementsImageTargetFingerprint.method
     val sourceType = target.parameterTypes[1].toString()
-    val namedResourceMethods = ElementsDrawableNameFingerprint.matchAll().map { it.method }
-    val drawableLookupClasses = namedResourceMethods.map { it.definingClass }.distinct()
-    val sourceResourceId = drawableLookupClasses.flatMap { classDefBy(it).methods }.single { method ->
-        method.returnType == "I" &&
-            method.parameterTypes == listOf(ANDROID_CONTEXT, sourceType) &&
-            method.calls().any { call ->
-                namedResourceMethods.any { it.toString() == call.toString() }
-            }
-    }
+    val sourceResourceId = ElementsVectorDrawableFingerprint.instructionMatches.first().methodReference
 
     val component = GlideImageFingerprint
     Fingerprint(
