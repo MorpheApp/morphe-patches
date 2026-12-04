@@ -34,16 +34,14 @@ public final class ModernVideoQualityMenuPatch {
      * Interface to use the obfuscated controller of the sheet of the player menu.
      */
     public interface MenuSheet {
-        // Method is added during patching.
-
         /**
          * Shows a menu in the sheet of the player menu.
          *
          * @param menuRenderer The menu renderer.
-         * @param context      Object the commands of the items are tagged with.
          * @param logger       Interaction logger of the menu.
          */
-        void patch_showMenu(byte[] menuRenderer, @Nullable Object context, @Nullable Object logger);
+        // Method is added during patching.
+        void patch_showMenu(byte[] menuRenderer, @Nullable Object logger);
     }
 
     /**
@@ -52,13 +50,11 @@ public final class ModernVideoQualityMenuPatch {
     private static final int ICON_TYPE_CHECK = 216;
 
     private static volatile WeakReference<MenuSheet> menuSheetRef = new WeakReference<>(null);
-    private static volatile WeakReference<Object> menuContextRef = new WeakReference<>(null);
     private static volatile WeakReference<Object> menuLoggerRef = new WeakReference<>(null);
-
     private static volatile WeakReference<VideoQualityMenuInterface> qualityMenuRef = new WeakReference<>(null);
-    @Nullable
-    private static volatile VideoQualityInterface[] qualities;
-    private static volatile int selectedQualityIndex = -1;
+
+    private ModernVideoQualityMenuPatch() {
+    }
 
     /**
      * Injection point.
@@ -66,13 +62,12 @@ public final class ModernVideoQualityMenuPatch {
      * Called when the sheet of the player menu shows a menu, such as the player menu
      * that has the Quality item.
      */
-    public static void setMenuSheet(MenuSheet menuSheet, @Nullable Object context, @Nullable Object logger) {
+    public static void setMenuSheet(MenuSheet menuSheet, @Nullable Object logger) {
         if (!Settings.MODERN_VIDEO_QUALITY_MENU.get()) {
             return;
         }
 
         menuSheetRef = new WeakReference<>(menuSheet);
-        menuContextRef = new WeakReference<>(context);
         menuLoggerRef = new WeakReference<>(logger);
     }
 
@@ -80,19 +75,13 @@ public final class ModernVideoQualityMenuPatch {
      * Injection point.
      * <p>
      * Called when the qualities of the quality menu change, such as when a video starts.
-     *
-     * @param menu          The quality menu.
-     * @param menuQualities Qualities of the quality menu, with the automatic quality first.
-     * @param qualityIndex  Index of the quality selected in the quality menu.
      */
-    public static void setQualities(Object menu, @Nullable Object[] menuQualities, int qualityIndex) {
+    public static void setQualityMenu(VideoQualityMenuInterface menu) {
         if (!Settings.MODERN_VIDEO_QUALITY_MENU.get()) {
             return;
         }
 
-        qualityMenuRef = new WeakReference<>((VideoQualityMenuInterface) menu);
-        qualities = (VideoQualityInterface[]) menuQualities;
-        selectedQualityIndex = qualityIndex;
+        qualityMenuRef = new WeakReference<>(menu);
     }
 
     /**
@@ -110,17 +99,25 @@ public final class ModernVideoQualityMenuPatch {
             }
 
             MenuSheet menuSheet = menuSheetRef.get();
-            VideoQualityInterface[] menuQualities = qualities;
-            if (menuSheet == null || menuQualities == null || menuQualities.length == 0) {
+            VideoQualityMenuInterface qualityMenu = qualityMenuRef.get();
+            if (menuSheet == null || qualityMenu == null) {
                 return false;
             }
 
-            final int selectedIndex = selectedQualityIndex;
+            // The same qualities and selected quality the old list of the qualities shows.
+            VideoQualityInterface[] qualities = qualityMenu.patch_getQualities();
+            if (qualities == null || qualities.length == 0) {
+                return false;
+            }
+
+            final int selectedIndex = qualityMenu.patch_getQualityIndex();
             MenuRenderer.Builder menu = MenuRenderer.newBuilder();
-            for (int i = 0; i < menuQualities.length; i++) {
-                VideoQualityInterface quality = menuQualities[i];
+            for (int i = 0; i < qualities.length; i++) {
+                VideoQualityInterface quality = qualities[i];
+                // No command, so the app only closes the menu when the item is clicked.
                 MenuNavigationItemRenderer.Builder item = MenuNavigationItemRenderer.newBuilder()
-                        .setText(menuText(quality.patch_getQualityName()))
+                        .setText(MenuText.newBuilder()
+                                .addRuns(MenuTextRun.newBuilder().setText(quality.patch_getQualityName())))
                         .setMorpheVideoQualityResolution(quality.patch_getResolution());
                 if (i == selectedIndex) {
                     item.setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_CHECK));
@@ -128,8 +125,7 @@ public final class ModernVideoQualityMenuPatch {
                 menu.addItems(MenuItem.newBuilder().setMenuNavigationItemRenderer(item));
             }
 
-            Logger.printDebug(() -> "Showing the qualities in the sheet of the player menu");
-            menuSheet.patch_showMenu(menu.build().toByteArray(), menuContextRef.get(), menuLoggerRef.get());
+            menuSheet.patch_showMenu(menu.build().toByteArray(), menuLoggerRef.get());
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openQualityMenu failure", ex);
@@ -137,17 +133,14 @@ public final class ModernVideoQualityMenuPatch {
         }
     }
 
-    private static MenuText menuText(String text) {
-        return MenuText.newBuilder().addRuns(MenuTextRun.newBuilder().setText(text)).build();
-    }
-
     /**
      * Injection point.
+     * <p>
      * Called on the main thread when an item of a menu is clicked, before the app closes the menu.
      */
     public static void onMenuItemClick(@Nullable Object item) {
         try {
-            if (!(item instanceof MessageLite message)) {
+            if (!Settings.MODERN_VIDEO_QUALITY_MENU.get() || !(item instanceof MessageLite message)) {
                 return;
             }
 

@@ -36,13 +36,16 @@ internal val modernVideoQualityMenuPatch = patch {
 
     execute {
         settingsMenuVideoQualityGroup.add(
-            SwitchPreference("morphe_music_modern_video_quality_menu")
+            SwitchPreference("morphe_music_modern_video_quality_menu", summary = true)
         )
 
-        // The sheet of the player menu shows a menu built by the extension, with the object and
-        // the logger of the last menu it showed, which is the player menu that has the Quality item.
+        // The sheet of the player menu shows a menu built by the extension, with the logger of
+        // the last menu it showed, which is the player menu that has the Quality item.
+        // The app also shows menus with no object to tag the commands with
+        // and no toggle state of the items.
         MenuSheetShowMenuFingerprint.let {
-            val menuRendererType = it.originalMethod.parameterTypes[0].toString()
+            val parameterTypes = it.originalMethod.parameterTypes
+            val menuRendererType = parameterTypes[0].toString()
 
             it.classDef.addPatchInterface(
                 EXTENSION_MENU_SHEET_INTERFACE,
@@ -52,25 +55,24 @@ internal val modernVideoQualityMenuPatch = patch {
                     invoke-static { v0, p1 }, ${parseByteArrayMethodRef.get()!!}
                     move-result-object v0
                     check-cast v0, $menuRendererType
-                    check-cast p3, ${it.originalMethod.parameterTypes[3]}
+                    check-cast p2, ${parameterTypes[3]}
                     const/4 v1, 0x0
-                    invoke-virtual { p0, v0, p2, v1, p3 }, ${it.method}
+                    invoke-virtual { p0, v0, v1, v1, p2 }, ${it.method}
                     return-void
                 """
             )
 
             it.method.addInstruction(
                 0,
-                "invoke-static { p0, p2, p4 }, $EXTENSION_CLASS->" +
-                        "setMenuSheet(${EXTENSION_MENU_SHEET_INTERFACE}Ljava/lang/Object;Ljava/lang/Object;)V"
+                "invoke-static { p0, p4 }, $EXTENSION_CLASS->" +
+                        "setMenuSheet(${EXTENSION_MENU_SHEET_INTERFACE}Ljava/lang/Object;)V"
             )
         }
 
-        // The qualities and the selected quality, after the default quality is set.
+        // The quality menu, to show its qualities and selected quality.
         VideoQualityMenuSetQualitiesFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->" +
-                    "setQualities(Ljava/lang/Object;[Ljava/lang/Object;I)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->setQualityMenu($EXTENSION_VIDEO_QUALITY_MENU_INTERFACE)V"
         )
 
         // The Quality item of the player menu shows the qualities in the sheet of the player menu.
@@ -88,10 +90,12 @@ internal val modernVideoQualityMenuPatch = patch {
 
         // The quality items have no command, so the app only closes the menu when one is clicked.
         MenuItemClickFingerprint.let {
+            val menuItemField = it.instructionMatches.first().fieldReference
+
             it.method.addInstructions(
                 0,
                 """
-                    iget-object v0, p0, ${it.instructionMatches.first().fieldReference}
+                    iget-object v0, p0, $menuItemField
                     invoke-static { v0 }, $EXTENSION_CLASS->onMenuItemClick(Ljava/lang/Object;)V
                 """
             )
