@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.music.misc.playservice.is_9_30_or_greater
-import app.morphe.patches.shared.misc.gms.hidePlayServicesCastRouteProviders
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -31,13 +30,9 @@ internal fun allowCastingToAudioOnlyDevices() {
 }
 
 /**
- * On a phone that also has the real Play Services, its MediaRouter2 provider lists every cast
- * device a second time. Picking one of those makes Play Services connect to the device too, next
- * to GmsCore. Its routes and route provider services are filtered out of the app's media router.
+ * MediaRouter2 can also return Cast routes from Play services when Music refreshes its route list.
  */
 internal fun hidePlayServicesCastRoutes() {
-    hidePlayServicesCastRouteProviders()
-
     MediaRoute2ProviderRefreshRoutesFingerprint.let {
         it.method.apply {
             val index = it.instructionMatches.last().index

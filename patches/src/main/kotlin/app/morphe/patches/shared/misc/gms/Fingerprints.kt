@@ -13,32 +13,23 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-private val queryIntentServicesFilter
-    get() = methodCall(
-        definingClass = "Landroid/content/pm/PackageManager;",
-        name = "queryIntentServices"
-    )
-
-/**
- * androidx RegisteredMediaRouteProviderWatcher.scan(), with the MediaRouter2
- * and legacy route provider service queries.
- */
 internal object MediaRouteProviderScanFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        string("android.media.MediaRoute2ProviderService"),
-        queryIntentServicesFilter,
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         string("android.media.MediaRouteProviderService"),
-        queryIntentServicesFilter,
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            smali = "Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;"
+        ),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately())
     )
 )
 

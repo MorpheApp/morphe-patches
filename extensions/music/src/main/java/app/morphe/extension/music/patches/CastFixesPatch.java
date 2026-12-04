@@ -27,15 +27,9 @@ import app.morphe.extension.shared.Utils;
 public final class CastFixesPatch {
 
     /**
-     * Built at runtime, because the GmsCore patch replaces every
-     * {@code "com.google.android.gms"} string constant with the GmsCore package.
-     */
-    private static final String PLAY_SERVICES_PACKAGE = String.join(".", "com", "google", "android", "gms");
-
-    /**
      * MediaRouter2 route ids start with the provider component.
      */
-    private static final String PLAY_SERVICES_ROUTE_ID_PREFIX = PLAY_SERVICES_PACKAGE + "/";
+    private static final String PLAY_SERVICES_ROUTE_ID_PREFIX = "com.google.android.gms/";
 
     /**
      * Injection point.

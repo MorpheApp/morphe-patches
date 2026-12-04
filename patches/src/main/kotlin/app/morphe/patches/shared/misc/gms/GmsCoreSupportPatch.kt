@@ -26,6 +26,7 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.string
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.clone.cloneAppPatch
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
@@ -38,6 +39,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
 
@@ -48,23 +50,6 @@ internal const val EXTENSION_CLASS =
  * Old vendor id for maximum backwards compatibility.
  */
 internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
-
-/** Keeps the app from registering both Play Services and GmsCore as Cast providers. */
-internal fun hidePlayServicesCastRouteProviders() {
-    val match = MediaRouteProviderScanFingerprint.match()
-    val method = match.method
-    // Insert from the end so the first query's index stays valid.
-    for (index in listOf(match.instructionMatches[5].index, match.instructionMatches[2].index)) {
-        val register = method.getInstruction<OneRegisterInstruction>(index).registerA
-        method.addInstructions(
-            index + 1,
-            """
-                invoke-static { v$register }, $EXTENSION_CLASS->filterRouteProviderServices(Ljava/util/List;)Ljava/util/List;
-                move-result-object v$register
-            """
-        )
-    }
-}
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -234,6 +219,25 @@ fun gmsCoreSupportPatch(
                         "const-string v$packageNameRegister, \"$fromPackageName\""
                     )
                 }
+            }
+        }
+
+        // Insert this check after the GmsCore string replacements so it skips the stock Play services package.
+        MediaRouteProviderScanFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val skipProvider = getInstruction<BuilderInstruction21t>(index)
+                addInstructions(
+                    index + 1,
+                    """
+                        iget-object t0, v${skipProvider.registerA}, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+                        const-string t1, "com.google.android.gms"
+                        invoke-virtual { t1, t0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+                        move-result t0
+                        if-nez t0, :next_provider
+                    """,
+                    ExternalLabel("next_provider", skipProvider.target.location.instruction!!)
+                )
             }
         }
 
