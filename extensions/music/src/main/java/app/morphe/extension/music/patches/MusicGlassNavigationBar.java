@@ -1122,8 +1122,10 @@ public final class MusicGlassNavigationBar {
         }
 
         @Override
-        public boolean isDotIndicator() {
-            return true;
+        public float getIndicatorTop(RectF capsule) {
+            if (mergedNavCapsuleInWindow.isEmpty()) return capsule.top;
+            container.getLocationInWindow(containerLoc);
+            return mergedNavCapsuleInWindow.top - containerLoc[1];
         }
 
         @Override
