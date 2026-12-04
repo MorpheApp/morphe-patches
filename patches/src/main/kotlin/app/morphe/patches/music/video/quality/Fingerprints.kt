@@ -12,6 +12,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
 import app.morphe.patches.shared.misc.videoinformation.VideoQualityFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -71,5 +72,28 @@ internal object VideoQualityItemOnClickFingerprint : Fingerprint(
             returnType = "V",
             location = MatchAfterImmediately()
         )
+    )
+)
+
+/**
+ * Handles the command of the Quality item of the player menu,
+ * and shows the old list of the qualities ([VideoQualityItemOnClickFingerprint]).
+ */
+internal object VideoQualityPickerCommandFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("VIDEO_QUALITIES_MENU_BOTTOM_SHEET_FRAGMENT")
+    )
+)
+
+/**
+ * Shows a menu in the sheet of the player menu, with the menu renderer, the object the commands
+ * of the items are tagged with, the toggle state of the items and the interaction logger.
+ */
+internal object MenuSheetShowMenuFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/Object;", "L", "L"),
+    filters = listOf(
+        string("MUSIC_MENU_BOTTOM_SHEET_FRAGMENT_TAG")
     )
 )

@@ -368,8 +368,26 @@ internal object SeekbarBigBoardsUpdateLegacyFingerprint : Fingerprint (
 /**
  * Where the full screen seek preview handles a scrub start (1), move (2) or end (3, 4).
  * A scrub start shows the preview, then seeks it, and that is the last call of the seek method.
+ * 21.49+
  */
 internal object SeekbarBigBoardsScrubFingerprint : Fingerprint (
+    classFingerprint = SeekbarBigBoardsScaleTypeFingerprint,
+    returnType = "V",
+    parameters = listOf("I", "L", "J"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            parameters = listOf("L", "J"),
+            returnType = "V"
+        )
+    )
+)
+
+/**
+ * [SeekbarBigBoardsScrubFingerprint] for 21.48 and older.
+ */
+internal object SeekbarBigBoardsScrubLegacyFingerprint : Fingerprint (
     classFingerprint = SeekbarBigBoardsScaleTypeFingerprint,
     returnType = "V",
     parameters = listOf("I", "J"),

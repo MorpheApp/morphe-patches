@@ -21,6 +21,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -62,7 +63,11 @@ internal val onTheGoStateHookPatch = patch {
             )
         }
 
-        val stateGetter = OnTheGoStateGetterFingerprint.method
+        val stateGetter = if (is_21_49_or_greater) {
+            OnTheGoStateGetterFingerprint
+        } else {
+            OnTheGoStateGetterLegacyFingerprint
+        }.method
 
         OnTheGoStateSetterFingerprint.let {
             it.classDef.apply {

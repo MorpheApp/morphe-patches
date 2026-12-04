@@ -13,6 +13,7 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.InstallerType
@@ -25,6 +26,7 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.string
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.clone.cloneAppPatch
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
@@ -37,6 +39,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference
 
@@ -216,6 +219,28 @@ fun gmsCoreSupportPatch(
                         "const-string v$packageNameRegister, \"$fromPackageName\""
                     )
                 }
+            }
+        }
+
+        // On a device that also has the real Play services, its media route provider offers
+        // every Cast device a second time, and picking one of its routes makes Play services
+        // connect to the device too. Skip it like a provider without a service. This must run
+        // after the string replacements, so the package name is not changed to GmsCore.
+        MediaRouteProviderScanFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val skipProvider = getInstruction<BuilderInstruction21t>(index)
+                addInstructions(
+                    index + 1,
+                    """
+                        iget-object t0, v${skipProvider.registerA}, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+                        const-string t1, "com.google.android.gms"
+                        invoke-virtual { t1, t0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+                        move-result t0
+                        if-nez t0, :next_provider
+                    """,
+                    ExternalLabel("next_provider", skipProvider.target.location.instruction!!)
+                )
             }
         }
 

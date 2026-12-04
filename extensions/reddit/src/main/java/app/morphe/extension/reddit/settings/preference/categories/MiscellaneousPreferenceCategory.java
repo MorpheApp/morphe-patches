@@ -35,6 +35,7 @@ import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicator
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.ExportLogToClipboardPreference;
 import app.morphe.extension.shared.settings.preference.ImportExportPreference;
+import app.morphe.extension.shared.settings.preference.SettingsNamePreference;
 import app.morphe.extension.shared.settings.preference.SortedListPreference;
 import app.morphe.extension.shared.settings.preference.URLLinkPreference;
 
@@ -52,6 +53,7 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
     @Override
     public void addPreferences(Context context) {
+        addPreference(new SettingsNamePreference(context, SharedSettings.SETTINGS_NAME));
         addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
         Preference clearNewIndicator = new ClearNewSettingsIndicatorPreference(context);
         clearNewIndicator.setTitle(str("morphe_settings_new_indicator_clear_title"));

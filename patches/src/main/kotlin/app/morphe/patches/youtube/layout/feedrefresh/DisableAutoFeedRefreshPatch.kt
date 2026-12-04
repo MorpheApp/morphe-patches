@@ -20,6 +20,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -28,6 +29,7 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -159,33 +161,61 @@ val disableAutoFeedRefreshPatch = patch(
             )
 
             val paneFragmentType = PaneFragmentSaveInstanceStateFingerprint.classDef.type
-            paneFragmentOnStartFingerprint(paneFragmentType).let {
-                val currentPageListenerField = it.instructionMatches[0].fieldReference
-                val currentPageListenerMethod = it.instructionMatches[1].methodReference
-                val updatesPageStyleCall = it.instructionMatches[2]
-                val pageStyleProviderField = it.instructionMatches[5].fieldReference
-                val pageStyleProviderMethod = it.instructionMatches[6].methodReference
-                val pageStyleType = it.instructionMatches[8].getInstruction<ReferenceInstruction>().reference
-                val pageStyleMethod = it.instructionMatches[9].methodReference
+            if (is_21_49_or_greater) {
+                paneFragmentOnStartFingerprint(paneFragmentType).let {
+                    val pageStyleProviderField = it.instructionMatches[0].fieldReference
+                    val pageStyleProviderMethod = it.instructionMatches[2].methodReference
+                    val pageStyleType = it.instructionMatches[4].getInstruction<ReferenceInstruction>().reference
+                    val pageStyleMethod = it.instructionMatches[5].methodReference
+                    val currentPageListenerField = it.instructionMatches[6].fieldReference
+                    val currentPageListenerMethod = it.instructionMatches[7].methodReference
 
-                mutableClassDefBy(paneFragmentType).addPatchInterface(
-                    EXTENSION_PANE_FRAGMENT_INTERFACE,
-                    "patch_onShown",
-                    """
-                        iget-object v0, p0, $currentPageListenerField
-                        invoke-interface { v0, p0 }, $currentPageListenerMethod
-                        ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
-                        move-result v0
-                        if-eqz v0, :done
-                        iget-object v0, p0, $pageStyleProviderField
-                        invoke-interface { v0 }, $pageStyleProviderMethod
-                        move-result-object v0
-                        check-cast v0, $pageStyleType
-                        invoke-interface { v0, p0 }, $pageStyleMethod
-                        :done
-                        return-void
-                    """
-                )
+                    mutableClassDefBy(paneFragmentType).addPatchInterface(
+                        EXTENSION_PANE_FRAGMENT_INTERFACE,
+                        "patch_onShown",
+                        """
+                            iget-object v0, p0, $currentPageListenerField
+                            invoke-interface { v0, p0 }, $currentPageListenerMethod
+                            iget-object v0, p0, $pageStyleProviderField
+                            if-eqz v0, :done
+                            invoke-interface { v0 }, $pageStyleProviderMethod
+                            move-result-object v0
+                            check-cast v0, $pageStyleType
+                            invoke-interface { v0, p0 }, $pageStyleMethod
+                            :done
+                            return-void
+                        """
+                    )
+                }
+            } else {
+                paneFragmentOnStartLegacyFingerprint(paneFragmentType).let {
+                    val currentPageListenerField = it.instructionMatches[0].fieldReference
+                    val currentPageListenerMethod = it.instructionMatches[1].methodReference
+                    val updatesPageStyleCall = it.instructionMatches[2]
+                    val pageStyleProviderField = it.instructionMatches[5].fieldReference
+                    val pageStyleProviderMethod = it.instructionMatches[6].methodReference
+                    val pageStyleType = it.instructionMatches[8].getInstruction<ReferenceInstruction>().reference
+                    val pageStyleMethod = it.instructionMatches[9].methodReference
+
+                    mutableClassDefBy(paneFragmentType).addPatchInterface(
+                        EXTENSION_PANE_FRAGMENT_INTERFACE,
+                        "patch_onShown",
+                        """
+                            iget-object v0, p0, $currentPageListenerField
+                            invoke-interface { v0, p0 }, $currentPageListenerMethod
+                            ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
+                            move-result v0
+                            if-eqz v0, :done
+                            iget-object v0, p0, $pageStyleProviderField
+                            invoke-interface { v0 }, $pageStyleProviderMethod
+                            move-result-object v0
+                            check-cast v0, $pageStyleType
+                            invoke-interface { v0, p0 }, $pageStyleMethod
+                            :done
+                            return-void
+                        """
+                    )
+                }
             }
 
             ShortsPaneFragmentOnCreateViewFingerprint.classDef.interfaces.add(
@@ -215,6 +245,43 @@ val disableAutoFeedRefreshPatch = patch(
                             move-result-object v$pageRegister
                             check-cast v$pageRegister, $fragmentType
                         """
+                    )
+                }
+            }
+
+            // On some app versions, such as 21.30, the pane navigator shows the pages in place of the fragment navigator.
+            listOf(
+                paneNavigatorShowPaneFingerprint(fragmentType),
+                paneNavigatorShowPaneWithEndpointFingerprint(fragmentType)
+            ).forEach { fingerprint ->
+                val replaceIndex = fingerprint.instructionMatches.last().index
+                fingerprint.method.apply {
+                    val call = getInstruction<FiveRegisterInstruction>(replaceIndex)
+                    val pageRegister = call.registerE
+                    // The page keeps the type the method gives it, as the method can use it after the call.
+                    val pageType = getInstruction<ReferenceInstruction>(
+                        indexOfFirstInstructionReversedOrThrow(replaceIndex) {
+                            opcode == Opcode.CHECK_CAST && (this as OneRegisterInstruction).registerA == pageRegister
+                        }
+                    ).reference
+
+                    replaceInstruction(
+                        replaceIndex,
+                        "invoke-static { v${call.registerC}, v${call.registerD}, v$pageRegister, v${call.registerF} }, " +
+                                "$EXTENSION_CLASS->showPane(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;"
+                    )
+                    addInstructions(
+                        replaceIndex + 1,
+                        """
+                            move-result-object v$pageRegister
+                            check-cast v$pageRegister, $pageType
+                        """
+                    )
+                    // The first parameter is the descriptor of the page. It is read at the start,
+                    // as the method can reuse its register, that can also be above v15.
+                    addInstructions(
+                        0,
+                        "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->setPaneEntry(Ljava/lang/Object;)V"
                     )
                 }
             }

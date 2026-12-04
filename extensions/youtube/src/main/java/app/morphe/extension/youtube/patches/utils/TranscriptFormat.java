@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-import app.morphe.extension.youtube.patches.utils.requests.CaptionTrackRequest.Line;
+import app.morphe.extension.youtube.patches.captions.CaptionTrackRequest.Line;
 
 /**
  * Formats a transcript as text. Kept apart from the patch, which needs app resources to load.
