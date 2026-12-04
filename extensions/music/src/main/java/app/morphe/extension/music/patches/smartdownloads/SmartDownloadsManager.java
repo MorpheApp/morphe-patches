@@ -418,7 +418,7 @@ public final class SmartDownloadsManager {
     public String getStatusSummary() {
         final long usedMb = getUsedStorageBytes() / BYTES_PER_MB;
         final long maxMb = getMaxStorageBytes() / BYTES_PER_MB;
-        return str("morphe_smart_downloads_status_summary",
+        return str("morphe_smart_downloads_status_summary_fmt",
                 store.getCachedCount(), getMaxCapacity(), usedMb, maxMb, store.getPinnedCount());
     }
 }
