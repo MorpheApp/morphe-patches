@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.settings.preference;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -16,6 +25,11 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LayoutAnimationController;
+import android.view.animation.TranslateAnimation;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -39,7 +53,11 @@ import app.morphe.extension.music.patches.smartdownloads.SmartDownloadStore;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadTrack;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadWorker;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
+import app.morphe.extension.music.settings.Settings;
 
+/**
+ * Interactive animated Smart Cache Insights Dashboard preference.
+ */
 @SuppressWarnings({"deprecation", "unused"})
 public class SmartCacheStatusPreference extends Preference {
 
@@ -52,10 +70,36 @@ public class SmartCacheStatusPreference extends Preference {
     private static final int SORT_PLAYS = 1;
     private static final int SORT_RECENT = 2;
     private static final int SORT_SIZE = 3;
+    private static final int SORT_MODE_COUNT = 4;
+
+    private static final long BYTES_PER_MB = 1024L * 1024L;
+    private static final int LIST_HEIGHT_DP = 340;
+    private static final int THUMB_SIZE_DP = 44;
+    private static final int THUMB_RADIUS_DP = 6;
+    private static final int SORT_RADIUS_DP = 8;
+
+    private static final int COLOR_ACCENT_GREEN = 0xFF81C784;
+    private static final int COLOR_ACCENT_BLUE = 0xFF4FC3F7;
+    private static final int COLOR_ACCENT_AMBER = 0xFFFFB74D;
+    private static final int COLOR_ACCENT_RED = 0xFFE57373;
+    private static final int COLOR_MUTED_TEXT = 0xFFB0B0B0;
+    private static final int COLOR_HINT_TEXT = 0xFF888888;
+    private static final int COLOR_SURFACE_DARK = 0xFF2C2C2C;
+
+    private static final long ENTRANCE_ANIM_MS = 220L;
+    private static final long TAB_FADE_MS = 160L;
+    private static final long ROW_ANIM_MS = 180L;
+    private static final float ROW_CASCADE_DELAY = 0.10f;
+    private static final float ROW_SLIDE_Y_FRACTION = 0.20f;
+    private static final int SLIDE_OFFSET_DP = 14;
+    private static final int MAX_ACTIVITY_DISPLAY = 30;
+    private static final int MAX_INSIGHTS_ITEMS = 8;
 
     public SmartCacheStatusPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setSummary(SmartDownloadsManager.getInstance().getStatusSummary());
+        if (Settings.SMART_DOWNLOADS_ENABLED.get()) {
+            setSummary(SmartDownloadsManager.getInstance().getStatusSummary());
+        }
     }
 
     @Override
@@ -73,10 +117,13 @@ public class SmartCacheStatusPreference extends Preference {
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(context, 14), dp(context, 10), dp(context, 14), dp(context, 6));
+        root.setAlpha(0f);
+        root.setTranslationY(dp(context, SLIDE_OFFSET_DP));
 
         TextView header = new TextView(context);
-        header.setText(manager.getStatusSummary() + " • " + manager.getPendingCount() + " pending");
-        header.setTextColor(0xFF81C784);
+        header.setText(str("morphe_smart_downloads_header_summary",
+                manager.getStatusSummary(), manager.getPendingCount()));
+        header.setTextColor(COLOR_ACCENT_GREEN);
         header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         header.setPadding(0, 0, 0, dp(context, 8));
         root.addView(header);
@@ -93,8 +140,8 @@ public class SmartCacheStatusPreference extends Preference {
         controls.setPadding(0, dp(context, 6), 0, dp(context, 6));
 
         EditText searchBox = new EditText(context);
-        searchBox.setHint("Search title / artist...");
-        searchBox.setHintTextColor(0xFF888888);
+        searchBox.setHint(str("morphe_smart_downloads_search_hint"));
+        searchBox.setHintTextColor(COLOR_HINT_TEXT);
         searchBox.setTextColor(Color.WHITE);
         searchBox.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         searchBox.setSingleLine(true);
@@ -102,13 +149,13 @@ public class SmartCacheStatusPreference extends Preference {
         controls.addView(searchBox);
 
         Button sortBtn = new Button(context);
-        sortBtn.setText("Sort: Score");
+        sortBtn.setText(str("morphe_smart_downloads_sort_prefix", str("morphe_smart_downloads_sort_score")));
         sortBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         sortBtn.setTextColor(Color.WHITE);
         sortBtn.setAllCaps(false);
         GradientDrawable sortBg = new GradientDrawable();
-        sortBg.setColor(0xFF2C2C2C);
-        sortBg.setCornerRadius(dp(context, 8));
+        sortBg.setColor(COLOR_SURFACE_DARK);
+        sortBg.setCornerRadius(dp(context, SORT_RADIUS_DP));
         sortBtn.setBackground(sortBg);
         sortBtn.setPadding(dp(context, 12), dp(context, 6), dp(context, 12), dp(context, 6));
         controls.addView(sortBtn);
@@ -116,12 +163,13 @@ public class SmartCacheStatusPreference extends Preference {
 
         ListView listView = new ListView(context);
         listView.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 340)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(context, LIST_HEIGHT_DP)));
+        listView.setLayoutAnimation(createRowCascadeAnimation());
         root.addView(listView);
 
         ScrollView infoScroll = new ScrollView(context);
         infoScroll.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 340)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(context, LIST_HEIGHT_DP)));
         TextView infoText = new TextView(context);
         infoText.setTextColor(Color.WHITE);
         infoText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
@@ -130,7 +178,7 @@ public class SmartCacheStatusPreference extends Preference {
         infoScroll.setVisibility(View.GONE);
         root.addView(infoScroll);
 
-        final int[] state = {TAB_TRACKS, SORT_SCORE};
+        int[] state = {TAB_TRACKS, SORT_SCORE};
         List<SmartDownloadTrack> displayed = new ArrayList<>();
         TrackAdapter adapter = new TrackAdapter(context, displayed, manager);
         listView.setAdapter(adapter);
@@ -150,38 +198,43 @@ public class SmartCacheStatusPreference extends Preference {
                 default -> Double.compare(b.recommendationScore, a.recommendationScore);
             });
             adapter.notifyDataSetChanged();
-            header.setText(manager.getStatusSummary() + " • " + manager.getPendingCount() + " pending");
+            header.setText(str("morphe_smart_downloads_header_summary",
+                    manager.getStatusSummary(), manager.getPendingCount()));
             setSummary(manager.getStatusSummary());
         };
 
-        Button btnTracks = makeTabBtn(context, "Tracks");
-        Button btnOverview = makeTabBtn(context, "Overview");
-        Button btnActivity = makeTabBtn(context, "Activity");
-        Button btnInsights = makeTabBtn(context, "Insights");
+        Button btnTracks = makeTabBtn(context, str("morphe_smart_downloads_tab_tracks"));
+        Button btnOverview = makeTabBtn(context, str("morphe_smart_downloads_tab_overview"));
+        Button btnActivity = makeTabBtn(context, str("morphe_smart_downloads_tab_activity"));
+        Button btnInsights = makeTabBtn(context, str("morphe_smart_downloads_tab_insights"));
         tabRow.addView(btnTracks);
         tabRow.addView(btnOverview);
         tabRow.addView(btnActivity);
         tabRow.addView(btnInsights);
 
         Runnable updateTabUi = () -> {
-            boolean isTracks = state[0] == TAB_TRACKS;
+            final boolean isTracks = state[0] == TAB_TRACKS;
             controls.setVisibility(isTracks ? View.VISIBLE : View.GONE);
             listView.setVisibility(isTracks ? View.VISIBLE : View.GONE);
             infoScroll.setVisibility(isTracks ? View.GONE : View.VISIBLE);
 
-            btnTracks.setTextColor(state[0] == TAB_TRACKS ? 0xFF81C784 : Color.WHITE);
-            btnOverview.setTextColor(state[0] == TAB_OVERVIEW ? 0xFF81C784 : Color.WHITE);
-            btnActivity.setTextColor(state[0] == TAB_ACTIVITY ? 0xFF81C784 : Color.WHITE);
-            btnInsights.setTextColor(state[0] == TAB_INSIGHTS ? 0xFF81C784 : Color.WHITE);
+            styleTabBtn(context, btnTracks, state[0] == TAB_TRACKS);
+            styleTabBtn(context, btnOverview, state[0] == TAB_OVERVIEW);
+            styleTabBtn(context, btnActivity, state[0] == TAB_ACTIVITY);
+            styleTabBtn(context, btnInsights, state[0] == TAB_INSIGHTS);
 
             if (isTracks) {
                 refreshTracks.run();
-            } else if (state[0] == TAB_OVERVIEW) {
-                infoText.setText(buildOverviewText(manager));
-            } else if (state[0] == TAB_ACTIVITY) {
-                infoText.setText(buildActivityText(manager));
-            } else if (state[0] == TAB_INSIGHTS) {
-                infoText.setText(buildInsightsText(manager));
+                listView.startLayoutAnimation();
+            } else {
+                if (state[0] == TAB_OVERVIEW) {
+                    infoText.setText(buildOverviewText(manager));
+                } else if (state[0] == TAB_ACTIVITY) {
+                    infoText.setText(buildActivityText(manager));
+                } else if (state[0] == TAB_INSIGHTS) {
+                    infoText.setText(buildInsightsText(manager));
+                }
+                animateFadeIn(infoScroll);
             }
         };
 
@@ -191,10 +244,16 @@ public class SmartCacheStatusPreference extends Preference {
         btnInsights.setOnClickListener(v -> { state[0] = TAB_INSIGHTS; updateTabUi.run(); });
 
         sortBtn.setOnClickListener(v -> {
-            state[1] = (state[1] + 1) % 4;
-            String[] names = {"Score", "Plays", "Recent", "Size"};
-            sortBtn.setText("Sort: " + names[state[1]]);
+            state[1] = (state[1] + 1) % SORT_MODE_COUNT;
+            String[] names = {
+                    str("morphe_smart_downloads_sort_score"),
+                    str("morphe_smart_downloads_sort_plays"),
+                    str("morphe_smart_downloads_sort_recent"),
+                    str("morphe_smart_downloads_sort_size")
+            };
+            sortBtn.setText(str("morphe_smart_downloads_sort_prefix", names[state[1]]));
             refreshTracks.run();
+            listView.startLayoutAnimation();
         });
 
         searchBox.addTextChangedListener(new TextWatcher() {
@@ -212,53 +271,77 @@ public class SmartCacheStatusPreference extends Preference {
         updateTabUi.run();
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Smart Cache Insights")
+                .setTitle(str("morphe_smart_downloads_dashboard_title"))
                 .setView(root)
-                .setNeutralButton("Backup", (d, w) -> {
+                .setNeutralButton(str("morphe_smart_downloads_btn_backup"), (d, w) -> {
                     String path = manager.exportBackup();
-                    Toast.makeText(context, path != null ? "Saved: " + path : "Backup failed", Toast.LENGTH_LONG).show();
+                    String msg = path != null
+                            ? str("morphe_smart_downloads_backup_saved", path)
+                            : str("morphe_smart_downloads_backup_failed");
+                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
                 })
-                .setNegativeButton("Restore", (d, w) -> {
+                .setNegativeButton(str("morphe_smart_downloads_btn_restore"), (d, w) -> {
                     SmartDownloadStore.RestoreResult res = manager.importBackupAndRevalidate();
                     String msg = res != null
-                            ? "Restored " + res.restoredCount + " tracks (" + res.requeueVideoIds.size() + " queued)"
-                            : "No valid backup file found";
+                            ? str("morphe_smart_downloads_restore_ok", res.restoredCount, res.requeueVideoIds.size())
+                            : str("morphe_smart_downloads_restore_none");
                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
                     setSummary(manager.getStatusSummary());
                 })
-                .setPositiveButton("Close", null)
+                .setPositiveButton(str("morphe_smart_downloads_btn_close"), null)
                 .show();
+
+        root.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(ENTRANCE_ANIM_MS)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
     }
 
     private void showTrackActions(Context context, SmartDownloadTrack track, Runnable onChanged) {
         SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
-        String pinLabel = track.isPinned ? "Unpin Track" : "Pin Track";
-        String protectLabel = track.isProtected ? "Unprotect Track" : "Protect Track (Manual)";
-        String[] actions = {pinLabel, protectLabel, "Cache Now (Critical Priority)", "Exclude & Remove", "Delete Track"};
+        String pinLabel = str(track.isPinned
+                ? "morphe_smart_downloads_action_unpin"
+                : "morphe_smart_downloads_action_pin");
+        String protectLabel = str(track.isProtected
+                ? "morphe_smart_downloads_action_unprotect"
+                : "morphe_smart_downloads_action_protect");
+        String[] actions = {
+                pinLabel,
+                protectLabel,
+                str("morphe_smart_downloads_action_cache_now"),
+                str("morphe_smart_downloads_action_exclude"),
+                str("morphe_smart_downloads_action_delete")
+        };
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(track.displayName())
                 .setItems(actions, (d, which) -> {
                     switch (which) {
                         case 0 -> {
-                            boolean p = manager.togglePin(track.videoId, track.title, track.artist);
-                            Toast.makeText(context, p ? "Pinned" : "Unpinned", Toast.LENGTH_SHORT).show();
+                            final boolean p = manager.togglePin(track.videoId, track.title, track.artist);
+                            Toast.makeText(context,
+                                    str(p ? "morphe_smart_downloads_toast_pinned" : "morphe_smart_downloads_toast_unpinned"),
+                                    Toast.LENGTH_SHORT).show();
                         }
                         case 1 -> {
-                            boolean pr = manager.toggleProtected(track.videoId);
-                            Toast.makeText(context, pr ? "Protected" : "Unprotected", Toast.LENGTH_SHORT).show();
+                            final boolean pr = manager.toggleProtected(track.videoId);
+                            Toast.makeText(context,
+                                    str(pr ? "morphe_smart_downloads_toast_protected" : "morphe_smart_downloads_toast_unprotected"),
+                                    Toast.LENGTH_SHORT).show();
                         }
                         case 2 -> {
                             manager.requestExplicitDownload(track.videoId);
-                            Toast.makeText(context, "Queued with Critical priority", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, str("morphe_smart_downloads_toast_queued_critical"), Toast.LENGTH_SHORT).show();
                         }
                         case 3 -> {
                             manager.excludeTrack(track.videoId);
-                            Toast.makeText(context, "Excluded", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, str("morphe_smart_downloads_toast_excluded"), Toast.LENGTH_SHORT).show();
                         }
                         case 4 -> {
                             manager.deleteSingleTrack(track.videoId);
-                            Toast.makeText(context, "Deleted", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, str("morphe_smart_downloads_toast_deleted"), Toast.LENGTH_SHORT).show();
                         }
                     }
                     onChanged.run();
@@ -269,7 +352,12 @@ public class SmartCacheStatusPreference extends Preference {
 
     private static String buildOverviewText(SmartDownloadsManager manager) {
         List<SmartDownloadTrack> all = manager.getAllTracksSorted();
-        int cached = 0, downloading = 0, pinned = 0, prot = 0, liked = 0, failed = 0;
+        int cached = 0;
+        int downloading = 0;
+        int pinned = 0;
+        int prot = 0;
+        int liked = 0;
+        int failed = 0;
         for (SmartDownloadTrack t : all) {
             if (t.isCached) cached++;
             if (t.isDownloading) downloading++;
@@ -278,79 +366,109 @@ public class SmartCacheStatusPreference extends Preference {
             if (t.isLiked) liked++;
             if (!t.failureReason.isEmpty()) failed++;
         }
-        long usedMb = manager.getUsedStorageBytes() / (1024L * 1024L);
-        long maxMb = manager.getMaxStorageBytes() / (1024L * 1024L);
-        long remMb = manager.getRemainingStorageBytes() / (1024L * 1024L);
-        long devMb = SmartCleanupEngine.getAvailableDeviceBytes() / (1024L * 1024L);
-        int cleanupCount = manager.previewCleanupCandidates().size();
+        final long usedMb = manager.getUsedStorageBytes() / BYTES_PER_MB;
+        final long maxMb = manager.getMaxStorageBytes() / BYTES_PER_MB;
+        final long remMb = manager.getRemainingStorageBytes() / BYTES_PER_MB;
+        final long devMb = SmartCleanupEngine.getAvailableDeviceBytes() / BYTES_PER_MB;
+        final int cleanupCount = manager.previewCleanupCandidates().size();
 
-        return "CACHE OVERVIEW\n"
-                + "• Verified Cached: " + cached + " / " + SmartDownloadsManager.getMaxCapacity() + "\n"
-                + "• Downloading: " + downloading + "\n"
-                + "• Pinned / Protected: " + pinned + " pinned, " + prot + " protected\n"
-                + "• Liked Tracked: " + liked + "\n"
-                + "• Pending Queue: " + manager.getPendingCount() + "\n"
-                + "• Failed Downloads: " + failed + "\n\n"
-                + "STORAGE INSIGHTS\n"
-                + "• Estimated Cache Used: " + usedMb + " MB\n"
-                + "• Configured Budget: " + maxMb + " MB (" + SmartDownloadsManager.getOptimizationMode() + ")\n"
-                + "• Remaining Budget: " + remMb + " MB\n"
-                + "• Device Free Space: " + devMb + " MB\n"
-                + "• Cleanup Mode: " + SmartDownloadsManager.getCleanupMode() + "\n"
-                + "• Eligible for Cleanup: " + cleanupCount + " song(s)";
+        return str("morphe_smart_downloads_overview_text",
+                cached,
+                SmartDownloadsManager.getMaxCapacity(),
+                downloading,
+                pinned,
+                prot,
+                liked,
+                manager.getPendingCount(),
+                failed,
+                usedMb,
+                maxMb,
+                SmartDownloadsManager.getOptimizationMode(),
+                remMb,
+                devMb,
+                SmartDownloadsManager.getCleanupMode(),
+                cleanupCount);
     }
 
     private static String buildActivityText(SmartDownloadsManager manager) {
         List<SmartDownloadStore.ActivityEvent> events = manager.getActivityLog();
-        if (events.isEmpty()) return "No recent cache activity recorded yet.";
+        if (events.isEmpty()) return str("morphe_smart_downloads_activity_empty");
         SimpleDateFormat fmt = new SimpleDateFormat("MM-dd HH:mm", Locale.getDefault());
         StringBuilder sb = new StringBuilder();
-        int limit = Math.min(30, events.size());
+        final int limit = Math.min(MAX_ACTIVITY_DISPLAY, events.size());
         for (int i = 0; i < limit; i++) {
             SmartDownloadStore.ActivityEvent e = events.get(i);
             sb.append("[").append(e.type).append("] ").append(fmt.format(new Date(e.timestampMs))).append("\n")
-                    .append(e.label).append(" — ").append(e.detail).append("\n\n");
+                    .append(e.label).append(" - ").append(e.detail).append("\n\n");
         }
         return sb.toString();
     }
 
     private static String buildInsightsText(SmartDownloadsManager manager) {
         List<SmartDownloadTrack> all = manager.getAllTracksSorted();
-        int threshold = SmartDownloadsManager.getPlayThreshold();
+        final int threshold = SmartDownloadsManager.getPlayThreshold();
         StringBuilder sb = new StringBuilder();
 
-        sb.append("TOP SCORING & MOST PLAYED\n");
+        sb.append(str("morphe_smart_downloads_insights_top")).append("\n");
         List<SmartDownloadTrack> byPlays = new ArrayList<>(all);
         byPlays.sort((a, b) -> Integer.compare(b.playCount, a.playCount));
-        for (int i = 0; i < Math.min(8, byPlays.size()); i++) {
+        for (int i = 0; i < Math.min(MAX_INSIGHTS_ITEMS, byPlays.size()); i++) {
             SmartDownloadTrack t = byPlays.get(i);
-            sb.append("• ").append(t.displayName())
-                    .append(" (").append(t.playCount).append(" plays, ★").append(t.recommendationScore).append(")\n");
+            sb.append("- ").append(t.displayName())
+                    .append(" (").append(t.playCount).append(", ").append(t.recommendationScore).append(")\n");
         }
 
-        sb.append("\nAPPROACHING THRESHOLD\n");
+        sb.append("\n").append(str("morphe_smart_downloads_insights_approaching")).append("\n");
         int appCount = 0;
         for (SmartDownloadTrack t : all) {
             if (!t.isCached && !t.isExcluded && t.playCount > 0 && t.playCount < threshold) {
-                sb.append("• ").append(t.displayName())
+                sb.append("- ").append(t.displayName())
                         .append(" (").append(t.playCount).append("/").append(threshold).append(")\n");
                 appCount++;
-                if (appCount >= 8) break;
+                if (appCount >= MAX_INSIGHTS_ITEMS) break;
             }
         }
-        if (appCount == 0) sb.append("• None right now\n");
+        if (appCount == 0) {
+            sb.append("- ").append(str("morphe_smart_downloads_insights_none")).append("\n");
+        }
 
-        sb.append("\nPENDING PRIORITY QUEUE\n");
+        sb.append("\n").append(str("morphe_smart_downloads_insights_queue")).append("\n");
         List<SmartDownloadWorker.QueueItem> q = manager.getPendingQueue();
         if (q.isEmpty()) {
-            sb.append("• Queue is empty\n");
+            sb.append("- ").append(str("morphe_smart_downloads_insights_queue_empty")).append("\n");
         } else {
             for (SmartDownloadWorker.QueueItem item : q) {
-                sb.append("• ").append(item.videoId).append(" [Prio ").append(item.priority)
-                        .append(", ★").append(item.score).append("]\n");
+                sb.append("- ").append(item.videoId).append(" [P").append(item.priority)
+                        .append(", ").append(item.score).append("]\n");
             }
         }
         return sb.toString();
+    }
+
+    private static LayoutAnimationController createRowCascadeAnimation() {
+        AnimationSet set = new AnimationSet(true);
+        set.setInterpolator(new DecelerateInterpolator());
+
+        AlphaAnimation fade = new AlphaAnimation(0f, 1f);
+        fade.setDuration(ROW_ANIM_MS);
+        set.addAnimation(fade);
+
+        TranslateAnimation slide = new TranslateAnimation(
+                TranslateAnimation.RELATIVE_TO_SELF, 0f,
+                TranslateAnimation.RELATIVE_TO_SELF, 0f,
+                TranslateAnimation.RELATIVE_TO_SELF, ROW_SLIDE_Y_FRACTION,
+                TranslateAnimation.RELATIVE_TO_SELF, 0f);
+        slide.setDuration(ROW_ANIM_MS);
+        set.addAnimation(slide);
+
+        LayoutAnimationController controller = new LayoutAnimationController(set, ROW_CASCADE_DELAY);
+        controller.setOrder(LayoutAnimationController.ORDER_NORMAL);
+        return controller;
+    }
+
+    private static void animateFadeIn(View view) {
+        view.setAlpha(0f);
+        view.animate().alpha(1f).setDuration(TAB_FADE_MS).start();
     }
 
     private static Button makeTabBtn(Context c, String title) {
@@ -358,12 +476,24 @@ public class SmartCacheStatusPreference extends Preference {
         b.setText(title);
         b.setAllCaps(false);
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        b.setBackgroundColor(Color.TRANSPARENT);
         b.setTextColor(Color.WHITE);
+        b.setBackgroundColor(Color.TRANSPARENT);
         return b;
     }
 
-    private static int dp(Context c, int dp) {
+    private static void styleTabBtn(Context c, Button b, final boolean active) {
+        b.setTextColor(active ? COLOR_ACCENT_GREEN : Color.WHITE);
+        if (active) {
+            GradientDrawable pill = new GradientDrawable();
+            pill.setColor(COLOR_SURFACE_DARK);
+            pill.setCornerRadius(dp(c, SORT_RADIUS_DP));
+            b.setBackground(pill);
+        } else {
+            b.setBackgroundColor(Color.TRANSPARENT);
+        }
+    }
+
+    private static int dp(Context c, final int dp) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, c.getResources().getDisplayMetrics());
     }
 
@@ -379,28 +509,28 @@ public class SmartCacheStatusPreference extends Preference {
         }
 
         @Override public int getCount() { return tracks.size(); }
-        @Override public Object getItem(int pos) { return tracks.get(pos); }
-        @Override public long getItemId(int pos) { return pos; }
+        @Override public Object getItem(final int pos) { return tracks.get(pos); }
+        @Override public long getItemId(final int pos) { return pos; }
 
         @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
+        public View getView(final int position, View convertView, ViewGroup parent) {
             LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(context, 6), dp(context, 8), dp(context, 6), dp(context, 8));
 
             SmartDownloadTrack t = tracks.get(position);
-            int threshold = SmartDownloadsManager.getPlayThreshold();
+            final int threshold = SmartDownloadsManager.getPlayThreshold();
 
             ImageView thumb = new ImageView(context);
-            int size = dp(context, 44);
+            final int size = dp(context, THUMB_SIZE_DP);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
             lp.setMarginEnd(dp(context, 10));
             thumb.setLayoutParams(lp);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
             GradientDrawable bg = new GradientDrawable();
-            bg.setColor(0xFF2C2C2C);
-            bg.setCornerRadius(dp(context, 6));
+            bg.setColor(COLOR_SURFACE_DARK);
+            bg.setCornerRadius(dp(context, THUMB_RADIUS_DP));
             thumb.setBackground(bg);
             thumb.setClipToOutline(true);
 
@@ -424,21 +554,24 @@ public class SmartCacheStatusPreference extends Preference {
             title.setEllipsize(TextUtils.TruncateAt.END);
             col.addView(title);
 
-            String statusLabel = t.isCached ? "Cached"
-                    : (t.isDownloading ? "Downloading…" : (t.playCount + "/" + threshold + " plays"));
+            String statusLabel = t.isCached
+                    ? str("morphe_smart_downloads_state_cached")
+                    : (t.isDownloading
+                        ? str("morphe_smart_downloads_state_downloading")
+                        : str("morphe_smart_downloads_state_plays", t.playCount, threshold));
             StringBuilder meta = new StringBuilder();
-            meta.append(statusLabel).append(" • ★").append(t.recommendationScore);
-            if (t.isPinned) meta.append(" • 📌");
-            if (t.isProtected) meta.append(" • 🛡");
-            if (t.isLiked) meta.append(" • ❤");
-            if (!t.failureReason.isEmpty()) meta.append(" • ⚠ ").append(t.failureReason);
+            meta.append(statusLabel).append(" - ").append(t.recommendationScore);
+            if (t.isPinned) meta.append(" - ").append(str("morphe_smart_downloads_tag_pinned"));
+            if (t.isProtected) meta.append(" - ").append(str("morphe_smart_downloads_tag_protected"));
+            if (t.isLiked) meta.append(" - ").append(str("morphe_smart_downloads_tag_liked"));
+            if (!t.failureReason.isEmpty()) meta.append(" - ").append(t.failureReason);
 
             TextView sub = new TextView(context);
             sub.setText(meta.toString());
-            int color = !t.failureReason.isEmpty() ? 0xFFE57373
-                    : (t.isDownloading ? 0xFF4FC3F7
-                    : (t.isEvictionProtected() ? 0xFFFFB74D
-                    : (t.isCached ? 0xFF81C784 : 0xFFB0B0B0)));
+            final int color = !t.failureReason.isEmpty() ? COLOR_ACCENT_RED
+                    : (t.isDownloading ? COLOR_ACCENT_BLUE
+                    : (t.isEvictionProtected() ? COLOR_ACCENT_AMBER
+                    : (t.isCached ? COLOR_ACCENT_GREEN : COLOR_MUTED_TEXT)));
             sub.setTextColor(color);
             sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
             col.addView(sub);
