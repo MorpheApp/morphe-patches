@@ -16,56 +16,78 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-internal const val COMMENTS_PARAMS_CLASS = "Lcom/reddit/comments/models/CommentsParams;"
+private const val SCROLL_TO_NEXT_ROOT_CLASS =
+    $$"Lcom/reddit/comments/elements/scrolltarget/request/ScrollToTargetRequester$requestScrollToNextRoot$1;"
 private const val POST_DETAIL_PAGER_SCREEN_CLASS =
     "Lcom/reddit/frontpage/presentation/listing/linkpager/refactor/PostDetailPagerScreen;"
-private const val FEED_LIST_STATE_HOLDER_CLASS =
-    "Lcom/reddit/feeds/ui/composables/feed/LazyListStateWithPostTrackingKt\$rememberFeedListStateHolder\$8\$1;"
 
-internal object RequestNextRootFingerprint : Fingerprint(
+/**
+ * AppCompatActivity.dispatchKeyEvent. R8 made it final, so activities can't override it.
+ */
+internal object AppCompatActivityDispatchKeyEventFingerprint : Fingerprint(
+    name = "dispatchKeyEvent",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("Landroid/view/KeyEvent;"),
+    filters = listOf(
+        // The key code is unused, so no move-result follows.
+        methodCall(smali = "Landroid/view/KeyEvent;->getKeyCode()I"),
+        // getDelegate()
+        methodCall(parameters = listOf(), location = MatchAfterImmediately()),
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "dispatchKeyEvent")
+    )
+)
+
+/**
+ * ScrollToTargetRequester.requestScrollToNextRoot(animate), used by the "next comment" button.
+ */
+internal object RequestScrollToNextRootFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/comments/elements/scrolltarget/request/",
     returnType = "V",
     parameters = listOf("Z"),
     filters = listOf(
-        newInstance(
-            "Lcom/reddit/comments/elements/scrolltarget/request/ScrollToTargetRequester\$requestScrollToNextRoot\$1;"
-        )
+        newInstance(SCROLL_TO_NEXT_ROOT_CLASS)
     )
 )
 
-internal object NextRootInvokeSuspendFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/comments/elements/scrolltarget/request/ScrollToTargetRequester\$requestScrollToNextRoot\$1;",
+internal object ScrollRequesterConstructorFingerprint : Fingerprint(
+    classFingerprint = RequestScrollToNextRootFingerprint,
+    name = "<init>",
+    filters = listOf(
+        opcode(Opcode.RETURN_VOID, MatchAfterLast())
+    )
+)
+
+/**
+ * Coroutine of requestScrollToNextRoot. It reads the current list position from the scroll
+ * state, scrolls to the comments if the position is above them, and otherwise searches the
+ * comment ids after the current position for the next top-level comment.
+ */
+internal object ScrollToNextRootFingerprint : Fingerprint(
+    definingClass = SCROLL_TO_NEXT_ROOT_CLASS,
     name = "invokeSuspend",
     filters = listOf(
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            definingClass = { RequestNextRootFingerprint.originalClassDef.type }
-        ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", name = $$"this$0"),
+        // Scroll state of the comment list.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Lkotlinx/coroutines/flow/",
             location = MatchAfterImmediately()
         ),
-        methodCall(parameters = listOf("I"), returnType = "I"),
-        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        // Current position, checked for the "above the comments" case.
+        opcode(Opcode.IF_GEZ),
         methodCall(smali = "Ljava/util/List;->subList(II)Ljava/util/List;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
         methodCall(smali = "Lcom/reddit/domain/model/IComment;->getDepth()I")
     )
 )
 
-internal object RequesterConstructorFingerprint : Fingerprint(
-    classFingerprint = RequestNextRootFingerprint,
-    name = "<init>",
-    filters = listOf(
-        opcode(Opcode.RETURN_VOID)
-    )
-)
-
-internal object PagerScreenConstructorFingerprint : Fingerprint(
+internal object PostDetailPagerScreenConstructorFingerprint : Fingerprint(
     definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
     name = "<init>",
     parameters = listOf("Landroid/os/Bundle;"),
@@ -74,7 +96,11 @@ internal object PagerScreenConstructorFingerprint : Fingerprint(
     )
 )
 
-internal object PagerPageSelectedFingerprint : Fingerprint(
+/**
+ * Page selected callback of the post detail pager. The first field it reads is the id
+ * of the selected post.
+ */
+internal object PostDetailPagerPageSelectedFingerprint : Fingerprint(
     definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
     isStatic = true,
     returnType = "V",
@@ -93,109 +119,93 @@ internal object PagerPageSelectedFingerprint : Fingerprint(
     )
 )
 
-internal object CommentsParamsConstructorFingerprint : Fingerprint(
-    definingClass = COMMENTS_PARAMS_CLASS,
-    name = "<init>",
+internal object CommentsParamsToStringFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/comments/models/CommentsParams;",
+    name = "toString",
     filters = listOf(
-        opcode(Opcode.INVOKE_DIRECT, MatchFirst()),
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = COMMENTS_PARAMS_CLASS,
-            type = "Ljava/lang/String;",
-            location = MatchAfterImmediately()
-        )
-    )
-)
-
-internal object CommentListConstructorFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/comments/presentation/composables/",
-    name = "<init>",
-    returnType = "V",
-    filters = listOf(
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = COMMENTS_PARAMS_CLASS
-        ),
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = { NextRootInvokeSuspendFingerprint.instructionMatches[0].fieldReference.type }
-        ),
-        opcode(Opcode.RETURN_VOID, MatchAfterLast())
-    )
-)
-
-internal object FeedListStateHolderInitFingerprint : Fingerprint(
-    definingClass = FEED_LIST_STATE_HOLDER_CLASS,
-    name = "<init>",
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this", name = "\$isScreenVisible"),
-        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", name = "\$contentOffsetTop"),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", name = "\$listState"),
-        opcode(Opcode.RETURN_VOID, MatchAfterLast())
-    )
-)
-
-internal object FeedListStateHolderInvokeSuspendFingerprint : Fingerprint(
-    classFingerprint = FeedListStateHolderInitFingerprint,
-    name = "invokeSuspend",
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = { FeedListStateHolderInitFingerprint.instructionMatches[2].fieldReference.type },
-            parameters = listOf()
-        ),
-        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(8)),
-        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(4)),
-        // Item fields are identified by their order in the visible-item filtering and mapping loops.
-        fieldAccess(opcode = Opcode.IGET, type = "I"),
-        opcode(Opcode.ADD_INT_2ADDR, MatchAfterWithin(3)),
-        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(5)),
-        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(3)),
-        newInstance("Ljava/util/ArrayList;"),
-        fieldAccess(opcode = Opcode.IGET, type = "I")
-    )
-)
-
-internal object RequestScrollToItemFingerprint : Fingerprint(
-    definingClass = "Landroidx/compose/foundation/lazy/",
-    returnType = "V",
-    parameters = listOf("I", "I"),
-    filters = listOf(
-        newInstance("Landroidx/compose/foundation/lazy/LazyListState\$requestScrollToItem\$1;")
-    )
-)
-
-internal object LazyListVisibleItemsFingerprint : Fingerprint(
-    classFingerprint = RequestScrollToItemFingerprint,
-    returnType = "V",
-    parameters = listOf("L", "Z", "Z"),
-    filters = listOf(
+        string("CommentsParams(linkKindWithId="),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = {
-                FeedListStateHolderInvokeSuspendFingerprint.instructionMatches[1].fieldReference.definingClass
-            },
-            type = "Ljava/util/List;"
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterWithin(3)
         )
     )
 )
 
 /**
- * AppCompatActivity.dispatchKeyEvent, which is final, so activities can't override it.
+ * Constructor of the comment list item provider, which keeps the comments params
+ * and the scroll state of the list.
  */
-internal object AppCompatActivityDispatchKeyEventFingerprint : Fingerprint(
-    name = "dispatchKeyEvent",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf("Landroid/view/KeyEvent;"),
+internal object CommentListConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/comments/presentation/composables/",
+    name = "<init>",
     filters = listOf(
-        methodCall(definingClass = "Landroid/view/KeyEvent;", name = "getKeyCode"),
-        methodCall(
-            opcode = Opcode.INVOKE_SUPER,
-            definingClass = "Landroid/app/Activity;",
-            name = "dispatchKeyEvent"
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/comments/models/CommentsParams;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { ScrollToNextRootFingerprint.instructionMatches[1].fieldReference.type }
+        ),
+        opcode(Opcode.RETURN_VOID, MatchAfterLast())
+    )
+)
+
+/**
+ * Coroutine in rememberFeedListStateHolder that reports the visible feed items.
+ * It reads the viewport start from the list layout info, and the offset, index and size of each item.
+ */
+internal object FeedVisibleItemsFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/feeds/ui/composables/feed/LazyListStateWithPostTrackingKt$rememberFeedListStateHolder$",
+    name = "invokeSuspend",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", name = $$"$isScreenVisible"),
+        // Content offset top in dp. The field name differs between app versions.
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "F"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", name = $$"$listState"),
+        // Layout info.
+        methodCall(parameters = listOf(), location = MatchAfterWithin(3)),
+        // Viewport start offset.
+        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(5)),
+        newInstance("Ljava/util/ArrayList;", MatchAfterWithin(5)),
+        // Item offset.
+        fieldAccess(opcode = Opcode.IGET, type = "I"),
+        newInstance("Ljava/util/ArrayList;"),
+        // Item index and size.
+        fieldAccess(opcode = Opcode.IGET, type = "I"),
+        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(3)),
+        newInstance("Lcom/reddit/feeds/ui/events/VisibleItemsChangedEvent;")
+    )
+)
+
+/**
+ * LazyListState.requestScrollToItem(index, scrollOffset).
+ */
+internal object LazyListRequestScrollToItemFingerprint : Fingerprint(
+    definingClass = "Landroidx/compose/foundation/lazy/",
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        newInstance($$"Landroidx/compose/foundation/lazy/LazyListState$requestScrollToItem$1;")
+    )
+)
+
+/**
+ * LazyListState method that reads the visible items of a layout result.
+ */
+internal object LazyListVisibleItemsFingerprint : Fingerprint(
+    classFingerprint = LazyListRequestScrollToItemFingerprint,
+    returnType = "V",
+    parameters = listOf("L", "Z", "Z"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { FeedVisibleItemsFingerprint.instructionMatches[4].fieldReference.definingClass },
+            type = "Ljava/util/List;"
         )
     )
 )

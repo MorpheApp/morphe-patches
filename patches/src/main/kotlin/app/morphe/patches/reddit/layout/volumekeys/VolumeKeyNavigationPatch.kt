@@ -9,14 +9,13 @@ package app.morphe.patches.reddit.layout.volumekeys
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.postswipe.PostDetailPagerSetupFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -35,113 +34,107 @@ private const val FEED_LIST_STATE_HOLDER_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/VolumeKeyNavigationPatch$FeedListStateHolder;"
 private const val LAZY_LIST_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/VolumeKeyNavigationPatch$LazyListState;"
-private const val FEED_ITEM_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/VolumeKeyNavigationPatch$FeedItem;"
+private const val LAZY_LIST_ITEM_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/VolumeKeyNavigationPatch$LazyListItem;"
 
 @Suppress("unused")
 val volumeKeyNavigationPatch = patch(
     name = "Volume key navigation",
     description = "Adds an option to use the volume keys to move between posts on feeds and between " +
-        "top-level comments on a post's page. This patch works with Reddit 2026.45.0 and newer."
+        "top-level comments on a post's page. This patch works with Reddit 2026.37.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
     dependsOn(settingsPatch, versionCheckPatch)
 
     execute {
-        if (!is_2026_45_0_or_greater) {
+        // Older versions have no comments params in the comment list,
+        // so the comment list of the selected post can't be found.
+        if (!is_2026_37_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Volume key navigation' does not work with Reddit 2026.44.0 and earlier"
+                "'Volume key navigation' does not work with Reddit 2026.36.0 and earlier"
             )
         }
 
-        // Intercept volume keys on AppCompatActivity.dispatchKeyEvent before normal volume handling.
         AppCompatActivityDispatchKeyEventFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->dispatchKeyEvent(Landroid/app/Activity;Landroid/view/KeyEvent;)Z
                 move-result v0
-                if-eqz v0, :continue
-                const/4 v0, 0x1
+                if-eqz v0, :dispatch
                 return v0
-                :continue
+                :dispatch
                 nop
             """
         )
 
-        // Reverse candidate order and bypass empty-tail fallback when navigating backward.
-        NextRootInvokeSuspendFingerprint.let {
-            val posMoveResultMatch = it.instructionMatches[3]
-            val posReg = posMoveResultMatch.getInstruction<OneRegisterInstruction>().registerA
+        // Comments: reuse the "next comment" jump. For the previous comment, the extension
+        // searches the comments before the current position instead of after it.
+        ScrollToNextRootFingerprint.let {
+            val stateField = it.instructionMatches[1].fieldReference
 
-            val subListMatch = it.instructionMatches[4]
-            val listReceiverReg = subListMatch.instruction.registersUsed.first()
-            val subListMoveResultMatch = it.instructionMatches[5]
-            val subListResultReg = subListMoveResultMatch.getInstruction<OneRegisterInstruction>().registerA
-
-            val rootCandidatesInvoke = if (listReceiverReg < 16 && subListResultReg < 16) {
-                "invoke-static { v$listReceiverReg, v$subListResultReg }, " +
-                    "$EXTENSION_CLASS->rootCandidates(Ljava/util/List;Ljava/util/List;)Ljava/util/List;"
-            } else if (subListResultReg == listReceiverReg + 1) {
-                "invoke-static/range { v$listReceiverReg .. v$subListResultReg }, " +
-                    "$EXTENSION_CLASS->rootCandidates(Ljava/util/List;Ljava/util/List;)Ljava/util/List;"
-            } else {
-                throw PatchException("Registers v$listReceiverReg and v$subListResultReg cannot be passed to rootCandidates")
+            RequestScrollToNextRootFingerprint.let { request ->
+                request.classDef.apply {
+                    addPatchInterface(SCROLL_REQUESTER_INTERFACE, "patch_getScrollState", stateField)
+                    addPatchInterface(
+                        SCROLL_REQUESTER_INTERFACE,
+                        "patch_requestScrollToNextRoot",
+                        """
+                            const/4 v0, 0x1
+                            invoke-virtual { p0, v0 }, ${request.originalMethod}
+                            return-void
+                        """
+                    )
+                }
             }
 
-            // Patch the later match first so earlier instruction indices stay valid.
+            ScrollRequesterConstructorFingerprint.let { constructor ->
+                constructor.method.addInstruction(
+                    constructor.instructionMatches.first().index,
+                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onScrollRequesterCreated($SCROLL_REQUESTER_INTERFACE)V"
+                )
+            }
+
             it.method.apply {
+                // Insert the later hook first, so the earlier index stays valid.
+                val subListMatch = it.instructionMatches[4]
+                val listRegister = subListMatch.instruction.registersUsed[0]
+                val subListRegister = it.instructionMatches[5].getInstruction<OneRegisterInstruction>().registerA
+
                 addInstructions(
-                    subListMoveResultMatch.index + 1,
+                    it.instructionMatches[5].index + 1,
                     """
-                        $rootCandidatesInvoke
-                        move-result-object v$subListResultReg
+                        invoke-static { v$listRegister, v$subListRegister }, $EXTENSION_CLASS->getRootCandidates(Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+                        move-result-object v$subListRegister
                     """
                 )
 
+                val positionMatch = it.instructionMatches[3]
+                val positionRegister = positionMatch.getInstruction<OneRegisterInstruction>().registerA
+
                 addInstructions(
-                    posMoveResultMatch.index + 1,
+                    positionMatch.index,
                     """
-                        invoke-static/range { v$posReg .. v$posReg }, $EXTENSION_CLASS->adjustPosition(I)I
-                        move-result v$posReg
+                        invoke-static/range { v$positionRegister .. v$positionRegister }, $EXTENSION_CLASS->getPosition(I)I
+                        move-result v$positionRegister
                     """
                 )
             }
         }
 
-        // Register comment scroll requester and expose its state and request method.
-        val stateField = NextRootInvokeSuspendFingerprint.instructionMatches[0].fieldReference
-        val requestNextRootMethod = RequestNextRootFingerprint.originalMethod
-
-        RequestNextRootFingerprint.classDef.apply {
-            addPatchInterface(SCROLL_REQUESTER_INTERFACE, "patch_getScrollState", stateField)
-            addPatchInterface(
-                SCROLL_REQUESTER_INTERFACE,
-                "patch_requestNextRoot",
-                """
-                    const/4 v0, 0x1
-                    invoke-virtual { p0, v0 }, $requestNextRootMethod
-                    return-void
-                """
-            )
-        }
-
-        RequesterConstructorFingerprint.let {
-            it.method.addInstruction(
-                it.instructionMatches.first().index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->registerRequester($SCROLL_REQUESTER_INTERFACE)V"
-            )
-        }
-
-        // Track post detail pager screens to resolve the active post and check visibility.
-        val currentIdField = PagerPageSelectedFingerprint.instructionMatches.first().fieldReference
-        PostDetailPagerSetupFingerprint.clearMatch()
-        val pagerViewField = PostDetailPagerSetupFingerprint.instructionMatches.first().fieldReference
-
-        PagerScreenConstructorFingerprint.let {
+        // Post pager: the selected post id and the pager view.
+        PostDetailPagerScreenConstructorFingerprint.let {
             it.classDef.apply {
-                addPatchInterface(PAGER_SCREEN_INTERFACE, "patch_getCurrentPostId", currentIdField)
-                addPatchInterface(PAGER_SCREEN_INTERFACE, "patch_getPagerView", pagerViewField)
+                addPatchInterface(
+                    PAGER_SCREEN_INTERFACE,
+                    "patch_getSelectedPostId",
+                    PostDetailPagerPageSelectedFingerprint.instructionMatches.first().fieldReference
+                )
+                addPatchInterface(
+                    PAGER_SCREEN_INTERFACE,
+                    "patch_getPagerView",
+                    PostDetailPagerSetupFingerprint.instructionMatches.first().fieldReference
+                )
             }
 
             it.method.addInstruction(
@@ -150,12 +143,10 @@ val volumeKeyNavigationPatch = patch(
             )
         }
 
-        // Map each comment list scroll state to its post id.
-        val postIdField = CommentsParamsConstructorFingerprint.instructionMatches[1].fieldReference
-
+        // Comment lists: post id and scroll state.
         CommentListConstructorFingerprint.let {
             val commentsParamsField = it.instructionMatches[0].fieldReference
-            val commentListStateField = it.instructionMatches[1].fieldReference
+            val postIdField = CommentsParamsToStringFingerprint.instructionMatches[1].fieldReference
 
             it.classDef.apply {
                 addPatchInterface(
@@ -167,54 +158,51 @@ val volumeKeyNavigationPatch = patch(
                         return-object v0
                     """
                 )
-                addPatchInterface(COMMENT_LIST_INTERFACE, "patch_getScrollState", commentListStateField)
+                addPatchInterface(COMMENT_LIST_INTERFACE, "patch_getScrollState", it.instructionMatches[1].fieldReference)
             }
 
             it.method.addInstruction(
                 it.instructionMatches[2].index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCommentList($COMMENT_LIST_INTERFACE)V"
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCommentListCreated($COMMENT_LIST_INTERFACE)V"
             )
         }
 
-        // Track feed scroll states and expose LazyListState/item layout properties.
-        FeedListStateHolderInitFingerprint.let {
-            val visibleField = it.instructionMatches[0].fieldReference
-            val contentOffsetTopField = it.instructionMatches[1].fieldReference
+        // Feeds: list state, its layout info and the visible items.
+        FeedVisibleItemsFingerprint.let {
             val listStateField = it.instructionMatches[2].fieldReference
+            val layoutInfoMethod = it.instructionMatches[3].methodReference
+            val viewportStartField = it.instructionMatches[4].fieldReference
+            val layoutInfoClass = viewportStartField.definingClass
+            val visibleItemsField = LazyListVisibleItemsFingerprint.instructionMatches.first().fieldReference
+            val itemOffsetField = it.instructionMatches[6].fieldReference
 
             it.classDef.apply {
-                addPatchInterface(FEED_LIST_STATE_HOLDER_INTERFACE, "patch_isScreenVisible", visibleField)
-                addPatchInterface(FEED_LIST_STATE_HOLDER_INTERFACE, "patch_getContentOffsetTop", contentOffsetTopField)
+                addPatchInterface(
+                    FEED_LIST_STATE_HOLDER_INTERFACE,
+                    "patch_isScreenVisible",
+                    it.instructionMatches[0].fieldReference
+                )
+                addPatchInterface(
+                    FEED_LIST_STATE_HOLDER_INTERFACE,
+                    "patch_getContentOffsetTop",
+                    it.instructionMatches[1].fieldReference
+                )
                 addPatchInterface(FEED_LIST_STATE_HOLDER_INTERFACE, "patch_getListState", listStateField)
             }
 
-            it.method.addInstruction(
-                it.instructionMatches[3].index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onFeedListState($FEED_LIST_STATE_HOLDER_INTERFACE)V"
-            )
-        }
-
-        val requestScrollToItemMethod = RequestScrollToItemFingerprint.originalMethod
-        val visibleItemsField = LazyListVisibleItemsFingerprint.instructionMatches.first().fieldReference
-
-        FeedListStateHolderInvokeSuspendFingerprint.let {
-            val layoutInfoMethod = it.instructionMatches[0].methodReference
-            val viewportStartField = it.instructionMatches[1].fieldReference
-            val layoutImplClass = viewportStartField.definingClass
-            val itemOffsetField = it.instructionMatches[3].fieldReference
-            val itemSizeField = it.instructionMatches[6].fieldReference
-            val itemIndexField = it.instructionMatches[8].fieldReference
-            val itemClass = itemOffsetField.definingClass
-
-            mutableClassDefBy(layoutInfoMethod.definingClass).apply {
-                addPatchInterface(LAZY_LIST_STATE_INTERFACE, "patch_scrollToItem", requestScrollToItemMethod)
+            LazyListRequestScrollToItemFingerprint.classDef.apply {
+                addPatchInterface(
+                    LAZY_LIST_STATE_INTERFACE,
+                    "patch_requestScrollToItem",
+                    LazyListRequestScrollToItemFingerprint.originalMethod
+                )
                 addPatchInterface(
                     LAZY_LIST_STATE_INTERFACE,
                     "patch_getVisibleItems",
                     """
                         invoke-virtual { p0 }, $layoutInfoMethod
                         move-result-object v0
-                        check-cast v0, $layoutImplClass
+                        check-cast v0, $layoutInfoClass
                         iget-object v0, v0, $visibleItemsField
                         return-object v0
                     """
@@ -225,18 +213,22 @@ val volumeKeyNavigationPatch = patch(
                     """
                         invoke-virtual { p0 }, $layoutInfoMethod
                         move-result-object v0
-                        check-cast v0, $layoutImplClass
+                        check-cast v0, $layoutInfoClass
                         iget v0, v0, $viewportStartField
                         return v0
                     """
                 )
             }
 
-            mutableClassDefBy(itemClass).apply {
-                addPatchInterface(FEED_ITEM_INTERFACE, "patch_getIndex", itemIndexField)
-                addPatchInterface(FEED_ITEM_INTERFACE, "patch_getOffset", itemOffsetField)
-                addPatchInterface(FEED_ITEM_INTERFACE, "patch_getSize", itemSizeField)
+            mutableClassDefBy(itemOffsetField.definingClass).apply {
+                addPatchInterface(LAZY_LIST_ITEM_INTERFACE, "patch_getIndex", it.instructionMatches[8].fieldReference)
+                addPatchInterface(LAZY_LIST_ITEM_INTERFACE, "patch_getOffset", itemOffsetField)
             }
+
+            it.method.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onFeedListState($FEED_LIST_STATE_HOLDER_INTERFACE)V"
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

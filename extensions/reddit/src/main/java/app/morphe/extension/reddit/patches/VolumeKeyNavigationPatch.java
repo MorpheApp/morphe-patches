@@ -8,7 +8,6 @@
 package app.morphe.extension.reddit.patches;
 
 import android.app.Activity;
-import android.content.Context;
 import android.media.AudioManager;
 import android.os.SystemClock;
 import android.view.KeyEvent;
@@ -25,31 +24,33 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class VolumeKeyNavigationPatch {
 
+    /**
+     * ScrollToTargetRequester of a comment list.
+     */
     public interface ScrollRequester {
-        void patch_requestNextRoot();
-
-        @Nullable
         Object patch_getScrollState();
+
+        void patch_requestScrollToNextRoot();
     }
 
     public interface PagerScreen {
+        /**
+         * @return Id of the post selected by swiping, or null if no other post was selected yet.
+         */
         @Nullable
-        String patch_getCurrentPostId();
+        String patch_getSelectedPostId();
 
         @Nullable
         View patch_getPagerView();
     }
 
     public interface CommentList {
-        @Nullable
         String patch_getPostId();
 
-        @Nullable
         Object patch_getScrollState();
     }
 
@@ -58,46 +59,77 @@ public final class VolumeKeyNavigationPatch {
 
         float patch_getContentOffsetTop();
 
-        @Nullable
         Object patch_getListState();
     }
 
     public interface LazyListState {
-        void patch_scrollToItem(int index, int scrollOffset);
+        void patch_requestScrollToItem(int index, int scrollOffset);
 
-        @Nullable
         List<?> patch_getVisibleItems();
 
         int patch_getViewportStart();
     }
 
-    public interface FeedItem {
+    public interface LazyListItem {
         int patch_getIndex();
 
         int patch_getOffset();
-
-        int patch_getSize();
     }
 
     private static final String MAIN_ACTIVITY_CLASS_NAME = "com.reddit.launch.main.MainActivity";
-    private static final long BACKWARD_WINDOW_MS = 1000L;
-    private static final int EMPTY_TAIL_POSITION = Integer.MAX_VALUE / 2;
     private static final String POST_ID_PREFIX = "t3_";
+    /**
+     * Time for the "next comment" coroutine to pick up a previous comment request.
+     */
+    private static final long PREVIOUS_COMMENT_REQUEST_TIMEOUT_MS = 1000;
+    /**
+     * Position after the last comment, so the request does nothing.
+     */
+    private static final int POSITION_AFTER_COMMENTS = Integer.MAX_VALUE / 2;
     private static final int FEED_ALIGNMENT_TOLERANCE_PX = 1;
-    private static final int NO_TARGET = -1;
 
-    private static final Map<Object, WeakReference<ScrollRequester>> REQUESTERS =
-            Collections.synchronizedMap(new WeakHashMap<>());
-    private static final List<PagerEntry> PAGER_SCREENS = new ArrayList<>();
-    private static final List<StateEntry> STATE_POST_IDS = new ArrayList<>();
-    private static final List<FeedEntry> FEED_STATES = new ArrayList<>();
-    private static final Object FEED_LOCK = new Object();
+    private static final List<PagerEntry> pagers = new ArrayList<>();
+    private static final List<CommentListEntry> commentLists = new ArrayList<>();
+    private static final Map<Object, WeakReference<ScrollRequester>> scrollRequesters = new WeakHashMap<>();
+    private static final List<FeedEntry> feeds = new ArrayList<>();
 
-    private static volatile long backwardUntil;
-    private static boolean handlingVolumeUp;
-    private static boolean handlingVolumeDown;
+    private static volatile long previousCommentRequestTime;
+    private static int handledKeyCode;
 
-    private VolumeKeyNavigationPatch() {
+    private static final class PagerEntry extends WeakReference<PagerScreen> {
+        /**
+         * Post the pager opened with, used until another post is selected.
+         */
+        @Nullable
+        String initialPostId;
+
+        PagerEntry(PagerScreen screen) {
+            super(screen);
+        }
+    }
+
+    private static final class CommentListEntry extends WeakReference<Object> {
+        final String postId;
+
+        CommentListEntry(Object scrollState, String postId) {
+            super(scrollState);
+            this.postId = postId;
+        }
+    }
+
+    private static final class FeedEntry extends WeakReference<LazyListState> {
+        final float contentOffsetTop;
+        /**
+         * Post pager the feed is shown in (such as related posts), or null for a main feed.
+         */
+        @Nullable
+        final WeakReference<PagerScreen> pager;
+
+        FeedEntry(LazyListState state, float contentOffsetTop, @Nullable PagerScreen pager) {
+            super(state);
+            this.contentOffsetTop = contentOffsetTop;
+            this.pager = pager == null ? null : new WeakReference<>(pager);
+        }
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -105,134 +137,124 @@ public final class VolumeKeyNavigationPatch {
         return false; // Modified during patching.
     }
 
-    public static boolean dispatchKeyEvent(@Nullable Activity activity, @Nullable KeyEvent event) {
+    /**
+     * Injection point.
+     *
+     * @return If the key event is consumed.
+     */
+    public static boolean dispatchKeyEvent(Activity activity, KeyEvent event) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get()
-                    || activity == null
-                    || !MAIN_ACTIVITY_CLASS_NAME.equals(activity.getClass().getName())
-                    || event == null) {
+            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
                 return false;
             }
+
             final int keyCode = event.getKeyCode();
-            if (keyCode != KeyEvent.KEYCODE_VOLUME_UP && keyCode != KeyEvent.KEYCODE_VOLUME_DOWN) {
+            if ((keyCode != KeyEvent.KEYCODE_VOLUME_DOWN && keyCode != KeyEvent.KEYCODE_VOLUME_UP)
+                    || !MAIN_ACTIVITY_CLASS_NAME.equals(activity.getClass().getName())) {
                 return false;
             }
 
             final int action = event.getAction();
             if (action == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                final boolean handle = handleKeyPress(keyCode);
-                setHandling(keyCode, handle);
-                return handle;
+                handledKeyCode = navigate(activity, keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+                        ? keyCode
+                        : 0;
             }
 
-            final boolean wasHandling = isHandling(keyCode);
-            if (action == KeyEvent.ACTION_UP) {
-                setHandling(keyCode, false);
+            // Also consume the repeats and the release of a handled key.
+            final boolean handled = handledKeyCode == keyCode;
+            if (handled && action == KeyEvent.ACTION_UP) {
+                handledKeyCode = 0;
             }
-            return wasHandling;
+            return handled;
         } catch (Exception ex) {
             Logger.printException(() -> "dispatchKeyEvent failure", ex);
             return false;
         }
     }
 
-    public static void onPagerScreenCreated(@Nullable PagerScreen screen) {
+    /**
+     * Injection point.
+     */
+    public static void onPagerScreenCreated(PagerScreen screen) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get() || screen == null) {
+            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
                 return;
             }
-            synchronized (PAGER_SCREENS) {
-                PagerEntry existingEntry = null;
-                for (int i = PAGER_SCREENS.size() - 1; i >= 0; i--) {
-                    PagerEntry entry = PAGER_SCREENS.get(i);
-                    PagerScreen existing = entry.screenRef.get();
-                    if (existing == null) {
-                        PAGER_SCREENS.remove(i);
-                    } else if (existing == screen) {
-                        existingEntry = PAGER_SCREENS.remove(i);
-                    }
-                }
-                PAGER_SCREENS.add(existingEntry != null ? existingEntry : new PagerEntry(screen));
+
+            synchronized (pagers) {
+                removeEntries(pagers, null);
+                pagers.add(new PagerEntry(screen));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onPagerScreenCreated failure", ex);
         }
     }
 
-    public static void registerRequester(@Nullable ScrollRequester requester) {
+    /**
+     * Injection point.
+     */
+    public static void onScrollRequesterCreated(ScrollRequester requester) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get() || requester == null) {
+            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
                 return;
             }
-            Object state = requester.patch_getScrollState();
-            if (state != null) {
-                REQUESTERS.put(state, new WeakReference<>(requester));
+
+            synchronized (scrollRequesters) {
+                scrollRequesters.put(requester.patch_getScrollState(), new WeakReference<>(requester));
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "registerRequester failure", ex);
+            Logger.printException(() -> "onScrollRequesterCreated failure", ex);
         }
     }
 
-    public static void onCommentList(@Nullable CommentList commentList) {
+    /**
+     * Injection point.
+     */
+    public static void onCommentListCreated(CommentList commentList) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get() || commentList == null) {
+            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
                 return;
             }
-            String normalized = normalizePostId(commentList.patch_getPostId());
-            Object state = commentList.patch_getScrollState();
-            if (normalized == null || state == null) {
-                return;
+
+            final String postId = normalizePostId(commentList.patch_getPostId());
+            final Object scrollState = commentList.patch_getScrollState();
+            synchronized (commentLists) {
+                removeEntries(commentLists, scrollState);
+                commentLists.add(new CommentListEntry(scrollState, postId));
             }
-            synchronized (STATE_POST_IDS) {
-                for (int i = STATE_POST_IDS.size() - 1; i >= 0; i--) {
-                    Object existing = STATE_POST_IDS.get(i).stateRef.get();
-                    if (existing == null || existing == state) {
-                        STATE_POST_IDS.remove(i);
-                    }
-                }
-                STATE_POST_IDS.add(new StateEntry(state, normalized));
-            }
-            synchronized (PAGER_SCREENS) {
-                for (int i = PAGER_SCREENS.size() - 1; i >= 0; i--) {
-                    PagerEntry entry = PAGER_SCREENS.get(i);
-                    if (entry.screenRef.get() == null) {
-                        PAGER_SCREENS.remove(i);
-                    } else if (entry.fallbackPostId == null) {
-                        entry.fallbackPostId = normalized;
+
+            // The first comment list after a pager opens is the one of its initial post.
+            synchronized (pagers) {
+                for (PagerEntry entry : pagers) {
+                    if (entry.initialPostId == null) {
+                        entry.initialPostId = postId;
                     }
                 }
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "onCommentList failure", ex);
+            Logger.printException(() -> "onCommentListCreated failure", ex);
         }
     }
 
-    public static void onFeedListState(@Nullable FeedListStateHolder holder) {
+    /**
+     * Injection point.
+     */
+    public static void onFeedListState(FeedListStateHolder holder) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get() || holder == null) {
+            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
                 return;
             }
-            if (!(holder.patch_getListState() instanceof LazyListState listState)) {
-                return;
-            }
+
+            LazyListState state = (LazyListState) holder.patch_getListState();
             final boolean visible = holder.patch_isScreenVisible();
-            final float contentOffsetTopDp = holder.patch_getContentOffsetTop();
-            PagerScreen ownerScreen = null;
-            if (visible) {
-                PagerEntry visiblePager = findVisiblePager();
-                if (visiblePager != null) {
-                    ownerScreen = visiblePager.screenRef.get();
-                }
-            }
-            synchronized (FEED_LOCK) {
-                for (int i = FEED_STATES.size() - 1; i >= 0; i--) {
-                    LazyListState existing = FEED_STATES.get(i).stateRef.get();
-                    if (existing == null || existing == listState) {
-                        FEED_STATES.remove(i);
-                    }
-                }
+            // A feed that becomes visible while a post pager is shown belongs to that pager.
+            PagerScreen pager = visible ? getVisiblePager() : null;
+
+            synchronized (feeds) {
+                removeEntries(feeds, state);
                 if (visible) {
-                    FEED_STATES.add(new FeedEntry(listState, contentOffsetTopDp, ownerScreen));
+                    feeds.add(new FeedEntry(state, holder.patch_getContentOffsetTop(), pager));
                 }
             }
         } catch (Exception ex) {
@@ -240,167 +262,156 @@ public final class VolumeKeyNavigationPatch {
         }
     }
 
-    public static int adjustPosition(int pos) {
+    /**
+     * Injection point.
+     * Called by the "next comment" coroutine with the current list position.
+     */
+    public static int getPosition(int position) {
+        // Going back from above the comments: do nothing instead of scrolling to the first comment.
+        if (position < 0 && isPreviousCommentRequest()) {
+            previousCommentRequestTime = 0;
+            return POSITION_AFTER_COMMENTS;
+        }
+        return position;
+    }
+
+    /**
+     * Injection point.
+     * Called by the "next comment" coroutine with the comment ids to search for a top-level comment.
+     *
+     * @param allIds   All comment ids.
+     * @param idsAfter Comment ids after the current position.
+     */
+    public static List<?> getRootCandidates(List<?> allIds, List<?> idsAfter) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
-                return pos;
+            if (!isPreviousCommentRequest()) {
+                return idsAfter;
             }
-            // Bypass Reddit's empty-list jump-to-top branch when navigating backward.
-            if (pos < 0 && isBackwardPending()) {
-                backwardUntil = 0L;
-                return EMPTY_TAIL_POSITION;
-            }
+            previousCommentRequestTime = 0;
+
+            // Comment ids before the current position, nearest first.
+            final int currentPosition = allIds.size() - idsAfter.size() - 1;
+            List<Object> idsBefore = new ArrayList<>(allIds.subList(0, Math.max(currentPosition, 0)));
+            Collections.reverse(idsBefore);
+            return idsBefore;
         } catch (Exception ex) {
-            Logger.printException(() -> "adjustPosition failure", ex);
-        }
-        return pos;
-    }
-
-    @Nullable
-    public static List<?> rootCandidates(@Nullable List<?> full, @Nullable List<?> tail) {
-        try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get() || !isBackwardPending()) {
-                return tail;
-            }
-            backwardUntil = 0L;
-            if (full == null || tail == null) {
-                return tail;
-            }
-            final int current = full.size() - tail.size() - 1;
-            final int end = Math.min(Math.max(current, 0), full.size());
-            if (end == 0) {
-                return Collections.emptyList();
-            }
-            List<Object> reversed = new ArrayList<>(full.subList(0, end));
-            Collections.reverse(reversed);
-            return reversed;
-        } catch (Exception ex) {
-            Logger.printException(() -> "rootCandidates failure", ex);
-            return tail;
+            Logger.printException(() -> "getRootCandidates failure", ex);
+            return idsAfter;
         }
     }
 
-    private static boolean handleKeyPress(int keyCode) {
-        PagerEntry visibleEntry = findVisiblePager();
-        if (visibleEntry != null) {
-            PagerScreen screen = visibleEntry.screenRef.get();
-            View pagerView = screen != null ? screen.patch_getPagerView() : null;
-            if (pagerView == null || isMediaPlaying(pagerView.getContext())) {
-                return false;
-            }
-            ScrollRequester requester = resolveTargetRequester(visibleEntry, screen);
-            if (requester == null) {
-                return false;
-            }
-            if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-                backwardUntil = 0L;
-            } else {
-                backwardUntil = SystemClock.uptimeMillis() + BACKWARD_WINDOW_MS;
-            }
-            requester.patch_requestNextRoot();
-            return true;
+    /**
+     * @return If the key press is handled.
+     */
+    private static boolean navigate(Activity activity, boolean forward) {
+        PagerEntry pager = getVisiblePagerEntry();
+        if (pager != null) {
+            return scrollToComment(activity, pager, forward);
         }
-
-        return handleFeedKey(keyCode);
+        return scrollFeed(activity, forward);
     }
 
-    private static boolean handleFeedKey(int keyCode) {
-        LazyListState feedState = null;
-        float offsetTopDp = 0f;
-        synchronized (FEED_LOCK) {
-            for (int i = FEED_STATES.size() - 1; i >= 0; i--) {
-                FeedEntry entry = FEED_STATES.get(i);
-                LazyListState state = entry.stateRef.get();
-                if (state == null) {
-                    FEED_STATES.remove(i);
-                    continue;
-                }
-                // Feeds owned by a post pager (such as Related Posts) must not handle main feed keys.
-                if (entry.ownerScreenRef != null) {
-                    PagerScreen owner = entry.ownerScreenRef.get();
-                    View ownerView = owner != null ? owner.patch_getPagerView() : null;
-                    if (ownerView == null || !ownerView.isAttachedToWindow()) {
-                        FEED_STATES.remove(i);
-                    }
-                    continue;
-                }
-                feedState = state;
-                offsetTopDp = entry.offsetTopDp;
-                break;
-            }
-        }
-        if (feedState == null) {
+    private static boolean scrollToComment(Activity activity, PagerEntry pager, boolean forward) {
+        // Let the keys change the volume while audio or video plays.
+        if (activity.getSystemService(AudioManager.class).isMusicActive()) {
             return false;
         }
-        List<?> items = feedState.patch_getVisibleItems();
-        if (items == null || items.isEmpty()) {
+
+        ScrollRequester requester = getScrollRequester(pager);
+        if (requester == null) {
             return false;
         }
-        Context context = Utils.isContextSet() ? Utils.getContext() : null;
-        final int barPx = context != null
-                ? Math.round(offsetTopDp * context.getResources().getDisplayMetrics().density)
-                : 0;
-        final int viewportStart = feedState.patch_getViewportStart();
-        final int bar = viewportStart + barPx;
-        final int scrollOffset = -(viewportStart + barPx);
-        final int target = keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
-                ? findNextFeedTarget(items, bar)
-                : findPrevFeedTarget(items, bar);
+
+        previousCommentRequestTime = forward ? 0 : SystemClock.uptimeMillis();
+        requester.patch_requestScrollToNextRoot();
+        return true;
+    }
+
+    private static boolean scrollFeed(Activity activity, boolean forward) {
+        FeedEntry feed = getMainFeed();
+        LazyListState state = feed == null ? null : feed.get();
+        if (state == null) {
+            return false;
+        }
+
+        List<?> items = state.patch_getVisibleItems();
+        if (items.isEmpty()) {
+            return false;
+        }
+
+        // Posts are aligned to the bottom of the top bar, which the feed is drawn under.
+        final float density = activity.getResources().getDisplayMetrics().density;
+        final int top = state.patch_getViewportStart() + Math.round(feed.contentOffsetTop * density);
+
+        // Next post: the first item below the top. Previous post: the last item above the top.
+        int target = forward ? Integer.MAX_VALUE : -1;
+        int lastIndex = -1;
+        for (Object object : items) {
+            LazyListItem item = (LazyListItem) object;
+            final int index = item.patch_getIndex();
+            final int offset = item.patch_getOffset();
+            lastIndex = Math.max(lastIndex, index);
+
+            if (forward
+                    ? offset > top + FEED_ALIGNMENT_TOLERANCE_PX && index < target
+                    : offset < top - FEED_ALIGNMENT_TOLERANCE_PX && index > target) {
+                target = index;
+            }
+        }
+        if (target == Integer.MAX_VALUE) {
+            target = lastIndex + 1;
+        }
+
         if (target >= 0) {
-            feedState.patch_scrollToItem(target, scrollOffset);
+            state.patch_requestScrollToItem(target, -top);
         }
         return true;
     }
 
-    private static int findNextFeedTarget(List<?> items, int bar) {
-        int smallestAboveBar = Integer.MAX_VALUE;
-        int maxVisibleIndex = Integer.MIN_VALUE;
-        for (Object item : items) {
-            if (!(item instanceof FeedItem feedItem)) {
-                continue;
-            }
-            final int index = feedItem.patch_getIndex();
-            final int offset = feedItem.patch_getOffset();
-            if (index > maxVisibleIndex) {
-                maxVisibleIndex = index;
-            }
-            if (offset > bar + FEED_ALIGNMENT_TOLERANCE_PX && index < smallestAboveBar) {
-                smallestAboveBar = index;
-            }
+    @Nullable
+    private static ScrollRequester getScrollRequester(PagerEntry pager) {
+        PagerScreen screen = pager.get();
+        if (screen == null) {
+            return null;
         }
-        if (smallestAboveBar != Integer.MAX_VALUE) {
-            return smallestAboveBar;
-        }
-        return maxVisibleIndex != Integer.MIN_VALUE ? maxVisibleIndex + 1 : NO_TARGET;
-    }
 
-    private static int findPrevFeedTarget(List<?> items, int bar) {
-        int largestBelowBar = NO_TARGET;
-        for (Object item : items) {
-            if (!(item instanceof FeedItem feedItem)) {
-                continue;
-            }
-            final int index = feedItem.patch_getIndex();
-            final int offset = feedItem.patch_getOffset();
-            if (offset < bar - FEED_ALIGNMENT_TOLERANCE_PX && index > largestBelowBar) {
-                largestBelowBar = index;
+        String postId = screen.patch_getSelectedPostId();
+        postId = postId == null ? pager.initialPostId : normalizePostId(postId);
+        if (postId == null) {
+            return null;
+        }
+
+        synchronized (commentLists) {
+            removeEntries(commentLists, null);
+            // The same post can be open more than once. The newest one is shown.
+            for (int i = commentLists.size() - 1; i >= 0; i--) {
+                CommentListEntry entry = commentLists.get(i);
+                if (!postId.equals(entry.postId)) {
+                    continue;
+                }
+
+                WeakReference<ScrollRequester> requesterRef;
+                synchronized (scrollRequesters) {
+                    requesterRef = scrollRequesters.get(entry.get());
+                }
+                ScrollRequester requester = requesterRef == null ? null : requesterRef.get();
+                if (requester != null) {
+                    return requester;
+                }
             }
         }
-        return largestBelowBar;
+        return null;
     }
 
     @Nullable
-    private static PagerEntry findVisiblePager() {
-        synchronized (PAGER_SCREENS) {
-            for (int i = PAGER_SCREENS.size() - 1; i >= 0; i--) {
-                PagerEntry entry = PAGER_SCREENS.get(i);
-                PagerScreen screen = entry.screenRef.get();
-                if (screen == null) {
-                    PAGER_SCREENS.remove(i);
-                    continue;
-                }
-                View pagerView = screen.patch_getPagerView();
-                if (pagerView != null && pagerView.isAttachedToWindow() && pagerView.isShown()) {
+    private static PagerEntry getVisiblePagerEntry() {
+        synchronized (pagers) {
+            removeEntries(pagers, null);
+            for (int i = pagers.size() - 1; i >= 0; i--) {
+                PagerEntry entry = pagers.get(i);
+                PagerScreen screen = entry.get();
+                View pagerView = screen == null ? null : screen.patch_getPagerView();
+                if (pagerView != null && pagerView.isShown()) {
                     return entry;
                 }
             }
@@ -409,107 +420,54 @@ public final class VolumeKeyNavigationPatch {
     }
 
     @Nullable
-    private static ScrollRequester resolveTargetRequester(PagerEntry visibleEntry, PagerScreen visibleScreen) {
-        String id = normalizePostId(visibleScreen.patch_getCurrentPostId());
-        if (id == null) {
-            id = visibleEntry.fallbackPostId;
-        }
-
-        Object state = findNewestStateForPostId(id);
-        if (state == null) {
-            return null;
-        }
-        WeakReference<ScrollRequester> requesterRef = REQUESTERS.get(state);
-        return requesterRef != null ? requesterRef.get() : null;
+    private static PagerScreen getVisiblePager() {
+        PagerEntry entry = getVisiblePagerEntry();
+        return entry == null ? null : entry.get();
     }
 
+    /**
+     * @return Newest feed that is not shown in a post pager.
+     */
     @Nullable
-    private static Object findNewestStateForPostId(@Nullable String id) {
-        if (id == null) {
-            return null;
-        }
-        synchronized (STATE_POST_IDS) {
-            for (int i = STATE_POST_IDS.size() - 1; i >= 0; i--) {
-                StateEntry entry = STATE_POST_IDS.get(i);
-                Object state = entry.stateRef.get();
-                if (state == null) {
-                    STATE_POST_IDS.remove(i);
-                    continue;
+    private static FeedEntry getMainFeed() {
+        synchronized (feeds) {
+            removeEntries(feeds, null);
+            for (int i = feeds.size() - 1; i >= 0; i--) {
+                FeedEntry entry = feeds.get(i);
+                if (entry.pager == null) {
+                    return entry;
                 }
-                if (id.equals(entry.postId)) {
-                    return state;
+
+                // Forget feeds of closed post pagers.
+                PagerScreen pager = entry.pager.get();
+                View pagerView = pager == null ? null : pager.patch_getPagerView();
+                if (pagerView == null || !pagerView.isAttachedToWindow()) {
+                    feeds.remove(i);
                 }
             }
         }
         return null;
     }
 
-    @Nullable
-    private static String normalizePostId(@Nullable String id) {
-        if (id == null || id.isEmpty()) {
-            return null;
-        }
-        String normalized = id.startsWith(POST_ID_PREFIX)
-                ? id.substring(POST_ID_PREFIX.length())
-                : id;
-        return normalized.isEmpty() ? null : normalized;
+    /**
+     * Removes the entries of the given object and of garbage collected objects.
+     */
+    private static <T> void removeEntries(List<? extends WeakReference<T>> entries, @Nullable T referent) {
+        entries.removeIf(entry -> {
+            T object = entry.get();
+            return object == null || object == referent;
+        });
     }
 
-    private static boolean isMediaPlaying(@Nullable Context context) {
-        if (context == null) {
-            return false;
-        }
-        AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-        return audioManager != null && audioManager.isMusicActive();
+    private static boolean isPreviousCommentRequest() {
+        final long requestTime = previousCommentRequestTime;
+        return requestTime != 0
+                && SystemClock.uptimeMillis() - requestTime <= PREVIOUS_COMMENT_REQUEST_TIMEOUT_MS;
     }
 
-    private static boolean isBackwardPending() {
-        final long until = backwardUntil;
-        return until > 0L && SystemClock.uptimeMillis() <= until;
-    }
-
-    private static boolean isHandling(int keyCode) {
-        return keyCode == KeyEvent.KEYCODE_VOLUME_UP ? handlingVolumeUp : handlingVolumeDown;
-    }
-
-    private static void setHandling(int keyCode, boolean handling) {
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-            handlingVolumeUp = handling;
-        } else {
-            handlingVolumeDown = handling;
-        }
-    }
-
-    private static final class PagerEntry {
-        final WeakReference<PagerScreen> screenRef;
-        @Nullable
-        String fallbackPostId;
-
-        PagerEntry(PagerScreen screen) {
-            this.screenRef = new WeakReference<>(screen);
-        }
-    }
-
-    private static final class StateEntry {
-        final WeakReference<Object> stateRef;
-        final String postId;
-
-        StateEntry(Object state, String postId) {
-            this.stateRef = new WeakReference<>(state);
-            this.postId = postId;
-        }
-    }
-
-    private static final class FeedEntry {
-        final WeakReference<LazyListState> stateRef;
-        final float offsetTopDp;
-        @Nullable
-        final WeakReference<PagerScreen> ownerScreenRef;
-
-        FeedEntry(LazyListState state, float offsetTopDp, @Nullable PagerScreen ownerScreen) {
-            this.stateRef = new WeakReference<>(state);
-            this.offsetTopDp = offsetTopDp;
-            this.ownerScreenRef = ownerScreen != null ? new WeakReference<>(ownerScreen) : null;
-        }
+    private static String normalizePostId(String postId) {
+        return postId.startsWith(POST_ID_PREFIX)
+                ? postId.substring(POST_ID_PREFIX.length())
+                : postId;
     }
 }
