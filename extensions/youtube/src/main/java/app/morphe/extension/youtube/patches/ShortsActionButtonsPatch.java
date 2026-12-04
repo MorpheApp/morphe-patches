@@ -280,20 +280,39 @@ public final class ShortsActionButtonsPatch {
 
     /**
      * @return The first image view in the view, or the view itself if it has none.
+     *         If the image view extends past its parent, then its parent.
      */
     private static View findIcon(View view) {
+        View image = findImage(view);
+        // Liking some Shorts plays their own like animation, in an image view that is larger than
+        // the icon and centered on it. Its parent has the size and position of the icon.
+        if (image != view && image.getParent() instanceof View parent && extendsPastParent(image, parent)) {
+            return parent;
+        }
+        return image;
+    }
+
+    /**
+     * @return The first image view in the view, or the view itself if it has none.
+     */
+    private static View findImage(View view) {
         if (view instanceof ImageView) {
             return view;
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View icon = findIcon(group.getChildAt(i));
-                if (icon instanceof ImageView) {
-                    return icon;
+                View image = findImage(group.getChildAt(i));
+                if (image instanceof ImageView) {
+                    return image;
                 }
             }
         }
         return view;
+    }
+
+    private static boolean extendsPastParent(View view, View parent) {
+        return view.getLeft() < 0 || view.getTop() < 0
+                || view.getRight() > parent.getWidth() || view.getBottom() > parent.getHeight();
     }
 
     private static void enterClearScreen() {
@@ -534,7 +553,8 @@ public final class ShortsActionButtonsPatch {
         }
 
         /**
-         * @return The action buttons of the last scan, or an empty list if any is no longer in the overlay.
+         * @return The action buttons of the last scan, or an empty list if any is no longer in the overlay
+         *         or the icon of the topmost one was replaced.
          */
         private List<View> getButtons(ViewGroup overlay) {
             List<View> buttons = new ArrayList<>(buttonRefs.size());
@@ -544,6 +564,14 @@ public final class ShortsActionButtonsPatch {
                     return new ArrayList<>();
                 }
                 buttons.add(button);
+            }
+            if (!buttons.isEmpty()) {
+                // The app replaces the icon of the like button when it is liked or unliked.
+                View topButton = buttons.get(0);
+                View topIcon = topIconRef.get();
+                if (topIcon == null || (topIcon != topButton && !isDescendant(topButton, topIcon))) {
+                    return new ArrayList<>();
+                }
             }
             return buttons;
         }
@@ -736,9 +764,9 @@ public final class ShortsActionButtonsPatch {
                     && isButton(view);
         }
 
-        private static boolean isDescendant(View overlay, View view) {
+        private static boolean isDescendant(View ancestor, View view) {
             for (View parent = getParentView(view); parent != null; parent = getParentView(parent)) {
-                if (parent == overlay) {
+                if (parent == ancestor) {
                     return true;
                 }
             }
