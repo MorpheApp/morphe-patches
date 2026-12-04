@@ -117,6 +117,11 @@ public final class OfflineVideoExporter {
      * Streams saved with another encryption, such as streams of paid content, have a different key type.
      */
     private static final int ENCRYPTION_KEY_TYPE_CACHE = 0;
+    /**
+     * Media status of a video that is no longer in the downloads. The app leaves
+     * these videos out of the downloads, but their streams can stay on the device.
+     */
+    private static final int MEDIA_STATUS_DELETED = -1;
 
     private static final String CACHE_CIPHER = "AES/CTR/NoPadding";
     private static final String INDEX_CIPHER = "AES/CBC/PKCS5Padding";
@@ -623,6 +628,18 @@ public final class OfflineVideoExporter {
 
     @Nullable
     private static List<SavedStream> getSavedStreams(SQLiteDatabase db, String videoId) {
+        try (Cursor cursor = db.query(
+                "videosV2",
+                new String[]{"media_status"},
+                "id = ?",
+                new String[]{videoId},
+                null, null, null)) {
+            if (!cursor.moveToFirst() || cursor.getInt(0) == MEDIA_STATUS_DELETED) {
+                Logger.printDebug(() -> "Video is not in the downloads: " + videoId);
+                return null;
+            }
+        }
+
         List<SavedStream> streams = new ArrayList<>();
 
         try (Cursor cursor = db.query(

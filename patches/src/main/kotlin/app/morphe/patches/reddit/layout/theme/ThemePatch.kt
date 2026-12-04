@@ -17,6 +17,9 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.reddit.layout.bottombar.BottomNavButtonColorFingerprint
+import app.morphe.patches.reddit.layout.bottombar.BottomNavButtonLabelFingerprint
+import app.morphe.patches.reddit.layout.bottombar.TopTabContentColorFingerprint
 import app.morphe.patches.reddit.misc.extension.hooks.redditApplicationOnCreateHook
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
@@ -36,7 +39,8 @@ internal const val EXTENSION_CLASS = "Lapp/morphe/extension/reddit/patches/Theme
 val themePatch = patch(
     name = "Theme",
     description = "Adds options to change the background, secondary background and accent colors of the light and " +
-            "dark themes, and to color the Reddit logo. This patch works with Reddit 2026.37.0 and newer."
+            "dark themes, to use the wallpaper colors, and to color the Reddit logo. " +
+            "This patch works with Reddit 2026.37.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -80,17 +84,8 @@ val themePatch = patch(
         /**
          * Replaces the Compose color in the wide register of a matched instruction.
          */
-        fun Fingerprint.replaceColorResult(matchIndex: Int, methodName: String) {
-            val index = instructionMatches[matchIndex].index
-            val register = method.getInstruction<OneRegisterInstruction>(index).registerA
-            method.addInstructions(
-                index + 1,
-                """
-                    invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->$methodName(J)J
-                    move-result-wide v$register
-                """
-            )
-        }
+        fun Fingerprint.replaceColorResult(matchIndex: Int, methodName: String) =
+            method.replaceColorResult(instructionMatches[matchIndex].index, methodName)
 
         // The shared extension prepends its context hook during finalization.
         redditApplicationOnCreateHook.fingerprint.method.addInstruction(
@@ -232,6 +227,59 @@ val themePatch = patch(
                 }
             }
 
+            // Last color first, so the index of the first stays valid.
+            TabIndicatorFingerprint.replaceColorResult(3, "primaryColor")
+            TabIndicatorFingerprint.replaceColorResult(1, "primaryColor")
+
+            // The bottom bar patches also hook these methods, so the indices are matched again before and after.
+            BottomNavButtonColorFingerprint.clearMatch()
+            val labelClasses = BottomNavButtonColorFingerprint.matchAll().map { match ->
+                // The instruction after the selected color is the target of the unselected branch,
+                // so the inserted call runs only for the selected color.
+                match.method.replaceColorResult(match.instructionMatches[2].index, "primaryColor")
+                match.instructionMatches[5].methodReference.definingClass
+            }
+            BottomNavButtonColorFingerprint.clearMatch()
+
+            // A label lambda class can be shared by both buttons, with the color chosen in a case of each.
+            labelClasses.distinct().forEach { labelClass ->
+                BottomNavButtonLabelFingerprint(labelClass).let {
+                    val selectedColorMethod = it.instructionMatches[0].methodReference
+                    it.method.apply {
+                        findInstructionIndicesReversedOrThrow(
+                            methodCall(reference = selectedColorMethod)
+                        ).forEach { index ->
+                            replaceColorResult(index + 1, "primaryColor")
+                        }
+                    }
+                }
+            }
+
+            TopTabContentColorFingerprint.let {
+                it.clearMatch()
+                it.replaceColorResult(3, "primaryColor")
+                it.clearMatch()
+            }
+
+            TopAppBarNavigationIconFingerprint.let {
+                val iconMatch = it.instructionMatches.last()
+                val registers = iconMatch.instruction.registersUsed
+                // The tint is the fourth parameter, followed by the default parameters mask.
+                val tintRegister = registers[3]
+                val defaultsRegister = registers[8]
+                it.method.addInstructions(
+                    iconMatch.index,
+                    """
+                        invoke-static/range { v$tintRegister .. v${tintRegister + 1} }, $EXTENSION_CLASS->getMenuIconTint(J)J
+                        move-result-wide v$tintRegister
+                        invoke-static/range { v$defaultsRegister .. v$defaultsRegister }, $EXTENSION_CLASS->getMenuIconDefaults(I)I
+                        move-result v$defaultsRegister
+                    """
+                )
+            }
+
+            NavigationAvatarRingFingerprint.replaceColorResult(3, "primaryColor")
+
             IsAccentSupportedFingerprint.method.returnEarly(true)
         }
 
@@ -257,12 +305,25 @@ val themePatch = patch(
 /**
  * Replaces the Compose color returned at the given index.
  */
-private fun MutableMethod.hookReturnWide(returnIndex: Int, extensionMethod: String) {
-    val register = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+private fun MutableMethod.hookReturnWide(returnIndex: Int, methodName: String) =
+    replaceWideColor(returnIndex, returnIndex, methodName)
+
+/**
+ * Replaces the Compose color in the wide register written by the instruction at the given index.
+ */
+private fun MutableMethod.replaceColorResult(index: Int, methodName: String) =
+    replaceWideColor(index, index + 1, methodName)
+
+/**
+ * Inserts a call at [insertIndex] that replaces the Compose color in the wide register
+ * of the instruction at [registerIndex].
+ */
+private fun MutableMethod.replaceWideColor(registerIndex: Int, insertIndex: Int, methodName: String) {
+    val register = getInstruction<OneRegisterInstruction>(registerIndex).registerA
     addInstructions(
-        returnIndex,
+        insertIndex,
         """
-            invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->$extensionMethod(J)J
+            invoke-static/range { v$register .. v${register + 1} }, $EXTENSION_CLASS->$methodName(J)J
             move-result-wide v$register
         """
     )

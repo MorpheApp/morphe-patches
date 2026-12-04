@@ -9,6 +9,8 @@ package app.morphe.patches.youtube.layout.feedcards
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -110,7 +112,11 @@ internal object EngagementPanelControllerOfSurfaceFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
         opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
-        methodCall(opcode = Opcode.INVOKE_INTERFACE, location = MatchAfterImmediately())
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, location = MatchAfterImmediately()),
+        checkCast(
+            type = { EngagementPanelControllerFingerprint.originalClassDef.type },
+            location = MatchAfterWithin(2)
+        )
     )
 )
 

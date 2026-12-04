@@ -7,13 +7,10 @@
 
 package app.morphe.patches.reddit.layout.profile
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -47,19 +44,15 @@ val searchHiddenProfilesPatch = patch(
                 val modelField = it.instructionMatches.first().fieldReference
                 val openSearchMatch = it.instructionMatches.last()
                 val openSearchIndex = openSearchMatch.index
-                val freeRegister = findFreeRegister(openSearchIndex, openSearchMatch.instruction.registersUsed)
-                if (freeRegister > 15) {
-                    throw PatchException("No 4-bit free register to open the profile search in $this")
-                }
 
-                addInstructionsWithLabels(
+                addInstructions(
                     openSearchIndex,
                     """
-                        move-object/from16 v$freeRegister, p0
-                        iget-object v$freeRegister, v$freeRegister, $modelField
-                        invoke-static { v$freeRegister }, $EXTENSION_CLASS->openProfileSearch($PROFILE_MODEL_INTERFACE)Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :skip_profile_search
+                        move-object/from16 t0, p0
+                        iget-object t0, t0, $modelField
+                        invoke-static { t0 }, $EXTENSION_CLASS->openProfileSearch($PROFILE_MODEL_INTERFACE)Z
+                        move-result t0
+                        if-nez t0, :skip_profile_search
                     """,
                     ExternalLabel("skip_profile_search", getInstruction(openSearchIndex + 1))
                 )

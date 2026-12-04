@@ -60,6 +60,8 @@ var is_2026_47_0_or_greater: Boolean by Delegates.notNull()
     private set
 var is_2026_48_0_or_greater: Boolean by Delegates.notNull()
     private set
+var is_2026_49_0_or_greater: Boolean by Delegates.notNull()
+    private set
 
 val versionCheckPatch = patch {
     execute {
@@ -94,5 +96,6 @@ val versionCheckPatch = patch {
         is_2026_46_0_or_greater = isEqualsOrGreaterThan("2026.46.0")
         is_2026_47_0_or_greater = isEqualsOrGreaterThan("2026.47.0")
         is_2026_48_0_or_greater = isEqualsOrGreaterThan("2026.48.0")
+        is_2026_49_0_or_greater = isEqualsOrGreaterThan("2026.49.0")
     }
 }

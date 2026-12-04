@@ -42,7 +42,7 @@ val hideRelatedVideosPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_COMPONENTS.addPreferences(
             SwitchPreference("morphe_hide_player_related_videos")
         )
 

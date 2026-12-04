@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Klepněte na OK pro otevření Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Výchozí klient</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Použít QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Pro deobfuskaci použít QuackJS místo yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlety JavaScript enginu</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kód JavaScript spuštěný v JavaScript enginu WebView (V8) před načtením JavaScriptu přehrávače
+
+Engine provádí deobfuskaci videoproudů pouze u klientů, kteří ji vyžadují"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlety JavaScript enginu selhaly: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skripty stránek webu</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kód spuštěný na stránce webu, kterou klienti Web a Mobile Web otevírají pro získání streamovací relace, když se stránka začíná načítat
+
+Chyba může zastavit videostreamy těchto klientů"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Spustí se jednou na každé stránce, když se stránka začíná načítat, před přehrávačem stránky
+// Chyba se zobrazí v oznámení. Po změně aplikaci restartujte
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptlety stránky webu selhaly: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Přihlášení do \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" vyžaduje samostatné přihlášení. Klepněte sem pro pokračování</string>
@@ -405,6 +441,24 @@ ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše l
   <string name="morphe_navigation_bar_screen_summary">Vyberte, která tlačítka se zobrazí v dolní navigační liště.</string>
   <string name="morphe_toolbar_screen_title">Nástrojová lišta</string>
   <string name="morphe_toolbar_screen_summary">Vyberte, které prvky se zobrazí v nástrojové liště</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Obsah</string>
+  <string name="morphe_settings_group_playback_title">Přehrávání</string>
+  <string name="morphe_settings_group_integrations_title">Integrace</string>
+  <string name="morphe_settings_group_app_title">Aplikace</string>
+  <string name="morphe_comments_screen_title">Komentáře</string>
+  <string name="morphe_feed_screen_title">Domovská stránka</string>
+  <string name="morphe_player_screen_title">Přehrávač</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Obecné</string>
+  <string name="morphe_navigation_screen_title">Navigace</string>
+  <string name="morphe_privacy_screen_title">Soukromí &amp; odkazy</string>
+  <string name="morphe_morphe_settings_screen_title">Nastavení &amp; zálohování</string>
+  <string name="morphe_settings_search_bar_title">Zobrazit vyhledávací panel v nastavení</string>
+  <string name="morphe_settings_search_bar_summary">Obrazovka nastavení zobrazuje vyhledávací panel s tlačítky Jazyk a O aplikaci namísto názvu nastavení a tlačítka vyhledávání</string>
+  <string name="morphe_video_quality_category_title">Kvalita</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Obraz</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunda</string>
   <string name="morphe_duration_2s">2 sekundy</string>
@@ -425,13 +479,8 @@ ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše l
   <string name="morphe_change_start_page_entry_subscriptions">Odběry</string>
   <string name="morphe_change_start_page_title">Počáteční stránka</string>
   <string name="morphe_action_buttons_screen_title">Akční tlačítka</string>
-  <string name="morphe_comments_screen_title">Komentáře</string>
-  <string name="morphe_feed_screen_title">Domovská stránka</string>
   <string name="morphe_flyout_menu_screen_title">Rozbalovací nabídka</string>
-  <string name="morphe_general_title">Obecné</string>
   <string name="morphe_miniplayer_screen_title">Mini přehrávač</string>
-  <string name="morphe_player_screen_title">Přehrávač</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Vzhled</string>
   <string name="morphe_cancel">Zrušit</string>
   <string name="morphe_comments_screen_summary">Vyberte, které prvky se mají zobrazovat v sekci komentářů</string>

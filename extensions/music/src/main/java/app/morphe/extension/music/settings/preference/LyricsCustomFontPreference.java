@@ -10,7 +10,6 @@ package app.morphe.extension.music.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -19,9 +18,7 @@ import android.net.Uri;
 import android.preference.Preference;
 import android.provider.OpenableColumns;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.WindowManager;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -95,27 +92,23 @@ public class LyricsCustomFontPreference extends Preference {
         boolean hasActiveFont = !LyricsFontManager.activeFontSummaryName().isEmpty();
         dialogOpen = true;
         Context appContext = context.getApplicationContext();
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_music_lyrics_custom_font_title"),
-                str("morphe_music_lyrics_custom_font_dialog_message"),
-                null,
-                str("morphe_music_lyrics_custom_font_choose"),
-                this::openPicker,
-                () -> {},
-                hasActiveFont ? str("morphe_music_lyrics_custom_font_reset") : null,
-                hasActiveFont ? () -> Utils.runOnBackgroundThread(() -> {
-                    LyricsFontManager.clearCustomFont(appContext);
-                    Utils.runOnMainThread(() -> {
-                        updateSummary();
-                        Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
-                    });
-                }) : null,
-                true
-        );
-        dialogPair.first.setOnDismissListener(d -> dialogOpen = false);
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_custom_font_title"))
+                .setMessage(str("morphe_music_lyrics_custom_font_dialog_message"))
+                .setOkButton(str("morphe_music_lyrics_custom_font_choose"), this::openPicker)
+                .setCancelButton()
+                .setNeutralButton(hasActiveFont ? str("morphe_music_lyrics_custom_font_reset") : null,
+                        hasActiveFont ? () -> Utils.runOnBackgroundThread(() -> {
+                            LyricsFontManager.clearCustomFont(appContext);
+                            Utils.runOnMainThread(() -> {
+                                updateSummary();
+                                Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
+                            });
+                        }) : null)
+                .build();
+        customDialog.getDialog().setOnDismissListener(d -> dialogOpen = false);
         try {
-            dialogPair.first.show();
+            customDialog.show();
         } catch (WindowManager.BadTokenException ex) {
             dialogOpen = false;
             Logger.printDebug(() -> "Could not show custom font dialog", ex);

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ I-tap ang OK para buksan ang Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Default na kliyente</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Gamitin ang QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Gamitin ang QuackJS sa halip na yt-dlp-ejs (WebView) para sa deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Mga scriptlet ng JavaScript engine</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript code na tumatakbo sa JavaScript engine ng WebView (V8), bago i-load ang JavaScript ng player
+
+Ang engine ay nagde-deobfuscate lamang ng mga video stream ng mga client na nangangailangan nito"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Nabigo ang mga scriptlet ng JavaScript engine: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Mga scriptlet ng pahina ng website</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript code na tumatakbo sa website page na binubuksan ng mga Web at Mobile Web client para makuha ang streaming session, kapag nagsisimulang mag-load ang page
+
+Ang isang error ay maaaring magpahinto sa mga video stream ng mga client na ito"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Tumatakbo nang isang beses sa bawat page, kapag nagsisimulang mag-load ang page, bago ang player ng page
+// Ang isang error ay ipapakita sa isang notification. I-restart ang app pagkatapos ng pagbabago
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Nabigong mag-load ang mga scriptlet ng website page: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Pag-sign in sa Android VR</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Nangangailangan ang \'Android VR\' ng hiwalay na pag-sign in. I-tap dito para magpatuloy</string>
@@ -403,6 +439,24 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_navigation_bar_screen_summary">Pumili kung aling mga button ang lilitaw sa bottom navigation bar</string>
   <string name="morphe_toolbar_screen_title">Toolbar</string>
   <string name="morphe_toolbar_screen_summary">Pumili kung aling mga component ang lilitaw sa toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Nilalaman</string>
+  <string name="morphe_settings_group_playback_title">Pag-play</string>
+  <string name="morphe_settings_group_integrations_title">Mga Integrasyon</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Mga Komento</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Manlalaro</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Pangkalahatan</string>
+  <string name="morphe_navigation_screen_title">Nabigasyon</string>
+  <string name="morphe_privacy_screen_title">Privacy &amp; mga link</string>
+  <string name="morphe_morphe_settings_screen_title">Mga setting &amp; backup</string>
+  <string name="morphe_settings_search_bar_title">Ipakita ang search bar sa settings</string>
+  <string name="morphe_settings_search_bar_summary">Ang screen ng settings ay nagpapakita ng search bar na may mga button na Wika at Tungkol, sa halip na ang pangalan ng settings at isang search button</string>
+  <string name="morphe_video_quality_category_title">Kalidad</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Larawan</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 segundo</string>
   <string name="morphe_duration_2s">2 segundo</string>
@@ -423,13 +477,8 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_change_start_page_entry_subscriptions">Subkripsyon</string>
   <string name="morphe_change_start_page_title">Pahina sa pagsisimula</string>
   <string name="morphe_action_buttons_screen_title">Mga action button</string>
-  <string name="morphe_comments_screen_title">Mga Komento</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Flyout menu</string>
-  <string name="morphe_general_title">Pangkalahatan</string>
   <string name="morphe_miniplayer_screen_title">Miniplayer</string>
-  <string name="morphe_player_screen_title">Manlalaro</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Hitsura</string>
   <string name="morphe_cancel">Kanselahin</string>
   <string name="morphe_comments_screen_summary">Pumili kung aling mga component ang lalabas sa comments section</string>

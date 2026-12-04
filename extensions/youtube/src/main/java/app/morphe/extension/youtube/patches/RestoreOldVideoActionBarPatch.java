@@ -1,9 +1,14 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ *
+ * https://github.com/MorpheApp/morphe-patches/pull/1780
+ * https://github.com/MorpheApp/morphe-patches/pull/3216
+ * https://github.com/MorpheApp/morphe-patches/pull/5068
+ * https://github.com/MorpheApp/morphe-patches/pull/5730
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
+
 package app.morphe.extension.youtube.patches;
 
 import android.net.Uri;
@@ -125,15 +130,42 @@ public class RestoreOldVideoActionBarPatch {
     private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
 
     /**
-     * Field path of the channel name below the title of the watch page: element, element type,
-     * component type, model, video metadata model, subtitle, subtitle model, channel name.
+     * Field path of the video metadata model: element, element type, component type, model, video metadata model.
      */
-    private static final int[] SUBTITLE_CHANNEL_NAME_PATH = {1, 168777401, 5, 377581260, 6, 1019, 17, 1017, 1};
+    private static final int[] VIDEO_METADATA_MODEL_PATH = {1, 168777401, 5, 377581260};
+
+    /**
+     * Field path of the video metadata view model relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     */
+    private static final int[] VIDEO_METADATA_VIEW_MODEL_PATH = {6, 1019};
+
+    /**
+     * Field path of the channel name below the title, relative to {@link #VIDEO_METADATA_VIEW_MODEL_PATH}:
+     * subtitle, subtitle model, channel name.
+     */
+    private static final int[] SUBTITLE_CHANNEL_NAME_PATH = {17, 1017, 1};
 
     /**
      * Commands of the parts of a text, such as the channel that the channel name opens.
      */
     private static final int TEXT_COMMAND_RUNS_FIELD = 5;
+
+    /**
+     * Experiments in the element context that make the title compact, relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     */
+    private static final int[] COMPACT_TITLE_EXPERIMENTS_PATH = {4, 1022, 13};
+    private static final int[] COMPACT_TITLE_EXPERIMENT_FIELDS = {450682, 490414};
+    /**
+     * Flags in the element context that make the title compact, relative to {@link #VIDEO_METADATA_MODEL_PATH}.
+     */
+    private static final int[] COMPACT_TITLE_FLAGS_PATH = {4, 351816585, 1};
+    private static final int[] COMPACT_TITLE_FLAG_FIELDS = {12, 19};
+    /**
+     * Style of the title, relative to {@link #VIDEO_METADATA_VIEW_MODEL_PATH}.
+     * A single line title uses another style than a title with multiple lines.
+     */
+    private static final int TITLE_STYLE_FIELD = 22;
+    private static final long TITLE_STYLE_MULTIPLE_LINES = 5;
     private static final int LAYOUT_STYLE_CLASSIC = 4;
     private static final int LAYOUT_STYLE_MINIMAL = 6;
     /**
@@ -265,8 +297,10 @@ public class RestoreOldVideoActionBarPatch {
      * The channel name below the title of the watch page opens the channel, next to the views
      * and the date that open the description, so the channel opens when the description is meant.
      * The command of the channel name is removed, so the whole subtitle opens the description.
+     * <p>
+     * Also shows the full title if {@link Settings#SHOW_FULL_VIDEO_TITLE} is enabled.
      */
-    public static byte[] removeSubtitleChannelCommand(byte[] bytes) {
+    public static byte[] setVideoMetadata(byte[] bytes) {
         if (!FeedVideoCardsPatch.getElementText(bytes).contains(VIDEO_METADATA_TEMPLATE)) {
             return bytes;
         }
@@ -276,19 +310,46 @@ public class RestoreOldVideoActionBarPatch {
             if (element == null) {
                 return bytes;
             }
-            List<ProtoNode> channelName = ProtoNode.message(element, SUBTITLE_CHANNEL_NAME_PATH);
-            ProtoNode commandRuns = ProtoNode.field(channelName, TEXT_COMMAND_RUNS_FIELD);
-            if (commandRuns == null) {
-                return bytes;
+
+            List<ProtoNode> metadataModel = ProtoNode.message(element, VIDEO_METADATA_MODEL_PATH);
+            List<ProtoNode> viewModel = ProtoNode.message(metadataModel, VIDEO_METADATA_VIEW_MODEL_PATH);
+            removeFields(ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH), TEXT_COMMAND_RUNS_FIELD);
+            if (Settings.SHOW_FULL_VIDEO_TITLE.get()) {
+                showFullTitle(metadataModel, viewModel);
             }
-            do {
-                commandRuns.remove();
-                commandRuns = ProtoNode.field(channelName, TEXT_COMMAND_RUNS_FIELD);
-            } while (commandRuns != null);
-            return ProtoNode.write(element);
+
+            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
-            Logger.printException(() -> "removeSubtitleChannelCommand failure", ex);
+            Logger.printException(() -> "setVideoMetadata failure", ex);
             return bytes;
+        }
+    }
+
+    private static void showFullTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
+        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_EXPERIMENTS_PATH),
+                COMPACT_TITLE_EXPERIMENT_FIELDS);
+        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_FLAGS_PATH),
+                COMPACT_TITLE_FLAG_FIELDS);
+
+        ProtoNode titleStyle = ProtoNode.field(viewModel, TITLE_STYLE_FIELD);
+        if (titleStyle == null) {
+            return;
+        }
+        Long style = titleStyle.getVarint();
+        if (style != null && style != TITLE_STYLE_MULTIPLE_LINES) {
+            titleStyle.setVarint(TITLE_STYLE_MULTIPLE_LINES);
+        }
+    }
+
+    /**
+     * Removes all fields with the field numbers from a message that is not the root message.
+     */
+    private static void removeFields(List<ProtoNode> message, int... fieldNumbers) {
+        for (int fieldNumber : fieldNumbers) {
+            ProtoNode field;
+            while ((field = ProtoNode.field(message, fieldNumber)) != null) {
+                field.remove();
+            }
         }
     }
 
@@ -569,17 +630,10 @@ public class RestoreOldVideoActionBarPatch {
                 VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
                 // The response has no element of the channel bar, so its uri is taken from the template cache.
                 String channelBarUri = CHANNEL_BAR_TEMPLATE.getUri();
-                if (channelBarUri != null) {
-                    if (!channelBarUri.equals(Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.get())) {
-                        Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.save(channelBarUri);
-                    }
-                } else if (!Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.get().isEmpty()) {
-                    // The template cache can be without the channel bar when the app starts, such as on 20.26.
-                    // The app then downloads the template of the uri that was found before.
-                    channelBarUri = Settings.VIDEO_ACTION_BAR_CHANNEL_BAR_TEMPLATE.get();
-                } else {
-                    // The template cache may have never had the channel bar, such as on 20.26,
-                    // so the version the app ships in the APK is used, which it can always show.
+                if (channelBarUri == null) {
+                    // The template cache can be without the channel bar, such as when the app starts on 20.26,
+                    // or after the app dropped the version it had. The app does not show a version that is
+                    // not cached, so the version the app ships in the APK is used, which it can always show.
                     channelBarUri = getBundledChannelBarUri();
                 }
                 if (channelBarUri == null || actionBar.getActionsCount() == 0

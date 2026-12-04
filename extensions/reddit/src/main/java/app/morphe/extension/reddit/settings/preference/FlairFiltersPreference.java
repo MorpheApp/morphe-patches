@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -59,25 +58,18 @@ public final class FlairFiltersPreference extends Preference {
         Context context = getContext();
         List<String> rules = FlairFiltersPatch.getRules(Settings.FLAIR_FILTERS.get());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_flair_filters_title"),
-                rules.isEmpty() ? str("morphe_flair_filters_empty") : null,
-                null,
-                str("morphe_settings_add"),
-                () -> showRuleDialog(rules, NEW_RULE, ""),
-                () -> {},
-                null,
-                null,
-                false
-        );
-        Dialog dialog = dialogPair.first;
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_title"))
+                .setMessage(rules.isEmpty() ? str("morphe_flair_filters_empty") : null)
+                .setOkButton(str("morphe_settings_add"), () -> showRuleDialog(rules, NEW_RULE, ""))
+                .setCancelButton()
+                .build();
+        Dialog dialog = customDialog.getDialog();
 
         if (!rules.isEmpty()) {
             ListView listView = createListView(context, rules, dialog);
 
-            LinearLayout mainLayout = dialogPair.second;
-            mainLayout.addView(listView, mainLayout.getChildCount() - 1,
+            customDialog.addContent(listView,
                     new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
         }
 
@@ -120,13 +112,10 @@ public final class FlairFiltersPreference extends Preference {
         editText.setText(text);
         editText.setSelection(text.length());
 
-        CustomDialog.create(
-                context,
-                str("morphe_flair_filters_title"),
-                null,
-                editText,
-                str("morphe_settings_save"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_title"))
+                .setEditText(editText)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String rule = editText.getText().toString().trim();
                     if (rule.isEmpty()) {
                         showRulesDialog();
@@ -146,16 +135,14 @@ public final class FlairFiltersPreference extends Preference {
                     }
                     saveRules(rules);
                     showRulesDialog();
-                },
-                this::showRulesDialog,
-                index == NEW_RULE ? null : str("morphe_settings_remove"),
-                () -> {
+                })
+                .setCancelButton(this::showRulesDialog)
+                .setNeutralButton(index == NEW_RULE ? null : str("morphe_settings_remove"), () -> {
                     rules.remove(index);
                     saveRules(rules);
                     showRulesDialog();
-                },
-                true
-        ).first.show();
+                })
+                .show();
     }
 
     /**

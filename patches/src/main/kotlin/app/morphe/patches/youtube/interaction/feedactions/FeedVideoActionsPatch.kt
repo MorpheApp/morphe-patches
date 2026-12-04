@@ -7,10 +7,8 @@
 
 package app.morphe.patches.youtube.interaction.feedactions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
@@ -19,7 +17,6 @@ import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
-import app.morphe.patches.youtube.misc.navigation.browsePageBinding
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -35,33 +32,14 @@ private const val EXTENSION_CLASS =
 internal val feedVideoActionsHookPatch = patch(
     description = "Hooks the touches and the page of feed video cards.",
 ) {
+    // The browse fragment tells the extension the browse id of its page,
+    // to not show the thumbnail buttons on playlist pages.
     dependsOn(sharedExtensionPatch, feedVideoCardsHookPatch, browseIdHookPatch)
 
     execute {
-        // The browse fragment tells the extension the browse id of its page,
-        // to not show the thumbnail buttons on playlist pages.
-        val (endpoint, browseIdReader) = browsePageBinding
-        mutableClassDefBy(endpoint.definingClass).apply {
-            addPatchInterface(
-                EXTENSION_CLASS.dropLast(1) + $$"$BrowsePage;",
-                "patch_getBrowseId",
-                """
-                    iget-object v0, p0, $endpoint
-                    if-eqz v0, :empty
-                    invoke-static { v0 }, $browseIdReader
-                    move-result-object v0
-                    return-object v0
-                    :empty
-                    # A separate null constant, as the verifier sees the endpoint type here.
-                    const/4 v0, 0x0
-                    return-object v0
-                """
-            )
-        }
-
         // The touches of the root host decide the long press and the Watch later button.
         // When the extension handles the touch, it is not given to the children.
-        FeedComponentHostTouchFingerprint.method.addInstructionsWithLabels(
+        FeedComponentHostTouchFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z
@@ -97,9 +75,12 @@ val feedVideoActionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
-            SwitchPreference("morphe_feed_long_press_menu", summary = true),
-            SwitchPreference("morphe_feed_watch_later_button", summary = true),
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
+            SwitchPreference("morphe_feed_long_press_menu", summary = true)
+        )
+
+        PreferenceScreen.FEED_THUMBNAILS.addPreferences(
+            SwitchPreference("morphe_feed_watch_later_button", summary = true)
         )
 
         // The root host of each video is found by the layout hook of feedVideoCardsHookPatch,

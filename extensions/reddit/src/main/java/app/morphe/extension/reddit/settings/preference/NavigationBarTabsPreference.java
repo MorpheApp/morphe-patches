@@ -11,13 +11,11 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.settings.preference.ColorPickerPreference.DISABLED_ALPHA;
 
 import android.annotation.SuppressLint;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.preference.Preference;
 import android.text.InputType;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
@@ -89,7 +87,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         String customFeedName = CustomFeedShortcut.getChosenName();
         List<String> labels = new ArrayList<>(visible.size());
         for (String name : visible) {
-            labels.add(getTabLabel(context, name, offeredTabs.getOrDefault(name, 0),
+            labels.add(getTabLabel(context, name, getOfferedLabelResId(offeredTabs, name),
                     favoriteSubreddit, customFeedName));
         }
         setSummary(String.join(" · ", labels));
@@ -117,13 +115,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         }
         editor.updateEditorState();
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_navigation_bar_tabs_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_navigation_bar_tabs_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     List<String> newVisible = collectTags(editor.visibleContainer);
                     List<String> newRemoved = collectTags(editor.removedContainer);
                     boolean listsChanged = !newVisible.equals(initialVisible) || !newRemoved.equals(initialRemoved);
@@ -151,10 +145,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
-                },
-                () -> {},
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     boolean changed = !Settings.NAVIGATION_BAR_TABS.isSetToDefault()
                             || !Settings.NAVIGATION_BAR_FAVORITE_SUBREDDIT.isSetToDefault()
                             || !Settings.NAVIGATION_BAR_CUSTOM_FEED.isSetToDefault()
@@ -166,11 +159,9 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                         updateFromSetting();
                         AbstractPreferenceFragment.setRestartNeeded();
                     }
-                },
-                true
-        );
+                })
+                .build();
 
-        LinearLayout mainLayout = dialogPair.second;
 
         TextView messageView = new TextView(context);
         messageView.setText(str(NavigationProfileButtonPatch.isPatchIncluded()
@@ -182,16 +173,16 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         messageParams.bottomMargin = Dim.dp12;
-        mainLayout.addView(messageView, mainLayout.getChildCount() - 1, messageParams);
+        customDialog.addContent(messageView, messageParams);
 
         ScrollView scrollView = new ScrollView(context);
         scrollView.setVerticalScrollBarEnabled(false);
         scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         scrollView.addView(editor.content);
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+        customDialog.addContent(scrollView,
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
-        dialogPair.first.show();
+        customDialog.show();
     }
 
     private static final class Editor {
@@ -259,7 +250,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         }
 
         private String getEditorTabLabel(String tabName) {
-            return getTabLabel(context, tabName, offeredTabs.getOrDefault(tabName, 0),
+            return getTabLabel(context, tabName, getOfferedLabelResId(offeredTabs, tabName),
                     pendingFavorite, pendingCustomFeedName);
         }
 
@@ -439,27 +430,19 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 input.setSelection(pendingFavorite.length());
             }
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_navigation_bar_shortcut_favorite_editor"),
-                    null,
-                    input,
-                    null,
-                    () -> {
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_navigation_bar_shortcut_favorite_editor"))
+                    .setEditText(input)
+                    .setOkButton(() -> {
                         String raw = input.getText() != null ? input.getText().toString() : "";
                         String normalized = NavigationShortcuts.normalizeSubreddit(raw);
                         if (normalized != null) {
                             pendingFavorite = normalized;
                             onSaved.run();
                         }
-                    },
-                    () -> {},
-                    null,
-                    null,
-                    false
-            );
-
-            dialogPair.first.show();
+                    })
+                    .setCancelButton()
+                    .show();
         }
 
         private void startDrag(View row, float rawY) {
@@ -478,7 +461,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 case MotionEvent.ACTION_MOVE -> {
                     float offset = event.getRawY() - dragStartY;
                     final int index = container.indexOfChild(row);
-                    // Move the neighbour instead of the dragged row so the active touch stream stays intact.
+                    // Move the neighbor instead of the dragged row so the active touch stream stays intact.
                     if (offset > 0 && index < container.getChildCount() - 1) {
                         View next = container.getChildAt(index + 1);
                         if (offset > next.getHeight() / 2f) {
@@ -573,6 +556,14 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             tags.add((String) container.getChildAt(i).getTag());
         }
         return tags;
+    }
+
+    /**
+     * @return The label resource of the offered tab, or 0 if it has none.
+     */
+    private static int getOfferedLabelResId(Map<String, Integer> offeredTabs, String tabName) {
+        Integer labelResId = offeredTabs.get(tabName);
+        return labelResId != null ? labelResId : 0;
     }
 
     private static String getTabLabel(Context context, String tabName, int labelResId,

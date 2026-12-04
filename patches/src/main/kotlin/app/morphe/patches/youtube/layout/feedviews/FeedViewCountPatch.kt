@@ -45,7 +45,7 @@ val feedViewCountPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_THUMBNAILS.addPreferences(
             SwitchPreference("morphe_feed_view_count", summary = true),
         )
 

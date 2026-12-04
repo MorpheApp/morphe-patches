@@ -24,7 +24,7 @@ val bypassLinkRedirectsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.PRIVACY.addPreferences(
             SwitchPreference("morphe_bypass_link_redirects", summary = true),
         )
 

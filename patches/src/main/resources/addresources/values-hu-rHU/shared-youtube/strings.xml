@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Koppintson az OK gombra az Android System WebView megnyitásához."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Alapértelmezett kliens</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS használata</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Használja a QuackJS-t a yt-dlp-ejs (WebView) helyett a visszafordulási obfuscáláshoz</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-motor scriptlet-ek</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"A WebView (V8) JavaScript-motorában futtatott JavaScript-kód, a lejátszó JavaScript betöltése előtt
+
+A motor csak azon kliensek videóstreamjeit futtja vissza, amelyek ezt igényelik"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">A JavaScript-motor scriptlet-ek hibája: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Weboldal oldal scriptletjei</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-kód, amely a weboldalon fut, amelyet a Web és Mobil Web kliensek nyitnak a streaming session megszerzéséhez, amint az oldal betöltése elkezdődik
+
+Egy hiba leállíthatja ezen kliensek videóstreamjeit"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Egyszer fut le minden oldalon, amint az oldal betöltése elkezdődik, az oldal lejátszója előtt
+// A hibát egy toast üzenetben jelenítjük meg. A módosítást követően indítsa újra az alkalmazást
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">A weboldal scriptletjei hibáztak: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' bejelentkezés</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Az \'Android VR\' külön bejelentkezést igényel. Koppints ide a folytatáshoz</string>
@@ -403,6 +439,24 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_navigation_bar_screen_summary">Válassza ki, mely gombok jelenjenek meg az alsó navigációs sávban</string>
   <string name="morphe_toolbar_screen_title">Eszköztár</string>
   <string name="morphe_toolbar_screen_summary">Válaszd ki, mely komponensek jelenjenek meg a eszközkötben</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Tartalom</string>
+  <string name="morphe_settings_group_playback_title">Lejátszás</string>
+  <string name="morphe_settings_group_integrations_title">Integrációk</string>
+  <string name="morphe_settings_group_app_title">Alkalmazás</string>
+  <string name="morphe_comments_screen_title">Megjegyzések</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Lejátszó</string>
+  <string name="morphe_video_screen_title">Videó</string>
+  <string name="morphe_general_title">Általános</string>
+  <string name="morphe_navigation_screen_title">Navigáció</string>
+  <string name="morphe_privacy_screen_title">Adatvédelem &amp; linkek</string>
+  <string name="morphe_morphe_settings_screen_title">Beállítások &amp; biztonsági másolat</string>
+  <string name="morphe_settings_search_bar_title">Keresősáv megjelenítése a beállításokban</string>
+  <string name="morphe_settings_search_bar_summary">A beállítások képernyőjén egy keresősáv jelenik meg a Nyelv és az Ról gombokkal a beállítások neve és a keresőgomb helyett</string>
+  <string name="morphe_video_quality_category_title">Minőség</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Kép</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 másodperc</string>
   <string name="morphe_duration_2s">2 másodperc</string>
@@ -423,13 +477,8 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_change_start_page_entry_subscriptions">Feliratkozások</string>
   <string name="morphe_change_start_page_title">Kezdőlap</string>
   <string name="morphe_action_buttons_screen_title">Művelet gombok</string>
-  <string name="morphe_comments_screen_title">Megjegyzések</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Előugró menü</string>
-  <string name="morphe_general_title">Általános</string>
   <string name="morphe_miniplayer_screen_title">Minilejátszó</string>
-  <string name="morphe_player_screen_title">Lejátszó</string>
-  <string name="morphe_video_screen_title">Videó</string>
   <string name="morphe_appearance_title">Megjelenés</string>
   <string name="morphe_cancel">Mégse</string>
   <string name="morphe_comments_screen_summary">Válaszd ki, mely elemek jelenjenek meg a megjegyzéseknél</string>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Լռելյայն հաճախորդ</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Օգտագործել QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Դեոբֆուսկացիայի համար օգտագործեք QuackJS-ը yt-dlp-ejs-ի (WebView) փոխարեն</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript շարժիչի սկրիպտլետներ</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript կոդ, որն աշխատում է WebView-ի (V8) JavaScript շարժիչում, նախքան player JavaScript-ի բեռնումը
+
+Շարժիչը հեռացնում է obfuscation-ը միայն այն հաճախորդների տեսանյութերի հոսքերից, որոնք դրա կարիքն ունեն"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript շարժիչի սկրիպտլետների սխալ. %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Վեբկայքի էջի սկրիպտլետներ</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript կոդ, որն աշխատում է վեբ-կայքի էջում, որը Web և Mobile Web հաճախորդները բացում են սթրիմինգային սեսիան ստանալու համար, երբ էջը սկսում է բեռնվել
+
+Սխալը կարող է կանգնեցնել այս հաճախորդների տեսանյութերի հոսքերը"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Աշխատում է մեկ անգամ յուրաքանչյուր էջում, երբ էջը սկսում է բեռնվել, նախքան էջի նվագարկիչը
+// Սխալը ցուցադրվում է ծանուցման (toast) միջոցով: Փոփոխությունից հետո վերագործարկեք հավելվածը
+
+// Սահմանեք արժեք նախքան էջի նվագարկիչը կկարդա այն
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Փաթեթավորեք էջի ֆունկցիան, օրինակ՝ դրա ցանցային հարցումները
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Փոխեք տվյալները, որոնք կարդում է էջը
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Աշխատեցրեք կոդը, երբ էջը բեռնված է: console.error-ը ցուցադրվում է debug լոգում
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Վեբ-կայքի էջի սկրիպտլեթները ձախողվեցին. %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Մուտք \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-ը պահանջում է առանձին մուտք: Շարունակելու համար հպեք այստեղ</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">Ընտրեք, թե որ կոճակները հայտնվեն ներքևի նավիգացիոն վահանակում</string>
   <string name="morphe_toolbar_screen_title">Գործիքների վահանակ</string>
   <string name="morphe_toolbar_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն գործիքների վահանակում</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Բովանդակություն</string>
+  <string name="morphe_settings_group_playback_title">Վերարտադրում</string>
+  <string name="morphe_settings_group_integrations_title">Ինտեգրումներ</string>
+  <string name="morphe_settings_group_app_title">Հավելված</string>
+  <string name="morphe_comments_screen_title">Մեկնաբանություններ</string>
+  <string name="morphe_feed_screen_title">Լրահոս</string>
+  <string name="morphe_player_screen_title">Նվագարկիչ</string>
+  <string name="morphe_video_screen_title">Տեսանյութ</string>
+  <string name="morphe_general_title">Ընդհանուր</string>
+  <string name="morphe_navigation_screen_title">Նավիգացիա</string>
+  <string name="morphe_privacy_screen_title">Գաղտնիություն և հղումներ</string>
+  <string name="morphe_morphe_settings_screen_title">Կարգավորումներ և պահպանում</string>
+  <string name="morphe_settings_search_bar_title">Ցուցադրել որոնման տողը կարգավորումներում</string>
+  <string name="morphe_settings_search_bar_summary">Կարգավորումների էկրանին ցուցադրվում է որոնման տող՝ «Լեզու» և «Մասին» կոճակներով, փոխարեն կարգավորումների անվան և որոնման կոճակի</string>
+  <string name="morphe_video_quality_category_title">Որակ</string>
+  <string name="morphe_video_audio_category_title">Աուդիո</string>
+  <string name="morphe_video_picture_category_title">Պատկեր</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 վայրկյան</string>
   <string name="morphe_duration_2s">2 վայրկյան</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">Բաժանորդագրություններ</string>
   <string name="morphe_change_start_page_title">Մեկնարկային էջ</string>
   <string name="morphe_action_buttons_screen_title">Գործողությունների կոճակներ</string>
-  <string name="morphe_comments_screen_title">Մեկնաբանություններ</string>
-  <string name="morphe_feed_screen_title">Լրահոս</string>
   <string name="morphe_flyout_menu_screen_title">Ցուցակիչ մենյու</string>
-  <string name="morphe_general_title">Ընդհանուր</string>
   <string name="morphe_miniplayer_screen_title">Մինի-նվագիչ</string>
-  <string name="morphe_player_screen_title">Նվագարկիչ</string>
-  <string name="morphe_video_screen_title">Տեսանյութ</string>
   <string name="morphe_appearance_title">Արտաքին տեսք</string>
   <string name="morphe_cancel">Չեղարկել</string>
   <string name="morphe_comments_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն մեկնաբանությունների բաժնում</string>

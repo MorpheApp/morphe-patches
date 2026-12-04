@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Кліент па змаўчанні</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Выкарыстаць QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Выкарыстоўваць QuackJS замест yt-dlp-ejs (WebView) для дэабфускацыі</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Скрыптлеты рухавіка JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Код JavaScript, які выконываецца ў рухавіку JavaScript WebView (V8) да загрузкі JavaScript-кода плеера
+
+Рухавік дэабфускуе відэапатокі толькі тых кліентаў, якім гэта патрабуецца"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Памылка скрыптлетаў рухавіка JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Скрыпты старон сайта</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Код JavaScript, які запускаецца на старонцы сайта, якую адкрываюць Web і Mobile Web кліенты для атрымання сесіі стрымінгу, калі старонка пачынае загружацца
+
+Памылка можа спыніць відэапатокі гэтых кліентаў"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Запускаецца адзін раз на кожнай старонцы, калі старонка пачынае загружацца, перад плэерам старонкі
+// Памылка паказваецца ў апавесценні. Перазапусціце праграму пасля змяны
+
+// Усталюйце значэнне перад тым, як плэер старонкі прачытае яго
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Абагорніце функцыю старонкі, напрыклад, яе сеткавыя запыты
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Змяніце даныя, якія чытае старонка
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Запусціце код пасля загрузкі старонкі. console.error паказваецца ў логу адладкі
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Скрыптлеты старонкі сайта не спрацавалі: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Уваход праз \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Для \'Android VR\' патрабуецца асобны ўваход. Націсніце тут, каб працягнуць</string>
@@ -401,6 +437,24 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_navigation_bar_screen_summary">Выберыце, якія кнопкі будуць адлюстроўвацца ў ніжняй панэлі навігацыі</string>
   <string name="morphe_toolbar_screen_title">Панэль інструментаў</string>
   <string name="morphe_toolbar_screen_summary">Выберыце, якія кампаненты будуць паказвацца на панэлі інструментаў</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Змесціва</string>
+  <string name="morphe_settings_group_playback_title">Відпрацоўка</string>
+  <string name="morphe_settings_group_integrations_title">Інтэграцыі</string>
+  <string name="morphe_settings_group_app_title">Праграма</string>
+  <string name="morphe_comments_screen_title">Каментары</string>
+  <string name="morphe_feed_screen_title">Стужка</string>
+  <string name="morphe_player_screen_title">Прайгравальнік</string>
+  <string name="morphe_video_screen_title">Відэа</string>
+  <string name="morphe_general_title">Агульнае</string>
+  <string name="morphe_navigation_screen_title">Навігацыя</string>
+  <string name="morphe_privacy_screen_title">Прыватнасць &amp; спасылкі</string>
+  <string name="morphe_morphe_settings_screen_title">Налады &amp; рэзэрвовае капіяванне</string>
+  <string name="morphe_settings_search_bar_title">Паказваць панэль пошуку ў наладах</string>
+  <string name="morphe_settings_search_bar_summary">Экран налад паказвае панэль пошуку з кнопкамі \"Мова\" і \"Пра праграму\" замест назвы налад і кнопкі пошуку</string>
+  <string name="morphe_video_quality_category_title">Якасць</string>
+  <string name="morphe_video_audio_category_title">Аудыё</string>
+  <string name="morphe_video_picture_category_title">Карцінка</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 секунда</string>
   <string name="morphe_duration_2s">2 секунды</string>
@@ -421,13 +475,8 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_change_start_page_entry_subscriptions">Падпіскі</string>
   <string name="morphe_change_start_page_title">Стартавая старонка</string>
   <string name="morphe_action_buttons_screen_title">Кнопкі дзеянняў</string>
-  <string name="morphe_comments_screen_title">Каментары</string>
-  <string name="morphe_feed_screen_title">Стужка</string>
   <string name="morphe_flyout_menu_screen_title">Выпаднае меню</string>
-  <string name="morphe_general_title">Агульнае</string>
   <string name="morphe_miniplayer_screen_title">Мініплэер</string>
-  <string name="morphe_player_screen_title">Прайгравальнік</string>
-  <string name="morphe_video_screen_title">Відэа</string>
   <string name="morphe_appearance_title">Выгляд</string>
   <string name="morphe_cancel">Адмяніць</string>
   <string name="morphe_comments_screen_summary">Выберыце, якія кампаненты будуць адлюстроўвацца ў раздзеле каментараў</string>

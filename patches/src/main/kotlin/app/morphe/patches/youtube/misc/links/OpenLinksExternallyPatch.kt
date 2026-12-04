@@ -18,7 +18,7 @@ val openLinksExternallyPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.PRIVACY.addPreferences(
             SwitchPreference("morphe_external_browser", summary = true),
         )
 

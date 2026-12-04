@@ -140,7 +140,7 @@ final class JamPanel {
             null,
             body,
             str("morphe_music_jam_done")
-        ).first;
+        ).getDialog();
         final String[] previous = { "" };
         Consumer<JSONObject> observer = v -> {
             heading.setText(title(v));
@@ -269,12 +269,8 @@ final class JamPanel {
     ) {
         Button b = CustomDialog.createButton(
             c,
-            null,
             label,
-            action,
-            false,
-            false
-        );
+            action);
         b.setSingleLine(false);
         b.setEllipsize(null);
         b.setMinHeight(JamUI.dp(c, 52));

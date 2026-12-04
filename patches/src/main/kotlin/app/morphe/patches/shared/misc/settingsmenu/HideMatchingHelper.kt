@@ -7,9 +7,9 @@
 
 package app.morphe.patches.shared.misc.settingsmenu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.patch.mutableClassDefByOrNull
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.util.addMethod
 import app.morphe.util.toPublicAccessFlags
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -30,7 +30,7 @@ internal fun injectSettingsMenuFilterHook(extensionClass: String) {
     val visibleField = PreferenceSetVisibleFingerprint.instructionMatches.first().fieldReference
 
     PreferenceSetTitleFingerprint.method.apply {
-        addInstructionsWithLabels(
+        addInstructions(
             0,
             """
                 invoke-static { p0, p1 }, $SETTINGS_MENU_FILTER_CLASS->scopedCapture(Ljava/lang/Object;Ljava/lang/CharSequence;)V

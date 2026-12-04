@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.reddit.layout.tabletgrid.FEED_TYPE_CLASS
 import app.morphe.patches.reddit.layout.tabletgrid.LatestFeedScreenFingerprint
 import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
@@ -108,16 +107,13 @@ internal val feedHookPatch = patch {
             it.method.apply {
                 val index = it.instructionMatches[1].index
                 val stateRegister = getInstruction<OneRegisterInstruction>(index).registerA
-                val registers = getFreeRegisterProvider(index + 1, 2, stateRegister)
-                val feedContextRegister = registers.getFreeRegister()
-                val gridStateRegister = registers.getFreeRegister()
 
                 addInstructions(
                     index + 1,
                     """
-                        move-object/from16 v$feedContextRegister, p1
-                        move-object/from16 v$gridStateRegister, v$stateRegister
-                        invoke-static { v$feedContextRegister, v$gridStateRegister }, $EXTENSION_CLASS->onGridFeed(${FEED_CONTEXT_INTERFACE}Ljava/lang/Object;)V
+                        move-object/from16 t0, p1
+                        move-object/from16 t1, v$stateRegister
+                        invoke-static { t0, t1 }, $EXTENSION_CLASS->onGridFeed(${FEED_CONTEXT_INTERFACE}Ljava/lang/Object;)V
                     """
                 )
             }

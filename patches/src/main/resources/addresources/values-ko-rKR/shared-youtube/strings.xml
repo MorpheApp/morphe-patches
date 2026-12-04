@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView를 최신 버전으로 업데이트하지 않으면 동�
   <string name="morphe_spoof_video_streams_client_type_title">기본 클라이언트</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS 사용</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">난독화 해제를 위해 yt-dlp-ejs(WebView) 대신 QuackJS를 사용합니다</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript 엔진 스크립틀릿</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"플레이어 JavaScript가 로드되기 전, WebView(V8)의 JavaScript 엔진에서 실행되는 JavaScript 코드입니다
+
+엔진은 이를 필요로 하는 클라이언트의 비디오 스트림만 난독화 해제합니다"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript 엔진 스크립틀릿 실패: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">웹사이트 페이지 스크립틀릿</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"웹 및 모바일 웹 클라이언트가 스트리밍 세션을 가져오기 위해 여는 웹사이트 페이지가 로드되기 시작할 때 해당 페이지에서 실행되는 JavaScript 코드입니다
+
+오류가 발생하면 이러한 클라이언트의 비디오 스트림이 중단될 수 있습니다"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// 페이지가 로드되기 시작할 때, 페이지의 플레이어보다 먼저 각 페이지에서 한 번 실행됩니다.
+// 오류는 토스트로 표시됩니다. 변경 후 앱을 재시작하십시오.
+
+// 페이지의 플레이어가 값을 읽기 전에 값을 설정합니다.
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// 네트워크 요청과 같이 페이지의 함수를 래핑합니다.
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// 페이지가 읽는 데이터를 변경합니다.
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// 페이지가 로드되면 코드를 실행합니다. console.error는 디버그 로그에 표시됩니다.
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">웹사이트 페이지 스크립틀릿 실패: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' 로그인</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요</string>
@@ -403,6 +439,24 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_navigation_bar_screen_summary">하단바에 표시할 버튼을 설정할 수 있습니다</string>
   <string name="morphe_toolbar_screen_title">툴바</string>
   <string name="morphe_toolbar_screen_summary">툴바에 표시할 구성 요소를 설정할 수 있습니다</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">콘텐츠</string>
+  <string name="morphe_settings_group_playback_title">재생</string>
+  <string name="morphe_settings_group_integrations_title">연동</string>
+  <string name="morphe_settings_group_app_title">앱</string>
+  <string name="morphe_comments_screen_title">댓글</string>
+  <string name="morphe_feed_screen_title">피드</string>
+  <string name="morphe_player_screen_title">플레이어</string>
+  <string name="morphe_video_screen_title">동영상</string>
+  <string name="morphe_general_title">일반</string>
+  <string name="morphe_navigation_screen_title">탐색</string>
+  <string name="morphe_privacy_screen_title">개인정보 보호 &amp; 링크</string>
+  <string name="morphe_morphe_settings_screen_title">설정 &amp; 백업</string>
+  <string name="morphe_settings_search_bar_title">설정에서 검색창 표시</string>
+  <string name="morphe_settings_search_bar_summary">설정 화면에 설정 이름과 검색 버튼 대신 언어 및 정보 버튼이 포함된 검색창이 표시됩니다</string>
+  <string name="morphe_video_quality_category_title">화질</string>
+  <string name="morphe_video_audio_category_title">오디오</string>
+  <string name="morphe_video_picture_category_title">화면</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 초</string>
   <string name="morphe_duration_2s">2 초</string>
@@ -423,13 +477,8 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_change_start_page_entry_subscriptions">구독</string>
   <string name="morphe_change_start_page_title">시작 페이지</string>
   <string name="morphe_action_buttons_screen_title">작업 버튼</string>
-  <string name="morphe_comments_screen_title">댓글</string>
-  <string name="morphe_feed_screen_title">피드</string>
   <string name="morphe_flyout_menu_screen_title">메뉴 구성요소</string>
-  <string name="morphe_general_title">일반</string>
   <string name="morphe_miniplayer_screen_title">미니 플레이어</string>
-  <string name="morphe_player_screen_title">플레이어</string>
-  <string name="morphe_video_screen_title">동영상</string>
   <string name="morphe_appearance_title">디자인</string>
   <string name="morphe_cancel">취소</string>
   <string name="morphe_comments_screen_summary">댓글 섹션에 표시할 구성 요소를 설정할 수 있습니다</string>

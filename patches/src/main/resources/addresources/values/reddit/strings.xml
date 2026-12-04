@@ -1,4 +1,6 @@
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -74,6 +76,10 @@ Second \"item\" text"</string>
     <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
     <string name="morphe_disable_bottom_bar_auto_hide_title">Keep bar visible while scrolling</string>
     <string name="morphe_disable_bottom_bar_auto_hide_summary">Keeps the bottom navigation bar visible while scrolling</string>
+    <string name="morphe_swipe_bottom_bar_title">Swipe bar to change visibility</string>
+    <string name="morphe_swipe_bottom_bar_summary">Swipe down on the bottom navigation bar to let it hide while scrolling, or swipe up to keep it visible</string>
+    <string name="morphe_swipe_bottom_bar_pinned_toast">Navigation bar stays visible while scrolling</string>
+    <string name="morphe_swipe_bottom_bar_unpinned_toast">Navigation bar hides while scrolling</string>
 
     <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
     <string name="morphe_high_contrast_navigation_buttons_title">High-contrast buttons</string>
@@ -173,7 +179,7 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_title">Custom bar style</string>
     <string name="morphe_glass_navigation_bar_summary">Shows the navigation bar as a floating capsule over the feed. On tablets, the side rail has the same look</string>
     <string name="morphe_glass_navigation_bar_blur_title">Blur</string>
-    <string name="morphe_glass_navigation_bar_blur_summary">How much the page behind the bar is blurred when the effect is Frosted (Android 14 and later). At 0, and before Android 14, the bar is tinted</string>
+    <string name="morphe_glass_navigation_bar_blur_summary">How much the page behind the bar is blurred when the effect is Frosted (Android 12 and later). At 0, and before Android 12, the bar is tinted</string>
     <string name="morphe_glass_navigation_bar_color_title">Color</string>
     <string name="morphe_glass_navigation_bar_color_entry_auto">Auto</string>
     <string name="morphe_glass_navigation_bar_color_entry_light">Light</string>
@@ -201,7 +207,7 @@ Second \"item\" text"</string>
     <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ends are fully round</string>
     <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ends have rounded corners</string>
     <string name="morphe_glass_navigation_bar_search_button_title">Search button</string>
-    <string name="morphe_glass_navigation_bar_search_button_summary_on">Search is a round button next to the navigation bar on phones. To put it inside the bar, add Search in Edit navigation bar</string>
+    <string name="morphe_glass_navigation_bar_search_button_summary_on">Search is a round button next to the navigation bar, or under the side rail on tablets. To put it inside the bar, add Search in Edit navigation bar</string>
     <string name="morphe_glass_navigation_bar_search_button_summary_off">Search is at the top of Home</string>
     <string name="morphe_glass_navigation_bar_search_button_label">Search</string>
     <string name="morphe_glass_navigation_bar_show_labels_title">Show labels</string>
@@ -348,6 +354,16 @@ Second \"item\" text"</string>
     <string name="morphe_view_count_entry_default">Default</string>
     <string name="morphe_view_count_entry_show">Show</string>
     <string name="morphe_view_count_entry_hide">Hide</string>
+    <string name="morphe_hide_feed_post_username_title">Hide usernames in feeds</string>
+    <string name="morphe_hide_feed_post_username_summary">Hides the username and post age in the header of posts in the feeds</string>
+    <string name="morphe_hide_feed_post_user_avatar_title">Hide user avatars in feeds</string>
+    <string name="morphe_hide_feed_post_user_avatar_summary">Hides the user avatar in the header of posts in the feeds</string>
+    <string name="morphe_hide_feed_post_subreddit_icon_title">Hide subreddit icons in feeds</string>
+    <string name="morphe_hide_feed_post_subreddit_icon_summary">Hides the subreddit icon in the header of posts in the feeds</string>
+    <string name="morphe_hide_feed_post_mod_badge_title">Hide mod badges in feeds</string>
+    <string name="morphe_hide_feed_post_mod_badge_summary">Hides moderator and admin badges in the header of posts in the feeds</string>
+    <string name="morphe_hide_feed_post_header_title">Hide post header in subreddit feeds</string>
+    <string name="morphe_hide_feed_post_header_summary">Hides the whole header, including the menu button, of posts that show the author, such as in subreddit feeds</string>
 
     <!-- layout.postbuttons.hidePostButtonsPatch -->
     <string name="morphe_hide_post_award_button_title">Hide Award button</string>
@@ -379,9 +395,21 @@ Second \"item\" text"</string>
     <string name="morphe_full_screen_reply_title">Full-screen reply</string>
     <string name="morphe_full_screen_reply_summary">Replies open in the older full-screen editor, which shows the comment you are replying to. Tap Quote under it to quote the whole comment, or select part of it to quote that. Image cropping is not available there</string>
 
-    <!-- layout.repostdownload.repostButtonDownloadPatch -->
-    <string name="morphe_repost_button_download_title">Repost button downloads</string>
-    <string name="morphe_repost_button_download_summary">The Repost button below posts downloads the image, video or gallery item in one tap. Repost is still in the Share menu</string>
+    <!-- layout.quickbuttons.quickButtonsPatch -->
+    <string name="morphe_quick_button_1_title">First quick button</string>
+    <string name="morphe_quick_button_1_summary">The first of the two buttons after the comment button, which is Repost in the app</string>
+    <string name="morphe_quick_button_2_title">Second quick button</string>
+    <string name="morphe_quick_button_2_summary">The second of the two buttons after the comment button, which is Share in the app</string>
+    <string name="morphe_quick_button_entry_none">None (hide)</string>
+    <string name="morphe_quick_button_entry_repost">Repost</string>
+    <string name="morphe_quick_button_entry_share">Share</string>
+    <string name="morphe_quick_button_entry_download">Download</string>
+    <string name="morphe_quick_button_entry_copy_link">Copy link</string>
+    <string name="morphe_quick_button_entry_copy_text">Copy text</string>
+    <string name="morphe_quick_button_entry_award">Award</string>
+    <string name="morphe_quick_button_entry_save">Save</string>
+    <string name="morphe_quick_button_entry_follow">Follow post</string>
+    <string name="morphe_quick_button_entry_hide">Hide</string>
 
     <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
@@ -438,6 +466,13 @@ Second \"item\" text"</string>
     <string name="morphe_remove_mature_post_dialog_summary">Automatically accepts the mature content warning when opening an 18+ post. Requires mature content to be enabled in Reddit settings</string>
     <string name="morphe_remove_notification_dialog_title">Remove notification suggestion dialog</string>
     <string name="morphe_remove_notification_dialog_summary">Automatically dismisses the notification suggestion dialog when visiting a subreddit</string>
+    <string name="morphe_permanently_disable_nsfw_title">Permanently disable NSFW content</string>
+    <string name="morphe_permanently_disable_nsfw_summary">Disables NSFW content and NSFW search results for all accounts and anonymous browsing. This cannot be undone</string>
+    <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW content and NSFW search results will be disabled for all accounts and anonymous browsing.
+
+This cannot be turned off in the app. Only clearing the app data undoes it."</string>
+    <string name="morphe_nsfw_blocked_title">NSFW content is permanently disabled</string>
+    <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled.</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
     <string name="morphe_remove_nsfw_dialog_summary">Automatically accepts the NSFW content warning when visiting a subreddit</string>
 
@@ -460,6 +495,14 @@ Second \"item\" text"</string>
     <string name="morphe_theme_entry_material_you_primary">Material You (Primary)</string>
     <string name="morphe_theme_entry_material_you_secondary">Material You (Secondary)</string>
     <string name="morphe_theme_entry_material_you_tertiary">Material You (Tertiary)</string>
+    <string name="morphe_theme_wallpaper_title">Use wallpaper colors</string>
+    <string name="morphe_theme_wallpaper_summary_off">Set the backgrounds and accent color to colors from your wallpaper</string>
+    <string name="morphe_theme_wallpaper_summary_on">Theme colors follow your wallpaper</string>
+    <string name="morphe_theme_wallpaper_applied">Theme set to your wallpaper colors</string>
+    <string name="morphe_theme_material_you_strength_title">Material You color strength</string>
+    <string name="morphe_theme_material_you_strength_entry_light">Light</string>
+    <string name="morphe_theme_material_you_strength_entry_medium">Medium</string>
+    <string name="morphe_theme_material_you_strength_entry_vivid">Vivid</string>
     <string name="morphe_theme_entry_dark_catppuccin" translatable="false">Catppuccin (Mocha)</string>
     <string name="morphe_theme_entry_dark_pink">Dark pink</string>
     <string name="morphe_theme_entry_dark_blue">Dark blue</string>
@@ -475,18 +518,23 @@ Second \"item\" text"</string>
     <string name="morphe_theme_entry_light_orange">Light orange</string>
     <string name="morphe_theme_entry_light_red">Light red</string>
     <string name="morphe_theme_accent_title">Accent color</string>
+    <string name="morphe_theme_accent_summary">Links, highlights, upvotes and filled buttons</string>
     <string name="morphe_theme_accent_color_title">Custom accent color</string>
     <string name="morphe_theme_accent_color_summary">Color of links, highlights, the upvote orange and filled buttons</string>
-    <string name="morphe_theme_dark_title">Dark theme background</string>
+    <string name="morphe_theme_dark_title">Dark theme: main background</string>
+    <string name="morphe_theme_dark_summary">Behind feeds, posts and comments</string>
     <string name="morphe_theme_dark_color_title">Custom dark background</string>
     <string name="morphe_theme_dark_color_summary">Background color of the dark theme</string>
-    <string name="morphe_theme_dark_secondary_title">Dark theme secondary background</string>
+    <string name="morphe_theme_dark_secondary_title">Dark theme: boxes and buttons</string>
+    <string name="morphe_theme_dark_secondary_summary">Search field, buttons, cards and other raised boxes</string>
     <string name="morphe_theme_dark_secondary_color_title">Custom dark secondary background</string>
     <string name="morphe_theme_dark_secondary_color_summary">Search field, buttons and raised boxes of the dark theme</string>
-    <string name="morphe_theme_light_title">Light theme background</string>
+    <string name="morphe_theme_light_title">Light theme: main background</string>
+    <string name="morphe_theme_light_summary">Behind feeds, posts and comments</string>
     <string name="morphe_theme_light_color_title">Custom light background</string>
     <string name="morphe_theme_light_color_summary">Background color of the light theme</string>
-    <string name="morphe_theme_light_secondary_title">Light theme secondary background</string>
+    <string name="morphe_theme_light_secondary_title">Light theme: boxes and buttons</string>
+    <string name="morphe_theme_light_secondary_summary">Search field, buttons, cards and other raised boxes</string>
     <string name="morphe_theme_light_secondary_color_title">Custom light secondary background</string>
     <string name="morphe_theme_light_secondary_color_summary">Search field, buttons and raised boxes of the light theme</string>
     <string name="morphe_theme_logo_title">Color the Reddit logo</string>
@@ -495,6 +543,21 @@ Second \"item\" text"</string>
     <!-- layout.trending.hideTrendingShelvesPatch -->
     <string name="morphe_hide_trending_shelves_title">Hide Trending shelves</string>
     <string name="morphe_hide_trending_shelves_summary">Hides the Trending shelves from feed and search suggestions</string>
+
+    <!-- layout.videopip.videoPipPatch -->
+    <string name="morphe_video_pip_title">Picture-in-picture</string>
+    <string name="morphe_video_pip_summary_on">Leaving the app while a full screen video plays opens it in a small window</string>
+    <string name="morphe_video_pip_summary_off">Full screen videos pause when you leave the app</string>
+    <string name="morphe_video_background_playback_title">Background playback</string>
+    <string name="morphe_video_background_playback_summary_on">When no small window opens, a playing full screen video keeps its sound after you leave the app. Pause it from the notification</string>
+    <string name="morphe_video_background_playback_summary_off">Full screen videos stop when you leave the app</string>
+    <string name="morphe_video_pip_skip_nsfw_title">Skip NSFW videos</string>
+    <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW videos pause as usual: no small window and no background playback</string>
+    <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW videos also use picture-in-picture and background playback</string>
+    <string name="morphe_video_background_channel">Background video</string>
+    <string name="morphe_video_background_title">Playing in the background</string>
+    <string name="morphe_video_background_text">Tap to go back to the video</string>
+    <string name="morphe_video_background_pause">Pause</string>
 
     <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
     <string name="morphe_hide_videos_for_you_shelf_title">Hide \'Videos for you\' shelf</string>

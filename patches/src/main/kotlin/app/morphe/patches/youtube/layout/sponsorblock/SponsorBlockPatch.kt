@@ -12,12 +12,11 @@ package app.morphe.patches.youtube.layout.sponsorblock
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
@@ -53,7 +52,6 @@ import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
 import app.morphe.util.ResourceGroup
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -469,21 +467,18 @@ val sponsorBlockPatch = patch(
                     .getInstruction<TwoRegisterInstruction>().registerB
                 val moveResultIndex = it.instructionMatches[2].index
                 val commandRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
-                val freeRegister = findFreeRegister(
-                    moveResultIndex + 1, markerListRegister, commandRegister
-                )
 
                 val commandType = it.instructionMatches[4].fieldReference.type
                 val emptyCommandField = classDefBy(commandType).staticFields.first { field ->
                     field.type == commandType
                 }
 
-                addInstructionsWithLabels(
+                addInstructions(
                     moveResultIndex + 1,
                     """
                         invoke-static { v$markerListRegister }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->showChapterTitleAsButton(Ljava/lang/Object;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :not_sponsorblock
+                        move-result t0
+                        if-eqz t0, :not_sponsorblock
                         sget-object v$commandRegister, $emptyCommandField
                         invoke-static { v$commandRegister }, Lj${'$'}/util/Optional;->of(Ljava/lang/Object;)Lj${'$'}/util/Optional;
                         move-result-object v$commandRegister

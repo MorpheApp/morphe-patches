@@ -8,7 +8,6 @@
 package app.morphe.patches.youtube.layout.player.playlistpanel
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -37,12 +36,12 @@ val fullscreenPlaylistPanelPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_FULLSCREEN.addPreferences(
             SwitchPreference("morphe_fullscreen_playlist_panel")
         )
 
         // Keep fullscreen when the playlist panel opens.
-        PanelExitsFullscreenFingerprint.method.addInstructionsWithLabels(
+        PanelExitsFullscreenFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->keepFullscreen()Z

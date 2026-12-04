@@ -77,13 +77,13 @@ internal object HideSubscribedChannelsBarConstructorFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "parent_container"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterWithin(3)),
-        newInstance($$"Landroid/widget/LinearLayout$LayoutParams;", location = MatchAfterWithin(5))
-    ),
-    custom = { _, classDef ->
-        classDef.fields.any { field ->
-            field.type == "Landroid/support/v7/widget/RecyclerView;"
-        }
-    }
+        newInstance($$"Landroid/widget/LinearLayout$LayoutParams;", location = MatchAfterWithin(5)),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Landroid/support/v7/widget/RecyclerView;"
+        )
+    )
 )
 
 internal object HideSubscribedChannelsBarLandscapeFingerprint : Fingerprint(
@@ -571,6 +571,26 @@ internal object MenuItemListBuilderFingerprint : Fingerprint(
         ),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         methodCall(parameters = listOf("Ljava/lang/Iterable;"), location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Replaces the placeholder of a conditional menu item, such as the download item, with the items
+ * it resolves to, once they are loaded in the background.
+ */
+internal object ConditionalMenuItemResolvedFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(smali = "Lj$/util/Collection$-EL;->stream(Ljava/util/Collection;)Lj$/util/stream/Stream;"),
+        methodCall(definingClass = "Lj$/util/stream/Stream;", name = "filter", location = MatchAfterWithin(15)),
+        methodCall(definingClass = "Lj$/util/stream/Stream;", name = "collect", location = MatchAfterWithin(15)),
+        methodCall(name = "remove", parameters = listOf("I"), returnType = "Ljava/lang/Object;"),
+        methodCall(
+            name = "addAll",
+            parameters = listOf("I", "Ljava/util/Collection;"),
+            location = MatchAfterImmediately()
+        )
     )
 )
 

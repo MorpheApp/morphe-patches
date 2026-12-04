@@ -25,5 +25,5 @@ val forceOriginalAudioPatch = forceOriginalAudioPatch(
     forcedServerAdaptiveStreaming = { is_9_26_or_greater },
     mainActivityOnCreateFingerprint = MusicActivityOnCreateFingerprint,
     subclassExtensionClassDescriptor = "Lapp/morphe/extension/music/patches/ForceOriginalAudioPatch;",
-    preferenceScreen = PreferenceScreen.VIDEO,
+    preferenceScreen = PreferenceScreen.VIDEO_AUDIO,
 )

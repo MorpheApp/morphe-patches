@@ -8,25 +8,36 @@
 package app.morphe.patches.youtube.misc.litho.rendernext
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.fix.imagegradient.fixImageGradientEdgesPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_20_47_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.insertLiteralOverride
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/DisableRenderNextPatch;"
 
 /**
  * RenderNext (ElementsView) is a Google UI library alternative to Litho, enabled by some A/B tests.
- * Items rendered with it are not seen by the Litho filters and hooks, so it's always disabled.
+ * Items rendered with it are not seen by the Litho filters and hooks, so it's disabled,
+ * except for the elements styled with CSS that Litho cannot style.
  */
 val disableRenderNextPatch = patch(
-    description = "Disables RenderNext, so the app is always rendered with Litho.",
+    description = "Disables RenderNext, so the app is rendered with Litho.",
 ) {
-    dependsOn(versionCheckPatch)
+    dependsOn(
+        sharedExtensionPatch,
+        versionCheckPatch,
+        // Litho does not draw some images as RenderNext does.
+        fixImageGradientEdgesPatch
+    )
 
     execute {
         // Do not provide ElementsServices to the section list, required to convert Litho components.
@@ -45,11 +56,33 @@ val disableRenderNextPatch = patch(
         // Do not present elements with RenderNext, even if the server enables it.
         // An element is RenderNext if the enablement check of its proto
         // or the RenderNext field of its config is true.
-        val enablementCheckMethod = RenderNextEnablementCheckFingerprint.method
-        enablementCheckMethod.returnEarly(false)
+        // The elements styled with CSS keep the check, as Litho cannot style them and they are
+        // presented with RenderNext as the stock app does. The other elements are checked as an empty
+        // element, so they are never RenderNext. Some versions, such as 20.51 and 21.45, pass the bytes
+        // of the element to the check, the others a proto reader created from the bytes.
+        val checksBytes = RenderNextEnablementCheckFingerprint.method.parameterTypes.first() == "[B"
+        (if (checksBytes) {
+            RenderNextEnablementCheckBytesCallerFingerprint
+        } else {
+            RenderNextEnablementCheckCallerFingerprint
+        }).matchAll().forEach {
+            it.method.apply {
+                val index = it.instructionMatches.first().index
+                val register = if (checksBytes) {
+                    getInstruction<FiveRegisterInstruction>(index).registerC
+                } else {
+                    getInstruction<TwoRegisterInstruction>(index).registerB
+                }
 
-        val configRenderNextField = RenderNextConfigFieldFingerprint
-            .instructionMatches.first().fieldReference
+                addInstructions(
+                    index,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->getRenderNextCheckElement([B)[B
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
 
         // Every read of the config field decides if an element is RenderNext.
         RenderNextConfigFieldReadFingerprint.matchAll().forEach {
@@ -77,21 +110,6 @@ val disableRenderNextPatch = patch(
                     it.instructionMatches[1].index,
                     false
                 )
-            }
-        }
-
-        if (is_20_47_or_greater) {
-            // Safeguard: always present elements with Litho, even if they are RenderNext elements.
-            HybridElementPresenterFingerprint.let {
-                it.method.apply {
-                    val index = it.instructionMatches.first().index
-                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
-
-                    addInstruction(
-                        index + 1,
-                        "const/4 v$register, 0x0"
-                    )
-                }
             }
         }
     }

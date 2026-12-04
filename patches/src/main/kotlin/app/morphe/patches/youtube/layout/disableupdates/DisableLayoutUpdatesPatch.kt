@@ -30,7 +30,7 @@ val disableLayoutUpdatesPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.MISC.addPreferences(
             SwitchPreference("morphe_disable_layout_updates", summary = true)
         )
 

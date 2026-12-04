@@ -108,11 +108,11 @@ public final class PlaylistPatch {
     /**
      * Injection point.
      * <p>
-     * Accounts get the bar or the round button depending on a server experiment,
-     * and the button is always the one of the setting.
+     * Accounts get the bar or the round button depending on a server experiment.
+     * The setting only turns the round button off, so accounts without the experiment keep the bar.
      */
     public static boolean usePlaylistRoundButton(boolean original) {
-        return !RESTORE_OLD_PLAYLIST_BUTTON;
+        return original && !RESTORE_OLD_PLAYLIST_BUTTON;
     }
 
     /**

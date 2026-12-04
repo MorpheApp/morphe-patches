@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Gusa Sawa ili kufungua Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Kliyenti ya kawaida</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Tumia QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Tumia QuackJS badala ya yt-dlp-ejs (WebView) kwa ajili ya deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets za injini ya JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kodi ya JavaScript inakimbizwa katika injini ya JavaScript ya WebView (V8), kabla ya JavaScript ya kidirisha cha kuchezea kupakiwa
+
+Injini huondoa uficho wa mitiririko ya video ya wateja wanaohitaji tu"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlets za injini ya JavaScript zimeshindwa: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlet za ukurasa wa tovuti</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kodi ya JavaScript inayojiendesha kwenye ukurasa wa tovuti ambao wateja wa Web na Mobile Web hufungua ili kupata kikao cha utiririshaji, wakati ukurasa unapoanza kupakia
+
+Kosa linaweza kusimamisha utiririshaji wa video wa wateja hawa"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Inajiendesha mara moja katika kila ukurasa, wakati ukurasa unapoanza kupakia, kabla ya kicheza video cha ukurasa
+// Kosa huonyeshwa kwenye notification. Anzisha upya programu baada ya mabadiliko
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlets za ukurasa wa tovuti zimeshindwa: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Kuingia kwa \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' inahitaji kuingia kando. Gusa hapa ili kuendelea</string>
@@ -403,6 +439,24 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_navigation_bar_screen_summary">Chagua ni vitufe gani vionekane kwenye upau wa urambazaji wa chini</string>
   <string name="morphe_toolbar_screen_title">Zana za Juu</string>
   <string name="morphe_toolbar_screen_summary">Chagua vipengele gani vionekane kwenye toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Maudhui</string>
+  <string name="morphe_settings_group_playback_title">Uchezaji</string>
+  <string name="morphe_settings_group_integrations_title">Ujumuishaji</string>
+  <string name="morphe_settings_group_app_title">Programu</string>
+  <string name="morphe_comments_screen_title">Maoni</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Kicheza</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Jumla</string>
+  <string name="morphe_navigation_screen_title">Urambazaji</string>
+  <string name="morphe_privacy_screen_title">Faragha &amp; viunganishi</string>
+  <string name="morphe_morphe_settings_screen_title">Mipangilio &amp; nakala</string>
+  <string name="morphe_settings_search_bar_title">Onyesha baa ya utafutaji kwenye mipangilio</string>
+  <string name="morphe_settings_search_bar_summary">Skrini ya mipangilio inaonyesha baa ya utafutaji ikiwa na vitufe vya Lugha na Kuhusu, badala ya jina la mipangilio na kitufe cha utafutaji</string>
+  <string name="morphe_video_quality_category_title">Ubora</string>
+  <string name="morphe_video_audio_category_title">Sauti</string>
+  <string name="morphe_video_picture_category_title">Picha</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">sekunde 1</string>
   <string name="morphe_duration_2s">sekunde 2</string>
@@ -423,13 +477,8 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_change_start_page_entry_subscriptions">Usajili</string>
   <string name="morphe_change_start_page_title">Ukurasa wa kuanzia</string>
   <string name="morphe_action_buttons_screen_title">Vitufe vya vitendo</string>
-  <string name="morphe_comments_screen_title">Maoni</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Menyu ya pembeni</string>
-  <string name="morphe_general_title">Jumla</string>
   <string name="morphe_miniplayer_screen_title">Kicheza kidogo</string>
-  <string name="morphe_player_screen_title">Kicheza</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Mwonekano</string>
   <string name="morphe_cancel">Ghairi</string>
   <string name="morphe_comments_screen_summary">Chagua vipengele gani vionekane kwenye sehemu ya maoni</string>

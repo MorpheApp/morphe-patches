@@ -179,7 +179,7 @@ public class ExternalDownloadButton {
             mainLayout.addView(divider, dividerParams);
 
             mainLayout.addView(createItem(context,
-                    "morphe_settings_screen_05_player",
+                    "morphe_settings_screen_player",
                     str("morphe_external_downloader_quick_options"),
                     null,
                     () -> {

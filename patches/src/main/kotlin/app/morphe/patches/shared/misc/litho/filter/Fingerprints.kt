@@ -83,7 +83,11 @@ internal object LithoThreadExecutorFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     parameters = listOf("I", "I", "I"),
     filters = listOf(
-        literal(1L) // 1L = default thread timeout.
+        literal(1L), // 1L = default thread timeout.
+        methodCall(
+            definingClass = "Ljava/util/concurrent/ThreadPoolExecutor;",
+            name = "<init>"
+        )
     )
 )
 
@@ -92,6 +96,16 @@ internal object LithoConverterBufferUpbFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(45419603L)
     )
+)
+
+/**
+ * Command event data of the Litho elements.
+ */
+internal object CommandEventDataToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    strings = listOf("YouTubeCustomCommandEventDataImpl{tag=")
 )
 
 /**
@@ -104,6 +118,7 @@ internal object CommandEventDataDecoratorFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;", "L", "Ljava/util/Map;"),
     filters = listOf(
         methodCall(
+            definingClass = { CommandEventDataToStringFingerprint.originalClassDef.type },
             name = "<init>",
             parameters = listOf("Ljava/lang/Object;", "L", "L", "L", "Ljava/util/List;")
         ),

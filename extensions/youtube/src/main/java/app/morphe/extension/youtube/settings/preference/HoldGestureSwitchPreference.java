@@ -9,11 +9,8 @@ package app.morphe.extension.youtube.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.util.AttributeSet;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -94,19 +91,13 @@ public class HoldGestureSwitchPreference extends BooleanSettingPreference {
     static void askWhichGestureToKeep(Context context, String titleKey, String turnOffKey, Runnable turnOff,
                                       @Nullable String turnOffOtherKey, @Nullable Runnable turnOffOther) {
         try {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str(titleKey),
-                    str("morphe_hold_gesture_press_to_swipe_dialog_message"),
-                    null,
-                    str(turnOffKey),
-                    turnOff,
-                    () -> {},
-                    turnOffOtherKey == null ? null : str(turnOffOtherKey),
-                    turnOffOther,
-                    true
-            );
-            dialogPair.first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle(str(titleKey))
+                    .setMessage(str("morphe_hold_gesture_press_to_swipe_dialog_message"))
+                    .setOkButton(str(turnOffKey), turnOff)
+                    .setCancelButton()
+                    .setNeutralButton(turnOffOtherKey == null ? null : str(turnOffOtherKey), turnOffOther)
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "askWhichGestureToKeep failure", ex);
         }

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Prehrávanie videa môže zlyhať, kým nebude Android System WebView aktualizov
   <string name="morphe_spoof_video_streams_client_type_title">Predvolený klient</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Použiť QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Na deobfuskáciu použite QuackJS namiesto yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriptlety enginu JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kód JavaScript spustený v engine JavaScriptu WebView (V8) pred načítaním JavaScriptu prehrávača
+
+Engine deobfuskujete len videoprúdov klientov, ktorí to vyžadujú"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriptlety enginu JavaScript zlyhali: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptlety stránok webovej stránky</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kód JavaScript sa spúšťa na webovej stránke, ktorú otvárajú webové a mobilné webové klienty na získanie streamovacej relácie, keď sa stránka začne načítavať
+
+Chyba môže zastaviť videostreamy týchto klientov"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Spustí sa raz na každej stránke, keď sa stránka začne načítavať, pred prehrávačom stránky
+// Chyba sa zobrazí v oznámení. Po zmene aplikáciu reštartujte
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptlety webovej stránky zlyhali: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Prihlásenie k „Android VR“</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" vyžaduje samostatné prihlásenie. Ak chcete pokračovať, klepnite sem</string>
@@ -403,6 +439,24 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_navigation_bar_screen_summary">Vyberte, ktoré tlačidlá sa zobrazia v dolnom navigačnom paneli</string>
   <string name="morphe_toolbar_screen_title">Panel nástrojov</string>
   <string name="morphe_toolbar_screen_summary">Vyberte, ktoré komponenty sa zobrazia v lište nástrojov</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Obsah</string>
+  <string name="morphe_settings_group_playback_title">Prehrávanie</string>
+  <string name="morphe_settings_group_integrations_title">Integrácie</string>
+  <string name="morphe_settings_group_app_title">Aplikácia</string>
+  <string name="morphe_comments_screen_title">Komentáre</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Prehrávač</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Všeobecné</string>
+  <string name="morphe_navigation_screen_title">Navigácia</string>
+  <string name="morphe_privacy_screen_title">Súkromie &amp; odkazy</string>
+  <string name="morphe_morphe_settings_screen_title">Nastavenia &amp; záloha</string>
+  <string name="morphe_settings_search_bar_title">Zobraziť vyhľadávací panel v nastaveniach</string>
+  <string name="morphe_settings_search_bar_summary">Obrazovka nastavení zobrazuje vyhľadávací panel s tlačidlami Jazyk a O aplikácii namiesto názvu nastavení a tlačidla vyhľadávania</string>
+  <string name="morphe_video_quality_category_title">Kvalita</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Obraz</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunda</string>
   <string name="morphe_duration_2s">2 sekundy</string>
@@ -423,13 +477,8 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_change_start_page_entry_subscriptions">Odbery</string>
   <string name="morphe_change_start_page_title">Úvodná stránka</string>
   <string name="morphe_action_buttons_screen_title">Tlačidlá akcií</string>
-  <string name="morphe_comments_screen_title">Komentáre</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Vyskakovacie menu</string>
-  <string name="morphe_general_title">Všeobecné</string>
   <string name="morphe_miniplayer_screen_title">Miniprehrávač</string>
-  <string name="morphe_player_screen_title">Prehrávač</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Vzhľad</string>
   <string name="morphe_cancel">Zrušiť</string>
   <string name="morphe_comments_screen_summary">Vyberte, ktoré komponenty sa zobrazia v sekcii komentárov</string>

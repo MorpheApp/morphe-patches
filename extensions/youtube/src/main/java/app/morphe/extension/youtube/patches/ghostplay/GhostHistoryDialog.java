@@ -21,7 +21,6 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.text.TextWatcher;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
@@ -96,24 +95,16 @@ public final class GhostHistoryDialog {
                 return;
             }
 
-            Pair<Dialog, LinearLayout> result = CustomDialog.create(
-                    context,
-                    str("morphe_ghost_play_screen_title"),
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    str("morphe_all_settings"),
-                    () -> YouTubeActivityHook.openSettings(context, GHOST_SETTINGS_SCREEN_KEY),
-                    true
-            );
-            Dialog dialog = result.first;
-            LinearLayout mainLayout = result.second;
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_ghost_play_screen_title"))
+                    .setOkButton(str("morphe_settings_close"))
+                    .setNeutralButton(str("morphe_all_settings"),
+                            () -> YouTubeActivityHook.openSettings(context, GHOST_SETTINGS_SCREEN_KEY))
+                    .build();
+            Dialog dialog = customDialog.getDialog();
 
             QuickMenuController controller = new QuickMenuController(context, dialog);
-            int insertIdx = Math.max(0, mainLayout.getChildCount() - 1);
-            mainLayout.addView(controller.root, insertIdx);
+            customDialog.addContent(controller.root);
             dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showQuickMenu failure", ex);
@@ -597,22 +588,16 @@ public final class GhostHistoryDialog {
             boolean hasEntries = !allEntries.isEmpty();
             String sizeText = GhostHistoryStore.getFormattedSize();
 
-            Pair<Dialog, LinearLayout> result = CustomDialog.create(
-                    context,
-                    str("morphe_ghost_play_history_title"),
-                    hasEntries
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_ghost_play_history_title"))
+                    .setMessage(hasEntries
                             ? str("morphe_ghost_play_history_subtitle_size", allEntries.size(), sizeText)
-                            : str("morphe_ghost_play_history_empty"),
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    hasEntries ? str("morphe_clear_all") : null,
-                    hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null,
-                    true
-            );
-            Dialog dialog = result.first;
-            LinearLayout mainLayout = result.second;
+                            : str("morphe_ghost_play_history_empty"))
+                    .setOkButton(str("morphe_settings_close"))
+                    .setNeutralButton(hasEntries ? str("morphe_clear_all") : null,
+                            hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null)
+                    .build();
+            Dialog dialog = customDialog.getDialog();
             if (onDismiss != null) {
                 dialog.setOnDismissListener(d -> onDismiss.run());
             }
@@ -687,8 +672,7 @@ public final class GhostHistoryDialog {
                     }
                 });
 
-                int insertIdx = Math.max(0, mainLayout.getChildCount() - 1);
-                mainLayout.addView(container, insertIdx);
+                customDialog.addContent(container);
             }
 
             dialog.show();
@@ -698,23 +682,16 @@ public final class GhostHistoryDialog {
     }
 
     private static void showClearHistoryConfirm(Context context, @Nullable Runnable onCleared) {
-        Pair<Dialog, LinearLayout> confirm = CustomDialog.create(
-                context,
-                str("morphe_ghost_play_history_clear_confirm_title"),
-                str("morphe_ghost_play_history_clear_confirm_message"),
-                null,
-                str("morphe_clear_all"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_ghost_play_history_clear_confirm_title"))
+                .setMessage(str("morphe_ghost_play_history_clear_confirm_message"))
+                .setOkButton(str("morphe_clear_all"), () -> {
                     GhostHistoryStore.clear();
                     Utils.showSnackbarShort(str("morphe_ghost_play_history_cleared_toast"));
                     if (onCleared != null) onCleared.run();
-                },
-                () -> {},
-                null,
-                null,
-                true
-        );
-        confirm.first.show();
+                })
+                .setCancelButton()
+                .show();
     }
 
     private static final class HistoryAdapter extends BaseAdapter {

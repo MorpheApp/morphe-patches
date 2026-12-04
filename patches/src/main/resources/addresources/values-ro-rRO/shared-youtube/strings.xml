@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Atingeți OK pentru a deschide Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Client implicit</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Folosește QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Folosește QuackJS în loc de yt-dlp-ejs (WebView) pentru deobfuscare</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlet-uri ale motorului JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Cod JavaScript rulat în motorul JavaScript al WebView (V8), înainte ca JavaScript-ul playerului să fie încărcat
+
+Motorul dezofuschează doar fluxurile video ale clienților care solicită acest lucru"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlet-urile motorului JavaScript au eșuat: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlet-uri pentru paginile site-ului web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Cod JavaScript executat în pagina site-ului pe care clienții Web și Mobile Web o deschid pentru a obține sesiunea de streaming, atunci când pagina începe să se încarce
+
+O eroare poate opri fluxurile video ale acestor clienți"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se execută o singură dată în fiecare pagină, atunci când pagina începe să se încarce, înainte de playerul paginii
+// O eroare este afișată într-o notificare. Reporniți aplicația după o modificare
+
+// Setați o valoare înainte ca playerul paginii să o citească
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Împachetați o funcție a paginii, cum ar fi cererile sale de rețea
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Schimbați datele pe care pagina le citește
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Executați codul odată ce pagina este încărcată. console.error este afișat în jurnalul de debug
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet-urile paginii site-ului au eșuat: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Autentificare \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" necesită o autentificare separată. Apasă aici pentru a continua</string>
@@ -403,6 +439,24 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_navigation_bar_screen_summary">Alegeți ce butoane apar în bara de navigare de jos</string>
   <string name="morphe_toolbar_screen_title">Bară de instrumente</string>
   <string name="morphe_toolbar_screen_summary">Alegeți ce componente apar în bara de instrumente</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Conținut</string>
+  <string name="morphe_settings_group_playback_title">Redare</string>
+  <string name="morphe_settings_group_integrations_title">Integrări</string>
+  <string name="morphe_settings_group_app_title">Aplicație</string>
+  <string name="morphe_comments_screen_title">Comentarii</string>
+  <string name="morphe_feed_screen_title">Flux</string>
+  <string name="morphe_player_screen_title">Player</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Generalități</string>
+  <string name="morphe_navigation_screen_title">Navigare</string>
+  <string name="morphe_privacy_screen_title">Confidențialitate &amp; linkuri</string>
+  <string name="morphe_morphe_settings_screen_title">Setări &amp; backup</string>
+  <string name="morphe_settings_search_bar_title">Afișare bară de căutare în setări</string>
+  <string name="morphe_settings_search_bar_summary">Ecranul de setări afișează o bară de căutare cu butoanele Limbă și Despre, în locul numelui setărilor și al unui buton de căutare</string>
+  <string name="morphe_video_quality_category_title">Calitate</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Imagine</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 secundă</string>
   <string name="morphe_duration_2s">2 secunde</string>
@@ -423,13 +477,8 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_change_start_page_entry_subscriptions">Abonamente</string>
   <string name="morphe_change_start_page_title">Pagina de start</string>
   <string name="morphe_action_buttons_screen_title">Butoane de acțiune</string>
-  <string name="morphe_comments_screen_title">Comentarii</string>
-  <string name="morphe_feed_screen_title">Flux</string>
   <string name="morphe_flyout_menu_screen_title">Meniu flyout</string>
-  <string name="morphe_general_title">Generalități</string>
   <string name="morphe_miniplayer_screen_title">Minijucător</string>
-  <string name="morphe_player_screen_title">Player</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Aspect</string>
   <string name="morphe_cancel">Anulează</string>
   <string name="morphe_comments_screen_summary">Alegeți ce componente apar în secțiunea de comentarii</string>

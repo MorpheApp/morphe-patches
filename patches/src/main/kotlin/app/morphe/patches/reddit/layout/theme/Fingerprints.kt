@@ -322,3 +322,68 @@ internal object PrimaryColorsToStringFingerprint : Fingerprint(
         string("Primary(background=")
     )
 )
+
+/**
+ * Indicator below the selected top tab. Chooses its color for the selected and the other state.
+ */
+internal object TabIndicatorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "L", "L", "Z"),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J"),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "J"),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        literal(1.0f),
+        literal(2.0f)
+    )
+)
+
+/**
+ * Navigation icon of the main top app bar, which opens the community drawer.
+ */
+internal object TopAppBarNavigationIconFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("main_top_app_bar_navigation_icon"),
+        resourceLiteral(ResourceType.STRING, "community_menu_icon_content_description"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            parameters = listOf("L", "Ljava/lang/String;", "L", "J", "Z", "L", "I", "I"),
+            returnType = "V"
+        )
+    )
+)
+
+/**
+ * Ring around the avatar of the navigation button of the account.
+ */
+internal object NavigationAvatarRingFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        literal(28f),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            returnType = "J",
+            location = MatchAfterWithin(6)
+        ),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "J", "L"),
+            returnType = "L",
+            location = MatchAfterWithin(2)
+        )
+    )
+)

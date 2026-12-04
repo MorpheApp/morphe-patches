@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">کلاینت پیش‌فرض</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">استفاده از QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">برای رفع کدگذاری، به‌جای yt-dlp-ejs (WebView) از QuackJS استفاده کنید</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">اسکریپلت‌های موتور جاوااسکریپت</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"کدهای جاوااسکریپت که در موتور جاوااسکریپت WebView (V8)، پیش از بارگذاری جاوااسکریپت پلیر اجرا می‌شوند
+
+این موتور تنها استریم‌های ویدئویی کلاینت‌هایی را که به آن نیاز دارند، رمزگشایی می‌کند"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">اسکریپلت‌های موتور جاوااسکریپت با خطا مواجه شدند: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">اسکریپلت‌های صفحه وب‌سایت</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"کد JavaScript در صفحه وب‌سایتی که کلاینت‌های وب و وب موبایل برای دریافت جلسه استریم باز می‌کنند، هنگام شروع بارگذاری صفحه اجرا می‌شود
+
+یک خطا می‌تواند استریم‌های ویدئویی این کلاینت‌ها را متوقف کند"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// در هر صفحه یک‌بار، هنگام شروع بارگذاری صفحه و پیش از پلیر صفحه اجرا می‌شود
+// یک خطا در قالب یک نوتیفیکیشن نمایش داده می‌شود. پس از هر تغییر، اپلیکیشن را مجدداً راه‌اندازی کنید
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">اسکریپتلت‌های صفحه وب‌سایت با خطا مواجه شدند: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ورود به \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" به یک ورود جداگانه نیاز دارد. برای ادامه اینجا را لمس کنید</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">انتخاب کنید کدام دکمه‌ها در نوار پیمایش پایین نمایش داده شوند</string>
   <string name="morphe_toolbar_screen_title">نوار ابزار</string>
   <string name="morphe_toolbar_screen_summary">انتخاب کنید کدام مؤلفه‌ها در نوار ابزار نمایش داده شوند</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">محتوا</string>
+  <string name="morphe_settings_group_playback_title">پخش</string>
+  <string name="morphe_settings_group_integrations_title">یکپارچه‌سازی‌ها</string>
+  <string name="morphe_settings_group_app_title">برنامه</string>
+  <string name="morphe_comments_screen_title">دیدگاه‌ها</string>
+  <string name="morphe_feed_screen_title">خوراک</string>
+  <string name="morphe_player_screen_title">پخش‌کننده</string>
+  <string name="morphe_video_screen_title">ویدئو</string>
+  <string name="morphe_general_title">عمومی</string>
+  <string name="morphe_navigation_screen_title">پیمایش</string>
+  <string name="morphe_privacy_screen_title">حریم خصوصی &amp; لینک‌ها</string>
+  <string name="morphe_morphe_settings_screen_title">تنظیمات &amp; پشتیبان‌گیری</string>
+  <string name="morphe_settings_search_bar_title">نمایش نوار جستجو در تنظیمات</string>
+  <string name="morphe_settings_search_bar_summary">صفحه تنظیمات به جای نام تنظیمات و دکمه جستجو، یک نوار جستجو به همراه دکمه‌های زبان و درباره نمایش می‌دهد</string>
+  <string name="morphe_video_quality_category_title">کیفیت</string>
+  <string name="morphe_video_audio_category_title">صدا</string>
+  <string name="morphe_video_picture_category_title">تصویر</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">۱ ثانیه</string>
   <string name="morphe_duration_2s">۲ ثانیه</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">عضویت‌ها</string>
   <string name="morphe_change_start_page_title">صفحهٔ شروع</string>
   <string name="morphe_action_buttons_screen_title">دکمه‌های عملیات</string>
-  <string name="morphe_comments_screen_title">دیدگاه‌ها</string>
-  <string name="morphe_feed_screen_title">خوراک</string>
   <string name="morphe_flyout_menu_screen_title">منوی بازشو</string>
-  <string name="morphe_general_title">عمومی</string>
   <string name="morphe_miniplayer_screen_title">مینی‌پخش‌کننده</string>
-  <string name="morphe_player_screen_title">پخش‌کننده</string>
-  <string name="morphe_video_screen_title">ویدئو</string>
   <string name="morphe_appearance_title">ظاهر</string>
   <string name="morphe_cancel">لغو</string>
   <string name="morphe_comments_screen_summary">انتخاب کنید کدام مؤلفه‌ها در بخش دیدگاه‌ها نمایش داده شوند</string>

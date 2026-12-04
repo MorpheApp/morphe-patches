@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView ለመክፈት OKን ይንኩ።"</string>
   <string name="morphe_spoof_video_streams_client_type_title">መደበኛ ደንበኛ</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS ይጠቀሙ</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">ለደኦብፉስኬሽን ከ yt-dlp-ejs (WebView) ይልቅ QuackJS ይጠቀሙ</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">የJavaScript engine ስክሪፕትሌቶች</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"የተጫወቻው JavaScript ከመጫኑ በፊት በWebView (V8) JavaScript engine ውስጥ የሚሠራ የJavaScript ኮድ
+
+ኢንጂኑ የሚሠራው የሚፈልጉትን የደንበኞች የቪዲዮ ስትሪሞች ዲ-ኦብፍስኬሽን ለማድረግ ብቻ ነው"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">የJavaScript engine ስክሪፕትሌቶች አልተሳካም፦ %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">የድረ-ገጽ ገጽ ስክሪፕትሌቶች</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"የዌብ እና የሞባይል ዌብ ደንበኞች የዥረት ስብሰባውን ለማግኘት የሚከፍቱት የዌብሳይት ገጽ መጫን ሲጀምር በገጹ ላይ የሚሰራ የJavaScript ኮድ
+
+ስህተት ቢፈጠር የእነዚህን ደንበኞች የቪዲዮ ስትሪሚንግ ሊያቋርጠው ይችላል"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ገጹ መጫን ሲጀምር፣ ከገጹ ፕሌየር በፊት በእያንዳንዱ ገጽ ላይ አንድ ጊዜ ይሰራል
+// ስህተት በማሳወቂያ ይታያል። ለውጥ ካደረጉ በኋላ መተግበሪያውን እንደገና ያስጀምሩ
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">የዌብሳይት ገጽ ስክሪፕትሌቶች አልሰሩም፡ %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' መግቢያ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' የተለየ መግቢያ ይፈልጋል። ለመቀጠል እዚህ ይጫኑ</string>
@@ -403,6 +439,24 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_navigation_bar_screen_summary">በታችኛው የናቪጌሽን ባር ላይ የትኞቹ ቁልፎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_toolbar_screen_title">የመሳሪያ አሞሌ</string>
   <string name="morphe_toolbar_screen_summary">በመሳሪያ ባሩ ላይ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">ይዘት</string>
+  <string name="morphe_settings_group_playback_title">ማጫወት</string>
+  <string name="morphe_settings_group_integrations_title">ቅንጅቶች</string>
+  <string name="morphe_settings_group_app_title">መተግበሪያ</string>
+  <string name="morphe_comments_screen_title">አስተያየቶች</string>
+  <string name="morphe_feed_screen_title">ፊድ</string>
+  <string name="morphe_player_screen_title">ማጫወቻ</string>
+  <string name="morphe_video_screen_title">ቪዲዮ</string>
+  <string name="morphe_general_title">ጠቅላላ</string>
+  <string name="morphe_navigation_screen_title">ግመና</string>
+  <string name="morphe_privacy_screen_title">ግላዊነት እና ሊንኮች</string>
+  <string name="morphe_morphe_settings_screen_title">ቅንብሮች እና ጥባቂ</string>
+  <string name="morphe_settings_search_bar_title">የፍለጋ አሞል በቅንብሮች ውስጥ ይታይ</string>
+  <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮቹ ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎች ያሉበትን የፍለጋ አሞል ያሳያል</string>
+  <string name="morphe_video_quality_category_title">ጥራት</string>
+  <string name="morphe_video_audio_category_title">ድምፅ</string>
+  <string name="morphe_video_picture_category_title">ምስል</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 ሰከንድ</string>
   <string name="morphe_duration_2s">2 ሰከንዶች</string>
@@ -423,13 +477,8 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_change_start_page_entry_subscriptions">የደንበኝነት ምዝገባዎች</string>
   <string name="morphe_change_start_page_title">የመጀመሪያ ገጽ</string>
   <string name="morphe_action_buttons_screen_title">የድርጊት ቁልፎች</string>
-  <string name="morphe_comments_screen_title">አስተያየቶች</string>
-  <string name="morphe_feed_screen_title">ፊድ</string>
   <string name="morphe_flyout_menu_screen_title">የጎን ሜኑ</string>
-  <string name="morphe_general_title">ጠቅላላ</string>
   <string name="morphe_miniplayer_screen_title">ትንሽ ማጫወቻ</string>
-  <string name="morphe_player_screen_title">ማጫወቻ</string>
-  <string name="morphe_video_screen_title">ቪዲዮ</string>
   <string name="morphe_appearance_title">ገጽታ</string>
   <string name="morphe_cancel">ሰርዝ</string>
   <string name="morphe_comments_screen_summary">በ bình comments ክፍል ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>

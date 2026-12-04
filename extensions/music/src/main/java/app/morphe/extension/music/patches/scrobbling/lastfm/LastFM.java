@@ -173,6 +173,52 @@ public class LastFM {
         return fetched;
     }
 
+    /** Track wiki text from track.getInfo, using the bundled API key. No scrobble switch needed. */
+    @Nullable
+    public static String fetchTrackWiki(String artist, String track) {
+        if (artist == null || artist.isBlank() || track == null || track.isBlank()) return null;
+        try {
+            //noinspection CharsetObjectCanBeUsed
+            String url = BASE_URL + "?method=track.getInfo&api_key=" + URLEncoder.encode(API_KEY, "UTF-8")
+                    + "&artist=" + URLEncoder.encode(artist, "UTF-8")
+                    + "&track=" + URLEncoder.encode(track, "UTF-8")
+                    + "&autocorrect=1&format=json";
+            HttpURLConnection conn = Requester.openConnection(url);
+            conn.setRequestMethod("GET");
+            conn.setRequestProperty("User-Agent", USER_AGENT);
+            conn.setConnectTimeout(5000);
+            conn.setReadTimeout(6000);
+            final int code = conn.getResponseCode();
+            if (code < 200 || code >= 300) {
+                conn.disconnect();
+                return null;
+            }
+            String response = Requester.parseStringAndDisconnect(conn);
+            JSONObject root = new JSONObject(response);
+            if (root.has("error") || !root.has("track")) return null;
+            JSONObject wiki = root.getJSONObject("track").optJSONObject("wiki");
+            if (wiki == null) return null;
+            String full = wikiText(wiki.optString("content", ""));
+            if (!full.isEmpty()) return full;
+            String summary = wikiText(wiki.optString("summary", ""));
+            return summary.isEmpty() ? null : summary;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Last.fm: Could not fetch track wiki", ex);
+            return null;
+        }
+    }
+
+    /**
+     * Last.fm ends every wiki text with a "Read more on Last.fm" link and a license note,
+     * which are not part of the article.
+     */
+    private static String wikiText(@Nullable String html) {
+        if (html == null) return "";
+        int footer = html.indexOf("<a href=\"https://www.last.fm");
+        String text = footer >= 0 ? html.substring(0, footer) : html;
+        return text.replaceAll("<[^>]*>", "").replaceAll("\\s+", " ").trim();
+    }
+
     @Nullable
     private static String fetchAlbumNetwork(String artist, String track) throws Exception {
         //noinspection CharsetObjectCanBeUsed

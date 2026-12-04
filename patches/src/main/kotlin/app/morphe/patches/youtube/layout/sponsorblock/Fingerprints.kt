@@ -169,7 +169,7 @@ internal object ChapterTitleUpdateFingerprint : Fingerprint(
     parameters = { listOf(TimelineMarkersArrayFingerprint.originalMethod.parameterTypes.first()) },
     filters = listOf(
         opcode(Opcode.INSTANCE_OF),
-        methodCall(smali = "Lj\$/util/Optional;->empty()Lj\$/util/Optional;"),
+        methodCall(smali = "Lj$/util/Optional;->empty()Lj$/util/Optional;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         opcode(Opcode.CHECK_CAST, location = MatchAfterWithin(3)),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
@@ -198,7 +198,7 @@ internal object ChapterTitleControllerFingerprint : Fingerprint(
  * It gets the thumbnails of the chapters, but does not keep them.
  */
 internal object ChapterListConstructorFingerprint : Fingerprint(
-    definingClass = { ChapterTitleUpdateFingerprint.instructionMatches[4].fieldReference!!.definingClass },
+    definingClass = { ChapterTitleUpdateFingerprint.instructionMatches[4].fieldReference.definingClass },
     name = "<init>",
     parameters = listOf("Ljava/util/List;", "Ljava/util/List;", "L"),
     filters = listOf(

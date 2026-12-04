@@ -10,7 +10,6 @@ package app.morphe.patches.youtube.interaction.cast
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -252,7 +251,7 @@ val castingPatch = patch(
             removeScreenMethod
         )
 
-        removeScreenMethod.addInstructionsWithLabels(
+        removeScreenMethod.addInstructions(
             0,
             """
                 move-object/from16 v0, p1
@@ -293,7 +292,7 @@ val castingPatch = patch(
         }
 
         // The Cast devices are found while the app finds its own devices: while its Cast menu is open.
-        MediaRouteProviderDiscoveryRequestFingerprint.method.addInstructionsWithLabels(
+        MediaRouteProviderDiscoveryRequestFingerprint.method.addInstructions(
             0,
             """
                 move-object/from16 v0, p1
@@ -392,7 +391,7 @@ val castingPatch = patch(
         }
 
         if (is_21_47_or_greater) {
-            CloudChannelConnectFingerprint.method.addInstructionsWithLabels(
+            CloudChannelConnectFingerprint.method.addInstructions(
                 0,
                 """
                     move-object/from16 v0, p0
@@ -411,7 +410,7 @@ val castingPatch = patch(
             )
         } else {
             // The hook is in connect(), which setListener(listener) calls.
-            CloudChannelSetListenerFingerprint.instructionMatches.first().getMethodCalled().addInstructionsWithLabels(
+            CloudChannelSetListenerFingerprint.instructionMatches.first().getMethodCalled().addInstructions(
                 0,
                 """
                     move-object/from16 v0, p0
@@ -426,7 +425,7 @@ val castingPatch = patch(
             )
         }
 
-        CloudChannelStateFingerprint.method.addInstructionsWithLabels(
+        CloudChannelStateFingerprint.method.addInstructions(
             0,
             """
                 move-object/from16 v0, p0
@@ -439,7 +438,7 @@ val castingPatch = patch(
             """
         )
 
-        CloudChannelSendFingerprint.method.addInstructionsWithLabels(
+        CloudChannelSendFingerprint.method.addInstructions(
             0,
             """
                 move-object/from16 v0, p0
@@ -455,7 +454,7 @@ val castingPatch = patch(
             """
         )
 
-        CloudChannelDisconnectFingerprint.method.addInstructionsWithLabels(
+        CloudChannelDisconnectFingerprint.method.addInstructions(
             0,
             """
                 move-object/from16 v0, p0

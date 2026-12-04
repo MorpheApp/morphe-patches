@@ -500,6 +500,8 @@ private object Constants {
  * @param toPackageNameDefault The package name to fall back to if no custom package name
  *                             is specified in "Clone app".
  * @param spoofedPackageSignature The signature of the package to spoof to.
+ * @param screen The preference screen to add the GmsCore preferences to.
+ * @param linkHandlingScreen The preference screen to add the app link handling preference to.
  * @param executeBlock The additional execution block of the patch.
  * @param block The additional block to build the patch.
  */
@@ -508,13 +510,14 @@ fun gmsCoreSupportResourcePatch(
     toPackageNameDefault: String,
     spoofedPackageSignature: String,
     screen: BasePreferenceScreen.Screen,
+    linkHandlingScreen: BasePreferenceScreen.Screen = screen,
     executeBlock: () -> Unit = {},
     block: PatchDefinition.() -> Unit = {},
 ) = patch {
     dependsOn(
         cloneAppPatch,
         gmsCorePackageQueriesPatch,
-        linkHandlingPatch(fromPackageName, screen)
+        linkHandlingPatch(fromPackageName, linkHandlingScreen)
     )
 
     execute {

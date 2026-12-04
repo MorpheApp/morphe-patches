@@ -14,7 +14,6 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
-import java.util.Objects;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
@@ -48,6 +47,11 @@ public final class ShortsDownloadButton {
      * Duration of a video, such as 6:01 or 1:02:03, at the start of a text of the card.
      */
     private static final Pattern DURATION_PATTERN = Pattern.compile("(?:^|❙)\\d{1,2}(?::[0-5]\\d){1,2}");
+
+    /**
+     * Texts of the download item of the menus. Newer app versions also have the second text.
+     */
+    private static final String[] APP_DOWNLOAD_TEXTS = {"add_video_to_offline", "menu_add_to_offline"};
 
     /**
      * Time for the menu to close, so a menu or dialog opened by the download is not dismissed with it.
@@ -92,14 +96,19 @@ public final class ShortsDownloadButton {
                 return nextButtonIndex;
             }
 
-            String text = str("morphe_download");
             // The menus leave out the download item of the app when its text is hidden
             // by "Hide feed flyout menu", so this item is left out as well.
-            if (!isShort && Settings.HIDE_FEED_FLYOUT_MENU.get()
-                    && (LayoutComponentsFilter.isFlyoutMenuFiltered(text)
-                    || LayoutComponentsFilter.isFlyoutMenuFiltered(Objects.requireNonNull(
-                            ResourceUtils.getString("menu_offline_placeholder"))))) {
-                return nextButtonIndex;
+            String text = str("morphe_download");
+            if (!isShort && Settings.HIDE_FEED_FLYOUT_MENU.get()) {
+                if (LayoutComponentsFilter.isFlyoutMenuFiltered(text)) {
+                    return nextButtonIndex;
+                }
+                for (String appDownloadText : APP_DOWNLOAD_TEXTS) {
+                    if (ResourceUtils.getStringIdentifier(appDownloadText) != 0
+                            && LayoutComponentsFilter.isFlyoutMenuFiltered(ResourceUtils.getString(appDownloadText))) {
+                        return nextButtonIndex;
+                    }
+                }
             }
 
             if (downloadIcon == null) {

@@ -7,15 +7,15 @@
 
 package app.morphe.patches.reddit.layout.modern
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_49_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
@@ -49,14 +49,13 @@ val homeFeedTabsPatch = patch(
             it.clearMatch()
             val index = it.instructionMatches.first().index
             val register = it.method.getInstruction<OneRegisterInstruction>(index).registerA
-            val freeRegister = it.method.findFreeRegister(index + 1, register)
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 index + 1,
                 """
                     invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
-                    move-result v$freeRegister
-                    if-eqz v$freeRegister, :tabs_off
+                    move-result t0
+                    if-eqz t0, :tabs_off
                     sget-object v$register, $FOR_YOU_FOLLOWING_VARIANT_CLASS->FOR_YOU_NAME:$FOR_YOU_FOLLOWING_VARIANT_CLASS
                     :tabs_off
                     nop
@@ -65,17 +64,33 @@ val homeFeedTabsPatch = patch(
         }
 
         // Show the Popular tab without its experiment flag, and also to signed out users.
-        PopularHomeTabFingerprint.method.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
-                move-result v0
-                if-eqz v0, :tabs_off
-                return v0
-                :tabs_off
-                nop
-            """
-        )
+        if (is_2026_49_0_or_greater) {
+            // The non sticky variant shows the tab, but does not open the app on it.
+            PopularHomeTabVariantFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
+                    move-result v0
+                    if-eqz v0, :tabs_off
+                    sget-object v0, $POPULAR_HOME_TAB_VARIANT_CLASS->NON_STICKY:$POPULAR_HOME_TAB_VARIANT_CLASS
+                    return-object v0
+                    :tabs_off
+                    nop
+                """
+            )
+        } else {
+            PopularHomeTabFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
+                    move-result v0
+                    if-eqz v0, :tabs_off
+                    return v0
+                    :tabs_off
+                    nop
+                """
+            )
+        }
 
         PagerSwipeEnabledFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN).forEach { index ->

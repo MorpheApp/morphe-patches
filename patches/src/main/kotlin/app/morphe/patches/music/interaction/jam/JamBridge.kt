@@ -16,8 +16,11 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /** Small native access adapters. All queue and presentation policy belongs in the extension. */
-internal fun ProtoAbi.decode(bytes: String, result: String): String {
-    val registry = if (result == "v1") "v2" else "v1"
+internal fun ProtoAbi.decode(
+    bytes: String,
+    result: String,
+    registry: String = if (result == "v1") "v2" else "v1"
+): String {
     return """
         sget-object $result, $defaultInstance
         invoke-static {}, Lcom/google/protobuf/ExtensionRegistryLite;->getGeneratedRegistry()Lcom/google/protobuf/ExtensionRegistryLite;

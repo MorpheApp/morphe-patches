@@ -37,6 +37,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.music.patches.SmartLoudnessPatch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -204,6 +205,7 @@ final class SonosCastManager {
         streamSeen = false;
 
         applyPlayerVolumes(true);
+        SmartLoudnessPatch.onSonosRouteChanged();
         acquireLocks(Utils.getContext());
         syncSessionPlayback();
 
@@ -261,6 +263,7 @@ final class SonosCastManager {
         deliverDeferredFocusChange();
         syncSessionPlayback();
         applyPlayerVolumes(false);
+        SmartLoudnessPatch.onSonosRouteChanged();
     }
 
     private static void deliverDeferredFocusChange() {

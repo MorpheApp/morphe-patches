@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Ketuk OK untuk membuka Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Klien bawaan</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Gunakan QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Gunakan QuackJS sebagai pengganti yt-dlp-ejs (WebView) untuk deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlet mesin JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kode JavaScript yang dijalankan di mesin JavaScript WebView (V8), sebelum JavaScript pemutar dimuat
+
+Mesin hanya melakukan deobfuskasi pada aliran video klien yang memerlukannya"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlet mesin JavaScript gagal: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriplet halaman situs web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kode JavaScript dijalankan di halaman situs web yang dibuka oleh klien Web dan Mobile Web untuk mendapatkan sesi streaming, saat halaman mulai dimuat
+
+Kesalahan dapat menghentikan aliran video dari klien-klien ini"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Berjalan sekali di setiap halaman, saat halaman mulai dimuat, sebelum pemutar halaman
+// Kesalahan ditampilkan dalam notifikasi. Mulai ulang aplikasi setelah ada perubahan
+
+// Setel nilai sebelum pemutar halaman membacanya
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Bungkus fungsi halaman, seperti permintaan jaringannya
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Ubah data yang dibaca halaman
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Jalankan kode setelah halaman dimuat. console.error ditampilkan di log debug
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet halaman situs web gagal: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Masuk \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan</string>
@@ -403,6 +439,24 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
   <string name="morphe_navigation_bar_screen_summary">Pilih tombol mana yang akan ditampilkan di bilah navigasi bawah</string>
   <string name="morphe_toolbar_screen_title">Bilah alat</string>
   <string name="morphe_toolbar_screen_summary">Pilih komponen mana yang akan ditampilkan di toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Konten</string>
+  <string name="morphe_settings_group_playback_title">Pemutaran</string>
+  <string name="morphe_settings_group_integrations_title">Integrasi</string>
+  <string name="morphe_settings_group_app_title">Aplikasi</string>
+  <string name="morphe_comments_screen_title">Komentar</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Pemutar</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Umum</string>
+  <string name="morphe_navigation_screen_title">Navigasi</string>
+  <string name="morphe_privacy_screen_title">Privasi &amp; tautan</string>
+  <string name="morphe_morphe_settings_screen_title">Setelan &amp; cadangan</string>
+  <string name="morphe_settings_search_bar_title">Tampilkan bilah pencarian di pengaturan</string>
+  <string name="morphe_settings_search_bar_summary">Layar pengaturan menampilkan bilah pencarian dengan tombol Bahasa dan Tentang, alih-alih nama pengaturan dan tombol pencarian</string>
+  <string name="morphe_video_quality_category_title">Kualitas</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Gambar</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 detik</string>
   <string name="morphe_duration_2s">2 detik</string>
@@ -423,13 +477,8 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
   <string name="morphe_change_start_page_entry_subscriptions">Subscription</string>
   <string name="morphe_change_start_page_title">Halaman mulai</string>
   <string name="morphe_action_buttons_screen_title">Tombol tindakan</string>
-  <string name="morphe_comments_screen_title">Komentar</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Menu flyout</string>
-  <string name="morphe_general_title">Umum</string>
   <string name="morphe_miniplayer_screen_title">Pemutar mini</string>
-  <string name="morphe_player_screen_title">Pemutar</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Tampilan</string>
   <string name="morphe_cancel">Batalkan</string>
   <string name="morphe_comments_screen_summary">Pilih komponen mana yang akan ditampilkan di bagian komentar</string>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Sakatu AD to Android System WebView irekitzeko."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Bezero lehenetsia</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Erabili QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Erabili QuackJS yt-dlp-ejs-en (WebView) ordez deobfuskazioa egiteko</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript motorraren scriptlet-ak</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodea WebView-ren JavaScript motorrean (V8)ra executezatuko da, sehailariaren JavaScripta kargatu aurretik
+
+Motorrak behar duten bezeroen bideo-fluxuak soilik deobfuskatu egingo ditu"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript motorraren scriptlet-ak huts egin dute: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Webgunearen orrialdeko scriptlet-ak</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web eta Mobile Web bezeroek streaming saioa lortzeko irekitzen duten webgune orrian exekutatzen den JavaScript kodea, orria kargatzen hasten denean
+
+Erro batzuek bezero hauen bideo streamak stopatu ditzake"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Behin exekutatzen da orrian, orria kargatzen hasten denean, orriaren playeraren aurretik
+// Erro bat jakinarazten da toast baten bidez. Berraktzak aplikazioa berrifiziatu
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Webgune orriaren scriptletak huts egin dute: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' sarrera</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-k saio bakarra eta berezia eskatzen du. Sakatu hemen jarraitzeko</string>
@@ -403,6 +439,24 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_navigation_bar_screen_summary">Aukeratu zein botoi agertu behar diren beheko nabigazio barran</string>
   <string name="morphe_toolbar_screen_title">Tresna-barra</string>
   <string name="morphe_toolbar_screen_summary">Aukeratu zein osagai agertzen diren tresna-barran</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Edukia</string>
+  <string name="morphe_settings_group_playback_title">Erregengatzea</string>
+  <string name="morphe_settings_group_integrations_title">Integrazioak</string>
+  <string name="morphe_settings_group_app_title">Aplikazioa</string>
+  <string name="morphe_comments_screen_title">Komentarioak</string>
+  <string name="morphe_feed_screen_title">Feed-a</string>
+  <string name="morphe_player_screen_title">Erreprodukzioa</string>
+  <string name="morphe_video_screen_title">Bideoa</string>
+  <string name="morphe_general_title">Orokorra</string>
+  <string name="morphe_navigation_screen_title">Nabigazioa</string>
+  <string name="morphe_privacy_screen_title">Pribatutasuna &amp; estekak</string>
+  <string name="morphe_morphe_settings_screen_title">Konfigurazioa &amp; kopia</string>
+  <string name="morphe_settings_search_bar_title">Erakutsi bilaketa barra konfigurazioan</string>
+  <string name="morphe_settings_search_bar_summary">Konfigurazio pantailak bilaketa barra bat erakutsi Hizkuntza eta Guterez botoekin, konfigurazio izenaren eta bilaketa botoiaren ordez</string>
+  <string name="morphe_video_quality_category_title">Kalitatea</string>
+  <string name="morphe_video_audio_category_title">Audikoa</string>
+  <string name="morphe_video_picture_category_title">Irudia</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 segundo</string>
   <string name="morphe_duration_2s">2 segundo</string>
@@ -423,13 +477,8 @@ Ikusten ari zaren bideoaren IDa Return YouTube Dislike APIra bidaltzen da, eta z
   <string name="morphe_change_start_page_entry_subscriptions">Harpidetzak</string>
   <string name="morphe_change_start_page_title">Hasi-orria</string>
   <string name="morphe_action_buttons_screen_title">Ekintza-botoiak</string>
-  <string name="morphe_comments_screen_title">Komentarioak</string>
-  <string name="morphe_feed_screen_title">Feed-a</string>
   <string name="morphe_flyout_menu_screen_title">Hegaleko menua</string>
-  <string name="morphe_general_title">Orokorra</string>
   <string name="morphe_miniplayer_screen_title">Miniplayer-a</string>
-  <string name="morphe_player_screen_title">Erreprodukzioa</string>
-  <string name="morphe_video_screen_title">Bideoa</string>
   <string name="morphe_appearance_title">Itxura</string>
   <string name="morphe_cancel">Utzi</string>
   <string name="morphe_comments_screen_summary">Aukeratu zein osagai agertu behar diren iruzkinen atalean</string>

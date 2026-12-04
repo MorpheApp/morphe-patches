@@ -39,7 +39,7 @@ internal val exitFullscreenPatch = patch(
     )
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_FULLSCREEN.addPreferences(
             ListPreference("morphe_exit_fullscreen")
         )
 

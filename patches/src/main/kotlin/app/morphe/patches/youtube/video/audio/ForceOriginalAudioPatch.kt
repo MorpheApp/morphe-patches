@@ -71,5 +71,5 @@ val forceOriginalAudioPatch = forceOriginalAudioPatch(
     shortsQualityMenuController = true,
     mainActivityOnCreateFingerprint = YouTubeActivityOnCreateFingerprint,
     subclassExtensionClassDescriptor = EXTENSION_CLASS,
-    preferenceScreen = PreferenceScreen.VIDEO,
+    preferenceScreen = PreferenceScreen.VIDEO_AUDIO,
 )

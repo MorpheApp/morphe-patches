@@ -17,7 +17,6 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
@@ -28,6 +27,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
@@ -37,7 +37,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.litho.context.ConversionContextToStringFingerprint
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.context.conversionContextClassDef
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.insertLiteralOverride
@@ -542,7 +541,7 @@ internal fun sharedLithoFilterPatch(
                                 it.instructionMatches[4].index
                             ).registerD
 
-                            addInstructionsWithLabels(
+                            addInstructions(
                                 bindAgainIndex + 1,
                                 """
                                     if-nez v$bindAgainRegister, :bound_again
@@ -579,7 +578,7 @@ internal fun sharedLithoFilterPatch(
             StickyHeaderRestoreItemFingerprint.let {
                 val alphaField = it.instructionMatches[1].fieldReference
 
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     0,
                     """
                         iget v0, p0, $alphaField
@@ -617,28 +616,18 @@ internal fun sharedLithoFilterPatch(
                     val viewTypeCall = getInstruction<FiveRegisterInstruction>(viewTypeIndex)
                     val stickyHeadersRegister = container.registerB
                     val positionRegister = viewTypeCall.registerD
-                    val registerProvider = getFreeRegisterProvider(
-                        viewTypeIndex,
-                        2,
-                        stickyHeadersRegister,
-                        container.registerA,
-                        viewTypeCall.registerC,
-                        positionRegister
-                    )
-                    val headerListRegister = registerProvider.getFreeRegister()
-                    val headerIndexRegister = registerProvider.getFreeRegister()
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         viewTypeIndex,
                         """
-                            iget-object v$headerListRegister, v$stickyHeadersRegister, $headerListField
-                            iget v$headerIndexRegister, v$headerListRegister, $headerIndexField
-                            if-ltz v$headerIndexRegister, :saved_position
-                            iget-object v$headerListRegister, v$headerListRegister, $headerEntriesField
-                            invoke-interface { v$headerListRegister, v$headerIndexRegister }, Ljava/util/List;->get(I)Ljava/lang/Object;
-                            move-result-object v$headerListRegister
-                            check-cast v$headerListRegister, $entryType
-                            iget v$positionRegister, v$headerListRegister, $entryPositionField
+                            iget-object t0, v$stickyHeadersRegister, $headerListField
+                            iget t1, t0, $headerIndexField
+                            if-ltz t1, :saved_position
+                            iget-object t0, t0, $headerEntriesField
+                            invoke-interface { t0, t1 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                            move-result-object t0
+                            check-cast t0, $entryType
+                            iget v$positionRegister, t0, $entryPositionField
                             :saved_position
                             nop
                         """

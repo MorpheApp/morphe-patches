@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">ნაგულისხმევი კლიენტი</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">გამოიყენეთ QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">დეობფუსკაციისთვის გამოიყენეთ QuackJS yt-dlp-ejs-ის (WebView) ნაცვლად</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-ის ძრავის სკრიპტლეტები</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript კოდი, რომელიც ეშვება WebView-ის JavaScript ძრავში (V8), პლეერის JavaScript-ის ჩატვირთვამდე
+
+ძრავი ახდენს მხოლოდ იმ კლიენტების ვიდეო ნაკადების დეობფუსკაციას, რომლებსაც ეს სჭირდებათ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-ის ძრავის სკრიპტლეტების მუშაობა ჩაიშალა: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">ვებგვერდის გვერდის სკრიპტლეტები</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript კოდი, რომელიც ეშვება ვებსაიტის გვერდზე, რომელსაც Web და Mobile Web კლიენტები გახსნიან სტრიმინგ სესიის მისაღებად, გვერდის ჩატვირთვის დაწყებისას
+
+შეცდომამ შესაძლოა შეაჩეროს ამ კლიენტების ვიდეო ნაკადები"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ეშვება ერთხელ თითოეულ გვერდზე, გვერდის ჩატვირთვის დაწყებისას, გვერდის პლეიერის ჩატვირთვამდე
+// შეცდომა ჩნდება შეტყობინების სახით. შეცვლის შემდეგ გადატვირთეთ აპლიკაცია
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">ვებსაიტის გვერდის სკრიპტლეტების შესრულება ჩაიშალა: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ავტორიზაცია \"Android VR\"-ში</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ცალკე ავტორიზაციას საჭიროებს. გასაგრძელებლად შეეხּეთ აქ</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">აირჩიეთ, რომელი ღილაკები გამოჩნდეს ქვედა ნავიგაციის პანელზე</string>
   <string name="morphe_toolbar_screen_title">ინსტრუმენტების პანელი</string>
   <string name="morphe_toolbar_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს ინსტრუმენტების პანელზე</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">კონტენტი</string>
+  <string name="morphe_settings_group_playback_title">აღ रिप्रोडუქცია</string>
+  <string name="morphe_settings_group_integrations_title">ინტეგრაციები</string>
+  <string name="morphe_settings_group_app_title">აპლიკაცია</string>
+  <string name="morphe_comments_screen_title">კომენტარები</string>
+  <string name="morphe_feed_screen_title">ისთი</string>
+  <string name="morphe_player_screen_title">პლეიერი</string>
+  <string name="morphe_video_screen_title">ვიდეო</string>
+  <string name="morphe_general_title">ზოგადი</string>
+  <string name="morphe_navigation_screen_title">ნავიგაცია</string>
+  <string name="morphe_privacy_screen_title">კონფიდენციალურობა &amp; ბმულები</string>
+  <string name="morphe_morphe_settings_screen_title">პარამეტრები &amp; სარეზერვო ასლი</string>
+  <string name="morphe_settings_search_bar_title">პარამეტრებში საძიებო პანელის ჩვენება</string>
+  <string name="morphe_settings_search_bar_summary">პარამეტრების ეკრანზე ჩანს საძიებო პანელი \"ენა\" და \"შესახებ\" ღილაკებით, პარამეტრების სახელისა და საძიებო ღილაკის ნაცვლად</string>
+  <string name="morphe_video_quality_category_title">ხარისხი</string>
+  <string name="morphe_video_audio_category_title">აუდიო</string>
+  <string name="morphe_video_picture_category_title">გამოსახულება</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 წამი</string>
   <string name="morphe_duration_2s">2 წამი</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">გამოწერები</string>
   <string name="morphe_change_start_page_title">საწყისი გვერდი</string>
   <string name="morphe_action_buttons_screen_title">მოქმედების ღილაკები</string>
-  <string name="morphe_comments_screen_title">კომენტარები</string>
-  <string name="morphe_feed_screen_title">ისთი</string>
   <string name="morphe_flyout_menu_screen_title">გასაშლელი მენიუ</string>
-  <string name="morphe_general_title">ზოგადი</string>
   <string name="morphe_miniplayer_screen_title">მინიპლეიერი</string>
-  <string name="morphe_player_screen_title">პლეიერი</string>
-  <string name="morphe_video_screen_title">ვიდეო</string>
   <string name="morphe_appearance_title">გარეგნობა</string>
   <string name="morphe_cancel">გაუქმება</string>
   <string name="morphe_comments_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს კომენტარების სექციაში</string>

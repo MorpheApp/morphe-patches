@@ -9,7 +9,6 @@
 package app.morphe.patches.shared.misc.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
@@ -41,7 +40,7 @@ internal fun hookDownloadQualities() {
     )
 
     // Labels of the qualities above 1080p in the download quality setting.
-    FormatTypeLabelFingerprint.method.addInstructionsWithLabels(
+    FormatTypeLabelFingerprint.method.addInstructions(
         0,
         """
             invoke-static { p0 }, $EXTENSION_BASE_IN_APP_DOWNLOADS_CLASS->getDownloadQualityLabel(Ljava/lang/Object;)I

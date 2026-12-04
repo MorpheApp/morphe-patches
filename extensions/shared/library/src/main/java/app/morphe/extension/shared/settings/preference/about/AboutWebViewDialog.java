@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5751
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -10,6 +10,9 @@
 
 package app.morphe.extension.shared.settings.preference.about;
 
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
@@ -17,16 +20,23 @@ import android.graphics.Insets;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.webkit.WebView;
+import android.view.animation.PathInterpolator;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
@@ -35,14 +45,31 @@ import app.morphe.extension.shared.theme.ThemeUtils;
  */
 class AboutWebViewDialog extends Dialog {
 
-    private final String htmlContent;
+    @Nullable
+    private String htmlContent;
+
+    @Nullable
+    private WebView webView;
+
+    /**
+     * Shown while a dialog opened before its page was ready waits for the page.
+     */
+    @Nullable
+    private ImageView loadingLogo;
+
+    @Nullable
+    private ObjectAnimator loadingLogoPulse;
 
     /**
      * If the page is pre-formatted text, such as license notices, which can be zoomed and needs no JavaScript.
      */
     private final boolean zoomableText;
 
-    public AboutWebViewDialog(@NonNull Context context, @NonNull String htmlContent, boolean zoomableText) {
+    /**
+     * @param htmlContent The page, or null to open the dialog before the page is ready
+     *                    and set it later with {@link #setHtmlContent(String)}.
+     */
+    public AboutWebViewDialog(@NonNull Context context, @Nullable String htmlContent, boolean zoomableText) {
         super(context, android.R.style.Theme_DeviceDefault_NoActionBar);
         this.htmlContent = htmlContent;
         this.zoomableText = zoomableText;
@@ -81,7 +108,7 @@ class AboutWebViewDialog extends Dialog {
                     : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         }
 
-        WebView webView = new WebView(getContext());
+        webView = new WebView(getContext());
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
@@ -100,10 +127,88 @@ class AboutWebViewDialog extends Dialog {
         // A WebView paints white until the page is parsed, which flashes as the dialog opens.
         webView.setBackgroundColor(ThemeUtils.getAppBackgroundColor());
         webView.setWebViewClient(createWebViewClient());
-        webView.loadDataWithBaseURL(null, htmlContent, "text/html", "utf-8", null);
+        // Faded in after the page is loaded, so its layout is not seen.
+        webView.setAlpha(0f);
+        FrameLayout content = new FrameLayout(getContext());
+        content.addView(webView);
+        if (htmlContent != null) {
+            loadHtmlContent(webView, htmlContent);
+        } else {
+            loadingLogo = addLoadingLogo(content);
+        }
 
-        setContentView(webView);
+        setContentView(content);
         applyInsetsToContentView();
+    }
+
+    /**
+     * Shows the page of a dialog that was opened before the page was ready.
+     */
+    void setHtmlContent(@NonNull String htmlContent) {
+        this.htmlContent = htmlContent;
+        if (webView != null) {
+            loadHtmlContent(webView, htmlContent);
+        }
+        hideLoadingLogo();
+    }
+
+    /**
+     * The pulsing logo of the loading indicator of Morphe Manager. It shows only after a moment,
+     * so a page that is ready at once never flashes it.
+     */
+    private ImageView addLoadingLogo(FrameLayout content) {
+        ImageView logo = new ImageView(getContext());
+        logo.setImageResource(ResourceUtils.getDrawableIdentifier("morphe_settings_logo"));
+        logo.setVisibility(View.INVISIBLE);
+        final int size = Dim.dp(180);
+        content.addView(logo, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
+
+        logo.postDelayed(() -> {
+            if (loadingLogo != logo) return;
+
+            logo.setVisibility(View.VISIBLE);
+            loadingLogoPulse = ObjectAnimator.ofPropertyValuesHolder(logo,
+                    PropertyValuesHolder.ofFloat(View.SCALE_X, 0.82f, 1f),
+                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.82f, 1f),
+                    PropertyValuesHolder.ofFloat(View.ALPHA, 0.45f, 1f));
+            loadingLogoPulse.setDuration(900);
+            // FastOutSlowIn.
+            loadingLogoPulse.setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
+            loadingLogoPulse.setRepeatMode(ValueAnimator.REVERSE);
+            loadingLogoPulse.setRepeatCount(ValueAnimator.INFINITE);
+            loadingLogoPulse.start();
+        }, 300);
+
+        return logo;
+    }
+
+    private void hideLoadingLogo() {
+        ImageView logo = loadingLogo;
+        if (logo == null) return;
+
+        loadingLogo = null;
+        if (loadingLogoPulse != null) {
+            loadingLogoPulse.cancel();
+            loadingLogoPulse = null;
+        }
+        logo.animate().alpha(0f).setDuration(150).withEndAction(() -> {
+            if (logo.getParent() instanceof ViewGroup parent) {
+                parent.removeView(logo);
+            }
+        });
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (loadingLogoPulse != null) {
+            loadingLogoPulse.cancel();
+        }
+    }
+
+    private static void loadHtmlContent(WebView webView, String htmlContent) {
+        webView.loadDataWithBaseURL(null, htmlContent, "text/html", "utf-8", null);
+        webView.animate().alpha(1f).setStartDelay(100).setDuration(200);
     }
 
     /**

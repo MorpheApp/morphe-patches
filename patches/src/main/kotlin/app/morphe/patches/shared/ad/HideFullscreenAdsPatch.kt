@@ -12,11 +12,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -58,13 +57,12 @@ internal fun hideFullscreenAdsPatch(
                     )
                 )
                 val insertRegister = getInstruction<TwoRegisterInstruction>(insertIndex).registerA
-                val freeRegister = findFreeRegister(insertIndex, insertRegister)
 
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
-                        move-object/from16 v$freeRegister, p1
-                        invoke-static { v$insertRegister, v$freeRegister }, $EXTENSION_CLASS->closeFullscreenAd(Ljava/lang/Object;[B)V
+                        move-object/from16 t0, p1
+                        invoke-static { v$insertRegister, t0 }, $EXTENSION_CLASS->closeFullscreenAd(Ljava/lang/Object;[B)V
                     """
                 )
 

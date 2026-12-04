@@ -139,6 +139,12 @@ public final class VideoActionButtonsFilter extends Filter {
     private static final String COMPACTIFY_VIDEO_ACTION_BAR_PREFIX = "compactify_video_action_bar.e";
     private static final String ELEMENT_BUTTON_ID = "id.elements.button";
     /**
+     * State of a button that does nothing when tapped, such as the Comments button of a video
+     * that cannot have comments, which shows the number of comments.
+     */
+    private static final int BUTTON_STATE_DISABLED = 3;
+    private static final boolean HIDE_DISABLED_COMMENTS_BUTTON = Settings.HIDE_DISABLED_COMMENTS_BUTTON.get();
+    /**
      * Whether to perform {@link #hideActionButtons(byte[])}.
      */
     private static final boolean HIDE_ACTION_BUTTON;
@@ -146,7 +152,7 @@ public final class VideoActionButtonsFilter extends Filter {
     private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
 
     static {
-        boolean hideActionButton = false;
+        boolean hideActionButton = HIDE_DISABLED_COMMENTS_BUTTON;
         for (ActionButton button : ActionButton.values()) {
             if (button.shouldHide) {
                 hideActionButton = true;
@@ -365,21 +371,31 @@ public final class VideoActionButtonsFilter extends Filter {
             // such as the flag of the Report button to the Stop ads button.
             final int iconNumber = buttonViewModel.getImage().getSourcesCount() == 0 ? 0
                     : buttonViewModel.getImage().getSources(0).getType().getIcon().getNumber().getValue();
+            ActionButton actionButton = null;
             if (iconNumber != 0) {
                 for (ActionButton button : ActionButton.values()) {
                     if (iconNumber == button.iconNumber) {
-                        return button.shouldHide;
+                        actionButton = button;
+                        break;
                     }
                 }
             }
-            for (ActionButton button : ActionButton.values()) {
-                for (String icon : button.iconNames) {
-                    if (iconName.contains(icon)) {
-                        return button.shouldHide;
+            if (actionButton == null) {
+                buttons:
+                for (ActionButton button : ActionButton.values()) {
+                    for (String icon : button.iconNames) {
+                        if (iconName.contains(icon)) {
+                            actionButton = button;
+                            break buttons;
+                        }
                     }
                 }
             }
-            return false;
+            if (actionButton == null) {
+                return false;
+            }
+            return actionButton.shouldHide || (actionButton == ActionButton.COMMENTS
+                    && HIDE_DISABLED_COMMENTS_BUTTON && buttonViewModel.getState() == BUTTON_STATE_DISABLED);
         }
 
         final ActionButton actionButton;

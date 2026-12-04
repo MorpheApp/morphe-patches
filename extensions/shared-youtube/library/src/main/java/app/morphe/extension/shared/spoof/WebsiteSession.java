@@ -8,6 +8,8 @@
 
 package app.morphe.extension.shared.spoof;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Bitmap;
@@ -46,12 +48,14 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
  * The streaming session of a video made by the official website of a web client:
@@ -291,6 +295,24 @@ public final class WebsiteSession {
     private static final String DESKTOP_NO_ADS_PLAYER_PARAMETERS = "eAFgAQ";
 
     /**
+     * Requests the page makes once BotGuard has run, after which its player can make the PoTokens:
+     * the request of the integrity token of the desktop website, and the request with the BotGuard response
+     * of the mobile website. JavaScript regular expression.
+     */
+    private static final String BOTGUARD_DONE_REQUEST_PATTERN = "\\/api\\/jnn\\/v1\\/GenerateIT|\\/youtubei\\/v1\\/att\\/log";
+
+    /**
+     * How long after BotGuard has run the video is loaded again in the player of the page,
+     * so the player has made the PoToken.
+     */
+    private static final long BOTGUARD_DONE_DELAY_MILLISECONDS = 300;
+
+    /**
+     * How long after the video was loaded again it is loaded once more, if the player has not sent the PoToken.
+     */
+    private static final long BOTGUARD_DONE_RETRY_MILLISECONDS = 1500;
+
+    /**
      * Wraps fetch and XMLHttpRequest of the page, and sends its SABR requests to Java.
      * The media requests of the page fail, so the player makes them again, until the session is taken.
      * Then they are held, so the player waits and makes no more requests, until the next video is loaded
@@ -310,6 +332,12 @@ public final class WebsiteSession {
      * When the page shows an ad anyway, which the watch page has in its player response, the ads are removed
      * from the next player responses of the page: the media requests of the page fail, so the ad never ends
      * and the player never asks for the video.
+     * <p>
+     * A new page sends the placeholder PoToken until BotGuard has run ({@link #BOTGUARD_DONE_REQUEST_PATTERN}),
+     * and its media requests fail, so its player waits 4 to 5 seconds before it asks for the video again,
+     * even though it can make the PoToken as soon as BotGuard has run. So the video is loaded again
+     * in the player then, unless the page has made its session, and once more if the player still has not sent
+     * the PoToken. The watch page can have ads in its player response, so they are removed from the next one.
      * <p>
      * It runs with evaluateJavascript, which the content security policy of the page does not limit.
      * The player loads after the page has started, so it uses the wrapped functions.
@@ -341,6 +369,12 @@ public final class WebsiteSession {
             + "return new Response(JSON.stringify(j),{status:r.status,statusText:r.statusText,headers:h});"
             + "}).catch(function(){return r;});}"
             + PLAYER_FUNCTIONS
+            + "function isBotGuardDoneRequest(url){return typeof url==='string'&&/" + BOTGUARD_DONE_REQUEST_PATTERN + "/.test(url);}"
+            + "function loadAfterBotGuard(retries){if(window.__morphePlay||window.__morpheHold)return;"
+            + "var p=player(),v=pageVideoId();if(p&&p.loadVideoById&&v){window.__morphePruneAds=true;p.loadVideoById(v);"
+            + JS_INTERFACE + ".onLog('BotGuard has run, loading the video again');}"
+            + "if(retries>0)setTimeout(function(){loadAfterBotGuard(retries-1);}," + BOTGUARD_DONE_RETRY_MILLISECONDS + ");}"
+            + "function botGuardDone(){setTimeout(function(){loadAfterBotGuard(1);}," + BOTGUARD_DONE_DELAY_MILLISECONDS + ");}"
             + "function adShowing(){var p=player();return !!(p&&p.classList&&(p.classList.contains('ad-showing')||p.classList.contains('ad-interrupting')));}"
             + "function playerVideoId(){try{var p=player();var d=p&&p.getVideoData&&p.getVideoData();return (d&&d.video_id)||'';}catch(e){return '';}}"
             + "function playerResponse(){var p=player();if(!p||!p.getPlayerResponse)return undefined;"
@@ -379,6 +413,8 @@ public final class WebsiteSession {
             + "else if(input instanceof Request){input.clone().arrayBuffer().then(function(a){if(a.byteLength)send(url,a);});}}"
             + "return refuse();}"
             + "if(window.__morphePruneAds&&isPlayerRequest(url)){return of.apply(this,arguments).then(withoutAds);}"
+            + "if(isBotGuardDoneRequest(url)){var t=of.apply(this,arguments);"
+            + "t.then(function(r){if(r.ok)botGuardDone();},function(){});return t;}"
             + "return of.apply(this,arguments);};"
             + "var oo=XMLHttpRequest.prototype.open,os=XMLHttpRequest.prototype.send;"
             + "XMLHttpRequest.prototype.open=function(m,url){this.__u=String(url);return oo.apply(this,arguments);};"
@@ -386,9 +422,34 @@ public final class WebsiteSession {
             + "if(window.__morphePlay&&!window.__morpheHold){return os.apply(this,arguments);}"
             + "if(window.__morpheHold){var x=this;window.__morpheHeld.push(function(){x.abort();});}"
             + "else{if(body){send(this.__u,body);if(plays()){return os.apply(this,arguments);}}this.abort();}return;}"
+            + "if(isBotGuardDoneRequest(this.__u)){this.addEventListener('load',function(){if(this.status===200)botGuardDone();});}"
             + "return os.apply(this,arguments);};"
             + JS_INTERFACE + ".onLog('hook installed');"
             + "})();";
+
+    /**
+     * JavaScript code of the user, run in each page after {@link #HOOK_SCRIPT}.
+     */
+    private static final String SCRIPTLETS =
+            SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBSITE_SCRIPTLETS.get().trim();
+
+    private static final String SCRIPTLETS_DONE = "done";
+
+    /**
+     * Runs {@link #SCRIPTLETS} once in a page, as the hook script runs more than once. The code is part of the
+     * script and not given to eval, which the content security policy of the page can refuse.
+     * The script gives {@link #SCRIPTLETS_DONE}, the error the code threw in the page, also when it runs again,
+     * or null if the code cannot be parsed.
+     */
+    private static final String SCRIPTLETS_SCRIPT = "if(!window.__morpheScriptlets){window.__morpheScriptlets=1;try{\n"
+            + SCRIPTLETS
+            + "\n}catch(e){window.__morpheScriptletError=String(e);}}"
+            + "window.__morpheScriptletError||'" + SCRIPTLETS_DONE + "';";
+
+    /**
+     * The scriptlets are the same in every page, so their error is shown once.
+     */
+    private static final AtomicBoolean scriptletsFailureShown = new AtomicBoolean();
 
     /**
      * Runs before {@link #HOOK_SCRIPT} in the pages of the desktop website. Their player requests ask for no ads
@@ -1122,11 +1183,13 @@ public final class WebsiteSession {
                     Uri uri = Uri.parse(url);
                     Logger.printDebug(() -> "Website session: page " + uri.getHost() + uri.getPath());
                     v.evaluateJavascript(hookScript, null);
+                    runScriptlets(v, false);
                 }
 
                 @Override
                 public void onPageCommitVisible(WebView v, String url) {
                     v.evaluateJavascript(hookScript, null);
+                    runScriptlets(v, true);
                 }
 
                 @Override
@@ -1196,6 +1259,28 @@ public final class WebsiteSession {
                     }
                     return null;
                 }
+            });
+        }
+
+        /**
+         * @param showFailure If the script runs in the new page for sure. When the page starts to load,
+         *                    the script can still run in the page it replaces, and give no result.
+         */
+        private void runScriptlets(WebView view, boolean showFailure) {
+            if (SCRIPTLETS.isEmpty()) {
+                return;
+            }
+            view.evaluateJavascript(SCRIPTLETS_SCRIPT, result -> {
+                // The result is JSON.
+                if (!showFailure || ("\"" + SCRIPTLETS_DONE + "\"").equals(result)
+                        || !scriptletsFailureShown.compareAndSet(false, true)) {
+                    return;
+                }
+                String error = "null".equals(result) || result.length() < 2
+                        ? "the code cannot be parsed"
+                        : result.substring(1, result.length() - 1);
+                Logger.printInfo(() -> "Website session: scriptlets failed: " + error);
+                Utils.showToastLong(str("morphe_spoof_video_streams_website_scriptlets_failed", error));
             });
         }
 

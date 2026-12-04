@@ -11,12 +11,10 @@ package app.morphe.patches.music.layout.miniplayer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_32_or_greater
@@ -61,12 +59,12 @@ internal val miniplayerColorHookPatch = patch {
 
         // The color of the album art, read from the object passed to the method.
         val colorMathIGetReference: FieldReference
-        val getColorMath: (Int) -> String
+        val getColorMath: (String) -> String
         if (is_9_32_or_greater) {
             SwitchToggleColorFingerprint.let {
                 val colorMathFieldReference = it.instructionMatches.last().fieldReference
                 colorMathIGetReference = it.instructionMatches[4].fieldReference
-                getColorMath = { register -> "iget-object v$register, p1, $colorMathFieldReference" }
+                getColorMath = { register -> "iget-object $register, p1, $colorMathFieldReference" }
             }
         } else {
             SwitchToggleColorLegacyFingerprint.let {
@@ -76,7 +74,7 @@ internal val miniplayerColorHookPatch = patch {
                 getColorMath = { register ->
                     """
                         invoke-virtual { p1 }, $colorMathGetterReference
-                        move-result-object v$register
+                        move-result-object $register
                     """
                 }
             }
@@ -89,35 +87,31 @@ internal val miniplayerColorHookPatch = patch {
                 .getReference<FieldReference>()!!
         }
 
-        SwitchToggleColorParentFingerprint.method.apply {
-            val insertIndex = 0
-            val freeRegister = findFreeRegister(insertIndex)
+        // The extension decides the color of the miniplayer, and keeps the color of the album art
+        // for the navigation bar and the glass. The placeholder colors are not the colors of a song,
+        // so the miniplayer keeps the color it has.
 
-            // The extension decides the color of the miniplayer, and keeps the color of the album art
-            // for the navigation bar and the glass. The placeholder colors are not the colors of a song,
-            // so the miniplayer keeps the color it has.
-            addInstructionsWithLabels(
-                insertIndex,
-                """
-                    invoke-static {}, $EXTENSION_CLASS->changeMiniplayerColor()Z
-                    move-result v$freeRegister
-                    if-eqz v$freeRegister, :off
-                    if-eqz p1, :off
-                    sget-object v$freeRegister, $placeholderColorsReference
-                    invoke-virtual { p1, v$freeRegister }, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
-                    move-result v$freeRegister
-                    if-nez v$freeRegister, :off
-                    ${getColorMath(freeRegister)}
-                    check-cast v$freeRegister, ${colorMathIGetReference.definingClass}
-                    iget v$freeRegister, v$freeRegister, $colorMathIGetReference
-                    invoke-static { v$freeRegister }, $EXTENSION_CLASS->setLastMiniplayerColor(I)I
-                    move-result v$freeRegister
-                    iput v$freeRegister, p0, $colorFieldReference
-                    :off
-                    nop
-                """
-            )
-        }
+        SwitchToggleColorParentFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static {}, $EXTENSION_CLASS->changeMiniplayerColor()Z
+                move-result t0
+                if-eqz t0, :off
+                if-eqz p1, :off
+                sget-object t0, $placeholderColorsReference
+                invoke-virtual { p1, t0 }, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+                move-result t0
+                if-nez t0, :off
+                ${getColorMath("t0")}
+                check-cast t0, ${colorMathIGetReference.definingClass}
+                iget t0, t0, $colorMathIGetReference
+                invoke-static { t0 }, $EXTENSION_CLASS->setLastMiniplayerColor(I)I
+                move-result t0
+                iput t0, p0, $colorFieldReference
+                :off
+                nop
+            """
+        )
 
         // Only the 'ytm_color_grey_12' branch (visible tab bar) is patched; the
         // hidden branch uses a different color. The view is published so the
@@ -173,7 +167,7 @@ val changeMiniplayerColorPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.addMiniplayerPreferences(
+        PreferenceScreen.MINIPLAYER.addPreferences(
             SwitchPreference("morphe_music_change_miniplayer_color", summary = true),
             SwitchPreference("morphe_music_change_navigation_bar_color", summary = true)
         )

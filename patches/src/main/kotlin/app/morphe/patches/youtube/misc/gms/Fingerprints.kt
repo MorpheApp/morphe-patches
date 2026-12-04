@@ -12,6 +12,7 @@ package app.morphe.patches.youtube.misc.gms
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -56,5 +57,31 @@ internal object AccountHasCapabilitiesFingerprint : Fingerprint(
     parameters = listOf("Landroid/accounts/Account;", "[Ljava/lang/String;"),
     filters = listOf(
         string("This call can involve network request. It is unsafe to call from main thread.")
+    )
+)
+
+private object CastSdkClientFingerprint : Fingerprint(
+    filters = listOf(string("Error fetching CastContext."))
+)
+
+internal object InitializeCastSdkClientFingerprint : Fingerprint(
+    classFingerprint = CastSdkClientFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Landroid/content/Context;"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/util/concurrent/Executor;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Landroid/content/Context;", "Ljava/util/concurrent/Executor;"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        )
     )
 )

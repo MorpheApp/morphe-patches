@@ -138,7 +138,7 @@ val themePatch = baseThemePatch(
 
         // A patched background color cannot be changed, so there is nothing to select.
         if (!usePatchedThemeColor) {
-            PreferenceScreen.GENERAL.addPreferences(
+            PreferenceScreen.APPEARANCE.addPreferences(
                 noTitleUnsortedPreferenceCategory(
                     ListPreference(
                         "morphe_theme_color_dark",

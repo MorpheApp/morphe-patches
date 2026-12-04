@@ -39,6 +39,11 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup lyricsTranslateButton;
 
     public LayoutComponentsFilter() {
+        final StringFilterGroup askForMusicShelf = new StringFilterGroup(
+                Settings.HIDE_ASK_FOR_MUSIC_SHELF,
+                "music_suggestion_card_carousel.e"
+        );
+
         // Download button under the description of a podcast episode in episode lists.
         downloadButton = new StringFilterGroup(
                 Settings.HIDE_DOWNLOAD_BUTTON_IN_PODCAST,
@@ -99,6 +104,7 @@ public final class LayoutComponentsFilter extends Filter {
         );
 
         addPathCallbacks(
+                askForMusicShelf,
                 downloadButton,
                 exploreShelf,
                 gridShelves,
@@ -160,8 +166,15 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      */
+    public static int getFilterBarHeight(int height) {
+        return Settings.HIDE_FILTER_BAR.get() ? 0 : height;
+    }
+
+    /**
+     * Injection point.
+     */
     public static void hideNewButton(View view) {
-        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+        Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
     }
 
     /**

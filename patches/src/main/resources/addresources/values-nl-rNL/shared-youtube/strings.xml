@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Tik op OK om Android System WebView te openen."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Standaard client</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Gebruik QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Gebruik QuackJS in plaats van yt-dlp-ejs (WebView) voor deobfuscatie</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-engine scriptlets</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-code die wordt uitgevoerd in de JavaScript-engine van WebView (V8), voordat de JavaScript van de speler wordt geladen
+
+De engine deobfusceert alleen de videostreams van de clients die dit vereisen"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-engine scriptlets mislukt: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Website paginascriptlets</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-code die wordt uitgevoerd op de websitepagina die de Web- en Mobile Web-clients openen om de streamingsessie te verkrijgen, wanneer de pagina begint te laden
+
+Een fout kan de videostreams van deze clients stoppen"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Wordt één keer per pagina uitgevoerd, wanneer de pagina begint te laden, vóór de player van de pagina
+// Een fout wordt getoond in een melding. Start de app opnieuw na een wijziging
+
+// Stel een waarde in voordat de player van de pagina deze leest
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Omhul een functie van de pagina, zoals netwerkverzoeken
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Wijzig de gegevens die de pagina leest
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Voer code uit zodra de pagina is geladen. console.error wordt getoond in het debuglogboek
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Websitepagina-scriptlets zijn mislukt: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Aanmelden voor \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' vereist een aparte aanmelding. Tik hier om door te gaan</string>
@@ -403,6 +439,24 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_navigation_bar_screen_summary">Kies welke knoppen er in de onderste navigatiebalk verschijnen</string>
   <string name="morphe_toolbar_screen_title">Werkbalk</string>
   <string name="morphe_toolbar_screen_summary">Kies welke componenten in de werkbalk verschijnen</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Inhoud</string>
+  <string name="morphe_settings_group_playback_title">Afspelen</string>
+  <string name="morphe_settings_group_integrations_title">Integraties</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Reacties</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Speler</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Algemeen</string>
+  <string name="morphe_navigation_screen_title">Navigatie</string>
+  <string name="morphe_privacy_screen_title">Privacy &amp; links</string>
+  <string name="morphe_morphe_settings_screen_title">Instellingen &amp; reservekopie</string>
+  <string name="morphe_settings_search_bar_title">Toon zoekbalk in instellingen</string>
+  <string name="morphe_settings_search_bar_summary">Het instellingen-scherm toont een zoekbalk met knoppen voor Taal en Over, in plaats van de naam van de instellingen en een zoekknop</string>
+  <string name="morphe_video_quality_category_title">Kwaliteit</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Beeld</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 seconde</string>
   <string name="morphe_duration_2s">2 seconden</string>
@@ -423,13 +477,8 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_change_start_page_entry_subscriptions">Abonnementen</string>
   <string name="morphe_change_start_page_title">Startpagina</string>
   <string name="morphe_action_buttons_screen_title">Actieknoppen</string>
-  <string name="morphe_comments_screen_title">Reacties</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Uitklapmenu</string>
-  <string name="morphe_general_title">Algemeen</string>
   <string name="morphe_miniplayer_screen_title">Minispeler</string>
-  <string name="morphe_player_screen_title">Speler</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Uiterlijk</string>
   <string name="morphe_cancel">Annuleren</string>
   <string name="morphe_comments_screen_summary">Kies welke componenten er in het reactiegedeelte verschijnen</string>

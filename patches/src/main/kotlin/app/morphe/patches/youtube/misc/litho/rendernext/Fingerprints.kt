@@ -46,18 +46,6 @@ internal object RenderNextPresentContextFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
- * Presents an element with RenderNext if it's a RenderNext element, otherwise with Litho.
- */
-internal object HybridElementPresenterFingerprint : Fingerprint(
-    returnType = "V",
-    filters = listOf(
-        // RenderNext element check.
-        opcode(Opcode.INSTANCE_OF),
-        string("HybridElementPresenter: ElementsServices not provided through builder or PresentContext.")
-    )
-)
-
-/**
  * Reads the enable_rendernext field of an Element proto, set by the server.
  * If true, the element is presented with an ElementsView instead of Litho.
  */
@@ -65,6 +53,36 @@ internal object RenderNextEnablementCheckFingerprint : Fingerprint(
     returnType = "Z",
     filters = listOf(
         string("Failed to read Element proto passed in to RenderNextEnablementCheck: ")
+    )
+)
+
+/**
+ * Callers of the enablement check, if it reads a proto reader. They create the reader
+ * from the bytes of the element and pass it to the check.
+ */
+internal object RenderNextEnablementCheckCallerFingerprint : Fingerprint(
+    filters = listOf(
+        opcode(Opcode.ARRAY_LENGTH),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("[B", "I", "I", "Z"),
+            location = MatchAfterWithin(1)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            reference = { RenderNextEnablementCheckFingerprint.method },
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Callers of the enablement check, if it reads the bytes of the element, such as in 20.51 and 21.45.
+ * They pass the bytes to the check.
+ */
+internal object RenderNextEnablementCheckBytesCallerFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(reference = { RenderNextEnablementCheckFingerprint.method })
     )
 )
 
