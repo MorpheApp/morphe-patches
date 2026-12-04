@@ -1146,6 +1146,19 @@ public final class ShortsFilter extends Filter {
         return HIDE_SHORTS_ACTION_BUTTON_LABELS;
     }
 
+    /**
+     * @return If all action buttons of the Shorts player that have a setting to hide them are hidden.
+     */
+    public static boolean areAllShortsActionButtonsHidden() {
+        return isPatchIncluded()
+                && Settings.HIDE_SHORTS_LIKE_BUTTON.get()
+                && Settings.HIDE_SHORTS_COMMENTS_BUTTON.get()
+                && Settings.HIDE_SHORTS_SAVE_BUTTON.get()
+                && Settings.HIDE_SHORTS_SHARE_BUTTON.get()
+                && Settings.HIDE_SHORTS_REMIX_BUTTON.get()
+                && Settings.HIDE_SHORTS_SOUND_BUTTON.get();
+    }
+
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
