@@ -35,6 +35,9 @@ import android.webkit.WebViewClient;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.CodedInputStream;
+import com.google.protobuf.WireFormat;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
@@ -42,7 +45,9 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -89,6 +94,13 @@ public final class WebsiteSession {
      * Other videos are not changed.
      */
     private static final String WATCH_URL_VERIFIED_PARAMETERS = "&has_verified=1&bpctr=9999999999";
+
+    /**
+     * Playability statuses of the age and content checks, which the watch page opens past
+     * ({@link #WATCH_URL_VERIFIED_PARAMETERS}), or which the account cannot pass.
+     */
+    private static final Set<String> CHECK_PLAYABILITY_STATUSES = Set.of(
+            "LOGIN_REQUIRED", "AGE_CHECK_REQUIRED", "AGE_VERIFICATION_REQUIRED", "CONTENT_CHECK_REQUIRED");
 
     /**
      * The desktop website opens its page again with this parameter when the dark theme of the browser
@@ -166,7 +178,7 @@ public final class WebsiteSession {
     private static final String START_PLAYER_SCRIPT = "(function(){" + PLAYER_FUNCTIONS + "var p=player();"
             + "var r=null;try{r=p&&p.getPlayerResponse&&p.getPlayerResponse();}catch(e){}"
             + "var s=r&&r.playabilityStatus&&r.playabilityStatus.status;"
-            + "if(s&&s!=='OK'){" + JS_INTERFACE + ".onUnplayable(String(s),pageVideoId());}"
+            + "if(s&&s!=='OK'){" + JS_INTERFACE + ".onUnplayable(String(s),pageVideoId(),!!window.__morpheAdRules);}"
             + "else if(window.__morpheDesktop&&p&&p.getPlayerState&&p.getPlayerState()===1&&p.loadVideoById){"
             + "p.loadVideoById(pageVideoId());" + JS_INTERFACE + ".onLog('player plays without requests, loading the video again');}"
             + "else if(p&&p.playVideo){p.playVideo();" + JS_INTERFACE + ".onLog('player started');}"
@@ -329,6 +341,10 @@ public final class WebsiteSession {
      * They also confirm the age and content checks, as {@link #WATCH_URL_VERIFIED_PARAMETERS} do for the watch
      * page, so an age-restricted video loaded in the player of the page plays without opening its watch page.
      * <p>
+     * Asking for no ads (the ad rules) only makes the stream start sooner, and the server can stop honoring it.
+     * A stream with ads still plays, after the server waits for its ads, so the ad rules are left out when
+     * they fail, see {@link AdRules}. The page remembers if its last player request had them.
+     * <p>
      * When the page shows an ad anyway, which the watch page has in its player response, the ads are removed
      * from the next player responses of the page: the media requests of the page fail, so the ad never ends
      * and the player never asks for the video.
@@ -354,11 +370,14 @@ public final class WebsiteSession {
             + "function isPremium(){var m=premiumMembership();return m!==''&&!/^non/i.test(m);}"
             + "var oj=JSON.stringify;JSON.stringify=function(v){var a=Array.prototype.slice.call(arguments);"
             + "try{var pc=v&&v.context&&v.videoId&&v.playbackContext;"
-            + "if(pc&&pc.contentPlaybackContext&&!pc.adPlaybackContext&&!window.__morpheDesktop&&!isPremium()){var c=Object.assign({},v);"
-            + "c.playbackContext=Object.assign({},pc,{adPlaybackContext:{pyv:true}});a[0]=c;}"
-            + "if(pc&&pc.contentPlaybackContext&&window.__morpheDesktop){"
+            + "if(pc&&pc.contentPlaybackContext){var rules=" + JS_INTERFACE + ".usesAdRules()&&!isPremium();"
+            + "window.__morpheAdRules=false;"
+            + "if(rules&&!pc.adPlaybackContext&&!window.__morpheDesktop){var c=Object.assign({},v);"
+            + "c.playbackContext=Object.assign({},pc,{adPlaybackContext:{pyv:true}});a[0]=c;window.__morpheAdRules=true;}"
+            + "if(window.__morpheDesktop){"
             + "var d=Object.assign({},v,{contentCheckOk:true,racyCheckOk:true});"
-            + "if(!v.params&&!isPremium())d.params='" + DESKTOP_NO_ADS_PLAYER_PARAMETERS + "';a[0]=d;}}catch(e){}"
+            + "if(rules&&!v.params){d.params='" + DESKTOP_NO_ADS_PLAYER_PARAMETERS + "';window.__morpheAdRules=true;}"
+            + "a[0]=d;}}}catch(e){}"
             + "return oj.apply(this,a);};"
             + "function isMedia(url){return typeof url==='string'&&url.indexOf('googlevideo.com/videoplayback')>=0;}"
             + "function isPlayerRequest(url){return typeof url==='string'&&/\\/youtubei\\/v1\\/player(\\?|$)/.test(url);}"
@@ -386,12 +405,15 @@ public final class WebsiteSession {
             + "function visitorData(){try{return ytcfg.get('INNERTUBE_CONTEXT').client.visitorData||'';}catch(e){return '';}}"
             + "function send(url,body){try{var u8=body instanceof Uint8Array?body:new Uint8Array(body instanceof ArrayBuffer?body:body.buffer);"
             + "var r=playerResponse();"
-            + JS_INTERFACE + ".onSabrRequest(url,b64(u8),pageVideoId(),playerVideoId(),responseVideoId(r),responseStreamId(r),adShowing(),visitorData());}catch(e){"
+            + JS_INTERFACE + ".onSabrRequest(url,b64(u8),pageVideoId(),playerVideoId(),responseVideoId(r),responseStreamId(r),adShowing(),visitorData(),"
+            + "!!window.__morpheAdRules);}catch(e){"
             + JS_INTERFACE + ".onLog('send failed: '+e);}}"
-            // The media response of the page is given to Java while it streams in, until it has the stream status.
+            // The media response of the page is given to Java while it streams in, until it has the stream status,
+            // and its end.
             + "function watch(f){return f.then(function(r){try{if(r.body&&" + JS_INTERFACE + ".watchesResponse()){"
             + "var rd=r.clone().body.getReader(),parts=[],n=0;var step=function(){rd.read().then(function(x){"
-            + "if(x.done||!" + JS_INTERFACE + ".watchesResponse()){rd.cancel().catch(function(){});return;}"
+            + "if(x.done||!" + JS_INTERFACE + ".watchesResponse()){rd.cancel().catch(function(){});"
+            + "if(x.done)" + JS_INTERFACE + ".onPageResponseEnd();return;}"
             + "parts.push(x.value);n+=x.value.length;var all=new Uint8Array(n),o=0;"
             + "for(var i=0;i<parts.length;i++){all.set(parts[i],o);o+=parts[i].length;}"
             + JS_INTERFACE + ".onPageResponse(b64(all));step();}).catch(function(){});};step();}}"
@@ -472,7 +494,7 @@ public final class WebsiteSession {
      * Another page, with another visitor, is usually attested. So the session of a page of the desktop website
      * is given only when the media responses of the page have an OK stream protection status,
      * and otherwise the page fails, and another page is opened. The page also fails if it gives no status
-     * in this time.
+     * in this time, unless the server waits for the ads of the session, see {@link Bridge#onPageResponseEnd()}.
      */
     private static final long PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS = 5000;
 
@@ -513,6 +535,11 @@ public final class WebsiteSession {
          * The page that made the session. A stream is kept for hours, so the page is not kept by the session.
          */
         private final WeakReference<Page> page;
+        private final ClientType client;
+        /**
+         * If the page made the session without the ad rules, see {@link AdRules}.
+         */
+        private final boolean withoutAdRules;
 
         /**
          * @param page        The page that made the session.
@@ -522,6 +549,8 @@ public final class WebsiteSession {
          */
         Session(Page page, String requestUrl, byte[] requestBody, String visitorData) throws IOException {
             this.page = new WeakReference<>(page);
+            this.client = page.client;
+            this.withoutAdRules = !page.usesAdRules;
             this.visitorData = visitorData.isEmpty() ? null : visitorData;
             // The number of the request is added by each player to its own requests.
             Uri uri = Uri.parse(requestUrl);
@@ -547,11 +576,51 @@ public final class WebsiteSession {
     /**
      * The page failed, and another page can make the session.
      */
-    private static final class PageFailedException extends Exception {
+    private static class PageFailedException extends Exception {
         PageFailedException(String message) {
             super(message);
         }
     }
+
+    /**
+     * The page failed after a player request with the ad rules, which the server can refuse,
+     * so the page is kept and loads the video again without them.
+     */
+    private static final class AdRulesFailedException extends PageFailedException {
+        AdRulesFailedException(String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * If the pages of a web client make their player requests with the ad rules, see {@link #HOOK_SCRIPT}.
+     * <p>
+     * The server can stop honoring them, for example for an account or a region, and then refuse the stream
+     * of a request that has them: the page is not attested, or its player cannot play the video.
+     * Then the video is loaded again in the same page without them, which plays the stream as the website does,
+     * after the server waits for its ads. The rules are left out until the app is restarted if the stream
+     * without them is then attested, and used again if the session fails the same way without them,
+     * as they were not the cause.
+     */
+    private enum AdRules {
+        /**
+         * The player requests have the ad rules.
+         */
+        ON,
+        /**
+         * A page failed with the ad rules, so the next page is used without them.
+         */
+        TRYING_WITHOUT,
+        /**
+         * A stream without the ad rules was attested after a page failed with them.
+         */
+        OFF
+    }
+
+    /**
+     * The ad rules of each web client, {@link AdRules#ON} if absent.
+     */
+    private static final Map<ClientType, AdRules> adRules = new ConcurrentHashMap<>();
 
     private record StartedFetch(Future<Session> future, long startTime) {
     }
@@ -613,6 +682,8 @@ public final class WebsiteSession {
         generation.incrementAndGet();
         WebsiteStream.clear();
         startedFetches.clear();
+        // The server can honor the ad rules for one account and not for another.
+        adRules.clear();
         Utils.runOnMainThread(() -> {
             closeFreePages();
             Page page = warmUpPage.getAndSet(null);
@@ -677,8 +748,10 @@ public final class WebsiteSession {
                         Logger.printInfo(() -> "Website session: the page made while the app starts"
                                 + " gave no session: " + ex);
                     }
-                    addToFreePagesOrClose(page, ex == null);
-                    if (client == ClientType.WEB && ex instanceof PageFailedException
+                    // A page that failed with the ad rules loads the next video without them.
+                    final boolean adRulesFailed = ex instanceof AdRulesFailedException;
+                    addToFreePagesOrClose(page, ex == null || adRulesFailed);
+                    if (client == ClientType.WEB && ex instanceof PageFailedException && !adRulesFailed
                             && attempt < MAX_PAGE_ATTEMPTS && page.generation == generation.get()) {
                         warmUp(client, attempt + 1);
                     }
@@ -794,19 +867,24 @@ public final class WebsiteSession {
                 pageWorks = true;
                 final int blocked = page.blockedRequests.getAndSet(0);
                 final boolean inPage = page.loadedInPage;
+                final boolean usedAdRules = page.usesAdRules;
+                final long backoffMs = page.sessionBackoffMs;
                 Logger.printDebug(() -> "Website session of " + videoId + " in "
                         + (System.currentTimeMillis() - start) + " ms" + (inPage ? " (loaded in the page)" : "")
                         + ", PoToken bytes: "
                         + (session.poToken == null ? 0 : session.poToken.length)
                         + ", ustreamer config: " + (session.ustreamerConfig != null)
                         + ", client: " + (session.clientInfo != null)
+                        + ", ad rules: " + usedAdRules
+                        + (backoffMs > 0 ? ", server waits for ads: " + backoffMs + " ms" : "")
                         + ", blocked page requests: " + blocked);
                 return session;
             } catch (Exception ex) {
                 Logger.printInfo(() -> "The website gave no session for " + videoId + " in "
                         + (System.currentTimeMillis() - start) + " ms", ex);
                 // A page that showed an ad is not stuck, and its player can load the next video.
-                pageWorks = page != null && page.adShown;
+                // A page that failed with the ad rules loads the video again without them.
+                pageWorks = page != null && (page.adShown || ex.getCause() instanceof AdRulesFailedException);
                 if (attempt >= MAX_PAGE_ATTEMPTS || !(ex.getCause() instanceof PageFailedException)
                         || System.currentTimeMillis() - start >= TIMEOUT_MILLISECONDS) {
                     return null;
@@ -823,7 +901,44 @@ public final class WebsiteSession {
                             Utils.runOnMainThread(() -> releasePage(pageLoad.page, false)));
                 }
             }
-            Logger.printDebug(() -> "Website session: opening another page for " + videoId);
+            Logger.printDebug(() -> "Website session: loading the video again for " + videoId);
+        }
+    }
+
+    /**
+     * A page failed after a player request with the ad rules, so the next page is used without them.
+     */
+    private static void onAdRulesFailed(ClientType client, String reason) {
+        if (adRules.putIfAbsent(client, AdRules.TRYING_WITHOUT) == null) {
+            Logger.printInfo(() -> "Website session: " + reason + ", loading the video again without the ad rules");
+        }
+    }
+
+    /**
+     * A page or a stream without the ad rules failed as the page with them did, so they were not the cause.
+     */
+    private static void onFailedWithoutAdRules(ClientType client) {
+        if (adRules.remove(client, AdRules.TRYING_WITHOUT)) {
+            Logger.printInfo(() -> "Website session: the session also fails without the ad rules, using them again");
+        }
+    }
+
+    /**
+     * Called with the first stream protection status of the stream of a session,
+     * and when the server asks for an attestation. The ad rules are left out only once a stream
+     * without them is attested, as the server waits for the ads of the session before it gives the status.
+     *
+     * @param attested If the status is OK.
+     */
+    static void onSessionStatus(Session session, boolean attested) {
+        if (!session.withoutAdRules) {
+            return;
+        }
+        if (!attested) {
+            onFailedWithoutAdRules(session.client);
+        } else if (adRules.replace(session.client, AdRules.TRYING_WITHOUT, AdRules.OFF)) {
+            Logger.printInfo(() -> "Website session: a session without the ad rules is attested,"
+                    + " they are left out until the app is restarted");
         }
     }
 
@@ -1074,6 +1189,28 @@ public final class WebsiteSession {
         volatile Session unconfirmedSession;
 
         /**
+         * If the player request of {@link #unconfirmedSession} had the ad rules.
+         */
+        volatile boolean unconfirmedSessionHasAdRules;
+
+        /**
+         * How long the server waits for the ads of the session of a page of the desktop website, as the last
+         * media response of the page without the stream protection status gave it, or 0.
+         */
+        volatile long pageResponseBackoffMs;
+
+        /**
+         * If the player requests of the page have the ad rules for the pending video, see {@link AdRules}.
+         */
+        volatile boolean usesAdRules = true;
+
+        /**
+         * How long the server waits for the ads of the session of the pending video before it sends the media,
+         * or 0 if it does not wait.
+         */
+        volatile long sessionBackoffMs;
+
+        /**
          * Fails the page if it gave no stream protection status in time. Main thread only.
          */
         final Runnable giveUnconfirmedSession = this::onPageStreamStatusTimeout;
@@ -1314,6 +1451,9 @@ public final class WebsiteSession {
             adShown = false;
             playsUntilAttested = false;
             unconfirmedSession = null;
+            pageResponseBackoffMs = 0;
+            sessionBackoffMs = 0;
+            usesAdRules = adRules.getOrDefault(client, AdRules.ON) == AdRules.ON;
             mainHandler.removeCallbacks(holdAfterAttestation);
             mainHandler.removeCallbacks(giveUnconfirmedSession);
             CompletableFuture<Session> future = new CompletableFuture<>();
@@ -1396,7 +1536,8 @@ public final class WebsiteSession {
                 return;
             }
             if (playsUntilAttested) {
-                mainHandler.postDelayed(holdAfterAttestation, ATTESTATION_TIMEOUT_MILLISECONDS);
+                // The player of the page plays the video only after the server has waited for the ads.
+                mainHandler.postDelayed(holdAfterAttestation, ATTESTATION_TIMEOUT_MILLISECONDS + sessionBackoffMs);
                 return;
             }
             // The player of the page waits, and makes no more requests.
@@ -1458,11 +1599,12 @@ public final class WebsiteSession {
              *                         or empty.
              * @param adShowing        If the player of the page shows an ad.
              * @param visitorData      The visitor of the page, or empty.
+             * @param adRulesUsed      If the last player request of the page had the ad rules.
              */
             @JavascriptInterface
             public void onSabrRequest(String url, String bodyBase64, String pageVideoId, String playerVideoId,
                                       String responseVideoId, String responseStreamId, boolean adShowing,
-                                      String visitorData) {
+                                      String visitorData, boolean adRulesUsed) {
                 CompletableFuture<Session> future = page.pending;
                 String videoId = page.pendingVideoId;
                 if (future == null || future.isDone() || videoId == null) {
@@ -1523,6 +1665,8 @@ public final class WebsiteSession {
                     if (page.client == ClientType.WEB) {
                         // The request is made, and the session is given with the first media response of the page.
                         page.unconfirmedSession = session;
+                        page.unconfirmedSessionHasAdRules = adRulesUsed;
+                        page.pageResponseBackoffMs = 0;
                         page.playsUntilAttested = true;
                         mainHandler.postDelayed(page.giveUnconfirmedSession, PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS);
                         return;
@@ -1540,12 +1684,28 @@ public final class WebsiteSession {
              *
              * @param status      Playability status of the player of the page.
              * @param pageVideoId Video of the page address, or empty.
+             * @param adRulesUsed If the last player request of the page had the ad rules.
              */
             @JavascriptInterface
-            public void onUnplayable(String status, String pageVideoId) {
+            public void onUnplayable(String status, String pageVideoId, boolean adRulesUsed) {
                 CompletableFuture<Session> future = page.pending;
                 if (future == null || future.isDone() || !pageVideoId.equals(page.pendingVideoId)) {
                     return;
+                }
+                // The desktop website answers a player request that asks for no ads in another way
+                // with an unplayable video, and the server can answer the ad rules the same way.
+                // The age and content checks are not caused by them.
+                if (!CHECK_PLAYABILITY_STATUSES.contains(status)) {
+                    if (adRulesUsed) {
+                        onAdRulesFailed(page.client, "the player of the page cannot play the video with the ad rules,"
+                                + " status: " + status);
+                        future.completeExceptionally(new AdRulesFailedException(
+                                "The page cannot play the video with the ad rules: " + status));
+                        return;
+                    }
+                    if (!page.usesAdRules) {
+                        onFailedWithoutAdRules(page.client);
+                    }
                 }
                 if (page.loadedInPage) {
                     // The watch page opens the video with the parameters of the age and content checks,
@@ -1570,6 +1730,14 @@ public final class WebsiteSession {
             }
 
             /**
+             * @return If the player requests of the page have the ad rules, see {@link AdRules}.
+             */
+            @JavascriptInterface
+            public boolean usesAdRules() {
+                return page.usesAdRules;
+            }
+
+            /**
              * @return If the media responses of the page are given to {@link #onPageResponse(String)}.
              */
             @JavascriptInterface
@@ -1588,10 +1756,26 @@ public final class WebsiteSession {
                 if (session == null || future == null || future.isDone()) {
                     return;
                 }
-                final int status = new SabrResponseReader().read(
+                final long[] backoffMs = {0};
+                final int status = new SabrResponseReader((partType, part) -> {
+                    try {
+                        CodedInputStream input = CodedInputStream.newInstance(part);
+                        for (int tag; (tag = input.readTag()) != 0; ) {
+                            if (WireFormat.getTagFieldNumber(tag) == SabrReadaheadLimit.POLICY_BACKOFF_TIME_MS_FIELD
+                                    && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_VARINT) {
+                                backoffMs[0] = input.readInt64();
+                            } else {
+                                input.skipField(tag);
+                            }
+                        }
+                    } catch (IOException ex) {
+                        Logger.printInfo(() -> "Could not read the next request policy of the page", ex);
+                    }
+                }, SabrReadaheadLimit.PART_NEXT_REQUEST_POLICY).read(
                         ByteBuffer.wrap(Base64.decode(bodyBase64, Base64.DEFAULT)));
                 if (status < 0) {
-                    // The status is in a later response.
+                    // The status is in a later response, or after the server has waited for the ads of the session.
+                    page.pageResponseBackoffMs = backoffMs[0];
                     return;
                 }
                 page.unconfirmedSession = null;
@@ -1602,9 +1786,43 @@ public final class WebsiteSession {
                 }
                 Logger.printDebug(() -> "Website session: the server does not attest the playback of the page,"
                         + " stream protection status: " + status + ", PoToken bytes: "
-                        + (session.poToken == null ? 0 : session.poToken.length));
+                        + (session.poToken == null ? 0 : session.poToken.length)
+                        + ", ad rules: " + page.unconfirmedSessionHasAdRules);
                 page.playsUntilAttested = false;
+                if (page.unconfirmedSessionHasAdRules) {
+                    onAdRulesFailed(page.client, "the server does not attest the playback with the ad rules");
+                    future.completeExceptionally(new AdRulesFailedException(
+                            "The playback of the page with the ad rules is not attested"));
+                    return;
+                }
+                if (!page.usesAdRules) {
+                    onFailedWithoutAdRules(page.client);
+                }
                 future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
+            }
+
+            /**
+             * The end of a media response of the page of the desktop website that gave no stream protection status.
+             * If the server put ads in the session, as when it does not honor the ad rules, it gives the status
+             * only after it has waited for the ads (the backoff of the response), which can be longer than
+             * the session is waited for. The session is then given now: the player of the app waits as well,
+             * and its stream checks the status, see {@link WebsiteStream}. The stream starts later,
+             * but with this client.
+             */
+            @JavascriptInterface
+            public void onPageResponseEnd() {
+                Session session = page.unconfirmedSession;
+                CompletableFuture<Session> future = page.pending;
+                final long backoffMs = page.pageResponseBackoffMs;
+                if (session == null || future == null || future.isDone() || backoffMs <= 0) {
+                    return;
+                }
+                page.unconfirmedSession = null;
+                mainHandler.removeCallbacks(page.giveUnconfirmedSession);
+                page.sessionBackoffMs = backoffMs;
+                Logger.printDebug(() -> "Website session: the server waits " + backoffMs
+                        + " ms for the ads of the session, ad rules: " + page.unconfirmedSessionHasAdRules);
+                future.complete(session);
             }
 
             @JavascriptInterface

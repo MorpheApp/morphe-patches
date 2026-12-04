@@ -273,6 +273,9 @@ public final class WebsiteStream {
             Logger.printDebug(() -> client + " stream protection status: " + status
                     + " previous: " + previous + " video: " + videoId);
         }
+        if (previous < 0 || (status == STATUS_ATTESTATION_REQUIRED && previous != status)) {
+            WebsiteSession.onSessionStatus(session, status == STATUS_OK);
+        }
         if (status == STATUS_ATTESTATION_REQUIRED) {
             onFailure("attestation required");
         } else if (status == STATUS_ATTESTATION_PENDING && previous < 0) {
