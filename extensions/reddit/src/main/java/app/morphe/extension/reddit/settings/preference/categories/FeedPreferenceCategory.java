@@ -25,6 +25,7 @@ import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
 import app.morphe.extension.reddit.patches.HideAskButtonPatch;
 import app.morphe.extension.reddit.patches.HideCommunitiesShelfPatch;
 import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
+import app.morphe.extension.reddit.patches.HideExitHintPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
 import app.morphe.extension.reddit.patches.HideInteractivePostsPatch;
 import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
@@ -60,6 +61,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 KeepFeedPositionPatch.isPatchIncluded() ||
                 DisableHomeFeedAutoRefreshPatch.isPatchIncluded() ||
                 DisableRefreshOnBackPatch.isPatchIncluded() ||
+                HideExitHintPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
@@ -152,6 +154,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.DISABLE_REFRESH_ON_BACK
+            ));
+        }
+
+        if (HideExitHintPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_EXIT_HINT
             ));
         }
 
