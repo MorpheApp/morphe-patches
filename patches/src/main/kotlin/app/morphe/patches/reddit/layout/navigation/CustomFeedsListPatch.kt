@@ -13,7 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
-import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 
@@ -25,41 +25,45 @@ private const val EXTENSION_CUSTOM_FEED_INTERFACE =
 
 private const val MULTIREDDIT_CLASS = "Lcom/reddit/domain/model/Multireddit;"
 
+/**
+ * Passes the custom feeds the app loads for the signed-in user to the extension.
+ * Used by the Custom feed navigation bar button and the Custom Feeds sidebar section.
+ */
 internal val customFeedsListPatch = patch {
     dependsOn(sharedExtensionPatch, versionCheckPatch)
 
     execute {
-        if (is_2026_47_0_or_greater) {
-            // Custom feeds the app loads are offered in the Custom feed picker and sidebar section.
-            mutableClassDefBy(MULTIREDDIT_CLASS).apply {
+        // Oldest version the users of the list support.
+        if (!is_2026_40_0_or_greater) return@execute
+
+        mutableClassDefBy(MULTIREDDIT_CLASS).apply {
+            listOf(
+                "patch_getPath" to "path",
+                "patch_getDisplayName" to "displayName",
+                "patch_getIconUrl" to "iconUrl"
+            ).forEach { (methodName, fieldName) ->
                 addPatchInterface(
                     EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getPath",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "path", "Ljava/lang/String;")
-                )
-                addPatchInterface(
-                    EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getDisplayName",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "displayName", "Ljava/lang/String;")
-                )
-                addPatchInterface(
-                    EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getIconUrl",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "iconUrl", "Ljava/lang/String;")
+                    methodName,
+                    ImmutableFieldReference(MULTIREDDIT_CLASS, fieldName, "Ljava/lang/String;")
                 )
             }
+        }
 
-            listOf(MyCustomFeedsListFingerprint, MyAuthoredCustomFeedsListFingerprint).forEach {
-                val listingMatch = it.instructionMatches.last()
-                // The first listing constructor argument is the list of custom feeds.
-                val feedsRegister = listingMatch.instruction.registersUsed[1]
+        // All custom feeds of the user, and the custom feeds the user created.
+        listOf(
+            MyCustomFeedsListFingerprint to "rememberAllFeeds",
+            MyAuthoredCustomFeedsListFingerprint to "rememberFeeds"
+        ).forEach { (fingerprint, extensionMethod) ->
+            val listingMatch = fingerprint.instructionMatches.last()
+            // The first listing constructor argument is the list of custom feeds.
+            val feedsRegister = listingMatch.instruction.registersUsed[1]
 
-                it.method.addInstructions(
-                    listingMatch.index + 1,
-                    "invoke-static/range { v$feedsRegister .. v$feedsRegister }, " +
-                        "$EXTENSION_CUSTOM_FEED_CLASS->rememberFeeds(Ljava/util/List;)V"
-                )
-            }
+            fingerprint.method.addInstructions(
+                listingMatch.index + 1,
+                "invoke-static/range { v$feedsRegister .. v$feedsRegister }, " +
+                        "$EXTENSION_CUSTOM_FEED_CLASS->$extensionMethod(Ljava/util/List;)V"
+            )
         }
     }
 }

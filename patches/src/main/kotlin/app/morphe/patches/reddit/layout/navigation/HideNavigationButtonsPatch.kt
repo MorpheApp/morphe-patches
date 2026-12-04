@@ -510,6 +510,9 @@ val hideNavigationButtonsPatch = patch(
                 }
             }
 
+            // The Custom feed button offers the custom feeds the app loaded.
+            CustomFeedShortcutIncludedFingerprint.method.returnEarly(true)
+
             // Select the Favorite and Custom feed buttons while their page is shown.
             ScreenAttachFingerprint.method.addInstruction(
                 0,
