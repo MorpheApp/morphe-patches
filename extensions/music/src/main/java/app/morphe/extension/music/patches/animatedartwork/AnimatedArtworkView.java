@@ -3,6 +3,10 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5082
  * https://github.com/MorpheApp/morphe-patches/pull/5858
  *
+ * Feature ported from <a href="https://github.com/Archimetrix/VIVIMUSIC_XTEN">ViviMusic Xten</a>
+ * (AGPL-3.0) with permission from the original author to license this Morphe adaptation under
+ * plain GPLv3. All code in this file is new for Morphe.
+ *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
