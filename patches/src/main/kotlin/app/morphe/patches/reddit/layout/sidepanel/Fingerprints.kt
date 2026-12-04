@@ -139,6 +139,15 @@ internal object ProfileDetailsPresentationFingerprint : Fingerprint(
 )
 
 /**
+ * Presentation of the full-screen comment editor.
+ */
+internal object CommentComposerPresentationFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/reply/composer/CommentComposerScreen;",
+    returnType = { ScreenCreateViewFingerprint.instructionMatches.first().methodReference.returnType },
+    parameters = listOf()
+)
+
+/**
  * Pushes a screen, as the main screen or on top of it.
  */
 internal object ScreenPushFingerprint : Fingerprint(

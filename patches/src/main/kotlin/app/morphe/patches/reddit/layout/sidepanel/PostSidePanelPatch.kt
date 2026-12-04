@@ -152,6 +152,12 @@ val postSidePanelPatch = patch(
             }
         }
 
+        // Open the full-screen reply editor on top of the panel or bottom sheet, instead of behind it.
+        CommentComposerPresentationFingerprint.methodOrNull?.addInstructions(
+            0,
+            presentationHookSmali("useComposerPanel")
+        )
+
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
 }

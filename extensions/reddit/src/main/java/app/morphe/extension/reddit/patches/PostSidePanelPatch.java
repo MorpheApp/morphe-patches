@@ -155,6 +155,11 @@ public final class PostSidePanelPatch {
     private static final Map<Object, Presentation> screenPresentations = new WeakHashMap<>();
 
     /**
+     * Views of the screens shown in a panel or bottom sheet that may still be open.
+     */
+    private static final Map<View, Presentation> panelViews = new WeakHashMap<>();
+
+    /**
      * Profile screens opened from the top bar profile button.
      */
     private static final Map<Object, Boolean> profileButtonScreens = new WeakHashMap<>();
@@ -257,6 +262,43 @@ public final class PostSidePanelPatch {
     /**
      * Injection point.
      *
+     * @return If the comment editor is shown in a panel or a bottom sheet, because a post or
+     *         profile is open in one. Otherwise the editor opens behind it.
+     */
+    public static boolean useComposerPanel(Object composerScreen) {
+        try {
+            if (!Settings.POST_SIDE_PANEL.get() && !Settings.POST_BOTTOM_SHEET.get()) {
+                return false;
+            }
+
+            synchronized (screenPresentations) {
+                Presentation presentation = screenPresentations.get(composerScreen);
+                if (presentation != null) {
+                    return presentation != Presentation.FULL_SCREEN;
+                }
+
+                presentation = Presentation.FULL_SCREEN;
+                synchronized (panelViews) {
+                    for (Map.Entry<View, Presentation> entry : panelViews.entrySet()) {
+                        View view = entry.getKey();
+                        if (view != null && view.isAttachedToWindow()) {
+                            presentation = entry.getValue();
+                            break;
+                        }
+                    }
+                }
+                screenPresentations.put(composerScreen, presentation);
+                return presentation != Presentation.FULL_SCREEN;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "useComposerPanel failure", ex);
+            return false;
+        }
+    }
+
+    /**
+     * Injection point.
+     *
      * @return If the screen is pushed as the main screen. False while the profile panel is shown,
      *         so the screen opens on top of it.
      */
@@ -292,6 +334,10 @@ public final class PostSidePanelPatch {
             Presentation presentation = getStoredPresentation(screen);
             if (presentation == null || presentation == Presentation.FULL_SCREEN) {
                 return;
+            }
+
+            synchronized (panelViews) {
+                panelViews.put(screenView, presentation);
             }
 
             if (isOpenedFromProfileButton(screen)) {
