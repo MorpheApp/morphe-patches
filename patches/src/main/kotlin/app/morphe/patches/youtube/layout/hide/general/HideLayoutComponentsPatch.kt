@@ -1162,6 +1162,25 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
+        // The placeholder of a conditional item, such as the download item, is not filtered,
+        // otherwise the menu leaves it out and never shows the items it is replaced with in the background,
+        // such as the items of a downloaded video. The items it is replaced with are filtered instead.
+        ConditionalMenuItemResolvedFingerprint.let {
+            it.method.apply {
+                val streamIndex = it.instructionMatches.first().index
+                val itemsRegister = getInstruction<FiveRegisterInstruction>(streamIndex).registerC
+
+                addInstructions(
+                    streamIndex,
+                    """
+                        invoke-static/range { v$itemsRegister .. v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                        move-result-object v$itemsRegister
+                        check-cast v$itemsRegister, Ljava/util/Collection;
+                    """
+                )
+            }
+        }
+
         ActionBarMenuBuilderFingerprint.let {
             it.method.apply {
                 val addIndex = it.instructionMatches.last().index

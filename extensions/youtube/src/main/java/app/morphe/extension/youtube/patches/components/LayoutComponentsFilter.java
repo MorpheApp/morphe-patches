@@ -156,11 +156,6 @@ public final class LayoutComponentsFilter extends Filter {
     private static final FrameLayout.LayoutParams EMPTY_LAYOUT_PARAMS = new FrameLayout.LayoutParams(0, 0);
     private static final boolean HIDE_SHOW_MORE_BUTTON_ENABLED = Settings.HIDE_SHOW_MORE_BUTTON.get();
 
-    /**
-     * Texts of the download item of the menus. Newer app versions also have the second text.
-     */
-    private static final String[] FLYOUT_DOWNLOAD_TEXTS = {"add_video_to_offline", "menu_add_to_offline"};
-
     private static final boolean HIDE_YOUTUBE_DOODLES_ENABLED = Settings.HIDE_YOUTUBE_DOODLES.get();
 
     /**
@@ -1680,6 +1675,8 @@ public final class LayoutComponentsFilter extends Filter {
      * <p>
      * Leaves the filtered items out of the items of a popup menu, as the list popup menu
      * ignores the zero height of a hidden item and only keeps its text hidden.
+     * Also called with the items that replace the placeholder of a conditional item of a menu,
+     * such as the download item, once they are loaded in the background.
      *
      * @param menuItems resolved items of one item of the menu
      */
@@ -2170,23 +2167,14 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * The download item shows a placeholder while the state of the download is loaded in the background,
-     * and shows its real text only about a second after the menu opens. A filter of the download text
-     * therefore also hides the placeholder, otherwise the item is shown and then collapses.
+     * and the app then replaces the placeholder with the items of that state, such as the download item
+     * or the items of a downloaded video. The placeholder is therefore never filtered, otherwise the menu
+     * leaves it out and never shows the items it is replaced with. Those items are filtered instead.
      */
     public static boolean isFlyoutMenuFiltered(String menuTitle) {
-        final boolean isDownloadPlaceholder = menuTitle.equals(ResourceUtils.getString("menu_offline_placeholder"));
-
         for (String filter : flyoutMenuFilterStrings) {
             if (menuTitle.equalsIgnoreCase(filter)) {
                 return true;
-            }
-            if (isDownloadPlaceholder) {
-                for (String downloadText : FLYOUT_DOWNLOAD_TEXTS) {
-                    if (ResourceUtils.getStringIdentifier(downloadText) != 0
-                            && filter.equalsIgnoreCase(ResourceUtils.getString(downloadText))) {
-                        return true;
-                    }
-                }
             }
         }
 

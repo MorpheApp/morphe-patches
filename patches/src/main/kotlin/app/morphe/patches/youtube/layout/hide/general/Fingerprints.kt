@@ -575,6 +575,26 @@ internal object MenuItemListBuilderFingerprint : Fingerprint(
 )
 
 /**
+ * Replaces the placeholder of a conditional menu item, such as the download item, with the items
+ * it resolves to, once they are loaded in the background.
+ */
+internal object ConditionalMenuItemResolvedFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(smali = "Lj$/util/Collection$-EL;->stream(Ljava/util/Collection;)Lj$/util/stream/Stream;"),
+        methodCall(definingClass = "Lj$/util/stream/Stream;", name = "filter", location = MatchAfterWithin(15)),
+        methodCall(definingClass = "Lj$/util/stream/Stream;", name = "collect", location = MatchAfterWithin(15)),
+        methodCall(name = "remove", parameters = listOf("I"), returnType = "Ljava/lang/Object;"),
+        methodCall(
+            name = "addAll",
+            parameters = listOf("I", "Ljava/util/Collection;"),
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
  * Adds the items of the toolbar menu, such as the overflow menu of a playlist page.
  */
 internal object ActionBarMenuBuilderFingerprint : Fingerprint(
