@@ -79,6 +79,7 @@ val settingsInSidebarPatch = patch(
         }
 
         CommunityDrawerItemClickFingerprint.let {
+            it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
             val screenField = it.instructionMatches[0].fieldReference
             val closeSidebarMethod = it.instructionMatches[2].methodReference
 

@@ -34,16 +34,27 @@ public final class CustomFeedShortcut {
         String patch_getPath();
 
         String patch_getDisplayName();
+
+        @Nullable
+        String patch_getIconUrl();
     }
 
     public static final class FeedEntry {
         public final String path;
         public final String displayName;
+        @Nullable
+        public final String iconUrl;
 
         FeedEntry(String path, @Nullable String displayName) {
+            this(path, displayName, null);
+        }
+
+        FeedEntry(String path, @Nullable String displayName, @Nullable String iconUrl) {
             this.path = path;
             String name = sanitizeName(displayName);
             this.displayName = name.isEmpty() ? nameFromPath(path) : name;
+            String sanitizedIconUrl = sanitizeName(iconUrl);
+            this.iconUrl = sanitizedIconUrl.isEmpty() ? null : sanitizedIconUrl;
         }
     }
 
@@ -77,23 +88,83 @@ public final class CustomFeedShortcut {
                 if (feed instanceof CustomFeedInterface customFeed) {
                     String path = normalizePath(customFeed.patch_getPath());
                     if (path != null) {
-                        entries.add(new FeedEntry(path, customFeed.patch_getDisplayName()));
+                        entries.add(new FeedEntry(
+                                path,
+                                customFeed.patch_getDisplayName(),
+                                customFeed.patch_getIconUrl()
+                        ));
                     }
                 }
             }
             if (!entries.isEmpty()) {
-                addKnownFeeds(entries);
+                saveLoadedFeeds(entries);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "rememberFeeds failure", ex);
         }
     }
 
-    private static synchronized void addKnownFeeds(List<FeedEntry> entries) {
+    private static synchronized void saveLoadedFeeds(List<FeedEntry> entries) {
+        saveSidebarFeeds(entries);
+
         // Newly loaded feeds go first, and replace the saved entries of the same feeds.
         List<FeedEntry> feeds = new ArrayList<>(entries);
         feeds.addAll(getKnownFeeds());
         saveKnownFeeds(feeds);
+    }
+
+    private static void saveSidebarFeeds(List<FeedEntry> entries) {
+        StringBuilder builder = new StringBuilder();
+        Set<String> savedPaths = new HashSet<>();
+        for (FeedEntry entry : entries) {
+            if (savedPaths.size() >= MAX_KNOWN_FEEDS) {
+                break;
+            }
+            if (savedPaths.add(entry.path.toLowerCase(Locale.ROOT))) {
+                if (builder.length() > 0) {
+                    builder.append(ENTRY_SEPARATOR);
+                }
+                builder.append(entry.path)
+                        .append(NAME_SEPARATOR)
+                        .append(entry.displayName)
+                        .append(NAME_SEPARATOR)
+                        .append(entry.iconUrl != null ? entry.iconUrl : "");
+            }
+        }
+
+        String value = builder.toString();
+        if (!value.equals(Settings.CUSTOM_FEEDS_SIDEBAR_FEEDS.get())) {
+            Settings.CUSTOM_FEEDS_SIDEBAR_FEEDS.save(value);
+        }
+    }
+
+    /**
+     * @return Custom feeds for the sidebar, in the order last loaded by the app.
+     */
+    public static synchronized List<FeedEntry> getSidebarFeeds() {
+        List<FeedEntry> feeds = new ArrayList<>();
+        String saved = Settings.CUSTOM_FEEDS_SIDEBAR_FEEDS.get();
+        if (saved.isEmpty()) {
+            return feeds;
+        }
+
+        Set<String> seenPaths = new HashSet<>();
+        for (String line : saved.split(String.valueOf(ENTRY_SEPARATOR))) {
+            int firstSeparator = line.indexOf(NAME_SEPARATOR);
+            String path = normalizePath(firstSeparator < 0 ? line : line.substring(0, firstSeparator));
+            if (path == null || !seenPaths.add(path.toLowerCase(Locale.ROOT))) {
+                continue;
+            }
+            String rest = firstSeparator < 0 ? "" : line.substring(firstSeparator + 1);
+            int secondSeparator = rest.indexOf(NAME_SEPARATOR);
+            String name = secondSeparator < 0 ? rest : rest.substring(0, secondSeparator);
+            String iconUrl = secondSeparator < 0 ? null : rest.substring(secondSeparator + 1);
+            feeds.add(new FeedEntry(path, name, iconUrl));
+            if (feeds.size() >= MAX_KNOWN_FEEDS) {
+                break;
+            }
+        }
+        return feeds;
     }
 
     /**

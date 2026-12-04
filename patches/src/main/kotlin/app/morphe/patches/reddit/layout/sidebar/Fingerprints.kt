@@ -238,3 +238,38 @@ internal object CustomFeedsFavoritesFingerprint : Fingerprint(
         methodCall(reference = { CommunityDrawerBuilderFingerprint.originalMethod })
     )
 )
+
+/**
+ * ToString of the sidebar subreddit row UI model.
+ */
+internal object SubredditItemUiModelToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("SubredditItemUiModel(uniqueId=")
+    )
+)
+
+/**
+ * Composable that draws a sidebar section header.
+ */
+internal object SidebarSectionHeaderFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Z", "L", "Z", "Ljava/lang/String;", "Z", "L", "I")
+)
+
+/**
+ * Opens the Create Custom Feed screen from the user's custom feeds screen.
+ */
+internal object CreateCustomFeedNavigatorFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/customfeed/mine/",
+    filters = listOf(
+        newInstance("Lcom/reddit/screen/customfeed/create/compose/CreateCustomFeedScreen;"),
+        methodCall(
+            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
+            returnType = "V",
+            parameters = listOf("Landroid/content/Context;", "Lcom/reddit/screen/BaseScreen;", "L")
+        )
+    )
+)
