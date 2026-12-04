@@ -67,8 +67,17 @@ public final class SpotifyProvider implements LyricsProvider {
             117, 101, 55, 94, 95, 75, 94, 49, 69, 36, 85, 64, 74, 60
     };
     private static final String FALLBACK_TOTP_VERSION = "19";
+    /**
+     * Lifetime of an access token if the token response has no expiration time.
+     */
+    private static final long DEFAULT_ACCESS_TOKEN_LIFETIME_MS = 30 * 60 * 1000;
+    private static final long TOKEN_REFRESH_MARGIN_MS = 60 * 1000;
     @Nullable
     private static volatile String cachedAccessToken;
+    /**
+     * Time the access token is refreshed, a minute before it expires.
+     */
+    private static volatile long accessTokenExpiry;
     @Nullable
     private static volatile String cachedClientToken;
     private static long clientTokenExpiry = 0;
@@ -134,6 +143,18 @@ public final class SpotifyProvider implements LyricsProvider {
                             edge != null ? edge.optJSONObject("node") : null;
                     final String name = artistNode != null
                             ? LyricsRequests.optString(artistNode, "name") : null;
+                    if (name != null) {
+                        out.add(name);
+                    }
+                }
+            }
+            final JSONArray items = connection.optJSONArray("items");
+            if (items != null) {
+                for (int i = 0; i < items.length(); i++) {
+                    final JSONObject item = items.optJSONObject(i);
+                    if (item == null) continue;
+                    final JSONObject profile = item.optJSONObject("profile");
+                    final String name = LyricsRequests.optString(profile != null ? profile : item, "name");
                     if (name != null) {
                         out.add(name);
                     }
@@ -295,9 +316,22 @@ public final class SpotifyProvider implements LyricsProvider {
 
     public static void invalidateToken() {
         cachedAccessToken = null;
+        accessTokenExpiry = 0;
         cachedClientToken = null;
         clientTokenExpiry = 0;
         cachedClientId = null;
+    }
+
+    /**
+     * Fetches a new access token for the next request if Spotify rejected the current one,
+     * such as when it was revoked before it expired.
+     */
+    private static void onRequestFailed(int responseCode) {
+        if (responseCode == 401) {
+            Logger.printDebug(() -> "Spotify access token rejected, fetching a new one for the next request");
+            cachedAccessToken = null;
+            accessTokenExpiry = 0;
+        }
     }
 
     public static boolean validateToken(String spDc) {
@@ -352,7 +386,9 @@ public final class SpotifyProvider implements LyricsProvider {
         final HttpURLConnection connection = openPartnerConnection(accessToken,
                 getClientToken(spDc), body.getBytes(StandardCharsets.UTF_8));
         try {
-            if (connection.getResponseCode() != 200) {
+            final int code = connection.getResponseCode();
+            if (code != 200) {
+                onRequestFailed(code);
                 LyricsRequests.logFailure(name(), connection);
                 return null;
             }
@@ -464,6 +500,8 @@ public final class SpotifyProvider implements LyricsProvider {
                 continue;
             }
 
+            onRequestFailed(code);
+
             connection.disconnect();
             return null;
         }
@@ -475,14 +513,17 @@ public final class SpotifyProvider implements LyricsProvider {
     private SearchHit parseSearchResult(String json) {
         try {
             JSONObject root = new JSONObject(json);
+            JSONArray errors = root.optJSONArray("errors");
+            if (errors != null && errors.length() > 0) {
+                // Spotify answers with HTTP 200 and an error, for example while its search is unavailable.
+                Logger.printDebug(() -> "Spotify search error: " + errors.optJSONObject(0));
+            }
             JSONObject data = root.optJSONObject("data");
             if (data == null) return null;
 
-            JSONObject searchV2 = data.optJSONObject("searchV2");
-            if (searchV2 == null) return null;
-
             JSONArray items = null;
-            JSONObject tracks = searchV2.optJSONObject("tracks");
+            JSONObject searchV2 = data.optJSONObject("searchV2");
+            JSONObject tracks = searchV2 == null ? null : searchV2.optJSONObject("tracks");
             if (tracks != null) {
                 items = tracks.optJSONArray("items");
             }
@@ -512,7 +553,9 @@ public final class SpotifyProvider implements LyricsProvider {
             JSONObject itemWrapper = items.optJSONObject(i);
             if (itemWrapper == null) continue;
 
+            // Items of the older search query hold the track in a "track" object.
             JSONObject dataNode = itemWrapper.optJSONObject("data");
+            if (dataNode == null) dataNode = itemWrapper.optJSONObject("track");
             JSONObject node = dataNode != null ? dataNode : itemWrapper;
 
             String id = LyricsRequests.optString(node, "id");
@@ -546,6 +589,7 @@ public final class SpotifyProvider implements LyricsProvider {
 
         final int code = connection.getResponseCode();
         if (code != 200) {
+            onRequestFailed(code);
             LyricsRequests.logFailure(name(), connection);
             return null;
         }
@@ -670,9 +714,10 @@ public final class SpotifyProvider implements LyricsProvider {
 
     @Nullable
     private synchronized String getAccessToken(String spDc) {
-        if (cachedAccessToken != null) {
+        if (cachedAccessToken != null && System.currentTimeMillis() < accessTokenExpiry) {
             return cachedAccessToken;
         }
+        cachedAccessToken = null;
 
         HttpURLConnection connection = null;
         try {
@@ -714,6 +759,10 @@ public final class SpotifyProvider implements LyricsProvider {
             if (token.trim().isEmpty()) {
                 return null;
             }
+            final long expiration = json.optLong("accessTokenExpirationTimestampMs", 0);
+            accessTokenExpiry = (expiration > 0
+                    ? expiration
+                    : System.currentTimeMillis() + DEFAULT_ACCESS_TOKEN_LIFETIME_MS) - TOKEN_REFRESH_MARGIN_MS;
             cachedAccessToken = token;
 
             final String clientId = LyricsRequests.optString(json, "clientId");

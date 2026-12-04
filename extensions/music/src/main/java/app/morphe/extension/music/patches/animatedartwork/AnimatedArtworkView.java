@@ -292,11 +292,17 @@ final class AnimatedArtworkView extends TextureView
     @Override
     public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int width, int height) {
         try {
-            startPlayer(surfaceTexture);
+            if (file.exists()) {
+                startPlayer(surfaceTexture);
+                return;
+            }
+            Logger.printDebug(() -> "Artwork file no longer exists: " + file);
         } catch (Exception ex) {
             Logger.printException(() -> "onSurfaceTextureAvailable failure", ex);
-            AnimatedArtworkPatch.onArtworkPlaybackError(this);
         }
+        // This is called while the view draws, and removing the view now
+        // crashes the TextureView that still uses its surface.
+        post(() -> AnimatedArtworkPatch.onArtworkPlaybackError(this));
     }
 
     @Override

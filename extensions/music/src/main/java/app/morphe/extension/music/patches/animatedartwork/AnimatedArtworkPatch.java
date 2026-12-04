@@ -84,21 +84,34 @@ public final class AnimatedArtworkPatch {
     private static final class Song {
         final String title;
         final String artist;
+        /**
+         * The app first sets the metadata of a song without the album, or with the album of the
+         * previous song, and sets the album shortly after. A change of only the album updates this
+         * field and does not start another search.
+         */
         @Nullable
-        final String album;
+        volatile String album;
+        /**
+         * Identifies the song, without the album.
+         */
         final String key;
+        /**
+         * If Apple Music was searched before the album was set and had no artwork.
+         * The album makes the search more exact, so it is searched again once the album is set.
+         */
+        volatile boolean appleSearchedWithoutAlbum;
 
         Song(String title, String artist, @Nullable String album) {
             this.title = title;
             this.artist = artist;
             this.album = album;
-            this.key = title + '|' + artist + '|' + album;
+            this.key = title + '|' + artist;
         }
 
         @NonNull
         @Override
         public String toString() {
-            return key;
+            return key + '|' + album;
         }
     }
 
@@ -266,7 +279,18 @@ public final class AnimatedArtworkPatch {
 
     private static void setCurrentSong(Song song) {
         Song previousSong = currentSong;
-        if (previousSong != null && previousSong.key.equals(song.key)) return;
+        if (previousSong != null && previousSong.key.equals(song.key)) {
+            String album = song.album;
+            if (album != null && !album.equals(previousSong.album)) {
+                Logger.printDebug(() -> "Album changed: " + album + " for: " + previousSong.key);
+                previousSong.album = album;
+                if (previousSong.appleSearchedWithoutAlbum && artworkFile == null) {
+                    previousSong.appleSearchedWithoutAlbum = false;
+                    executor.execute(() -> findArtwork(previousSong, List.of(ArtworkSource.APPLE_MUSIC)));
+                }
+            }
+            return;
+        }
 
         Logger.printDebug(() -> "Song changed: " + song);
         currentSong = song;
@@ -311,6 +335,19 @@ public final class AnimatedArtworkPatch {
         artworkView.remove();
         artworkViewRef = new WeakReference<>(null);
 
+        File missingFile = artworkFile;
+        if (missingFile != null && !missingFile.exists()) {
+            // The system or the app cleared the cache. The file is downloaded again.
+            Logger.printDebug(() -> "Artwork file was deleted, downloading again: " + missingFile);
+            artworkFile = null;
+            notifyArtworkFileChanged();
+            Song song = currentSong;
+            if (song != null) {
+                executor.execute(() -> findArtwork(song));
+            }
+            return;
+        }
+
         if (!artworkRetried) {
             Logger.printDebug(() -> "Artwork failed to play, trying again");
             artworkRetried = true;
@@ -341,11 +378,15 @@ public final class AnimatedArtworkPatch {
     }
 
     private static void findArtwork(Song song) {
+        findArtwork(song, getEnabledSources());
+    }
+
+    private static void findArtwork(Song song, List<ArtworkSource> sources) {
         try {
             String songId = getSongId(song);
             File folder = new File(Utils.getContext().getCacheDir(), CACHE_FOLDER_NAME);
 
-            for (ArtworkSource source : getEnabledSources()) {
+            for (ArtworkSource source : sources) {
                 if (song != currentSong) return;
 
                 File file;
@@ -395,14 +436,30 @@ public final class AnimatedArtworkPatch {
         String variantKey = songId + source.songIdSuffix;
         final int variant = getVariantPreferences().getInt(variantKey, 0);
         File file = new File(folder, variantKey + "_" + variant + ".mp4");
-        if (file.exists()) return file;
+        if (file.exists()) {
+            // Keeps the artworks that are played again when the oldest ones are deleted.
+            if (!file.setLastModified(System.currentTimeMillis())) {
+                Logger.printDebug(() -> "Could not update the modified time of: " + file);
+            }
+            return file;
+        }
 
         List<String> variantUrls;
         if (source == ArtworkSource.SPOTIFY_CANVAS) {
             String url = new SpotifyProvider().findCanvasUrl(song.title, song.artist);
             variantUrls = url == null ? List.of() : List.of(url);
         } else {
-            String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, song.album);
+            String album = song.album;
+            String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
+            if (playlistUrl == null && album == null) {
+                album = song.album;
+                if (album == null) {
+                    song.appleSearchedWithoutAlbum = true;
+                } else if (song == currentSong) {
+                    // The album was set during the search.
+                    playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
+                }
+            }
             variantUrls = playlistUrl == null ? List.of() : HlsDownloader.getVariantUrls(playlistUrl);
         }
         if (variant >= variantUrls.size() || song != currentSong) return null;
