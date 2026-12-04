@@ -140,6 +140,32 @@ internal fun fragmentNavigatorShowPageFingerprint(fragmentType: String) = Finger
 )
 
 /**
+ * Shows a page of the pane navigator in place of the current page, which the pane navigator
+ * does in place of the fragment navigator on some app versions, such as 21.30.
+ * The first parameter is the descriptor of the page in the back stack.
+ */
+internal fun paneNavigatorShowPaneFingerprint(fragmentType: String) = Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "L", "Ljava/lang/Object;", "Ljava/lang/String;", "I", "I", "Z", "Z"),
+    filters = listOf(
+        string("PaneFragment"),
+        fragmentTransactionReplaceCall(fragmentType)
+    )
+)
+
+/**
+ * Same as [paneNavigatorShowPaneFingerprint], for the pages opened with an endpoint.
+ */
+internal fun paneNavigatorShowPaneWithEndpointFingerprint(fragmentType: String) = Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "L", "Ljava/lang/Object;", "Ljava/lang/String;", "Z", "Z", "L", "Lj$/util/Optional;"),
+    filters = listOf(
+        string("PaneFragment"),
+        fragmentTransactionReplaceCall(fragmentType)
+    )
+)
+
+/**
  * The back stack of the navigator is read to find the tag of the last entry, before the page is shown.
  */
 internal fun fragmentNavigatorBackStackFingerprint(navigatorType: String, fragmentType: String) = Fingerprint(
