@@ -1,4 +1,6 @@
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
     <string name="morphe_ask_summarize_failed">Could not open Ask for this video</string>
     <string name="morphe_ask_summarize_flyout_menu_title">Add Ask item to flyout menu</string>
     <string name="morphe_ask_summarize_flyout_menu_summary">Adds a video summarize item to the feed flyout menu</string>
-    <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-    <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask requires a signed-in account.
-
-In the countries where Ask is not available, the summary and the suggested questions are shown, but a question cannot be typed."</string>
     <string name="morphe_ask_summarize_loading">Summarizing the video...</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
     <string name="morphe_ask_summarize_unavailable">Ask is not available for your account or current country</string>
@@ -146,8 +144,12 @@ In the countries where Ask is not available, the summary and the suggested quest
     <!-- interaction.downloads.downloadsPatch -->
     <string name="morphe_external_downloader_screen_summary">Download videos, podcasts, or songs with third-party downloading apps</string>
     <string name="morphe_download_force_4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them</string>
+    <string name="morphe_download_audio_language_title">Preferred download audio language</string>
+    <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
+    <string name="morphe_download_audio_language_summary_default">Downloads save the default audio track of the video</string>
+    <string name="morphe_download_audio_language_entry_default">Default audio track</string>
     <string name="morphe_download_quality_about_title">1080p not available</string>
-    <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Miscellaneous settings</string>
+    <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Advanced settings</string>
     <string name="morphe_export_download_failed">Could not export the video</string>
     <string name="morphe_export_download_folder_title">Export saved videos</string>
     <string name="morphe_export_download_folder_summary">"Export in-app saved videos to your device storage using the in-app downloads flyout menu. Tap here to change the export folder
@@ -158,7 +160,7 @@ Export folder: %s"</string>
     <string name="morphe_export_download_saved">Video exported to %s</string>
     <string name="morphe_export_download_started">Exporting video</string>
     <string name="morphe_external_downloader_mark_watched_title">Mark downloads as watched</string>
-    <string name="morphe_external_downloader_mark_watched_summary">Videos downloaded with an external downloader are added to your YouTube watch history</string>
+    <string name="morphe_external_downloader_mark_watched_summary">Videos you download are added to your YouTube watch history</string>
     <string name="morphe_external_downloader_overlay_button_title">Show player overlay download button</string>
     <string name="morphe_external_downloader_overlay_button_summary">Shows a button in the video player that opens your external downloader</string>
     <string name="morphe_external_downloader_quick_audio">Audio</string>
@@ -271,6 +273,13 @@ Export folder: %s"</string>
     <string name="morphe_do_not_remember_loop_video_title">Don\'t remember loop video</string>
     <string name="morphe_do_not_remember_loop_video_summary">Prevent loop video current state from being saved for subsequent videos</string>
     <string name="morphe_loop_video_title">Enable loop video</string>
+
+    <!-- interaction.markwatched.markAsWatchedPatch -->
+    <string name="morphe_mark_as_watched_flyout_button_title">Show mark as watched in menus</string>
+    <string name="morphe_mark_as_watched_flyout_button_summary">Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it</string>
+    <string name="morphe_mark_as_watched_flyout_action">Mark as watched</string>
+    <string name="morphe_mark_as_watched_done">Marked as watched</string>
+    <string name="morphe_mark_as_watched_failed">Could not mark as watched</string>
 
     <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
     <string name="morphe_native_playlist_queue_clear">Clear queue</string>
@@ -474,6 +483,10 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_smooth_seekbar_summary">The seekbar progress moves continuously while the video plays, instead of jumping once per second</string>
 
     <!-- interaction.swipecontrols.swipeControlsPatch -->
+    <string name="morphe_swipe_zones_category_title">Zones</string>
+    <string name="morphe_swipe_seek_category_title">Seeking</string>
+    <string name="morphe_swipe_behavior_category_title">Behavior</string>
+    <string name="morphe_swipe_overlay_category_title">Overlay</string>
     <string name="morphe_swipe_brightness_sensitivity_title">Brightness swipe sensitivity</string>
     <string name="morphe_swipe_brightness_sensitivity_summary">Higher values require more swiping per brightness step</string>
     <string name="morphe_swipe_change_video_title">Enable swipe to change videos</string>
@@ -626,7 +639,7 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_hide_home_button_title">Hide Home button</string>
     <string name="morphe_hide_navigation_bar_user_dialog_message">"This completely hides the navigation bar, including the \'You\' tab.
 
-To access Settings, enable the Settings button via General → Toolbar → Show Settings button"</string>
+To access Settings, enable the Settings button via Navigation → Toolbar → Show Settings button"</string>
     <string name="morphe_hide_navigation_new_content_dot_title">Hide new content dot</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_notifications_button_title">Hide Notifications button</string>
@@ -712,7 +725,6 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
 
     <!-- layout.captions.captionsPatch -->
     <string name="morphe_captions_screen_title">Captions</string>
-    <string name="morphe_captions_screen_summary">Manage automatic captions and caption cookies</string>
     <string name="morphe_captions_advanced_title">Advanced</string>
     <string name="morphe_captions_advanced_summary">Cookie and transcript options</string>
     <string name="morphe_captions_languages_title">Language and translation</string>
@@ -725,7 +737,7 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <!-- layout.captions.copyTranscriptPatch -->
     <string name="morphe_captions_in_pip_title">Show captions in picture-in-picture</string>
     <string name="morphe_copy_transcript_title">Copy transcript</string>
-    <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language of the captions</string>
+    <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language the panel opens with. Long press the button to change the options and language of one copy</string>
     <string name="morphe_copy_transcript_copied">Transcript copied to clipboard</string>
     <string name="morphe_copy_transcript_empty">No transcript available</string>
     <string name="morphe_copy_transcript_error">Could not copy transcript</string>
@@ -733,6 +745,10 @@ To access Settings, enable the Settings button via General → Toolbar → Show 
     <string name="morphe_copy_transcript_shorts_flyout_summary">Adds a Copy transcript item to the menus of Shorts</string>
     <string name="morphe_copy_transcript_timestamps_title">Include timestamps</string>
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
+    <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
+    <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
+    <string name="morphe_copy_transcript_language_title">Language</string>
+    <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 
     <!-- layout.captions.preferredCaptionLanguagePatch -->
     <string name="morphe_preferred_caption_language_title">Preferred caption language</string>
@@ -865,7 +881,7 @@ Changes include:
 
     <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
     <string name="morphe_disable_auto_feed_refresh_title">Disable auto feed refresh</string>
-    <string name="morphe_disable_auto_feed_refresh_summary">Prevents feeds from refreshing automatically after they become outdated</string>
+    <string name="morphe_disable_auto_feed_refresh_summary">Prevents the Home and Subscriptions feeds from refreshing automatically after they become outdated</string>
     <string name="morphe_disable_home_button_feed_refresh_title">Disable Home button feed refresh</string>
     <string name="morphe_disable_home_button_feed_refresh_summary">Prevents the Home feed from refreshing when the Home button is tapped twice. The feed is only scrolled to the top</string>
 
@@ -1024,6 +1040,9 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_live_streams_title">Hide live streams</string>
     <string name="morphe_hide_live_streams_summary">Hides videos that are live now in the home feed and search results</string>
     <string name="morphe_hide_medical_panels_title">Hide medical panels</string>
+    <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+    <string name="morphe_hide_members_only_videos_title">Hide \'Members only\' videos</string>
+    <string name="morphe_hide_members_only_videos_summary">Hides videos with the \'Members only\' badge of channel memberships in the feeds, channel pages and related videos, and the \'Members only\' chip of the channel filter bar</string>
     <string name="morphe_hide_mix_playlists_title">Hide mix playlists</string>
     <string name="morphe_hide_movies_section_title">Hide movies section</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1095,8 +1114,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_join_button_title">Hide Join button</string>
     <string name="morphe_hide_links_preview_title">Hide links preview</string>
     <string name="morphe_hide_links_preview_summary">Hides the clickable web links in the channel header</string>
-    <string name="morphe_hide_members_only_chip_title">Hide \'Members only\' chip</string>
-    <string name="morphe_hide_members_only_chip_summary">Hides the \'Members only\' chip in the channel filter bar and selects the \'Public\' chip</string>
     <string name="morphe_hide_members_shelf_title">Hide members shelf</string>
     <string name="morphe_hide_members_shelf_summary">Hides the list of channel members</string>
     <string name="morphe_hide_posts_shelf_title">Hide posts shelf</string>
@@ -1821,6 +1838,8 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_video_action_bar_layout_entry_3">Minimal</string>
     <string name="morphe_video_action_bar_layout_entry_4">Classic Two-Rows</string>
     <string name="morphe_video_action_bar_layout_user_dialog_message">Limitation: Classic layouts revert to old style \'More videos\' overlay</string>
+    <string name="morphe_show_full_video_title_title">Show full video title</string>
+    <string name="morphe_show_full_video_title_summary">Shows long video titles below the player on two lines instead of one</string>
 
     <!-- misc.gms.accountCredentialsInvalidTextPatch -->
     <string name="microg_offline_account_login_error">If you recently changed your account login details, then uninstall and reinstall MicroG</string>
@@ -1948,9 +1967,21 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_native_snackbar_title">Show messages in YouTube snackbar</string>
     <string name="morphe_native_snackbar_summary">Morphe messages, such as the confirmation of a player button, are shown in the YouTube snackbar instead of a popup</string>
     <string name="morphe_restore_old_settings_menus_title">Restore old YouTube settings screen</string>
-    <string name="morphe_settings_screen_02_dearrow_title" translatable="false">DeArrow</string>
     <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
+    <string name="morphe_seekbar_screen_summary">Customize the appearance and behavior of the video progress bar</string>
     <string name="morphe_settings_screen_08_swipe_controls_title">Swipe controls</string>
+    <string name="morphe_swipe_controls_screen_summary">Swipe on the video player to change the brightness, volume and speed, or to seek</string>
+    <string name="morphe_gestures_screen_title">Gestures</string>
+    <string name="morphe_video_speed_category_title">Playback speed</string>
+    <string name="morphe_player_fullscreen_category_title">Fullscreen</string>
+    <string name="morphe_player_autoplay_category_title">Autoplay and loop</string>
+    <string name="morphe_player_background_category_title">Background playback</string>
+    <string name="morphe_player_end_screen_category_title">End screen</string>
+    <string name="morphe_player_components_category_title">Player components</string>
+    <string name="morphe_feed_thumbnails_category_title">Thumbnails</string>
+    <string name="morphe_feed_video_menu_category_title">Video menu</string>
+    <string name="morphe_feed_posts_category_title">Posts</string>
+    <string name="morphe_feed_playlists_category_title">Playlists</string>
     <string name="morphe_shorts_player_screen_title">Shorts player</string>
     <string name="morphe_shorts_player_screen_summary">Choose which components appear in the Shorts player</string>
 

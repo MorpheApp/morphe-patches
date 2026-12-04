@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Ketik OK untuk membuka Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Klien lalai</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Gunakan QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Gunakan QuackJS sebagai ganti yt-dlp-ejs (WebView) untuk deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriplet enjin JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kod JavaScript dijalankan dalam enjin JavaScript WebView (V8), sebelum JavaScript pemain dimuatkan
+
+Enjin hanya menyahkaburkan strim video pelanggan yang memerlukannya"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriplet enjin JavaScript gagal: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptlet halaman laman web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kod JavaScript dijalankan dalam halaman laman web yang dibuka oleh klien Web dan Mobile Web untuk mendapatkan sesi penstriman, apabila halaman mula dimuatkan
+
+Ralat boleh menghentikan penstriman video klien-klien ini"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Dijalankan sekali dalam setiap halaman, apabila halaman mula dimuatkan, sebelum pemain halaman
+// Ralat dipaparkan dalam notifikasi. Mulakan semula aplikasi selepas perubahan
+
+// Setkan nilai sebelum pemain halaman membacanya
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Bungkus fungsi halaman, seperti permintaan rangkaiannya
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Tukar data yang dibaca oleh halaman
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Jalankan kod setelah halaman dimuatkan. console.error dipaparkan dalam log debug
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriplet halaman laman web gagal: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Log masuk \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan log masuk berasingan. Ketik di sini untuk meneruskan</string>
@@ -401,6 +437,24 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_navigation_bar_screen_summary">Memilih butang yang akan muncul pada bar pandu arah bawah</string>
   <string name="morphe_toolbar_screen_title">Bar alatan</string>
   <string name="morphe_toolbar_screen_summary">Pilih komponen yang akan muncul pada bar alatan</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Kandungan</string>
+  <string name="morphe_settings_group_playback_title">Main balik</string>
+  <string name="morphe_settings_group_integrations_title">Integrasi</string>
+  <string name="morphe_settings_group_app_title">Apl</string>
+  <string name="morphe_comments_screen_title">Komen</string>
+  <string name="morphe_feed_screen_title">Suapan</string>
+  <string name="morphe_player_screen_title">Pemain</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Umum</string>
+  <string name="morphe_navigation_screen_title">Pandu arah</string>
+  <string name="morphe_privacy_screen_title">Privasi &amp; pautan</string>
+  <string name="morphe_morphe_settings_screen_title">Tetapan &amp; sandaran</string>
+  <string name="morphe_settings_search_bar_title">Tunjukkan bar carian dalam tetapan</string>
+  <string name="morphe_settings_search_bar_summary">Skrin tetapan memaparkan bar carian dengan butang Bahasa dan Mengenai, menggantikan nama tetapan dan butang carian</string>
+  <string name="morphe_video_quality_category_title">Kualiti</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Gambar</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 saat</string>
   <string name="morphe_duration_2s">2 saat</string>
@@ -421,13 +475,8 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_change_start_page_entry_subscriptions">Langganan</string>
   <string name="morphe_change_start_page_title">Laman mula</string>
   <string name="morphe_action_buttons_screen_title">Butang tindakan</string>
-  <string name="morphe_comments_screen_title">Komen</string>
-  <string name="morphe_feed_screen_title">Suapan</string>
   <string name="morphe_flyout_menu_screen_title">Menu flyout</string>
-  <string name="morphe_general_title">Umum</string>
   <string name="morphe_miniplayer_screen_title">Pemain mini</string>
-  <string name="morphe_player_screen_title">Pemain</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Penampilan</string>
   <string name="morphe_cancel">Batal</string>
   <string name="morphe_comments_screen_summary">Pilih komponen yang akan muncul dalam bahagian komen</string>

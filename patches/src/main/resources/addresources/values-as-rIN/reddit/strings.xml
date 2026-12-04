@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">শেষৰ অংশবোৰ সম্পূৰ্ণৰূপে গোলাকাৰ</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">শেষৰ অংশবোৰৰ কোণবোৰ গোলাকাৰ</string>
   <string name="morphe_glass_navigation_bar_search_button_title">সন্ধান বুটাম</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">ফোনত চাৰ্চ হৈছে নেভিগেচন বাৰৰ কাষৰ এটা গোল বুটাম। ইয়াক বাৰটোৰ ভিতৰত ৰাখিবলৈ, Edit navigation bar-ত Search যোগ কৰক</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">ছাৰ্চটো নেভিগেচন বাৰৰ কাষত থকা এটা গোলাকাৰ বুটাম, অথবা টেবলেটৰ ক্ষেত্ৰত চাইড ৰেলৰ তলত থাকে। ইয়াক বাৰৰ ভিতৰত ৰাখিবলৈ, Edit navigation bar-ত Search যোগ কৰক</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">সন্ধানটো হোমৰ একেবাৰে ওপৰত আছে</string>
   <string name="morphe_glass_navigation_bar_search_button_label">সন্ধান</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">লেবেলসমূহ দেখুওৱক</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">ডিফল্ট</string>
   <string name="morphe_view_count_entry_show">প্ৰদৰ্শন কৰক</string>
   <string name="morphe_view_count_entry_hide">লুকাই থওক</string>
+  <string name="morphe_hide_feed_post_username_title">ফীডত ব্যৱহাৰকাৰীৰ নাম লুকুৱাওক</string>
+  <string name="morphe_hide_feed_post_username_summary">ফীডৰ পোষ্টৰ হেডেৰত ব্যৱহাৰকাৰীৰ নাম আৰু পোষ্টৰ সময় লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">ফীডত ব্যৱহাৰকাৰীৰ অৱতাৰ লুকুৱাওক</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">ফীডৰ পোষ্টৰ হেডেৰত ব্যৱহাৰকাৰীৰ অৱতাৰ লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">ফিডবোৰত subreddit আইকনবোৰ লুকুৱাই ৰাখক</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">ফিডৰ পোষ্টবোৰৰ হেডৰত subreddit আইকনটো লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">ফিডবোৰত mod বেজবোৰ লুকুৱাই ৰাখক</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">ফিডৰ পোষ্টবোৰৰ হেডৰত মডেৰেটৰ আৰু এডমিন বেজবোৰ লুকুৱাই ৰাখে</string>
+  <string name="morphe_hide_feed_post_header_title">Subreddit ফিডসমূহত পষ্ট হেডাৰ লুকুৱাই ৰাখক</string>
+  <string name="morphe_hide_feed_post_header_summary">লেখক দেখুওৱা পষ্টবোৰৰ সম্পূৰ্ণ হেডাৰটো লুকুৱাই ৰাখে, য’ত মেনু বুটনেও অন্তৰ্ভুক্ত থাকে, যেনে subreddit ফিডসমূহত</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Award বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_post_award_button_summary">পোষ্ট আৰু মন্তব্যৰ পৰা এৱাৰ্ড বুটামটো লুকুৱায়</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">পূৰ্ণ-স্ক্ৰীন উত্তৰ</string>
   <string name="morphe_full_screen_reply_summary">উত্তৰবোৰ পুৰণি সম্পূৰ্ণ-স্ক্ৰীন এডিটৰত খোল যাৰ জৰিয়তে আপুনি যিটো মন্তব্যৰ উত্তৰ দিছে সেয়া দেখা যায়। সম্পূৰ্ণ মন্তব্যটো উদ্ধৃত কৰিবলৈ ইয়াৰ তলত থকা Quote-ত টেপ কৰক, অথবা তাৰ এটা অংশ বাছি লৈ উদ্ধৃত কৰক। তাত ইমেজ ক্ৰপিং উপলব্ধ নহয়</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">ৰিপোষ্ট বুটনে ডাউনলোড কৰে</string>
-  <string name="morphe_repost_button_download_summary">পোষ্টৰ তলত থকা ৰিপোষ্ট বুটনে এটা ট্যাপতে ছবি, ভিডিঅ\' বা গেলাৰী আইটেম ডাউনলোড কৰে। ৰিপোষ্ট এতিয়াও শেয়াৰ মেনুতো আছে</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">প্ৰথমটো কুইক বুটাম</string>
+  <string name="morphe_quick_button_1_summary">কমেন্ট বুটামটোৰ পিছত থকা দুটা বুটামৰ ভিতৰত প্ৰথমটো, যিটো এপটোত Repost হয়</string>
+  <string name="morphe_quick_button_2_title">দ্বিতীয়টো কুইক বুটাম</string>
+  <string name="morphe_quick_button_2_summary">কমেন্ট বুটামটোৰ পিছত থকা দুটা বুটামৰ ভিতৰত দ্বিতীয়টো, যিটো এপটোত Share হয়</string>
+  <string name="morphe_quick_button_entry_none">কোনোটি নহয় (লুকুৱাওক)</string>
+  <string name="morphe_quick_button_entry_repost">পুনৰপ্ৰকাশ কৰক</string>
+  <string name="morphe_quick_button_entry_share">শেয়াৰ কৰক</string>
+  <string name="morphe_quick_button_entry_download">ডাউনলোড কৰক</string>
+  <string name="morphe_quick_button_entry_copy_link">লিংক কপি কৰক</string>
+  <string name="morphe_quick_button_entry_copy_text">টেক্সট কপি কৰক</string>
+  <string name="morphe_quick_button_entry_award">পুৰস্কাৰ</string>
+  <string name="morphe_quick_button_entry_save">সংৰক্ষণ কৰক</string>
+  <string name="morphe_quick_button_entry_follow">পোষ্টটো অনুসৰণ কৰক</string>
+  <string name="morphe_quick_button_entry_hide">লুকুৱাওক</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">স্ক্ৰীনশ্বট পপ-আপটো নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_screenshot_popup_summary">স্ক্ৰীনশ্বট লওঁতে প্ৰদৰ্শিত হোৱা পপ-আপটো নিষ্ক্ৰিয় কৰে</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">১৮+ পোষ্ট খোলাৰ সময়ত পৰিপক্ক বিষয়বস্তুৰ সতৰ্কবাণী স্বয়ংক্ৰীয়ভাৱে গ্ৰহণ কৰে। ইয়াৰ বাবে Reddit ছেটিংছত পৰিপক্ক বিষয়বস্তু সক্ৰিয় কৰিব লাগিব</string>
   <string name="morphe_remove_notification_dialog_title">নটিফিকেচন পৰামৰ্শ ডায়েলগটো আঁতৰাওক</string>
   <string name="morphe_remove_notification_dialog_summary">এটা subreddit ভিজিট কৰোঁতে নোটিফিকেচন পৰামৰ্শ ডায়ালগটো স্বয়ংক্ৰিয়ভাৱে আঁতৰায়</string>
+  <string name="morphe_permanently_disable_nsfw_title">স্থায়ীভাৱে NSFW সমলসমূহ নিষ্ক্ৰিয় কৰক</string>
+  <string name="morphe_permanently_disable_nsfw_summary">সকলো একাউণ্ট আৰু বেনামী ব্ৰাউজিঙৰ বাবে NSFW সমল আৰু NSFW সন্ধানৰ ফলাফলসমূহ নিষ্ক্ৰিয় কৰে। এইটো পুনৰ ঘূৰাই আনিব নোৱাৰি</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"সকলো একাউণ্ট আৰু বেনামী ব্ৰাউজিঙৰ বাবে NSFW সমল আৰু NSFW সন্ধানৰ ফলাফলসমূহ নিষ্ক্ৰিয় কৰা হ'ব।
+
+এইটো এপৰ ভিতৰত বন্ধ কৰিব নোৱাৰি। কেৱল এপৰ ডেটা মচিলেহে ই পুনৰ সক্ৰিয় হয়।"</string>
+  <string name="morphe_nsfw_blocked_title">NSFW সমলসমূহ স্থায়ীভাৱে নিষ্ক্ৰিয় কৰা হৈছে</string>
+  <string name="morphe_nsfw_blocked_message">NSFW সমলসমূহ স্থায়ীভাৱে নিষ্ক্ৰিয় কৰা হোৱাৰ বাবে এই সমলটো উপলব্ধ নহয়।</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW সতৰ্কবাণী ডায়েলগটো আঁতৰাওক</string>
   <string name="morphe_remove_nsfw_dialog_summary">এটা subreddit ভিজিট কৰোঁতে NSFW সমলৰ সতৰ্কবাণী স্বয়ংক্ৰিয়ভাৱে গ্ৰহণ কৰে</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (প্ৰাথমিক)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (গৌণ)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (তৃতীয়)</string>
+  <string name="morphe_theme_wallpaper_title">ৱালপেপাৰৰ ৰং ব্যৱহাৰ কৰক</string>
+  <string name="morphe_theme_wallpaper_summary_off">বেকগ্ৰাউণ্ড আৰু একচেণ্ট ৰং আপোনাৰ ৱালপেপাৰৰ ৰংৰ সৈতে নিৰ্ধাৰণ কৰক</string>
+  <string name="morphe_theme_wallpaper_summary_on">থিমৰ ৰংবোৰ আপোনাৰ ৱালপেপাৰৰ সৈতে খাপ খায়</string>
+  <string name="morphe_theme_wallpaper_applied">থিমটো আপোনাৰ ৱালপেপাৰৰ ৰংত নিৰ্ধাৰণ কৰা হৈছে</string>
+  <string name="morphe_theme_material_you_strength_title">Material You ৰঙৰ শক্তি</string>
+  <string name="morphe_theme_material_you_strength_entry_light">হালকা</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">মধ্যম</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">তীব্ৰ</string>
   <string name="morphe_theme_entry_dark_pink">গাঢ় গোলাপী</string>
   <string name="morphe_theme_entry_dark_blue">গাঢ় নীলা</string>
   <string name="morphe_theme_entry_dark_green">গাঢ় সেউজী</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">হালকা কমলা</string>
   <string name="morphe_theme_entry_light_red">হালকা ৰঙা</string>
   <string name="morphe_theme_accent_title">একচেন্ট ৰং</string>
+  <string name="morphe_theme_accent_summary">লিঙ্ক, হাইলাইট, আপভোট আৰু ভৰ্তি বুটামসমূহ</string>
   <string name="morphe_theme_accent_color_title">কষ্টম একচেন্ট ৰং</string>
   <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অৰেন্জ আৰু ভৰ্তি বুটামৰ ৰং</string>
-  <string name="morphe_theme_dark_title">ডাৰ্ক থিম বেকগ্ৰাউণ্ড</string>
+  <string name="morphe_theme_dark_title">ডাৰ্ক থিম: মূল পটভূমি</string>
+  <string name="morphe_theme_dark_summary">ফীড, পোষ্ট আৰু মন্তব্যৰ পিছৰ অংশ</string>
   <string name="morphe_theme_dark_color_title">কষ্টম ডাৰ্ক বেকগ্ৰাউণ্ড</string>
   <string name="morphe_theme_dark_color_summary">ডাৰ্ক থিমৰ বেকগ্ৰাউণ্ড ৰং</string>
-  <string name="morphe_theme_dark_secondary_title">ডাৰ্ক থিমৰ গৌণ পটভূমি</string>
+  <string name="morphe_theme_dark_secondary_title">ডাৰ্ক থিম: বক্স আৰু বুটামসমূহ</string>
+  <string name="morphe_theme_dark_secondary_summary">চৰ্চাৰ ফিল্ড, বুটাম, কাৰ্ড আৰু অন্যান্য উচ্চ বক্সসমূহ</string>
   <string name="morphe_theme_dark_secondary_color_title">কষ্টম ডাৰ্ক গৌণ পটভূমি</string>
   <string name="morphe_theme_dark_secondary_color_summary">ডাৰ্ক থিমৰ চাৰ্চ ফিল্ড, বুটাম আৰু ৰাইজড বক্সসমূহ</string>
-  <string name="morphe_theme_light_title">লাইট থিম বেকগ্ৰাউণ্ড</string>
+  <string name="morphe_theme_light_title">লাইট থিম: মূল পটভূমি</string>
+  <string name="morphe_theme_light_summary">ফীড, পষ্ট আৰু কমেন্টৰ পিছত</string>
   <string name="morphe_theme_light_color_title">কষ্টম লাইট বেকগ্ৰাউণ্ড</string>
   <string name="morphe_theme_light_color_summary">লাইট থিমৰ বেকগ্ৰাউণ্ড ৰং</string>
-  <string name="morphe_theme_light_secondary_title">লাইট থিমৰ গৌণ পটভূমি</string>
+  <string name="morphe_theme_light_secondary_title">লাইট থিম: বক্স আৰু বুটামসমূহ</string>
+  <string name="morphe_theme_light_secondary_summary">চাৰ্চ ফিল্ড, বুটাম, কাৰ্ড আৰু অন্যান্য উচ্চ বক্সসমূহ</string>
   <string name="morphe_theme_light_secondary_color_title">কষ্টম লাইট গৌণ পটভূমি</string>
   <string name="morphe_theme_light_secondary_color_summary">লাইট থিমৰ চাৰ্চ ফিল্ড, বুটাম আৰু ৰাইজড বক্সসমূহ</string>
   <string name="morphe_theme_logo_title">Reddit লোগোৰ ৰং সলনি কৰক</string>

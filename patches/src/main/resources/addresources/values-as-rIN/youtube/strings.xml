@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">এই ভিডিঅ\'টোৰ বাবে Ask খুলিব পৰা নগ\'ল</string>
   <string name="morphe_ask_summarize_flyout_menu_title">ফ্লাইআউট মেনুলৈ Ask আইটেম যোগ কৰক</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">ফিড ফ্লাইআউট মেনুলৈ এটা ভিডিঅ\' সাৰাংশ আইটেম যোগ কৰে</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask ব্যৱহাৰ কৰিবলৈ এটা ছাইন-ইন কৰা একাউণ্টৰ প্ৰয়োজন।
-
-যিবোৰ দেশত Ask উপলব্ধ নহয়, তাত সাৰাংশ আৰু পৰামৰ্শ কৰা প্ৰশ্নবোৰ দেখুওৱা হয়, কিন্তু প্ৰশ্ন টাইপ কৰিব নোৱাৰি।"</string>
   <string name="morphe_ask_summarize_loading">ভিডিঅ\'টোৰ সাৰাংশ প্ৰস্তুত কৰা হৈছে...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">আপোনাৰ একাউণ্ট বা বৰ্তমানৰ দেশৰ বাবে Ask উপলব্ধ নহয়</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">তৃতীয় পক্ষৰ ডাউনলোড এপৰ সহায়ত ভিডিঅ\', পডকাস্ট বা গান ডাউনলোড কৰক</string>
   <string name="morphe_download_force_4k_summary">YouTube-এ এই ডিভাইচটোত প্লে কৰিব নোৱাৰিব বুলি সিদ্ধান্ত ল’লেও ই 1440p আৰু 4K ডাউনলোডৰ সুবিধা দিয়ে</string>
+  <string name="morphe_download_audio_language_title">পছন্দৰ ডাউনলোড অডিঅ’ ভাষা</string>
+  <string name="morphe_download_audio_language_summary">এই ভাষাত অডিঅ’ ট্ৰেক নথকা ভিডিঅ’বোৰৰ বাবে ডিফল্ট ট্ৰেকটো সংৰক্ষিত হ’ব</string>
+  <string name="morphe_download_audio_language_summary_default">ডাউনলোডবোৰত ভিডিঅ’টোৰ ডিফল্ট অডিঅ’ ট্ৰেকটো সংৰক্ষিত হ’ব</string>
+  <string name="morphe_download_audio_language_entry_default">ডিফল্ট অডিঅ’ ট্ৰেক</string>
   <string name="morphe_download_quality_about_title">১০৮০পি উপলব্ধ নহয়</string>
-  <string name="morphe_download_quality_about_summary">যদি ইন-এপ ডাউনলোডত ১০৮০পি উপলব্ধ নহয়, তেন্তে Miscellaneous ছেটিংছত \'Spoof device dimensions\' অন কৰক</string>
+  <string name="morphe_download_quality_about_summary">যদি ইন-এপ ডাউনলোডত 1080p উপলব্ধ নহয়, তেন্তে Advanced settings-ত \'Spoof device dimensions\' অন কৰক</string>
   <string name="morphe_export_download_failed">ভিডিঅ\'টো এক্সপোর্ট কৰিব পৰা নগ\'ল</string>
   <string name="morphe_export_download_folder_title">সংৰক্ষিত ভিডিঅ\'সমূহ এক্সপোর্ট কৰক</string>
   <string name="morphe_export_download_folder_summary">"ইন-এপ ডাউনলোড ফ্লাইআউট মেনু ব্যৱহাৰ কৰি ইন-এপত সংৰক্ষিত ভিডিঅ'সমূহ আপোনাৰ ডিভাইচ ষ্টোরেজলৈ এক্সপৰ্ট কৰক। এক্সপৰ্ট ফোল্ডাৰটো সলনি কৰিবলৈ ইয়াত টেপ কৰক
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">ভিডিঅ\'টো %s ত এক্সপোর্ট কৰা হৈছে</string>
   <string name="morphe_export_download_started">ভিডিঅ\' এক্সপোর্ট কৰা হৈছে</string>
   <string name="morphe_external_downloader_mark_watched_title">ডাউনলোডসমূহ চাইছে বুলি চিহ্নিত কৰক</string>
-  <string name="morphe_external_downloader_mark_watched_summary">বাহ্যিক ডাউনলোডারৰ দ্বাৰা ডাউনলোড কৰা ভিডিঅ\'সমূহ আপোনাৰ YouTube ৱাচ হিষ্টৰীত যোগ কৰা হয়</string>
+  <string name="morphe_external_downloader_mark_watched_summary">আপুনি ডাউনলোড কৰা ভিডিঅ\'সমূহ আপোনাৰ YouTube ৱাচ হিষ্টৰীলৈ যোগ কৰা হয়</string>
   <string name="morphe_external_downloader_overlay_button_title">প্লেয়াৰ অভাৰলে ডাউনলোড বুটাম দেখুৱাওক</string>
   <string name="morphe_external_downloader_overlay_button_summary">ভিডিঅ’ প্লেয়াৰত এটা বুটাম দেখুৱায় যিয়ে আপোনাৰ এক্সটার্ণেল ডাউনলোডাৰ খুলি দিয়ে</string>
   <string name="morphe_external_downloader_quick_audio">অডিঅ\'</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">লুপ ভিডিঅ\' মনত নাৰাখিব</string>
   <string name="morphe_do_not_remember_loop_video_summary">পিছৰ ভিডিঅ\'সমূহৰ বাবে লুপ ভিডিঅ\'ৰ বৰ্তমানৰ অৱস্থা সংৰক্ষণ হোৱাত বাধা দিয়ক</string>
   <string name="morphe_loop_video_title">লুপ ভিডিঅ\' সক্ৰিয় কৰক</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">মেনুসমূহত \'দেখাৰ পৰা চিহ্নিত কৰক\' দেখুৱাওক</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">ফিডৰ ভিডিঅ\'ৰ মেনুলৈ এটা আইটেম যোগ কৰে যাৰ দ্বাৰা ভিডিঅ\'টো নচলাইয়েই আপোনাৰ ৱাচ হিষ্টৰীলৈ যোগ কৰা হয়</string>
+  <string name="morphe_mark_as_watched_flyout_action">দেখাৰ পৰা চিহ্নিত কৰক</string>
+  <string name="morphe_mark_as_watched_done">দেখাৰ পৰা চিহ্নিত কৰা হৈছে</string>
+  <string name="morphe_mark_as_watched_failed">দেখাৰ পৰা চিহ্নিত কৰিব নোৱাৰিল</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">কিউ মুছক</string>
   <string name="morphe_native_playlist_queue_cleared">কিউ মচি পেলোৱা হৈছে</string>
@@ -426,6 +434,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">স্মুথ ছিকবাৰ সক্ৰিয় কৰক</string>
   <string name="morphe_smooth_seekbar_summary">ভিডিঅ’টো চলি থকাৰ সময়ত ছিকবাৰৰ প্ৰগতিটো প্ৰতি ছেকেণ্ডত এবাৰ জাপ মৰাৰ পৰিৱৰ্তে নিৰন্তৰভাৱে আগুৱাই যায়</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">জোনসমূহ</string>
+  <string name="morphe_swipe_seek_category_title">সন্ধান কৰিছে</string>
+  <string name="morphe_swipe_behavior_category_title">আচৰণ</string>
+  <string name="morphe_swipe_overlay_category_title">অভাৰ্লে</string>
   <string name="morphe_swipe_brightness_sensitivity_title">ব্ৰাইটনেছ সোৱাইপ চেণ্চিটিভিটি</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">বেছি মানৰ বাবে প্ৰতিটো ব্ৰাইটনেছ ষ্টেপৰ বাবে অধিক সোৱাইপৰ প্ৰয়োজন</string>
   <string name="morphe_swipe_change_video_title">ভিডিঅ’ সলনি কৰিবলৈ সোয়াইপ সক্ৰিয় কৰক</string>
@@ -565,7 +577,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">হোম বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"এয়া 'You' টেবৰো অন্তৰ্ভুক্ত কৰি নেভিগেচন বাৰটো সম্পূৰ্ণৰূপে লুকুৱাই ৰাখে।
 
-ছেটিংছত যাবলৈ, General → Toolbar → Show Settings button-ৰ জৰিয়তে ছেটিংছ বুটামটো সক্ৰিয় কৰক"</string>
+ছেটিংছত যাবলৈ, Navigation → Toolbar → Show Settings button-ৰ জৰিয়তে ছেটিংছ বুটামটো সক্ৰিয় কৰক"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">নতুন সমল্ড ডট লুকুৱাওক</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">নটিফিকেচন বুটামটো লুকুৱাওক</string>
@@ -630,8 +642,8 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_3">আনমিউট কৰিলে দেখুৱাওক</string>
   <string name="morphe_auto_captions_style_entry_4">মিউট কৰিলে দেখুৱাওক</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">অতিরিক্ত স্বয়ংক্ৰিয়-অনুবাদ ভাষাসমূহ</string>
-  <string name="morphe_auto_translate_additional_languages_summary">অটো-ট্ৰেন্সলেট মেনুলৈ অধিক ভাষা যোগ কৰে</string>
+  <string name="morphe_auto_translate_additional_languages_title">অতিরিক্ত অটো-ট্ৰেন্সলেট ভাষা</string>
+  <string name="morphe_auto_translate_additional_languages_summary">অটো-ট্ৰেন্সলেট মেনুতো অধিক ভাষা যোগ কৰে</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">ক্যাপচন কুকিজ</string>
   <string name="morphe_caption_cookies_summary">Timed Text API (Caption Data API) অনুৰোধবোৰত নিৰ্ধাৰণ কৰিবলগীয়া কুকিজ</string>
@@ -646,7 +658,6 @@ Second \"item\" text"</string>
 'কেপশ্বন কুকিজ' প্ৰদান কৰিব লাগিব"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">ক্যাপচন</string>
-  <string name="morphe_captions_screen_summary">স্বয়ংক্ৰিয় কেপচন আৰু কেপচন কুকিজসমূহ পৰিচালনা কৰক</string>
   <string name="morphe_captions_advanced_title">উন্নত</string>
   <string name="morphe_captions_advanced_summary">কুকি আৰু ট্ৰান্সক্ৰিপ্ট বিকল্পসমূহ</string>
   <string name="morphe_captions_languages_title">ভাষা আৰু অনুবাদ</string>
@@ -657,7 +668,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">পিকচাৰ-ইন-পিকচাৰত কেপচন দেখুৱাওক</string>
   <string name="morphe_copy_transcript_title">ট্ৰেন্সক্ৰিপ্ট কপি কৰক</string>
-  <string name="morphe_copy_transcript_summary">ট্ৰেন্সক্ৰিপ্ট পেনেললৈ এটা বুটাম যোগ কৰে যিয়ে কেপশ্যনৰ ভাষাত থকা ট্ৰেন্সক্ৰিপ্টটো কপি কৰে</string>
+  <string name="morphe_copy_transcript_summary">ট্ৰান্সক্ৰিপ্ট পেনেলত এটা বুটাম যোগ কৰে যিয়ে পেনেলটো খোলা হোৱা ভাষাতে ট্ৰান্সক্ৰিপ্টটো কপি কৰে। এটা কপিৰ বিকল্প আৰু ভাষা সলনি কৰিবলৈ বুটামটোত লং প্ৰেছ কৰক</string>
   <string name="morphe_copy_transcript_copied">ট্ৰান্সক্ৰিপ্টটো ক্লিপবৰ্ডলৈ কপি কৰা হৈছে</string>
   <string name="morphe_copy_transcript_empty">কোনো ট্ৰান্সক্ৰিপ্ট উপলব্ধ নহয়</string>
   <string name="morphe_copy_transcript_error">ট্ৰেন্সক্ৰিপ্ট কপি কৰিব পৰা নগ’ল</string>
@@ -665,9 +676,12 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts-ৰ মেনুসমূহত এটা Copy transcript আইটেম যোগ কৰে</string>
   <string name="morphe_copy_transcript_timestamps_title">টাইমষ্টেম্পসমূহ অন্তৰ্ভুক্ত কৰক</string>
   <string name="morphe_copy_transcript_timestamps_summary">কপি কৰা ট্ৰান্সক্ৰিপ্টৰ প্ৰতিটো শাৰী ইয়াৰ সময়ৰ সৈতে আৰম্ভ হয়</string>
+  <string name="morphe_copy_transcript_chapters_title">অধ্যায়সমূহ অন্তৰ্ভুক্ত কৰক</string>
+  <string name="morphe_copy_transcript_chapters_summary">কপি কৰা এটা ট্ৰানস্ক্ৰিপ্টত ইয়াৰ লাইনসমূহৰ আগত প্ৰতিটো অধ্যায়ৰ শিৰোনাম থাকে</string>
+  <string name="morphe_copy_transcript_language_title">ভাষা</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">পছন্দৰ কেপশ্বন ভাষা</string>
-  <string name="morphe_preferred_caption_language_summary">প্ৰতিটো ভিডিঅ\'ৰ বাবে স্বয়ংক্ৰিয়ভাৱে এটা কেপচন ভাষা নিৰ্বাচন কৰে</string>
+  <string name="morphe_preferred_caption_language_title">পছন্দৰ কেপচন ভাষা</string>
+  <string name="morphe_preferred_caption_language_summary">প্ৰতিটো ভিডিঅ\'ৰ বাবে স্বয়ংক্রিয়ভাৱে এটা কেপচন ভাষা নিৰ্বাচন কৰে</string>
   <string name="morphe_preferred_caption_language_entry_off">বন্ধ</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">কিছুমান কেপচন অনুবাদ উপলব্ধ নহয়। উপলব্ধ কেপচনসমূহ দেখুৱা হৈছে।</string>
@@ -790,7 +804,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">মন্তব্য</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">অটো ফিড ৰিফ্ৰেছ নিষ্ক্ৰীয় কৰক</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ফিডবোৰ পুৰণি হোৱাৰ পিছত স্বয়ংক্ৰিয়ভাৱে ৰিফ্ৰেছ হোৱাত বাধা দিয়ে</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Home আৰু Subscriptions ফিডবোৰ পুৰণি হোৱাৰ পিছত স্বয়ংক্ৰিয়ভাৱে ৰিফ্ৰেছ হোৱাত বাধা দিয়ে</string>
   <string name="morphe_disable_home_button_feed_refresh_title">হোম বুটামৰ ফিড ৰিফ্ৰেছ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">হোম বুটামটো দুবাৰ টেপ কৰিলে হোম ফিডটো ৰিফ্ৰেছ হোৱাত বাধা দিয়ে। ফিডটো কেৱল একেবাৰে ওপৰলৈ স্ক্ৰল হয়</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +955,9 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_live_streams_title">লাইভ ষ্ট্ৰীমসমূহ লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_live_streams_summary">হোম ফিড আৰু সন্ধানৰ ফলাফলত বৰ্তমান লাইভ থকা ভিডিঅ\'সমূহ লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_medical_panels_title">চিকিৎসা প্যানেলসমূহ লুকুৱাওক</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'সদস্যৰ বাবেহে\' ভিডিঅ\'সমূহ লুকুৱাওক</string>
+  <string name="morphe_hide_members_only_videos_summary">ফিড, চেনেলৰ পৃষ্ঠা আৰু সম্পৰ্কীয় ভিডিঅ\'ত চেনেল সদস্যপদৰ \'সদস্যৰ বাবেহে\' বেজ থকা ভিডিঅ\'সমূহ আৰু চেনেল ফিল্টাৰ বাৰৰ \'সদস্যৰ বাবেহে\' চিপটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_mix_playlists_title">মিক্স প্লেলিষ্টবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_movies_section_title">চিনেমাৰ বিভাগটো লুকুৱাওক</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1028,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_join_button_title">Join বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_links_preview_title">লিঙ্কৰ প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_links_preview_summary">চেনেলৰ হেডাৰত থকা ক্লিক কৰিব পৰা ৱেব লিংকবোৰ লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_members_only_chip_title">\'কেৱল সদস্যসকলৰ বাবে\' চিপটো লুকুৱাওক</string>
-  <string name="morphe_hide_members_only_chip_summary">চেনেল ফিল্টাৰ বাৰত \'কেৱল সদস্যসকলৰ বাবে\' চিপটো লুকুৱাই দিয়ে আৰু \'ৰাজহুৱা\' চিপটো নিৰ্বাচন কৰে</string>
   <string name="morphe_hide_members_shelf_title">মেম্বাৰ শ্বেল্ফটো লুকুৱাওক</string>
   <string name="morphe_hide_members_shelf_summary">চেনেলৰ সদস্যৰ তালিকাখন লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_posts_shelf_title">পোষ্ট শ্বেল্ফটো লুকুৱাওক</string>
@@ -1671,6 +1686,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_video_action_bar_layout_entry_3">মিনিমেল</string>
   <string name="morphe_video_action_bar_layout_entry_4">ক্লাছিক দুটা সাৰি</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">সীমাবদ্ধতা: ক্লাছিক লেআউটবোৰ পুৰণি শৈলীৰ \'অধিক ভিডিঅ\' অভাৰলেয়লৈ উভতি যায়</string>
+  <string name="morphe_show_full_video_title_title">সম্পূৰ্ণ ভিডিঅ\'ৰ শিৰোনাম দেখুৱাওক</string>
+  <string name="morphe_show_full_video_title_summary">প্লেয়াৰটোৰ তলত দীঘল ভিডিঅ\'ৰ শিৰোনামবোৰ এটাৰ পৰিৱৰ্তে দুটা শাৰীত দেখুৱায়</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">যদি আপুনি শেহতীয়াকৈ আপোনাৰ একাউণ্টৰ লগ-ইন সবিশেষ পৰিৱৰ্তন কৰিছে, তেন্তে MicroG আন-ইনষ্টল কৰি পুনৰ ইনষ্টল কৰক</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1808,20 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_native_snackbar_summary">প্লেয়াৰ বুটামৰ নিশ্চিতকৰণৰ দৰে Morphe বাৰ্তাসমূহ পপ-আপৰ পৰিৱৰ্তে YouTube snackbar-ত দেখুৱা হয়</string>
   <string name="morphe_restore_old_settings_menus_title">পুৰণি YouTube ছেটিংছ স্ক্ৰীনটো পুনৰুদ্ধাৰ কৰক</string>
   <string name="morphe_settings_screen_07_seekbar_title">ছিকবাৰ (Seekbar)</string>
+  <string name="morphe_seekbar_screen_summary">ভিডিঅ\' প্ৰগ্ৰেছ বাৰৰ ৰূপ আৰু ব্যৱহাৰ কাস্টমাইজ কৰক</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">চুইপ নিয়ন্ত্ৰণ</string>
+  <string name="morphe_swipe_controls_screen_summary">brightness, volume আৰু speed সলনি কৰিবলৈ বা seek কৰিবলৈ ভিডিঅ\' প্লেয়াৰত সোয়াইপ কৰক</string>
+  <string name="morphe_gestures_screen_title">জেচ্চাৰ</string>
+  <string name="morphe_video_speed_category_title">প্লেবেকৰ গতি</string>
+  <string name="morphe_player_fullscreen_category_title">ফুলস্ক্ৰীন</string>
+  <string name="morphe_player_autoplay_category_title">অটোপ্লে আৰু লুপ</string>
+  <string name="morphe_player_background_category_title">বেকগ্ৰাউণ্ড প্লেবেক</string>
+  <string name="morphe_player_end_screen_category_title">এণ্ড স্ক্ৰীন</string>
+  <string name="morphe_player_components_category_title">প্লেয়াৰৰ উপাদানসমূহ</string>
+  <string name="morphe_feed_thumbnails_category_title">থাম্বনেইলসমূহ</string>
+  <string name="morphe_feed_video_menu_category_title">ভিডিঅ’ মেনু</string>
+  <string name="morphe_feed_posts_category_title">এই চেনেলৰ কোনো পোষ্ট মিলা নাই</string>
+  <string name="morphe_feed_playlists_category_title">প্লেলিষ্টসমূহ</string>
   <string name="morphe_shorts_player_screen_title">Shorts প্লেয়াৰ</string>
   <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়াৰত কোনবোৰ উপাদান দেখা যাব সেইটো বাছনি কৰক</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

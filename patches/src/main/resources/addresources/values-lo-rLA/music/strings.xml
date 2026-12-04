@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">ເປີດໃຊ້ການສະຫຼັບສຽງ/ວິດີໂອ</string>
   <string name="morphe_music_enable_audio_video_switch_summary">ລອງປ່ຽນເວີຊັນຂອງແທຣັກສຽງ ແລະ ມິວສິກວິດີໂອທາງການ</string>
-  <string name="morphe_music_audio_video_switch_no_video">ບໍ່ພົບມິວສິກວິດີໂອສຳລັບເພງນີ້</string>
-  <string name="morphe_music_audio_video_switch_no_audio">ບໍ່ພົບເພງສຳລັບມິວສິກວິດີໂອນີ້</string>
   <string name="morphe_music_auto_song_version_title">ຫຼິ້ນເວີຊັນຂອງເພງສະເໝີ</string>
   <string name="morphe_music_auto_song_version_summary">ປ່ຽນວິດີໂອເພງທາງການໃນລາຍການຖັດໄປດ້ວຍເພງທີ່ກົງກັນ. ຕ້ອງເປີດການຕັ້ງຄ່າແອັບ \'ບໍ່ຫຼິ້ນວິດີໂອເພງ\'. ເພງທີ່ບໍ່ມີຄູ່ທີ່ກົງກັນຈະບໍ່ມີການປ່ຽນແປງ</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">ສະແດງປຸ່ມ Loop ແທນປຸ່ມ Shuffle ໃນການແຈ້ງເຕືອນສື່ ແລະ ໜ້າຈໍລັອກ</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">ເນື້ອເພງ</string>
+  <string name="morphe_advanced_screen_title">ຂັ້ນສູງ</string>
   <string name="morphe_music_app_language_title">ພາສາຂອງ YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">ພາສາຂອງລະບົບ</string>
   <string name="morphe_music_app_language_summary_unsupported">ຕ້ອງໃຊ້ Android 13 ຫຼື ໃໝ່ກວ່ານັ້ນ</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">ເຊື່ອງປ້າຍ \'ຮັບ Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">ເຊື່ອງໂປຣໂມຊັນ Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">ເຊື່ອງປຸ່ມປ່ຽນ ລະຫັດສຽງ / ວິດີໂອ</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">ເຊື່ອງຊັ້ນ \'ຂໍເພງ\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ເຊື່ອງປຸ່ມດາວໂຫຼດໃນລາຍການພອດແຄສ</string>
   <string name="morphe_music_hide_explore_shelf_title">ເຊື່ອງຊັ້ນ Explore</string>
   <string name="morphe_music_hide_filter_bar_title">ເຊື່ອງແຖບກັ່ນຕອງ</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">ແຜງເນື້ອເພງ</string>
   <string name="morphe_music_hide_new_from_shelf_title">ເຊື່ອງຊັ້ນ \'ຂອງໃໝ່ຈາກ\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">ເຊື່ອງຊັ້ນລາຍການເພງ</string>
-  <string name="morphe_music_hide_repeat_button_title">ເຊື່ອງປຸ່ມຫຼິ້ນຊ້ຳ</string>
-  <string name="morphe_music_hide_shuffle_button_title">ເຊື່ອງປຸ່ມສຸ່ມເພງ</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">ເຊື່ອງຊັ້ນ \'ໂທດ່ວນ\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">ເຊື່ອງພາກສ່ວນ \'ທ່ານອາດຈະມັກ\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">ເຊື່ອງຊັ້ນ \'ລາຍການດາວໂຫຼດຂອງທ່ານ\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">ເຊື່ອງປຸ່ມປ່ຽນ ລະຫັດສຽງ / ວິດີໂອ</string>
+  <string name="morphe_music_hide_repeat_button_title">ເຊື່ອງປຸ່ມຫຼິ້ນຊ້ຳ</string>
+  <string name="morphe_music_hide_shuffle_button_title">ເຊື່ອງປຸ່ມສຸ່ມເພງ</string>
   <string name="morphe_music_hide_comments_context_title">ເຊື່ອງຂໍ້ຄວາມບໍລິບົດ</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">ການຜ່ານສຽງ</string>
@@ -277,6 +279,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">ຕັ້ງຈຸດເລີ່ມຕົ້ນຂອງການລູບເປັນ %s</string>
   <string name="morphe_music_ab_loop_toast_end">ຕັ້ງຈຸດສິ້ນສຸດຂອງການລູບເປັນ %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">ລ້າງການວົນຊ້ຳແລ້ວ</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">ບໍ່ມີການປະສົມອັດຕະໂນມັດ</string>
+  <string name="morphe_music_no_automatic_mix_summary">ຫຼິ້ນເພງດຽວໂດຍລຳພັງ ແທນທີ່ຈະເລີ່ມການປະສົມ. ການປະສົມຈະຫຼິ້ນຫຼັງຈາກນັ້ນ ຖ້າເປີດການຫຼິ້ນອັດຕະໂນມັດໄວ້</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">ການເຮັດວຽກເມື່ອແຕະແທຣັກໃນລາຍການຫຼິ້ນ</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">ຫຼິ້ນລາຍການຫຼິ້ນ</string>
@@ -1006,14 +1011,29 @@ Second \"item\" text"</string>
   <string name="morphe_music_rim_brightness_title">ຄວາມສະຫວ່າງຂອງຂອບ</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <string name="morphe_music_tags">ແທັກ</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 ວິນາທີ</string>
+  <string name="morphe_crossfade_duration_150ms">150 ມິນລິວິນາທີ</string>
+  <string name="morphe_crossfade_duration_400ms">400 ມິນລິວິນາທີ</string>
+  <string name="morphe_crossfade_duration_600ms">600 ມິນລິວິນາທີ</string>
+  <string name="morphe_crossfade_duration_800ms">800 ມິນລິວິນາທີ</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade ໃນຂະນະທີ່ cast</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">ບໍ່ຮອງຮັບ Crossfade ໃນຂະນະທີ່ cast. ທ່ານຍັງສາມາດ cast ໄດ້, ແລະ ເພງຈະປ່ຽນໂດຍບໍ່ມີ crossfade ຈົນກວ່າທ່ານຈະຢຸດ cast.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Crossfade ເມື່ອເລື່ອນຫາ</string>
+  <string name="morphe_music_crossfade_on_seek_summary">ປັບໃຫ້ກົມກືນເຂົ້າໃນຕຳແໜ່ງໃໝ່ເມື່ອທ່ານເລື່ອນຫາ, ແທນທີ່ຈະຂ້າມໄປທັນທີ</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Fade out ເມື່ອຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">ຫຼຸດລະດັບສຽງລົງຢ່າງຄ່ອຍໆກ່ອນຈະຢຸດຊົ່ວຄາວ, ລວມທັງເມື່ອມີແອັບອື່ນເລີ່ມຫຼິ້ນສຽງ</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">ໄລຍະເວລາ Fade ຂອງການຢຸດຊົ່ວຄາວ ແລະ ຫຼິ້ນຕໍ່</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Fade in ເມື່ອຫຼິ້ນຕໍ່</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">ເພີ່ມລະດັບສຽງຂຶ້ນຢ່າງຄ່ອຍໆເມື່ອການຫຼິ້ນກັບມາເຮັດວຽກອີກຄັ້ງຫຼັງຈາກການຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_music_crossfade_seek_duration_title">ໄລຍະເວລາ Crossfade ໃນການເລື່ອນຫາ</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade ຈະຫຼິ້ນສອງເພງພ້ອມກັນ, ເຊິ່ງການ streaming ປັດຈຸບັນບໍ່ສາມາດເຮັດໄດ້. ມັນຕ້ອງການໃຫ້ເປີດ 'Spoof video streams' ດ້ວຍຄລາຍເອນ 'TV Simply'.
 
 ການເປີດ crossfade ຈະປ່ຽນການຕັ້ງຄ່າເຫຼົ່ານີ້ໃຫ້ທ່ານ. ແອັບຈະເລີ່ມຕົ້ນໃໝ່ເມື່ອທ່ານອອກຈາກການຕັ້ງຄ່າ."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">ເປີດໃຊ້</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">ຜູ້ໃຫ້ບໍລິການ PoToken ພາຍນອກ (PotHelper) ຈະບໍ່ຖືກນຳໃຊ້ໃນຂະນະທີ່ \'Spoof video streams\' ເປີດຢູ່.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ຕັ້ງຄ່າ crossfade</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade ຕ້ອງການແພັດຊ໌ \'Spoof video streams\'. ກະລຸນາແພັດຊ໌ແອັບອີກຄັ້ງໂດຍລວມເອົາມັນເຂົ້າໄປ.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">ສະແດງແທຣັກທີ່ກຳລັງຫຼິ້ນຢູ່ໃນໂປຣໄຟລ໌ Discord ຂອງທ່ານ</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence ຈະສະແດງແທຣັກທີ່ກຳລັງຫຼິ້ນຢູ່ເທິງໂປຣຟາຍ Discord ຂອງທ່ານ
 
 ຖ້າຕິດຕັ້ງແອັບ Discord ໃນອຸປະກອນນີ້, ມັນຈະສະແດງແທຣັກໃນບັນຊີທີ່ເຂົ້າສູ່ລະບົບຢູ່. ຖ້າບໍ່ດັ່ງນັ້ນ, ໃຫ້ເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Discord ຂອງທ່ານ
@@ -1051,10 +1071,30 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">ຂໍ້ຄວາມ</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">ເຄື່ອນໄຫວຄຳສັບທີ່ຊິງກްກັນຢ່າງນຸ້ມນວນ</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">ເນັ້ນແຕ່ລະຄຳສັບດ້ວຍການກວາດທີ່ນຸ້ມນວນ, ແສງສະຫວ່າງ, ແລະ ຍົກຂຶ້ນເລັກນ້ອຍໃນຂະນະທີ່ຮ້ອງ. ປິດເພື່ອປະຢັດແບັດເຕີຣີ ຫຼື ເພື່ອການເຕີມທີ່ຊັດເຈນໃນອຸປະກອນທີ່ຊ້າກວ່າ</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">ຫຼິ້ນໃນ YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">ກຳລັງຄົ້ນຫາໃນ YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">ບໍ່ພົບໃນ YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">ບໍ່ພົບລິ້ງ Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">ຫຼິ້ນໃນ YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">ກຳລັງຄົ້ນຫາໃນ YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">ບໍ່ພົບໃນ YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">ບໍ່ພົບລິ້ງຂອງ Spotify, Apple Music ຫຼື Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">ຄົ້ນຫາໃນພື້ນຫຼັງ</string>
+  <string name="morphe_music_background_audio_video_search_summary">ຊອກຫາເວີຊັນອື່ນຂອງແຕ່ລະແທຣັກໃນຂະນະທີ່ກຳລັງຫຼິ້ນ, ເພື່ອໃຫ້ການສະຫຼັບເຮັດໄດ້ໄວຂຶ້ນ ແລະ ຈຸດເທິງປຸ່ມສະຫຼັບຈະສະແດງວ່າພົບວິດີໂອເພງແລ້ວ. ຈະໃຊ້ຂໍ້ມູນ ແລະ ແບັດເຕີຣີຫຼາຍຂຶ້ນ</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">ຄົ້ນຫາຜ່ານ Wi-Fi ເທົ່ານັ້ນ</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">ການຄົ້ນຫາໃນພື້ນຫຼັງຈະຖືກຢຸດໄວ້ຊົ່ວຄາວເມື່ອໃຊ້ຂໍ້ມູນມືຖື. ການແຕະປຸ່ມສະຫຼັບຍັງຄົງສາມາດຄົ້ນຫາໄດ້</string>
+  <string name="morphe_music_audio_video_switch_versions">ເລືອກເວີຊັນ</string>
+  <string name="morphe_music_audio_video_switch_search_again">ຄົ້ນຫາອີກຄັ້ງ</string>
+  <string name="morphe_music_audio_video_switch_current_picture">ສະແດງວິດີໂອປັດຈຸບັນ</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">ບໍ່ສາມາດປ່ຽນເວີຊັນໃນຄິວປັດຈຸບັນໄດ້</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">ການຄວບຄຸມລະດັບສຽງອັດສະລິຍະ</string>
+  <string name="morphe_music_smart_loudness_summary">ເພີ່ມການຄວບຄຸມລະດັບສຽງອັດສະລິຍະເຂົ້າໃນເມນູຂອງເຄື່ອງຫຼິ້ນເພື່ອປ່ຽນເປົ້າໝາຍລະດັບສຽງ. ຈະບໍ່ມີຜົນໃນຂະນະທີ່ສະຕຣີມໄປຍັງລຳໂພງ Sonos ຫຼື ເມື່ອປິດການປັບລະດັບສຽງໃຫ້ສະໝ່ຳສະເໝີ</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">ເປົ້າໝາຍລະດັບສຽງ</string>
+  <string name="morphe_music_smart_loudness_max_gain">ການເພີ່ມສຽງສູງສຸດ</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">ການເພີ່ມສຽງທີ່ເກີນ +3 dB ອາດເຮັດໃຫ້ສຽງຜິດພ້ຽນ. ການເພີ່ມສຽງສູງສຸດໃນປັດຈຸບັນແມ່ນ +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">ຫຼຸດຜ່ອນການຜິດພ້ຽນຂອງສຽງໂດຍອັດຕະໂນມັດ</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">ຈຳກັດການເພີ່ມສຽງໄວ້ທີ່ +2 dB. ການເພີ່ມສຽງທີ່ສູງກວ່ານີ້ໂດຍບໍ່ມີຟັງຊັນນີ້ ຈະຕ້ອງໄດ້ຮັບການຢືນຢັນກ່ອນ</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">ເພີ່ມສຽງເພງທີ່ເບົາໃຫ້ສູງເຖິງ +%1$d dB ຫຼື ບໍ່? ສ່ວນທີ່ສຽງດັງຈະຖືກບີບອັດ ແລະ Crossfade ຈະຈຳກັດເພງທີ່ທັບຊ້ອນກັນ, ແຕ່ສຽງຍັງອາດຈະເກີດການຕັດ ແລະ ຜິດພ້ຽນໄດ້.</string>
 </resources>

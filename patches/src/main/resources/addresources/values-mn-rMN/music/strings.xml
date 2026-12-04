@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Аудио/видео шилжүүлэгчийг идэвхжүүлэх</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Аудио трекий хувилбар болон албан ёсны хөгжмийн клипийг шилжүүлж үзэх</string>
-  <string name="morphe_music_audio_video_switch_no_video">Энэ дууны хөгжмийн бичлэг олдсонгүй</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Энэ хөгжмийн бичлэгт зориулсан дуу олдсонгүй</string>
   <string name="morphe_music_auto_song_version_title">Үргэлж дууны хувилбарыг тоглуулах</string>
   <string name="morphe_music_auto_song_version_summary">Дарааллын албан ёсны хөгжмийн бичлэгүүдийг тохирох дуугаар сольж солино. Үүний тулд апп-ын \'Хөгжмийн бичлэгүүдийг тоглуулахгүй\' гэсэн тохиргоо идэвхтэй байх шаардлагатай. Яг таарсан хувилбаргүй дуунууд өөрчлөгдөөгүй хэвээр үлдэнэ</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Медиа мэдэгдэл болон түгжээтэй дэлгэц дээр Санамсаргүй тоглуулах товчны оронд Давтах товчийг харуулна</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Дууны үг</string>
+  <string name="morphe_advanced_screen_title">Ахисан түвшний</string>
   <string name="morphe_music_app_language_title">YouTube Music-ийн хэл</string>
   <string name="morphe_music_app_language_summary_default">Системийн хэл</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 эсвэл түүнээс дээш хувилбар шаардлагатай</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Music Premium авах\' шошгыг нуух</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Music Premium-ийн сурталчилгааг нуух</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео шилжүүлэгчийг нуух</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'Хөгжим хүсэх\' тавилтыг нуух</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Подкаст шоуны Татах товчийг нууна</string>
   <string name="morphe_music_hide_explore_shelf_title">Хайгуурын хэсгийг нуух</string>
   <string name="morphe_music_hide_filter_bar_title">Шүүлтүүрийн хэсгийг нуух</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Дууны үгний хэсэг</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'Шинэ\' тавиурыг нуух</string>
   <string name="morphe_music_hide_playlist_shelves_title">Playlist-ийн талбайг нуух</string>
-  <string name="morphe_music_hide_repeat_button_title">Давтах товчийг нуух</string>
-  <string name="morphe_music_hide_shuffle_button_title">Холих товчийг нуух</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\"Хурдан залгах\" талбайг нуух</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'Танд бас таалагдаж магадгүй\' хэсгийг нуух</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'Таны татаж авсан файлууд\' хэсгийг нуух</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео шилжүүлэгчийг нуух</string>
+  <string name="morphe_music_hide_repeat_button_title">Давтах товчийг нуух</string>
+  <string name="morphe_music_hide_shuffle_button_title">Холих товчийг нуух</string>
   <string name="morphe_music_hide_comments_context_title">Контекст зурвасыг нуух</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
@@ -277,6 +279,9 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_ab_loop_toast_start">Давталтын эхлэлийг %s хэсэгт тохирууллаа</string>
   <string name="morphe_music_ab_loop_toast_end">Давталтын төгсгөлийг %s хэсэгт тохирууллаа</string>
   <string name="morphe_music_ab_loop_toast_cleared">Давталтыг цуцалсан</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Автомат хольцгүй</string>
+  <string name="morphe_music_no_automatic_mix_summary">Хольц эхлүүлэхгүйгээр ганц дууг тусад нь тоглууна. Автомат тоглуулалт асаалттай бол түүний дараа хольц тоглогдоно</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Плейлистийн трек дээр товслох үйлдэл</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Плейлистийг тоглуулах</string>
@@ -1029,7 +1034,6 @@ Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог а
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ийг тохируулах</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-д \'Spoof video streams\' патч шаардлагатай. Аппликейшнийг уг патчтойгоор дахин патлаарай.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Тоглож буй дуулалгаа Discord профайл дээрээ харуулах</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence нь таны Discord профайл дээр тоглогож буй трекийг харуулна
 
 Хэрэв энэ төхөөрөмж дээр Discord аппликейшн суурилуулсан бол нэвтэрсэн хаяг дээр трекийг харуулна. Үгүй бол Discord хаягаараа нэвтэрнэ үү
@@ -1067,10 +1071,30 @@ Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог а
   <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Синхрончлогдсон үгсийг зөөлөн хөдөлгөөнтэй болгох</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Дуулж буй үг бүрийг зөөлөн гэрэлтүүлж, тодотгоно. Баттерей хэмнэх эсвэл удаан төхөөрөмж дээр илүү тод харуулахын тулд унтраагаарай</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Music дээр тоглуулах</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Music-ээс хайж байна</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Music дээр олдсонгүй</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify холбоос олдсонгүй</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music дээр тоглуулах</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music-ээс хайж байна</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music-ээс олдсонгүй</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music эсвэл Deezer холбоос олдсонгүй</string>
+  <string name="morphe_music_background_audio_video_search_title">Ард фон дээр хайх</string>
+  <string name="morphe_music_background_audio_video_search_summary">Дуу тоглогдож байх хооронд тухайн трекийн нөгөө хувилбарыг хайх бөгөөд ингэснээр шилжих хугацааг хурдасгаж, шилжүүлэгч дээрх цэг нь хөгжмийн видео олдсоныг илтгэнэ. Илүү их дата болон батерей зарцуулна</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Зөвхөн Wi-Fi дээр хайх</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Мобайл дата дээр ард фон дээр хайх функц түр зогсно. Шилжүүлэгч дээр дарахад хайлт хийгдэнэ</string>
+  <string name="morphe_music_audio_video_switch_versions">Хувилбараа сонгоно уу</string>
+  <string name="morphe_music_audio_video_switch_search_again">Дахин хайх</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Одоогийн видеог харуулах</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Одоогийн дарааллын хувилбарыг сольж чадсангүй</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Дууны чангаршлын ухаалаг хяналт</string>
+  <string name="morphe_music_smart_loudness_summary">Дууны чангаршлын зорилтот түвшинг өөрчлөх ухаалаг хяналтыг тоглуулагчийн цэсэнд нэмнэ. Sonos чанга яригчаар дамжуулах эсвэл чангаршлыг хэвийнжүүлэлтийг идэвхгүй болгосон үед нөлөөлөхгүй</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Чангаршлын зорилтот түвшин</string>
+  <string name="morphe_music_smart_loudness_max_gain">Хамгийн их нэмэгдэл</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d дБ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 дБ-ээс дээш нэмэгдэл нь дууг гажууруулж болзошгүй. Одоогийн хамгийн их нэмэгдэл нь +%1$d дБ байна</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Гажууралтыг автоматаар бууруулах</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Нэмэгдлийг +2 дБ-ээр хязгаарлана. Үүнийгүйгээр илүү их нэмэгдэл хийхэд баталгаашалт шаардлагатай</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Нам дууг +%1$d дБ хүртэл нэмэх үү? Чанга хэсгүүдийг шахаж, Crossfade нь давхцаж буй трекүүдийг хязгаарлах боловч аудиог clipping хийж, гажууруулах магадлалтай хэвээр байна.</string>
 </resources>

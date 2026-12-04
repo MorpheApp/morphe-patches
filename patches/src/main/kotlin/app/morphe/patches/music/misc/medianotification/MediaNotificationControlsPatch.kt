@@ -8,7 +8,7 @@
 
 package app.morphe.patches.music.misc.medianotification
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -37,7 +37,7 @@ val mediaNotificationControlsPatchMusic = mediaNotificationControlsPatch(
         // Shuffle and loop are custom actions of the media session. Only a few custom actions
         // fit in the media controls and shuffle is listed before loop, so the loop button
         // only shows if the shuffle action is not shown.
-        ShuffleActionShownFingerprint.method.addInstructionsWithLabels(
+        ShuffleActionShownFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->hideShuffleAction()Z

@@ -19,7 +19,7 @@ import app.morphe.extension.reddit.patches.FullScreenReplyPatch;
 import app.morphe.extension.reddit.patches.HidePostButtonsPatch;
 import app.morphe.extension.reddit.patches.HideRelatedPostsSectionPatch;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch;
-import app.morphe.extension.reddit.patches.RepostButtonDownloadPatch;
+import app.morphe.extension.reddit.patches.QuickButtonsPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -36,7 +36,7 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
     @Override
     public boolean getSettingsStatus() {
         return HidePostButtonsPatch.isPatchIncluded() ||
-                RepostButtonDownloadPatch.isPatchIncluded() ||
+                QuickButtonsPatch.isPatchIncluded() ||
                 FlipPostActionBarPatch.isPatchIncluded() ||
                 DisablePostDetailSwipePatch.isPatchIncluded() ||
                 SwipeUpForCommentsPatch.isPatchIncluded() ||
@@ -101,10 +101,14 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
             }
         }
 
-        if (RepostButtonDownloadPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
+        if (QuickButtonsPatch.isPatchIncluded()) {
+            group.addPreference(new CustomDialogListPreference(
                     context,
-                    Settings.REPOST_BUTTON_DOWNLOAD
+                    Settings.QUICK_BUTTON_1
+            ));
+            group.addPreference(new CustomDialogListPreference(
+                    context,
+                    Settings.QUICK_BUTTON_2
             ));
         }
 

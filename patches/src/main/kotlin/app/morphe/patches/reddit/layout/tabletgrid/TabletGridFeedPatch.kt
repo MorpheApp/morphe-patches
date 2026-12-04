@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.tabletgrid
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -82,7 +81,7 @@ val tabletGridFeedPatch = patch(
                 }
             }.joinToString("\n")
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     move-object/from16 v0, ${listRegister(FEED_TYPE_CLASS)}

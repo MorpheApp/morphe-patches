@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView を最新バージョンに更新するまで、ビデオ
   <string name="morphe_spoof_video_streams_client_type_title">デフォルトのクライアント</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS を使用する</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">難読化解除に yt-dlp-ejs (WebView) の代わりに QuackJS を使用する</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScriptエンジン・スクリプトレット</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"プレイヤーのJavaScriptが読み込まれる前に、WebView (V8) のJavaScriptエンジンで実行されるJavaScriptコードです
+
+エンジンは、必要とするクライアントのビデオストリームのみを難読化解除します"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScriptエンジン・スクリプトレットが失敗しました: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">ウェブサイトページのスクリプトレット</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"WebおよびモバイルWebクライアントがストリーミングセッションを取得するために開くウェブサイトページにおいて、ページの読み込み開始時に実行されるJavaScriptコードです
+
+エラーが発生すると、これらのクライアントのビデオストリームが停止する可能性があります"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// 各ページで、ページの読み込み開始時、かつページのプレイヤーが起動する前に1回実行されます
+// エラーはトーストに表示されます。変更後はアプリを再起動してください
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">ウェブサイトページのスクリプトレットに失敗しました: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" ログイン</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" では別途ログインが必要です。こちらをタップして続行してください</string>
@@ -403,6 +439,24 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_navigation_bar_screen_summary">画面最下部のバーであるナビゲーション バーに表示するボタンを設定します</string>
   <string name="morphe_toolbar_screen_title">ツールバー</string>
   <string name="morphe_toolbar_screen_summary">ツールバーに表示するコンポーネントを設定します</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">コンテンツ</string>
+  <string name="morphe_settings_group_playback_title">再生</string>
+  <string name="morphe_settings_group_integrations_title">連携</string>
+  <string name="morphe_settings_group_app_title">アプリ</string>
+  <string name="morphe_comments_screen_title">コメント</string>
+  <string name="morphe_feed_screen_title">フィード</string>
+  <string name="morphe_player_screen_title">プレーヤー</string>
+  <string name="morphe_video_screen_title">動画</string>
+  <string name="morphe_general_title">その他</string>
+  <string name="morphe_navigation_screen_title">ナビゲーション</string>
+  <string name="morphe_privacy_screen_title">プライバシー &amp; リンク</string>
+  <string name="morphe_morphe_settings_screen_title">設定 &amp; バックアップ</string>
+  <string name="morphe_settings_search_bar_title">設定に検索バーを表示</string>
+  <string name="morphe_settings_search_bar_summary">設定画面に、設定名と検索ボタンの代わりに、言語ボタンと概要ボタンを備えた検索バーが表示されます</string>
+  <string name="morphe_video_quality_category_title">画質</string>
+  <string name="morphe_video_audio_category_title">オーディオ</string>
+  <string name="morphe_video_picture_category_title">写真</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 秒</string>
   <string name="morphe_duration_2s">2 秒</string>
@@ -423,13 +477,8 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_change_start_page_entry_subscriptions">登録チャンネル</string>
   <string name="morphe_change_start_page_title">スタート画面</string>
   <string name="morphe_action_buttons_screen_title">アクション ボタン</string>
-  <string name="morphe_comments_screen_title">コメント</string>
-  <string name="morphe_feed_screen_title">フィード</string>
   <string name="morphe_flyout_menu_screen_title">フライアウト メニュー</string>
-  <string name="morphe_general_title">その他</string>
   <string name="morphe_miniplayer_screen_title">ミニプレーヤー</string>
-  <string name="morphe_player_screen_title">プレーヤー</string>
-  <string name="morphe_video_screen_title">動画</string>
   <string name="morphe_appearance_title">外観</string>
   <string name="morphe_cancel">キャンセル</string>
   <string name="morphe_comments_screen_summary">コメント セクションに表示するコンポーネントを設定します</string>

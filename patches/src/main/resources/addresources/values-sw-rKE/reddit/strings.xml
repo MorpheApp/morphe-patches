@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Mwisho ni wa mviringo kabisa</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Mwisho una pembe za mviringo</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Kitufe cha utafutaji</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Utafutaji ni kitufe cha mviringo kando ya baa ya urambazaji kwenye simu. Ili kukivika ndani ya baa, ongeza Utafutaji katika Hariri baa ya urambazaji</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Utafutaji ni kitufe cha duara kando ya baa ya urambazaji, au chini ya reli ya pembeni kwenye tableti. Ili kuweka ndani ya baa, ongeza Utatafutaji katika Hariri baa ya urambazaji</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Utafutaji uko juu ya Nyumbani</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Tafuta</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Onyesha lebo</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Chaguo-msingi</string>
   <string name="morphe_view_count_entry_show">Onyesha</string>
   <string name="morphe_view_count_entry_hide">Ficha</string>
+  <string name="morphe_hide_feed_post_username_title">Ficha majina ya watumiaji kwenye feed</string>
+  <string name="morphe_hide_feed_post_username_summary">Huficha jina la mtumiaji na muda wa chapisho kwenye kichwa cha chapisho katika feed</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Ficha picha za watumiaji kwenye feed</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Huficha picha ya mtumiaji kwenye kichwa cha chapisho katika feed</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Ficha aikoni za subreddit katika feed</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Huficha aikoni ya subreddit katika kichwa cha machapisho kwenye feed</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Ficha beji za mod katika feed</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Huficha beji za msimamizi na admin katika kichwa cha machapisho kwenye feed</string>
+  <string name="morphe_hide_feed_post_header_title">Ficha kichwa cha chapisho katika feed za subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Huficha kichwa chote, ikiwa ni pamoja na kitufe cha menyu, cha chapisho zinazoonyesha mwandishi, kama vile katika feed za subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ficha kitufe cha Tuzo</string>
   <string name="morphe_hide_post_award_button_summary">Huficha kitufe cha Tuzo kwenye machapisho na maoni</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Jibu la skrini nzima</string>
   <string name="morphe_full_screen_reply_summary">Majibu hufunguka katika mhariri wa zamani wa skrini nzima, ambao huonyesha maoni unayoyajibu. Gusa Nukuu chini yake ili kunukuu maoni yote, au chagua sehemu yake ili kunukuu sehemu hiyo. Kukata picha hakupatikanika hapo</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Kitufe cha Repost kinapakua</string>
-  <string name="morphe_repost_button_download_summary">Kitufe cha Repost hapa chini kinapakua picha, video au kipengele cha galari kwa kugusa mara moja. Repost bado ipo kwenye menyu ya Share</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Kitu cha haraka cha kwanza</string>
+  <string name="morphe_quick_button_1_summary">Kitu cha kwanza kati ya vitufe viwili baada ya kitufe cha maoni, ambacho ni \'Repost\' katika programu</string>
+  <string name="morphe_quick_button_2_title">Kitu cha haraka cha pili</string>
+  <string name="morphe_quick_button_2_summary">Kitu cha pili kati ya vitufe viwili baada ya kitufe cha maoni, ambacho ni \'Share\' katika programu</string>
+  <string name="morphe_quick_button_entry_none">Hakuna (ficha)</string>
+  <string name="morphe_quick_button_entry_repost">Posta tena</string>
+  <string name="morphe_quick_button_entry_share">Shiriki</string>
+  <string name="morphe_quick_button_entry_download">Pakua</string>
+  <string name="morphe_quick_button_entry_copy_link">Nakili kiungo</string>
+  <string name="morphe_quick_button_entry_copy_text">Nakili maandishi</string>
+  <string name="morphe_quick_button_entry_award">Tuzo</string>
+  <string name="morphe_quick_button_entry_save">Hifadhi</string>
+  <string name="morphe_quick_button_entry_follow">Fuata posta</string>
+  <string name="morphe_quick_button_entry_hide">Ficha</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Zima popup ya picha ya skrini</string>
   <string name="morphe_disable_screenshot_popup_summary">Huzima popup inayotokea wakati wa kupiga picha ya skrini</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Hukubali kiotomatiki onyo la maudhui ya watu wazima unapofungua chapisho la 18+. Inahitaji maudhui ya watu wazima yawe yamewashwa katika mipangilio ya Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Ondoa dialog ya pendekezo la taarifa</string>
   <string name="morphe_remove_notification_dialog_summary">Hufunga kiotomatiki kidirisha cha pendekezo la taarifa unapotembelea subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Zima maudhui ya NSFW moja kwa moja</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Huzima maudhui ya NSFW na matokeo ya utafutaji wa NSFW kwa akaunti zote na uvinjari wa siri. Hii haiwezi kubadilishwa</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Maudhui ya NSFW na matokeo ya utafutaji wa NSFW yatazimwa kwa akaunti zote na uvinjari wa siri.
+
+Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunakoweza kuirejesha."</string>
+  <string name="morphe_nsfw_blocked_title">Maudhui ya NSFW yamezimwa moja kwa moja</string>
+  <string name="morphe_nsfw_blocked_message">Maudhui haya hayapatikani kwa sababu maudhui ya NSFW yamezimwa moja kwa moja.</string>
   <string name="morphe_remove_nsfw_dialog_title">Ondoa dialog ya onyo la NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Hukubali kiotomatiki onyo la maudhui ya NSFW unapotembelea subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Kuu)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Sekondari)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Tertiary)</string>
+  <string name="morphe_theme_wallpaper_title">Tumia rangi za picha ya ukuta</string>
+  <string name="morphe_theme_wallpaper_summary_off">Weka mandhari na rangi ya mkazo kuwa rangi kutoka kwenye picha yako ya ukuta</string>
+  <string name="morphe_theme_wallpaper_summary_on">Rangi za mandhari zinafuata picha yako ya ukuta</string>
+  <string name="morphe_theme_wallpaper_applied">Mandhari imewekwa kulingana na rangi za picha yako ya ukuta</string>
+  <string name="morphe_theme_material_you_strength_title">Nguvu ya rangi ya Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Nyepesi</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Ya wastani</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Yenye rangi kali</string>
   <string name="morphe_theme_entry_dark_pink">Pinki nzito</string>
   <string name="morphe_theme_entry_dark_blue">Bluu nzito</string>
   <string name="morphe_theme_entry_dark_green">Kijani kizito</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Chungwa hafifu</string>
   <string name="morphe_theme_entry_light_red">Nyekundu hafifu</string>
   <string name="morphe_theme_accent_title">Rangi ya mkazo</string>
+  <string name="morphe_theme_accent_summary">Viungo, vivutio, kura za juu na vitufe vilivyojazwa</string>
   <string name="morphe_theme_accent_color_title">Rangi ya mkazo maalum</string>
   <string name="morphe_theme_accent_color_summary">Rangi ya viungo, msisitizo, rangi ya machungwa ya upvote na vitufe vilivyojazwa</string>
-  <string name="morphe_theme_dark_title">Mandhari ya rangi nyeusi</string>
+  <string name="morphe_theme_dark_title">Mandhari meusi: mandhari ya nyuma kuu</string>
+  <string name="morphe_theme_dark_summary">Nyuma ya feed, machapisho na maoni</string>
   <string name="morphe_theme_dark_color_title">Mandhari ya giza maalum</string>
   <string name="morphe_theme_dark_color_summary">Rangi ya mandhari ya giza</string>
-  <string name="morphe_theme_dark_secondary_title">Mandhari ya giza ya nyuma ya sekondari</string>
+  <string name="morphe_theme_dark_secondary_title">Mandhari meusi: visanduku na vitufe</string>
+  <string name="morphe_theme_dark_secondary_summary">Uwanja wa utafutaji, vitufe, kadi na visanduku vingine vilivyoinuliwa</string>
   <string name="morphe_theme_dark_secondary_color_title">Mandhari ya giza ya sekondari maalum</string>
   <string name="morphe_theme_dark_secondary_color_summary">Sehemu ya utafutaji, vitufe na visanduku vilivyoinuliwa vya mandhari ya giza</string>
-  <string name="morphe_theme_light_title">Mandhari ya mwanga</string>
+  <string name="morphe_theme_light_title">Mandhari ya mwanga: mandhari ya nyuma kuu</string>
+  <string name="morphe_theme_light_summary">Nyuma ya feed, machapisho na maoni</string>
   <string name="morphe_theme_light_color_title">Mandhari ya mwanga maalum</string>
   <string name="morphe_theme_light_color_summary">Rangi ya mandhari ya mwanga</string>
-  <string name="morphe_theme_light_secondary_title">Mandhari ya mwanga ya nyuma ya sekondari</string>
+  <string name="morphe_theme_light_secondary_title">Mandhari mepesi: visanduku na vitufe</string>
+  <string name="morphe_theme_light_secondary_summary">Sehemu ya utafutaji, vitufe, kadi na visanduku vingine vilivyoinuliwa</string>
   <string name="morphe_theme_light_secondary_color_title">Mandhari ya mwanga ya sekondari maalum</string>
   <string name="morphe_theme_light_secondary_color_summary">Uwanja wa utafutaji, vitufe na visanduku vilivyoinuliwa vya mandhari ya mwanga</string>
   <string name="morphe_theme_logo_title">Rangi logo ya Reddit</string>

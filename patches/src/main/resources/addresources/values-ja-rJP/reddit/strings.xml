@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">両端が完全に丸くなります</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">両端の角が丸くなります</string>
   <string name="morphe_glass_navigation_bar_search_button_title">検索ボタン</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">スマートフォンでは、検索はナビゲーションバーの隣にある丸いボタンです。バーの中に配置するには、「ナビゲーションバーの編集」で「検索」を追加してください</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">検索はナビゲーションバーの隣にある丸いボタン、またはタブレットではサイドレールの下にあります。バーの中に配置するには、「ナビゲーションバーの編集」で「検索」を追加してください</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">検索はホームの上部にあります</string>
   <string name="morphe_glass_navigation_bar_search_button_label">検索</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ラベルを表示</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">デフォルト</string>
   <string name="morphe_view_count_entry_show">表示</string>
   <string name="morphe_view_count_entry_hide">非表示</string>
+  <string name="morphe_hide_feed_post_username_title">フィードでユーザー名を非表示にする</string>
+  <string name="morphe_hide_feed_post_username_summary">フィード内の投稿ヘッダーにあるユーザー名と投稿時間を非表示にします</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">フィードでユーザーアバターを非表示にする</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">フィード内の投稿ヘッダーにあるユーザーアバターを非表示にします</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">フィード内のsubredditアイコンを非表示にする</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">フィード内の投稿ヘッダーにあるsubredditアイコンを非表示にします</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">フィード内のモッドバッジを非表示にする</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">フィード内の投稿ヘッダーにあるモデレーターおよび管理者のバッジを非表示にします</string>
+  <string name="morphe_hide_feed_post_header_title">subredditフィードで投稿ヘッダーを非表示にする</string>
+  <string name="morphe_hide_feed_post_header_summary">subredditフィードなど、投稿者が表示される投稿のメニューボタンを含むヘッダー全体を非表示にします</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">アワードボタンを非表示</string>
   <string name="morphe_hide_post_award_button_summary">投稿とコメントにあるアワードボタンを非表示にします</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">フルスクリーン返信</string>
   <string name="morphe_full_screen_reply_summary">返信は、返信先のコメントが表示される旧式の全画面エディターで開きます。その下の「引用」をタップするとコメント全体を引用でき、一部を選択するとその部分を引用できます。そこでは画像のクロップは利用できません</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">リポストボタンによるダウンロード</string>
-  <string name="morphe_repost_button_download_summary">以下のリポストボタンを使用すると、画像、動画、またはギャラリーアイテムをワンタップでリポストできます。リポスト機能は引き続き共有メニューにも表示されます</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">1番目のクイックボタン</string>
+  <string name="morphe_quick_button_1_summary">コメントボタンの後にある2つのボタンのうちの1番目で、アプリではリポストに相当します</string>
+  <string name="morphe_quick_button_2_title">2番目のクイックボタン</string>
+  <string name="morphe_quick_button_2_summary">コメントボタンの後にある2つのボタンのうちの2番目で、アプリでは共有に相当します</string>
+  <string name="morphe_quick_button_entry_none">なし (非表示)</string>
+  <string name="morphe_quick_button_entry_repost">リポスト</string>
+  <string name="morphe_quick_button_entry_share">共有</string>
+  <string name="morphe_quick_button_entry_download">ダウンロード</string>
+  <string name="morphe_quick_button_entry_copy_link">リンクをコピー</string>
+  <string name="morphe_quick_button_entry_copy_text">テキストをコピー</string>
+  <string name="morphe_quick_button_entry_award">アワードを贈る</string>
+  <string name="morphe_quick_button_entry_save">保存</string>
+  <string name="morphe_quick_button_entry_follow">投稿をフォロー</string>
+  <string name="morphe_quick_button_entry_hide">非表示</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">スクリーンショットポップアップを無効化</string>
   <string name="morphe_disable_screenshot_popup_summary">スクリーンショットを撮影したときに表示されるポップアップを無効にします</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18歳以上向け投稿を開く際に、成人向けコンテンツの警告を自動的に承諾します。Redditの設定で成人向けコンテンツが有効になっている必要があります</string>
   <string name="morphe_remove_notification_dialog_title">通知の提案ダイアログを削除</string>
   <string name="morphe_remove_notification_dialog_summary">subreddit を開いたときに表示される通知案内のポップアップを自動的に閉じます</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFWコンテンツを完全に無効にする</string>
+  <string name="morphe_permanently_disable_nsfw_summary">すべてのアカウントおよび匿名閲覧において、NSFWコンテンツとNSFW検索結果を無効にします。この操作は取り消せません</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"すべてのアカウントおよび匿名閲覧において、NSFWコンテンツとNSFW検索結果が無効になります。
+
+この設定はアプリ内ではオフにできません。アプリデータを消去することでのみ取り消せます。"</string>
+  <string name="morphe_nsfw_blocked_title">NSFWコンテンツは完全に無効になっています</string>
+  <string name="morphe_nsfw_blocked_message">NSFWコンテンツが完全に無効になっているため、このコンテンツは利用できません。</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW 警告ダイアログを削除</string>
   <string name="morphe_remove_nsfw_dialog_summary">subreddit を開いたときに表示される NSFW コンテンツ警告に自動で同意します</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You（主要色）</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You（副次色）</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You（第三色）</string>
+  <string name="morphe_theme_wallpaper_title">壁紙の色を使用する</string>
+  <string name="morphe_theme_wallpaper_summary_off">背景とアクセントカラーを壁紙の色に設定します</string>
+  <string name="morphe_theme_wallpaper_summary_on">テーマの色が壁紙に連動します</string>
+  <string name="morphe_theme_wallpaper_applied">テーマが壁紙の色に設定されました</string>
+  <string name="morphe_theme_material_you_strength_title">Material You の色の強さ</string>
+  <string name="morphe_theme_material_you_strength_entry_light">ライト</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">中</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">鮮やか</string>
   <string name="morphe_theme_entry_dark_pink">ダークピンク</string>
   <string name="morphe_theme_entry_dark_blue">ダークブルー</string>
   <string name="morphe_theme_entry_dark_green">ダークグリーン</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">ライトオレンジ</string>
   <string name="morphe_theme_entry_light_red">ライトレッド</string>
   <string name="morphe_theme_accent_title">アクセント カラー</string>
+  <string name="morphe_theme_accent_summary">リンク、ハイライト、アップボート、塗りつぶしボタン</string>
   <string name="morphe_theme_accent_color_title">カスタム アクセント カラー</string>
   <string name="morphe_theme_accent_color_summary">リンク、ハイライト、アップボートのオレンジ、および塗りつぶしボタンの色</string>
-  <string name="morphe_theme_dark_title">ダークモードのテーマ</string>
+  <string name="morphe_theme_dark_title">ダークテーマ：メイン背景</string>
+  <string name="morphe_theme_dark_summary">フィード、投稿、コメントの背面</string>
   <string name="morphe_theme_dark_color_title">ダークモードのカスタムテーマ</string>
   <string name="morphe_theme_dark_color_summary">ダークテーマの背景色</string>
-  <string name="morphe_theme_dark_secondary_title">ダークテーマのセカンダリ背景</string>
+  <string name="morphe_theme_dark_secondary_title">ダークテーマ：ボックスとボタン</string>
+  <string name="morphe_theme_dark_secondary_summary">検索フィールド、ボタン、カード、およびその他の浮き出しボックス</string>
   <string name="morphe_theme_dark_secondary_color_title">カスタムダークセカンダリ背景</string>
   <string name="morphe_theme_dark_secondary_color_summary">ダークテーマの検索フィールド、ボタン、およびレイズドボックス</string>
-  <string name="morphe_theme_light_title">ライトモードのテーマ</string>
+  <string name="morphe_theme_light_title">ライトテーマ：メイン背景</string>
+  <string name="morphe_theme_light_summary">フィード、投稿、コメントの背面</string>
   <string name="morphe_theme_light_color_title">ライトモードのカスタムテーマ</string>
   <string name="morphe_theme_light_color_summary">ライトテーマの背景色</string>
-  <string name="morphe_theme_light_secondary_title">ライトテーマのセカンダリ背景</string>
+  <string name="morphe_theme_light_secondary_title">ライトテーマ：ボックスとボタン</string>
+  <string name="morphe_theme_light_secondary_summary">検索フィールド、ボタン、カード、およびその他の浮き上がったボックス</string>
   <string name="morphe_theme_light_secondary_color_title">カスタムライトセカンダリ背景</string>
   <string name="morphe_theme_light_secondary_color_summary">ライトテーマの検索フィールド、ボタン、およびレイズドボックス</string>
   <string name="morphe_theme_logo_title">Redditロゴに色を付ける</string>

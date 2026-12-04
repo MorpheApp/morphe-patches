@@ -9,7 +9,6 @@ package app.morphe.patches.shared
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -148,10 +147,7 @@ internal object SpannableStringBuilderFingerprint : Fingerprint(
                 "I"
             )
         ),
-        string(
-            "Failed to set PB Style Run Extension in TextComponentSpec.",
-            comparison = StringComparisonType.STARTS_WITH
-        )
+        string("Failed to set PB Style Run Extension in TextComponentSpec.")
     )
 )
 

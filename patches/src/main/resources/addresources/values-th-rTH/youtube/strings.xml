@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">ไม่สามารถเปิด \'ถาม\' สำหรับวิดีโอนี้ได้</string>
   <string name="morphe_ask_summarize_flyout_menu_title">เพิ่มรายการถามไปยังเมนูแบบเลื่อนออก</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">เพิ่มรายการสรุปวิดีโอไปยังเมนูแบบเลื่อนออกของฟีด</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"การใช้ \"ถาม\" จำเป็นต้องใช้บัญชีที่ลงชื่อเข้าใช้แล้ว
-
-ในประเทศที่ไม่มีบริการ \"ถาม\" จะแสดงบทสรุปและคำถามที่แนะนำ แต่จะไม่สามารถพิมพ์คำถามได้"</string>
   <string name="morphe_ask_summarize_loading">กำลังสรุปวิดีโอ...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">\'ถาม\' ไม่พร้อมใช้งานสำหรับบัญชีหรือประเทศปัจจุบันของคุณ</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">ดาวน์โหลดวิดีโอ พอดแคสต์ หรือเพลงด้วยแอปดาวน์โหลดของบุคคลที่สาม</string>
   <string name="morphe_download_force_4k_summary">ให้ดาวน์โหลดแบบ 1440p และ 4K ได้ แม้ว่า YouTube จะตัดสินว่าอุปกรณ์นี้ไม่สามารถเล่นได้</string>
+  <string name="morphe_download_audio_language_title">ภาษาเสียงที่ต้องการดาวน์โหลด</string>
+  <string name="morphe_download_audio_language_summary">วิดีโอที่ไม่มีแทร็กเสียงในภาษานี้จะบันทึกแทร็กเริ่มต้นแทน</string>
+  <string name="morphe_download_audio_language_summary_default">การดาวน์โหลดจะบันทึกแทร็กเสียงเริ่มต้นของวิดีโอ</string>
+  <string name="morphe_download_audio_language_entry_default">แทร็กเสียงเริ่มต้น</string>
   <string name="morphe_download_quality_about_title">ไม่มีความละเอียด 1080p ให้ใช้งาน</string>
-  <string name="morphe_download_quality_about_summary">หากการดาวน์โหลดภายในแอปไม่มี 1080p ให้เปิด \'จำลองขนาดอุปกรณ์\' ในการตั้งค่าเบ็ดเตล็ด</string>
+  <string name="morphe_download_quality_about_summary">หากการดาวน์โหลดในแอปไม่มีตัวเลือก 1080p ให้เปิด \'จำลองขนาดอุปกรณ์\' ในการตั้งค่าขั้นสูง</string>
   <string name="morphe_export_download_failed">ไม่สามารถส่งออกวิดีโอได้</string>
   <string name="morphe_export_download_folder_title">ส่งออกวิดีโอที่บันทึกไว้</string>
   <string name="morphe_export_download_folder_summary">"ส่งออกวิดีโอที่บันทึกไว้ในแอปไปยังที่จัดเก็บข้อมูลในอุปกรณ์ของคุณโดยใช้เมนูแบบเลื่อนออกการดาวน์โหลดในแอป แตะที่นี่เพื่อเปลี่ยนโฟลเดอร์ส่งออก
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">ส่งออกวิดีโอไปยัง %s แล้ว</string>
   <string name="morphe_export_download_started">กำลังส่งออกวิดีโอ</string>
   <string name="morphe_external_downloader_mark_watched_title">ทำเครื่องหมายการดาวน์โหลดว่าเป็นที่ดูแล้ว</string>
-  <string name="morphe_external_downloader_mark_watched_summary">วิดีโอที่ดาวน์โหลดด้วยตัวดาวน์โหลดภายนอกจะถูกเพิ่มลงในประวัติการรับชม YouTube ของคุณ</string>
+  <string name="morphe_external_downloader_mark_watched_summary">วิดีโอที่คุณดาวน์โหลดจะถูกเพิ่มลงในประวัติการดู YouTube ของคุณ</string>
   <string name="morphe_external_downloader_overlay_button_title">แสดงปุ่มดาวน์โหลดซ้อนทับของเครื่องเล่น</string>
   <string name="morphe_external_downloader_overlay_button_summary">แสดงปุ่มในเครื่องเล่นวิดีโอที่จะเปิดตัวดาวน์โหลดภายนอกของคุณ</string>
   <string name="morphe_external_downloader_quick_audio">เสียง</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">อย่าจำการเล่นวิดีโอซ้ำ</string>
   <string name="morphe_do_not_remember_loop_video_summary">ป้องกันการบันทึกสถานะการเล่นวิดีโอซ้ำปัจจุบันสำหรับวิดีโอถัดไป</string>
   <string name="morphe_loop_video_title">เปิดใช้งานการเล่นวิดีโอซ้ำ</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">แสดง \"ทำเครื่องหมายว่าดูแล้ว\" ในเมนู</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">เพิ่มรายการลงในเมนูของวิดีโอในฟีด เพื่อเพิ่มวิดีโอลงในประวัติการดูของคุณโดยไม่ต้องเล่นวิดีโอ</string>
+  <string name="morphe_mark_as_watched_flyout_action">ทำเครื่องหมายว่าดูแล้ว</string>
+  <string name="morphe_mark_as_watched_done">ทำเครื่องหมายว่าดูแล้วเรียบร้อย</string>
+  <string name="morphe_mark_as_watched_failed">ไม่สามารถทำเครื่องหมายว่าดูแล้วได้</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">ล้างคิว</string>
   <string name="morphe_native_playlist_queue_cleared">ล้างคิวแล้ว</string>
@@ -426,6 +434,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">เปิดใช้งานแถบเลื่อนที่ราบรื่น</string>
   <string name="morphe_smooth_seekbar_summary">ความคืบหน้าของแถบเลื่อนจะเคลื่อนที่อย่างต่อเนื่องขณะเล่นวิดีโอ แทนที่จะกระโดดทุกๆ หนึ่งวินาที</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">โซน</string>
+  <string name="morphe_swipe_seek_category_title">การค้นหา</string>
+  <string name="morphe_swipe_behavior_category_title">พฤติกรรม</string>
+  <string name="morphe_swipe_overlay_category_title">เลเยอร์ซ้อนทับ</string>
   <string name="morphe_swipe_brightness_sensitivity_title">ความไวในการปัดปรับความสว่าง</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">ค่าที่สูงขึ้นต้องมีการปัดมากขึ้นต่อการปรับความสว่างแต่ละครั้ง</string>
   <string name="morphe_swipe_change_video_title">เปิดใช้การปัดเพื่อเปลี่ยนวิดีโอ</string>
@@ -565,7 +577,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">ซ่อนปุ่มหน้าแรก</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"การตั้งค่านี้จะซ่อนแถบนำทางทั้งหมด รวมถึงแท็บ 'คุณ'
 
-เพื่อเข้าถึงการตั้งค่า ให้เปิดใช้งานปุ่มการตั้งค่าผ่าน ทั่วไป → แถบเครื่องมือ → แสดงปุ่มการตั้งค่า"</string>
+เพื่อเข้าถึงการตั้งค่า ให้เปิดใช้งานปุ่มการตั้งค่าผ่าน การนำทาง → แถบเครื่องมือ → แสดงปุ่มการตั้งค่า"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">ซ่อนจุดเนื้อหาใหม่</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">ซ่อนปุ่มการแจ้งเตือน</string>
@@ -631,7 +643,7 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">แสดงเมื่อเงียบเสียง</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">ภาษาแปลอัตโนมัติเพิ่มเติม</string>
-  <string name="morphe_auto_translate_additional_languages_summary">เพิ่มภาษาต่าง ๆ ในเมนูการแปลอัตโนมัติ</string>
+  <string name="morphe_auto_translate_additional_languages_summary">เพิ่มภาษาอื่นๆ ในเมนูแปลอัตโนมัติ</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">คุกกี้คำบรรยาย</string>
   <string name="morphe_caption_cookies_summary">คุกกี้ที่จะตั้งค่าในคำขอ Timed Text API (Caption Data API)</string>
@@ -646,7 +658,6 @@ Second \"item\" text"</string>
 ต้องระบุ 'คุกกี้คำบรรยาย'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">คำบรรยาย</string>
-  <string name="morphe_captions_screen_summary">จัดการคำบรรยายอัตโนมัติและคุกกี้คำบรรยาย</string>
   <string name="morphe_captions_advanced_title">ขั้นสูง</string>
   <string name="morphe_captions_advanced_summary">ตัวเลือกคุกกี้และคำถอดความ</string>
   <string name="morphe_captions_languages_title">ภาษาและการแปล</string>
@@ -657,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">แสดงคำบรรยายในภาพซ้อนภาพ</string>
   <string name="morphe_copy_transcript_title">คัดลอกข้อความถอดเสียง</string>
-  <string name="morphe_copy_transcript_summary">เพิ่มปุ่มในแผงข้อความถอดเสียงเพื่อคัดลอกข้อความถอดเสียงในภาษาเดียวกับคำบรรยาย</string>
   <string name="morphe_copy_transcript_copied">คัดลอกคำบรรยายไปยังคลิปบอร์ดแล้ว</string>
   <string name="morphe_copy_transcript_empty">ไม่มีคำบรรยายที่ใช้งานได้</string>
   <string name="morphe_copy_transcript_error">ไม่สามารถคัดลอกคำบรรยายได้</string>
@@ -665,9 +675,11 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">เพิ่มรายการคัดลอกคำบรรยายลงในเมนูของ Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">รวมการประทับเวลา</string>
   <string name="morphe_copy_transcript_timestamps_summary">แต่ละบรรทัดของคำบรรยายที่คัดลอกจะเริ่มต้นด้วยเวลาของบรรทัดนั้น</string>
+  <string name="morphe_copy_transcript_chapters_title">รวมบท</string>
+  <string name="morphe_copy_transcript_chapters_summary">สคริปต์ที่คัดลอกจะมีชื่อของแต่ละบทอยู่ก่อนบรรทัดข้อความ</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">ภาษาคำบรรยายที่ต้องการ</string>
-  <string name="morphe_preferred_caption_language_summary">เลือกภาษาคำบรรยายโดยอัตโนมัติสำหรับแต่ละวิดีโอ</string>
+  <string name="morphe_preferred_caption_language_summary">เลือกภาษาคำบรรยายสำหรับแต่ละวิดีโอโดยอัตโนมัติ</string>
   <string name="morphe_preferred_caption_language_entry_off">ปิด</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">คำแปลคำบรรยายบางส่วนไม่พร้อมใช้งาน กำลังแสดงคำบรรยายที่มีอยู่</string>
@@ -790,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">ความคิดเห็น</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">ปิดการรีเฟรชฟีดอัตโนมัติ</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ป้องกันไม่ให้ฟีดรีเฟรชโดยอัตโนมัติหลังจากที่ล้าสมัย</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">ป้องกันไม่ให้ฟีดหน้าแรกและฟีดการติดตามรีเฟรชโดยอัตโนมัติหลังจากข้อมูลล้าสมัย</string>
   <string name="morphe_disable_home_button_feed_refresh_title">ปิดการรีเฟรชฟีดของปุ่มหน้าแรก</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">ป้องกันไม่ให้ฟีดหน้าแรกรีเฟรชเมื่อแตะปุ่มหน้าแรกสองครั้ง โดยฟีดจะเพียงแค่เลื่อนขึ้นไปด้านบนสุดเท่านั้น</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">ซ่อนสตรีมสด</string>
   <string name="morphe_hide_live_streams_summary">ซ่อนวิดีโอที่กำลังถ่ายทอดสดในฟีดหน้าแรกและผลการค้นหา</string>
   <string name="morphe_hide_medical_panels_title">ซ่อนแผงทางการแพทย์</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">ซ่อนวิดีโอ \"สำหรับสมาชิกเท่านั้น\"</string>
+  <string name="morphe_hide_members_only_videos_summary">ซ่อนวิดีโอที่มีป้ายกำกับ \"สำหรับสมาชิกเท่านั้น\" ของการเป็นสมาชิกของช่องในฟีด หน้าช่อง และวิดีโอที่เกี่ยวข้อง รวมถึงชิป \"สำหรับสมาชิกเท่านั้น\" ของแถบตัวกรองช่อง</string>
   <string name="morphe_hide_mix_playlists_title">ซ่อนเพลย์ลิสต์มิกซ์</string>
   <string name="morphe_hide_movies_section_title">ซ่อนส่วน \'ภาพยนตร์\'</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">ซ่อนปุ่มสมัคร</string>
   <string name="morphe_hide_links_preview_title">ซ่อนตัวอย่างลิงก์</string>
   <string name="morphe_hide_links_preview_summary">ซ่อนลิงก์เว็บที่คลิกได้ในส่วนหัวของช่อง</string>
-  <string name="morphe_hide_members_only_chip_title">ซ่อนป้าย \'สมาชิกเท่านั้น\'</string>
-  <string name="morphe_hide_members_only_chip_summary">ซ่อนชิป \'สำหรับสมาชิกเท่านั้น\' ในแถบตัวกรองช่อง และเลือกชิป \'สาธารณะ\'</string>
   <string name="morphe_hide_members_shelf_title">ซ่อนชั้นวางสมาชิก</string>
   <string name="morphe_hide_members_shelf_summary">ซ่อนรายการสมาชิกช่อง</string>
   <string name="morphe_hide_posts_shelf_title">ซ่อนชั้นวางโพสต์</string>
@@ -1671,6 +1684,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">น้อยที่สุด</string>
   <string name="morphe_video_action_bar_layout_entry_4">แบบคลาสสิกสองแถว</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">ข้อจำกัด: เลย์เอาต์แบบคลาสสิกจะกลับไปใช้การซ้อนทับ \'วิดีโอเพิ่มเติม\' แบบเก่า</string>
+  <string name="morphe_show_full_video_title_title">แสดงชื่อวิดีโอแบบเต็ม</string>
+  <string name="morphe_show_full_video_title_summary">แสดงชื่อวิดีโอที่ยาวใต้เครื่องเล่นเป็นสองบรรทัดแทนที่จะเป็นบรรทัดเดียว</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">หากคุณเพิ่งเปลี่ยนรายละเอียดการเข้าสู่ระบบบัญชีของคุณ ให้ถอนการติดตั้งและติดตั้ง MicroG ใหม่อีกครั้ง</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1806,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">ข้อความของ Morphe เช่นการยืนยันปุ่มเครื่องเล่น จะแสดงในแถบแจ้งเตือนชั่วคราวของ YouTube แทนป๊อปอัป</string>
   <string name="morphe_restore_old_settings_menus_title">กู้คืนเมนูการตั้งค่าแบบเก่า</string>
   <string name="morphe_settings_screen_07_seekbar_title">แถบเลื่อน</string>
+  <string name="morphe_seekbar_screen_summary">ปรับแต่งรูปลักษณ์และพฤติกรรมของแถบความคืบหน้าของวิดีโอ</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">ตัวปัดควบคุม</string>
+  <string name="morphe_swipe_controls_screen_summary">ปัดบนเครื่องเล่นวิดีโอเพื่อเปลี่ยนความสว่าง ระดับเสียง และความเร็ว หรือเพื่อเลื่อนไปยังตำแหน่งที่ต้องการ</string>
+  <string name="morphe_gestures_screen_title">ท่าทางสัมผัส</string>
+  <string name="morphe_video_speed_category_title">ความเร็วในการเล่น</string>
+  <string name="morphe_player_fullscreen_category_title">เต็มจอ</string>
+  <string name="morphe_player_autoplay_category_title">เล่นอัตโนมัติและวนซ้ำ</string>
+  <string name="morphe_player_background_category_title">การเล่นเบื้องหลัง</string>
+  <string name="morphe_player_end_screen_category_title">หน้าจอตอนท้าย</string>
+  <string name="morphe_player_components_category_title">ส่วนประกอบของเครื่องเล่น</string>
+  <string name="morphe_feed_thumbnails_category_title">รูปภาพตัวอย่าง</string>
+  <string name="morphe_feed_video_menu_category_title">เมนูวิดีโอ</string>
+  <string name="morphe_feed_posts_category_title">โพสต์</string>
+  <string name="morphe_feed_playlists_category_title">เพลย์ลิสต์</string>
   <string name="morphe_shorts_player_screen_title">เครื่องเล่น Shorts</string>
   <string name="morphe_shorts_player_screen_summary">เลือกส่วนประกอบที่จะแสดงในเครื่องเล่น Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

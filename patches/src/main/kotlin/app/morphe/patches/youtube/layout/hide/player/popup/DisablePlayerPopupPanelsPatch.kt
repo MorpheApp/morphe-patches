@@ -1,6 +1,6 @@
 package app.morphe.patches.youtube.layout.hide.player.popup
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -27,7 +27,7 @@ val disablePlayerPopupPanelsPatch = patch(
             SwitchPreference("morphe_disable_player_popup_panels", summary = true),
         )
 
-        PlayerPopupPanelsFingerprint.method.addInstructionsWithLabels(
+        PlayerPopupPanelsFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->disablePlayerPopupPanels()Z

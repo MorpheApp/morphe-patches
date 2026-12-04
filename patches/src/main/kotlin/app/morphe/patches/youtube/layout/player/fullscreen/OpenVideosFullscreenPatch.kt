@@ -25,7 +25,7 @@ val openVideosFullscreenPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_FULLSCREEN.addPreferences(
             ListPreference("morphe_open_videos_fullscreen")
         )
 

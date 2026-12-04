@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ente is heeltemal rond</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ente het afgeronde hoeke</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Soek-knoppie</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Soek is \'n ronde knoppie langs die navigasiebalk op fone. Om dit binne die balk te plaas, voeg Soek by Wysyg navigasiebalk</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Soek is \'n ronde knoppie langs die navigasiebalk, of onder die syrail op tablette. Om dit binne die balk te plaas, voeg Soek by Wysyg navigasiebalk</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Soek is bo-aan Tuis</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Soek</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Wys etikette</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Verstek</string>
   <string name="morphe_view_count_entry_show">Wys</string>
   <string name="morphe_view_count_entry_hide">Verberg</string>
+  <string name="morphe_hide_feed_post_username_title">Steek gebruikersname in feeds weg</string>
+  <string name="morphe_hide_feed_post_username_summary">Steek die gebruikersnaam en plasing-ouderdom in die opskrif van plasings in die feeds weg</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Steek gebruikers-avatars in feeds weg</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Steek die gebruikers-avatar in die opskrif van plasings in die feeds weg</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Steek subreddit-ikone in feeds weg</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Steek die subreddit-ikoon in die opskrif van plasings in die feeds weg</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Steek mod-kentekens in feeds weg</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Steek moderator- en admin-kentekens in die opskrif van plasings in die feeds weg</string>
+  <string name="morphe_hide_feed_post_header_title">Steek plasing-kopteks in subreddit-feeds weg</string>
+  <string name="morphe_hide_feed_post_header_summary">Steek die hele kopteks weg, insluitend die menu-knoppie, van plasings wat die outeur wys, soos in subreddit-feeds</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Verberg Toekenning-knoppie</string>
   <string name="morphe_hide_post_award_button_summary">Versteek die Toekenning-knoppie op plasings en kommentaar</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Volskerm-antwoord</string>
   <string name="morphe_full_screen_reply_summary">Antwoorde open in die ouer volskerm-redigeerder, wat die kommentaar wys waarna jy reageer. Tik op Citeer daaronder om die hele kommentaar te citeer, of kies \'n gedeelte daarvan om dit te citeer. Beeldbesnyding is nie daar beskikbaar nie</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Herplaas-knoppie aflaai</string>
-  <string name="morphe_repost_button_download_summary">Die Herplaas-knoppie hieronder laai die beeld, video of gallery-item met een tik af. Herplaas is steeds in die Deel-kieslys</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Eerste vinnige knoppie</string>
+  <string name="morphe_quick_button_1_summary">Die eerste van die twee knoppies na die kommentaarknoppie, wat \"Repost\" in die toepassing is</string>
+  <string name="morphe_quick_button_2_title">Tweede vinnige knoppie</string>
+  <string name="morphe_quick_button_2_summary">Die tweede van die twee knoppies na die kommentaarknoppie, wat \"Deel\" in die toepassing is</string>
+  <string name="morphe_quick_button_entry_none">Geen (steek weg)</string>
+  <string name="morphe_quick_button_entry_repost">Herplaas</string>
+  <string name="morphe_quick_button_entry_share">Deel</string>
+  <string name="morphe_quick_button_entry_download">Aflaai</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopieer skakel</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopieer teks</string>
+  <string name="morphe_quick_button_entry_award">Toekenning</string>
+  <string name="morphe_quick_button_entry_save">Stoor</string>
+  <string name="morphe_quick_button_entry_follow">Volg plasing</string>
+  <string name="morphe_quick_button_entry_hide">Steek weg</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skakel kiekie-opspringkassie af</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiveer die opspringkassie wat verskyn wanneer \'n skermkiekie geneem word</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Aanvaar outomaties die volwasse inhoud-waarskuwing wanneer \'n 18+ plasing geopen word. Vereis dat volwasse inhoud in Reddit-instellings geaktiveer is</string>
   <string name="morphe_remove_notification_dialog_title">Verwyder kennisgewing-voorstel-dialoog</string>
   <string name="morphe_remove_notification_dialog_summary">Sluit die kennisgewingvoorstel-dialoog outomaties wanneer \'n subreddit besoek word</string>
+  <string name="morphe_permanently_disable_nsfw_title">Deaktiveer NSFW-inhoud permanent</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Deaktiveer NSFW-inhoud en NSFW-soekresultate vir alle rekenings en anonieme blaai. Dit kan nie ongedaan gemaak word nie</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-inhoud en NSFW-soekresultate sal gedeaktiveer word vir alle rekenings en anonieme blaai.
+
+Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepassingdata maak dit ongedaan."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW-inhoud is permanent gedeaktiveer</string>
+  <string name="morphe_nsfw_blocked_message">Hierdie inhoud is nie beskikbaar nie omdat NSFW-inhoud permanent gedeaktiveer is.</string>
   <string name="morphe_remove_nsfw_dialog_title">Verwyder NSFW waarskuwing-dialoog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Outomaties aanvaar die NSFW-inhoudwaarskuwing wanneer \'n subreddit besoek word</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primêr)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Sekondêr)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Tersiêr)</string>
+  <string name="morphe_theme_wallpaper_title">Gebruik agtergrondbeelde-kleure</string>
+  <string name="morphe_theme_wallpaper_summary_off">Stel die agtergronde en aksentkleur na kleure vanaf jou agtergrondbeeld</string>
+  <string name="morphe_theme_wallpaper_summary_on">Temakleure volg jou agtergrondbeeld</string>
+  <string name="morphe_theme_wallpaper_applied">Tema is gestel na jou agtergrondbeelde-kleure</string>
+  <string name="morphe_theme_material_you_strength_title">Material You kleursterkte</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Lig</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Medium</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Lewendig</string>
   <string name="morphe_theme_entry_dark_pink">Donkerpienk</string>
   <string name="morphe_theme_entry_dark_blue">Donkerblou</string>
   <string name="morphe_theme_entry_dark_green">Donkergroen</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Lig-oranje</string>
   <string name="morphe_theme_entry_light_red">Ligrooi</string>
   <string name="morphe_theme_accent_title">Aksentkleur</string>
+  <string name="morphe_theme_accent_summary">Skakels, uitliggings, stemme en gevulde knoppies</string>
   <string name="morphe_theme_accent_color_title">Pasgemaakte aksentkleur</string>
   <string name="morphe_theme_accent_color_summary">Kleur van skakels, uitliggings, die opstem-oranje en gevulde knoppies</string>
-  <string name="morphe_theme_dark_title">Donker tema agtergrond</string>
+  <string name="morphe_theme_dark_title">Donker tema: hoofagtergrond</string>
+  <string name="morphe_theme_dark_summary">Agter feeds, plasings en kommentare</string>
   <string name="morphe_theme_dark_color_title">Pasgemaakte donker agtergrond</string>
   <string name="morphe_theme_dark_color_summary">Agtergrondkleur van die donker tema</string>
-  <string name="morphe_theme_dark_secondary_title">Donker tema sekondêre agtergrond</string>
+  <string name="morphe_theme_dark_secondary_title">Donker tema: bokse en knoppies</string>
+  <string name="morphe_theme_dark_secondary_summary">Soekveld, knoppies, kaarte en ander verhoogde bokse</string>
   <string name="morphe_theme_dark_secondary_color_title">Pasgemaakte donker sekondêre agtergrond</string>
   <string name="morphe_theme_dark_secondary_color_summary">Soekveld, knoppies en verhoogde bokse van die donker tema</string>
-  <string name="morphe_theme_light_title">Ligte tema agtergrond</string>
+  <string name="morphe_theme_light_title">Lig tema: hoofagtergrond</string>
+  <string name="morphe_theme_light_summary">Agter feeds, plasinge en kommentare</string>
   <string name="morphe_theme_light_color_title">Aangepaste ligte agtergrond</string>
   <string name="morphe_theme_light_color_summary">Agtergrondkleur van die ligte tema</string>
-  <string name="morphe_theme_light_secondary_title">Ligte tema sekondêre agtergrond</string>
+  <string name="morphe_theme_light_secondary_title">Ligtema: bokse en knoppies</string>
+  <string name="morphe_theme_light_secondary_summary">Soekveld, knoppies, kaarte en ander verhewe bokse</string>
   <string name="morphe_theme_light_secondary_color_title">Aangepaste ligte sekondêre agtergrond</string>
   <string name="morphe_theme_light_secondary_color_summary">Soekveld, knoppies en verhoogde bokse van die ligte tema</string>
   <string name="morphe_theme_logo_title">Kleur die Reddit-logo</string>

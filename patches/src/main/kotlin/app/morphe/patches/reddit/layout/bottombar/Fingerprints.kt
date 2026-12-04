@@ -28,7 +28,8 @@ private val buttonColorFilters = arrayOf(
         opcode = Opcode.INVOKE_VIRTUAL,
         parameters = listOf(),
         returnType = "J",
-        location = MatchAfterWithin(8)
+        // +2 for ThemePatch's hook after the selected move-result-wide.
+        location = MatchAfterWithin(10)
     ),
     opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately())
 )
@@ -93,7 +94,8 @@ internal object TopTabContentColorFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf(),
             returnType = "J",
-            location = MatchAfterWithin(8)
+            // +2 for ThemePatch's hook after the selected move-result-wide.
+            location = MatchAfterWithin(10)
         ),
         opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
         // TabSize.getIconSize()

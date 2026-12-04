@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Крајеви су потпуно заобљени</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Крајеви имају заобљене углове</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Дугме за претрагу</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Претрага је кружно dugме поред навигационе траке на телефонима. Да бисте га поставили унутар траке, додајте Претрагу у Измени навигациону траку</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Претрага је кружно дугме поред навигационе траке или испод бочне траке на таблетима. Да бисте га ставили унутар траке, додајте Претрагу у Измени навигациону траку</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Претрага се налази на врху Почетне</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Претрага</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Прикажи ознаке</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Подразумевано</string>
   <string name="morphe_view_count_entry_show">Прикажи</string>
   <string name="morphe_view_count_entry_hide">Сакриј</string>
+  <string name="morphe_hide_feed_post_username_title">Сакриј корисничка имена у фидовима</string>
+  <string name="morphe_hide_feed_post_username_summary">Сакрива корисничко име и старост објаве у заглављу објава у фидовима</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Сакриј аватаре корисника у фидовима</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Сакрива аватар корисника у заглављу објава у фидовима</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Сакриј иконе subreddit-а у фидовима</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Сакрива икону subreddit-а у заглављу објава у фидовима</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Сакриј значке модератора у фидовима</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Сакрива значке модератора и администратора у заглављу објава у фидовима</string>
+  <string name="morphe_hide_feed_post_header_title">Сакриј заглавље објаве у фидовима сабредита</string>
+  <string name="morphe_hide_feed_post_header_summary">Сакрива цело заглавље, укључујући дугме за мени, код објава које приказују аутора, као што је то у фидовима сабредита</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Сакриј дугме „Награда”</string>
   <string name="morphe_hide_post_award_button_summary">Скрива дугме за награде на објавама и коментарима</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Одговор у пуном екрану</string>
   <string name="morphe_full_screen_reply_summary">Одговори се отварају у старом едитору у пуном екрану, који приказује коментар на који одговарате. Додирните „Цитирај“ испод њега да цитирате цео коментар или изаберите део њега да цитирате само тај део. Исецање слика тамо није доступно</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Дугме „Поново објави” преузима</string>
-  <string name="morphe_repost_button_download_summary">Дугме „Поново објави” испод објава преузима слику, видео или ставку галерије једним додиром. Опција „Поново објави” је и даље доступна у менију за делење</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Прво брзо дугме</string>
+  <string name="morphe_quick_button_1_summary">Прво од два дугмета након дугмета за коментар, које у апликацији представља функцију Repost</string>
+  <string name="morphe_quick_button_2_title">Друго брзо дугме</string>
+  <string name="morphe_quick_button_2_summary">Друго од два дугмета након дугмета за коментар, које у апликацији представља функцију Share</string>
+  <string name="morphe_quick_button_entry_none">Нема (сакрий)</string>
+  <string name="morphe_quick_button_entry_repost">Поново објави</string>
+  <string name="morphe_quick_button_entry_share">Дели</string>
+  <string name="morphe_quick_button_entry_download">Преузми</string>
+  <string name="morphe_quick_button_entry_copy_link">Копирај линк</string>
+  <string name="morphe_quick_button_entry_copy_text">Копирај текст</string>
+  <string name="morphe_quick_button_entry_award">Награди</string>
+  <string name="morphe_quick_button_entry_save">Сачувај</string>
+  <string name="morphe_quick_button_entry_follow">Прати објаву</string>
+  <string name="morphe_quick_button_entry_hide">Сакриј</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Онемогући искачући прозор за снимак екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Онемогућава искачући прозор који се појављује при снимању екрана</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Аутоматски прихвата упозорење о садржају за одрасле при отварању објаве 18+. Захтева да садржај за одрасле буде омогућен у Reddit подешавањима</string>
   <string name="morphe_remove_notification_dialog_title">Уклони дијалог за предлог обавештења</string>
   <string name="morphe_remove_notification_dialog_summary">Аутоматски отклања предлог за дијалог обавештења приликом посете сабредиту</string>
+  <string name="morphe_permanently_disable_nsfw_title">Трајно онемогући NSFW садржај</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Онемогућава NSFW садржај и NSFW резултате претраге за све налоге и анонимно прегледање. Ово се не може поништити</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW садржај и NSFW резултати претраге ће бити онемогућени за све налоге и анонимно прегледање.
+
+Ово се не може искључити у апликацији. Само брисање података апликације то поништава."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW садржај је трајно онемогућен</string>
+  <string name="morphe_nsfw_blocked_message">Овај садржај није доступан јер је NSFW садржај трајно онемогућен.</string>
   <string name="morphe_remove_nsfw_dialog_title">Уклони дијалог за упозорење NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Аутоматски прихвата упозорење о садржају за одрасле приликом посете подфоруму</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Примарна)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (секундарна)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (терцијарна)</string>
+  <string name="morphe_theme_wallpaper_title">Користи боје позадине</string>
+  <string name="morphe_theme_wallpaper_summary_off">Подесите позадине и акцентну боју на боје са ваше позадине</string>
+  <string name="morphe_theme_wallpaper_summary_on">Боје теме прате вашу позадину</string>
+  <string name="morphe_theme_wallpaper_applied">Тема је подешена на боје ваше позадине</string>
+  <string name="morphe_theme_material_you_strength_title">Јачина Material You боје</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Светло</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Средње</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Јарко</string>
   <string name="morphe_theme_entry_dark_pink">Темно розе}</string>
   <string name="morphe_theme_entry_dark_blue">Темно плава}</string>
   <string name="morphe_theme_entry_dark_green">Темно зелена}</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Светлонаранџаста</string>
   <string name="morphe_theme_entry_light_red">Светлоцрвена</string>
   <string name="morphe_theme_accent_title">Боја наглашавања</string>
+  <string name="morphe_theme_accent_summary">Линкови, истицаји, гласови за и пуњени дугмад</string>
   <string name="morphe_theme_accent_color_title">Прилагођена боја наглашавања</string>
   <string name="morphe_theme_accent_color_summary">Боја линкова, истицања, наранџaste боје за гласање „за“ и пуњених дугмади</string>
-  <string name="morphe_theme_dark_title">Позадина тамне теме</string>
+  <string name="morphe_theme_dark_title">Темна тема: главна позадина</string>
+  <string name="morphe_theme_dark_summary">Иза фидова, објава и коментара</string>
   <string name="morphe_theme_dark_color_title">Прилагођена тамна позадина</string>
   <string name="morphe_theme_dark_color_summary">Боја позадине тамне теме</string>
-  <string name="morphe_theme_dark_secondary_title">Секундарна позадина тамне теме</string>
+  <string name="morphe_theme_dark_secondary_title">Темна тема: оквири и дугмад</string>
+  <string name="morphe_theme_dark_secondary_summary">Поље за претрагу, дугмад, картице и други истакнути оквири</string>
   <string name="morphe_theme_dark_secondary_color_title">Прилагођена тамна секундарна позадина</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поље за претрагу, дугмад и издвојени оквири тамне теме</string>
-  <string name="morphe_theme_light_title">Позадина светле теме</string>
+  <string name="morphe_theme_light_title">Светла тема: главна позадина</string>
+  <string name="morphe_theme_light_summary">Иза фидова, објава и коментара</string>
   <string name="morphe_theme_light_color_title">Прилагођена светла позадина</string>
   <string name="morphe_theme_light_color_summary">Боја позадине светле теме</string>
-  <string name="morphe_theme_light_secondary_title">Секундарна позадина светле теме</string>
+  <string name="morphe_theme_light_secondary_title">Светла тема: оквири и дугмад</string>
+  <string name="morphe_theme_light_secondary_summary">Поље за претрагу, дугмад, картице и остали истакнути оквири</string>
   <string name="morphe_theme_light_secondary_color_title">Прилагођена светла секундарна позадина</string>
   <string name="morphe_theme_light_secondary_color_summary">Поље за претрагу, дугмад и истакнути оквири светле теме</string>
   <string name="morphe_theme_logo_title">Обојите Reddit логотип</string>

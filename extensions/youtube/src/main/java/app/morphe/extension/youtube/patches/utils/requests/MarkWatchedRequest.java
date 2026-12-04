@@ -18,6 +18,7 @@ import java.security.SecureRandom;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -46,6 +47,14 @@ public final class MarkWatchedRequest {
     }
 
     public static void markWatched(String videoId) {
+        markWatched(videoId, null);
+    }
+
+    /**
+     * @param onResult Called on the main thread with whether the video was added to the watch history,
+     *                 or not at all if no account is signed in.
+     */
+    public static void markWatched(String videoId, @Nullable Consumer<Boolean> onResult) {
         Objects.requireNonNull(videoId);
         if (AuthUtils.isNotLoggedIn()) {
             Logger.printDebug(() -> "Not logged in, not marking as watched: " + videoId);
@@ -53,10 +62,18 @@ public final class MarkWatchedRequest {
         }
         // The headers of the account that is signed in now, not when the request runs.
         Map<String, String> authHeaders = AuthUtils.getRequestHeader();
-        Utils.runOnBackgroundThread(() -> sendRequest(videoId, authHeaders));
+        Utils.runOnBackgroundThread(() -> {
+            final boolean marked = sendRequest(videoId, authHeaders);
+            if (onResult != null) {
+                Utils.runOnMainThread(() -> onResult.accept(marked));
+            }
+        });
     }
 
-    private static void sendRequest(String videoId, Map<String, String> authHeaders) {
+    /**
+     * @return If the video was added to the watch history.
+     */
+    private static boolean sendRequest(String videoId, Map<String, String> authHeaders) {
         Utils.verifyOffMainThread();
 
         try {
@@ -69,24 +86,26 @@ public final class MarkWatchedRequest {
             final int responseCode = connection.getResponseCode();
             if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
                 Logger.printInfo(() -> "Playback tracking failed with code: " + responseCode);
-                return;
+                return false;
             }
 
             JSONObject playbackTracking = Requester.parseJSONObjectAndDisconnect(connection)
                     .optJSONObject("playbackTracking");
             if (playbackTracking == null) {
                 Logger.printInfo(() -> "No playback tracking: " + videoId);
-                return;
+                return false;
             }
 
             // The playback report starts the playback, the watch time report adds it to the watch history.
             if (sendReport(getBaseUrl(playbackTracking, "videostatsPlaybackUrl"), false, authHeaders)
                     && sendReport(getBaseUrl(playbackTracking, "videostatsWatchtimeUrl"), true, authHeaders)) {
                 Logger.printDebug(() -> "Marked as watched: " + videoId);
+                return true;
             }
         } catch (Exception ex) {
             Logger.printInfo(() -> "Mark as watched failed: " + videoId, ex);
         }
+        return false;
     }
 
     @Nullable

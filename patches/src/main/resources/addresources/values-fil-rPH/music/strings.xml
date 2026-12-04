@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">I-enable ang audio/video switch</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Subukang lumipat sa Audio Track Version at Official Music Video</string>
-  <string name="morphe_music_audio_video_switch_no_video">Walang nahanap na music video para sa kantang ito</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Walang nahanap na kanta para sa music video na ito</string>
   <string name="morphe_music_auto_song_version_title">Laging i-play ang bersyon ng kanta</string>
   <string name="morphe_music_auto_song_version_summary">Pinapalitan ang mga opisyal na music video sa queue ng tugmang kanta. Kinakailangan na naka-on ang app setting na \'Huwag i-play ang mga music video\'. Ang mga track na walang eksaktong tugma ay mananatiling hindi mababago</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Export folder: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Ipinapakita ang Loop button sa halip na Shuffle button sa media notification at lock screen</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Mga Liriko</string>
+  <string name="morphe_advanced_screen_title">Advanced</string>
   <string name="morphe_music_app_language_title">Wika ng YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Wika ng system</string>
   <string name="morphe_music_app_language_summary_unsupported">Nangangailangan ng Android 13 o mas bago</string>
@@ -157,7 +158,7 @@ Export folder: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Itago ang \'Kumuha ng Music Premium\' na tatak</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Itago ang mga promosyon ng Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Itago ang Audio / Video toggle</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Itago ang \"Humingi ng musika\" shelf</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Itinatago ang Download button sa podcast show</string>
   <string name="morphe_music_hide_explore_shelf_title">Itago ang Explore shelf</string>
   <string name="morphe_music_hide_filter_bar_title">Itago ang filter bar</string>
@@ -168,11 +169,12 @@ Export folder: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel ng liriko</string>
   <string name="morphe_music_hide_new_from_shelf_title">Itago ang \'New from\' shelf</string>
   <string name="morphe_music_hide_playlist_shelves_title">Itago ang mga playlist shelf</string>
-  <string name="morphe_music_hide_repeat_button_title">Itago ang Repeat button</string>
-  <string name="morphe_music_hide_shuffle_button_title">Itago ang Shuffle button</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Itago ang \'Speed dial\' shelf</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Itago ang seksyon na \'Baka magustuhan mo rin\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Itago ang \"Your downloads\" shelf</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Itago ang Audio / Video toggle</string>
+  <string name="morphe_music_hide_repeat_button_title">Itago ang Repeat button</string>
+  <string name="morphe_music_hide_shuffle_button_title">Itago ang Shuffle button</string>
   <string name="morphe_music_hide_comments_context_title">Itago ang mensahe ng konteksto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -277,6 +279,9 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_ab_loop_toast_start">Ang simula ng loop ay itinakda sa %s</string>
   <string name="morphe_music_ab_loop_toast_end">Ang dulo ng loop ay itinakda sa %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Inalis ang loop</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Walang automatic mix</string>
+  <string name="morphe_music_no_automatic_mix_summary">Nagpapatugtog ng isang kanta lang sa halip na magsimula ng mix. Tutugtog lang ang mix pagkatapos nito kung naka-on ang autoplay</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Aksyon sa pag-tap sa track sa playlist</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">I-play ang playlist</string>
@@ -1024,7 +1029,6 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang patch na \'Spoof video streams\'. I-patch muli ang app kasama ito.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Ipakita ang tinutugtog na track sa iyong Discord profile</string>
   <string name="morphe_music_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
 
 Kung nakainstal ang app ng Discord sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong account sa Discord
@@ -1062,10 +1066,30 @@ Upang mapanatili itong gumagana habang naka-playback sa background, i-set ang ba
   <string name="morphe_music_discord_rpc_templates_category_title">Teksto</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">I-animate nang swabe ang mga synced na salita</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Binibigyang-diin ang bawat salita gamit ang soft sweep, glow, at bahagyang pag-angat habang kinakanta. I-off para makatipid sa baterya o para sa sharp fill sa mga mas mabagal na device</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">I-play sa YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Naghahanap sa YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Hindi nahanap sa YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Walang nahanap na Spotify link</string>
+  <string name="morphe_music_open_music_links_share_label">I-play sa YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Naghahanap sa YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Hindi nahanap sa YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Walang nahanap na link ng Spotify, Apple Music o Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Maghanap sa background</string>
+  <string name="morphe_music_background_audio_video_search_summary">Hahanapin ang ibang bersyon ng bawat track habang nagpe-play ito, para mas mabilis ang paglipat at may tuldok sa switch na nagpapakitang may nahanap na music video. Gumagamit ng mas maraming data at baterya</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Maghanap sa Wi-Fi lang</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Naka-pause ang paghahanap sa background kapag mobile data ang gamit. Ang pagtap sa switch ay maghahanap pa rin</string>
+  <string name="morphe_music_audio_video_switch_versions">Pumili ng bersyon</string>
+  <string name="morphe_music_audio_video_switch_search_again">Maghanap muli</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Ipakita ang kasalukuyang video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Hindi makapagpalit ng mga bersyon sa kasalukuyang queue</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Matalinong kontrol sa lakas ng tunog</string>
+  <string name="morphe_music_smart_loudness_summary">Nagdaragdag ng Smart loudness control sa menu ng player para baguhin ang loudness target. Walang epekto habang nag-i-stream sa isang Sonos speaker o kapag naka-disable ang loudness normalization</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Target na lakas ng tunog</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maximum boost</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Ang boost na lampas sa +3 dB ay maaaring magdulot ng distortion. Ang kasalukuyang maximum boost ay +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Awtomatikong bawasan ang distortion</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Nililimitahan ang boost sa +2 dB. Ang mas mataas na boost nang wala ito ay kailangang kumpirmahin</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">I-boost ang mga tahimik na track hanggang +%1$d dB? Ang mga malakas na bahagi ay kino-compress at nililimitahan ng Crossfade ang mga overlapping na track, ngunit maaari pa ring mag-clip at mag-distort ang audio.</string>
 </resources>

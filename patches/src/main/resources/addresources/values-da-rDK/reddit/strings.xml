@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Enderne er helt runde</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Enderne har afrundede hjørner</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Søg-knap</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Søgning er en rund knap ved siden af navigationslinjen på telefoner. For at placere den inde i linjen skal du tilføje Søgning i Rediger navigationslinje</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Søgning er en rund knap ved siden af navigationslinjen eller under sidepanelet på tablets. For at placere den inde i linjen skal du tilføje Søgning i Rediger navigationslinje</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Søg findes øverst på Hjem</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Søg</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Vis etiketter</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Standard</string>
   <string name="morphe_view_count_entry_show">Vis</string>
   <string name="morphe_view_count_entry_hide">Skjul</string>
+  <string name="morphe_hide_feed_post_username_title">Skjul brugernavne i feeds</string>
+  <string name="morphe_hide_feed_post_username_summary">Skjuler brugernavnet og opslagets alder i overskriften på opslag i feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Skjul brugeravatarer i feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Skjuler brugeravataren i overskriften på opslag i feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Skjul subreddit-ikoner i feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Skjuler subreddit-ikonet i overskriften på opslag i feeds</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Skjul mod-badges i feeds</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Skjuler moderator- og administrator-badges i overskriften på opslag i feeds</string>
+  <string name="morphe_hide_feed_post_header_title">Skjul opslagshoved i subreddit-feeds</string>
+  <string name="morphe_hide_feed_post_header_summary">Skjuler hele headeren, inklusive menuknappen, for opslag der viser forfatteren, som f.eks. i subreddit-feeds</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Skjul knappen Udmerkelser</string>
   <string name="morphe_hide_post_award_button_summary">Skjuler knappen til prisbelønning på indlæg og kommentarer</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Svar i fuld skærm</string>
   <string name="morphe_full_screen_reply_summary">Svar åbnes i den ældre fuldskærmseditor, som viser kommentaren, du svarer på. Tryk på Citat under den for at citere hele kommentaren, eller marker en del af den for at citere dette. Beskæring af billeder er ikke tilgængelig her</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Repost-knappen downloader</string>
-  <string name="morphe_repost_button_download_summary">Repost-knappen under indlæg downloader billedet, videoen eller gallerielementet med ét tryk. Repost er stadig i Del-menuen</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Første hurtigknap</string>
+  <string name="morphe_quick_button_1_summary">Den første af de to knapper efter kommentarknappen, som er Genpost i appen</string>
+  <string name="morphe_quick_button_2_title">Anden hurtigknap</string>
+  <string name="morphe_quick_button_2_summary">Den anden af de to knapper efter kommentarknappen, som er Del i appen</string>
+  <string name="morphe_quick_button_entry_none">Ingen (skjul)</string>
+  <string name="morphe_quick_button_entry_repost">Genpost</string>
+  <string name="morphe_quick_button_entry_share">Del</string>
+  <string name="morphe_quick_button_entry_download">Download</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopiér link</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopiér tekst</string>
+  <string name="morphe_quick_button_entry_award">Pris</string>
+  <string name="morphe_quick_button_entry_save">Gem</string>
+  <string name="morphe_quick_button_entry_follow">Følg opslag</string>
+  <string name="morphe_quick_button_entry_hide">Skjul</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Deaktiver skærmbilledpop-up</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiverer pop-up\'en, der vises, når der tages et skærmbillede</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Accepterer automatisk advarslen om voksenindhold, når et 18+ opslag åbnes. Kræver at voksenindhold er aktiveret i Reddit-indstillingerne</string>
   <string name="morphe_remove_notification_dialog_title">Fjern notifikationsforslagsdialog</string>
   <string name="morphe_remove_notification_dialog_summary">Lukker automatisk forslag til notifikationsdialogen, når du besøger et subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Deaktiver NSFW-indhold permanent</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Deaktiverer NSFW-indhold og NSFW-søgeresultater for alle konti og anonym browsing. Dette kan ikke fortrydes</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-indhold og NSFW-søgeresultater vil blive deaktiveret for alle konti og anonym browsing.
+
+Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW-indhold er permanent deaktiveret</string>
+  <string name="morphe_nsfw_blocked_message">Dette indhold er utilgængeligt, fordi NSFW-indhold er permanent deaktiveret.</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjern NSFW-advarselsdialog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Accepterer automatisk indholdsadvarslen for NSFW, når du besøger et subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primær)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Sekundær)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Tertiær)</string>
+  <string name="morphe_theme_wallpaper_title">Brug baggrundsbilledfarver</string>
+  <string name="morphe_theme_wallpaper_summary_off">Indstil baggrunde og accentfarve til farver fra dit baggrundsbillede</string>
+  <string name="morphe_theme_wallpaper_summary_on">Temafarver følger dit baggrundsbillede</string>
+  <string name="morphe_theme_wallpaper_applied">Tema er indstillet til farverne fra dit baggrundsbillede</string>
+  <string name="morphe_theme_material_you_strength_title">Material You farvestyrke</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Lys</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Mellem</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Levende</string>
   <string name="morphe_theme_entry_dark_pink">Mørk pink</string>
   <string name="morphe_theme_entry_dark_blue">Mørkeblå</string>
   <string name="morphe_theme_entry_dark_green">Mørkegrøn</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Lys orange</string>
   <string name="morphe_theme_entry_light_red">Lys rød</string>
   <string name="morphe_theme_accent_title">Accentfarve</string>
+  <string name="morphe_theme_accent_summary">Links, markeringer, upvotes og udfyldte knapper</string>
   <string name="morphe_theme_accent_color_title">Brugerdefineret accentfarve</string>
   <string name="morphe_theme_accent_color_summary">Farve på links, fremhævninger, opvote-orange og udfyldte knapper</string>
-  <string name="morphe_theme_dark_title">Baggrund for mørkt tema</string>
+  <string name="morphe_theme_dark_title">Mørkt tema: hovedbaggrund</string>
+  <string name="morphe_theme_dark_summary">Bag feeds, opslag og kommentarer</string>
   <string name="morphe_theme_dark_color_title">Tilpasset mørk baggrund</string>
   <string name="morphe_theme_dark_color_summary">Baggrundsfarve for det mørke tema</string>
-  <string name="morphe_theme_dark_secondary_title">Sekundær baggrund for mørkt tema</string>
+  <string name="morphe_theme_dark_secondary_title">Mørkt tema: bokse og knapper</string>
+  <string name="morphe_theme_dark_secondary_summary">Søgefelt, knapper, kort og andre ophøjede bokse</string>
   <string name="morphe_theme_dark_secondary_color_title">Tilpasset mørk sekundær baggrund</string>
   <string name="morphe_theme_dark_secondary_color_summary">Søgefelt, knapper og ophøjede bokse i det mørke tema</string>
-  <string name="morphe_theme_light_title">Baggrund for lyst tema</string>
+  <string name="morphe_theme_light_title">Lyst tema: hovedbaggrund</string>
+  <string name="morphe_theme_light_summary">Bag om feeds, opslag og kommentarer</string>
   <string name="morphe_theme_light_color_title">Tilpasset lys baggrund</string>
   <string name="morphe_theme_light_color_summary">Baggrundsfarve for det lyse tema</string>
-  <string name="morphe_theme_light_secondary_title">Sekundær baggrund for lyst tema</string>
+  <string name="morphe_theme_light_secondary_title">Lyst tema: bokse og knapper</string>
+  <string name="morphe_theme_light_secondary_summary">Søgefelt, knapper, kort og andre ophøjede bokse</string>
   <string name="morphe_theme_light_secondary_color_title">Tilpasset lys sekundær baggrund</string>
   <string name="morphe_theme_light_secondary_color_summary">Søgefelt, knapper og hævede bokse i det lyse tema</string>
   <string name="morphe_theme_logo_title">Farvelæg Reddit-logoet</string>

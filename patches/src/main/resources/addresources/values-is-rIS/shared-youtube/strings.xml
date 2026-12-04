@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Myndspilun gæti mistekist þar til Android System WebView er uppfært í nýjas
   <string name="morphe_spoof_video_streams_client_type_title">Sjálfgefinn biðlari</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Nota QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Nota QuackJS í stað yt-dlp-ejs (WebView) fyrir afdulun</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptletar JavaScript-vélunar</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-kóði sem keyrist í JavaScript-vélinni í WebView (V8), áður en JavaScript spilaraverisins er hlaðið
+
+Vélin afkóðar að sameiginlega vídeostrauma þeirra viðskiptavina sem það krefst"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptletar JavaScript-vélunar misbáðust: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptar fyrir vefsíðusíður</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-kóði sem keyrist í vefsíðunni sem vef- og farsímavefnum opna til að fá streymisloftsessjan þegar síðan byrjar að hlaðast
+
+Villa getur stöðvað myndbandastreyminguna hjá þessum viðskiptavenum"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Keyrist einu sinni í hverri síðu, þegar síðan byrjar að hlaðast, fyrir spilara síðunnar
+// Villa er sýnd í tilkynningu. Endurræktu forritið eftir breytingu
+
+// Setja gildi áður en spilari síðunnar les það
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrapa falli síðunnar, svo sem netbeiðnum hennar
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Breyta gögnum sem síðan les
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Keyra kóða þegar síðan er hlaðin. console.error er sýnd í debug-skrá
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptletar vefsíðu mistust: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Innskráning á \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' krefst sérstakrar innskráningar. Ýttu hér til að halda áfram</string>
@@ -403,6 +439,24 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_navigation_bar_screen_summary">Veldu hvaða hnappar birtast í neðri leiðsögustiku</string>
   <string name="morphe_toolbar_screen_title">Tækjastika</string>
   <string name="morphe_toolbar_screen_summary">Veldu hvaða hlutar birtast á tækjastikunni</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Efni</string>
+  <string name="morphe_settings_group_playback_title">Endurtalning</string>
+  <string name="morphe_settings_group_integrations_title">Samþættingar</string>
+  <string name="morphe_settings_group_app_title">Öpp</string>
+  <string name="morphe_comments_screen_title">Athugasemdir</string>
+  <string name="morphe_feed_screen_title">Straumur</string>
+  <string name="morphe_player_screen_title">Spilari</string>
+  <string name="morphe_video_screen_title">Myndband</string>
+  <string name="morphe_general_title">Almennt</string>
+  <string name="morphe_navigation_screen_title">Leiðsögn</string>
+  <string name="morphe_privacy_screen_title">Persónuvernd &amp; tenglar</string>
+  <string name="morphe_morphe_settings_screen_title">Stillingar &amp; öryggisafrit</string>
+  <string name="morphe_settings_search_bar_title">Sýna leitstól í stillingum</string>
+  <string name="morphe_settings_search_bar_summary">Stillingaskjá sýnir leitstól með hnappum fyrir tungumál og upplýsingar, í stað þess að sýna heiti stillinga og leitahnapp</string>
+  <string name="morphe_video_quality_category_title">Gæði</string>
+  <string name="morphe_video_audio_category_title">Hljóð</string>
+  <string name="morphe_video_picture_category_title">Mynd</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekúnda</string>
   <string name="morphe_duration_2s">2 sekúndur</string>
@@ -423,13 +477,8 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_change_start_page_entry_subscriptions">Áskriftir</string>
   <string name="morphe_change_start_page_title">Upphafssíða</string>
   <string name="morphe_action_buttons_screen_title">Aðgerðahnappar</string>
-  <string name="morphe_comments_screen_title">Athugasemdir</string>
-  <string name="morphe_feed_screen_title">Straumur</string>
   <string name="morphe_flyout_menu_screen_title">Fljótandi valmynd</string>
-  <string name="morphe_general_title">Almennt</string>
   <string name="morphe_miniplayer_screen_title">Smáspilari</string>
-  <string name="morphe_player_screen_title">Spilari</string>
-  <string name="morphe_video_screen_title">Myndband</string>
   <string name="morphe_appearance_title">Útlit</string>
   <string name="morphe_cancel">Hætta við</string>
   <string name="morphe_comments_screen_summary">Veldu hvaða hlutar birtast í athugasemdahlutanum</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">音声/動画切り替えを有効にする</string>
   <string name="morphe_music_enable_audio_video_switch_summary">音声トラックのバージョンと公式ミュージックビデオの切り替えを試みます</string>
-  <string name="morphe_music_audio_video_switch_no_video">この曲のミュージックビデオは見つかりませんでした</string>
-  <string name="morphe_music_audio_video_switch_no_audio">このミュージックビデオの曲は見つかりませんでした</string>
   <string name="morphe_music_auto_song_version_title">常に曲バージョンを再生する</string>
   <string name="morphe_music_auto_song_version_summary">キュー内の公式ミュージックビデオを、一致する楽曲に置き換えます。アプリ設定の「ミュージックビデオを再生しない」がオンである必要があります。完全な一致がないトラックは変更されません</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">メディア通知およびロック画面で、シャッフルボタンの代わりにリピートボタンを表示します</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">歌詞</string>
+  <string name="morphe_advanced_screen_title">高度な設定</string>
   <string name="morphe_music_app_language_title">YouTube Music の言語</string>
   <string name="morphe_music_app_language_summary_default">デバイスの言語</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 以降が必要です</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">「Music Premium に登録」ラベルを非表示</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Music Premium の広告を非表示</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">音声と動画の切り替えスイッチを非表示</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">「音楽をリクエスト」欄を非表示</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ポッドキャスト内の各エピソードに表示される、ダウンロード アイコンのボタンを非表示にします</string>
   <string name="morphe_music_hide_explore_shelf_title">探索欄を非表示</string>
   <string name="morphe_music_hide_filter_bar_title">フィルタバーを非表示</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌詞欄</string>
   <string name="morphe_music_hide_new_from_shelf_title">「\"アーティスト名\" の新作」欄を非表示</string>
   <string name="morphe_music_hide_playlist_shelves_title">プレイリスト欄を非表示</string>
-  <string name="morphe_music_hide_repeat_button_title">リピートボタンを非表示</string>
-  <string name="morphe_music_hide_shuffle_button_title">シャッフル ボタンを非表示</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">「クイック アクセス」欄を非表示</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">「おすすめ」セクションを非表示</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">「ダウンロード済み」欄を非表示</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">音声と動画の切り替えスイッチを非表示</string>
+  <string name="morphe_music_hide_repeat_button_title">リピートボタンを非表示</string>
+  <string name="morphe_music_hide_shuffle_button_title">シャッフル ボタンを非表示</string>
   <string name="morphe_music_hide_comments_context_title">コメントの表示方法のヒントを非表示</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">クロスフェード</string>
@@ -277,6 +279,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">ループ開始点を %s に設定しました</string>
   <string name="morphe_music_ab_loop_toast_end">ループ終了点を %s に設定しました</string>
   <string name="morphe_music_ab_loop_toast_cleared">ループを解除しました</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">自動ミックスなし</string>
+  <string name="morphe_music_no_automatic_mix_summary">ミックスを開始せずに、単曲のみを再生します。オートプレイがオンの場合のみ、その後にミックスが再生されます</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">プレイリストのトラックタップアクション</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">プレイリストを再生する</string>
@@ -1030,7 +1035,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めて、アプリを再度パッチしてください。</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Discordのプロフィールに再生中のトラックを表示します</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
 
 このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
@@ -1068,10 +1072,30 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">テキスト</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">同期した単語をスムーズにアニメーションさせる</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">歌われるタイミングに合わせて、各単語をソフトなスイープ、グロー、およびわずかなリフトでハイライトします。バッテリーを節約する場合や、低スペックデバイスでシャープな塗りつぶしを希望する場合はオフにしてください</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Musicで再生</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Musicで検索中</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Musicで見つかりませんでした</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotifyリンクが見つかりません</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music を検索中</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music で見つかりませんでした</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify、Apple Music、または Deezer のリンクが見つかりませんでした</string>
+  <string name="morphe_music_background_audio_video_search_title">バックグラウンドで検索</string>
+  <string name="morphe_music_background_audio_video_search_summary">再生中に各トラックの別バージョンを検索します。これにより切り替えが高速になり、切り替えスイッチ上のドットでミュージックビデオが見つかったことがわかります。データ通信量とバッテリー消費量が増加します</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Wi-Fi接続時のみ検索</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">モバイルデータ通信中はバックグラウンド検索が一時停止されます。スイッチをタップすると引き続き検索されます</string>
+  <string name="morphe_music_audio_video_switch_versions">バージョンを選択</string>
+  <string name="morphe_music_audio_video_switch_search_again">再検索</string>
+  <string name="morphe_music_audio_video_switch_current_picture">現在の動画を表示</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">現在のキュー内でバージョンを切り替えることができませんでした</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">スマート・ラウドネス制御</string>
+  <string name="morphe_music_smart_loudness_summary">プレイヤーメニューにスマート・ラウドネス制御を追加し、ラウドネス目標値を変更できるようにします。Sonosスピーカーへのストリーミング中、またはラウドネス正規化が無効な場合は効果がありません</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">ラウドネス目標値</string>
+  <string name="morphe_music_smart_loudness_max_gain">最大ブースト</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dBを超えてブーストすると音が歪む可能性があります。現在の最大ブーストは +%1$d dB です</string>
+  <string name="morphe_music_smart_loudness_auto_limit">歪みを自動的に軽減する</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">ブーストを+2 dBに制限します。この設定なしにさらに高いブーストを行う場合は確認が必要です</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">静かなトラックを最大 +%1$d dB までブーストしますか？大きな音の部分は圧縮され、クロスフェードによって重複するトラックが制限されますが、それでもオーディオのクリッピングや歪みが発生する可能性があります。</string>
 </resources>

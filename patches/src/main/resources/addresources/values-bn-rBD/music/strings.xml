@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">অডিও/ভিডিও সুইচ সক্ষম করুন</string>
   <string name="morphe_music_enable_audio_video_switch_summary">অডিও ট্র্যাক সংস্করণ এবং অফিসিয়াল মিউজিক ভিডিও স্যুইচ করার চেষ্টা করুন</string>
-  <string name="morphe_music_audio_video_switch_no_video">এই গানটির জন্য কোনো মিউজিক ভিডিও পাওয়া যায়নি</string>
-  <string name="morphe_music_audio_video_switch_no_audio">এই মিউজিক ভিডিওটির জন্য কোনো গান পাওয়া যায়নি</string>
   <string name="morphe_music_auto_song_version_title">সবসময় গানের সংস্করণটি চালান</string>
   <string name="morphe_music_auto_song_version_summary">কিউ-তে থাকা অফিসিয়াল মিউজিক ভিডিওগুলিকে মিল থাকা গান দিয়ে প্রতিস্থাপন করে। এর জন্য অ্যাপ সেটিংসে \'মিউজিক ভিডিও চালাবেন না\' অপশনটি চালু থাকা প্রয়োজন। সঠিক মিল নেই এমন ট্র্যাকগুলো অপরিবর্তিত থাকে</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">মিডিয়া নোটিফিকেশন এবং লক স্ক্রিনে Shuffle বাটনের পরিবর্তে Loop বাটন দেখায়</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">লিরিক্স</string>
+  <string name="morphe_advanced_screen_title">উন্নত</string>
   <string name="morphe_music_app_language_title">YouTube Music ভাষা</string>
   <string name="morphe_music_app_language_summary_default">সিস্টেম ভাষা</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'গেট মিউজিক প্রিমিয়াম\' লেবেল লুকান</string>
   <string name="morphe_music_hide_music_premium_promotions_title">মিউজিক প্রিমিয়াম প্রচার লুকান</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিও টগল লুকান</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'সংগীতের জন্য জিজ্ঞাসা করুন\' শেল্ফটি লুকান</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">পডকাস্ট শোতে ডাউনলোড বোতামটি লুকিয়ে রাখে</string>
   <string name="morphe_music_hide_explore_shelf_title">এক্সপ্লোর শেল্ফ লুকান</string>
   <string name="morphe_music_hide_filter_bar_title">ফিল্টার বার লুকান</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">লিরিক্স প্যানেল</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'নতুন\' শেল্ফ লুকান</string>
   <string name="morphe_music_hide_playlist_shelves_title">প্লেলিস্ট শেল্ফগুলো লুকান</string>
-  <string name="morphe_music_hide_repeat_button_title">রিপিট বোতাম লুকান</string>
-  <string name="morphe_music_hide_shuffle_button_title">শাফল বোতাম লুকান</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'স্পীড ডায়াল\' শেল্ফ লুকান</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'আপনার পছন্দ হতে পারে\' বিভাগটি লুকান</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'আপনার ডাউনলোড\' শেল্ফ লুকান</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিও টগল লুকান</string>
+  <string name="morphe_music_hide_repeat_button_title">রিপিট বোতাম লুকান</string>
+  <string name="morphe_music_hide_shuffle_button_title">শাফল বোতাম লুকান</string>
   <string name="morphe_music_hide_comments_context_title">প্রসঙ্গ বার্তা লুকান</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">ক্রসফেইড</string>
@@ -277,6 +279,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">লুপ শুরু %s-এ সেট করা হয়েছে</string>
   <string name="morphe_music_ab_loop_toast_end">লুপ শেষ %s-এ সেট করা হয়েছে</string>
   <string name="morphe_music_ab_loop_toast_cleared">লুপ সাফ করা হয়েছে</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">কোনো স্বয়ংক্রিয় মিক্স নেই</string>
+  <string name="morphe_music_no_automatic_mix_summary">মিক্স শুরু করার পরিবর্তে একটি মাত্র গান একা বাজায়। অটোপ্লে চালু থাকলে তবেই এর পরে মিক্স বাজবে</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">প্লেলিস্ট ট্র্যাক ট্যাপ অ্যাকশন</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">প্লেলিস্ট চালান</string>
@@ -1029,7 +1034,6 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_crossfade_setup_dialog_title">ক্রসফেড সেট আপ করুন</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-এর জন্য \'Spoof video streams\' প্যাচ প্রয়োজন। এটি অন্তর্ভুক্ত করে অ্যাপটি আবার প্যাচ করুন।</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">আপনার Discord প্রোফাইলে বর্তমানে বাজানো ট্র্যাকটি দেখান</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence আপনার Discord প্রোফাইলে বর্তমানে বাজানো ট্র্যাকটি দেখায়
 
 যদি এই ডিভাইসে Discord অ্যাপটি ইনস্টল করা থাকে, তবে এটি যে অ্যাকাউন্টে লগ ইন করা আছে সেখানে ট্র্যাকটি দেখাবে। অন্যথায়, আপনার Discord অ্যাকাউন্ট দিয়ে লগ ইন করুন
@@ -1067,10 +1071,30 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_discord_rpc_templates_category_title">টেক্সট</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">সিঙ্ক করা শব্দগুলো মসৃণভাবে অ্যানিমেট করুন</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">গান গাওয়ার সময় প্রতিটি শব্দকে একটি নরম সোয়েপ, গ্লো এবং সামান্য লিফ্টের মাধ্যমে হাইলাইট করে। ব্যাটারি বাঁচাতে অথবা ধীরগতির ডিভাইসে শার্প ফিল পেতে এটি বন্ধ করুন</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Music-এ চালান</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Music-এ খোঁজা হচ্ছে</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Music-এ পাওয়া যায়নি</string>
-  <string name="morphe_music_open_spotify_links_no_link">কোনো Spotify লিঙ্ক পাওয়া যায়নি</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music-এ চালান</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music-এ খোঁজা হচ্ছে</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music-এ পাওয়া যায়নি</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music অথবা Deezer-এর কোনো লিঙ্ক পাওয়া যায়নি</string>
+  <string name="morphe_music_background_audio_video_search_title">ব্যাকগ্রাউন্ডে অনুসন্ধান করুন</string>
+  <string name="morphe_music_background_audio_video_search_summary">ট্র্যাকটি চলার সময় এটি প্রতিটি ট্র্যাকের অন্য সংস্করণটি খোঁজে, যাতে পরিবর্তন করা দ্রুত হয় এবং সুইচের উপর একটি ডট দেখায় যে একটি মিউজিক ভিডিও পাওয়া গেছে। এতে আরও বেশি ডেটা এবং ব্যাটারি ব্যবহৃত হয়</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">শুধুমাত্র ওয়াই-ফাইয়ে অনুসন্ধান করুন</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">মোবাইল ডেটাতে ব্যাকগ্রাউন্ডে অনুসন্ধান স্থগিত করা হয়েছে। সুইচে ট্যাপ করলে তবুও অনুসন্ধান করা হবে</string>
+  <string name="morphe_music_audio_video_switch_versions">একটি সংস্করণ বেছে নিন</string>
+  <string name="morphe_music_audio_video_switch_search_again">আবার খুঁজুন</string>
+  <string name="morphe_music_audio_video_switch_current_picture">বর্তমান ভিডিওটি দেখান</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">বর্তমান কিউ-তে ভার্সন পরিবর্তন করা সম্ভব হয়নি</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">স্মার্ট লাউডনেস কন্ট্রোল</string>
+  <string name="morphe_music_smart_loudness_summary">লাউডনেস টার্গেট পরিবর্তন করার জন্য প্লেয়ার মেনুতে স্মার্ট লাউডনেস কন্ট্রোল যুক্ত করে। Sonos স্পিকারে স্ট্রিমিং করার সময় বা লাউডনেস নরমালাইজেশন নিষ্ক্রিয় থাকলে এর কোনো প্রভাব নেই</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">লাউডনেস টার্গেট</string>
+  <string name="morphe_music_smart_loudness_max_gain">সর্বোচ্চ বুস্ট</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+৩ dB এর বেশি বুস্ট করলে শব্দ বিকৃত হতে পারে। বর্তমান সর্বোচ্চ বুস্ট হলো +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">স্বয়ংক্রিয়ভাবে বিকৃতি হ্রাস করুন</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">বুস্টকে +২ dB-তে সীমাবদ্ধ করে। এটি ছাড়া উচ্চতর বুস্টের জন্য নিশ্চিতকরণের প্রয়োজন হয়</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">শান্ত ট্র্যাকগুলোকে +%1$d dB পর্যন্ত বুস্ট করবেন? উচ্চ শব্দযুক্ত অংশগুলো সংকুচিত হয় এবং Crossfade ওভারল্যাপিং ট্র্যাকগুলোকে সীমাবদ্ধ করে, তবে অডিও এখনও ক্লিপ হতে পারে এবং বিকৃত হতে পারে।</string>
 </resources>

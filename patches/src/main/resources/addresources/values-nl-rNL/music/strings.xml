@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Audio/video-omschakeling inschakelen</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Probeer over te schakelen tussen audiotrackversie en officiële muziekvideo</string>
-  <string name="morphe_music_audio_video_switch_no_video">Geen muziekvideo gevonden voor dit nummer</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Geen nummer gevonden voor deze muziekvideo</string>
   <string name="morphe_music_auto_song_version_title">Altijd de songversie afspelen</string>
   <string name="morphe_music_auto_song_version_summary">Vervangt officiële muziekvideo\'s in de wachtrij door het bijbehorende nummer. Vereist dat de app-instelling \'Muziekvideo\'s niet afspelen\' is ingeschakeld. Nummers zonder exacte match blijven ongewijzigd</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Exportmap: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Toont de Loop-knop in plaats van de Shuffle-knop in de medianotificatie en op het vergrendelscherm</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Songteksten</string>
+  <string name="morphe_advanced_screen_title">Geavanceerd</string>
   <string name="morphe_music_app_language_title">YouTube Music-taal</string>
   <string name="morphe_music_app_language_summary_default">Systeemtaal</string>
   <string name="morphe_music_app_language_summary_unsupported">Vereist Android 13 of hoger</string>
@@ -157,7 +158,7 @@ Exportmap: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Muziek Premium krijgen\' label verbergen</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Verberg Music Premium promoties</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Audio/Video-toggle verbergen</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Verberg \"Vraag om muziek\"-schap</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Verbergt de downloadknop in podcastshows</string>
   <string name="morphe_music_hide_explore_shelf_title">Explore-plank verbergen</string>
   <string name="morphe_music_hide_filter_bar_title">Verberg filterbalk</string>
@@ -168,11 +169,12 @@ Exportmap: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Songtekst paneel</string>
   <string name="morphe_music_hide_new_from_shelf_title">\"Nieuw van\"-plank verbergen</string>
   <string name="morphe_music_hide_playlist_shelves_title">Afspeellijstplanken verbergen</string>
-  <string name="morphe_music_hide_repeat_button_title">Herhaal-knop verbergen</string>
-  <string name="morphe_music_hide_shuffle_button_title">Shuffle-knop verbergen</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\"Speed dial\"-plank verbergen</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Sectie \'Misschien vind je dit ook leuk\' verbergen</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Verberg \"Jouw downloads\"-schap</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Audio/Video-toggle verbergen</string>
+  <string name="morphe_music_hide_repeat_button_title">Herhaal-knop verbergen</string>
+  <string name="morphe_music_hide_shuffle_button_title">Shuffle-knop verbergen</string>
   <string name="morphe_music_hide_comments_context_title">Verberg contextbericht</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -277,6 +279,9 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_ab_loop_toast_start">Begin van lus ingesteld op %s</string>
   <string name="morphe_music_ab_loop_toast_end">Einde van lus ingesteld op %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop gewist</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Geen automatische mix</string>
+  <string name="morphe_music_no_automatic_mix_summary">Speelt een enkel nummer af in plaats van een mix te starten. De mix wordt daarna alleen afgespeeld als autoplay is ingeschakeld</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Tikactie voor afspeellijstnummers</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Speel de afspeellijst af</string>
@@ -1029,7 +1034,6 @@ Het inschakelen van crossfade wijzigt deze instellingen voor je. De app start op
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade instellen</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade heeft de \'Spoof video streams\'-patch nodig. Patch de app opnieuw inclusief deze patch.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Toon het afgespeelde nummer op je Discord-profiel</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence toont het afgespeelde nummer op je Discord-profiel
 
 Als de Discord-app op dit apparaat is geïnstalleerd, wordt het nummer getoond op het account waarmee is ingelogd. Log anders in met je Discord-account
@@ -1067,10 +1071,30 @@ Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterij
   <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Gesynchroniseerde woorden vloeiend animeren</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Markeert elk woord met een zachte veeg, gloed en lichte lift terwijl het gezongen wordt. Schakel dit uit om batterij te besparen of voor een scherpere weergave op tragere apparaten</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Afspelen op YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Zoeken op YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Niet gevonden op YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Geen Spotify-link gevonden</string>
+  <string name="morphe_music_open_music_links_share_label">Afspelen op YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Zoeken op YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Niet gevonden op YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Geen Spotify-, Apple Music- of Deezer-link gevonden</string>
+  <string name="morphe_music_background_audio_video_search_title">Zoeken op de achtergrond</string>
+  <string name="morphe_music_background_audio_video_search_summary">Zoekt naar de andere versie van elk nummer terwijl het wordt afgespeeld, zodat het schakelen sneller gaat en een stip op de schakelaar aangeeft dat er een muziekvideo is gevonden. Gebruikt meer data en batterij</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Alleen zoeken via wifi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Zoeken op de achtergrond is gepauzeerd bij mobiele data. Tikken op de schakelaar start nog steeds een zoekopdracht</string>
+  <string name="morphe_music_audio_video_switch_versions">Kies een versie</string>
+  <string name="morphe_music_audio_video_switch_search_again">Opnieuw zoeken</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Huidige video tonen</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Versies in de huidige wachtrij konden niet worden gewisseld</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Slimme luidheidsregeling</string>
+  <string name="morphe_music_smart_loudness_summary">Voegt Slimme luidheidsregeling toe aan het spelersmenu om het luidheidsdoel te wijzigen. Heeft geen effect tijdens het streamen naar een Sonos-speaker of wanneer luidheidsnormalisatie is uitgeschakeld</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Luidheidsdoel</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maximale boost</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Een boost boven +3 dB kan vervormen. De huidige maximale boost is +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Vervorming automatisch verminderen</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Beperkt de boost tot +2 dB. Een hogere boost zonder deze optie moet worden bevestigd</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Stille tracks boosten tot +%1$d dB? Harde delen worden gecomprimeerd en Crossfade beperkt overlappende tracks, maar de audio kan nog steeds clippen en vervormen.</string>
 </resources>

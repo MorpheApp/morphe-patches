@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Tryk på OK for at åbne Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Standard klient</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Brug QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Brug QuackJS i stedet for yt-dlp-ejs (WebView) til deobfuskering</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-maskinscriptlets</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-kode, der køres i WebViews JavaScript-maskine (V8), før afspillerens JavaScript indlæses
+
+Maskinen deobfuskerer kun videostreaming for de klienter, der kræver det"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-maskinscriptlets mislykkedes: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Hjemmeside-sidescriptlets</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-kode kørt på websiden, som Web- og Mobile Web-klienterne åbner for at få streaming-sessionen, når siden begynder at indlæse
+
+En fejl kan stoppe videostreaming for disse klienter"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Kører én gang på hver side, når siden begynder at indlæse, før sidens afspiller
+// En fejl vises i en meddelelse. Genstart appen efter en ændring
+
+// Indstil en værdi, før sidens afspiller læser den
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Pak en funktion på siden ind, såsom dens netværksanmodninger
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Ændr de data, siden læser
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Kør kode, når siden er indlæst. console.error vises i debug-loggen
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Websidens scriptlets mislykkedes: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Log på med \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' kræver et separat login. Tryk her for at fortsætte</string>
@@ -403,6 +439,24 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_navigation_bar_screen_summary">Vælg hvilke knapper der vises i den nederste navigationslinje</string>
   <string name="morphe_toolbar_screen_title">Værktøjslinje</string>
   <string name="morphe_toolbar_screen_summary">Vælg hvilke komponenter der vises i værktøjslinjen</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Indhold</string>
+  <string name="morphe_settings_group_playback_title">Afspilning</string>
+  <string name="morphe_settings_group_integrations_title">Integrationer</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Kommentarer</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Afspiller</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Generelt</string>
+  <string name="morphe_navigation_screen_title">Navigation</string>
+  <string name="morphe_privacy_screen_title">Privatliv &amp; links</string>
+  <string name="morphe_morphe_settings_screen_title">Indstillinger &amp; backup</string>
+  <string name="morphe_settings_search_bar_title">Vis søgelinje i indstillinger</string>
+  <string name="morphe_settings_search_bar_summary">Indstillingsskærmen viser en søgelinje med knapperne Sprog og Om i stedet for navnet på indstillingen og en søgeknap</string>
+  <string name="morphe_video_quality_category_title">Kvalitet</string>
+  <string name="morphe_video_audio_category_title">Lyd</string>
+  <string name="morphe_video_picture_category_title">Billede</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekund</string>
   <string name="morphe_duration_2s">2 sekunder</string>
@@ -423,13 +477,8 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_change_start_page_entry_subscriptions">Abonnementer</string>
   <string name="morphe_change_start_page_title">Startside</string>
   <string name="morphe_action_buttons_screen_title">Handlingsknapper</string>
-  <string name="morphe_comments_screen_title">Kommentarer</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Flyout-menu</string>
-  <string name="morphe_general_title">Generelt</string>
   <string name="morphe_miniplayer_screen_title">Mini-afspiller</string>
-  <string name="morphe_player_screen_title">Afspiller</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Udseende</string>
   <string name="morphe_cancel">Annuller</string>
   <string name="morphe_comments_screen_summary">Vælg hvilke komponenter der vises i kommentarsektionen</string>

@@ -55,37 +55,32 @@ val captionsPatch = patch(
         val copyTranscript = take(
             "morphe_copy_transcript",
             "morphe_copy_transcript_timestamps",
+            "morphe_copy_transcript_chapters",
             "morphe_copy_transcript_shorts_flyout",
         )
 
-        PreferenceScreen.PLAYER.addPreferences(
-            PreferenceScreenPreference(
-                key = "morphe_captions_screen",
+        PreferenceScreen.CAPTIONS.addPreferences(
+            PreferenceCategory(
+                key = "morphe_captions_languages",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
-                    PreferenceCategory(
-                        key = "morphe_captions_languages",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = languages
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_captions_presentation",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = presentation
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_copy_transcript_category",
-                        titleKey = "morphe_copy_transcript_title",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = copyTranscript
-                    ),
-                    PreferenceScreenPreference(
-                        key = "morphe_captions_advanced",
-                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                        preferences = remaining.values.toSet()
-                    ),
-                )
-            )
+                preferences = languages
+            ),
+            PreferenceCategory(
+                key = "morphe_captions_presentation",
+                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                preferences = presentation
+            ),
+            PreferenceCategory(
+                key = "morphe_copy_transcript_category",
+                titleKey = "morphe_copy_transcript_title",
+                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                preferences = copyTranscript
+            ),
+            PreferenceScreenPreference(
+                key = "morphe_captions_advanced",
+                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                preferences = remaining.values.toSet()
+            ),
         )
     }
 }

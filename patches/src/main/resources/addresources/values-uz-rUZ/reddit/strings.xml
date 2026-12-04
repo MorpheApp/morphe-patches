@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Uchlar to\'liq yumaloq</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Uchlar yumaloq burchakli</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Qidiruv tugmasi</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Qidiruv telefonlarda navigatsiya paneli yonidagi yumaloq tugmadir. Uni panel ichiga joylashtirish uchun \"Navigatsiya panelini tahrirlash\" bo\'limiga Qidiruvni qo\'shing</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Qidiruv - bu navigatsiya paneli yonidagi yoki planshetlarda yon panel ostidagi yumaloq tugmadir. Uni panel ichiga joylashtirish uchun \"Navigatsiya panelini tahrirlash\" bo\"limida \"Qidiruv\"ni qo\"shing</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Qidiruv Bosh sahifaning yuqori qismida joylashgan</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Qidiruv</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Yorliqlarni ko\'rsatish</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Standart</string>
   <string name="morphe_view_count_entry_show">Ko‘rsatish</string>
   <string name="morphe_view_count_entry_hide">Yashirish</string>
+  <string name="morphe_hide_feed_post_username_title">Lentalarda foydalanuvchi nomlarini yashirish</string>
+  <string name="morphe_hide_feed_post_username_summary">Lentalardagi postlar sarlavhasida foydalanuvchi nomi va post yaratilgan vaqtini yashiradi</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Lentalarda foydalanuvchi avatarlarini yashirish</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Lentalardagi postlar sarlavhasida foydalanuvchi avatarini yashiradi</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Lentalarda subreddit belgilarini yashirish</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Lentalardagi postlarning sarlavhasida subreddit belgisini yashiradi</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Lentalarda mod belgilarini yashirish</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Lentalardagi postlarning sarlavhasida moderator va admin belgilarini yashiradi</string>
+  <string name="morphe_hide_feed_post_header_title">Subreddit lentalarida post sarlavhasini yashirish</string>
+  <string name="morphe_hide_feed_post_header_summary">Subreddit lentalaridagi kabi muallifi ko\'rsatilgan postlarning, jumladan menyu tugmasi bilan birga, butun sarlavhasini yashiradi</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Mukofot tugmasini yashirish</string>
   <string name="morphe_hide_post_award_button_summary">Postlar va izohlardagi Mukofot tugmasini yashiradi</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">To\'liq ekranli javob</string>
   <string name="morphe_full_screen_reply_summary">Javoblar eskiroq to\'liq ekranli muharrirda ochiladi, unda siz javob berayotgan izoh ko\'rsatiladi. Butun izohni iqtibos qilish uchun uning ostidagi \"Iqtibos\" tugmasini bosing yoki faqat bir qismini tanlab iqtiboslang. Unda tasvirni qirqish imkoniyati mavjud emas</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Repost tugmasi yuklab olishi</string>
-  <string name="morphe_repost_button_download_summary">Postlar ostidagi Repost tugmasi tasvir, video yoki galereya elementini bir marta bosish orqali yuklab oladi. Repost hali ham \"Ulash\" menyusida mavjud</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Birinchi tezkor tugma</string>
+  <string name="morphe_quick_button_1_summary">Izoh tugmasidan keyingi ikkita tugmadan birinchisi, ilovadagi Repost tugmasi</string>
+  <string name="morphe_quick_button_2_title">Ikkinchi tezkor tugma</string>
+  <string name="morphe_quick_button_2_summary">Izoh tugmasidan keyingi ikkita tugmadan ikkinchisi, ilovadagi Share tugmasi</string>
+  <string name="morphe_quick_button_entry_none">Yo\"q (yashirish)</string>
+  <string name="morphe_quick_button_entry_repost">Qayta nashr qilish</string>
+  <string name="morphe_quick_button_entry_share">Ulashish</string>
+  <string name="morphe_quick_button_entry_download">Yuklab olish</string>
+  <string name="morphe_quick_button_entry_copy_link">Havolani nusxalash</string>
+  <string name="morphe_quick_button_entry_copy_text">Matnni nusxalash</string>
+  <string name="morphe_quick_button_entry_award">Mukofotlash</string>
+  <string name="morphe_quick_button_entry_save">Saqlash</string>
+  <string name="morphe_quick_button_entry_follow">Postni kuzatish</string>
+  <string name="morphe_quick_button_entry_hide">Yashirish</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skrinshot olinganda paydo bo\'ladigan oynani o\'chirish</string>
   <string name="morphe_disable_screenshot_popup_summary">Skrinshot qilinganda paydo bo\'ladigan oynani o\'chirib qo\'yish</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ postni ochishda kattalar uchun mo\"ljallangan kontent ogohlantirishini avtomatik ravishda qabul qiladi. Buning uchun Reddit sozlamalarida kattalar uchun mo\"ljallangan kontent yoqilgan bo\"lishi kerak</string>
   <string name="morphe_remove_notification_dialog_title">Bildirishnoma taklif dialogini olib tashlash</string>
   <string name="morphe_remove_notification_dialog_summary">Subredditga tashrif buyurganingizda bildirishnoma taklif dialogini avtomatik ravishda yopib qo\'yadi</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW kontentni butunlay o\"chirish</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Barcha akkauntlar va anonim brauzer uchun NSFW kontent hamda NSFW qidiruv natijalarini o\"chiradi. Buni ortga qaytarib bo\"lmaydi</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Barcha akkauntlar va anonim brauzer uchun NSFW kontent hamda NSFW qidiruv natijalari o\"chiriladi.
+
+Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash orqali buni bekor qilish mumkin."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW kontent butunlay o\"chirildi</string>
+  <string name="morphe_nsfw_blocked_message">NSFW kontent butunlay o\"chirilganligi sababli ushbu kontent mavjud emas.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW ogohlantirish dialogini olib tashlash</string>
   <string name="morphe_remove_nsfw_dialog_summary">Subredditga tashrif buyurganingizda NSFW tarkib ogohlantirishini avtomatik ravishda qabul qiladi</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Asosiy)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Yordamchi)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Uchinchi darajali)</string>
+  <string name="morphe_theme_wallpaper_title">Fondagi rasm ranglaridan foydalanish</string>
+  <string name="morphe_theme_wallpaper_summary_off">Fon va urg\'u ranglarini fondagi rasm ranglariga sozlang</string>
+  <string name="morphe_theme_wallpaper_summary_on">Mavzu ranglari fondagi rasmga mos keladi</string>
+  <string name="morphe_theme_wallpaper_applied">Mavzu fondagi rasm ranglariga sozlandi</string>
+  <string name="morphe_theme_material_you_strength_title">Material You ranglar kuchi</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Ochiq</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">O\'rtacha</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Yorqin</string>
   <string name="morphe_theme_entry_dark_pink">To\'q pushti</string>
   <string name="morphe_theme_entry_dark_blue">To\'q ko\'k</string>
   <string name="morphe_theme_entry_dark_green">To\'q yashil</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ochtoq sariq</string>
   <string name="morphe_theme_entry_light_red">Och qizil</string>
   <string name="morphe_theme_accent_title">Urg\'u rangi</string>
+  <string name="morphe_theme_accent_summary">Havolalar, ajratilgan qismlar, ovozlar va to\'ldirilgan tugmalar</string>
   <string name="morphe_theme_accent_color_title">Maxsus urg\'u rangi</string>
   <string name="morphe_theme_accent_color_summary">Havolalar, ajratilgan qismlar, upvote to\'q sariq rangi va to\'ldirilgan tugmalarning rangi</string>
-  <string name="morphe_theme_dark_title">Tungi mavzu foni</string>
+  <string name="morphe_theme_dark_title">Tungi mavzu: asosiy fon</string>
+  <string name="morphe_theme_dark_summary">Lentalar, postlar va izohlar orqasida</string>
   <string name="morphe_theme_dark_color_title">Maxsus to\'q rangli fon</string>
   <string name="morphe_theme_dark_color_summary">To\'q mavzu fon rangi</string>
-  <string name="morphe_theme_dark_secondary_title">To\'q mavzu ikkinchi darajali foni</string>
+  <string name="morphe_theme_dark_secondary_title">Tungi mavzu: kataklar va tugmalar</string>
+  <string name="morphe_theme_dark_secondary_summary">Qidiruv maydoni, tugmalar, kartochkalar va boshqa ko\'tarilgan kataklar</string>
   <string name="morphe_theme_dark_secondary_color_title">Maxsus to\'q ikkinchi darajali fon</string>
   <string name="morphe_theme_dark_secondary_color_summary">To\'q mavzuning qidiruv maydoni, tugmalari va bo\'rtma qutilari</string>
-  <string name="morphe_theme_light_title">Ochiq mavzu foni</string>
+  <string name="morphe_theme_light_title">Kunduzgi mavzu: asosiy fon</string>
+  <string name="morphe_theme_light_summary">Lentalar, postlar va izohlarning orqa foni</string>
   <string name="morphe_theme_light_color_title">Maxsus och rangli fon</string>
   <string name="morphe_theme_light_color_summary">Ochiq mavzu fon rangi</string>
-  <string name="morphe_theme_light_secondary_title">Yorug\' mavzu ikkinchi darajali foni</string>
+  <string name="morphe_theme_light_secondary_title">Yorug\' mavzu: kataklar va tugmalar</string>
+  <string name="morphe_theme_light_secondary_summary">Qidiruv maydoni, tugmalar, kartalar va boshqa ko\'tarilgan kataklar</string>
   <string name="morphe_theme_light_secondary_color_title">Maxsus yorug\' ikkinchi darajali fon</string>
   <string name="morphe_theme_light_secondary_color_summary">Yorug\' mavzuning qidiruv maydoni, tugmalari va ko\'tarilgan qutilari</string>
   <string name="morphe_theme_logo_title">Reddit logosini ranglang</string>

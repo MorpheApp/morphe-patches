@@ -40,8 +40,11 @@ val copyTextPatch = patch(
     execute {
         PreferenceScreen.GENERAL.addPreferences(
             SwitchPreference("morphe_copy_video_title", summary = true),
-            SwitchPreference("morphe_copy_comments", summary = true),
             SwitchPreference("morphe_copy_select_text", summary = true)
+        )
+
+        PreferenceScreen.COMMENTS.addPreferences(
+            SwitchPreference("morphe_copy_comments", summary = true)
         )
 
         // Verify stubbed classes are not obfuscated.

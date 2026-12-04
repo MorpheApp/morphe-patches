@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Galai yra visiškai apvalūs</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Galai turi apvalius kampus</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Paieškos mygtukas</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Ieškimo mygtukas telefonuose yra apvalus irScissors yra šalia navigacijos juostos. Norėdami jį perkelti į juostą, pridėkite \"Iešką\" skiltyje \"Redaguoti navigacijos juostą\"</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Paieška yra apvalus mygtuką šalia navigacijos juostos arba planšetiniuose įrenginiuose – po šoninės panelės. Norėdami ją perkelti į juostą, pridėkite \"Paiešką\" skiltyje \"Redaguoti navigacijos juostą\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Paieška yra viršutinėje „Pradžios“ puslapio dalyje</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Ieškoti</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Rodyti etiketes</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Numatytasis</string>
   <string name="morphe_view_count_entry_show">Rodyti</string>
   <string name="morphe_view_count_entry_hide">Slėpti</string>
+  <string name="morphe_hide_feed_post_username_title">Slėpti vartotojų vardus feed\'uose</string>
+  <string name="morphe_hide_feed_post_username_summary">Slėpia vartotojo vardą ir įrašo publikavimo laiką feed\'uose esančių įrašų antraštėse</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Slėpti vartotojų avatarus feed\'uose</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Slėpia vartotojo avatarą feed\'uose esančių įrašų antraštėse</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Slėpti subreddit piktogramas naujienų srautuose</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Slėpia subreddit piktogramą naujienų srautų įrašų antraštėse</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Slėpti moderatorių ženkelius naujienų srautuose</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Slėpia moderatorių ir administratorių ženkelius naujienų srautų įrašų antraštėse</string>
+  <string name="morphe_hide_feed_post_header_title">Slėpti įrašo antrašę subreddit srautuose</string>
+  <string name="morphe_hide_feed_post_header_summary">Slėpia visą antrašę, įskaitant meniu mygtuką, įrašams, kuriuose rodomas autorius, pavyzdžiui, subreddit srautuose</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Paslėpti apdovanojimo mygtuką</string>
   <string name="morphe_hide_post_award_button_summary">Paslepia apdovanojimo mygtuką įrašuose ir komentaruose</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Pilno ekrano atsakymas</string>
   <string name="morphe_full_screen_reply_summary">Atsakymai atidaromi senajame visą ekraną užimančiame redaktoriuje, kuriame matomas komentaras, į kurį atsakysite. Bakstelėkite „Citavimo“ nuorodą po juo, kad cituotumėte visą komentarą, arba pasirinkite jo dalį, kad cituotumėte tik ją. Nuotraukų cropavimas ten nepasiekiamas</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Perpasstumo mygtuko atsisiuntimas</string>
-  <string name="morphe_repost_button_download_summary">Žemiau įrašų esantis „Perpasstumo“ mygtukas vienu spustelėjimu atsisiunčia vaizdą, vaizdo įrašą arba galerijos elementą. Perpasstumo funkcija vis dar yra „Bendrinti“ meniu</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Pirmasis greitas mygtukas</string>
+  <string name="morphe_quick_button_1_summary">Pirmasis iš dviejų mygtukų po komentavimo mygtuko, kuris programėlėje yra „Repost“</string>
+  <string name="morphe_quick_button_2_title">Antrasis greitas mygtukas</string>
+  <string name="morphe_quick_button_2_summary">Antrasis iš dviejų mygtukų po komentavimo mygtuko, kuris programėlėje yra „Bendinti“</string>
+  <string name="morphe_quick_button_entry_none">Nėra (slėpti)</string>
+  <string name="morphe_quick_button_entry_repost">Perskelbti</string>
+  <string name="morphe_quick_button_entry_share">Bendrinti</string>
+  <string name="morphe_quick_button_entry_download">Atsisiųsti</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopijuoti nuorodą</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopijuoti tekstą</string>
+  <string name="morphe_quick_button_entry_award">Apdovanoti</string>
+  <string name="morphe_quick_button_entry_save">Išsaugoti</string>
+  <string name="morphe_quick_button_entry_follow">Sekti įrašą</string>
+  <string name="morphe_quick_button_entry_hide">Slėpti</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Išjungti ekrano nuotraukos išokantį langą</string>
   <string name="morphe_disable_screenshot_popup_summary">Išjungia išokanį langą kuris pasirodo kai padarai ekrano nuotrauką</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatiškai sutinka su įspėjimu apie turinį suaugusiems atidarant 18+ įrašą. Reikia, kad Reddit nustatymuose būtų įjungtas turinys suaugusiems</string>
   <string name="morphe_remove_notification_dialog_title">Pašalinti pranešimo pasiūlymą dialogo langas</string>
   <string name="morphe_remove_notification_dialog_summary">Automatiškai uždaro pranešimo pasiūlymo dialogo langą, kai aplankyta subredditas</string>
+  <string name="morphe_permanently_disable_nsfw_title">Visam laikui išjungti NSFW turinį</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Išjungia NSFW turinį ir NSFW paieškos rezultatus visoms paskyroms ir anoniminiam naršymui. Šio veiksmo atšaukti neįmanoma</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW turinys ir NSFW paieškos rezultatai bus išjungti visoms paskyroms ir anoniminiam naršymui.
+
+Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išvalius programėlės duomenis."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW turinys išjungtas visiems laikui</string>
+  <string name="morphe_nsfw_blocked_message">Šis turinys neprieinamas, nes NSFW turinys išjungtas visiems laikui.</string>
   <string name="morphe_remove_nsfw_dialog_title">Paslėpti NSFW ispėjimą</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automatiškai sutinka įspėjimą dėl SFW turinio, kai lankomas subredditas</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">„Material You“ (pagrindinė)</string>
   <string name="morphe_theme_entry_material_you_secondary">„Material You“ (antrinė)</string>
   <string name="morphe_theme_entry_material_you_tertiary">„Material You“ (trečiająsios)</string>
+  <string name="morphe_theme_wallpaper_title">Naudoti fono spalvas</string>
+  <string name="morphe_theme_wallpaper_summary_off">Nustatykite foną ir akcentinę spalvą pagal savo fono spalvas</string>
+  <string name="morphe_theme_wallpaper_summary_on">Temos spalvos sutampa su jūsų fonu</string>
+  <string name="morphe_theme_wallpaper_applied">Tema nustatyta pagal jūsų fono spalvas</string>
+  <string name="morphe_theme_material_you_strength_title">\"Material You\" spalvų intensyvumas</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Šviesi</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Vidutiniškai</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Ryškiu</string>
   <string name="morphe_theme_entry_dark_pink">Tamsiai rožinė</string>
   <string name="morphe_theme_entry_dark_blue">Tamsiai mėlyna</string>
   <string name="morphe_theme_entry_dark_green">Tamsiai žalia</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Šviesiai oranžinė</string>
   <string name="morphe_theme_entry_light_red">Šviesiai raudona</string>
   <string name="morphe_theme_accent_title">Akcento spalva</string>
+  <string name="morphe_theme_accent_summary">Nuorodos, išryškinimai, balsai ir užpildyti mygtukai</string>
   <string name="morphe_theme_accent_color_title">Pasirinktina akcentinė spalva</string>
   <string name="morphe_theme_accent_color_summary">Nuorodų, išryškintojų, balsavimų oranžinės spalvos ir užpildytų mygtukų spalva</string>
-  <string name="morphe_theme_dark_title">Tamsios temos fonas</string>
+  <string name="morphe_theme_dark_title">Tamsi tema: pagrindinis fonas</string>
+  <string name="morphe_theme_dark_summary">Už naujienų srautų, įrašų ir komentarų</string>
   <string name="morphe_theme_dark_color_title">Custom tamsus fonas</string>
   <string name="morphe_theme_dark_color_summary">Tamsios temos fono spalva</string>
-  <string name="morphe_theme_dark_secondary_title">Tamsios temos antrinis fonas</string>
+  <string name="morphe_theme_dark_secondary_title">Tamsi tema: langeliai ir mygtukai</string>
+  <string name="morphe_theme_dark_secondary_summary">Paieškos laukelis, mygtukai, kortelės ir kiti iškelti langeliai</string>
   <string name="morphe_theme_dark_secondary_color_title">Custom tamsis antrinis fonas</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tamsios temos paieškos laukelis, mygtukai ir iškilę langai</string>
-  <string name="morphe_theme_light_title">Šviesios temos fonas</string>
+  <string name="morphe_theme_light_title">Šviesi tema: pagrindinis fonas</string>
+  <string name="morphe_theme_light_summary">Už naujienų srautų, įrašų ir komentarų</string>
   <string name="morphe_theme_light_color_title">Custom šviesus fonas</string>
   <string name="morphe_theme_light_color_summary">Šviesios temos fono spalva</string>
-  <string name="morphe_theme_light_secondary_title">Šviesios temos antrinis fonas</string>
+  <string name="morphe_theme_light_secondary_title">Šviesi tema: langeliai ir mygtukai</string>
+  <string name="morphe_theme_light_secondary_summary">Paieškos laukas, mygtukai, kortelės ir kiti iškelti langeliai</string>
   <string name="morphe_theme_light_secondary_color_title">Custom šviesus antrinis fonas</string>
   <string name="morphe_theme_light_secondary_color_summary">Šviesios temos paieškos laukas, mygtukai ir iškilę langeliai</string>
   <string name="morphe_theme_logo_title">Dažyti \"Reddit\" logotipo</string>

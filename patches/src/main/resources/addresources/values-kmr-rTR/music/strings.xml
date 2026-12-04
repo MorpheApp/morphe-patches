@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Guherîna audio/video çalak bike</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Hevlêrîna guherîna Versiyona Track-a Audio û Vîdyoya Muzîkê ya Fermî biceribîne</string>
-  <string name="morphe_music_audio_video_switch_no_video">Ji bo vê stranê tu vîdyoya muzîkê nehat dîtin</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Ji bo vê vîdyoya muzîkê tu stran nehat dîtin</string>
   <string name="morphe_music_auto_song_version_title">Her tim versiyona stranê play bike</string>
   <string name="morphe_music_auto_song_version_summary">Vîdyoyên muzîkê yên fermî di rêzê de bi stranêya ku tê guh kirin guherîne. Divê mîqdara \'Vîdyoyên muzîkê play neke\' di mîkrêyên appê de vekele. Stranên bê versiyona rast tune ne, bêguher bimînin</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Di agahdariya medyayê û ekrana qulkirî de butonê Loop-ê li şûna butonê Shuffle nîşan dide</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Gotinên stranê</string>
+  <string name="morphe_advanced_screen_title">Pêşketî</string>
   <string name="morphe_music_app_language_title">Zimanê YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Zimanê sîstemê</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 an nûtir dixwaze</string>
@@ -157,7 +158,7 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Get Music Premium\' etîketê veşêre</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Şîrketê pêşniyarên Premium-a muzîkê veşêrin</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Veşartina Guhestina Deng/Vîdyoyê</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Rafa \'Jiyana muzîkê\' veşere</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Butona Dadegêşandinê di bernameya podkasta de veşêre</string>
   <string name="morphe_music_hide_explore_shelf_title">Veşartina Refê Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Pêvekirina bara fîltreyê veke</string>
@@ -168,11 +169,12 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panela lîrîkê</string>
   <string name="morphe_music_hide_new_from_shelf_title">Veşartina Refa \'Nû ji\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Veşartina Refên Playlîstê</string>
-  <string name="morphe_music_hide_repeat_button_title">Veşartina Butona Dubarekirinê</string>
-  <string name="morphe_music_hide_shuffle_button_title">Veşartina Butona Karîşkirinê</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Veşartina Refa \'Hizirsaziya Lez\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Beşa \'You may also like\' veşêre</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Rafê \'Downloadên we\' veşêre</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Veşartina Guhestina Deng/Vîdyoyê</string>
+  <string name="morphe_music_hide_repeat_button_title">Veşartina Butona Dubarekirinê</string>
+  <string name="morphe_music_hide_shuffle_button_title">Veşartina Butona Karîşkirinê</string>
   <string name="morphe_music_hide_comments_context_title">Pêveka peyama agahiyê veşêrin</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Gerhezkirin</string>
@@ -277,6 +279,9 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_ab_loop_toast_start">Destpêka loopê hat kirin ser %s</string>
   <string name="morphe_music_ab_loop_toast_end">Dawiya loopê hat kirin ser %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop hat paqijkirin</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Mixkirina neotomatîk</string>
+  <string name="morphe_music_no_automatic_mix_summary">Li şûmê destpêkirina mîksekî, tenê stranekê dileyîne. Mîks tenê piştî wê dileyîne heke autoplay vekirî be</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Çalakiya lîstika tracka playlistê</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Playlistê lê bide</string>
@@ -1029,7 +1034,6 @@ Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hû
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade saz bike</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ji bo Crossfade patchê \'Spoof video streams\' pêwîst e. Appê dîsa bi wê re patch bike.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Traka ya çalînan li ser profîla xwe ya Discord nîşan bide</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence tracka ku tê lîstinkirin li ser profîla te ya Discord nîşan dide
 
 Heke appa Discord li ser vê ampirê hatibe sazkirin, ew trackê li ser hesabê ku tê de hatine têketin nîşan dide. Wesa nebe, bi hesaba xwe ya Discord têkeve
@@ -1067,10 +1071,30 @@ Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê
   <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Peydaniyên hevseng bi awayekî nerm animate bike</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Her peyvekî bi şûveyek nerm, ronahî û hinekî bilindkirinê nîşan dide gava ku tê stran kirin. Ji bo parastina bataryayê yan jî ji bo tijekirineke tûj li ser amûrên hêdî, vegire</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Li ser YouTube Music lê bide</string>
-  <string name="morphe_music_open_spotify_links_searching">Li YouTube Music digere</string>
-  <string name="morphe_music_open_spotify_links_not_found">Li ser YouTube Music nehat dîtin</string>
-  <string name="morphe_music_open_spotify_links_no_link">Tu lêkdanên Spotify nehatin dîtin</string>
+  <string name="morphe_music_open_music_links_share_label">Li ser YouTube Music bipilîne</string>
+  <string name="morphe_music_open_music_links_searching">Li YouTube Music digere</string>
+  <string name="morphe_music_open_music_links_not_found">Li ser YouTube Music nehat dîtin</string>
+  <string name="morphe_music_open_music_links_no_link">Tu linkên Spotify, Apple Music an Deezer nehatin dîtin</string>
+  <string name="morphe_music_background_audio_video_search_title">Di paşperdê de bigere</string>
+  <string name="morphe_music_background_audio_video_search_summary">Gava trackek lê tê kirin, li guhertoya din a wê digere, da ku guhertin zûtir be û xalek li ser guhertinê nîşan bide ku vîdyoyek muzîkê hat dîtin. Zêdetir daneyan û bataryayê bi kar tîne</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Tenê li ser Wi-Fi bigere</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Gereyîna di paşperdê de li ser daneyên mobîl hatiye rawestandin. Ger tu li guhertinê bitikînî, hîn jî digere</string>
+  <string name="morphe_music_audio_video_switch_versions">Guhertoyekê hilbijêre</string>
+  <string name="morphe_music_audio_video_switch_search_again">Careke bigere</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Vîdyoya niha nîşan bide</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Nekir guhertina versiyonan di rêza niha de</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Kontrola ya balandiya ya jîr</string>
+  <string name="morphe_music_smart_loudness_summary">Kontrola balandiya jîr li menyuya dildarê muzîkê zêde dike da ku armanca balandiyê biguherîne. Gava streaming ji bo spîkerê Sonos tê kirin an jî normalîzekirina balandiyê hatî ragirtin, چو bandor nîne</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Armanca balandiyê</string>
+  <string name="morphe_music_smart_loudness_max_gain">Zêdekirina herî zêde</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Zêdekirineka li ser +3 dB dikare tîraniyê bîne. Zêdekirina herî zêde ya niha +%1$d dB e</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Tîraniyê bi awayekî otomatîk kêm bike</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Zêdekirinê heta +2 dB sînordar dike. Zêdekirineke بلندtir bêyî vê yekê divê bê pejirandin</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Trackên bêdeng heta +%1$d dB zêde bike? Beşên bilind tên kêmkirin û Crossfade trackên li hevkeftî sînordar dike, lê deng hîn jî dikare biqutîbe û tîran bibe.</string>
 </resources>

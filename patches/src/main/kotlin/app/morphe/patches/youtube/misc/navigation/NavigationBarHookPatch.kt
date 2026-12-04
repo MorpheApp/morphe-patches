@@ -20,6 +20,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
@@ -96,9 +97,12 @@ private var browseIdRegister = -1
 
 private lateinit var searchResultsMethodRef: WeakReference<MutableMethod>
 
-/** Native fragment endpoint and browse-id reader, resolved by [browseIdHookPatch]. */
-internal lateinit var browsePageBinding: Pair<FieldReference, MethodReference>
-    private set
+/**
+ * Implemented by [browseIdHookPatch] on the native browse fragment,
+ * whose method returns the browse id of its page.
+ */
+private const val EXTENSION_BROWSE_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/shared/NavigationBar$BrowsePage;"
 
 /**
  * Calls the extension method with the browse id of every browse page that is shown, including
@@ -163,7 +167,22 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
                     )
                 ).matchAll(1..2).first().method
 
-                browsePageBinding = endpointField to browseIdMethod
+                // Any browse page can be asked for its browse id, such as the page of a view.
+                mutableClassDefBy(definingClass).addPatchInterface(
+                    EXTENSION_BROWSE_PAGE_INTERFACE,
+                    "patch_getBrowseId",
+                    """
+                        iget-object v0, p0, $endpointField
+                        if-eqz v0, :empty
+                        invoke-static { v0 }, $browseIdMethod
+                        move-result-object v0
+                        return-object v0
+                        :empty
+                        # A separate null constant, as the verifier sees the endpoint type here.
+                        const/4 v0, 0x0
+                        return-object v0
+                    """
+                )
 
                 // The fragment is handed the endpoint of every page it shows, including a page that
                 // is returned to and served from cache, which makes no browse request to read.
@@ -379,13 +398,12 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
                 val setEnumIntegerIndex = it.instructionMatches.last().index
                 val enumMapRegister = getInstruction<FiveRegisterInstruction>(setEnumIntegerIndex).registerC
                 val insertIndex = setEnumIntegerIndex + 1
-                val freeRegister = findFreeRegister(insertIndex, enumMapRegister)
 
                 addInstructions(
                     insertIndex,
                     """
-                        sget-object v$freeRegister, $cairoNotificationEnumReference
-                        invoke-static { v$enumMapRegister, v$freeRegister }, $EXTENSION_CLASS->setCairoNotificationFilledIcon(Ljava/util/EnumMap;Ljava/lang/Enum;)V
+                        sget-object t0, $cairoNotificationEnumReference
+                        invoke-static { v$enumMapRegister, t0 }, $EXTENSION_CLASS->setCairoNotificationFilledIcon(Ljava/util/EnumMap;Ljava/lang/Enum;)V
                     """
                 )
             }

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Канцы цалкам закругленыя</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Канцы маюць закругленыя куты</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Кнопка пошуку</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Пошук — гэта круглая кнопка побач з панэллю навігацыі на тэлефонах. Каб размясціць яе ўнутры панэлі, дадайце «Пошук» у раздзеле «Рэдагаваць панэль навігацыі»</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Поиск прадстаўляе сабой круглую кнопку побач з панэллю навігацыі або пад бакавой панэллю на планшетах. Каб размясціць яе ўнутры панэлі, дадайце \"Поиск\" у раздзеле \"Рэдагаваць панэль навігацыі\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пошук знаходзіцца ў верхняй частцы галоўнай старонкі</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Пошук</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Паказаць подпісы</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Звычайны</string>
   <string name="morphe_view_count_entry_show">Паказаць</string>
   <string name="morphe_view_count_entry_hide">Схаваць</string>
+  <string name="morphe_hide_feed_post_username_title">Схаваць імя карыстальніка ў стужках</string>
+  <string name="morphe_hide_feed_post_username_summary">Схаваць імя карыстальніка і час публікацыі ў загалоўку пастоў у стужках</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Схаваць аватары карыстальнікаў у стужках</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Схаваць аватар карыстальніка ў загалоўку пастоў у стужках</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Схаваць іконкі сабрэдытоў у стужках</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Схаваць іконку сабрэдыта ў загалоўку пастоў у стужках</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Схаваць значкі мадэратараў у стужках</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Схаваць значкі мадэратараў і адміністратараў у загалоўку пастоў у стужках</string>
+  <string name="morphe_hide_feed_post_header_title">Схаваць загаловак паста ў стужках сабрэдытоў</string>
+  <string name="morphe_hide_feed_post_header_summary">Схаваць увесь загаловак, уключаючы кнопку меню, пастоў, дзе паказваецца аўтар, напрыклад, у стужках сабрэдытоў</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Схаваць кнопку \"Награда\"</string>
   <string name="morphe_hide_post_award_button_summary">Хавае кнопку \"Award\" ў пастах і каментарыях</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Поўнаэкранная адказ</string>
   <string name="morphe_full_screen_reply_summary">Адрэсы адкрываюцца ў старым паўнаэкранным рэдактары, які паказвае каментар, на які вы адказваеце. Націсніце \"Цытата\" пад ім, каб працытаваць увесь каментар, або выберыце яго частку, каб працытаваць яе. Абрэзка выява там недаступная</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Загрузка праз кнопку Рэпост</string>
-  <string name="morphe_repost_button_download_summary">Кнопка Рэпост пад пастамі дазваляе спампаваць выяву, відэа або элемент галерэі адным націсканнем. Рэпост застаецца і ў меню «Паділіцца»</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Першая хуткая кнопка</string>
+  <string name="morphe_quick_button_1_summary">Першая з дзвюх кнопак пасля кнопкі каментарыя, якая ў праграме з\'яўляецца кнопкай \"Рэпост\"</string>
+  <string name="morphe_quick_button_2_title">Другая хуткая кнопка</string>
+  <string name="morphe_quick_button_2_summary">Другая з дзвюх кнопак пасля кнопкі каментарыя, якая ў праграме з\'яўляецца кнопкай \"Паділіцца\"</string>
+  <string name="morphe_quick_button_entry_none">Ніхто (схаваць)</string>
+  <string name="morphe_quick_button_entry_repost">Рэпост</string>
+  <string name="morphe_quick_button_entry_share">Паділіцца</string>
+  <string name="morphe_quick_button_entry_download">Спампаваць</string>
+  <string name="morphe_quick_button_entry_copy_link">Капіяваць спасылку</string>
+  <string name="morphe_quick_button_entry_copy_text">Капіяваць тэкст</string>
+  <string name="morphe_quick_button_entry_award">Узнагарода</string>
+  <string name="morphe_quick_button_entry_save">Захаваць</string>
+  <string name="morphe_quick_button_entry_follow">Следзіць за пастом</string>
+  <string name="morphe_quick_button_entry_hide">Схаваць</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Адключыць ўсплывальнае акно скрыншота</string>
   <string name="morphe_disable_screenshot_popup_summary">Адключае ўсплывальнае акно, якое з\'яўляецца пры стварэнні скрыншота</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Аўтаматычна прымае папярэджанне пра кантэнт для дарослых пры адкрыцці паста 18+. Патрабуе ўключаэння кантэнту для дарослых у наладах Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Выдаліць дыялогавае акно з прапановай паведамленняў</string>
   <string name="morphe_remove_notification_dialog_summary">Аўтаматычна закрывае дыялогавае акно з прапановай паведамленняў пры наведванні ў сабрэдыт</string>
+  <string name="morphe_permanently_disable_nsfw_title">Назаўсёжды адключыць кантэнт NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Адключае кантэнт NSFW і вынікі пошуку NSFW для ўсіх уліхавак і анонімнага прагляда. Гэта нельга скасаваць</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Кантэнт NSFW і вынікі пошуку NSFW будуць адключаны для ўсіх уліхавак і анонімнага прагляда.
+
+Гэта нельга адключыць у праграме. Скасаваць гэта можна толькі ачысціўшы даныя праграмы."</string>
+  <string name="morphe_nsfw_blocked_title">Кантэнт NSFW назаўсёжды адключаны</string>
+  <string name="morphe_nsfw_blocked_message">Гэты кантэнт недаступны, паколькі кантэнт NSFW назаўсёжды адключаны.</string>
   <string name="morphe_remove_nsfw_dialog_title">Выдаліць дыялогавае акно з папярэджаннем NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Аўтаматычна прымае папярэджанне аб кантэнце NSFW пры наведванні ў сабрэдыт</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (асноўны)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (другасны)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (трэці)</string>
+  <string name="morphe_theme_wallpaper_title">Выкарыстоўваць колеры шпалер</string>
+  <string name="morphe_theme_wallpaper_summary_off">Усталяваць фоны і акцэнтны колер адпаведна колерам вашых шпалер</string>
+  <string name="morphe_theme_wallpaper_summary_on">Колеры тэмы адпавядаюць вашым шпалерам</string>
+  <string name="morphe_theme_wallpaper_applied">Тэма ўсталявана па колерах вашых шпалер</string>
+  <string name="morphe_theme_material_you_strength_title">Інтэнсіўнасць колеру Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Светлы</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Срэдняя</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Яркая</string>
   <string name="morphe_theme_entry_dark_pink">Цірвы рожавы</string>
   <string name="morphe_theme_entry_dark_blue">Цірвы сіні</string>
   <string name="morphe_theme_entry_dark_green">Цірвы зялёны</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Святлы памаранчавы</string>
   <string name="morphe_theme_entry_light_red">Святла-чырвоны</string>
   <string name="morphe_theme_accent_title">Акцэнтны колер</string>
+  <string name="morphe_theme_accent_summary">Спасылкі, падсвечкі, галасы «за» і запоўнены кнопкі</string>
   <string name="morphe_theme_accent_color_title">Свой акцэнтны колер</string>
   <string name="morphe_theme_accent_color_summary">Колер спасылак, падсветкі, аранжавага колеру галасавання \"за\" і запоўненых кнопак</string>
-  <string name="morphe_theme_dark_title">Фон цёмнай тэмы</string>
+  <string name="morphe_theme_dark_title">Цёмная тэма: асноўны фон</string>
+  <string name="morphe_theme_dark_summary">За стрычкамі навін, пастамі і каментарамі</string>
   <string name="morphe_theme_dark_color_title">Свой цёмны фон</string>
   <string name="morphe_theme_dark_color_summary">Колер фона цёмнай тэмы</string>
-  <string name="morphe_theme_dark_secondary_title">Другіны фон цёмнай тэмы</string>
+  <string name="morphe_theme_dark_secondary_title">Цёмная тэма: поля і кнопкі</string>
+  <string name="morphe_theme_dark_secondary_summary">Поле пошуку, кнопкі, карткі і іншыя прыпаднятыя поля</string>
   <string name="morphe_theme_dark_secondary_color_title">Уласны другіны фон цёмнай тэмы</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле пошуку, кнопкі і прыпасаваныя поля цёмнай тэмы</string>
-  <string name="morphe_theme_light_title">Фон светлай тэмы</string>
+  <string name="morphe_theme_light_title">Святлая тэма: асноўны фон</string>
+  <string name="morphe_theme_light_summary">За стужкамі, пастамі і каментарамі</string>
   <string name="morphe_theme_light_color_title">Свой светлы фон</string>
   <string name="morphe_theme_light_color_summary">Колер фона светлай тэмы</string>
-  <string name="morphe_theme_light_secondary_title">Другіны фон светлай тэмы</string>
+  <string name="morphe_theme_light_secondary_title">Святлая тэма: поля і кнопкі</string>
+  <string name="morphe_theme_light_secondary_summary">Поле пошуку, кнопкі, карткі і іншыя выступуючыя поля</string>
   <string name="morphe_theme_light_secondary_color_title">Уласны другіны фон светлай тэмы</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопкі і выпуклыя поля светлай тэмы</string>
   <string name="morphe_theme_logo_title">Абравіце лагатып Reddit у колер</string>

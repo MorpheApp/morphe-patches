@@ -8,7 +8,7 @@
 
 package app.morphe.patches.shared.misc.litho.context
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -56,7 +56,7 @@ val conversionContextPatch = patch(
 
         // Replace toString() to only include information patches care about.
         // Edit: This change is no longer needed as toString() is no longer called on the context.
-        toStringMethod.addInstructionsWithLabels(
+        toStringMethod.addInstructions(
             0,
             """
                 move-object/from16 v2, p0

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Краищата са напълно закръглени</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Краищата имат закръглени ъгли</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Бутон „Търсене“</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Търсенето е кръгъл бутон до навигационната лента при телефоните. За да го поставите вътре в лентата, добавете Търсене в Редактиране на навигационната лента</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Търсенето е кръгъл бутон до навигационната лента или под страничната лента при таблетите. За да го поставите вътре в лентата, добавете Търсене в Редактиране на навигационната лента</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Търсенето е в горната част на Начало</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Търсене</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показване на етикети</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">По подразбиране</string>
   <string name="morphe_view_count_entry_show">Покажи</string>
   <string name="morphe_view_count_entry_hide">Скрий</string>
+  <string name="morphe_hide_feed_post_username_title">Скрий потребителските имена във фидовете</string>
+  <string name="morphe_hide_feed_post_username_summary">Скрива потребителското име и времето от публикуване в заглавната част на публикациите във фидовете</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Скрий потребителските аватари във фидовете</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Скрива потребителския аватар в заглавната част на публикациите във фидовете</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Скрий иконите на subreddit в фидовете</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Скрива иконата на subreddit в заглавната част на публикациите във фидовете</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Скрий значките на модераторите във фидовете</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Скрива значките на модераторите и администраторите в заглавната част на публикациите във фидовете</string>
+  <string name="morphe_hide_feed_post_header_title">Скрий заглавната част на публикациите във фидовете на subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Скрива цялата заглавна част, включително бутона за меню, на публикациите, които показват автора, например във фидовете на subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Скриване на бутона „Награда“</string>
   <string name="morphe_hide_post_award_button_summary">Скрива бутона за награди в публикациите и коментарите</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Отговор на цял екран</string>
   <string name="morphe_full_screen_reply_summary">Отговорите се отварят в по-стария редактор на цял екран, който показва коментара, на който отговаряте. Докоснете \"Цитирай\" под него, за да цитирате целия коментар, или маркирайте част от него, за да цитирате само я. Обрязването на изображения не е налично там</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Изтегляния чрез бутона за повторно публикуване</string>
-  <string name="morphe_repost_button_download_summary">Бутонът за повторно публикуване под постовете изтегля изображението, видеото или елемента от галерията с едно докосване. Повторното публикуване все още е налично в менюто за споделяне</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Първи бърз бутон</string>
+  <string name="morphe_quick_button_1_summary">Първият от двата бутона след бутона за коментар, който в приложението е \"Повторен пост\"</string>
+  <string name="morphe_quick_button_2_title">Втори бърз бутон</string>
+  <string name="morphe_quick_button_2_summary">Вторият от двата бутона след бутона за коментар, който в приложението е \"Споделяне\"</string>
+  <string name="morphe_quick_button_entry_none">Няма (скрий)</string>
+  <string name="morphe_quick_button_entry_repost">Повтори</string>
+  <string name="morphe_quick_button_entry_share">Сподели</string>
+  <string name="morphe_quick_button_entry_download">Изтегли</string>
+  <string name="morphe_quick_button_entry_copy_link">Копирай връзка</string>
+  <string name="morphe_quick_button_entry_copy_text">Копирай текст</string>
+  <string name="morphe_quick_button_entry_award">Награди</string>
+  <string name="morphe_quick_button_entry_save">Запази</string>
+  <string name="morphe_quick_button_entry_follow">Следи публикацията</string>
+  <string name="morphe_quick_button_entry_hide">Скрий</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Изключване на изскачащия прозорец за екранна снимка</string>
   <string name="morphe_disable_screenshot_popup_summary">Изключва изскачащия прозорец, който се появява при правене на екранна снимка</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Автоматично приема предупреждението за съдържание за възрастни при отваряне на публикация 18+. Изисква съдържанието за възрастни да бъде разрешено в настройките на Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Премахване на диалоговия прозорец за предложения за известия</string>
   <string name="morphe_remove_notification_dialog_summary">Автоматично затваря диалоговия прозорец за предложение за известие при посещение на подреддит</string>
+  <string name="morphe_permanently_disable_nsfw_title">Постоянно деактивирай NSFW съдържание</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Деактивира NSFW съдържанието и резултатите от NSFW търсене за всички акаунти и анонимно разглеждане. Това действие не може да бъде отменено</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW съдържанието и резултатите от NSFW търсене ще бъдат деактивирани за всички акаунти и анонимно разглеждане.
+
+Това не може да бъде изключено от приложението. Единствено изчистването на данните на приложението отменя това действие."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW съдържанието е постоянно деактивирано</string>
+  <string name="morphe_nsfw_blocked_message">Това съдържание е недостъпно, тъй като NSFW съдържанието е постоянно деактивирано.</string>
   <string name="morphe_remove_nsfw_dialog_title">Премахване на диалоговия прозорец за NSFW предупреждение</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматично приема предупреждението за NSFW съдържание при посещение на подреддит</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Основен)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Вторичен)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Третичен)</string>
+  <string name="morphe_theme_wallpaper_title">Използване на цветове от тапета</string>
+  <string name="morphe_theme_wallpaper_summary_off">Задайте фоновете и акцентния цвят с цветове от вашия тапет</string>
+  <string name="morphe_theme_wallpaper_summary_on">Цветовете на темата следват вашия тапет</string>
+  <string name="morphe_theme_wallpaper_applied">Темата е настроена според цветовете на вашия тапет</string>
+  <string name="morphe_theme_material_you_strength_title">Интензитет на цветовете на Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Светла</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Средно</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Ярко</string>
   <string name="morphe_theme_entry_dark_pink">Тъмно розово</string>
   <string name="morphe_theme_entry_dark_blue">Тъмно синьо</string>
   <string name="morphe_theme_entry_dark_green">Тъмно зелено</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Светлооранжев</string>
   <string name="morphe_theme_entry_light_red">Светлочервен</string>
   <string name="morphe_theme_accent_title">Акцентен цвят</string>
+  <string name="morphe_theme_accent_summary">Връзки, подчертавания, гласове „за“ и запълнени бутони</string>
   <string name="morphe_theme_accent_color_title">Персонализиран акцентен цвят</string>
   <string name="morphe_theme_accent_color_summary">Цвят на връзките, подчертаванията, оранжевото за гласуване „нагоре“ и запълнените бутони</string>
-  <string name="morphe_theme_dark_title">Фон на тъмна тема</string>
+  <string name="morphe_theme_dark_title">Тъмна тема: основен фон</string>
+  <string name="morphe_theme_dark_summary">Зад фидовете, публикациите и коментарите</string>
   <string name="morphe_theme_dark_color_title">Персонализиран тъмен фон</string>
   <string name="morphe_theme_dark_color_summary">Цвят на фона на тъмната тема</string>
-  <string name="morphe_theme_dark_secondary_title">Вторичен фон на тъмна тема</string>
+  <string name="morphe_theme_dark_secondary_title">Тъмна тема: полета и бутони</string>
+  <string name="morphe_theme_dark_secondary_summary">Поле за търсене, бутони, карти и други изпъкнали полета</string>
   <string name="morphe_theme_dark_secondary_color_title">Персонализиран тъмен вторичен фон</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле за търсене, бутони и изпъкнали полета на тъмната тема</string>
-  <string name="morphe_theme_light_title">Фон на светлата тема</string>
+  <string name="morphe_theme_light_title">Светла тема: основен фон</string>
+  <string name="morphe_theme_light_summary">Зад фидовете, публикациите и коментарите</string>
   <string name="morphe_theme_light_color_title">Персонализиран светъл фон</string>
   <string name="morphe_theme_light_color_summary">Цвят на фона на светлата тема</string>
-  <string name="morphe_theme_light_secondary_title">Вторичен фон на светла тема</string>
+  <string name="morphe_theme_light_secondary_title">Светла тема: полета и бутоните</string>
+  <string name="morphe_theme_light_secondary_summary">Поле за търсене, бутони, карти и други релефни полета</string>
   <string name="morphe_theme_light_secondary_color_title">Персонализиран светъл вторичен фон</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле за търсене, бутони и релефни полета на светлата тема</string>
   <string name="morphe_theme_logo_title">Оцветяване на логото на Reddit</string>

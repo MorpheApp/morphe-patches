@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Wezesha swichi ya sauti/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Jaribu kubadilisha Toleo la Nyimbo za Sauti na Video Rasmi ya Muziki</string>
-  <string name="morphe_music_audio_video_switch_no_video">Hakuna video ya muziki iliyopatikana kwa wimbo huu</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Hakuna wimbo uliopatikana kwa video hii ya muziki</string>
   <string name="morphe_music_auto_song_version_title">Cheza toleo la wimbo kila wakati</string>
   <string name="morphe_music_auto_song_version_summary">Inabadala video rasmi za muziki kwenye foleni na wimbo unaolingana. Inahitaji mpangilio wa programu \'Usicheze video za muziki\' kuwa wazi. Nyimbo zisizo na mlingano kamili huachwa kama zilivyo</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Inaonyesha kitufe cha Kurudia badala ya kitufe cha Kuchanganya kwenye taarifa ya media na skrini ya kufunga</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Mashairi</string>
+  <string name="morphe_advanced_screen_title">Ya kina</string>
   <string name="morphe_music_app_language_title">Lugha ya YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Lugha ya mfumo</string>
   <string name="morphe_music_app_language_summary_unsupported">Inahitaji Android 13 au baadaye</string>
@@ -157,7 +158,7 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ficha lebo ya \'Pata Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ficha matangazo ya Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ficha kitufe cha Sauti / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ficha rafu ya \'Omba muziki\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Huficha kitufe cha Pakua katika onyesho la podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Ficha rafu ya Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Ficha upau wa kichujio</string>
@@ -168,11 +169,12 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Paneli ya mashairi</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ficha rafu ya \"New from\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ficha rafu za orodha ya nyimbo</string>
-  <string name="morphe_music_hide_repeat_button_title">Ficha kitufe cha Kurudia</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ficha kitufe cha Kuchanganya</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ficha rafu ya \"Speed dial\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ficha sehemu ya \'Pengine utapenda pia\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ficha rafu ya \'Pakua zako\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ficha kitufe cha Sauti / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Ficha kitufe cha Kurudia</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ficha kitufe cha Kuchanganya</string>
   <string name="morphe_music_hide_comments_context_title">Ficha ujumbe wa muktadha</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -277,6 +279,9 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_ab_loop_toast_start">Mwanzo wa mzunguko umewekwa kwenye %s</string>
   <string name="morphe_music_ab_loop_toast_end">Mwisho wa mzunguko umewekwa kwenye %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop imefutwa</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Hakuna mchanganyiko wa kiotomatiki</string>
+  <string name="morphe_music_no_automatic_mix_summary">Inacheza wimbo mmoja pekee badala ya kuanza mchanganyiko. Mchanganyiko utacheza baada yake ikiwa tu uchezaji wa kiotomatiki umewashwa</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Kitendo cha kugusa wimbo wa orodha ya nyimbo</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Cheza orodha ya nyimbo</string>
@@ -1029,7 +1034,6 @@ Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza up
   <string name="morphe_music_crossfade_setup_dialog_title">Sanidi crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade inahitaji patch ya \'Spoof video streams\'. Patch app tena ikiwa imejumuishwa.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Onyesha wimbo unaocheza kwenye wasifu wako wa Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence inaonyesha nyimbo inayocheza kwenye wasifu wako wa Discord
 
 Ikiwa programu ya Discord imewekwa kwenye kifaa hiki, inaonyesha wimbo kwenye akaunti iliyoingizwa. Vinginevyo, ingia kwa akaunti yako ya Discord
@@ -1067,10 +1071,30 @@ Ili kuendelea kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya betri y
   <string name="morphe_music_discord_rpc_templates_category_title">Maandishi</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animate maneno yaliyosawazishwa kwa ulaini</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Huangazia kila neno kwa mswaki laini, mng\'ao, na kuinuliwa kidogo linapoimbwa. Zima ili kuokoa betri au kwa ujazishaji mkali kwenye vifaa vya polepole</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Cheza kwenye YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Inatafuta kwenye YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Haikupatikana kwenye YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Hakuna kiungo cha Spotify kilichopatikana</string>
+  <string name="morphe_music_open_music_links_share_label">Cheza kwenye YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Inatafuta kwenye YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Haipatikani kwenye YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Hakuna kiungo cha Spotify, Apple Music au Deezer kilichopatikana</string>
+  <string name="morphe_music_background_audio_video_search_title">Tafuta nyuma ya programu</string>
+  <string name="morphe_music_background_audio_video_search_summary">Hutafuta toleo jingine la kila wimbo wakati unapocheza, ili kubadilisha iwe haraka zaidi na nukta kwenye swichi inaonyesha kuwa video ya muziki imepatikana. Hutumia data na betri nyingi zaidi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Tafuta kwenye Wi-Fi pekee</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Kutafuta nyuma ya programu kumesitishwa kwenye data ya simu. Kugusa swichi bado kutatafuta</string>
+  <string name="morphe_music_audio_video_switch_versions">Chagua toleo</string>
+  <string name="morphe_music_audio_video_switch_search_again">Tafuta tena</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Onyesha video ya sasa</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Hakuweza kubadilisha matoleo katika foleni ya sasa</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Udhibiti wa sauti wa kijanja</string>
+  <string name="morphe_music_smart_loudness_summary">Huongeza udhibiti wa sauti wa kijanja kwenye menyu ya kicheza ili kubadilisha lengo la sauti. Haiwezi kufanya kazi wakati unarusha sauti kwenye spika ya Sonos au wakati usawazishaji wa sauti umezimwa</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Lengo la sauti</string>
+  <string name="morphe_music_smart_loudness_max_gain">Kuongeza kiwango cha juu</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Kuongeza zaidi ya +3 dB kunaweza kusababisha mshindo. Kiwango cha juu cha sasa cha kuongeza ni +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Punguza mshindo kiotomatiki</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Inazuia kuongeza hadi +2 dB. Kuongeza zaidi ya hapo bila hii kunahitaji kuthibitishwa</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Ongeza nyimbo tulivu hadi +%1$d dB? Sehemu zenye sauti kubwa zinasawazishwa na Crossfade inazuia nyimbo zinazopingana, lakini sauti bado inaweza kukatika na kuwa na mshindo.</string>
 </resources>

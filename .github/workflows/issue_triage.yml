@@ -32,6 +32,7 @@ jobs:
         with:
           sparse-checkout: .github/scripts/issue-triage
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Delete issues not created with a form
         id: check
@@ -64,6 +65,7 @@ jobs:
         with:
           sparse-checkout: .github/scripts/issue-triage
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Analyze issue
         id: analyze
@@ -169,6 +171,7 @@ jobs:
         with:
           sparse-checkout: .github/scripts/issue-triage
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Apply triage
         uses: actions/github-script@v9

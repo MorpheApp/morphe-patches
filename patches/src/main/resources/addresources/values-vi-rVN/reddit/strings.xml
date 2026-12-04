@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Hai đầu được bo tròn hoàn toàn</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Hai đầu có các góc bo tròn</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Nút Tìm kiếm</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Tìm kiếm là một nút tròn nằm cạnh thanh điều hướng trên điện thoại. Để đưa nút này vào trong thanh điều hướng, hãy thêm Tìm kiếm trong Chỉnh sửa thanh điều hướng</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Tìm kiếm là một nút tròn nằm cạnh thanh điều hướng, hoặc dưới thanh bên trên máy tính bảng. Để đặt nút này vào bên trong thanh điều hướng, hãy thêm Tìm kiếm trong Chỉnh sửa thanh điều hướng</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tìm kiếm nằm ở đầu trang Chủ</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Tìm kiếm</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Hiển thị nhãn</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Mặc định</string>
   <string name="morphe_view_count_entry_show">Hiện</string>
   <string name="morphe_view_count_entry_hide">Ẩn</string>
+  <string name="morphe_hide_feed_post_username_title">Ẩn tên người dùng trong bảng tin</string>
+  <string name="morphe_hide_feed_post_username_summary">Ẩn tên người dùng và thời gian đăng bài trong tiêu đề của các bài viết trong bảng tin</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Ẩn ảnh đại diện người dùng trong bảng tin</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Ẩn ảnh đại diện người dùng trong tiêu đề của các bài viết trong bảng tin</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Ẩn biểu tượng subreddit trong nguồn cấp dữ liệu</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Ẩn biểu tượng subreddit trong tiêu đề bài viết trong nguồn cấp dữ liệu</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Ẩn huy hiệu mod trong nguồn cấp dữ liệu</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Ẩn huy hiệu điều phối viên và quản trị viên trong tiêu đề bài viết trong nguồn cấp dữ liệu</string>
+  <string name="morphe_hide_feed_post_header_title">Ẩn đầu bài viết trong bảng tin subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Ẩn toàn bộ phần đầu, bao gồm cả nút menu, của các bài viết hiển thị tác giả, chẳng hạn như trong bảng tin subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ẩn nút Trao thưởng</string>
   <string name="morphe_hide_post_award_button_summary">Ẩn nút Trao thưởng trên các bài viết và bình luận</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Trả lời toàn màn hình</string>
   <string name="morphe_full_screen_reply_summary">Các câu trả lời sẽ mở trong trình chỉnh sửa toàn màn hình cũ, nơi hiển thị bình luận mà bạn đang trả lời. Nhấn Trích dẫn bên dưới để trích dẫn toàn bộ bình luận, hoặc chọn một phần của bình luận để trích dẫn phần đó. Tính năng cắt ảnh không khả dụng tại đây</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Nút Repost tải xuống</string>
-  <string name="morphe_repost_button_download_summary">Nút Repost bên dưới các bài đăng sẽ tải hình ảnh, video hoặc mục trong bộ sưu tập chỉ với một lần chạm. Repost vẫn có sẵn trong menu Chia sẻ</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Nút nhanh thứ nhất</string>
+  <string name="morphe_quick_button_1_summary">Nút đầu tiên trong hai nút sau nút bình luận, là Repost trong ứng dụng</string>
+  <string name="morphe_quick_button_2_title">Nút nhanh thứ hai</string>
+  <string name="morphe_quick_button_2_summary">Nút thứ hai trong hai nút sau nút bình luận, là Chia sẻ trong ứng dụng</string>
+  <string name="morphe_quick_button_entry_none">Không có (ẩn)</string>
+  <string name="morphe_quick_button_entry_repost">Chia sẻ lại</string>
+  <string name="morphe_quick_button_entry_share">Chia sẻ</string>
+  <string name="morphe_quick_button_entry_download">Tải về</string>
+  <string name="morphe_quick_button_entry_copy_link">Sao chép liên kết</string>
+  <string name="morphe_quick_button_entry_copy_text">Sao chép văn bản</string>
+  <string name="morphe_quick_button_entry_award">Trao thưởng</string>
+  <string name="morphe_quick_button_entry_save">Lưu</string>
+  <string name="morphe_quick_button_entry_follow">Theo dõi bài viết</string>
+  <string name="morphe_quick_button_entry_hide">Ẩn</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Tắt hộp thoại chụp màn hình</string>
   <string name="morphe_disable_screenshot_popup_summary">Tắt hộp thoại xuất hiện khi chụp màn hình</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Tự động chấp nhận cảnh báo nội dung nhạy cảm khi mở bài viết 18+. Yêu cầu nội dung nhạy cảm phải được bật trong cài đặt Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Xóa hộp thoại gợi ý thông báo</string>
   <string name="morphe_remove_notification_dialog_summary">Tự động tắt hộp thoại gợi ý thông báo khi vào subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Vô hiệu hóa vĩnh viễn nội dung NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Vô hiệu hóa nội dung NSFW và kết quả tìm kiếm NSFW cho tất cả tài khoản và duyệt web ẩn danh. Hành động này không thể hoàn tác</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Nội dung NSFW và kết quả tìm kiếm NSFW sẽ bị vô hiệu hóa cho tất cả tài khoản và duyệt web ẩn danh.
+
+Điều này không thể tắt trong ứng dụng. Chỉ việc xóa dữ liệu ứng dụng mới hoàn tác được điều này."</string>
+  <string name="morphe_nsfw_blocked_title">Nội dung NSFW đã bị vô hiệu hóa vĩnh viễn</string>
+  <string name="morphe_nsfw_blocked_message">Nội dung này không khả dụng vì nội dung NSFW đã bị vô hiệu hóa vĩnh viễn.</string>
   <string name="morphe_remove_nsfw_dialog_title">Xóa hộp thoại cảnh báo NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Tự động chấp nhận cảnh báo nội dung NSFW khi vào subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Chính)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Phụ)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Phụ)</string>
+  <string name="morphe_theme_wallpaper_title">Sử dụng màu hình nền</string>
+  <string name="morphe_theme_wallpaper_summary_off">Đặt nền và màu nhấn theo các màu từ hình nền của bạn</string>
+  <string name="morphe_theme_wallpaper_summary_on">Màu chủ đề tuân theo hình nền của bạn</string>
+  <string name="morphe_theme_wallpaper_applied">Chủ đề đã được đặt theo màu hình nền của bạn</string>
+  <string name="morphe_theme_material_you_strength_title">Cường độ màu Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Sáng</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Trung bình</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Rực rỡ</string>
   <string name="morphe_theme_entry_dark_pink">Hồng đậm</string>
   <string name="morphe_theme_entry_dark_blue">Xanh dương đậm</string>
   <string name="morphe_theme_entry_dark_green">Xanh lá đậm</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Cam nhạt</string>
   <string name="morphe_theme_entry_light_red">Đỏ nhạt</string>
   <string name="morphe_theme_accent_title">Màu nổi bật</string>
+  <string name="morphe_theme_accent_summary">Liên kết, phần làm nổi bật, lượt bình chọn lên và các nút được tô màu</string>
   <string name="morphe_theme_accent_color_title">Tùy chỉnh màu sắc nổi bật</string>
   <string name="morphe_theme_accent_color_summary">Màu của các liên kết, phần làm nổi bật, màu cam của lượt bình chọn lên và các nút được đổ màu</string>
-  <string name="morphe_theme_dark_title">Nền chủ đề tối</string>
+  <string name="morphe_theme_dark_title">Chủ đề tối: nền chính</string>
+  <string name="morphe_theme_dark_summary">Phía sau các bảng tin, bài viết và bình luận</string>
   <string name="morphe_theme_dark_color_title">Nền tối tùy chỉnh</string>
   <string name="morphe_theme_dark_color_summary">Màu nền của chủ đề tối</string>
-  <string name="morphe_theme_dark_secondary_title">Nền phụ chủ đề tối</string>
+  <string name="morphe_theme_dark_secondary_title">Chủ đề tối: khung và nút</string>
+  <string name="morphe_theme_dark_secondary_summary">Trường tìm kiếm, nút, thẻ và các khung nổi khác</string>
   <string name="morphe_theme_dark_secondary_color_title">Nền phụ chủ đề tối tùy chỉnh</string>
   <string name="morphe_theme_dark_secondary_color_summary">Trường tìm kiếm, nút và các hộp nổi của chủ đề tối</string>
-  <string name="morphe_theme_light_title">Nền chủ đề sáng</string>
+  <string name="morphe_theme_light_title">Chủ đề sáng: nền chính</string>
+  <string name="morphe_theme_light_summary">Phía sau các nguồn cấp dữ liệu, bài đăng và bình luận</string>
   <string name="morphe_theme_light_color_title">Nền sáng tùy chỉnh</string>
   <string name="morphe_theme_light_color_summary">Màu nền của chủ đề sáng</string>
-  <string name="morphe_theme_light_secondary_title">Nền phụ chủ đề sáng</string>
+  <string name="morphe_theme_light_secondary_title">Chủ đề sáng: các ô và nút</string>
+  <string name="morphe_theme_light_secondary_summary">Trường tìm kiếm, nút, thẻ và các ô nổi khác</string>
   <string name="morphe_theme_light_secondary_color_title">Nền phụ chủ đề sáng tùy chỉnh</string>
   <string name="morphe_theme_light_secondary_color_summary">Trường tìm kiếm, nút và các hộp nổi của chủ đề sáng</string>
   <string name="morphe_theme_logo_title">Đổi màu logo Reddit</string>

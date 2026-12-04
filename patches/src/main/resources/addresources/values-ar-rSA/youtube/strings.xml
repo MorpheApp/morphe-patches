@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">تعذر فتح اسأل لهذا الفيديو</string>
   <string name="morphe_ask_summarize_flyout_menu_title">إضافة عنصر اسأل إلى القائمة المنبثقة</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">إضافة عنصر تلخيص الفيديو إلى قائمة الخلاصة المنبثقة</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"تتطلب ميزة اسأل حسابًا مسجلًا الدخول.
-
-في البلدان التي لا تتوفر فيها ميزة اسأل، يتم عرض الملخص والأسئلة المقترحة، ولكن لا يمكن كتابة سؤال."</string>
   <string name="morphe_ask_summarize_loading">جارٍ تلخيص الفيديو...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">اسأل غير متوفر لحسابك أو للبلد الحالي</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">تنزيل الفيديوهات، البودكاست، أو الأغاني باستخدام تطبيقات تنزيل خارجية</string>
   <string name="morphe_download_force_4k_summary">يتيح تنزيلات بدقة 1440p و4K حتى لو قرر YouTube أن هذا الجهاز لا يمكنه تشغيلها</string>
+  <string name="morphe_download_audio_language_title">لغة الصوت المفضلة للتنزيل</string>
+  <string name="morphe_download_audio_language_summary">يتم حفظ المقطع الافتراضي للفيديوهات التي لا تحتوي على مقطع صوتي بهذه اللغة</string>
+  <string name="morphe_download_audio_language_summary_default">يتم حفظ مقطع الصوت الافتراضي للفيديو في التنزيلات</string>
+  <string name="morphe_download_audio_language_entry_default">مقطع الصوت الافتراضي</string>
   <string name="morphe_download_quality_about_title">دقّة 1080p غير متوفرة</string>
-  <string name="morphe_download_quality_about_summary">إذا كانت التنزيلات داخل التطبيق لا توفر دقّة 1080p، فقم بتمكين \'تمويه أبعاد الجهاز\' في خيارات متنوعة</string>
+  <string name="morphe_download_quality_about_summary">إذا كانت التنزيلات داخل التطبيق لا توفر دقّة 1080p، فقم بتمكين \'تمويه أبعاد الجهاز\' في الإعدادات المتقدمة</string>
   <string name="morphe_export_download_failed">تعذر تصدير الفيديو</string>
   <string name="morphe_export_download_folder_title">تصدير الفيديوهات المحفوظة</string>
   <string name="morphe_export_download_folder_summary">"قم بتصدير الفيديوهات المحفوظة داخل التطبيق إلى وحدة تخزين جهازك باستخدام التنزيلات داخل التطبيق بالقائمة المنبثقة. انقر هنا لتغيير مجلد التصدير
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">تم تصدير الفيديو إلى %s</string>
   <string name="morphe_export_download_started">جارٍ تصدير الفيديو</string>
   <string name="morphe_external_downloader_mark_watched_title">تحديد التنزيلات كمُشاهدة</string>
-  <string name="morphe_external_downloader_mark_watched_summary">تتم إضافة الفيديوهات التي تم تنزيلها باستخدام أداة تنزيل خارجية إلى سجل مشاهدات YouTube الخاص بك</string>
+  <string name="morphe_external_downloader_mark_watched_summary">تتم إضافة الفيديوهات التي تنزلها إلى سجل مشاهدات YouTube الخاص بك</string>
   <string name="morphe_external_downloader_overlay_button_title">عرض زر تنزيل بواجهة المشغل</string>
   <string name="morphe_external_downloader_overlay_button_summary">يعرض زرًا في مشغل الفيديو يفتح أداة التنزيل الخارجية الخاصة بك</string>
   <string name="morphe_external_downloader_quick_audio">الصوت</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">لا تتذكر حالة تكرار الفيديو</string>
   <string name="morphe_do_not_remember_loop_video_summary">منع حفظ حالة تكرار الفيديو الحالية للفيديوهات اللاحقة</string>
   <string name="morphe_loop_video_title">تمكين تكرار الفيديو</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">عرض تحديد كـ تمت مشاهدته في القوائم</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">يضيف عنصرًا إلى قوائم الفيديوهات في الخلاصات يضيف الفيديو إلى سجل مشاهداتك دون تشغيله</string>
+  <string name="morphe_mark_as_watched_flyout_action">تحديد كـ تمت مشاهدته</string>
+  <string name="morphe_mark_as_watched_done">تم التحديد كـ تمت مشاهدته</string>
+  <string name="morphe_mark_as_watched_failed">تعذر التحديد كـ تمت مشاهدته</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">مسح قائمة المحتوى التالي</string>
   <string name="morphe_native_playlist_queue_cleared">تم مسح قائمة المحتوى التالي</string>
@@ -427,6 +435,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">تمكين شريط التقدم السلس</string>
   <string name="morphe_smooth_seekbar_summary">يتحرك تقدم شريط التقدم باستمرار أثناء تشغيل الفيديو، بدلًا من القفز مرة واحدة كل ثانية</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">المناطق</string>
+  <string name="morphe_swipe_seek_category_title">التقدم</string>
+  <string name="morphe_swipe_behavior_category_title">السلوك</string>
+  <string name="morphe_swipe_overlay_category_title">تراكب</string>
   <string name="morphe_swipe_brightness_sensitivity_title">حساسية تمرير مستوى السطوع</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">القيم الأعلى تتطلب التمرير أكثر لكل مستوى سطوع</string>
   <string name="morphe_swipe_change_video_title">تمكين إيماءة التمرير لتغيير الفيديوهات</string>
@@ -566,7 +578,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">إخفاء زر الصفحة الرئيسية</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"يخفي شريط التنقل بالكامل، بما في ذلك تبويب 'أنت'.
 
-للوصول إلى الإعدادات، قم بتمكين زر الإعدادات عبر عام ← شريط الأدوات ← عرض زر الإعدادات"</string>
+للوصول إلى الإعدادات، قم بتمكين زر الإعدادات عبر التنقل ← شريط الأدوات ← عرض زر الإعدادات"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">إخفاء نقطة المحتوى الجديد</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">إخفاء زر الإشعارات</string>
@@ -647,7 +659,6 @@ Second \"item\" text"</string>
 'ملفات تعريف ارتباط الترجمة' يجب توفيرها"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">الترجمة</string>
-  <string name="morphe_captions_screen_summary">التحكم في الترجمة التلقائية وملفات تعريف ارتباط الترجمة</string>
   <string name="morphe_captions_advanced_title">الإعدادات المتقدمة</string>
   <string name="morphe_captions_advanced_summary">خيارات ملفات تعريف الارتباط والنصوص</string>
   <string name="morphe_captions_languages_title">اللغة والترجمة</string>
@@ -658,7 +669,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">عرض الترجمة في وضع صورة داخل صورة</string>
   <string name="morphe_copy_transcript_title">نسخ النص المكتوب</string>
-  <string name="morphe_copy_transcript_summary">يضيف زرًا إلى لوحة النص المكتوب يقوم بنسخ النص المكتوب بلغة الترجمة المصاحبة</string>
+  <string name="morphe_copy_transcript_summary">يضيف زرًا إلى لوحة النص المكتوب يقوم بنسخ النص باللغة التي تفتح بها اللوحة. اضغط مطولاً على الزر لتغيير الخيارات ولغة النسخة الواحدة</string>
   <string name="morphe_copy_transcript_copied">تم نسخ النص إلى الحافظة</string>
   <string name="morphe_copy_transcript_empty">لا يتوفر نص</string>
   <string name="morphe_copy_transcript_error">تعذر نسخ النص المكتوب</string>
@@ -666,6 +677,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">يُضيف عنصر نسخ النص إلى قوائم Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">تضمين الطوابع الزمنية</string>
   <string name="morphe_copy_transcript_timestamps_summary">يبدأ كل سطر من النص المنسوخ بطابعه الزمني</string>
+  <string name="morphe_copy_transcript_chapters_title">تضمين الفصول</string>
+  <string name="morphe_copy_transcript_chapters_summary">يحتوي النص المنسوخ على عنوان كل فصل قبل أسطره</string>
+  <string name="morphe_copy_transcript_language_title">اللغة</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">لغة الترجمة المفضلة</string>
   <string name="morphe_preferred_caption_language_summary">يختار تلقائيًا لغة الترجمة لكل فيديو</string>
@@ -791,7 +805,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">التعليقات</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">تعطيل تحديث الخلاصة تلقائيًا</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">يمنع الخلاصات من التحديث تلقائيًا بعد أن تصبح قديمة</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">يمنع خلاصات الصفحة الرئيسية والاشتراكات من التحديث تلقائيًا بعد أن تصبح قديمة</string>
   <string name="morphe_disable_home_button_feed_refresh_title">تعطيل زر تحديث خلاصة الصفحة الرئيسية</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">يمنع تحديث خلاصة الصفحة الرئيسية عند النقر على زر الصفحة الرئيسية مرتين. يتم تمرير الخلاصة إلى الأعلى فقط</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -942,6 +956,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">إخفاء البث المباشر</string>
   <string name="morphe_hide_live_streams_summary">يخفي الفيديوهات المباشرة الآن في خلاصة الصفحة الرئيسية ونتائج البحث</string>
   <string name="morphe_hide_medical_panels_title">إخفاء اللوحات الطبية</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">إخفاء فيديوهات \'الأعضاء فقط\'</string>
+  <string name="morphe_hide_members_only_videos_summary">يخفي الفيديوهات التي تحمل شارة \'الأعضاء فقط\' الخاصة بعضويات القنوات في الخلاصات وصفحات القنوات والفيديوهات ذات الصلة، وعنصر \'الأعضاء فقط\' من شريط تصفية القناة</string>
   <string name="morphe_hide_mix_playlists_title">إخفاء قوائم تشغيل التشكيلة</string>
   <string name="morphe_hide_movies_section_title">إخفاء قسم الأفلام</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1012,8 +1029,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">إخفاء زر الانضمام</string>
   <string name="morphe_hide_links_preview_title">إخفاء عرض الروابط</string>
   <string name="morphe_hide_links_preview_summary">يخفي روابط الويب القابلة للنقر في اعلى صفحة القناة</string>
-  <string name="morphe_hide_members_only_chip_title">إخفاء عنصر \'الأعضاء فقط\'</string>
-  <string name="morphe_hide_members_only_chip_summary">يُخفي عنصر \'الأعضاء فقط\' في شريط تصفية القناة ويحدد عنصر \'عام\'</string>
   <string name="morphe_hide_members_shelf_title">إخفاء رف الأعضاء</string>
   <string name="morphe_hide_members_shelf_summary">يخفي قائمة أعضاء القناة</string>
   <string name="morphe_hide_posts_shelf_title">إخفاء رف المنشورات</string>
@@ -1341,7 +1356,7 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_restore_session_title">متابعة المشاهدة عند بدء التشغيل</string>
   <string name="morphe_miniplayer_restore_session_summary">يحفظ حالة التشغيل وقائمة الانتظار على هذا الجهاز ويفتحها في وضع الإيقاف المؤقت عند بدء تشغيل YouTube</string>
   <string name="morphe_miniplayer_snap_to_sides_title">المحاذاة إلى أقرب جانب</string>
-  <string name="morphe_miniplayer_snap_to_sides_summary">يُبقي المشغل المصغر عند الارتفاع الذي تم إفلاته عنده ويتم محاذاته فقط إلى الحافة اليسرى أو اليمنى، بدلاً من أقرب زاوية</string>
+  <string name="morphe_miniplayer_snap_to_sides_summary">يُبقي المشغل المصغر عند الارتفاع الذي تم إفلاته عنده ويتم محاذاته فقط إلى الحافة اليسرى أو اليمنى، بدلًا من أقرب زاوية</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">التوسيع بالسحب للأعلى</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">يؤدي سحب المشغل المصغر للأعلى إلى توسيع المشغل، بدلًا من نقل المشغل المصغر إلى أعلى الشاشة</string>
   <string name="morphe_miniplayer_type_title">نوع المشغل المصغر</string>
@@ -1672,6 +1687,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">بسيط</string>
   <string name="morphe_video_action_bar_layout_entry_4">الكلاسيكي صفّين</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">القيود: التخطيطات الكلاسيكية تعود إلى نمط قديم لواجهة \'المزيد من الفيديوهات\'</string>
+  <string name="morphe_show_full_video_title_title">عرض عنوان الفيديو الكامل</string>
+  <string name="morphe_show_full_video_title_summary">يعرض عناوين الفيديو الطويلة أسفل المشغل على سطرين بدلًا من سطر واحد</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">إذا قمت مؤخرًا بتغيير تفاصيل تسجيل الدخول إلى حسابك، فقم بإلغاء تثبيت MicroG وإعادة تثبيته</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1792,7 +1809,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">يتم عرض رسائل Morphe، مثل تأكيد زر المشغل، في شريط تنبيهات YouTube بدلًا من ظهور نافذة منبثقة</string>
   <string name="morphe_restore_old_settings_menus_title">استعادة شاشة إعدادات YouTube القديمة</string>
   <string name="morphe_settings_screen_07_seekbar_title">شريط تقدم الفيديو</string>
+  <string name="morphe_seekbar_screen_summary">تخصيص مظهر وسلوك شريط تقدم الفيديو</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">التحكم عن طريق إيماءة التمرير</string>
+  <string name="morphe_swipe_controls_screen_summary">مرّر على مشغل الفيديو لتغيير مستوى السطوع، الصوت والسرعة، أو للتقديم والتأخير</string>
+  <string name="morphe_gestures_screen_title">الإيماءات</string>
+  <string name="morphe_video_speed_category_title">سرعة التشغيل</string>
+  <string name="morphe_player_fullscreen_category_title">ملء الشاشة</string>
+  <string name="morphe_player_autoplay_category_title">التشغيل التلقائي والتكرار</string>
+  <string name="morphe_player_background_category_title">التشغيل في الخلفية</string>
+  <string name="morphe_player_end_screen_category_title">شاشة النهاية</string>
+  <string name="morphe_player_components_category_title">مكونات المشغل</string>
+  <string name="morphe_feed_thumbnails_category_title">الصور المصغرة</string>
+  <string name="morphe_feed_video_menu_category_title">قائمة الفيديو</string>
+  <string name="morphe_feed_posts_category_title">المنشورات</string>
+  <string name="morphe_feed_playlists_category_title">قوائم التشغيل</string>
   <string name="morphe_shorts_player_screen_title">مشغل Shorts</string>
   <string name="morphe_shorts_player_screen_summary">اختر المكونات التي تظهر في مشغل Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

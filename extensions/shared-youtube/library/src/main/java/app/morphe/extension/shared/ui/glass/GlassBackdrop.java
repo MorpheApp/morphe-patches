@@ -69,7 +69,7 @@ public final class GlassBackdrop {
 
     /**
      * How many views are being drawn into a blurred backdrop. A backdrop drawn inside another one is
-     * left out, as the views behind a glass view can hold another glass view.
+     * not recorded again, as the views behind a glass view can hold another glass view.
      */
     private static int recordingDepth;
 
@@ -77,6 +77,7 @@ public final class GlassBackdrop {
     private final int[] targetLocation = new int[2];
     private final int[] sourceLocation = new int[2];
     private float blurRadius;
+    private boolean recording;
 
     public GlassBackdrop(String name, float blurRadius) {
         node = new RenderNode(name);
@@ -259,19 +260,32 @@ public final class GlassBackdrop {
         final int height = target.getHeight();
         if (width <= 0 || height <= 0) return null;
         if (isRecording()) {
-            canvas.drawColor(background);
+            // Another backdrop is drawing this view (such as a glass menu blurring the activity).
+            // Reuse the last recorded blur instead of drawing a solid fill, because drawing a dirty
+            // view on a hardware canvas updates its live RenderNode and would make it flicker solid.
+            if (!recording && node.hasDisplayList()
+                    && node.getWidth() == width && node.getHeight() == height) {
+                canvas.drawRenderNode(node);
+            } else {
+                canvas.drawColor(background);
+                if (!recording) {
+                    target.postInvalidateOnAnimation();
+                }
+            }
             return null;
         }
 
         target.getLocationInWindow(targetLocation);
         node.setPosition(0, 0, width, height);
-        RecordingCanvas recording = node.beginRecording(width, height);
-        recording.drawColor(background);
+        RecordingCanvas recordingCanvas = node.beginRecording(width, height);
+        recordingCanvas.drawColor(background);
+        recording = true;
         recordingDepth++;
-        return recording;
+        return recordingCanvas;
     }
 
     private void endRecording() {
+        recording = false;
         recordingDepth--;
         node.endRecording();
         if (RENEW_BLUR_AFTER_RECORDING) setRenderEffect();

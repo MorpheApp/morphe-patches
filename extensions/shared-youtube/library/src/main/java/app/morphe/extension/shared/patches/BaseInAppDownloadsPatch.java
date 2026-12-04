@@ -282,7 +282,8 @@ public class BaseInAppDownloadsPatch {
      * Injection point.
      * <p>
      * Called when a download starts, for the audio stream it saves with the video stream.
-     * The app can pair a WebM video stream, such as VP9, with an MP4 audio stream (AAC).
+     * The audio track of the preferred download language is saved if the video has one.
+     * The app can also pair a WebM video stream, such as VP9, with an MP4 audio stream (AAC).
      * Android has no muxer for a file with both, so the export of the download would be two files.
      * The audio stream is then replaced with the stream of the same audio track in the
      * container of the video stream, with about the same bitrate.
@@ -296,21 +297,21 @@ public class BaseInAppDownloadsPatch {
     public static FormatStreamInterface selectDownloadAudioStream(@Nullable FormatStreamInterface audioStream,
                                                                   @Nullable FormatStreamInterface videoStream,
                                                                   StreamingDataInterface streamingData) {
+        if (audioStream == null || !isInAppDownloadMode()) {
+            return audioStream;
+        }
+        FormatStreamInterface languageStream = selectLanguageAudioStream(audioStream, streamingData);
         try {
-            if (audioStream == null || videoStream == null || !isInAppDownloadMode()) {
-                return audioStream;
+            if (videoStream == null || isWebm(languageStream) == isWebm(videoStream)) {
+                return languageStream;
             }
 
-            if (isWebm(audioStream) == isWebm(videoStream)) {
-                return audioStream;
-            }
-
-            String xtags = audioStream.patch_getXtags();
+            String xtags = languageStream.patch_getXtags();
             List<FormatStreamInterface> streams = streamingData.patch_getFormatStreams();
-            for (int itag : otherContainerAudioItags(audioStream.patch_getItag())) {
+            for (int itag : otherContainerAudioItags(languageStream.patch_getItag())) {
                 for (FormatStreamInterface stream : streams) {
                     if (stream.patch_getItag() == itag && Objects.equals(xtags, stream.patch_getXtags())) {
-                        Logger.printDebug(() -> "Replacing audio itag " + audioStream.patch_getItag()
+                        Logger.printDebug(() -> "Replacing audio itag " + languageStream.patch_getItag()
                                 + " with itag " + itag + " to match the container of video " + describe(videoStream));
                         return stream;
                     }
@@ -318,11 +319,65 @@ public class BaseInAppDownloadsPatch {
             }
 
             Logger.printDebug(() -> "No audio stream matches the container of video " + describe(videoStream)
-                    + ", audio itag " + audioStream.patch_getItag() + " is saved");
-            return audioStream;
+                    + ", audio itag " + languageStream.patch_getItag() + " is saved");
+            return languageStream;
         } catch (Exception ex) {
             Logger.printException(() -> "selectDownloadAudioStream failure", ex);
-            return audioStream;
+            return languageStream;
+        }
+    }
+
+    /**
+     * The app saves the default audio track, which is usually the original or a dub in the language
+     * of the account. A video can have more tracks, such as dubs in other languages.
+     *
+     * @return A stream of the audio track of the preferred download language, or the stream the app
+     *         picked if no language is set or the video has no track of it. Of the tracks of the language,
+     *         the original is preferred, then a human dub, then an automatic dub. Of the streams of the track,
+     *         the one most like the stream the app picked: the same stable volume, itag and container.
+     */
+    private static FormatStreamInterface selectLanguageAudioStream(FormatStreamInterface picked,
+                                                                   StreamingDataInterface streamingData) {
+        String language = SharedYouTubeSettings.DOWNLOAD_AUDIO_LANGUAGE.get().trim();
+        if (language.isEmpty()) {
+            return picked;
+        }
+        try {
+            AudioTrackTags pickedTags = AudioTrackTags.parse(picked.patch_getXtags());
+            FormatStreamInterface languageStream = null;
+            int bestScore = -1;
+            for (FormatStreamInterface stream : streamingData.patch_getFormatStreams()) {
+                if (!isAudio(stream)) {
+                    continue;
+                }
+                AudioTrackTags tags = AudioTrackTags.parse(stream.patch_getXtags());
+                if (!tags.isLanguage(language)) {
+                    continue;
+                }
+                // Each check outweighs all the checks after it.
+                final int score = (tags.getContentRank() << 3)
+                        | (tags.isStableVolume() == pickedTags.isStableVolume() ? 4 : 0)
+                        | (stream.patch_getItag() == picked.patch_getItag() ? 2 : 0)
+                        | (isWebm(stream) == isWebm(picked) ? 1 : 0);
+                if (score > bestScore) {
+                    bestScore = score;
+                    languageStream = stream;
+                }
+            }
+
+            if (languageStream == null) {
+                Logger.printDebug(() -> "No audio track of language " + language + ", saving audio itag "
+                        + picked.patch_getItag() + " " + pickedTags);
+                return picked;
+            }
+            FormatStreamInterface chosen = languageStream;
+            Logger.printDebug(() -> "Saving audio itag " + chosen.patch_getItag() + " "
+                    + AudioTrackTags.parse(chosen.patch_getXtags()) + ", the app picked itag "
+                    + picked.patch_getItag() + " " + pickedTags);
+            return chosen;
+        } catch (Exception ex) {
+            Logger.printException(() -> "selectLanguageAudioStream failure", ex);
+            return picked;
         }
     }
 
@@ -397,6 +452,11 @@ public class BaseInAppDownloadsPatch {
     private static boolean isVideo(FormatStreamInterface stream) {
         String mimeType = stream.patch_getMimeType();
         return mimeType != null && mimeType.startsWith("video/");
+    }
+
+    private static boolean isAudio(FormatStreamInterface stream) {
+        String mimeType = stream.patch_getMimeType();
+        return mimeType != null && mimeType.startsWith("audio/");
     }
 
     /**

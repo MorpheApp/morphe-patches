@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Audio/video o\'zgartirgichni yoqish</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Audio trek versiyasi va rasmiy musiqa videosini almashtirishga harakat qilib ko\'ring</string>
-  <string name="morphe_music_audio_video_switch_no_video">Ushbu qo\'shiq uchun musiqa videosi topilmadi</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Ushbu musiqa videosi uchun qo\'shiq topilmadi</string>
   <string name="morphe_music_auto_song_version_title">Har doim qo\'shiq versiyasini ijro etish</string>
   <string name="morphe_music_auto_song_version_summary">Navbatdagi rasmiy musiqa videolarini mos keladigan qo\'shiq bilan almashtiradi. Ilova sozlamalaridagi \'Musiqa videolarini ijro etmaslik\' funksiyasi yoqilgan bo\'lishi kerak. To\'liq mos kelmaydigan treklar o\'zgarishsiz qoladi</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Eksport papkasi: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Media bildirishnomasi va blokirovka ekranida Tasodifiy tugmasi o\'rniga Takrorlash tugmasini ko\'rsatadi</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Matnlar</string>
+  <string name="morphe_advanced_screen_title">Kengaytirilgan</string>
   <string name="morphe_music_app_language_title">YouTube Music tili</string>
   <string name="morphe_music_app_language_summary_default">Tizim tili</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 yoki undan keyingi versiya talab qilinadi</string>
@@ -157,7 +158,7 @@ Eksport papkasi: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Premiumga ulanish\' yozuvini yashirish</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Musiqa Premium aksiyalarini yashirish</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Audio / Video almashtirgichini yashirish</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\"Musiqa so\'rang\" javonini yashirish</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Podkast shousida Yuklab olish tugmasini yashiradi</string>
   <string name="morphe_music_hide_explore_shelf_title">Kashf qilish javonini yashirish</string>
   <string name="morphe_music_hide_filter_bar_title">Filtr panelini yashirish</string>
@@ -168,11 +169,12 @@ Eksport papkasi: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Qo‘shiq matni paneli</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'Yangi...\' javonini yashirish</string>
   <string name="morphe_music_hide_playlist_shelves_title">Pleylist javonlarini yashirish</string>
-  <string name="morphe_music_hide_repeat_button_title">Takrorlash tugmasini yashirish</string>
-  <string name="morphe_music_hide_shuffle_button_title">Aralashtirish tugmasini yashirish</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'Tez dial\' javonini yashirish</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">“Sizga yoqishi mumkin” bo\'limini yashirish</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\"Yuklab olinganlar\" javonini yashirish</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Audio / Video almashtirgichini yashirish</string>
+  <string name="morphe_music_hide_repeat_button_title">Takrorlash tugmasini yashirish</string>
+  <string name="morphe_music_hide_shuffle_button_title">Aralashtirish tugmasini yashirish</string>
   <string name="morphe_music_hide_comments_context_title">Izohlar kontekst xabarini yashirish</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Krosfeyd</string>
@@ -277,6 +279,9 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_ab_loop_toast_start">Takrorlanish boshlanishi %s ga belgilandi</string>
   <string name="morphe_music_ab_loop_toast_end">Takrorlanish yakuni %s ga belgilandi</string>
   <string name="morphe_music_ab_loop_toast_cleared">Sikllar tozalandi</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Avtomatik miks yo\"q</string>
+  <string name="morphe_music_no_automatic_mix_summary">Miksni boshlash o\"rniga bitta qo\"shiqni alohida ijro etadi. Miks faqat avtomatik ijro yoqilgan bo\"lsa, undan keyin ijro etiladi</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Pleylist trekini bosish harakati</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Pleylistni ijro etish</string>
@@ -1029,7 +1034,6 @@ Silliq ulashni yoqish ushbu sozlamalarni siz uchun o'zgartiradi. Sozlamalardan c
   <string name="morphe_music_crossfade_setup_dialog_title">Silliq ulashni sozlash</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Krosfeyd uchun \'Spoof video streams\' patchi kerak. Ilovani ushbu patch bilan qaytadan patchlang.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Discord profilingizda ijro etilayotgan trekni ko\'rsatish</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence sizning Discord profilingizda ijro etilayotgan trekni ko'rsatadi
 
 Agar ushbu qurilmada Discord ilovasi o'rnatilgan bo'lsa, u kirgan akkauntdagi trekni ko'rsatadi. Aks holda, Discord akkauntingiz bilan tizimga kiring
@@ -1067,10 +1071,30 @@ Fon rejimida ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube Music'n
   <string name="morphe_music_discord_rpc_templates_category_title">Matn</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Sinxronizatsiya qilingan so\"zlarni silliq animatsiya qilish</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Har bir so\"z aytilganda uni yumshoq oqim, nur va biroz ko\"tarilish bilan ajratib ko\"rsatadi. Batareyani tejash yoki sekinroq qurilmalarda aniq to\"ldirish uchun o\"chiring</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Musicида кулиланг силоланг</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Musicдан сизок силолланнинг</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Musicдан топсмана топширинди</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify havolasi topilmadi</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Musicавикланда иккилинг</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Musicдан сизланфинг</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Musicдан топшилманинг топшилманди</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music yoki Deezer havolasi topilmadi</string>
+  <string name="morphe_music_background_audio_video_search_title">Fon rejimida qidirish</string>
+  <string name="morphe_music_background_audio_video_search_summary">Trek ijro etilayotgan vaqtda uning boshqa versiyasini qidiradi, shuning uchun almashish tezroq amalga oshiriladi va tugmadagi nuqta musiqa videosi topilganini bildiradi. Ko\'proq ma\'lumot va batareya sarflaydi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Faqat Wi-Fi orqali qidirish</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Mobil ma\'lumotlarda fon rejimida qidirish to\'xtatilgan. Tugmani bosish baribir qidiruvni amalga oshiradi</string>
+  <string name="morphe_music_audio_video_switch_versions">Versiyani tanlang</string>
+  <string name="morphe_music_audio_video_switch_search_again">Yana qidirish</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Hozirgi videoni ko\'rsatish</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Hozirgi navbatda versiyalarni almashtirib bo\'lmadi</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Aqlli balandlikni boshqarish</string>
+  <string name="morphe_music_smart_loudness_summary">Balandlik maqsadini o\'zgartirish uchun pleyer menyusiga Aqlli balandlikni boshqarishni qo\'shadi. Sonos karnayiga striming qilinganda yoki balandlikni normallashtirish o\'chirilgan bo\'lganda ta\'sir qilmaydi</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Balandlik maqsadi</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimal kuchaytirish</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB dan yuqori kuchaytirish tovushni buzishi mumkin. Hozirgi maksimal kuchaytirish +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Buzilishni avtomatik kamaytirish</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Kuchaytirishni +2 dB bilan cheklaydi. Busiz yuqori kuchaytirishni tasdiqlash kerak</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Past tovushli treklar +%1$d dB gacha kuchaytirilsinmi? Baland qismlar siqiladi va Crossfade ustma-ust tushgan treklarni cheklaydi, ammo audio baribir qirqilishi va buzilishi mumkin.</string>
 </resources>

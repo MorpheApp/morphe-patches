@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activar o cambio de audio/vídeo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Tenta cambiar entre a versión da pista de audio e o vídeo musical oficial</string>
-  <string name="morphe_music_audio_video_switch_no_video">Non se atopou ningún videoclip para esta canción</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Non se atopou ningunha canción para este videoclip</string>
   <string name="morphe_music_auto_song_version_title">Reproducir sempre a versión da canción</string>
   <string name="morphe_music_auto_song_version_summary">Substitúe os videoclips oficiais na cola pola canción correspondente. Require que a configuración da aplicación \'Non reproducir videoclips\' estea activada. As pistas sen unha correspondencia exacta non se alteran</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Mostra o botón de Repetir en lugar do botón de Aleatorio na notificación de medios e na pantalla de bloqueo</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Letras</string>
+  <string name="morphe_advanced_screen_title">Avanzado</string>
   <string name="morphe_music_app_language_title">Idioma de YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Idioma do sistema</string>
   <string name="morphe_music_app_language_summary_unsupported">Require Android 13 ou posterior</string>
@@ -157,7 +158,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ocultar etiqueta \'Obter Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ocultar promocións de Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ocultar conmutador de Audio / Vídeo</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ocultar a estante \'Pedir música\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Oculta o botón de Descargar no programa do podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Agochar a balda de Explorar</string>
   <string name="morphe_music_hide_filter_bar_title">Ocultar barra de filtros</string>
@@ -168,11 +169,12 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel de letras</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ocultar a sección \"Novidades de\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ocultar as seccións de listas de reprodución</string>
-  <string name="morphe_music_hide_repeat_button_title">Ocultar o botón Repetir</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ocultar o botón Aleatorio</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ocultar a sección \"Marcación rápida\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Agochar a sección «Pode que che guste»</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ocultar a estante \'As túas descargas\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ocultar conmutador de Audio / Vídeo</string>
+  <string name="morphe_music_hide_repeat_button_title">Ocultar o botón Repetir</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ocultar o botón Aleatorio</string>
   <string name="morphe_music_hide_comments_context_title">Ocultar mensaxe de contexto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -277,6 +279,9 @@ Pausar o crossfade para ver un vídeo musical pode deixar algúns vídeos en neg
   <string name="morphe_music_ab_loop_toast_start">Inicio do bucle definido en %s</string>
   <string name="morphe_music_ab_loop_toast_end">Fin do bucle definido en %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Bucle borrado</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Sen mestura automática</string>
+  <string name="morphe_music_no_automatic_mix_summary">Reprodúce unha canción individualmente en vez de iniciar unha mestura. A mestura reprodúcese despois só se a reprodución automática está activada</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Acción ao tocar unha pista da lista de reprodución</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Reproducir a lista de reprodución</string>
@@ -1029,7 +1034,6 @@ Activar o crossfade cambia estes axustes por ti. A aplicación reiníciase cando
   <string name="morphe_music_crossfade_setup_dialog_title">Configurar o crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">O crossfade precisa do parche \'Spoof video streams\'. Parchea a aplicación de novo incluíndo este.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Amosar a pista que se está reproducindo no teu perfil de Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence amosa a pista que se está reproducindo no teu perfil de Discord
 
 Se a aplicación de Discord está instalada neste dispositivo, amosa a pista na conta na que está iniciada a sesión. De contrario, inicia sesión coa túa conta de Discord
@@ -1067,10 +1071,30 @@ Para que siga funcionando durante a reprodución en segundo plano, define o uso 
   <string name="morphe_music_discord_rpc_templates_category_title">Texto</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animar as palabras sincronizadas suavemente</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Resalta cada palabra cun barrido suave, brillo e un lixeiro elevamento mentres se canta. Desactívaa para aforrar batería ou para un preenchimento nítido en dispositivos máis lentos</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Reproducir en YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Buscando en YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Non atopado en YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Non se atopou ningún enlace de Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">Reproducir en YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Buscando en YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Non atopado en YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Non se atopou ningún enlace de Spotify, Apple Music ou Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Buscar en segundo plano</string>
+  <string name="morphe_music_background_audio_video_search_summary">Busca a outra versión de cada pista mentres se reproduce, para que a switchesa sexa máis rápida e un punto no selector indique que se atopou un vídeo musical. Consome máis datos e batería</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Buscar só por Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">A busca en segundo plano está pausada nos datos móbiles. Ao tocar no selector, aínda se realiza a busca</string>
+  <string name="morphe_music_audio_video_switch_versions">Escolle unha versión</string>
+  <string name="morphe_music_audio_video_switch_search_again">Buscar de novo</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Amosar vídeo actual</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Non foi posible cambiar as versións na cola actual</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Control intelixente de sonoridade</string>
+  <string name="morphe_music_smart_loudness_summary">Engade o control intelixente de sonoridade ao menú do reprodutor para cambiar o obxectivo de sonoridade. Non ten efecto ao transmitir a un altofalante Sonos ou coa normalización de sonoridade desactivada</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Obxectivo de sonoridade</string>
+  <string name="morphe_music_smart_loudness_max_gain">Aumento máximo</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Un aumento superior a +3 dB pode causar distorsión. O aumento máximo actual é de +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reducir a distorsión automaticamente</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limita o aumento a +2 dB. Un aumento superior sen isto debe ser confirmado</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Aumentar as pistas silenciosas ata +%1$d dB? As partes altas comprímense e o Crossfade limita as pistas que se solapan, pero o audio aínda pode saturarse e distorsionarse.</string>
 </resources>

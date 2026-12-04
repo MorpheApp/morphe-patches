@@ -1,6 +1,6 @@
 package app.morphe.patches.music.misc.fileprovider
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 
@@ -20,7 +20,7 @@ internal fun fileProviderPatch(
         // There is no issue in the stock YT Music, but this is an issue in the GmsCore Build.
         //
         // To solve this issue, replace the package name of YouTube with YT Music's package name.
-        FileProviderResolverFingerprint.method.addInstructionsWithLabels(
+        FileProviderResolverFingerprint.method.addInstructions(
             0,
             """
                 const-string v0, "com.google.android.youtube.fileprovider"

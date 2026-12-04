@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -66,9 +68,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Utrzymuj widoczność paska podczas przewijania</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Utrzymuje widoczność dolnego paska nawigacji podczas przewijania</string>
   <string name="morphe_swipe_bottom_bar_title">Przesuń pasek, aby zmienić widoczność</string>
-  <string name="morphe_swipe_bottom_bar_summary">Przesuń w dół dolny pasek nawigacji, aby ukryć go podczas przewijania, lub przesuń w górę, aby pozostał widoczny</string>
+  <string name="morphe_swipe_bottom_bar_summary">Przesuń palcem w dół na dolnym pasku nawigacji, aby ukrywał się podczas przewijania, lub w górę, aby pozostał widoczny</string>
   <string name="morphe_swipe_bottom_bar_pinned_toast">Pasek nawigacji pozostaje widoczny podczas przewijania</string>
-  <string name="morphe_swipe_bottom_bar_unpinned_toast">Pasek nawigacji znika podczas przewijania</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">Pasek nawigacji ukrywa się podczas przewijania</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Przyciski o wysokim kontraście</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji oraz górne zakładki na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
@@ -152,7 +154,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_title">Własny styl paska</string>
   <string name="morphe_glass_navigation_bar_summary">Wyświetla pasek nawigacji jako pływającą kapsułę nad kanałem głównym. Na tabletach boczny pasek ma taki sam wygląd</string>
   <string name="morphe_glass_navigation_bar_blur_title">Rozmycie</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Stopień rozmycia strony za paskiem, gdy wybrany jest efekt \"Matowy\" (Android 12 i nowsze). Przy wartości 0 oraz w wersjach starszych niż Android 12 pasek jest zabarwiany</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Stopień rozmycia strony za paskiem przy efekcie \"Matowy\" (Android 12 i nowsze). Przy wartości 0 oraz w wersjach starszych niż Android 12 pasek jest zabarwiony</string>
   <string name="morphe_glass_navigation_bar_color_title">Kolor</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatyczny</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Jasny</string>
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Końce są w pełni zaokrąglone</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Końce mają zaokrąglone rogi</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Przycisk Szukaj</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Wyszukiwanie to okrągły przycisk obok paska nawigacji na telefonach. Aby umieścić je wewnątrz paska, dodaj \"Szukaj\" w \"Edytuj pasek nawigacji\"</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Przycisk wyszukiwania jest okrągły i znajduje się obok paska nawigacji lub pod paskiem bocznym na tabletach. Aby umieścić go wewnątrz paska, dodaj \"Szukaj\" w \"Edytuj pasek nawigacji\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Szukaj znajduje się u góry strony głównej</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Szukaj</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaż etykiety</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Domyślnie</string>
   <string name="morphe_view_count_entry_show">Pokaż</string>
   <string name="morphe_view_count_entry_hide">Ukryj</string>
+  <string name="morphe_hide_feed_post_username_title">Ukryj nazwy użytkowników w kanałach</string>
+  <string name="morphe_hide_feed_post_username_summary">Ukrywa nazwę użytkownika i czas publikacji w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Ukryj awatary użytkowników w kanałach</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Ukrywa nazwę użytkownika i czas publikacji w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Ukryj ikony subredditów w kanałach</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Ukrywa ikonę subreddita w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Ukryj odznaki moderatorów w kanałach</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Ukrywa odznaki moderatorów i administratorów w nagłówku postów w kanałach</string>
+  <string name="morphe_hide_feed_post_header_title">Ukryj nagłówek posta w kanałach subredditów</string>
+  <string name="morphe_hide_feed_post_header_summary">Ukrywa cały nagłówek, łącznie z przyciskiem menu, w postach pokazujących autora, np. w kanałach subredditów</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ukryj przycisk Nagroda</string>
   <string name="morphe_hide_post_award_button_summary">Ukrywa przycisk Nagroda w postach i komentarzach</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Pełnoekranowa odpowiedź</string>
   <string name="morphe_full_screen_reply_summary">Odpowiedzi otwierają się w starszym pełnoekranowym edytorze, który pokazuje komentowany wpis. Dotknij opcji Cytuj pod nim, aby zacytować cały komentarz, lub zaznacz jego fragment, aby zacytować tylko tę część. Przycinanie obrazów nie jest tam dostępne</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Przycisk Repostuj pobiera multimedia</string>
-  <string name="morphe_repost_button_download_summary">Przycisk Repostuj pod postami pobiera obraz, film lub element galerii jednym dotknięciem. Opcja Repostuj nadal jest dostępna w menu udostępniania</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Pierwszy szybki przycisk</string>
+  <string name="morphe_quick_button_1_summary">Pierwszy z dwóch przycisków za przyciskiem komentarzy, którym w aplikacji jest Repostuj</string>
+  <string name="morphe_quick_button_2_title">Drugi szybki przycisk</string>
+  <string name="morphe_quick_button_2_summary">Drugi z dwóch przycisków za przyciskiem komentarzy, którym w aplikacji jest Udostępnij</string>
+  <string name="morphe_quick_button_entry_none">Brak (ukryj)</string>
+  <string name="morphe_quick_button_entry_repost">Repostuj</string>
+  <string name="morphe_quick_button_entry_share">Udostępnij</string>
+  <string name="morphe_quick_button_entry_download">Pobierz</string>
+  <string name="morphe_quick_button_entry_copy_link">Skopiuj link</string>
+  <string name="morphe_quick_button_entry_copy_text">Skopiuj tekst</string>
+  <string name="morphe_quick_button_entry_award">Nagroda</string>
+  <string name="morphe_quick_button_entry_save">Zapisz</string>
+  <string name="morphe_quick_button_entry_follow">Obserwuj post</string>
+  <string name="morphe_quick_button_entry_hide">Ukryj</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Wyłącz okienko zrzutu ekranu</string>
   <string name="morphe_disable_screenshot_popup_summary">Wyłącza okienko pojawiające się po zrobieniu zrzutu ekranu</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatycznie akceptuje ostrzeżenie o treściach dla dorosłych przy otwieraniu postów 18+. Wymaga włączenia treści dla dorosłych w ustawieniach Reddita</string>
   <string name="morphe_remove_notification_dialog_title">Usuń okno z sugestią powiadomień</string>
   <string name="morphe_remove_notification_dialog_summary">Automatycznie zamyka okno sugerujące włączenie powiadomień podczas odwiedzania subreddita</string>
+  <string name="morphe_permanently_disable_nsfw_title">Trwale wyłącz treści NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Wyłącza treści NSFW oraz wyniki wyszukiwania NSFW dla wszystkich kont i przeglądania anonimowego. Tej operacji nie można cofnąć</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Treści NSFW oraz wyniki wyszukiwania NSFW zostaną wyłączone dla wszystkich kont i przeglądania anonimowego.
+
+​Tej opcji nie można wyłączyć w aplikacji. Cofnie ją jedynie wyczyszczenie danych aplikacji."</string>
+  <string name="morphe_nsfw_blocked_title">Treści NSFW są trwale wyłączone</string>
+  <string name="morphe_nsfw_blocked_message">Ta zawartość jest niedostępna, ponieważ treści NSFW są trwale wyłączone.</string>
   <string name="morphe_remove_nsfw_dialog_title">Usuń okno z ostrzeżeniem NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automatycznie akceptuje ostrzeżenie o treściach NSFW podczas odwiedzania subreddita</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Podstawowy)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Drugorzędny)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Trzeciorzędny)</string>
+  <string name="morphe_theme_wallpaper_title">Użyj kolorów tapety</string>
+  <string name="morphe_theme_wallpaper_summary_off">Ustaw tła i kolor akcentu na kolory z Twojej tapety</string>
+  <string name="morphe_theme_wallpaper_summary_on">Kolory motywu dopasowują się do tapety</string>
+  <string name="morphe_theme_wallpaper_applied">Ustawiono motyw na kolory tapety</string>
+  <string name="morphe_theme_material_you_strength_title">Intensywność kolorów Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Delikatna</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Średnia</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Żywa</string>
   <string name="morphe_theme_entry_dark_pink">Ciemnoróżowy</string>
   <string name="morphe_theme_entry_dark_blue">Ciemnoniebieski</string>
   <string name="morphe_theme_entry_dark_green">Ciemnozielony</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Jasnopomarańczowy</string>
   <string name="morphe_theme_entry_light_red">Jasnoczerwony</string>
   <string name="morphe_theme_accent_title">Kolor akcentu</string>
+  <string name="morphe_theme_accent_summary">Linki, wyróżnienia, głosy w górę i wypełnione przyciski</string>
   <string name="morphe_theme_accent_color_title">Własny kolor akcentu</string>
   <string name="morphe_theme_accent_color_summary">Kolor linków, wyróżnień, pomarańczowego głosu w górę i wypełnionych przycisków</string>
-  <string name="morphe_theme_dark_title">Tło ciemnego motywu</string>
+  <string name="morphe_theme_dark_title">Ciemny motyw: główne tło</string>
+  <string name="morphe_theme_dark_summary">Za kanałami, postami i komentarzami</string>
   <string name="morphe_theme_dark_color_title">Własne ciemne tło</string>
   <string name="morphe_theme_dark_color_summary">Kolor tła ciemnego motywu</string>
-  <string name="morphe_theme_dark_secondary_title">Drugorzędne tło ciemnego motywu</string>
+  <string name="morphe_theme_dark_secondary_title">Ciemny motyw: pola i przyciski</string>
+  <string name="morphe_theme_dark_secondary_summary">Pole wyszukiwania, przyciski, karty i inne wyróżnione pola</string>
   <string name="morphe_theme_dark_secondary_color_title">Własne ciemne drugorzędne tło</string>
   <string name="morphe_theme_dark_secondary_color_summary">Pole wyszukiwania, przyciski i wyróżnione pola ciemnego motywu</string>
-  <string name="morphe_theme_light_title">Tło jasnego motywu</string>
+  <string name="morphe_theme_light_title">Jasny motyw: główne tło</string>
+  <string name="morphe_theme_light_summary">Za kanałami, postami i komentarzami</string>
   <string name="morphe_theme_light_color_title">Własne jasne tło</string>
   <string name="morphe_theme_light_color_summary">Kolor tła jasnego motywu</string>
-  <string name="morphe_theme_light_secondary_title">Drugorzędne tło jasnego motywu</string>
+  <string name="morphe_theme_light_secondary_title">Jasny motyw: pola i przyciski</string>
+  <string name="morphe_theme_light_secondary_summary">Pole wyszukiwania, przyciski, karty i inne wyróżnione pola</string>
   <string name="morphe_theme_light_secondary_color_title">Własne jasne drugorzędne tło</string>
   <string name="morphe_theme_light_secondary_color_summary">Pole wyszukiwania, przyciski i wyróżnione pola jasnego motywu</string>
   <string name="morphe_theme_logo_title">Pokoloruj logo Reddita</string>
@@ -440,17 +484,17 @@ Second \"item\" text"</string>
   <string name="morphe_hide_trending_shelves_summary">Ukrywa sekcje \"Zyskujące popularność\" z kanału i sugestii wyszukiwania</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">Obraz w obrazie</string>
-  <string name="morphe_video_pip_summary_on">Opuszczenie aplikacji podczas odtwarzania filmu w pełnym ekranie otwiera go w małym oknie</string>
-  <string name="morphe_video_pip_summary_off">Filmy w pełnym ekranie zostają wstrzymane po opuszczeniu aplikacji</string>
+  <string name="morphe_video_pip_summary_on">Opuszczenie aplikacji podczas odtwarzania filmu na pełnym ekranie otwiera go w małym oknie</string>
+  <string name="morphe_video_pip_summary_off">Filmy na pełnym ekranie zostają wstrzymane po opuszczeniu aplikacji</string>
   <string name="morphe_video_background_playback_title">Odtwarzanie w tle</string>
-  <string name="morphe_video_background_playback_summary_on">Gdy małe okno się nie otwiera, odtwarzany film w pełnym ekranie zachowuje dźwięk po opuszczeniu aplikacji. Wstrzymaj go z powiadomienia</string>
-  <string name="morphe_video_background_playback_summary_off">Filmy w pełnym ekranie zostają zatrzymane po opuszczeniu aplikacji</string>
+  <string name="morphe_video_background_playback_summary_on">Gdy małe okno się nie otwiera, dźwięk odtwarzanego filmu na pełnym ekranie gra dalej po opuszczeniu aplikacji. Wstrzymaj go z poziomu powiadomienia</string>
+  <string name="morphe_video_background_playback_summary_off">Filmy na pełnym ekranie zatrzymują się po opuszczeniu aplikacji</string>
   <string name="morphe_video_pip_skip_nsfw_title">Pomiń filmy NSFW</string>
-  <string name="morphe_video_pip_skip_nsfw_summary_on">Filmy NSFW są wstrzymywane jak zwykle: brak małego okna i brak odtwarzania w tle</string>
-  <string name="morphe_video_pip_skip_nsfw_summary_off">Filmy NSFW również korzystają z trybu obrazu w obrazie i odtwarzania w tle</string>
-  <string name="morphe_video_background_channel">Wideo w tle</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">Filmy NSFW są wstrzymywane jak zwykle: bez małego okna i bez odtwarzania w tle</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">Filmy NSFW również korzystają z obrazu w obrazie i odtwarzania w tle</string>
+  <string name="morphe_video_background_channel">Film w tle</string>
   <string name="morphe_video_background_title">Odtwarzanie w tle</string>
-  <string name="morphe_video_background_text">Dotknij, aby wrócić do wideo</string>
+  <string name="morphe_video_background_text">Dotknij, aby wrócić do filmu</string>
   <string name="morphe_video_background_pause">Wstrzymaj</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Ukryj sekcję \"Filmy dla Ciebie\"</string>

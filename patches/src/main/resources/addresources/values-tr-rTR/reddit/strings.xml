@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Uçlar tamamen yuvarlaktır</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Uçlar yuvarlatılmış köşelere sahiptir</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Arama düğmesi</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Arama, telefonlarda navigasyon çubuğunun yanındaki yuvarlak bir düğmedir. Onu çubuğun içine yerleştirmek için Navigasyon çubuğunu düzenle kısmına Arama\'yı ekleyin</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Arama, gezinti çubuğunun yanındaki veya tabletlerde yan rayın altındaki yuvarlak bir düğmedir. Onu çubuğun içine yerleştirmek için, Gezinti çubuğunu düzenle kısmından Arama\'yı ekleyin</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Arama, Ana Sayfa\'nın üst kısmındadır</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Ara</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Etiketleri göster</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Varsayılan</string>
   <string name="morphe_view_count_entry_show">Göster</string>
   <string name="morphe_view_count_entry_hide">Gizle</string>
+  <string name="morphe_hide_feed_post_username_title">Kullanıcı adlarını akışlarda gizle</string>
+  <string name="morphe_hide_feed_post_username_summary">Akışlardaki gönderilerin üst bilgisindeki kullanıcı adını ve gönderi yaşını gizler</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Kullanıcı avatarlarını akışlarda gizle</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Akışlardaki gönderilerin üst bilgisindeki kullanıcı avatarını gizler</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Akışlarda subreddit simgelerini gizle</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Akışlardaki gönderilerin üst kısmında yer alan subreddit simgesini gizler</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Akışlarda mod rozetlerini gizle</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Akışlardaki gönderilerin üst kısmında yer alan moderatör ve yönetici rozetlerini gizler</string>
+  <string name="morphe_hide_feed_post_header_title">Subreddit akışlarında gönderi üst bilgisini gizle</string>
+  <string name="morphe_hide_feed_post_header_summary">Subreddit akışlarındaki gibi yazarı gösteren gönderilerin, menü düğmesi dahil tüm üst bilgisini gizler</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ödül düğmesini gizle</string>
   <string name="morphe_hide_post_award_button_summary">Gönderilerdeki ve yorumlardaki Ödül butonunu gizler</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Tam ekran yanıt</string>
   <string name="morphe_full_screen_reply_summary">Yanıtlar, yanıtladığınız yorumu gösteren eski tam ekran düzenleyicide açılır. Yorumun tamamını alıntılamak için altındaki Alıntıla\'ya dokunun veya sadece bir kısmını alıntılamak için o kısmı seçin. Burada resim kırpma özelliği mevcut değildir</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Yeniden Paylaş butonu indirmeleri</string>
-  <string name="morphe_repost_button_download_summary">Aşağıdaki Yeniden Paylaş butonu; görseli, videoyu veya galeri öğesini tek dokunuşla paylaşır. Yeniden Paylaş seçeneği hâlâ Paylaş menüsünde yer almaktadır</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Birinci hızlı buton</string>
+  <string name="morphe_quick_button_1_summary">Yorum butonundan sonra gelen iki butondan ilki olup, uygulamadaki Yeniden Paylaş butonudur</string>
+  <string name="morphe_quick_button_2_title">İkinci hızlı buton</string>
+  <string name="morphe_quick_button_2_summary">Yorum butonundan sonra gelen iki butondan ikincisi olup, uygulamadaki Paylaş butonudur</string>
+  <string name="morphe_quick_button_entry_none">Yok (gizle)</string>
+  <string name="morphe_quick_button_entry_repost">Yeniden paylaş</string>
+  <string name="morphe_quick_button_entry_share">Paylaş</string>
+  <string name="morphe_quick_button_entry_download">İndir</string>
+  <string name="morphe_quick_button_entry_copy_link">Bağlantıyı kopyala</string>
+  <string name="morphe_quick_button_entry_copy_text">Metni kopyala</string>
+  <string name="morphe_quick_button_entry_award">Ödül</string>
+  <string name="morphe_quick_button_entry_save">Kaydet</string>
+  <string name="morphe_quick_button_entry_follow">Gönderiyi takip et</string>
+  <string name="morphe_quick_button_entry_hide">Gizle</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Ekran görüntüsü açılır penceresini devre dışı bırak</string>
   <string name="morphe_disable_screenshot_popup_summary">Ekran görüntüsü alındığında görünen açılır pencereyi devre dışı bırakır</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ bir gönderi açıldığında yetişkin içerik uyarısını otomatik olarak kabul eder. Reddit ayarlarında yetişkin içeriğin etkinleştirilmiş olması gerekir</string>
   <string name="morphe_remove_notification_dialog_title">Bildirim öneri iletişim kutusunu kaldır</string>
   <string name="morphe_remove_notification_dialog_summary">Bir subreddit ziyaret edildiğinde bildirim önerisi iletişim kutusunu otomatik olarak kapatır</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW içeriği kalıcı olarak devre dışı bırak</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Tüm hesaplar ve gizli gezinme için NSFW içeriği ve NSFW arama sonuçlarını devre dışı bırakır. Bu işlem geri alınamaz</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Tüm hesaplar ve gizli gezinme için NSFW içeriği ve NSFW arama sonuçları devre dışı bırakılacaktır.
+
+Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlemek bunu geri alır."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW içeriği kalıcı olarak devre dışı bırakıldı</string>
+  <string name="morphe_nsfw_blocked_message">NSFW içeriği kalıcı olarak devre dışı bırakıldığı için bu içeriğe ulaşılamıyor.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW uyarı iletişim kutusunu kaldır</string>
   <string name="morphe_remove_nsfw_dialog_summary">Bir subreddit\'i ziyaret ederken NSFW içerik uyarısını otomatik olarak kabul eder</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Birincil)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (İkincil)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Üçüncül)</string>
+  <string name="morphe_theme_wallpaper_title">Duvar kağıdı renklerini kullan</string>
+  <string name="morphe_theme_wallpaper_summary_off">Arka planları ve vurgu rengini duvar kağıdınızdaki renklere ayarlayın</string>
+  <string name="morphe_theme_wallpaper_summary_on">Tema renkleri duvar kağıdınızı takip eder</string>
+  <string name="morphe_theme_wallpaper_applied">Tema duvar kağıdı renklerinize ayarlandı</string>
+  <string name="morphe_theme_material_you_strength_title">Material You renk yoğunluğu</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Hafif</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Orta</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Canlı</string>
   <string name="morphe_theme_entry_dark_pink">Koyu pembe</string>
   <string name="morphe_theme_entry_dark_blue">Koyu mavi</string>
   <string name="morphe_theme_entry_dark_green">Koyu yeşil</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Açık turuncu</string>
   <string name="morphe_theme_entry_light_red">Açık kırmızı</string>
   <string name="morphe_theme_accent_title">Vurgu rengi</string>
+  <string name="morphe_theme_accent_summary">Bağlantılar, vurgular, yukarı oylar ve dolu butonlar</string>
   <string name="morphe_theme_accent_color_title">Özel vurgu rengi</string>
   <string name="morphe_theme_accent_color_summary">Bağlantıların, vurguların, yukarı oy turuncusunun ve dolu düğmelerin rengi</string>
-  <string name="morphe_theme_dark_title">Koyu tema arka planı</string>
+  <string name="morphe_theme_dark_title">Koyu tema: ana arka plan</string>
+  <string name="morphe_theme_dark_summary">Akışların, gönderilerin ve yorumların arkası</string>
   <string name="morphe_theme_dark_color_title">Özel koyu arka plan</string>
   <string name="morphe_theme_dark_color_summary">Koyu temanın arka plan rengi</string>
-  <string name="morphe_theme_dark_secondary_title">Koyu tema ikincil arka plan</string>
+  <string name="morphe_theme_dark_secondary_title">Koyu tema: kutular ve butonlar</string>
+  <string name="morphe_theme_dark_secondary_summary">Arama alanı, butonlar, kartlar ve diğer yükseltilmiş kutular</string>
   <string name="morphe_theme_dark_secondary_color_title">Özel koyu ikincil arka plan</string>
   <string name="morphe_theme_dark_secondary_color_summary">Koyu temanın arama alanı, düğmeleri ve yükseltilmiş kutuları</string>
-  <string name="morphe_theme_light_title">Açık tema arka planı</string>
+  <string name="morphe_theme_light_title">Açık tema: ana arka plan</string>
+  <string name="morphe_theme_light_summary">Akışların, gönderilerin ve yorumların arkasında</string>
   <string name="morphe_theme_light_color_title">Özel açık arka plan</string>
   <string name="morphe_theme_light_color_summary">Açık temanın arka plan rengi</string>
-  <string name="morphe_theme_light_secondary_title">Açık tema ikincil arka plan</string>
+  <string name="morphe_theme_light_secondary_title">Açık tema: kutular ve düğmeler</string>
+  <string name="morphe_theme_light_secondary_summary">Arama alanı, düğmeler, kartlar ve diğer yükseltilmiş kutular</string>
   <string name="morphe_theme_light_secondary_color_title">Özel açık ikincil arka plan</string>
   <string name="morphe_theme_light_secondary_color_summary">Açık temanın arama alanı, düğmeleri ve yükseltilmiş kutuları</string>
   <string name="morphe_theme_logo_title">Reddit logosunu renklendir</string>

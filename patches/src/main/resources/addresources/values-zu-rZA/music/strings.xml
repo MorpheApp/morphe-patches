@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Vula ukushintsha kwe-audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Zama ukushintsha phakathi kwe-Audio Track Version ne-Official Music Video</string>
-  <string name="morphe_music_audio_video_switch_no_video">Akukho video yomculo etholakala yale ngoma</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Akukho ngoma etholakala yale video yomculo</string>
   <string name="morphe_music_auto_song_version_title">Dlala ngaso sonke isikhathi uhlobo lweingoma</string>
   <string name="morphe_music_auto_song_version_summary">Thatha izividiyo zomculo ezisemthethweni ohlelweni uzisele uhlobo lweingoma oluhambelanayo. Kudinga ukuthi isetingu sohlelo esithi \'Ungadlali izividiyo zomculo\' sikhanye. I-tracks engenayo imilinganisho ecashile ayishintshwa</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Ifolder yokuthumela: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Ikhombisa inkinobho ye-Loop esikhundleni senkinobho ye-Shuffle esazisweni yezimedia nasikrinini sokukhiya</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Amazwi engoma</string>
+  <string name="morphe_advanced_screen_title">Okuthuthukile</string>
   <string name="morphe_music_app_language_title">Ulimi lwe-YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Ulimi lwesistimu</string>
   <string name="morphe_music_app_language_summary_unsupported">Kudingeka i-Android 13 noma entsha</string>
@@ -157,7 +158,7 @@ Ifolder yokuthumela: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Fihla ilabeli elithi \'Thola iMusic Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Fihla izikhangiso ze-Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Fihla ukushintsha phakathi kwe-Audio / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Fihla ishelfu ethi \'Cela umculo\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ifihla inkinobho yokulanda ohlelweni lwe-podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Fihla ishelfu ye-Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Fihla ibha yokuhlunga</string>
@@ -168,11 +169,12 @@ Ifolder yokuthumela: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Iphandeli lamazwi omculo</string>
   <string name="morphe_music_hide_new_from_shelf_title">Fihla i-shelf ethi \'Okusha okuvela ku\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Fihla ama-shelves ohluhwini lwezingoma</string>
-  <string name="morphe_music_hide_repeat_button_title">Fihla inkinobho ye-Repeat</string>
-  <string name="morphe_music_hide_shuffle_button_title">Fihla inkinobho ye-Shuffle</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Fihla i-shelf ye-\'Speed dial\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Fihla isigaba esithi \'Mhlawumbe ungakuthanda futhi\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Fihla ishelfu ethi \'Okulandishwe kwakho\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Fihla ukushintsha phakathi kwe-Audio / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Fihla inkinobho ye-Repeat</string>
+  <string name="morphe_music_hide_shuffle_button_title">Fihla inkinobho ye-Shuffle</string>
   <string name="morphe_music_hide_comments_context_title">Fihla umlayezo we-context</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -277,6 +279,9 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <string name="morphe_music_ab_loop_toast_start">Ukuqala kwe-loop kubekwe ku- %s</string>
   <string name="morphe_music_ab_loop_toast_end">Ukuphela kwe-loop kubekwe ku- %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">I-loop isuliwe</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Akukho mix yenyakuzayo</string>
+  <string name="morphe_music_no_automatic_mix_summary">Idlala ingoma eyodwa kuphela esikhundleni sokuqala i-mix. I-mix idlala ngemva kwayo kuphela uma i-autoplay ivuliwe</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Isenzo sokuthinta ithrekhi ohlelweni lwezingoma</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Dlala uhlelo lwezingoma</string>
@@ -1029,7 +1034,6 @@ Ukuvula i-crossfade kushintsha lezi zilungiselelo kuwe. I-app iqala kabusha laph
   <string name="morphe_music_crossfade_setup_dialog_title">Lungisa i-crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">I-Crossfade idinga i-patch ye-\'Spoof video streams\'. Patch-a uhlelo futhi ukufaka lokhu.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Khombisa iculo elidlala ku-profile yakho ye-Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"I-Discord Rich Presence ikhombisa iculo elidlala ku-profile yakho yeDiscord
 
 Uma i-app yeDiscord ifakwe kuleli device, ikhombisa iculo ku-account efakwe kuyo. Ngaphandle kwalokho, ngena nge-account yakho yeDiscord
@@ -1067,10 +1071,30 @@ Ukuze kuqhubeke nokusebenza ngesikhathi kokudlala ngemuva, beka ukusetshenziswa 
   <string name="morphe_music_discord_rpc_templates_category_title">Umbhalo</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Enza amagama ahambisana nomculo ahambe ngokulula</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Vegza igama ngalinye ngokukhanya okuthambile nokuphakama kancane lapho lihlatshwa. Cisha ukuze wonge ibhethri noma ukuze kube nokugcwalisa okushayayo kumashini asheshayo</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Dlala ku-YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Kufunwa ku-YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Akutholakali ku-YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Akukho link ya-Spotify etholakala</string>
+  <string name="morphe_music_open_music_links_share_label">Dlala ku-YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Kufunwa ku-YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Akutholakali ku-YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Akukho link ye-Spotify, Apple Music noma i-Deezer etholakele</string>
+  <string name="morphe_music_background_audio_video_search_title">Sesha ngemuva</string>
+  <string name="morphe_music_background_audio_video_search_summary">Ifuna enye inguqulo yomculo ngesikhathi udlala, ukuze ukushintsha kube ngokushesha futhi ichashaza ukuthi kuvunyelwe i-music video. Isebenzisa idatha nebhethri eliningi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Sesha ku-Wi-Fi kuphela</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Ukusesha ngemuva kumi kudatha yeselula. Ukuchofoza iswitch kusashisa</string>
+  <string name="morphe_music_audio_video_switch_versions">Khetha inguqulo</string>
+  <string name="morphe_music_audio_video_switch_search_again">Sesha futhi</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Khombisa ividiyo yamanje</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Akukwazanga ukushintsha izinguqulo ohlelweni lwesikhathi samanje</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Ukulawula umsindo okuhlakaniphile</string>
+  <string name="morphe_music_smart_loudness_summary">Yengeza ukulawula umsindo okuhlakaniphile ku-menu yomdlali ukuze ushintshe inhloso yomsindo. Ayinayo imiphumela ngenkathi uthumela umsindo ku-speaker ye-Sonos noma ukulungisa umsindo kukhiyiwe</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Inhloso yomsindo</string>
+  <string name="morphe_music_smart_loudness_max_gain">Ukuphakama okukhulu</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Ukuphakama okungaphezu kwe +3 dB kungadala umsindo ongahlelekile. Ukuphakama okukhulu okwamanje ngu +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Nciphisa umsindo ongahlelekile ngokuzenzakalelayo</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Kunqanda ukuphakama ku +2 dB. Ukuphakama okukhulu kunalokhu ngaphandle kwalokhu kudinga ukuqinisekiswa</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Phakama amaculo athule kuze kufike ku +%1$d dB? Izigaba ezikhulu ziyanqandwa futhi iCrossfade inqanda amaculo aqhamukayo, kodwa umsindo usengaba namaphutha futhi ungahleleki.</string>
 </resources>

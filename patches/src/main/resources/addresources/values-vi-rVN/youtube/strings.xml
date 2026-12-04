@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Không thể mở Ask cho video này</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Thêm mục Hỏi vào menu bay ra</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Thêm mục tóm tắt video vào menu bay ra của nguồn cấp dữ liệu</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Hỏi yêu cầu tài khoản đã đăng nhập.
-
-Tại các quốc gia không hỗ trợ Hỏi, bản tóm tắt và các câu hỏi gợi ý sẽ được hiển thị, nhưng bạn không thể nhập câu hỏi."</string>
   <string name="morphe_ask_summarize_loading">Đang tóm tắt video...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask không khả dụng cho tài khoản hoặc quốc gia hiện tại của bạn</string>
@@ -126,8 +124,12 @@ Tại các quốc gia không hỗ trợ Hỏi, bản tóm tắt và các câu h�
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Tải video, podcast hoặc nhạc bằng ứng dụng tải xuống của bên thứ ba</string>
   <string name="morphe_download_force_4k_summary">Cung cấp tùy chọn tải xuống 1440p và 4K ngay cả khi YouTube quyết định thiết bị này không thể phát được</string>
+  <string name="morphe_download_audio_language_title">Ngôn ngữ âm thanh tải xuống ưu tiên</string>
+  <string name="morphe_download_audio_language_summary">Các video không có bản âm thanh bằng ngôn ngữ này sẽ lưu bản âm thanh mặc định</string>
+  <string name="morphe_download_audio_language_summary_default">Các bản tải xuống sẽ lưu bản âm thanh mặc định của video</string>
+  <string name="morphe_download_audio_language_entry_default">Bản âm thanh mặc định</string>
   <string name="morphe_download_quality_about_title">Không có sẵn 1080p</string>
-  <string name="morphe_download_quality_about_summary">Nếu tải xuống trong ứng dụng không cung cấp 1080p, hãy bật \'Giả lập kích thước thiết bị\' trong cài đặt Hỗn hợp</string>
+  <string name="morphe_download_quality_about_summary">Nếu tùy chọn tải xuống trong ứng dụng không có 1080p, hãy bật \'Giả lập kích thước thiết bị\' trong Cài đặt nâng cao</string>
   <string name="morphe_export_download_failed">Không thể xuất video</string>
   <string name="morphe_export_download_folder_title">Xuất các video đã lưu</string>
   <string name="morphe_export_download_folder_summary">"Xuất các video đã lưu trong ứng dụng sang bộ nhớ thiết bị của bạn bằng menu flyout tải xuống trong ứng dụng. Nhấn vào đây để thay đổi thư mục xuất
@@ -138,7 +140,7 @@ Thư mục xuất: %s"</string>
   <string name="morphe_export_download_saved">Video đã được xuất vào %s</string>
   <string name="morphe_export_download_started">Đang xuất video</string>
   <string name="morphe_external_downloader_mark_watched_title">Đánh dấu các tệp đã tải xuống là đã xem</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Các video được tải xuống bằng công cụ tải xuống bên ngoài sẽ được thêm vào lịch sử xem YouTube của bạn.</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Các video bạn tải xuống sẽ được thêm vào lịch sử xem YouTube của bạn</string>
   <string name="morphe_external_downloader_overlay_button_title">Hiển thị nút tải xuống lớp phủ người chơi</string>
   <string name="morphe_external_downloader_overlay_button_summary">Hiển thị một nút trong trình phát video mở ứng dụng tải xuống bên ngoài của bạn</string>
   <string name="morphe_external_downloader_quick_audio">Âm thanh</string>
@@ -245,6 +247,12 @@ Thư mục xuất: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">Không ghi nhớ trạng thái lặp lại video</string>
   <string name="morphe_do_not_remember_loop_video_summary">Không lưu trạng thái lặp lại video hiện tại cho các video khác</string>
   <string name="morphe_loop_video_title">Bật video lặp lại</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Hiển thị đánh dấu là đã xem trong menu</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Thêm một mục vào menu của các video trong nguồn cấp dữ liệu để thêm video đó vào lịch sử xem của bạn mà không cần phát</string>
+  <string name="morphe_mark_as_watched_flyout_action">Đánh dấu là đã xem</string>
+  <string name="morphe_mark_as_watched_done">Đã đánh dấu là đã xem</string>
+  <string name="morphe_mark_as_watched_failed">Không thể đánh dấu là đã xem</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Xóa hàng đợi</string>
   <string name="morphe_native_playlist_queue_cleared">Hàng đợi đã được xóa</string>
@@ -426,6 +434,10 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_smooth_seekbar_title">Bật thanh tua mượt mà</string>
   <string name="morphe_smooth_seekbar_summary">Tiến trình của thanh tua di chuyển liên tục trong khi video phát, thay vì nhảy một lần mỗi giây</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Vùng</string>
+  <string name="morphe_swipe_seek_category_title">Tìm kiếm</string>
+  <string name="morphe_swipe_behavior_category_title">Hành vi</string>
+  <string name="morphe_swipe_overlay_category_title">Lớp phủ</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Độ nhạy vuốt chỉnh độ sáng</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Giá trị càng cao, vuốt càng dài hơn để chỉnh độ sáng</string>
   <string name="morphe_swipe_change_video_title">Bật vuốt để chuyển video</string>
@@ -563,9 +575,9 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Hiển thị Mục đăng ký trong thanh điều hướng, nếu YouTube chuyển nó thành một tab ở đầu Trang chủ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ẩn nút Trang chủ</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"Thao tác này sẽ ẩn hoàn toàn thanh điều hướng, bao gồm cả tab 'Bạn'.
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"Điều này sẽ ẩn hoàn toàn thanh điều hướng, bao gồm cả tab 'Bạn'.
 
-Để truy cập Cài đặt, hãy bật nút Cài đặt qua Cài đặt chung → Thanh công cụ → Hiển thị nút Cài đặt"</string>
+Để truy cập Cài đặt, hãy bật nút Cài đặt thông qua Điều hướng → Thanh công cụ → Hiện nút Cài đặt"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Ẩn dấu chấm nội dung mới</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Ẩn nút Thông báo</string>
@@ -631,7 +643,7 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_auto_captions_style_entry_4">Hiển thị khi tắt tiếng</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Các ngôn ngữ tự động dịch bổ sung</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Thêm nhiều ngôn ngữ hơn vào menu tự dịch</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Thêm nhiều ngôn ngữ hơn vào menu tự động dịch</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Cookie phụ đề</string>
   <string name="morphe_caption_cookies_summary">Cookie dùng cho các yêu cầu tới API Timed Text (API dữ liệu phụ đề)</string>
@@ -646,7 +658,6 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
 Cần thiết lập \"Cookie phụ đề\""</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Phụ đề</string>
-  <string name="morphe_captions_screen_summary">Quản lý phụ đề tự động và cookie phụ đề</string>
   <string name="morphe_captions_advanced_title">Nâng cao</string>
   <string name="morphe_captions_advanced_summary">Tùy chọn cookie và bản ghi</string>
   <string name="morphe_captions_languages_title">Ngôn ngữ và dịch thuật</string>
@@ -657,7 +668,6 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Hiển thị phụ đề trong chế độ hình ảnh trong hình</string>
   <string name="morphe_copy_transcript_title">Sao chép bản chép lời</string>
-  <string name="morphe_copy_transcript_summary">Thêm một nút vào bảng bản chép lời để sao chép bản chép lời bằng ngôn ngữ của phụ đề</string>
   <string name="morphe_copy_transcript_copied">Đã sao chép bản chép lời vào bảng nhớ tạm</string>
   <string name="morphe_copy_transcript_empty">Không có sẵn bản chép lời</string>
   <string name="morphe_copy_transcript_error">Không thể sao chép bản chép lời</string>
@@ -665,8 +675,10 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Thêm mục Sao chép bản chép lời vào menu của Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Bao gồm mốc thời gian</string>
   <string name="morphe_copy_transcript_timestamps_summary">Mỗi dòng của bản chép lời được sao chép đều bắt đầu bằng mốc thời gian của nó</string>
+  <string name="morphe_copy_transcript_chapters_title">Bao gồm các chương</string>
+  <string name="morphe_copy_transcript_chapters_summary">Bản chép lời được sao chép sẽ có tiêu đề của mỗi chương trước các dòng tương ứng</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Ngôn ngữ phụ đề ưa thích</string>
+  <string name="morphe_preferred_caption_language_title">Ngôn ngữ phụ đề ưu tiên</string>
   <string name="morphe_preferred_caption_language_summary">Tự động chọn ngôn ngữ phụ đề cho mỗi video</string>
   <string name="morphe_preferred_caption_language_entry_off">Tắt</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
@@ -790,7 +802,7 @@ Các thay đổi bao gồm:
   <string name="morphe_feed_card_layout_comments">Bình luận</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Tắt tự động làm mới nguồn cấp dữ liệu</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Ngăn các nguồn cấp dữ liệu tự động làm mới sau khi chúng trở nên lỗi thời</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Ngăn các feed Trang chủ và Kênh đăng ký tự động làm mới sau khi chúng trở nên lỗi thời</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Tắt làm mới feed nút Trang chủ</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Ngăn feed Trang chủ làm mới khi nhấn nút Trang chủ hai lần. Feed sẽ chỉ được cuộn lên đầu</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +953,9 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_hide_live_streams_title">Ẩn video phát trực tiếp</string>
   <string name="morphe_hide_live_streams_summary">Ẩn các video đang phát trực tiếp trong nguồn cấp dữ liệu trang chủ và kết quả tìm kiếm</string>
   <string name="morphe_hide_medical_panels_title">Ẩn bảng thông tin y tế</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ẩn video \"Chỉ dành cho hội viên\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Ẩn các video có huy hiệu \"Chỉ dành cho hội viên\" của hội viên kênh trong các nguồn cấp dữ liệu, trang kênh và video liên quan, cũng như thẻ \"Chỉ dành cho hội viên\" của thanh bộ lọc kênh</string>
   <string name="morphe_hide_mix_playlists_title">Ẩn danh sách phát kết hợp</string>
   <string name="morphe_hide_movies_section_title">Ẩn phần phim</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1026,6 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_hide_join_button_title">Ẩn nút Tham gia</string>
   <string name="morphe_hide_links_preview_title">Ẩn xem trước liên kết</string>
   <string name="morphe_hide_links_preview_summary">Ẩn các liên kết có thể bấm được ở tiêu đề kênh</string>
-  <string name="morphe_hide_members_only_chip_title">Ẩn huy hiệu \'Chỉ dành cho thành viên\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Ẩn chip \'Chỉ dành cho thành viên\' trong thanh lọc kênh và chọn chip \'Công khai\'</string>
   <string name="morphe_hide_members_shelf_title">Ẩn kệ thành viên</string>
   <string name="morphe_hide_members_shelf_summary">Ẩn danh sách các thành viên kênh</string>
   <string name="morphe_hide_posts_shelf_title">Ẩn kệ bài đăng</string>
@@ -1671,6 +1684,8 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_video_action_bar_layout_entry_3">Tối giản</string>
   <string name="morphe_video_action_bar_layout_entry_4">Hai hàng cổ điển</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Hạn chế: Bố cục cổ điển sẽ quay lại kiểu lớp phủ \'Xem thêm video\' cũ</string>
+  <string name="morphe_show_full_video_title_title">Hiển thị đầy đủ tiêu đề video</string>
+  <string name="morphe_show_full_video_title_summary">Hiển thị các tiêu đề video dài bên dưới trình phát trên hai dòng thay vì một dòng</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Nếu gần đây bạn đã cập nhật thông tin đăng nhập tài khoản của mình, hãy gỡ và cài đặt lại microG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1806,20 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_native_snackbar_summary">Các thông báo của Morphe, chẳng hạn như xác nhận nút phát lại, được hiển thị trong snackbar của YouTube thay vì cửa sổ pop-up</string>
   <string name="morphe_restore_old_settings_menus_title">Khôi phục màn hình cài đặt YouTube cũ</string>
   <string name="morphe_settings_screen_07_seekbar_title">Thanh tiến trình</string>
+  <string name="morphe_seekbar_screen_summary">Tùy chỉnh giao diện và hành vi của thanh tiến trình video</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Cử chỉ vuốt</string>
+  <string name="morphe_swipe_controls_screen_summary">Vuốt trên trình phát video để thay đổi độ sáng, âm lượng và tốc độ, hoặc để tua nhanh/chậm</string>
+  <string name="morphe_gestures_screen_title">Cử chỉ</string>
+  <string name="morphe_video_speed_category_title">Tốc độ phát</string>
+  <string name="morphe_player_fullscreen_category_title">Toàn màn hình</string>
+  <string name="morphe_player_autoplay_category_title">Tự động phát và lặp lại</string>
+  <string name="morphe_player_background_category_title">Phát trong nền</string>
+  <string name="morphe_player_end_screen_category_title">Màn hình kết thúc</string>
+  <string name="morphe_player_components_category_title">Thành phần trình phát</string>
+  <string name="morphe_feed_thumbnails_category_title">Hình thu nhỏ</string>
+  <string name="morphe_feed_video_menu_category_title">Menu video</string>
+  <string name="morphe_feed_posts_category_title">Bài viết</string>
+  <string name="morphe_feed_playlists_category_title">Danh sách phát</string>
   <string name="morphe_shorts_player_screen_title">Trình phát Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Chọn những thành phần sẽ hiển thị trên trình phát Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

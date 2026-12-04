@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ປາຍມີລັກສະນະມົນທັງໝົດ</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ປາຍມີມຸມມົນ</string>
   <string name="morphe_glass_navigation_bar_search_button_title">ປຸ່ມຄົ້ນຫາ</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">ການຄົ້ນຫາແມ່ນປຸ່ມມົນທີ່ຢູ່ຂ້າງແຖບນຳທາງໃນໂທລະສັບ. ເພື່ອວາງມັນໄວ້ທາງໃນແຖບ, ໃຫ້ເພີ່ມ ການຄົ້ນຫາ ໃນ ແກ້ໄຂແຖບນຳທາງ</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">ການຄົ້ນຫາແມ່ນປຸ່ມມົນທີ່ຢູ່ຖັດຈາກແຖບການນຳທາງ, ຫຼື ຢູ່ພາຍໃຕ້ແຖບດ້ານຂ້າງໃນແທັບເລັດ. ເພື່ອວາງມັນໄວ້ທາງໃນແຖບ, ໃຫ້ເພີ່ມ ການຄົ້ນຫາ ໃນ ແກ້ໄຂແຖບການນຳທາງ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ການຄົ້ນຫາແມ່ນຢູ່ທາງເທິງຂອງໜ້າຫຼັກ</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ຄົ້ນຫາ</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ສະແດງປ້າຍຊື່</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_view_count_entry_show">ສະແດງ</string>
   <string name="morphe_view_count_entry_hide">ເຊື່ອງ</string>
+  <string name="morphe_hide_feed_post_username_title">ເຊື່ອງຊື່ຜູ້ໃຊ້ໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_username_summary">ເຊື່ອງຊື່ຜູ້ໃຊ້ ແລະ ໄລຍະເວລາຂອງໂພສໃນສ່ວນຫົວຂອງໂພສໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">ເຊື່ອງຮູບໂປຣໄຟລ໌ຜູ້ໃຊ້ໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">ເຊື່ອງຮູບໂປຣໄຟລ໌ຜູ້ໃຊ້ໃນສ່ວນຫົວຂອງໂພສໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">ເຊື່ອງໄອຄອນ subreddit ໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">ເຊື່ອງໄອຄອນ subreddit ໃນສ່ວນຫົວຂອງໂພສໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">ເຊື່ອງປ້າຍ mod ໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">ເຊື່ອງປ້າຍຜູ້ດູແລ ແລະ ຜູ້ບໍລິຫານ ໃນສ່ວນຫົວຂອງໂພສໃນຟີດ</string>
+  <string name="morphe_hide_feed_post_header_title">ເຊື່ອງສ່ວນຫົວຂອງໂພສໃນຟີດ subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">ເຊື່ອງສ່ວນຫົວທັງໝົດ, ລວມທັງປຸ່ມເມນູ, ຂອງໂພສທີ່ສະແດງຜູ້ຂຽນ ເຊັ່ນໃນຟີດ subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">ເຊື່ອງປຸ່ມ Award</string>
   <string name="morphe_hide_post_award_button_summary">ເຊື່ອງປຸ່ມມອບລາງວັນໃນໂພສ ແລະ ຄຳຄິດເຫັນ</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">ການຕອບກັບແບບເຕັມໜ້າຈໍ</string>
   <string name="morphe_full_screen_reply_summary">ການຕອບກັບຈະຖືກເປີດໃນຕົວແກ້ໄຂແບບເຕັມຈໍແບບເກົ່າ, ເຊິ່ງຈະສະແດງຄຳເຫັນທີ່ທ່ານກຳລັງຕອບກັບ. ແຕະ Quote ຢູ່ກຸ່ມນັ້ນເພື່ອອ້າງອີງຄຳເຫັນທັງໝົດ, ຫຼື ເລືອກບາງສ່ວນເພື່ອອ້າງອີງພຽງບາງສ່ວນ. ການຕັດຮູບພາບແມ່ນບໍ່ສາມາດນຳໃຊ້ໄດ້ໃນບ່ອນນັ້ນ</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">ປຸ່ມ Repost ດາວໂຫຼດ</string>
-  <string name="morphe_repost_button_download_summary">ປຸ່ມ Repost ດ້ານລຸ່ມຂອງໂພສ ຈະດາວໂຫຼດຮູບພາບ, ວິດີໂອ ຫຼື ລາຍການໃນແກ Lເລີຣີ ດ້ວຍການແຕະພຽງຄັ້ງດຽວ. Repost ຍັງຄົງຢູ່ໃນເມນູ Share</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">ປຸ່ມດ່ວນທຳອິດ</string>
+  <string name="morphe_quick_button_1_summary">ປຸ່ມທຳອິດໃນສອງປຸ່ມຫຼັງຈາກປຸ່ມຄອມເມັ້ນ, ເຊິ່ງແມ່ນ Repost ໃນແອັບ</string>
+  <string name="morphe_quick_button_2_title">ປຸ່ມດ່ວນທີສອງ</string>
+  <string name="morphe_quick_button_2_summary">ປຸ່ມທີສອງໃນສອງປຸ່ມຫຼັງຈາກປຸ່ມຄອມເມັ້ນ, ເຊິ່ງແມ່ນ Share ໃນແອັບ</string>
+  <string name="morphe_quick_button_entry_none">ບໍ່ມີ (ເຊື່ອງ)</string>
+  <string name="morphe_quick_button_entry_repost">ໂພສຄືນ</string>
+  <string name="morphe_quick_button_entry_share">ແຊຣ໌</string>
+  <string name="morphe_quick_button_entry_download">ດາວໂຫຼດ</string>
+  <string name="morphe_quick_button_entry_copy_link">ຄັດລອກລິ້ງ</string>
+  <string name="morphe_quick_button_entry_copy_text">ຄັດລອກຂໍ້ຄວາມ</string>
+  <string name="morphe_quick_button_entry_award">ມອບລາງວັນ</string>
+  <string name="morphe_quick_button_entry_save">ບັນທຶກ</string>
+  <string name="morphe_quick_button_entry_follow">ຕິດຕາມໂພສ</string>
+  <string name="morphe_quick_button_entry_hide">ເຊື່ອງ</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">ປິດປັອບອັບການແຄັບໜ້າຈໍ</string>
   <string name="morphe_disable_screenshot_popup_summary">ປິດປັອບອັບທີ່ຈະປາກົດຂຶ້ນເມື່ອມີການແຄັບໜ້າຈໍ</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">ຍອມຮັບຄຳເຕືອນເນື້ອຫາຜູ້ໃຫຍ່ໂດຍອັດຕະໂນມັດເມື່ອເປີດໂພສ 18+. ຮຽກຮ້ອງໃຫ້ເປີດໃຊ້ເນື້ອຫາຜູ້ໃຫຍ່ໃນການຕັ້ງຄ່າຂອງ Reddit</string>
   <string name="morphe_remove_notification_dialog_title">ລຶບກ່ອງໂຕ້ຕອບແນະນຳການແຈ້ງເຕືອນ</string>
   <string name="morphe_remove_notification_dialog_summary">ປິດກ່ອງໂຕ້ຕອບແນະນຳການແຈ້ງເຕືອນໂດຍອັດຕະໂນມັດ ເມື່ອເຂົ້າເຖິງ subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">ປິດເນື້ອຫາ NSFW ຢ່າງຖາວອນ</string>
+  <string name="morphe_permanently_disable_nsfw_summary">ປິດເນື້ອຫາ NSFW ແລະ ຜົນການຄົ້ນຫາ NSFW ສຳລັບທຸກບັນຊີ ແລະ ການທ່ອງເວັບແບບບໍ່ລະບຸຕົວຕົນ. ການດຳເນີນການນີ້ບໍ່ສາມາດຍົກເລີກໄດ້</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"ເນື້ອຫາ NSFW ແລະ ຜົນການຄົ້ນຫາ NSFW ຈະຖືກປິດສຳລັບທຸກບັນຊີ ແລະ ການທ່ອງເວັບແບບບໍ່ລະບຸຕົວຕົນ.
+
+ສິ່ງນີ້ບໍ່ສາມາດປິດໄດ້ໃນແອັບ. ມີພຽງແຕ່ການລຶບຂໍ້ມູນແອັບເທົ່ານັ້ນທີ່ຈະຍົກເລີກມັນໄດ້."</string>
+  <string name="morphe_nsfw_blocked_title">ເນື້ອຫາ NSFW ຖືກປິດຢ່າງຖາວອນ</string>
+  <string name="morphe_nsfw_blocked_message">ເນື້ອຫານີ້ບໍ່ສາມາດນຳໃຊ້ໄດ້ ເພາະວ່າເນື້ອຫາ NSFW ຖືກປິດຢ່າງຖາວອນ.</string>
   <string name="morphe_remove_nsfw_dialog_title">ລຶບກ່ອງໂຕ້ຕອບເຕືອນ NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">ຍອມຮັບຄຳເຕືອນເນື້ອຫາ NSFW ໂດຍອັດຕະໂນມັດ ເມື່ອເຂົ້າເຖິງ subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (ຫຼັກ)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (ຮອງ)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (ອັນດັບສາມ)</string>
+  <string name="morphe_theme_wallpaper_title">ໃຊ້ສີຂອງວໍ້ເປີ</string>
+  <string name="morphe_theme_wallpaper_summary_off">ຕັ້ງຄ່າພື້ນຫຼັງ ແລະ ສີເນັ້ນໃຫ້ເປັນສີຈາກວໍ້ເປີຂອງທ່ານ</string>
+  <string name="morphe_theme_wallpaper_summary_on">ສີຂອງທີມຈະປ່ຽນໄປຕາມວໍ້ເປີຂອງທ່ານ</string>
+  <string name="morphe_theme_wallpaper_applied">ທີມຖືກຕັ້ງຄ່າຕາມສີວໍ້ເປີຂອງທ່ານ</string>
+  <string name="morphe_theme_material_you_strength_title">ຄວາມເຂັ້ມຂອງສີ Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">ອ່ອນ</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">ປານກາງ</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">ສົດໃສ</string>
   <string name="morphe_theme_entry_dark_pink">ສີບົວເຂັ້ມ</string>
   <string name="morphe_theme_entry_dark_blue">ສີຟ້າເຂັ້ມ</string>
   <string name="morphe_theme_entry_dark_green">ສີຂຽວເຂັ້ມ</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">ສີສົ້ມອ່ອນ</string>
   <string name="morphe_theme_entry_light_red">ສີແດງອ່ອນ</string>
   <string name="morphe_theme_accent_title">ສີເນັ້ນ</string>
+  <string name="morphe_theme_accent_summary">ລິ້ງ, ສິ່ງທີ່ເນັ້ນ, ການໂວດໃຫ້ ແລະ ປຸ່ມທີ່ເຕັມ</string>
   <string name="morphe_theme_accent_color_title">ສີເນັ້ນທີ່ກຳນົດເອງ</string>
   <string name="morphe_theme_accent_color_summary">ສີຂອງລິ້ງ, ສ່ວນທີ່ເນັ້ນ, ສີສົ້ມຂອງການໂຫວດຂຶ້ນ ແລະ ປຸ່ມທີ່ເຕັມສີ</string>
-  <string name="morphe_theme_dark_title">ພື້ນຫຼັງຂອງຮູບແບບມືດ</string>
+  <string name="morphe_theme_dark_title">ໂໝດມືດ: ພື້ນຫຼັງຫຼັກ</string>
+  <string name="morphe_theme_dark_summary">ທາງຫຼັງຟີດ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
   <string name="morphe_theme_dark_color_title">ພື້ນຫຼັງສີເຂັ້ມແບບກຳນົດເອງ</string>
   <string name="morphe_theme_dark_color_summary">ສີພື້ນຫຼັງຂອງຮູບແບບເຂັ້ມ</string>
-  <string name="morphe_theme_dark_secondary_title">ພື້ນຫຼັງສຳຮອງຂອງຮູບແບບສີເຂັ້ມ</string>
+  <string name="morphe_theme_dark_secondary_title">ໂໝດມືດ: ກ່ອງ ແລະ ປຸ່ມ</string>
+  <string name="morphe_theme_dark_secondary_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ, ການັດ ແລະ ກ່ອງທີ່ນູນຂຶ້ນອື່ນໆ</string>
   <string name="morphe_theme_dark_secondary_color_title">ພື້ນຫຼັງສີເຂັ້ມສຳຮອງແບບກຳນົດເອງ</string>
   <string name="morphe_theme_dark_secondary_color_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ ແລະ ກ່ອງນູນຂອງຮູບແບບສີເຂັ້ມ</string>
-  <string name="morphe_theme_light_title">ພື້ນຫຼັງຮູບແບບສີອ່ອນ</string>
+  <string name="morphe_theme_light_title">ໂໝດສະຫວ່າງ: ພື້ນຫຼັງຫຼັກ</string>
+  <string name="morphe_theme_light_summary">ເບື້ອງຫຼັງຟີດ, ໂພສ ແລະ ຄຳຄິດເຫັນ</string>
   <string name="morphe_theme_light_color_title">ພື້ນຫຼັງສີອ່ອນແບບກຳນົດເອງ</string>
   <string name="morphe_theme_light_color_summary">ສີພື້ນຫຼັງຂອງຮູບແບບສີອ່ອນ</string>
-  <string name="morphe_theme_light_secondary_title">ພື້ນຫຼັງສຳຮອງຂອງຮູບແບບສີອ່ອນ</string>
+  <string name="morphe_theme_light_secondary_title">ຮູບແບບສີອ່ອນ: ກ່ອງ ແລະ ປຸ່ມ</string>
+  <string name="morphe_theme_light_secondary_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ, ກາດ ແລະ ກ່ອງທີ່ນູນຂຶ້ນອື່ນໆ</string>
   <string name="morphe_theme_light_secondary_color_title">ພື້ນຫຼັງສີອ່ອນສຳຮອງແບບກຳນົດເອງ</string>
   <string name="morphe_theme_light_secondary_color_summary">ຊ່ອງຄົ້ນຫາ, ປຸ່ມ ແລະ ກ່ອງນູນ ຂອງຮູບແບບສີອ່ອງ</string>
   <string name="morphe_theme_logo_title">ລະບາຍສີໂລໂກ້ Reddit</string>

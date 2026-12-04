@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">끝부분이 완전히 둥급니다</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">끝부분의 모서리가 둥급니다</string>
   <string name="morphe_glass_navigation_bar_search_button_title">검색 버튼</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">검색은 휴대폰 내비게이션 바 옆의 원형 버튼입니다. 바 안에 넣으려면 \'내비게이션 바 편집\'에서 \'검색\'을 추가하세요</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">검색은 내비게이션 바 옆 또는 태블릿의 사이드 레일 아래에 있는 원형 버튼입니다. 바 안에 넣으려면 \'내비게이션 바 편집\'에서 검색을 추가하세요</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">검색은 홈 상단에 있습니다</string>
   <string name="morphe_glass_navigation_bar_search_button_label">검색</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">레이블 표시</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">기본값</string>
   <string name="morphe_view_count_entry_show">보기</string>
   <string name="morphe_view_count_entry_hide">숨기기</string>
+  <string name="morphe_hide_feed_post_username_title">피드에서 사용자 이름 숨기기</string>
+  <string name="morphe_hide_feed_post_username_summary">피드의 게시물 헤더에서 사용자 이름과 게시물 작성 시간을 숨깁니다</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">피드에서 사용자 아바타 숨기기</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">피드의 게시물 헤더에서 사용자 아바타를 숨깁니다</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">피드에서 서브레딧 아이콘 숨기기</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">피드 내 게시물 헤더에 있는 서브레딧 아이콘을 숨깁니다</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">피드에서 모드 배지 숨기기</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">피드 내 게시물 헤더에 있는 중재자 및 관리자 배지를 숨깁니다</string>
+  <string name="morphe_hide_feed_post_header_title">서브레딧 피드에서 게시물 헤더 숨기기</string>
+  <string name="morphe_hide_feed_post_header_summary">서브레딧 피드와 같이 작성자가 표시되는 게시물의 메뉴 버튼을 포함한 전체 헤더를 숨깁니다</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">어워드 버튼 숨기기</string>
   <string name="morphe_hide_post_award_button_summary">게시물과 댓글에서 어워드 버튼을 숨깁니다</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">전체 화면 답글</string>
   <string name="morphe_full_screen_reply_summary">답글은 답글을 작성 중인 댓글이 표시되는 이전의 전체 화면 편집기에서 열립니다. 아래의 인용을 탭하여 전체 댓글을 인용하거나, 일부를 선택하여 인용하세요. 해당 편집기에서는 이미지 자르기를 사용할 수 없습니다</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">리포스트 버튼 다운로드</string>
-  <string name="morphe_repost_button_download_summary">아래의 리포스트 버튼을 누르면 이미지, 동영상 또는 갤러리 항목을 한 번의 탭으로 게시합니다. 리포스트 기능은 여전히 공유 메뉴에도 있습니다</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">첫 번째 빠른 버튼</string>
+  <string name="morphe_quick_button_1_summary">댓글 버튼 뒤에 있는 두 개의 버튼 중 첫 번째 버튼으로, 앱에서는 \'재게시\' 버튼입니다</string>
+  <string name="morphe_quick_button_2_title">두 번째 빠른 버튼</string>
+  <string name="morphe_quick_button_2_summary">댓글 버튼 뒤에 있는 두 개의 버튼 중 두 번째 버튼으로, 앱에서는 \'공유\' 버튼입니다</string>
+  <string name="morphe_quick_button_entry_none">없음 (숨기기)</string>
+  <string name="morphe_quick_button_entry_repost">재게시</string>
+  <string name="morphe_quick_button_entry_share">공유</string>
+  <string name="morphe_quick_button_entry_download">오프라인 저장</string>
+  <string name="morphe_quick_button_entry_copy_link">링크 복사</string>
+  <string name="morphe_quick_button_entry_copy_text">텍스트 복사하기</string>
+  <string name="morphe_quick_button_entry_award">어워드</string>
+  <string name="morphe_quick_button_entry_save">저장하기</string>
+  <string name="morphe_quick_button_entry_follow">게시물 팔로우</string>
+  <string name="morphe_quick_button_entry_hide">숨기기</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">스크린샷 팝업 비활성화하기</string>
   <string name="morphe_disable_screenshot_popup_summary">스크린샷 촬영 시 나타나는 팝업을 비활성화합니다</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18세 이상 게시물을 열 때 성인용 콘텐츠 경고를 자동으로 수락합니다. Reddit 설정에서 성인용 콘텐츠가 활성화되어 있어야 합니다</string>
   <string name="morphe_remove_notification_dialog_title">알림 제안 대화 상자 제거하기</string>
   <string name="morphe_remove_notification_dialog_summary">서브레딧 방문 시 나타나는 알림 제안 대화 상자를 자동으로 닫습니다</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW 콘텐츠 영구적으로 비활성화</string>
+  <string name="morphe_permanently_disable_nsfw_summary">모든 계정 및 익명 브라우징에 대해 NSFW 콘텐츠와 NSFW 검색 결과를 비활성화합니다. 이 작업은 취소할 수 없습니다</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"모든 계정 및 익명 브라우징에 대해 NSFW 콘텐츠와 NSFW 검색 결과가 비활성화됩니다.
+
+앱 내에서는 이 설정을 끌 수 없습니다. 앱 데이터를 삭제해야만 원래대로 되돌릴 수 있습니다."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW 콘텐츠가 영구적으로 비활성화되었습니다</string>
+  <string name="morphe_nsfw_blocked_message">NSFW 콘텐츠가 영구적으로 비활성화되어 이 콘텐츠를 사용할 수 없습니다.</string>
   <string name="morphe_remove_nsfw_dialog_title">후방주의 경고 대화 상자 제거하기</string>
   <string name="morphe_remove_nsfw_dialog_summary">서브레딧 방문 시 나타나는 후방주의 콘텐츠 경고 대화 상자를 자동으로 승인합니다</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (기본)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (2차)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (3차)</string>
+  <string name="morphe_theme_wallpaper_title">배경화면 색상 사용</string>
+  <string name="morphe_theme_wallpaper_summary_off">배경 및 강조 색상을 배경화면의 색상으로 설정합니다</string>
+  <string name="morphe_theme_wallpaper_summary_on">테마 색상이 배경화면을 따릅니다</string>
+  <string name="morphe_theme_wallpaper_applied">테마가 배경화면 색상으로 설정되었습니다</string>
+  <string name="morphe_theme_material_you_strength_title">Material You 색상 강도</string>
+  <string name="morphe_theme_material_you_strength_entry_light">라이트</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">중간</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">선명하게</string>
   <string name="morphe_theme_entry_dark_pink">어두운 분홍색</string>
   <string name="morphe_theme_entry_dark_blue">어두운 파란색</string>
   <string name="morphe_theme_entry_dark_green">어두운 초록색</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">밝은 주황색</string>
   <string name="morphe_theme_entry_light_red">밝은 빨간색</string>
   <string name="morphe_theme_accent_title">강조 색상</string>
+  <string name="morphe_theme_accent_summary">링크, 강조 표시, 추천 및 채워진 버튼</string>
   <string name="morphe_theme_accent_color_title">사용자 정의 강조 색상</string>
   <string name="morphe_theme_accent_color_summary">링크, 하이라이트, 추천 오렌지색 및 채워진 버튼의 색상</string>
-  <string name="morphe_theme_dark_title">어두운 테마 배경 색상</string>
+  <string name="morphe_theme_dark_title">어두운 테마: 기본 배경</string>
+  <string name="morphe_theme_dark_summary">피드, 게시물 및 댓글 뒤 배경</string>
   <string name="morphe_theme_dark_color_title">사용자 정의 어두운 배경 색상</string>
   <string name="morphe_theme_dark_color_summary">어두운 테마의 배경 색상</string>
-  <string name="morphe_theme_dark_secondary_title">어두운 테마 보조 배경 색상</string>
+  <string name="morphe_theme_dark_secondary_title">어두운 테마: 상자와 버튼</string>
+  <string name="morphe_theme_dark_secondary_summary">검색 필드, 버튼, 카드 및 기타 돌출된 상자</string>
   <string name="morphe_theme_dark_secondary_color_title">사용자 정의 어두운 보조 배경 색상</string>
   <string name="morphe_theme_dark_secondary_color_summary">어두운 테마의 검색 필드, 버튼 및 돌출 상자</string>
-  <string name="morphe_theme_light_title">밝은 테마 배경 색상</string>
+  <string name="morphe_theme_light_title">밝은 테마: 기본 배경</string>
+  <string name="morphe_theme_light_summary">피드, 게시물 및 댓글 뒤편</string>
   <string name="morphe_theme_light_color_title">사용자 정의 밝은 배경 색상</string>
   <string name="morphe_theme_light_color_summary">밝은 테마의 배경 색상</string>
-  <string name="morphe_theme_light_secondary_title">밝은 테마 보조 배경 색상</string>
+  <string name="morphe_theme_light_secondary_title">라이트 테마: 상자와 버튼</string>
+  <string name="morphe_theme_light_secondary_summary">검색 필드, 버튼, 카드 및 기타 돌출된 상자</string>
   <string name="morphe_theme_light_secondary_color_title">사용자 정의 밝은 보조 배경 색상</string>
   <string name="morphe_theme_light_secondary_color_summary">라이트 테마의 검색 필드, 버튼 및 돌출된 상자</string>
   <string name="morphe_theme_logo_title">Reddit 로고 색상 변경</string>

@@ -33,7 +33,8 @@ import app.morphe.extension.youtube.shared.VideoState;
  * so on long videos the seekbar is drawn as often as before. When the player plays again, the seekbar is drawn again.
  * <p>
  * The thumb moves with the drawn played part while it is where the last progress update put it,
- * at the time of the played part. It stays where it is while it is dragged, and where a seek puts it.
+ * at the time of the played part. It stays where it is while it is dragged, where it is let go,
+ * and where a seek puts it, until the next progress update.
  * <p>
  * Seeks that do not drag the thumb, such as a double tap or a chapter selected from a list,
  * move the played part to the new time with a short transition.
@@ -118,6 +119,13 @@ public final class SmoothSeekbarPatch {
         int playedThumbX;
 
         /**
+         * If the last progress update put the thumb at the time of the played part.
+         * An update while the thumb is dragged puts it at the time it is dragged to, also the update
+         * when the thumb is let go, which comes before the seek to that time.
+         */
+        boolean thumbAtPlayedTime;
+
+        /**
          * Right edge of the played part in the current draw.
          */
         int drawnRight;
@@ -181,6 +189,7 @@ public final class SmoothSeekbarPatch {
             progress.drawnRight = played.right;
             progress.playedTime = bar.patch_getProgressTime();
             progress.playedThumbX = bar.patch_getThumbX();
+            progress.thumbAtPlayedTime = !bar.patch_isThumbDragged();
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayedRect failure", ex);
         }
@@ -272,13 +281,13 @@ public final class SmoothSeekbarPatch {
      *
      * @return The x of the thumb to draw. The thumb moves with the drawn played part while it is where the last
      *         progress update put it at the time of the played part, so not while it is dragged,
-     *         or after a seek moved it before the next progress update.
+     *         after it is let go or after a seek moved it before the next progress update.
      */
     public static int getThumbX(View seekbar, int thumbX) {
         try {
             if (Settings.SMOOTH_SEEKBAR.get()) {
                 SeekbarProgress progress = seekbars.get(seekbar);
-                if (progress != null && thumbX == progress.playedThumbX
+                if (progress != null && progress.thumbAtPlayedTime && thumbX == progress.playedThumbX
                         && !((ProgressBar) seekbar).patch_isThumbDragged()) {
                     return thumbX + progress.drawnRight - progress.playedRight;
                 }

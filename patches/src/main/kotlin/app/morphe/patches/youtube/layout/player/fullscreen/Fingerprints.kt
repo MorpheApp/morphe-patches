@@ -130,6 +130,8 @@ internal object FullscreenGestureZoomFingerprint : Fingerprint (
         methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "Z", location = MatchAfterImmediately()),
         opcode(opcode = Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "Z", location = MatchAfterWithin(12)),
+        // Visual element id of the logging at the end of the method.
+        literal(267894L)
     )
 )
 

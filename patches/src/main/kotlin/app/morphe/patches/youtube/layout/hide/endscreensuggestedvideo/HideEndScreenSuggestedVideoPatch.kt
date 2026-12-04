@@ -2,7 +2,7 @@ package app.morphe.patches.youtube.layout.hide.endscreensuggestedvideo
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -25,7 +25,7 @@ val hideEndScreenSuggestedVideoPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_END_SCREEN.addPreferences(
             SwitchPreference("morphe_hide_end_screen_suggested_video", summary = true),
         )
 
@@ -57,7 +57,7 @@ val hideEndScreenSuggestedVideoPatch = patch(
             it.method.apply {
                 val autoNavField = it.instructionMatches.first().fieldReference
 
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
                         invoke-static {}, $EXTENSION_CLASS->hideEndScreenSuggestedVideo()Z

@@ -9,14 +9,11 @@ package app.morphe.extension.youtube.sponsorblock.preferences;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockHelpers;
@@ -56,13 +53,10 @@ public class SponsorBlockApiUrlPreference extends Preference {
             editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
             editText.setText(Settings.SB_API_URL.get());
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_api_url_title"),
-                    null,
-                    editText,
-                    null,
-                    () -> {
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_api_url_title"))
+                    .setEditText(editText)
+                    .setOkButton(() -> {
                         String serverAddress = editText.getText().toString();
                         if (!SponsorBlockHelpers.isValidSBServerAddress(serverAddress)) {
                             Utils.showSnackbarLong(str("morphe_sb_api_url_invalid"));
@@ -70,17 +64,13 @@ public class SponsorBlockApiUrlPreference extends Preference {
                             Settings.SB_API_URL.save(serverAddress);
                             Utils.showSnackbarLong(str("morphe_sb_api_url_changed"));
                         }
-                    },
-                    () -> {},
-                    str("morphe_settings_reset"),
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(str("morphe_settings_reset"), () -> {
                         Settings.SB_API_URL.resetToDefault();
                         Utils.showSnackbarLong(str("morphe_sb_api_url_reset"));
-                    },
-                    true
-            );
-
-            dialogPair.first.show();
+                    })
+                    .show();
             return true;
         });
     }

@@ -20,6 +20,8 @@ import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 import android.view.ViewParent;
 import android.view.animation.LinearInterpolator;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -82,6 +84,8 @@ public final class MusicGlassMiniplayer {
      */
     private static final int BUTTONS_END_ROOM = Dim.dp8;
     private static final int MIN_ARTWORK_RADIUS = Dim.dp(6);
+    private static final int MAX_SCRIM_WIDTH = Dim.dp(32);
+    private static final int TEXT_FADE_LENGTH = Dim.dp(16);
     private static final long SPIN_MILLISECONDS = 10_000;
 
     /**
@@ -121,6 +125,9 @@ public final class MusicGlassMiniplayer {
     private static final Map<View, Float> artworkTranslationZs = new WeakHashMap<>();
     private static final Map<View, ObjectAnimator> spinAnimators = new WeakHashMap<>();
     private static final Map<Drawable, Integer> fadedBackgrounds = new WeakHashMap<>();
+    private static final Map<View, float[]> hiddenScrims = new WeakHashMap<>();
+    private static final Map<View, Boolean> fadingEdgeViews = new WeakHashMap<>();
+    private static final Map<TextView, int[]> textStates = new WeakHashMap<>();
     private static WeakReference<View> clippedTimeBar = new WeakReference<>(null);
     private static final Map<View, Boolean> movedArtworks = new WeakHashMap<>();
     private static WeakReference<View> currentPlayerPage = new WeakReference<>(null);
@@ -133,6 +140,14 @@ public final class MusicGlassMiniplayer {
 
     private static int getId(String name) {
         return ResourceUtils.getIdentifier(ResourceType.ID, name);
+    }
+
+    private static boolean contains(int[] ids, int id) {
+        if (id == 0) return false;
+        for (int value : ids) {
+            if (value == id) return true;
+        }
+        return false;
     }
 
     private static void readSettings() {
@@ -377,33 +392,150 @@ public final class MusicGlassMiniplayer {
 
         final int height = miniplayer.getHeight();
         final float cardRadius = getCornerRadius(cornerRadius, height);
+        final float artworkRadius = getArtworkRadius(cardRadius, artworkPadding);
         final int horizontalInset = getHorizontalInset(miniplayer);
         final boolean rtl = isRtl(miniplayer);
 
-        View root = playerPage != null ? playerPage : miniplayer.getRootView();
-        for (int id : ARTWORKS) {
-            View artwork = id == 0 ? null : root.findViewById(id);
-            if (artwork != null && artwork.getWidth() > 0) {
-                fitArtwork(miniplayer, artwork, horizontalInset, rtl);
-                roundArtwork(artwork, getArtworkRadius(cardRadius, artworkPadding));
-                raiseArtworkAboveGlass(artwork);
-            }
-        }
-
-        updateSpinning();
-
         // The buttons stay away from the rounded end of the card (right in LTR, left in RTL).
         final float shift = (rtl ? 1f : -1f) * (horizontalInset + BUTTONS_END_ROOM);
+        int buttonEdge = Integer.MIN_VALUE;
         for (int id : BUTTONS) {
             View button = id == 0 ? null : miniplayer.findViewById(id);
-            if (button != null && button.getTranslationX() != shift) {
-                button.setTranslationX(shift);
+            if (button == null) continue;
+            if (button.getTranslationX() != shift) button.setTranslationX(shift);
+            if (button.getVisibility() == View.VISIBLE && button.getWidth() > 0) {
+                button.getLocationInWindow(location);
+                final int edge = rtl ? location[0] + button.getWidth() : location[0];
+                if (buttonEdge == Integer.MIN_VALUE || (rtl ? edge > buttonEdge : edge < buttonEdge)) {
+                    buttonEdge = edge;
+                }
             }
         }
+
+        if (playerPage == null) {
+            View root = miniplayer.getRootView();
+            for (int id : ARTWORKS) {
+                if (id != 0) styleArtwork(miniplayer, root.findViewById(id), horizontalInset, artworkRadius, rtl);
+            }
+        }
+
+        miniplayer.getLocationInWindow(miniplayerLocation);
+        styleContents(playerPage != null ? playerPage : miniplayer, miniplayer, horizontalInset, artworkRadius,
+                buttonEdge, rtl);
+
+        updateSpinning();
 
         View timeBar = getTimeBar(miniplayer);
         if (timeBar != null) {
             clipTimeBar(miniplayer, timeBar, horizontalInset + cardRadius);
+        }
+    }
+
+    private static void styleArtwork(
+            View miniplayer, @Nullable View artwork, int horizontalInset, float artworkRadius, boolean rtl) {
+        if (artwork == null || artwork.getWidth() <= 0) return;
+        fitArtwork(miniplayer, artwork, horizontalInset, rtl);
+        roundArtwork(artwork, artworkRadius);
+        raiseArtworkAboveGlass(artwork);
+    }
+
+    /**
+     * Styles artworks (including swipeable carousel thumbnails), keeps track text clear of the
+     * shifted buttons with a soft end fade, and hides horizontal text-fade scrims.
+     */
+    private static void styleContents(
+            View view, View miniplayer, int horizontalInset, float artworkRadius, int buttonEdge, boolean rtl) {
+        final int id = view.getId();
+        if (contains(ARTWORKS, id)) {
+            styleArtwork(miniplayer, view, horizontalInset, artworkRadius, rtl);
+            return;
+        }
+        if (contains(BUTTONS, id) || view instanceof TimeBar) return;
+
+        if (!(view instanceof TextView) && view.isHorizontalFadingEdgeEnabled()) {
+            fadingEdgeViews.put(view, Boolean.TRUE);
+            view.setHorizontalFadingEdgeEnabled(false);
+        }
+
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                styleContents(group.getChildAt(i), miniplayer, horizontalInset, artworkRadius, buttonEdge, rtl);
+            }
+            return;
+        }
+
+        final int width = view.getWidth();
+        final int height = view.getHeight();
+        if (width <= 0 || height <= 0) return;
+
+        view.getLocationInWindow(location);
+        final int miniHeight = miniplayer.getHeight();
+        if (location[1] < miniplayerLocation[1] - Dim.dp(4)
+                || location[1] + height > miniplayerLocation[1] + miniHeight + Dim.dp(4)) {
+            return;
+        }
+
+        if (view instanceof TextView textView) {
+            styleTrackText(textView, buttonEdge, rtl);
+            return;
+        }
+
+        if (view.isClickable() || view.hasOnClickListeners()) return;
+
+        if (view instanceof ImageView imageView && imageView.getDrawable() != null) {
+            final int minSize = Math.round(miniHeight * 0.55f);
+            final int maxSize = miniHeight + Dim.dp(8);
+            final int screenWidth = miniplayer.getRootView().getWidth();
+            if (width >= minSize && width <= maxSize
+                    && height >= minSize && height <= maxSize
+                    && Math.abs(width - height) <= Dim.dp(8)
+                    && location[0] + width >= miniplayerLocation[0] - screenWidth
+                    && location[0] <= miniplayerLocation[0] + miniplayer.getWidth() + screenWidth) {
+                roundArtwork(imageView, artworkRadius);
+                return;
+            }
+        }
+
+        if (width <= MAX_SCRIM_WIDTH
+                && height >= miniHeight / 2
+                && width < height * 0.65f
+                && location[0] + width > miniplayerLocation[0]
+                && location[0] < miniplayerLocation[0] + miniplayer.getWidth()
+                && (view.getBackground() != null || view.getForeground() != null || view.getClass() != View.class)) {
+            hideScrimOverlay(view);
+        }
+    }
+
+    private static void styleTrackText(TextView textView, int buttonEdge, boolean rtl) {
+        int[] state = textStates.get(textView);
+        if (state == null) {
+            state = new int[]{
+                    textView.getPaddingLeft(),
+                    textView.getPaddingTop(),
+                    textView.getPaddingRight(),
+                    textView.getPaddingBottom(),
+                    textView.isHorizontalFadingEdgeEnabled() ? 1 : 0,
+                    textView.getHorizontalFadingEdgeLength()
+            };
+            textStates.put(textView, state);
+        }
+
+        int left = state[0];
+        int right = state[2];
+        if (buttonEdge != Integer.MIN_VALUE) {
+            if (rtl && location[0] + textView.getWidth() > buttonEdge) {
+                left = Math.max(state[0], buttonEdge - (location[0] + state[0]) + Dim.dp(2));
+            } else if (!rtl && location[0] < buttonEdge) {
+                right = Math.max(state[2], (location[0] + textView.getWidth() - state[2]) - buttonEdge + Dim.dp(2));
+            }
+        }
+        if (textView.getPaddingLeft() != left || textView.getPaddingRight() != right) {
+            textView.setPadding(left, state[1], right, state[3]);
+        }
+
+        if (!textView.isHorizontalFadingEdgeEnabled()) textView.setHorizontalFadingEdgeEnabled(true);
+        if (textView.getHorizontalFadingEdgeLength() != TEXT_FADE_LENGTH) {
+            textView.setFadingEdgeLength(TEXT_FADE_LENGTH);
         }
     }
 
@@ -489,7 +621,10 @@ public final class MusicGlassMiniplayer {
     private static void roundArtwork(View artwork, float radius) {
         ViewOutlineProvider outline = artwork.getOutlineProvider();
         if (outline instanceof ArtworkOutline current) {
-            if (current.radius == radius && current.round == spinningArtwork) return;
+            if (current.radius == radius && current.round == spinningArtwork) {
+                if (!artwork.getClipToOutline()) artwork.setClipToOutline(true);
+                return;
+            }
         } else {
             artworkOutlines.put(artwork, outline);
             artworkClips.put(artwork, artwork.getClipToOutline());
@@ -573,6 +708,26 @@ public final class MusicGlassMiniplayer {
         }
         movedArtworks.clear();
 
+        for (Map.Entry<View, float[]> entry : hiddenScrims.entrySet()) {
+            View scrim = entry.getKey();
+            float[] state = entry.getValue();
+            scrim.setVisibility((int) state[0]);
+            scrim.setAlpha(state[1]);
+        }
+        hiddenScrims.clear();
+
+        for (View view : fadingEdgeViews.keySet()) view.setHorizontalFadingEdgeEnabled(true);
+        fadingEdgeViews.clear();
+
+        for (Map.Entry<TextView, int[]> entry : textStates.entrySet()) {
+            TextView textView = entry.getKey();
+            int[] state = entry.getValue();
+            textView.setPadding(state[0], state[1], state[2], state[3]);
+            textView.setHorizontalFadingEdgeEnabled(state[4] != 0);
+            textView.setFadingEdgeLength(state[5]);
+        }
+        textStates.clear();
+
         updateSpinning();
 
         View miniplayer = currentMiniplayer.get();
@@ -590,9 +745,15 @@ public final class MusicGlassMiniplayer {
     private static void hideScrim(View miniplayer) {
         if (MINIPLAYER_SCRIM == 0) return;
         View scrim = miniplayer.getRootView().findViewById(MINIPLAYER_SCRIM);
-        if (scrim != null && scrim.getVisibility() == View.VISIBLE) {
-            scrim.setVisibility(View.INVISIBLE);
+        if (scrim != null) hideScrimOverlay(scrim);
+    }
+
+    private static void hideScrimOverlay(View view) {
+        if (!hiddenScrims.containsKey(view)) {
+            hiddenScrims.put(view, new float[]{view.getVisibility(), view.getAlpha()});
         }
+        if (view.getVisibility() != View.INVISIBLE) view.setVisibility(View.INVISIBLE);
+        if (view.getAlpha() != 0f) view.setAlpha(0f);
     }
 
     /**

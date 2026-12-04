@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Ekki var hægt að opna Ask fyrir þetta myndskeið</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Bæta atriðinu Ask í sprettivalmynd</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Bætir atriði til að draga saman myndskeið í sprettivalmynd straumsins</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Spurningar krefjast þess að vera skráð inn.
-
-Í þeim löndum þar sem Spurningar eru ekki í boði eru samantekt og uppleggðar spurningar sýndar, en ekki er hægt að slá inn spurningu."</string>
   <string name="morphe_ask_summarize_loading">Gerð er samantekt myndskeiðs...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask er ekki tiltækt fyrir reikninginn þinn eða núverandi land</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Hlaða niður myndskeiðum, hlaðvörpum eða lögum með niðurhalsforritum frá þriðja aðila.</string>
   <string name="morphe_download_force_4k_summary">Bjóðu upp á 1440p og 4K niðurhal jafnvel þótt YouTube ákveði að þessu tæki sé ekki hægt að spila þau</string>
+  <string name="morphe_download_audio_language_title">Valið hljóðmál fyrir niðurherjun</string>
+  <string name="morphe_download_audio_language_summary">Myndbandum sem hafa ekki hljóðspor á þessu máli er vistað með sjálfgefnu spori</string>
+  <string name="morphe_download_audio_language_summary_default">Niðurherjunum er vistað með sjálfgefnu hljóðspori myndbandsins</string>
+  <string name="morphe_download_audio_language_entry_default">Sjálfgefið hljóðspor</string>
   <string name="morphe_download_quality_about_title">1080p ekki aðgengilegt</string>
-  <string name="morphe_download_quality_about_summary">Ef niðursetning í appinu býður ekki 1080p, sláðu þá á \"Herma eftir stærð tækis\" í misleðum stillingum</string>
+  <string name="morphe_download_quality_about_summary">Ef hlaðningar í appinu bjóða ekki 1080p, kveiktu á \"Herma eftir stærð tækis\" í Háaðallum stillingum</string>
   <string name="morphe_export_download_failed">Ekki tókst að flytja út myndbandið</string>
   <string name="morphe_export_download_folder_title">Flytja vistuð myndskeið</string>
   <string name="morphe_export_download_folder_summary">"Flytja út myndbönd sem eru vistuð í forritinu í geymslu tækisins með niðurhalsvalmyndinni. Ýttu hér til að breyta útflutningsmöppu
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">Myndband flutt á %s</string>
   <string name="morphe_export_download_started">Flyt myndskeið út</string>
   <string name="morphe_external_downloader_mark_watched_title">Merkja niðurhöl sem horfð</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Myndskeið sem sótt eru með utanaðkomandi niðurhalsforriti eru bætt við áhorfsferil YouTube</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Myndskeið sem þú sætur niður eru bætt við áhorfsferil YouTube</string>
   <string name="morphe_external_downloader_overlay_button_title">Sýna niðurhalshnapp á yfirlagi spilara</string>
   <string name="morphe_external_downloader_overlay_button_summary">Sýnir hnapp í myndskeiðsspilaranum sem opnar utanaðkomandi niðurhalara</string>
   <string name="morphe_external_downloader_quick_audio">Hljóð</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">Ekki muna endurtekningu myndskeiðs</string>
   <string name="morphe_do_not_remember_loop_video_summary">Kemur í veg fyrir að núverandi stilling endurtekningar myndskeiðs sé vistuð fyrir næstu myndskeið</string>
   <string name="morphe_loop_video_title">Virkja endurtekningu myndskeiðs</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Sýna \"merkja sem skoðað\" í valmyndum</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Bætir lið í valmyndir myndskeiða í flæðum sem bætir myndskeiðinu við áhorfsferil þinn án þess að spila það</string>
+  <string name="morphe_mark_as_watched_flyout_action">Merkja sem skoðað</string>
+  <string name="morphe_mark_as_watched_done">Merkt sem skoðað</string>
+  <string name="morphe_mark_as_watched_failed">Tókst ekki að merkja sem horfið</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Hreinsa biðröð</string>
   <string name="morphe_native_playlist_queue_cleared">Biðröð hreinsuð</string>
@@ -426,6 +434,10 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <string name="morphe_smooth_seekbar_title">Virkja hnauðslétta spólustöng</string>
   <string name="morphe_smooth_seekbar_summary">Framför spólustönginnar hreyfist stöðugt á meðan myndbandið spilar, í stað þess að stökkva einu sinni á sekúnd</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Svæði</string>
+  <string name="morphe_swipe_seek_category_title">Leit</string>
+  <string name="morphe_swipe_behavior_category_title">Hegðun</string>
+  <string name="morphe_swipe_overlay_category_title">Yfirsetning</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Næmi birtusveips</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Hærri gildi krefjast meiri sveipingar fyrir hvert birtuskref</string>
   <string name="morphe_swipe_change_video_title">Virkja sveip til að skipta um myndskeið</string>
@@ -565,7 +577,7 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <string name="morphe_hide_home_button_title">Fela Heim-hnappinn</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Þetta felur leiðsögustikuna alveg, þar á meðal flipann \"Þú\".
 
-Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækjastika → Sýna stillingahnapp"</string>
+Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tækjastika → Sýna stillingahnapp"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Fela punktinn fyrir nýtt efni</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Fela Tilkynninga-hnappinn</string>
@@ -630,7 +642,7 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <string name="morphe_auto_captions_style_entry_3">Sýna þegar hljóð er á</string>
   <string name="morphe_auto_captions_style_entry_4">Sýna þegar slökkt er á hljóði</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Aukmál fyrir sjálfvirka þýðingu</string>
+  <string name="morphe_auto_translate_additional_languages_title">Viðbótarmál fyrir sjálfvirka þýðingu</string>
   <string name="morphe_auto_translate_additional_languages_summary">Bætir fleiri tungumálum við valmynd sjálfvirkrar þýðingar</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Vafrakökur fyrir texta</string>
@@ -646,7 +658,6 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
 'Vafrakökur fyrir texta' verða að vera gefnar upp"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Textar</string>
-  <string name="morphe_captions_screen_summary">Stjórna sjálfvirkum textum og vafrakökum fyrir texta</string>
   <string name="morphe_captions_advanced_title">Ítarlegar stillingar</string>
   <string name="morphe_captions_advanced_summary">Vafrakökur og valkostir fyrir afrit</string>
   <string name="morphe_captions_languages_title">Mál og þýðing</string>
@@ -657,7 +668,6 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Sýna texta í mynd-í-mynd</string>
   <string name="morphe_copy_transcript_title">Afrita texta</string>
-  <string name="morphe_copy_transcript_summary">Bætir hnappi við textagluggann sem afritar textann á tungumáli textunum</string>
   <string name="morphe_copy_transcript_copied">Texti afritaður á klippiborðið</string>
   <string name="morphe_copy_transcript_empty">Enginn texti tiltækur</string>
   <string name="morphe_copy_transcript_error">Gat ekki afritað texta</string>
@@ -665,9 +675,11 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Almennt → Tækja
   <string name="morphe_copy_transcript_shorts_flyout_summary">Bætir afritunartexta í valmyndir Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Taka með tíðastempel</string>
   <string name="morphe_copy_transcript_timestamps_summary">Hver lína í afrituðum texta byrjar á tímasetningu</string>
+  <string name="morphe_copy_transcript_chapters_title">Koma með kafla</string>
+  <string name="morphe_copy_transcript_chapters_summary">Afritað textakopy hefur titil hvers kafla fyrir línurnar</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Valið skjátextamál</string>
-  <string name="morphe_preferred_caption_language_summary">Velur sjálfkrafa mál á texta fyrir hvert myndband</string>
+  <string name="morphe_preferred_caption_language_summary">Velur sjálfkrafa tungumál fyrir texta í hverju myndbandi</string>
   <string name="morphe_preferred_caption_language_entry_off">Slökkt</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Sumar þýðingar á texta eru ekki aðgengilegar. Sýni texta sem eru aðgengilegir.</string>
@@ -790,7 +802,7 @@ Breytingar fela í sér:
   <string name="morphe_feed_card_layout_comments">Athugasemdir</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Slökkva á sjálfvirkri endurnýjun strauma</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Kemur í veg fyrir að straumar endurnýjist sjálfkrafa eftir að þeir eru orðnir úreltir.</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Kemur í veg fyrir að feed-in fyrir Heima og Áskriftir uppfærist sjálfkrafa þegar efnið er úrelt</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Slökkva á endurnýjun straums á heima-hnappanum</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Kemur í veg fyrir að heimastraumurinn endurnýji sig þegar heima-hnappinn er smelltur tvisvar. Straumurinn er aðeins skrollaður upp í topp</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +953,9 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_live_streams_title">Fela beint streymi</string>
   <string name="morphe_hide_live_streams_summary">Felur myndbönd sem eru í beinni núna á forsíðu og í leitarniðurstöðum</string>
   <string name="morphe_hide_medical_panels_title">Fela lækningaspjöld</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Fela myndbönd sem eru \"aðeins fyrir meðlimi\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Felur myndbönd með merkið \"aðeins fyrir meðlimi\" frá áskrifnum rásum í straumunum, á rássíðum og í tengdum myndböndum, ás well sem merkið \"aðeins fyrir meðlimi\" í síunarrámi rásarinnar</string>
   <string name="morphe_hide_mix_playlists_title">Fela blandaða spilunarlista</string>
   <string name="morphe_hide_movies_section_title">Fela kvikmyndadeild</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1026,6 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_join_button_title">Fela hnappinn Vertu meðlimur</string>
   <string name="morphe_hide_links_preview_title">Fela hlekkjaforskoðun</string>
   <string name="morphe_hide_links_preview_summary">Felur smellanlegar vefslóðir í haus rásar</string>
-  <string name="morphe_hide_members_only_chip_title">Fela merkið \'Aðeins fyrir meðlimi\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Felur merkið \'Aðeins fyrir meðlimi\' í síustiku rásarinnar og velur merkið \'Opinber\'</string>
   <string name="morphe_hide_members_shelf_title">Fela meðlimahluta</string>
   <string name="morphe_hide_members_shelf_summary">Felur lista yfir meðlimi rásar</string>
   <string name="morphe_hide_posts_shelf_title">Fela hluta með færslum</string>
@@ -1671,6 +1684,8 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_video_action_bar_layout_entry_3">Lágmarks</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klassíkar tvær línur</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Takmörkun: Klassískar útsetningar snúa aftur í gamla yfirlagið \"Fleiri myndbönd\"</string>
+  <string name="morphe_show_full_video_title_title">Sýna fullan titil myndskeiðs</string>
+  <string name="morphe_show_full_video_title_summary">Sýnir admissibility langa titla myndskeiða undir spilaranum á tveimur línum í stað einnar</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ef þú hefur nýlega breytt innskráningarupplýsingum reikningsins, fjarlægðu þá og settu MicroG upp aftur</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1806,20 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_native_snackbar_summary">Skilaboð frá Morphe, eins og staðfesting á hnappi spilara, birtast í YouTube-snackbar í stað sprettiglugga</string>
   <string name="morphe_restore_old_settings_menus_title">Endurheimta gamla stillingaskjá YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Staðsetningarstika</string>
+  <string name="morphe_seekbar_screen_summary">Sérsníddu útlit og hegðun framfarastikar myndbandsins</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Stýringar með sveipum</string>
+  <string name="morphe_swipe_controls_screen_summary">Strikaðu yfir myndbandspilaranum til að breyta bjarta, hljóðstyrk og hraða, eða til að spóla</string>
+  <string name="morphe_gestures_screen_title">Táknstýringar</string>
+  <string name="morphe_video_speed_category_title">Spilunarhraði</string>
+  <string name="morphe_player_fullscreen_category_title">Fullskjár</string>
+  <string name="morphe_player_autoplay_category_title">Sjálfvirk spilun og lykkja</string>
+  <string name="morphe_player_background_category_title">Spilun í bakgrunni</string>
+  <string name="morphe_player_end_screen_category_title">Lokaskjár</string>
+  <string name="morphe_player_components_category_title">Hlutir spilarans</string>
+  <string name="morphe_feed_thumbnails_category_title">Forsýnishlutir</string>
+  <string name="morphe_feed_video_menu_category_title">Myndskeiðamatork</string>
+  <string name="morphe_feed_posts_category_title">Færslur</string>
+  <string name="morphe_feed_playlists_category_title">Spilunarlistar</string>
   <string name="morphe_shorts_player_screen_title">Síða Shorts-spilara</string>
   <string name="morphe_shorts_player_screen_summary">Veldu hvaða hlutar birtast í Shorts-spilaranum</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

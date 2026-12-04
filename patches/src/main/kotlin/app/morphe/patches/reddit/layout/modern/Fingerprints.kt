@@ -93,6 +93,22 @@ internal object PopularHomeTabFingerprint : Fingerprint(
     )
 )
 
+internal const val POPULAR_HOME_TAB_VARIANT_CLASS =
+    "Lcom/reddit/feeds/features/delegates/PopularHomeTabVariant;"
+
+/**
+ * 2026.49.0+
+ */
+internal object PopularHomeTabVariantFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = POPULAR_HOME_TAB_VARIANT_CLASS,
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(definingClass = FOR_YOU_FOLLOWING_VARIANT_CLASS, name = "FOR_YOU_NAME"),
+        methodCall(definingClass = "Lcom/reddit/session/Session;", name = "isLoggedOut")
+    )
+)
+
 /**
  * If the tabs of the home feed can be switched by swiping. False for every variant.
  *

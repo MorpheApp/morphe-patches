@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -79,7 +81,7 @@ Untuk menerjemahkan bahasa baru atau meningkatkan terjemahan yang sudah ada, kun
   <string name="morphe_settings_export_file_success">Setelan berhasil diekspor</string>
   <string name="morphe_settings_export_file_failed">Gagal mengekspor setelan</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Penambalan</string>
+  <string name="morphe_settings_about_component">Patch</string>
   <string name="morphe_settings_about_version">Versi</string>
   <string name="morphe_settings_about_prerelease">Pra-rilis</string>
   <string name="morphe_settings_about_update_available">Tersedia pembaruan: %s</string>

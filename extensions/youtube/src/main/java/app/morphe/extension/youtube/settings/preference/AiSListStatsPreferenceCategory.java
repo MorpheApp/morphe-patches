@@ -9,15 +9,11 @@ package app.morphe.extension.youtube.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import java.text.NumberFormat;
 import java.util.List;
@@ -31,6 +27,7 @@ import app.morphe.extension.shared.settings.preference.BulletPointPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.components.AiSListFilter;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with four rows:
@@ -40,7 +37,7 @@ import app.morphe.extension.youtube.settings.Settings;
  *   • warnlist channels loaded
  */
 @SuppressWarnings({"deprecation", "unused"})
-public class AiSListStatsPreferenceCategory extends PreferenceCategory {
+public class AiSListStatsPreferenceCategory extends TitledPreferenceCategory {
 
     private static final Set<String> REFRESH_KEYS = Set.of(
             Settings.AISLIST_HIDE_COUNT_HOME.key,
@@ -178,19 +175,11 @@ public class AiSListStatsPreferenceCategory extends PreferenceCategory {
     }
 
     private void showResetDialog(String title, Runnable onConfirm) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                getContext(),
-                title,
-                null,
-                null,
-                null,
-                onConfirm,
-                () -> {},
-                null,
-                null,
-                true
-        );
-        dialogPair.first.show();
+        new CustomDialog.Builder(getContext())
+                .setTitle(title)
+                .setOkButton(onConfirm)
+                .setCancelButton()
+                .show();
     }
 
     private static int countHandles(String raw) {

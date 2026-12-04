@@ -35,15 +35,15 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.5.0-dev.9](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;284 patches total
+> **[v2.5.0-dev.12](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.12)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;289 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;65 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;67 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;9.47.52 | 🧪&nbsp;9.46.55 | 🧪&nbsp;9.45.52 | 🧪&nbsp;9.44.52 | 9.30.53 | 9.20.53 | 9.15.51 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;9.47.52 | 🧪&nbsp;9.46.55 | 🧪&nbsp;9.44.52 | 9.35.54 | 9.30.53 | 9.15.51 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -85,7 +85,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Miniplayer previous and next buttons](#miniplayer-previous-and-next-buttons) | Adds options to show previous and next track buttons in the miniplayer. |  |
 | [Navigation bar](#navigation-bar) | Adds options to hide and change the bottom navigation bar (such as the Upgrade button) and the upper navigation toolbar. |  |
 | [Network proxy](#network-proxy) | Adds settings to route supported network requests through an HTTP or HTTPS proxy. Including this patch may cause connectivity problems on certain devices |  |
-| [Open Spotify links](#open-spotify-links) | Opens Spotify song, album and artist links in YouTube Music. The links must be turned on in the "Open by default" settings of the app. Root installation is not supported. |  |
+| [No automatic mix](#no-automatic-mix) | Adds an option to play a single song without filling the queue with a mix. The mix becomes autoplay songs instead, so the autoplay setting decides whether it plays. |  |
+| [Open other music player links](#open-other-music-player-links) | Opens Spotify, Apple Music and Deezer song, album and artist links in YouTube Music. The links must be turned on in the "Open by default" settings of the app. Root installation is not supported. |  |
 | [Open system share sheet](#open-system-share-sheet) | Adds an option to always open the system share sheet instead of the in-app share sheet. |  |
 | [Pause when muted](#pause-when-muted) | Adds an option to pause playback when the system volume is muted, and to resume it when the volume is raised. |  |
 | [Play album songs](#play-album-songs) | Adds an option to play the songs of albums instead of their music videos. |  |
@@ -104,6 +105,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Scrobbling](#scrobbling) | Adds options to add played tracks to Last.fm and ListenBrainz. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube Music settings screen by their visible name. |  |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
+| [Smart loudness control](#smart-loudness-control) | Adds an option to change the loudness target of loudness normalization from the player menu, and to raise the volume of quiet tracks. |  |
 | [Sonos Cast](#sonos-cast) | Adds an option to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi network from the Cast button. |  |
 | [SoundProof](#soundproof) | Adds an option to skip tracks of artists reported as AI in the SoundProof community database. |  |
 | [SponsorBlock](#sponsorblock) | Adds options to enable and configure SponsorBlock, which can skip non-music segments. |  |
@@ -116,12 +118,12 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;132 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;133 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;21.47.483 | 🧪&nbsp;21.46.524 | 🧪&nbsp;21.45.90 | 21.30.216 | 21.28.208 | 21.23.492 | 20.51.39 | 20.26.46 |
+| 🧪&nbsp;21.47.483 | 🧪&nbsp;21.46.524 | 🧪&nbsp;21.45.90 | 21.35.448 | 21.30.216 | 21.28.208 | 21.23.492 | 20.26.46 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -154,7 +156,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable DRC audio](#disable-drc-audio) | Adds options to disable DRC (Dynamic Range Compression) audio and loudness normalization. |  |
 | [Disable QUIC protocol](#disable-quic-protocol) | Adds an option to disable QUIC (Quick UDP Internet Connections) network protocol. |  |
 | [Disable Shorts resuming on startup](#disable-shorts-resuming-on-startup) | Adds an option to disable Shorts from resuming on app startup when Shorts were last being watched. |  |
-| [Disable auto feed refresh](#disable-auto-feed-refresh) | Adds options to stop feeds from refreshing automatically after they become outdated, and to stop the Home feed from refreshing when the Home button is tapped. |  |
+| [Disable auto feed refresh](#disable-auto-feed-refresh) | Adds options to stop the Home and Subscriptions feeds from refreshing automatically after they become outdated, to keep the watch history when a Short opened from it is closed (YouTube 21.30 and newer), and to stop the Home feed from refreshing when the Home button is tapped. |  |
 | [Disable continue watching prompt](#disable-continue-watching-prompt) | Adds an option to keep autoplay going instead of pausing with a "Continue watching" prompt after a period of inactivity, or to always show the autoplay countdown at the end of the video. |  |
 | [Disable double tap actions](#disable-double-tap-actions) | Adds an option to disable player double tap gestures. |  |
 | [Disable fullscreen gestures](#disable-fullscreen-gestures) | Adds options to selectively disable gestures for entering and exiting fullscreen mode, and to disable pinch-to-zoom. |  |
@@ -200,6 +202,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
+| [Mark as watched](#mark-as-watched) | Adds an item to the menus of videos in the feeds that adds the video to your watch history without playing it. |  |
 | [Media notification controls](#media-notification-controls) | Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls. |  |
 | [Miniplayer](#miniplayer) | Adds options to change the in-app minimized player. Patching 21.28.208 and lower has more miniplayer types to choose from. |  |
 | [Mute button](#mute-button) | Adds an option to show a player button that mutes the video audio. |  |
@@ -262,12 +265,12 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;82 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;84 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;2026.48.0 | 🧪&nbsp;2026.47.0 | 🧪&nbsp;2026.46.0 | 2026.40.0 | 2026.37.0 | 2026.24.0 | 2026.10.0 |
+| 🧪&nbsp;2026.49.0 | 🧪&nbsp;2026.48.0 | 🧪&nbsp;2026.47.0 | 2026.40.0 | 2026.37.0 | 2026.24.0 | 2026.10.0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -284,7 +287,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Custom branding name for Reddit](#custom-branding-name-for-reddit) | Changes the Reddit app name to the name specified in patch options. | • App name |
 | [Custom font](#custom-font) | Adds an option to replace Reddit Sans / Roboto with a custom TTF or OTF font file at runtime. |  |
 | [Customize navigation bar](#customize-navigation-bar) | Adds options to restyle the bottom navigation bar, or the side rail on tablets, as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer. |  |
-| [Customize post layout](#customize-post-layout) | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, and to swap the vote and comment buttons. Moving and swapping the buttons works with Reddit 2026.39.0 and newer. |  |
+| [Customize post layout](#customize-post-layout) | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, and to hide the whole header of posts that show the author. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout. |  |
 | [Default video quality](#default-video-quality) | Adds options to set the default video quality on Wi-Fi and mobile networks. |  |
 | [Disable bottom bar auto-hide](#disable-bottom-bar-auto-hide) | Adds options to keep the bottom navigation bar visible while scrolling, and to turn this on or off by swiping up or down on the bar. |  |
 | [Disable home feed auto-refresh](#disable-home-feed-auto-refresh) | Adds an option to stop the home feed from reloading and jumping to the top when you return to the app. |  |
@@ -295,11 +298,12 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable trackers](#disable-trackers) | Disables the AppsFlyer attribution SDK and Firebase Analytics, Crashlytics and Sessions data collection. |  |
 | [Double-tap to upvote](#double-tap-to-upvote) | Adds an option to upvote a post in the feed by double-tapping it. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Download all from gallery](#download-all-from-gallery) | Adds an option to download every item of a gallery post with the Download button of the share sheet. This patch works with Reddit 2026.44.0 and newer. |  |
-| [Download location](#download-location) | Adds options to choose the folder and file name of downloaded images and videos, which can use the subreddit, author, post id and account, and can be set per account. |  |
+| [Download location](#download-location) | Adds options to choose the folder and file name of downloaded images and videos, which can use the subreddit, author, post id, index and account, and can be set per account. |  |
 | [Enable debugging](#enable-debugging) | Adds options for exporting Morphe logs and for blocking or forcing Reddit experiments. |  |
 | [Feed auto-scroll](#feed-auto-scroll) | Adds an option to slowly scroll the feed on screen automatically. |  |
 | [Feed media max height](#feed-media-max-height) | Adds an option to change the maximum height of images, videos and galleries in the feed. |  |
 | [Finer text size](#finer-text-size) | Adds an option to give the Increase text size slider finer steps, from 85% to 200%. |  |
+| [Fix NSFW warnings and unintended reveals](#fix-nsfw-warnings-and-unintended-reveals) | Makes the NSFW warning and the back gesture return to the previous screen instead of the home screen. This patch works with Reddit 2026.24.0 and newer. With Reddit 2026.40.0 and newer, also prevents brief flashes of NSFW posts and profiles and stops tagged feed images from opening when NSFW viewing is off. |  |
 | [Flair filters](#flair-filters) | Adds an option to hide feed posts with a flair of a community. |  |
 | [Force system font](#force-system-font) | Adds an option that renders Reddit with the device system font instead of Reddit Sans / Roboto. |  |
 | [Full width feed media](#full-width-feed-media) | Adds an option to show images and videos edge to edge in the feed and post details, without side padding and rounded corners. |  |
@@ -335,12 +339,13 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Open links directly](#open-links-directly) | Adds an option to skip over redirection URLs in external links. |  |
 | [Open links externally](#open-links-externally) | Adds an option to always open links in your browser instead of with the in-app-browser. |  |
 | [Open system share sheet](#open-system-share-sheet) | Adds an option to always open the system share sheet instead of the in-app share sheet. This patch works with Reddit 2026.24.0 and newer. |  |
+| [Permanently disable NSFW content](#permanently-disable-nsfw-content) | Adds an option to permanently disable NSFW content and NSFW search results. This patch works with Reddit 2026.40.0 and newer. |  |
+| [Post quick buttons](#post-quick-buttons) | Adds options to choose the two buttons on the right of the bar below posts (Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. This patch works with Reddit 2026.45.0 and newer. |  |
 | [Post side panel](#post-side-panel) | Adds an option to open posts in a panel next to the feed on wide tablet screens. |  |
 | [Private browsing mode](#private-browsing-mode) | Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.43.0 to 2026.47.0. |  |
 | [Redgifs audio](#redgifs-audio) | Adds an option to play the original Redgifs video, which has audio, instead of Reddit's silent copy. |  |
 | [Remember collapsed comments](#remember-collapsed-comments) | Adds an option to keep comments you collapsed collapsed when reopening a post. |  |
 | [Remove subreddit dialog](#remove-subreddit-dialog) | Adds options to remove the NSFW community warning, mature post and notifications suggestion dialogs by dismissing them automatically. |  |
-| [Repost button downloads](#repost-button-downloads) | Adds an option to turn the Repost button below posts into a Download button. This patch works with Reddit 2026.44.0 and newer. |  |
 | [Sanitize sharing links](#sanitize-sharing-links) | Adds options to remove tracking query parameters from shared links and to share them with an embed-friendly domain. |  |
 | [Search hidden profiles](#search-hidden-profiles) | Adds an option to make the profile search find the posts of profiles that hide their posts or comments. |  |
 | [See-through status bar](#see-through-status-bar) | Adds an option to let the home feed scroll up under the status bar and fade into it. This patch works with Reddit 2026.43.0 and newer. |  |
@@ -351,7 +356,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Start as guest](#start-as-guest) | Skips the forced startup login screen using Reddit's native guest browsing mode. |  |
 | [Swipe up for comments](#swipe-up-for-comments) | Adds an option to open the comments by swiping up in the media viewer, and to swipe sideways for the next post. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Tablet grid feed](#tablet-grid-feed) | Adds an option to show feeds as a grid with 2 or 3 columns on tablets. |  |
-| [Theme](#theme) | Adds options to change the background, secondary background and accent colors of the light and dark themes, and to color the Reddit logo. This patch works with Reddit 2026.37.0 and newer. |  |
+| [Theme](#theme) | Adds options to change the background, secondary background and accent colors of the light and dark themes, to use the wallpaper colors, and to color the Reddit logo. This patch works with Reddit 2026.37.0 and newer. |  |
 | [Video picture-in-picture](#video-picture-in-picture) | Adds options to continue a playing full screen video in a small window or in the background when you leave the app. This patch works with Reddit 2026.45.0 and newer. |  |
 | [Video playback speed](#video-playback-speed) | Adds an option to show Reddit's playback speed controls in the full-screen video player. This patch works with Reddit 2026.40.0 and newer. |  |
 

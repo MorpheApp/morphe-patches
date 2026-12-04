@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
@@ -110,13 +109,9 @@ public class ListenBrainzTokenPreference extends Preference {
         status.setTextColor(ThemeUtils.getAppForegroundColor());
         status.setVisibility(View.GONE);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_music_listenbrainz_token_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_listenbrainz_token_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String token = tokenInput.getText().toString().trim();
                     if (token.isEmpty()) {
                         Settings.LISTENBRAINZ_USER_TOKEN.resetToDefault();
@@ -137,27 +132,22 @@ public class ListenBrainzTokenPreference extends Preference {
                             }
                         });
                     }
-                },
-                null,
-                loggedIn ? str("morphe_music_scrobbling_log_out") : null,
-                loggedIn ? () -> {
+                })
+                .setNeutralButton(loggedIn ? str("morphe_music_scrobbling_log_out") : null, loggedIn ? () -> {
                     Settings.LISTENBRAINZ_USER_TOKEN.resetToDefault();
                     updateSummary();
                     Utils.showToastShort(str("morphe_music_scrobbling_logged_out_toast"));
-                } : null,
-                true
-        );
+                } : null)
+                .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
-        Button getBtn = CustomDialog.createButton(context, null,
+        Button getBtn = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
                 () -> ThemedInput.openInBrowser(context,
-                        "https://listenbrainz.org/profile/", "ListenBrainz token button"),
-                false, false);
+                        "https://listenbrainz.org/profile/", "ListenBrainz token button"));
 
-        Button verifyBtn = CustomDialog.createButton(context, null,
+        Button verifyBtn = CustomDialog.createButton(context,
                 str("morphe_music_listenbrainz_token_dialog_verify"),
                 () -> {
                     String token = tokenInput.getText().toString().trim();
@@ -190,8 +180,7 @@ public class ListenBrainzTokenPreference extends Preference {
                                             STATUS_COLOR_ERROR));
                         }
                     });
-                },
-                false, false);
+                });
 
         LinearLayout actionRow = new LinearLayout(context);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -214,7 +203,7 @@ public class ListenBrainzTokenPreference extends Preference {
         content.addView(status, statusParams);
 
         // CustomDialog layout order: [title, buttonContainer]. Insert custom content before the buttons.
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

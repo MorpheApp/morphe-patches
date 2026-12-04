@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -130,6 +132,40 @@ Android System WebView'u açmak için TAMAM'a dokunun."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Varsayılan istemci</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS kullan</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Kod gizlemesini çözmek için yt-dlp-ejs (WebView) yerine QuackJS kullan</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript motoru scriptlet\'leri</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Oynatıcı JavaScript'i yüklenmeden önce WebView'in (V8) JavaScript motorunda çalıştırılan JavaScript kodu
+
+Motor, yalnızca bunu gerektiren istemcilerin video akışlarını gizlemeden çıkarır"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript motoru scriptlet\'leri başarısız oldu: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Web sitesi sayfa betikleri</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web ve Mobil Web istemcilerinin akış oturumunu almak için açtığı web sitesi sayfasında, sayfa yüklenmeye başladığında çalışan JavaScript kodu
+
+Bir hata, bu istemcilerin video akışlarını durdurabilir"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Sayfa yüklenmeye başladığında, sayfanın oynatıcısından önce her sayfada bir kez çalışır
+// Bir hata bildirimde gösterilir. Bir değişiklikten sonra uygulamayı yeniden başlatın
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Web sitesi sayfası scriptlet\'leri başarısız oldu: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' oturum açma</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ayrı bir oturum açma işlemi gerektirir. Devam etmek için buraya dokunun</string>
@@ -402,6 +438,24 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_navigation_bar_screen_summary">Alt gezinti çubuğunda hangi düğmelerin görüneceğini seçin</string>
   <string name="morphe_toolbar_screen_title">Araç çubuğu</string>
   <string name="morphe_toolbar_screen_summary">Araç çubuğunda hangi bileşenlerin görüneceğini seçin</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">İçerik</string>
+  <string name="morphe_settings_group_playback_title">Oynatma</string>
+  <string name="morphe_settings_group_integrations_title">Entegrasyonlar</string>
+  <string name="morphe_settings_group_app_title">Uygulama</string>
+  <string name="morphe_comments_screen_title">Yorumlar</string>
+  <string name="morphe_feed_screen_title">Akış</string>
+  <string name="morphe_player_screen_title">Oynatıcı</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Genel</string>
+  <string name="morphe_navigation_screen_title">Gezinme</string>
+  <string name="morphe_privacy_screen_title">Gizlilik &amp; bağlantılar</string>
+  <string name="morphe_morphe_settings_screen_title">Ayarlar &amp; yedekleme</string>
+  <string name="morphe_settings_search_bar_title">Ayarlarda arama çubuğunu göster</string>
+  <string name="morphe_settings_search_bar_summary">Ayarlar ekranı, ayar adı ve arama düğmesi yerine Dil ve Hakkında düğmelerinin bulunduğu bir arama çubuğu gösterir</string>
+  <string name="morphe_video_quality_category_title">Kalite</string>
+  <string name="morphe_video_audio_category_title">Ses</string>
+  <string name="morphe_video_picture_category_title">Resim</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 saniye</string>
   <string name="morphe_duration_2s">2 saniye</string>
@@ -422,13 +476,8 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_change_start_page_entry_subscriptions">Abonelikler</string>
   <string name="morphe_change_start_page_title">Başlangıç sayfası</string>
   <string name="morphe_action_buttons_screen_title">Eylem düğmeleri</string>
-  <string name="morphe_comments_screen_title">Yorumlar</string>
-  <string name="morphe_feed_screen_title">Akış</string>
   <string name="morphe_flyout_menu_screen_title">Açılır menü</string>
-  <string name="morphe_general_title">Genel</string>
   <string name="morphe_miniplayer_screen_title">Mini oynatıcı</string>
-  <string name="morphe_player_screen_title">Oynatıcı</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Görünüm</string>
   <string name="morphe_cancel">İptal</string>
   <string name="morphe_comments_screen_summary">Yorumlar bölümünde hangi bileşenlerin görüneceğini seçin</string>

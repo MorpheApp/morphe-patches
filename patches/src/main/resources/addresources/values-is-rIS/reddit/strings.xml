@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Lokar eru algjörlega ávölar</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Lokar hafa ávöluð horn</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Leita-hnappur</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Leitarhnappurinn er hringlaga hnappur við hliðinn á vistræðislínunni á símum. Til að setja hann inn í línuna, bættu við Leitu í Breyta vistræðislínu</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Leitarhnappurinn er hringlaga hnappur við hleiðslulínuna eða undir hliðarstangunni á spjaldtölvum. Til að setja hann inn í línuna, bættu Leitarhnappi í Breyta hleiðslulínu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Leitin er efst á heimsíðunni</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Leita</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Sýna merki</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Sjálfgefið</string>
   <string name="morphe_view_count_entry_show">Sýna</string>
   <string name="morphe_view_count_entry_hide">Fela</string>
+  <string name="morphe_hide_feed_post_username_title">Fela notandanöfn í flæðum</string>
+  <string name="morphe_hide_feed_post_username_summary">Felur notandanafn og aldur færslunnar í fyrirsagni færslna í flæðum</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Fela notandamyndir í flæðum</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Felur notandamyndina í fyrirsagni færslna í flæðum</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Fela tákn subreddit í feed-um</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Felur tákn subreddit í haus póstanna í feed-um</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Fela merkja stjórnenda í feed-um</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Felur merkja stjórnenda og admina í haus póstanna í feed-um</string>
+  <string name="morphe_hide_feed_post_header_title">Fela efnishefð í subreddit-straumum</string>
+  <string name="morphe_hide_feed_post_header_summary">Felur alla efnishefð, þar á meðal valmyndahnapp, á færslum sem sýna höfundinn, eins og í subreddit-straumum</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Fela verðlaunahnappinn</string>
   <string name="morphe_hide_post_award_button_summary">Felur við verðlaunahnappinn á færslum og athugasmdum</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Svar í fullskjá</string>
   <string name="morphe_full_screen_reply_summary">Svar eru opnuð í elri fullskálar-útgáfu ritstýrara, sem sýnir athugasina sem þú ert að svara. Ýttu á \"Quote\" neðan á henni til að vísa í alla athugasina, eða veldu hluta af henni til að vísa í það. Myndaskerring er ekki í boði þar</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Endursendingahnappur hleður niður</string>
-  <string name="morphe_repost_button_download_summary">Endursendingahnappurinn hér að neðan hleður mynd, myndbandi eða galleríatriði niður með einum smelli. Endursending er enn í deiluhlutnum</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Fyrsti fljótknappur</string>
+  <string name="morphe_quick_button_1_summary">Fyrsti af tveimur knappum eftir athugasmdaknappinn, sem er Endurnýta í appinu</string>
+  <string name="morphe_quick_button_2_title">Annar fljótknappur</string>
+  <string name="morphe_quick_button_2_summary">Annar af tveimur knappum eftir athugasmdaknappinn, sem er Deila í appinu</string>
+  <string name="morphe_quick_button_entry_none">Enginn (fela)</string>
+  <string name="morphe_quick_button_entry_repost">Endursenda</string>
+  <string name="morphe_quick_button_entry_share">Deila</string>
+  <string name="morphe_quick_button_entry_download">Sækja</string>
+  <string name="morphe_quick_button_entry_copy_link">Afrita hlekk</string>
+  <string name="morphe_quick_button_entry_copy_text">Afrita texta</string>
+  <string name="morphe_quick_button_entry_award">Verðlauna</string>
+  <string name="morphe_quick_button_entry_save">Vista</string>
+  <string name="morphe_quick_button_entry_follow">Fylgja færslu</string>
+  <string name="morphe_quick_button_entry_hide">Fela</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Slökkva á sprettiglugga við skjámynd</string>
   <string name="morphe_disable_screenshot_popup_summary">Slekkur á sprettiglugganum sem birtist þegar skjámynd er tekin</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Samþykkir sjálfkrafa viðvörun um fullborið efni þegar opnað er á færslu fyrir 18 ára og upp. Krefst þess að fullborið efni sé virkt í stillingum Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Fjarlægja glugga með tilkynningartillögu</string>
   <string name="morphe_remove_notification_dialog_summary">Fjarlægir sjálfkrafa tilkynningartillögu gluggann þegar heimsótt er undirredditt</string>
+  <string name="morphe_permanently_disable_nsfw_title">Öldugga NSFW-efni varanlega</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Ölduggar NSFW-efni og NSFW-leitarsetForeground fyrir öll reikningar og nafnlausa blaðrun. Þetta má ekki afturkalla</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-efni og NSFW-leitarsetForeground verða örguð fyrir öll reikningar og nafnlausa blaðrun.
+
+Þetta má ekki slökkva í appinu. Aðeins með því að hreinsa gögn appsins má þetta afturkalla."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW-efni er varanlega örguð</string>
+  <string name="morphe_nsfw_blocked_message">Þetta efni er ekki aðgengilegt því NSFW-efni er varanlega örguð.</string>
   <string name="morphe_remove_nsfw_dialog_title">Fjarlægja NSFW viðvörunargluggann</string>
   <string name="morphe_remove_nsfw_dialog_summary">Fjarlægir sjálfkrafa NSFW efnisviðvörun þegar heimsótt er undirredditt</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (aðal)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (auk)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (þriðja)</string>
+  <string name="morphe_theme_wallpaper_title">Nota liti bakgrunsmyndar</string>
+  <string name="morphe_theme_wallpaper_summary_off">Stilltu bakgrunna og áherslulit til að nota liti úr bakgrunsmyndinni þinni</string>
+  <string name="morphe_theme_wallpaper_summary_on">Litir þemunnar fylgja bakgrunsmyndinni þinni</string>
+  <string name="morphe_theme_wallpaper_applied">Þema stillt samkvæmt litum bakgrunsmyndar þinnar</string>
+  <string name="morphe_theme_material_you_strength_title">Litstyrkur Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Ljóst</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Miðlungs</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Líflegt</string>
   <string name="morphe_theme_entry_dark_pink">Dökkrózurður</string>
   <string name="morphe_theme_entry_dark_blue">Dökkblátt</string>
   <string name="morphe_theme_entry_dark_green">Dökkgrænn</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ljósappelsínugult</string>
   <string name="morphe_theme_entry_light_red">Ljósrautt</string>
   <string name="morphe_theme_accent_title">Áherslulitur</string>
+  <string name="morphe_theme_accent_summary">Tenglar, hápunkta, uppátröll og fylltar hnappar</string>
   <string name="morphe_theme_accent_color_title">Sérsniðinn áherslulitur</string>
   <string name="morphe_theme_accent_color_summary">Litur tengla, hálitna, appelsínugla upvote-hnappa og fylltra hnappa</string>
-  <string name="morphe_theme_dark_title">Bakgrunnur í dökku þema</string>
+  <string name="morphe_theme_dark_title">Dökkt þema: aðalbakgrunnur</string>
+  <string name="morphe_theme_dark_summary">Bak við strauma, færslur og athugasemdir</string>
   <string name="morphe_theme_dark_color_title">Sérsniðinn dökkur bakgrunnur</string>
   <string name="morphe_theme_dark_color_summary">Bakgrunnslit á dimmu þema</string>
-  <string name="morphe_theme_dark_secondary_title"> Einfalt bakgrunnur dökkurs þema</string>
+  <string name="morphe_theme_dark_secondary_title">Dökkt þema: rammar og hnappar</string>
+  <string name="morphe_theme_dark_secondary_summary">Leitavöllur, hnappar, kort og aðrir upphöfða rammar</string>
   <string name="morphe_theme_dark_secondary_color_title">Sérsniðinn dökkur Afrifengi</string>
   <string name="morphe_theme_dark_secondary_color_summary">Leitarfeltur, hnappar og upphöfðir kassar dökkurs þema</string>
-  <string name="morphe_theme_light_title">Bakgrunnur ljósrar þema</string>
+  <string name="morphe_theme_light_title">Ljóst þema: aðalbakgrunnur</string>
+  <string name="morphe_theme_light_summary">Bak við feed, færslur og athugasemdir</string>
   <string name="morphe_theme_light_color_title">Sérsniðinn ljósur bakgrunnur</string>
   <string name="morphe_theme_light_color_summary">Bakgrunnslit ljósa þemans</string>
-  <string name="morphe_theme_light_secondary_title">Afrifengi ljósrar þema</string>
+  <string name="morphe_theme_light_secondary_title">Létt þema: rammar og hnappar</string>
+  <string name="morphe_theme_light_secondary_summary">Leitarfeltur, hnappar, kort og aðrir upphöfðir rammar</string>
   <string name="morphe_theme_light_secondary_color_title">Sérsniðinn ljósur Afrifengi</string>
   <string name="morphe_theme_light_secondary_color_summary">Leitarfeltur, hnappar og upphæddar kassar í ljósaþema</string>
   <string name="morphe_theme_logo_title">Lita Reddit-lógóið</string>

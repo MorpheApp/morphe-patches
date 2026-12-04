@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Nhấn OK để mở Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Client mặc định</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Sử dụng QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Sử dụng QuackJS thay vì yt-dlp-ejs (WebView) để khử xáo trộn</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlet của công cụ JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Mã JavaScript chạy trong công cụ JavaScript của WebView (V8), trước khi JavaScript của trình phát được tải
+
+Công cụ chỉ giải mã các luồng video của những khách hàng yêu cầu điều đó"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlet của công cụ JavaScript bị lỗi: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Các scriptlet của trang web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Mã JavaScript chạy trong trang web mà các máy khách Web và Mobile Web mở để lấy phiên phát trực tuyến, khi trang bắt đầu tải
+
+Một lỗi có thể làm dừng các luồng video của các máy khách này"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Chạy một lần trong mỗi trang, khi trang bắt đầu tải, trước trình phát của trang
+// Một lỗi sẽ được hiển thị trong thông báo. Khởi động lại ứng dụng sau khi thay đổi
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet của trang web bị lỗi: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Đăng nhập \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' yêu cầu đăng nhập riêng. Nhấn vào đây để tiếp tục</string>
@@ -403,6 +439,24 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
   <string name="morphe_navigation_bar_screen_summary">Chọn các nút sẽ hiển thị trên thanh điều hướng dưới cùng</string>
   <string name="morphe_toolbar_screen_title">Thanh công cụ</string>
   <string name="morphe_toolbar_screen_summary">Chọn những thành phần sẽ hiển thị trên thanh công cụ</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Nội dung</string>
+  <string name="morphe_settings_group_playback_title">Phát lại</string>
+  <string name="morphe_settings_group_integrations_title">Tích hợp</string>
+  <string name="morphe_settings_group_app_title">Ứng dụng</string>
+  <string name="morphe_comments_screen_title">Bình luận</string>
+  <string name="morphe_feed_screen_title">Trang video</string>
+  <string name="morphe_player_screen_title">Trình phát</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Chung</string>
+  <string name="morphe_navigation_screen_title">Điều hướng</string>
+  <string name="morphe_privacy_screen_title">Quyền riêng tư &amp; liên kết</string>
+  <string name="morphe_morphe_settings_screen_title">Cài đặt &amp; sao lưu</string>
+  <string name="morphe_settings_search_bar_title">Hiển thị thanh tìm kiếm trong cài đặt</string>
+  <string name="morphe_settings_search_bar_summary">Màn hình Cài đặt hiển thị thanh tìm kiếm cùng với các nút Ngôn ngữ và Giới thiệu, thay vì tên cài đặt và nút tìm kiếm</string>
+  <string name="morphe_video_quality_category_title">Chất lượng</string>
+  <string name="morphe_video_audio_category_title">Âm thanh</string>
+  <string name="morphe_video_picture_category_title">Hình ảnh</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 giây</string>
   <string name="morphe_duration_2s">2 giây</string>
@@ -423,13 +477,8 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
   <string name="morphe_change_start_page_entry_subscriptions">Kênh đăng ký</string>
   <string name="morphe_change_start_page_title">Trang bắt đầu</string>
   <string name="morphe_action_buttons_screen_title">Nút thao tác</string>
-  <string name="morphe_comments_screen_title">Bình luận</string>
-  <string name="morphe_feed_screen_title">Trang video</string>
   <string name="morphe_flyout_menu_screen_title">Menu tuỳ chọn</string>
-  <string name="morphe_general_title">Chung</string>
   <string name="morphe_miniplayer_screen_title">Trình phát thu nhỏ</string>
-  <string name="morphe_player_screen_title">Trình phát</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Giao diện</string>
   <string name="morphe_cancel">Hủy</string>
   <string name="morphe_comments_screen_summary">Chọn những thành phần sẽ hiển thị trong phần bình luận</string>

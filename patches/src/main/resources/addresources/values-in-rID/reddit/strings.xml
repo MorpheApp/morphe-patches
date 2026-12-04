@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ujung benar-benar bulat</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ujung memiliki sudut membulat</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Tombol Telusuri</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Pencarian adalah tombol bulat di sebelah bilah navigasi pada ponsel. Untuk meletakkannya di dalam bilah, tambahkan Pencarian di Edit bilah navigasi</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Pencarian adalah tombol bulat di samping bilah navigasi, atau di bawah rel sisi pada tablet. Untuk menempatkannya di dalam bilah, tambahkan Pencarian di Edit bilah navigasi</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Telusuri berada di bagian atas Beranda</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Telusuri</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Tampilkan label</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Bawaan</string>
   <string name="morphe_view_count_entry_show">Tampilkan</string>
   <string name="morphe_view_count_entry_hide">Sembunyikan</string>
+  <string name="morphe_hide_feed_post_username_title">Sembunyikan nama pengguna di feeds</string>
+  <string name="morphe_hide_feed_post_username_summary">Menyembunyikan nama pengguna dan usia postingan di header postingan dalam feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Sembunyikan avatar pengguna di feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Menyembunyikan avatar pengguna di header postingan dalam feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Sembunyikan ikon subreddit di feed</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Menyembunyikan ikon subreddit di header postingan pada feed</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Sembunyikan lencana mod di feed</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Menyembunyikan lencana moderator dan admin di header postingan pada feed</string>
+  <string name="morphe_hide_feed_post_header_title">Sembunyikan header postingan di feed subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Menyembunyikan seluruh header, termasuk tombol menu, pada postingan yang menampilkan penulis, seperti di feed subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Sembunyikan tombol Penghargaan</string>
   <string name="morphe_hide_post_award_button_summary">Menyembunyikan tombol Award pada postingan dan komentar</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Balasan layar penuh</string>
   <string name="morphe_full_screen_reply_summary">Balasan terbuka di editor layar penuh lama, yang menampilkan komentar yang Anda balas. Ketuk Kutip di bawahnya untuk mengutip seluruh komentar, atau pilih sebagian untuk mengutip bagian tersebut. Pemotongan gambar tidak tersedia di sana</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Tombol unduh Repost</string>
-  <string name="morphe_repost_button_download_summary">Tombol Repost di bawah postingan mengunduh gambar, video, atau item galeri dalam satu ketukan. Repost masih tersedia di menu Bagikan</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Tombol cepat pertama</string>
+  <string name="morphe_quick_button_1_summary">Tombol pertama dari dua tombol setelah tombol komentar, yaitu Repost di aplikasi</string>
+  <string name="morphe_quick_button_2_title">Tombol cepat kedua</string>
+  <string name="morphe_quick_button_2_summary">Tombol kedua dari dua tombol setelah tombol komentar, yaitu Bagikan di aplikasi</string>
+  <string name="morphe_quick_button_entry_none">Tidak ada (sembunyikan)</string>
+  <string name="morphe_quick_button_entry_repost">Posting ulang</string>
+  <string name="morphe_quick_button_entry_share">Bagikan</string>
+  <string name="morphe_quick_button_entry_download">Unduh</string>
+  <string name="morphe_quick_button_entry_copy_link">Salin tautan</string>
+  <string name="morphe_quick_button_entry_copy_text">Salin teks</string>
+  <string name="morphe_quick_button_entry_award">Penghargaan</string>
+  <string name="morphe_quick_button_entry_save">Simpan</string>
+  <string name="morphe_quick_button_entry_follow">Ikuti postingan</string>
+  <string name="morphe_quick_button_entry_hide">Sembunyikan</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Nonaktifkan kotak dialog tangkapan layar</string>
   <string name="morphe_disable_screenshot_popup_summary">Menonaktifkan kotak dialog yang muncul saat mengambil tangkapan layar</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Secara otomatis menerima peringatan konten dewasa saat membuka postingan 18+. Memerlukan konten dewasa untuk diaktifkan di pengaturan Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Hapus dialog saran notifikasi</string>
   <string name="morphe_remove_notification_dialog_summary">Secara otomatis menutup dialog saran notifikasi saat mengunjungi subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Nonaktifkan konten NSFW secara permanen</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Menonaktifkan konten NSFW dan hasil pencarian NSFW untuk semua akun dan penjelajahan anonim. Hal ini tidak dapat dibatalkan</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Konten NSFW dan hasil pencarian NSFW akan dinonaktifkan untuk semua akun dan penjelajahan anonim.
+
+Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang dapat membatalkannya."</string>
+  <string name="morphe_nsfw_blocked_title">Konten NSFW dinonaktifkan secara permanen</string>
+  <string name="morphe_nsfw_blocked_message">Konten ini tidak tersedia karena konten NSFW dinonaktifkan secara permanen.</string>
   <string name="morphe_remove_nsfw_dialog_title">Hapus dialog peringatan NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Secara otomatis menerima peringatan konten NSFW saat mengunjungi subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Utama)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Sekunder)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Tersier)</string>
+  <string name="morphe_theme_wallpaper_title">Gunakan warna wallpaper</string>
+  <string name="morphe_theme_wallpaper_summary_off">Atur latar belakang dan warna aksen ke warna dari wallpaper Anda</string>
+  <string name="morphe_theme_wallpaper_summary_on">Warna tema mengikuti wallpaper Anda</string>
+  <string name="morphe_theme_wallpaper_applied">Tema diatur ke warna wallpaper Anda</string>
+  <string name="morphe_theme_material_you_strength_title">Kekuatan warna Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Terang</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Sedang</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Vivid</string>
   <string name="morphe_theme_entry_dark_pink">Pink gelap</string>
   <string name="morphe_theme_entry_dark_blue">Biru gelap</string>
   <string name="morphe_theme_entry_dark_green">Hijau gelap</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Oranye cerah</string>
   <string name="morphe_theme_entry_light_red">Merah cerah</string>
   <string name="morphe_theme_accent_title">Warna aksen</string>
+  <string name="morphe_theme_accent_summary">Tautan, sorotan, upvote, dan tombol terisi</string>
   <string name="morphe_theme_accent_color_title">Warna aksen khusus</string>
   <string name="morphe_theme_accent_color_summary">Warna tautan, sorotan, warna oranye upvote, dan tombol terisi</string>
-  <string name="morphe_theme_dark_title">Latar belakang tema gelap</string>
+  <string name="morphe_theme_dark_title">Tema gelap: latar belakang utama</string>
+  <string name="morphe_theme_dark_summary">Di belakang feed, postingan, dan komentar</string>
   <string name="morphe_theme_dark_color_title">Latar belakang gelap kustom</string>
   <string name="morphe_theme_dark_color_summary">Warna latar belakang tema gelap</string>
-  <string name="morphe_theme_dark_secondary_title">Latar belakang sekunder tema gelap</string>
+  <string name="morphe_theme_dark_secondary_title">Tema gelap: kotak dan tombol</string>
+  <string name="morphe_theme_dark_secondary_summary">Kolom pencarian, tombol, kartu, dan kotak timbul lainnya</string>
   <string name="morphe_theme_dark_secondary_color_title">Latar belakang sekunder gelap kustom</string>
   <string name="morphe_theme_dark_secondary_color_summary">Kolom pencarian, tombol, dan kotak timbul pada tema gelap</string>
-  <string name="morphe_theme_light_title">Latar belakang tema terang</string>
+  <string name="morphe_theme_light_title">Tema terang: latar belakang utama</string>
+  <string name="morphe_theme_light_summary">Di balik feed, postingan dan komentar</string>
   <string name="morphe_theme_light_color_title">Latar belakang terang kustom</string>
   <string name="morphe_theme_light_color_summary">Warna latar belakang tema terang</string>
-  <string name="morphe_theme_light_secondary_title">Latar belakang sekunder tema terang</string>
+  <string name="morphe_theme_light_secondary_title">Tema terang: kotak dan tombol</string>
+  <string name="morphe_theme_light_secondary_summary">Kolom pencarian, tombol, kartu dan kotak timbul lainnya</string>
   <string name="morphe_theme_light_secondary_color_title">Latar belakang sekunder terang kustom</string>
   <string name="morphe_theme_light_secondary_color_summary">Kolom pencarian, tombol, dan kotak timbul dari tema terang</string>
   <string name="morphe_theme_logo_title">Warnai logo Reddit</string>

@@ -124,8 +124,7 @@ internal object CurrentAudioFormatConstructorFingerprint : Fingerprint(
  * YTM 9.26+
  */
 internal fun getSetVideoQualityListFingerprint(
-    audioVideoFormatClass: String,
-    playerControllerClass: String
+    audioVideoFormatClass: String
 ) = object : Fingerprint(
     parameters = listOf(audioVideoFormatClass),
     returnType = "V",
@@ -136,10 +135,7 @@ internal fun getSetVideoQualityListFingerprint(
             type = "[L"
         ),
         resourceLiteral(ResourceType.STRING, "quality_auto"),
-    ),
-    custom = { _, classDef ->
-        classDef.fields.find { it.type == playerControllerClass } != null
-    }
+    )
 ) {}
 
 /**

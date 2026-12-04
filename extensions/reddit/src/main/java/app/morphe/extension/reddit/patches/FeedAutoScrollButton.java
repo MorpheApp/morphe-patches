@@ -177,7 +177,14 @@ final class FeedAutoScrollButton {
             final int margin = leftInset + (isTablet ? Dim.dp24 : Dim.dp16);
             params.setMarginStart(margin);
             params.leftMargin = margin;
-            params.bottomMargin = bottomInset + (isTablet ? Dim.dp24 : Dim.dp(PHONE_BOTTOM_MARGIN_DP));
+            if (isTablet) {
+                final int clearance = GlassNavigationBarSearchButton.getRailButtonClearance();
+                params.bottomMargin = clearance > 0
+                        ? clearance + Dim.dp12
+                        : bottomInset + Dim.dp24;
+            } else {
+                params.bottomMargin = bottomInset + Dim.dp(PHONE_BOTTOM_MARGIN_DP);
+            }
             button.setLayoutParams(params);
         }
 
@@ -341,6 +348,15 @@ final class FeedAutoScrollButton {
         if (button != null) {
             button.setVisibility(show ? View.VISIBLE : View.GONE);
         }
+    }
+
+    static void onSearchButtonChanged() {
+        Utils.runOnMainThread(() -> {
+            ImageView button = buttonRef.get();
+            if (button != null && button.getParent() instanceof Overlay overlay) {
+                overlay.updateButtonMargins();
+            }
+        });
     }
 
     static void onScrollStateChanged() {

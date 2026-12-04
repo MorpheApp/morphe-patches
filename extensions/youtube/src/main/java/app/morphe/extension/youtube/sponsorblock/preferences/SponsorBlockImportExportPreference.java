@@ -9,15 +9,12 @@ package app.morphe.extension.youtube.sponsorblock.preferences;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.preference.EditTextPreference;
 import android.text.InputType;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -91,31 +88,24 @@ public class SponsorBlockImportExportPreference extends EditTextPreference {
             editText.setInputType(editText.getInputType() | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
             editText.setTextSize(14);
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_sb_settings_ie_title"),
-                    null,
-                    editText,
-                    str("morphe_settings_import"),
-                    () -> {
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_sb_settings_ie_title"))
+                    .setEditText(editText)
+                    .setOkButton(str("morphe_settings_import"), () -> {
                         String newValue = editText.getText().toString();
                         if (getOnPreferenceChangeListener() != null) {
                             getOnPreferenceChangeListener().onPreferenceChange(this, newValue);
                         }
-                    },
-                    () -> {},
-                    str("morphe_settings_copy"),
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(str("morphe_settings_copy"), () -> {
                         try {
                             Utils.setClipboard(editText.getText());
                         } catch (Exception ex) {
                             Logger.printException(() -> "Copy import/export failure", ex);
                         }
-                    },
-                    true
-            );
-
-            dialogPair.first.show();
+                    })
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }

@@ -17,7 +17,6 @@ import android.graphics.drawable.shapes.OvalShape;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -62,27 +61,17 @@ public final class GhostChannelManagerDialog {
             Context context = GhostHistoryDialog.resolveActivityContext(rawContext);
             if (context == null) return;
 
-            Pair<Dialog, LinearLayout> created = CustomDialog.create(
-                    context,
-                    str("morphe_ghost_play_manage_channels_title"),
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    null,
-                    null,
-                    true
-            );
-            Dialog dialog = created.first;
-            LinearLayout mainLayout = created.second;
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_ghost_play_manage_channels_title"))
+                    .setOkButton(str("morphe_settings_close"))
+                    .build();
+            Dialog dialog = customDialog.getDialog();
             if (onDismissCallback != null) {
                 dialog.setOnDismissListener(d -> onDismissCallback.run());
             }
 
             Controller controller = new Controller(context, dialog);
-            int insertIdx = Math.max(0, mainLayout.getChildCount() - 1);
-            mainLayout.addView(controller.root, insertIdx);
+            customDialog.addContent(controller.root);
             dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "GhostChannelManagerDialog.show failure", ex);

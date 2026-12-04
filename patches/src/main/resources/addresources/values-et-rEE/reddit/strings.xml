@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -66,9 +68,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hoiab riba kerkimise ajal nähtavana</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hoiab navigatsiooniriba kerkimise ajal nähtavana</string>
   <string name="morphe_swipe_bottom_bar_title">Libista riba nähtavuse muutmiseks</string>
-  <string name="morphe_swipe_bottom_bar_summary">Libista alumist navigatsiooniriba allpool, et see kerimise ajal peiteks, või libista üles, et hoida see nähtavana</string>
+  <string name="morphe_swipe_bottom_bar_summary">Libista alumist navigatsiooniriba, et see kerimise ajal peiteks, või libista üles, et hoida see nähtavana</string>
   <string name="morphe_swipe_bottom_bar_pinned_toast">Navigatsiooniriba jääb kerimise ajal nähtavaks</string>
-  <string name="morphe_swipe_bottom_bar_unpinned_toast">Navigatsiooniriba peidab kerimise ajal</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">Navigeerimisriba peitub kerimisel</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Kõrgekontrastsed nupud</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Kuvatab navigatsiooni riba valimata nupud ja ülemised tabid heledas režiimis mustana ja tumedas režiimis valgena, selle asemel et oleksid need hallid</string>
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Servad on täielikult ümarad</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Servadel on ümarad nurgad</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Otsingunupp</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Otsing on telefonides navigatsiooniriba kõrval asuv ümar nupp. Selle riba sisse asetamiseks lisage \"Otsing\" jaotisesse \"Muuda navigatsiooniriba\"</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Otsing on ümar nupp navigatsiooniriba kõrval või tahvlite puhul külgriba all. Selle lisamiseks riba sisse lisage Otsing jaotisesse Redigeeri navigatsiooniriba</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Otsing on Avalehe ülaosas</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Otsing</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Näita etikette</string>
@@ -257,10 +259,10 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Jaotist \"Sina\" on eemaldatud navigeerimisribalt. Selle avamiseks puudutage ülariba profiilikooni</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Eemaldab jaotise \"Sina\" navigeerimisribalt ja kuvab selle ikoonina ülaribas</string>
   <string name="morphe_navigation_bar_shortcut_chat">Vestlus</string>
-  <string name="morphe_navigation_bar_shortcut_chat_editor">Vestlus (otseteeve)</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Või liimige kohandatud voo link</string>
+  <string name="morphe_navigation_bar_shortcut_chat_editor">Vestlus (otsetee)</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Või kleepige kohandatud uudisvoogu-link</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Kohandatud voog</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Teie kohandatud voogud kuvatakse siin pärast seda, kui olete üks kord avanud Redditi külkmenüüst kohandatud voogud. Saate kleepida ka voo lingi, nt reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Teie kohandatud uudisvoogud kuvatakse siin pärast seda, kui olete üks kord avanud Redditi külkmenüüst kohandatud uudisvoogud. Saate kleepida ka voo lingi, nt reddit.com/user/name/m/feed.</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Eemalda loendist</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Visandid</string>
   <string name="morphe_navigation_bar_shortcut_explore">Avasta</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Vaikimisi</string>
   <string name="morphe_view_count_entry_show">Kuva</string>
   <string name="morphe_view_count_entry_hide">Peida</string>
+  <string name="morphe_hide_feed_post_username_title">Peida kasutjanimed voogudes</string>
+  <string name="morphe_hide_feed_post_username_summary">Peidab kasutjanime ja postituse vanuse voogudes olevate postituste päisest</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Peida kasutajate avatarid voogudes</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Peidab kasutaja avatari voogudes olevate postituste päisest</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Peida subredditi ikoonid voogudes</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Peidab subredditi ikooni voogudes olevate postituste päisest</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Peida moderaatori märgiseid voogudes</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Peidab moderaatori ja administraatori märgiseid voogudes olevate postituste päisest</string>
+  <string name="morphe_hide_feed_post_header_title">Peida postituse päis subredditide voogudes</string>
+  <string name="morphe_hide_feed_post_header_summary">Peidab tervikult päise, sealhulgas menüünupiku, postitustel, kus on näha autorit, näiteks subredditite voogudes</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Peida nuppu Award</string>
   <string name="morphe_hide_post_award_button_summary">Peidab auhinnusnuppu postitustel ja kommentaaridel</string>
@@ -336,15 +348,27 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Täisekraani vastus</string>
   <string name="morphe_full_screen_reply_summary">Vastused avanevad vanas täisekraani redaktoris, mis kuvab kommentaari, millele vastate. Puudutage selle all nuppu \"Tsiteeri\", et tsiteerida kogu kommentaari, või valige osa sellest, et tsiteerida vaid seda. Piltide lõikamine ei ole seal saadaval</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Repostnupu allalaadimised</string>
-  <string name="morphe_repost_button_download_summary">Allpool olev Repostnupp laadib alla pildi, video või galerii üksuse ühe puudutusega. Repost on ikka saadaval Jaga menüüs</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Esimene kiirnupp</string>
+  <string name="morphe_quick_button_1_summary">Kõmmendinupu järel olev kahest nupust esimene, mis on rakenduses nupp \"Postita uuesti\"</string>
+  <string name="morphe_quick_button_2_title">Teine kiirnupp</string>
+  <string name="morphe_quick_button_2_summary">Kõmmendinupu järel olev kahest nupust teine, mis on rakenduses nupp \"Jaga\"</string>
+  <string name="morphe_quick_button_entry_none">Puudub (peida)</string>
+  <string name="morphe_quick_button_entry_repost">Postita uuesti</string>
+  <string name="morphe_quick_button_entry_share">Jaga</string>
+  <string name="morphe_quick_button_entry_download">Laadi alla</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopeeri link</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopeeri tekst</string>
+  <string name="morphe_quick_button_entry_award">Auhind</string>
+  <string name="morphe_quick_button_entry_save">Salvesta</string>
+  <string name="morphe_quick_button_entry_follow">Jälgi postitust</string>
+  <string name="morphe_quick_button_entry_hide">Peida</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Keela ekranipildi hüpikaken</string>
   <string name="morphe_disable_screenshot_popup_summary">Keelab hüpikaken, mis ilmub ekranipildi tegemisel</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
-  <string name="morphe_custom_feeds_sidebar_row_title">Kuva kohandatud voogud oma rea kahel</string>
-  <string name="morphe_custom_feeds_sidebar_row_summary">Liigutab kohandatud voogud kogukondade sekeldst oma rea peale, kohale Lemikeite</string>
+  <string name="morphe_custom_feeds_sidebar_row_title">Kuva kohandatud voogud kui oma rea</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">Liigutab kohandatud voogud kogukondadest oma rea peale, Lemistute kohale</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Peida \"About\" riba</string>
   <string name="morphe_hide_discover_communities_shelf_title">Peida jaotis \"Avasta kogukondi\"</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Nõustub automaatselt täiskasvanute sisu hoiatusega 18+ postit avades. Nõuab täiskasvanute sisu lubamist Redditi seadetest</string>
   <string name="morphe_remove_notification_dialog_title">Eemaldage teavituste soovituse dialoog</string>
   <string name="morphe_remove_notification_dialog_summary">Sulgeb automaatselt teavituste soovitusdialoogi subredditis külastamisel</string>
+  <string name="morphe_permanently_disable_nsfw_title">Püsivalt NSFW-sisu keelamine</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Keelab NSFW-sisu ja NSFW otsingutulemused kõigi kontade ja anonüümse sirvimise jaoks. Seda ei saa tagasi pöördata</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-sisu ja NSFW otsingutulemused on keelatud kõigi kontade ja anonüümse sirvimise jaoks.
+
+Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse andmete puhastamisega."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW-sisu on püsivalt keelatud</string>
+  <string name="morphe_nsfw_blocked_message">See sisu pole saadaval, kuna NSFW-sisu on püsivalt keelatud.</string>
   <string name="morphe_remove_nsfw_dialog_title">Eemaldage NSFW hoiatuse dialoog</string>
   <string name="morphe_remove_nsfw_dialog_summary">Nõustub automaatselt NSFW sisu hoiatusega subredditis külastamisel</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primaarne)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (sekundaarne)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (tertiaarne)</string>
+  <string name="morphe_theme_wallpaper_title">Kasuta tapeedi värve</string>
+  <string name="morphe_theme_wallpaper_summary_off">Määra taustad ja aktsendvärv vastavalt teie tapeedi värvidele</string>
+  <string name="morphe_theme_wallpaper_summary_on">Teema värvid järgivad teie tapeedi</string>
+  <string name="morphe_theme_wallpaper_applied">Teema on määratud vastavalt teie tapeedi värvidele</string>
+  <string name="morphe_theme_material_you_strength_title">Material You värvi intensivus</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Hele</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Keskmine</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Terev</string>
   <string name="morphe_theme_entry_dark_pink">Tume roosa</string>
   <string name="morphe_theme_entry_dark_blue">Tumesinine</string>
   <string name="morphe_theme_entry_dark_green">Tumeroheline</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Heleoranž</string>
   <string name="morphe_theme_entry_light_red">Hele punane</string>
   <string name="morphe_theme_accent_title">Aktsentvärv</string>
+  <string name="morphe_theme_accent_summary">Lingid, esiletsed, hääled ja täidetud nupud</string>
   <string name="morphe_theme_accent_color_title">Kohandatud aktsentvärv</string>
   <string name="morphe_theme_accent_color_summary">Linkide, esiletõstuste, hääletamise oranži ja täidetud nuppude värv</string>
-  <string name="morphe_theme_dark_title">Tume teema taust</string>
+  <string name="morphe_theme_dark_title">Tume teema: peamine taust</string>
+  <string name="morphe_theme_dark_summary">Voogude, postituste ja kommentaaride taustal</string>
   <string name="morphe_theme_dark_color_title">Kohandatud tume taust</string>
   <string name="morphe_theme_dark_color_summary">Tume teema taustavärv</string>
-  <string name="morphe_theme_dark_secondary_title">Tume teema sekundaarne taust</string>
+  <string name="morphe_theme_dark_secondary_title">Tume teema: kastid ja nupud</string>
+  <string name="morphe_theme_dark_secondary_summary">Otsinguväli, nupud, kaardid ja muud tõstetud kastid</string>
   <string name="morphe_theme_dark_secondary_color_title">Kohandatud tume sekundaarne taust</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tume teema otsinguväli, nupud ja tõstetud kastid</string>
-  <string name="morphe_theme_light_title">Hele teema taust</string>
+  <string name="morphe_theme_light_title">Hele teema: peamine taust</string>
+  <string name="morphe_theme_light_summary">Uukite, postituste ja kommentaaride taustal</string>
   <string name="morphe_theme_light_color_title">Kohandatud hele taust</string>
   <string name="morphe_theme_light_color_summary">Hele teema taustavärv</string>
-  <string name="morphe_theme_light_secondary_title">Hele teema sekundaarne taust</string>
+  <string name="morphe_theme_light_secondary_title">Hele teema: kastid ja nupud</string>
+  <string name="morphe_theme_light_secondary_summary">Otsinguväli, nupud, kaardid ja muud tõstetud kastid</string>
   <string name="morphe_theme_light_secondary_color_title">Kohandatud hele sekundaarne taust</string>
   <string name="morphe_theme_light_secondary_color_summary">Helle teema otsinguväli, nupud ja tõstetud kastid</string>
   <string name="morphe_theme_logo_title">Värvi Redditi logo</string>
@@ -440,12 +484,12 @@ Second \"item\" text"</string>
   <string name="morphe_hide_trending_shelves_summary">Peidab Populaarsed sektsioonid voost ja otsingupakkumistest</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">Pilt-pildis</string>
-  <string name="morphe_video_pip_summary_on">Rakenduse sulgemine täisekraani video esituse ajal avab selle väikese akna</string>
-  <string name="morphe_video_pip_summary_off">Täisekraani videod peatuvad, kui rakendus suletakse</string>
+  <string name="morphe_video_pip_summary_on">Kui väljute rakendusest ajal, mil esitatakse täisekraanvideot, avaneb see väikeses aknas</string>
+  <string name="morphe_video_pip_summary_off">Täisekraanivideod peatuvad, kui rakendusest lahkute</string>
   <string name="morphe_video_background_playback_title">Taustal esitamine</string>
-  <string name="morphe_video_background_playback_summary_on">Kui väike aken ei avane, jätkab täisekraani video esitust ja heli ka pärast rakenduse sulgemist. Peatage see teavituse kaudu</string>
-  <string name="morphe_video_background_playback_summary_off">Täisekraani videod peatuvad, kui rakendus suletakse</string>
-  <string name="morphe_video_pip_skip_nsfw_title">Vaata NSFW videoid üle</string>
+  <string name="morphe_video_background_playback_summary_on">Kui väikest akent ei avane, jätkab täisekraanil esitatav video pärast rakendusest lahkumist heli esitamist. Peata video teavitusest</string>
+  <string name="morphe_video_background_playback_summary_off">Täisekraanivideod peatuvad, kui rakendusest lahkute</string>
+  <string name="morphe_video_pip_skip_nsfw_title">Jäta NSFW videoid vahele</string>
   <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW videod peatuvad tavapäraselt: ilma väikese akna ja taustal esituse</string>
   <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW videode puhul kasutatakse samuti pilt-pildis režiimi ja taustal esitust</string>
   <string name="morphe_video_background_channel">Taustavideo</string>

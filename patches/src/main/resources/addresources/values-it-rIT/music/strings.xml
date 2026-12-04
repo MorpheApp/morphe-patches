@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Abilita il passaggio audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Prova a commutare tra la versione audio e il video musicale ufficiale</string>
-  <string name="morphe_music_audio_video_switch_no_video">Nessun video musicale trovato per questa canzone</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Nessuna canzone trovata per questo video musicale</string>
   <string name="morphe_music_auto_song_version_title">Riproduci sempre la versione della canzone</string>
   <string name="morphe_music_auto_song_version_summary">Sostituisce i video musicali ufficiali nella coda con la canzone corrispondente. Richiede che l\'impostazione dell\'app \'Non riprodurre video musicali\' sia attiva. I brani senza una corrispondenza esatta rimangono invariati</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Mostra il pulsante Ripeti invece del pulsante Riproduzione casuale nella notifica multimediale e nella schermata di blocco</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Testi</string>
+  <string name="morphe_advanced_screen_title">Avanzate</string>
   <string name="morphe_music_app_language_title">Lingua di YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Lingua di sistema</string>
   <string name="morphe_music_app_language_summary_unsupported">Richiede Android 13 o versioni successive</string>
@@ -157,7 +158,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Nascondi l\'etichetta \'Ottieni Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Nascondi le promozioni di Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Nascondi attivatore Audio / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Nascondi sezione \"Richiedi musica\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Nasconde il pulsante di download nel programma podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Nascondi sezione Esplora</string>
   <string name="morphe_music_hide_filter_bar_title">Nascondi barra dei filtri</string>
@@ -168,11 +169,12 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Pannello testi</string>
   <string name="morphe_music_hide_new_from_shelf_title">Nascondi sezione \"Nuovi da...\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Nascondi sezioni playlist</string>
-  <string name="morphe_music_hide_repeat_button_title">Nascondi pulsante Ripeti</string>
-  <string name="morphe_music_hide_shuffle_button_title">Nascondi pulsante Shuffle</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Nascondi sezione \"Componi velocemente\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Nascondi la sezione \'Potrebbe piacerti\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Nascondi sezione \"I tuoi download\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Nascondi attivatore Audio / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Nascondi pulsante Ripeti</string>
+  <string name="morphe_music_hide_shuffle_button_title">Nascondi pulsante Shuffle</string>
   <string name="morphe_music_hide_comments_context_title">Nascondi messaggio di contesto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Dissolvenza incrociata</string>
@@ -277,6 +279,9 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_ab_loop_toast_start">Inizio loop impostato a %s</string>
   <string name="morphe_music_ab_loop_toast_end">Fine loop impostata a %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop cancellato</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Nessun mix automatico</string>
+  <string name="morphe_music_no_automatic_mix_summary">Riproduce una singola canzone invece di avviare un mix. Il mix verrà riprodotto successivamente solo se l\'autoplay è attivo</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Azione al tocco sulla traccia della playlist</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Riproduci la playlist</string>
@@ -693,9 +698,9 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Scaricamento non riuscito: disattiva e riattiva per riprovare</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Giapponese</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Cinese</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — analizzatore morfologico veloce &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — analizzatore morfologico veloce e ruby</string>
   <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — dizionario completo di parole giapponesi</string>
-  <string name="morphe_music_lyrics_japanese_dict_engine_title">Ordine di priorità &amp; fallback</string>
+  <string name="morphe_music_lyrics_japanese_dict_engine_title">Ordine di priorità e fallback</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Priorità Kuromoji (fallback SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Priorità SudachiDict (fallback Kuromoji)</string>
   <string name="morphe_music_lyrics_custom_font_title">Carattere personalizzato per i testi</string>
@@ -1024,7 +1029,6 @@ L'attivazione della dissolvenza incrociata modificherà queste impostazioni per 
   <string name="morphe_music_crossfade_setup_dialog_title">Configura dissolvenza incrociata</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">La dissolvenza incrociata richiede la patch \"Spoof video streams\". Patcha nuovamente l\'app includendola.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Mostra la traccia in riproduzione sul tuo profilo Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence mostra la traccia in riproduzione sul tuo profilo Discord
 
 Se l'app di Discord è installata su questo dispositivo, mostrerà la traccia sull'account in cui è stata effettuata l'accesso. In caso contrario, accedi con il tuo account Discord
@@ -1062,10 +1066,30 @@ Per mantenerlo attivo durante la riproduzione in background, imposta l'utilizzo 
   <string name="morphe_music_discord_rpc_templates_category_title">Testo</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima le parole sincronizzate in modo fluido</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Evidenzia ogni parola con un passaggio morbido, un bagliore e un leggero sollevamento mentre viene cantata. Disattiva per risparmiare batteria o per un riempimento netto su dispositivi più lenti</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Riproduci su YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Ricerca su YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Non trovato su YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Nessun link di Spotify trovato</string>
+  <string name="morphe_music_open_music_links_share_label">Riproduci su YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Ricerca su YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Non trovato su YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Nessun link di Spotify, Apple Music o Deezer trovato</string>
+  <string name="morphe_music_background_audio_video_search_title">Cerca in background</string>
+  <string name="morphe_music_background_audio_video_search_summary">Cerca l\'altra versione di ogni brano durante la riproduzione, in modo che il passaggio sia più rapido e un punto sull\'interruttore indichi che è stato trovato un video musicale. Consuma più dati e batteria</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Cerca solo su Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">La ricerca in background è sospesa sui dati mobili. Toccando l\'interruttore viene comunque avviata la ricerca</string>
+  <string name="morphe_music_audio_video_switch_versions">Scegli una versione</string>
+  <string name="morphe_music_audio_video_switch_search_again">Cerca di nuovo</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Mostra video corrente</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Impossibile cambiare versione nella coda corrente</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Controllo intelligente del volume</string>
+  <string name="morphe_music_smart_loudness_summary">Aggiunge il controllo intelligente del volume al menu del lettore per modificare il target di volume. Non ha effetto durante lo streaming verso un diffusore Sonos o se la normalizzazione del volume è disabilitata</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Target di volume</string>
+  <string name="morphe_music_smart_loudness_max_gain">Boost massimo</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Un boost superiore a +3 dB può causare distorsione. Il boost massimo attuale è +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Riduci automaticamente la distorsione</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limita il boost a +2 dB. Un boost superiore senza questa opzione deve essere confermato</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Aumentare il volume delle tracce silenziose fino a +%1$d dB? Le parti più forti vengono compresse e il Crossfade limita le tracce sovrapposte, ma l\'audio può comunque andare in clipping e distorcere.</string>
 </resources>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Nem sikerült megnyitni az Ask funkciót ehhez a videóhoz</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Ask elem hozzáadása a legördülő menühöz</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Videó-összefoglaló elem hozzáadása a hírfolyam legördülő menüjéhez</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"A Kérdezés funkció használatához be kell jelentkezni.
-
-Azokban az országokban, ahol a Kérdezés nem érhető el, az összefoglaló és a javasolt kérdések megjelennek, de kérdést nem lehet beírni."</string>
   <string name="morphe_ask_summarize_loading">A videó összefoglalása...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Az Ask nem elérhető a fiókodhoz vagy a jelenlegi országodhoz</string>
@@ -126,8 +124,12 @@ Azokban az országokban, ahol a Kérdezés nem érhető el, az összefoglaló é
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Töltsön le videókat, podcastokat vagy dalokat harmadik féles alkalmazásokkal</string>
   <string name="morphe_download_force_4k_summary">Lehetővé teszi a 1440p és 4K felbontású letöltéseket, még akkor is, ha a YouTube úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
+  <string name="morphe_download_audio_language_title">Preferált letöltési audio nyelv</string>
+  <string name="morphe_download_audio_language_summary">A videók esetében, amelyek nem rendelkeznek ezzel a nyelvű audiosávval, az alapértelmezett sáv zostanie mentve</string>
+  <string name="morphe_download_audio_language_summary_default">A letöltések során a videó alapértelmezett audiosávja kerül mentésre</string>
+  <string name="morphe_download_audio_language_entry_default">Alapértelmezett audiosáv</string>
   <string name="morphe_download_quality_about_title">A 1080p nem érhető el</string>
-  <string name="morphe_download_quality_about_summary">Ha az alkalmazáson belüli letöltések nem kínálnak 1080p felbontást, kapcsolja be a \"Készülék méretei szimulálása\" opciót az Egyéb beállításokban</string>
+  <string name="morphe_download_quality_about_summary">Ha az alkalmazáson belüli letöltések nem kínálnak 1080p felbontást, kapcsolja be a \"Készülék méreteinek szimulálása\" opciót a Haladó beállításokban</string>
   <string name="morphe_export_download_failed">Nem sikerült exportálni a videót</string>
   <string name="morphe_export_download_folder_title">Mentett videók exportálása</string>
   <string name="morphe_export_download_folder_summary">"Exportálja az alkalmazáson belül mentett videókat a készülék tárolójába a letöltések legördülő menüjével. Koppintson ide az export mappa módosításához
@@ -138,7 +140,7 @@ Export mappa: %s"</string>
   <string name="morphe_export_download_saved">Videó exportálva: %s</string>
   <string name="morphe_export_download_started">Videó exportálása</string>
   <string name="morphe_external_downloader_mark_watched_title">Letöltések megjelölése megtekintettként</string>
-  <string name="morphe_external_downloader_mark_watched_summary">A külső letöltővel letöltött videók hozzáadódnak a YouTube megtekintési előzményeihez</string>
+  <string name="morphe_external_downloader_mark_watched_summary">A letöltött videók hozzáadódnak a YouTube megtekintési előzményeihez</string>
   <string name="morphe_external_downloader_overlay_button_title">Letöltés gomb megjelenítése a lejátszó átfedésében</string>
   <string name="morphe_external_downloader_overlay_button_summary">Gomb megjelenítése a videolejátszón, amely megnyitja a külső letöltőt</string>
   <string name="morphe_external_downloader_quick_audio">Hang</string>
@@ -245,6 +247,12 @@ Export mappa: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">Ne jegyezze meg a hurokvideót</string>
   <string name="morphe_do_not_remember_loop_video_summary">Megakadályozza, hogy a hurokvideó aktuális állapota a következő videókra is mentődjön</string>
   <string name="morphe_loop_video_title">Hurokismétlés engedélyezése</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Mutasd a \"megtekintettnek jelölés\" opciót a menükben</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Egy olyan elemet ad hozzá a hírfolyamokban található videók menüjéhez, amely lejátszás nélkül is hozzáadja a videót a megtekintési előzményeihez</string>
+  <string name="morphe_mark_as_watched_flyout_action">Megtekintettnek jelölése</string>
+  <string name="morphe_mark_as_watched_done">Megtekintettnek jelölve</string>
+  <string name="morphe_mark_as_watched_failed">Nem sikerült megjelölni megtekintettként</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Sor törlése</string>
   <string name="morphe_native_playlist_queue_cleared">A sor törölve</string>
@@ -426,6 +434,10 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <string name="morphe_smooth_seekbar_title">Sima keresősáv engedélyezése</string>
   <string name="morphe_smooth_seekbar_summary">A keresősáv haladása folyamatosan mozog a videó lejátszása közben, nem pedig másodenként ugrik</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Zónák</string>
+  <string name="morphe_swipe_seek_category_title">Keresés</string>
+  <string name="morphe_swipe_behavior_category_title">Viselkedés</string>
+  <string name="morphe_swipe_overlay_category_title">Fedüllet</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Fényerő-húzásérzékenység</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">A nagyobb értékek több húzást igényelnek a fényerő lépésenkénti változásához</string>
   <string name="morphe_swipe_change_video_title">Csúsztatással történő videóváltás engedélyezése</string>
@@ -565,7 +577,7 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <string name="morphe_hide_home_button_title">Kezdőlap gomb elrejtése</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ez teljesen elrejti a navigációs sávot, beleértve a \"Saját\" fület is.
 
-A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános → Eszköztár → Beállítások gomb megjelenítése menüpontban"</string>
+A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció → Eszköztár → Beállítások gomb megjelenítése menüpontban"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Új tartalom pont elrejtése</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Értesítések gomb elrejtése</string>
@@ -646,7 +658,6 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
 „Felirat cookie-k” megadása szükséges"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Feliratok</string>
-  <string name="morphe_captions_screen_summary">A feliratok automatikus fordításának és a feliratok cookie-jainak kezelése</string>
   <string name="morphe_captions_advanced_title">Haladó</string>
   <string name="morphe_captions_advanced_summary">Süti- és átirat-beállítások</string>
   <string name="morphe_captions_languages_title">Nyelv és fordítás</string>
@@ -657,7 +668,6 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Feliratok megjelenítése kép a képben módban</string>
   <string name="morphe_copy_transcript_title">Átirat másolása</string>
-  <string name="morphe_copy_transcript_summary">Gombot ad hozzá az átirat panelhez, amely lemásolja az átiratot a feliratok nyelvén</string>
   <string name="morphe_copy_transcript_copied">Az átirat másolva a vágólapra</string>
   <string name="morphe_copy_transcript_empty">Nincs elérhető átirat</string>
   <string name="morphe_copy_transcript_error">Nem sikerült kimásolni az átiratot</string>
@@ -665,9 +675,11 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot az Általános
   <string name="morphe_copy_transcript_shorts_flyout_summary">Hozzáad egy „Átirat másolása” elemet a Shorts menükhöz</string>
   <string name="morphe_copy_transcript_timestamps_title">Időbélyegzők beinclusionálása</string>
   <string name="morphe_copy_transcript_timestamps_summary">A másolt átirathoz minden sor időbélyegzővel kezdődik</string>
+  <string name="morphe_copy_transcript_chapters_title">Fejezetek beinclusionálása</string>
+  <string name="morphe_copy_transcript_chapters_summary">A másolt átirathoz minden fejezet címe szerepel a sorok előtt</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Feliratok előnyben részesített nyelve</string>
-  <string name="morphe_preferred_caption_language_summary">Automatikusan választ egy feliratnyelvet minden videóhoz</string>
+  <string name="morphe_preferred_caption_language_title">Preferált feliratnyelv</string>
+  <string name="morphe_preferred_caption_language_summary">Automatikusan választ feliratnyelvet minden videóhoz</string>
   <string name="morphe_preferred_caption_language_entry_off">Ki</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Néhány feliratfordítás nem érhető el. A rendelkezésre álló feliratok jelennek meg.</string>
@@ -790,7 +802,7 @@ A változások ezeket tartalmazzák:
   <string name="morphe_feed_card_layout_comments">Megjegyzések</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Automatikus hírcsatorna-frissítés letiltása</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Megakadályozza, hogy a hírcsatornák automatikusan frissüljenek, miután elavulttá válnak</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Megakadályozza a Kezdőlap és az Előfizetések feedek automatikus frissítését, miután azok elavultak</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Kezdőlap gomb feed frissítésének letiltása</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Megakadályozza a kezdőlap feed frissítését, amikor a kezdőlap gombot kétszer megérintjük. A feed csak a tetejére görgődik</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +953,9 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_live_streams_title">Élő közvetítések elrejtése</string>
   <string name="morphe_hide_live_streams_summary">Elrejti a jelenleg élő videókat a kezdőlapi hírfolyamban és a keresési találatokban</string>
   <string name="morphe_hide_medical_panels_title">Egészségügyi információs panelek elrejtése</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">A \"Csak tagoknak\" videók elrejtése</string>
+  <string name="morphe_hide_members_only_videos_summary">Elrejti a csatornatagsághoz tartozó \"Csak tagoknak\" jelzéssel ellátott videókat a hírfolyamokban, a csatornaoldalakon és a kapcsolódó videók között, valamint a csatornaszűrő sáv \"Csak tagoknak\" chipjét</string>
   <string name="morphe_hide_mix_playlists_title">Egyveleg lejátszási listák elrejtése</string>
   <string name="morphe_hide_movies_section_title">Filmek szekció elrejtése</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1026,6 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_join_button_title">Csatlakozás gomb elrejtése</string>
   <string name="morphe_hide_links_preview_title">Hivatkozások előnézetének elrejtése</string>
   <string name="morphe_hide_links_preview_summary">Elrejti a csatornafejlécben található, kattintható webes linkeket</string>
-  <string name="morphe_hide_members_only_chip_title">A \'Csak tagoknak\' felirat elrejtése</string>
-  <string name="morphe_hide_members_only_chip_summary">Elrejti a \"Csak tagoknak\" feliratot a csatorna szűrősávjában, és kiválasztja a \"Nyilvános\" feliratot</string>
   <string name="morphe_hide_members_shelf_title">Csatornatagok polcának elrejtése</string>
   <string name="morphe_hide_members_shelf_summary">Csatornatagok listájának elrejtése</string>
   <string name="morphe_hide_posts_shelf_title">Bejegyzéspolc elrejtése</string>
@@ -1671,6 +1684,8 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_video_action_bar_layout_entry_3">Minimális</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klasszikus kétsoros</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Korlátozás: A klasszikus elrendezések visszatérnek a régi stílusú „További videók” egybevonásához</string>
+  <string name="morphe_show_full_video_title_title">Teljes videocím megjelenítése</string>
+  <string name="morphe_show_full_video_title_summary">A hosszú videocímeket a lejátszó alatt két sorban jeleníti meg egy helyett</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ha nemrég módosította a fiókja bejelentkezési adatait, távolítsa el, majd telepítse újra a MicroG-t</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1806,20 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_native_snackbar_summary">Morphe üzenetek, például a lejátszó gomb megerősítése, a YouTube snackbarban jelennek meg felugró ablak helyett</string>
   <string name="morphe_restore_old_settings_menus_title">Régi YouTube beállításképernyő visszaállítása</string>
   <string name="morphe_settings_screen_07_seekbar_title">Keresősáv</string>
+  <string name="morphe_seekbar_screen_summary">Szabályozza a videó haladási sáv megjelenítését és működését</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Csúsztatási vezérlők</string>
+  <string name="morphe_swipe_controls_screen_summary">Húzzon a videójátszón a fényerőség, a hangerő és a sebesség módosításához, vagy a gyorsított áttekintéshez</string>
+  <string name="morphe_gestures_screen_title">Geszztusok</string>
+  <string name="morphe_video_speed_category_title">Lejátszási sebesség</string>
+  <string name="morphe_player_fullscreen_category_title">Teljes képernyő</string>
+  <string name="morphe_player_autoplay_category_title">Autólejátszás és ismétlés</string>
+  <string name="morphe_player_background_category_title">Háttérben történő lejátszás</string>
+  <string name="morphe_player_end_screen_category_title">Zárókép</string>
+  <string name="morphe_player_components_category_title">Lejátszó összetevői</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniatűrökn</string>
+  <string name="morphe_feed_video_menu_category_title">Videómenü</string>
+  <string name="morphe_feed_posts_category_title">Bejegyzések</string>
+  <string name="morphe_feed_playlists_category_title">Lejátszási listák</string>
   <string name="morphe_shorts_player_screen_title">Shorts lejátszó</string>
   <string name="morphe_shorts_player_screen_summary">Válassza ki, mely elemek jelenjenek meg a Shorts lejátszón</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

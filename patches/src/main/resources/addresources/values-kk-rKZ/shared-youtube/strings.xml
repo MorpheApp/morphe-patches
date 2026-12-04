@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView қолданбасын ашу үшін OK түймесі�
   <string name="morphe_spoof_video_streams_client_type_title">Әдепкі клиент</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS қолдану</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Деобфускация үшін yt-dlp-ejs (WebView) орнына QuackJS қолданыңыз</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript қозғалтқышының скриптлеттері</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Плеер JavaScript жүктелгенге дейін WebView (V8) JavaScript қозғалтқышында орындалатын JavaScript коды
+
+Қозғалтқыш тек оған қажетті клиенттердің видео ағындарын деобфускациялайды"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript қозғалтқышының скриптлеттері сәтсіз аяқталды: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Веб-сайт бетінің скриптлеттері</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Веб- және Мобильді Веб клиенттері стриминг сессиясын алу үшін ашатын веб-сайт беті жүктеле бастағанда орындалатын JavaScript коды
+
+Қателік осы клиенттердің бейне ағындарын тоқтатуы мүмкін"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Әр бетте, бет жүктеле бастағанда, бет плеерінің алдында бір рет орындалады
+// Қателік хабарламада көрсетіледі. Өзгеріс жасағаннан кейін қолданбаны қайта қосыңыз
+
+// Бет плеері оны оқымас бұрын мән орнатыңыз
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Беттің функциясын, мысалы, оның желілік сұрауларына орама жасаңыз
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Бет оқитын деректерді өзгертіңіз
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Бет жүктелгеннен кейін кодты орындаңыз. console.error налалау журналында көрсетіледі
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Веб-сайт бетінің скриптлеттері сәтсіз аяқталды: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" жүйесіне кіру</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' үшін бөлек кіру қажет. Жалғастыру үшін осында түртіңіз</string>
@@ -403,6 +439,24 @@ PotHelper жүктеу үшін осында түртіңіз"</string>
   <string name="morphe_navigation_bar_screen_summary">Төменгі навигациялық жолақта қай түймелер пайда болатынын таңдаңыз</string>
   <string name="morphe_toolbar_screen_title">Құралдар панелі</string>
   <string name="morphe_toolbar_screen_summary">Құралдар панелінде көрсетілетін компоненттерді таңдаңыз</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Мазмұн</string>
+  <string name="morphe_settings_group_playback_title">Ойнату</string>
+  <string name="morphe_settings_group_integrations_title">Интеграциялар</string>
+  <string name="morphe_settings_group_app_title">Қосымша</string>
+  <string name="morphe_comments_screen_title">Пікірлер</string>
+  <string name="morphe_feed_screen_title">Лента</string>
+  <string name="morphe_player_screen_title">Плеер</string>
+  <string name="morphe_video_screen_title">Бейне</string>
+  <string name="morphe_general_title">Жалпы</string>
+  <string name="morphe_navigation_screen_title">Навигация</string>
+  <string name="morphe_privacy_screen_title">Құпиялылық &amp; сілтемелер</string>
+  <string name="morphe_morphe_settings_screen_title">Баптаулар &amp; резервтік көшіру</string>
+  <string name="morphe_settings_search_bar_title">Баптауларда іздеу жолағын көрсету</string>
+  <string name="morphe_settings_search_bar_summary">Баптаулар экранында баптаулар атауы мен іздеу батырмасының орнына Тіл және туралы батырмалары бар іздеу жолағы көрсетіледі</string>
+  <string name="morphe_video_quality_category_title">Сапа</string>
+  <string name="morphe_video_audio_category_title">Аудио</string>
+  <string name="morphe_video_picture_category_title">Көрініс</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 секунд</string>
   <string name="morphe_duration_2s">2 секунд</string>
@@ -423,13 +477,8 @@ PotHelper жүктеу үшін осында түртіңіз"</string>
   <string name="morphe_change_start_page_entry_subscriptions">Жазылымдар</string>
   <string name="morphe_change_start_page_title">Бастапқы бет</string>
   <string name="morphe_action_buttons_screen_title">Әрекет батырмалары</string>
-  <string name="morphe_comments_screen_title">Пікірлер</string>
-  <string name="morphe_feed_screen_title">Лента</string>
   <string name="morphe_flyout_menu_screen_title">Ашылмалы мәзір</string>
-  <string name="morphe_general_title">Жалпы</string>
   <string name="morphe_miniplayer_screen_title">Шағын плеер</string>
-  <string name="morphe_player_screen_title">Плеер</string>
-  <string name="morphe_video_screen_title">Бейне</string>
   <string name="morphe_appearance_title">Сыртқы келбет</string>
   <string name="morphe_cancel">Бас тарту</string>
   <string name="morphe_comments_screen_summary">Пікірлер бөлімінде қай компоненттер көрсетілетінін таңдаңыз</string>

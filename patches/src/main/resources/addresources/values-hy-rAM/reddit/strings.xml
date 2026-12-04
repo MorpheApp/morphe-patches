@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ծայրերը լիովին կլոր են</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ծայրերն ունեն կլորացված անկյուններ</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Որոնման կոճակ</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Որոնումն հեռախոսների վրա կողմնաբարի կողքի կլոր կոճակն է: Այն բարի մեջ տեղադրելու համար ավելացրեք «Որոնումը» «Խմբագրել կողմնաբարը» բաժնում</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Որոնումը կլոր կոճակ է նավիգացիոն վահանակի կողքին, կամ պլանշետների դեպքում՝ կողային վահանակի տակ: Այն վահանակի ներսում տեղադրելու համար ավելացրեք «Որոնումը» «Խմբագրել նավիգացիոն վահանակը» բաժնում</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Որոնումը գտնվում է Գլխավոր էջի վերևում</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Որոնում</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Ցուցադրել պիտակները</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Լռելյայն</string>
   <string name="morphe_view_count_entry_show">Ցուցադրել</string>
   <string name="morphe_view_count_entry_hide">Թաքցնել</string>
+  <string name="morphe_hide_feed_post_username_title">Թաքցնել օգտանունները լիգայում</string>
+  <string name="morphe_hide_feed_post_username_summary">Թաքցնում է օգտանունը և հրապարակման ժամանակը լիգայի հրապարակումների գլխամասում</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Թաքցնել օգտատերերի ավատարները լիգայում</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Թաքցնում է օգտատիրոջ ավատարը լիգայի հրապարակումների գլխամասում</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Թաքցնել subreddit-ի պատկերակները ленտաներում</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Թաքցնում է subreddit-ի պատկերակը ленտաների հրապարակումների գլխամասում</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Թաքցնել մոդերատորի կնիքները ленտաներում</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Թաքցնում է մոդերատորների և ադմինիստրատորների կնիքները ленտաների հրապարակումների գլխամասում</string>
+  <string name="morphe_hide_feed_post_header_title">Թաքցնել գրառման վերնագիրը subreddit-ների ленտայում</string>
+  <string name="morphe_hide_feed_post_header_summary">Թաքցնում է ամբողջ վերնագիրը, ներառյալ մենյուի կոճակը, այն գրառումների համար, որոնք ցույց են տալիս հեղինակին, օրինակ՝ subreddit-ների ленտաներում</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Թաքցնել «Պարգև» կոճակը</string>
   <string name="morphe_hide_post_award_button_summary">Թաքցնում է Մրցանակի կոճակը հրապարակումների և մեկնաբանությունների վրա</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Լիաէկրան պատասխան</string>
   <string name="morphe_full_screen_reply_summary">Պատասխանները բացվում են հին լիարժեք էկրանի խմբագրիչում, որը ցույց է տալիս այն մեկնաբանությունը, որին պատասխանում եք: Չափափոկեք դրա տակ գտնվող \"Quote\" կոճակը՝ ամբողջ մեկնաբանությունը մեջբերելու համար, կամ ընտրեք դրա մի մասը՝ այն մեջբերելու համար: Պատկերների կտրումը այնտեղ հասանելի չէ</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Repost կոճակի ներբեռնումները</string>
-  <string name="morphe_repost_button_download_summary">Հրապարակումների տակ գտնվող Repost կոճակը մեկ հպումով ներբեռնում է պատկերը, տեսանյութը կամ պատկերասրահի տարրը: Repost-ը դեռևս առկա է «Կիսվել» մենյուում</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Առաջին արագ կոճակը</string>
+  <string name="morphe_quick_button_1_summary">Մեկնաբանության կոճակից հետո գտնվող երկու կոճակներից առաջինը, որը հավելվածում հանդիսանում է Վերակատարմնումն է</string>
+  <string name="morphe_quick_button_2_title">Երկրորդ արագ կոճակը</string>
+  <string name="morphe_quick_button_2_summary">Մեկնաբանության կոճակից հետո գտնվող երկու կոճակներից երկրորդը, որը հավելվածում հանդիսանում է Կիսվելն է</string>
+  <string name="morphe_quick_button_entry_none">Ոչինչ (թաքցնել)</string>
+  <string name="morphe_quick_button_entry_repost">Վերակատարել</string>
+  <string name="morphe_quick_button_entry_share">Կիսվել</string>
+  <string name="morphe_quick_button_entry_download">Ներբեռնել</string>
+  <string name="morphe_quick_button_entry_copy_link">Պատճենել հղումը</string>
+  <string name="morphe_quick_button_entry_copy_text">Պատճենել տեքստը</string>
+  <string name="morphe_quick_button_entry_award">Պարգևատրել</string>
+  <string name="morphe_quick_button_entry_save">Պահպանել</string>
+  <string name="morphe_quick_button_entry_follow">Հետևել գրառմանը</string>
+  <string name="morphe_quick_button_entry_hide">Թաքցնել</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Անջատել սքրինշոթի պատուհանը</string>
   <string name="morphe_disable_screenshot_popup_summary">Անջատում է պատուհանը, որը հայտնվում է սքրինշոթ անելիս</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Ավտոմատ կերպով ընդունում է հասուն բովանդակության զգուշացումը 18+ գրառումը բացելիս: Պահանջվում է, որ Reddit-ի կարգավորումներում միացված լինի հասուն բովանդակության հնարավորությունը</string>
   <string name="morphe_remove_notification_dialog_title">Հեռացնել ծանուցումների առաջարկի երկխոսությունը</string>
   <string name="morphe_remove_notification_dialog_summary">Ավտոմատ կերպով փակում է ծանուցման առաջարկի պատուհանը subreddit այցելելիս</string>
+  <string name="morphe_permanently_disable_nsfw_title">Մշտապես անջատել NSFW բովանդակությունը</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Անջատում է NSFW բովանդակությունը և NSFW որոնման արդյունքները բոլոր հաշիվների և անանուն շրջայցի համար: Սա հնարավոր չէ չեղարկել</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW բովանդակությունը և NSFW որոնման արդյունքները կանջատվեն բոլոր հաշիվների և անանուն շրջայցի համար:
+
+Սա հնարավոր չէ անջատել հավելվածի միջոցով: Միայն հավելվածի տվյալների մաքրումը կչեղարկի այն:"</string>
+  <string name="morphe_nsfw_blocked_title">NSFW բովանդակությունը մշտապես անջատված է</string>
+  <string name="morphe_nsfw_blocked_message">Այս բովանդակությունը հասանելի չէ, քանի որ NSFW բովանդակությունը մշտապես անջատված է:</string>
   <string name="morphe_remove_nsfw_dialog_title">Հեռացնել NSFW զգուշացման երկխոսությունը</string>
   <string name="morphe_remove_nsfw_dialog_summary">Ավտոմատ կերպով ընդունում է NSFW բովանդակության զգուշացումը subreddit այցելելիս</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Հիմնական)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Երկրորդական)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Երրորդական)</string>
+  <string name="morphe_theme_wallpaper_title">Օգտագործել պատկերասրահի գույները</string>
+  <string name="morphe_theme_wallpaper_summary_off">Սահմանեք ֆոնն ու շեշտադրվող գույնը՝ Ձեր պատկերասրահի գույներով</string>
+  <string name="morphe_theme_wallpaper_summary_on">Թեմայի գույները համապատասխանում են Ձեր պատկերասրահին</string>
+  <string name="morphe_theme_wallpaper_applied">Թեման սահմանված է Ձեր պատկերասրահի գույներով</string>
+  <string name="morphe_theme_material_you_strength_title">Material You գույների հագեցվածությունը</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Թեթև precipitation</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Միջին</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Վառ</string>
   <string name="morphe_theme_entry_dark_pink">Մուգ վարդագույն</string>
   <string name="morphe_theme_entry_dark_blue">Մուգ կապույտ</string>
   <string name="morphe_theme_entry_dark_green">Մուգ կանաչ</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Բաց նարնջագույն</string>
   <string name="morphe_theme_entry_light_red">Բաց կարմիր</string>
   <string name="morphe_theme_accent_title">Շեշտադրվող գույն</string>
+  <string name="morphe_theme_accent_summary">Հղումներ, ընդգծումներ, ձայներ և լրացված կոճակներ</string>
   <string name="morphe_theme_accent_color_title">Անհատական շեշտադրվող գույն</string>
   <string name="morphe_theme_accent_color_summary">Հղումների, ընդգծումների, դրական ձայների նարնջագույնի և լցված կոճակների գույնը</string>
-  <string name="morphe_theme_dark_title">Մութ թեմայի ֆոն</string>
+  <string name="morphe_theme_dark_title">Մութ թեմա. հիմնական ֆոն</string>
+  <string name="morphe_theme_dark_summary">Լիգների, գրառումների և մեկնաբանությունների հետևում</string>
   <string name="morphe_theme_dark_color_title">Անհատական մուգ ֆոն</string>
   <string name="morphe_theme_dark_color_summary">Մութ թեմայի ֆոնի գույնը</string>
-  <string name="morphe_theme_dark_secondary_title">Մուգ թեմայի երկրորդային ֆոնը</string>
+  <string name="morphe_theme_dark_secondary_title">Մութ թեմա. բնարկղներ և կոճակներ</string>
+  <string name="morphe_theme_dark_secondary_summary">Որոնման դաշտ, կոճակներ, քարտեր և այլ բարձրացված բնարկղներ</string>
   <string name="morphe_theme_dark_secondary_color_title">Անհատական մուգ երկրորդային ֆոն</string>
   <string name="morphe_theme_dark_secondary_color_summary">Մուգ թեմայի որոնման դաշտը, կոճակները և բարձրացված տիպակները</string>
-  <string name="morphe_theme_light_title">Լուսավոր թեմայի ֆոնը</string>
+  <string name="morphe_theme_light_title">Լուսավոր թեմա. հիմնական ֆոն</string>
+  <string name="morphe_theme_light_summary">Լիարժեք հոսքերի, գրառումների և մեկնաբանությունների հետևում</string>
   <string name="morphe_theme_light_color_title">Հատուկ լուսավոր ֆոն</string>
   <string name="morphe_theme_light_color_summary">Լուսավոր թեմայի ֆոնի գույնը</string>
-  <string name="morphe_theme_light_secondary_title">Լուսավոր թեմայի երկրորդային ֆոնը</string>
+  <string name="morphe_theme_light_secondary_title">Լուսավոր թեմա. շրջանակներ և կոճակներ</string>
+  <string name="morphe_theme_light_secondary_summary">Որոնման դաշտ, կոճակներ, քարտեր և այլ բարձրացված շրջանակներ</string>
   <string name="morphe_theme_light_secondary_color_title">Հատուկ լուսավոր երկրորդային ֆոն</string>
   <string name="morphe_theme_light_secondary_color_summary">Լուսավոր թեմայի որոնման դաշտը, կոճ conclusionները և բարձրացված վանդակները</string>
   <string name="morphe_theme_logo_title">Գունավորել Reddit-ի լոգոն</string>

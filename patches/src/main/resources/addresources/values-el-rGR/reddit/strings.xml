@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Τα άκρα είναι πλήρως στρογγυλά</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Τα άκρα έχουν στρογγυλεμένες γωνίες</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Κουμπί «Αναζήτηση»</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Η Αναζήτηση είναι ένα στρογγυλό κουμπί δίπλα στη γραμμή πλοήγησης στα τηλέφωνα. Για να την τοποθετήσετε μέσα στη γραμμή, προσθέστε την Αναζήτηση στην Επιλογή επεξεργασίας γραμμής πλοήγησης</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Η Αναζήτηση είναι ένα κυκλικό κουμπί δίπλα στη γραμμή πλοήγησης ή κάτω από την πλαϊνή ράγα σε tablet. Για να την τοποθετήσετε μέσα στη γραμμή, προσθέστε την Αναζήτηση στην επιλογή Επεξεργασία γραμμής πλοήγησης</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Η Αναζήτηση βρίσκεται στο πάνω μέρος της Αρχικής</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Αναζήτηση</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Εμφάνιση ετικετών</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Προεπιλεγμένη</string>
   <string name="morphe_view_count_entry_show">Εμφάνιση</string>
   <string name="morphe_view_count_entry_hide">Απόκρυψη</string>
+  <string name="morphe_hide_feed_post_username_title">Απόκρυψη ονομάτων χρηστών στα feeds</string>
+  <string name="morphe_hide_feed_post_username_summary">Απόκρυψη του ονόματος χρήστη και της ηλικίας της ανάρτησης στην κεφαλίδα των αναρτήσεων στα feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Απόκρυψη avatar χρηστών στα feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Απόκρυψη του avatar του χρήστη στην κεφαλίδα των αναρτήσεων στα feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Απόκρυψη εικονιδίων subreddit στις ροές</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Απόκρυψη του εικονιδίου subreddit στην κεφαλίδα των αναρτήσεων στις ροές</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Απόκρυψη insignίων mod στις ροές</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Απόκρυψη insignίων διαχειριστών και admin στην κεφαλίδα των αναρτήσεων στις ροές</string>
+  <string name="morphe_hide_feed_post_header_title">Απόκρυψη κεφαλίδας publicación στις ροές subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Απόκρυψη ολόκληρης της κεφαλίδας, συμπεριλαμβανομένου του κουμπιού μενού, σε δημοσιεύσεις που εμφανίζουν τον συγγραφέα, όπως στις ροές subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Απόκρυψη κουμπιού «Βραβείο»</string>
   <string name="morphe_hide_post_award_button_summary">Κρύβει το κουμπί Βραβείου σε δημοσιεύσεις και σχόλια</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Απάντηση σε πλήρη οθόνη</string>
   <string name="morphe_full_screen_reply_summary">Οι απαντήσεις ανοίγουν στον παλαιότερο επεξεργαστή πλήρους οθόνης, ο οποίος εμφανίζει το σχόλιο στο οποίο απαντάτε. Πατήστε «Παράθεση» από κάτω για να παραθέσετε ολόκληρο το σχόλιο ή επιλέξτε μέρος αυτού για να το παραθέσετε. Η τοποθέτηση εικόνας δεν είναι διαθέσιμη εκεί</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Λήψιμο μέσω του κουμπιού Repost</string>
-  <string name="morphe_repost_button_download_summary">Το κουμπί Repost παρακάτω στις αναρτήσεις κατεβάζει την εικόνα, το βίντεο ή το στοιχείο της γκαλερί με ένα μόνο πάτημα. Το Repost παραμένει επίσης στο μενού Κοινοποίησης</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Πρώτο γρήγορο κουμπί</string>
+  <string name="morphe_quick_button_1_summary">Το πρώτο από τα δύο κουμπιά μετά το κουμπί σχολιασμού, το οποίο στην εφαρμογή είναι η Αναδημοσίευση</string>
+  <string name="morphe_quick_button_2_title">Δεύτερο γρήγορο κουμπί</string>
+  <string name="morphe_quick_button_2_summary">Το δεύτερο από τα δύο κουμπιά μετά το κουμπί σχολιασμού, το οποίο στην εφαρμογή είναι η Κοινοποίηση</string>
+  <string name="morphe_quick_button_entry_none">Κανένα (απόκρυψη)</string>
+  <string name="morphe_quick_button_entry_repost">Αναδημοσίευση</string>
+  <string name="morphe_quick_button_entry_share">Κοινοποίηση</string>
+  <string name="morphe_quick_button_entry_download">Λήψη</string>
+  <string name="morphe_quick_button_entry_copy_link">Αντιγραφή συνδέσμου</string>
+  <string name="morphe_quick_button_entry_copy_text">Αντιγραφή κειμένου</string>
+  <string name="morphe_quick_button_entry_award">Απονομησία</string>
+  <string name="morphe_quick_button_entry_save">Αποθήκευση</string>
+  <string name="morphe_quick_button_entry_follow">Ακολουθήστε τη δημοσίευση</string>
+  <string name="morphe_quick_button_entry_hide">Απόκρυψη</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Απενεργοποίηση αναδυόμενου παραθύρου στη λήψη στιγμιότυπου οθόνης</string>
   <string name="morphe_disable_screenshot_popup_summary">Απενεργοποιεί το αναδυόμενο παράθυρο που εμφανίζεται κατά τη λήψη στιγμιότυπου της οθόνης</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Αποδέχεται αυτόματα την προειδοποίηση για περιεχόμενο ενηλίκων κατά το άνοιγμα μιας ανάρτησης 18+. Απαιτείται το περιεχόμενο ενηλίκων να είναι ενεργοποιημένο στις ρυθμίσεις του Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Αφαίρεση του διαλόγου \"Προτεινόμενη Ειδοποίηση\"</string>
   <string name="morphe_remove_notification_dialog_summary">Απορρίπτει αυτόματα το παράθυρο διαλόγου υποδείξεων ειδοποιήσεων κατά την επίσκεψη σε ένα subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Απενεργοποίηση μόνιμα του περιεχομένου NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Απενεργοποιεί το περιεχόμενο NSFW και τα αποτελέσματα αναζήτησης NSFW για όλους τους λογαριασμούς και την ανώνυμη περιήγηση. Αυτό δεν μπορεί να αναιρεθεί</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Το περιεχόμενο NSFW και τα αποτελέσματα αναζήτησης NSFW θα απενεργοποιηθούν για όλους τους λογαριασμούς και την ανώνυμη περιήγηση.
+
+Αυτό δεν μπορεί να απενεργοποιηθεί μέσα από την εφαρμογή. Μόνο η εκκαθάριση των δεδομένων της εφαρμογής το αναιρεί."</string>
+  <string name="morphe_nsfw_blocked_title">Το περιεχόμενο NSFW είναι μόνιμα απενεργοποιημένο</string>
+  <string name="morphe_nsfw_blocked_message">Αυτό το περιεχόμενο δεν είναι διαθέσιμο επειδή το περιεχόμενο NSFW είναι μόνιμα απενεργοποιημένο.</string>
   <string name="morphe_remove_nsfw_dialog_title">Αφαίρεση διαλόγου προειδοποίησης \"NSFW\"</string>
   <string name="morphe_remove_nsfw_dialog_summary">Αποδέχεται αυτόματα την προειδοποίηση περιεχομένου NSFW κατά την επίσκεψη σε ένα subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Κύριο)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Δευτερεύον)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Τρίτο)</string>
+  <string name="morphe_theme_wallpaper_title">Χρήση χρωμάτων ταπετσαρίας</string>
+  <string name="morphe_theme_wallpaper_summary_off">Ορίστε τα φόντα και το χρώμα έμφασης σε χρώματα από την ταπετσαρία σας</string>
+  <string name="morphe_theme_wallpaper_summary_on">Τα χρώματα του θέματος ακολουθούν την ταπετσαρία σας</string>
+  <string name="morphe_theme_wallpaper_applied">Το θέμα ορίστηκε στα χρώματα της ταπετσαρίας σας</string>
+  <string name="morphe_theme_material_you_strength_title">Ένταση χρώματος Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Φωτεινό</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Μεσαίο</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Ζωντανό</string>
   <string name="morphe_theme_entry_dark_pink">Σκούρο ροζ</string>
   <string name="morphe_theme_entry_dark_blue">Σκούρο μπλε</string>
   <string name="morphe_theme_entry_dark_green">Σκούρο πράσινο</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ανοιχτό πορτοκαλί</string>
   <string name="morphe_theme_entry_light_red">Ανοιχτό κόκκινο</string>
   <string name="morphe_theme_accent_title">Χρώμα έμφασης</string>
+  <string name="morphe_theme_accent_summary">Σύνδεσμοι, αναδειgnięσεις, upvotes και γεμισμένα κουμπιά</string>
   <string name="morphe_theme_accent_color_title">Προσαρμοσμένο χρώμα έμφασης</string>
   <string name="morphe_theme_accent_color_summary">Χρώμα συνδέσμων, επισημάνσεων, του πορτοκαλί χρώματος των upvote και των γεμισμένων κουμπιών</string>
-  <string name="morphe_theme_dark_title">Φόντο σκούρου θέματος</string>
+  <string name="morphe_theme_dark_title">Σκούρο θέμα: κύριο φόντο</string>
+  <string name="morphe_theme_dark_summary">Πίσω από feeds, αναρτήσεις και σχόλια</string>
   <string name="morphe_theme_dark_color_title">Προσαρμοσμένο σκοτεινό φόντο</string>
   <string name="morphe_theme_dark_color_summary">Χρώμα φόντου του σκούρου θέματος</string>
-  <string name="morphe_theme_dark_secondary_title">Δευτερεύον φόντο σκοτεινού θέματος</string>
+  <string name="morphe_theme_dark_secondary_title">Σκούρο θέμα: πλαίσια και κουμπιά</string>
+  <string name="morphe_theme_dark_secondary_summary">Πεδίο αναζήτησης, κουμπιά, κάρτες και άλλα υπερυψωμένα πλαίσια</string>
   <string name="morphe_theme_dark_secondary_color_title">Προσαρμοσμένο σκοτεινό δευτερεύον φόντο</string>
   <string name="morphe_theme_dark_secondary_color_summary">Πεδίο αναζήτησης, κουμπιά και υπερυψωμένα πλαίσια του σκοτεινού θέματος</string>
-  <string name="morphe_theme_light_title">Φόντο φωτεινού θέματος</string>
+  <string name="morphe_theme_light_title">Φως θέμα: κύριο φόντο</string>
+  <string name="morphe_theme_light_summary">Πίσω από τα feeds, τις αναρτήσεις και τα σχόλια</string>
   <string name="morphe_theme_light_color_title">Προσαρμοσμένο φωτεινό φόντο</string>
   <string name="morphe_theme_light_color_summary">Χρώμα φόντου του φωτεινού θέματος</string>
-  <string name="morphe_theme_light_secondary_title">Δευτερεύον φόντο ανοιχτού θέματος</string>
+  <string name="morphe_theme_light_secondary_title">Φως θέμα: πλαίσια και κουμπιά</string>
+  <string name="morphe_theme_light_secondary_summary">Πεδίο αναζήτησης, κουμπιά, κάρτες και άλλα προεξέχοντα πλαίσια</string>
   <string name="morphe_theme_light_secondary_color_title">Προσαρμοσμένο ανοιχτό δευτερεύον φόντο</string>
   <string name="morphe_theme_light_secondary_color_summary">Πεδίο αναζήτησης, κουμπιά και υπερυψωμένα πλαίσια του ανοιχτόχρωμου θέματος</string>
   <string name="morphe_theme_logo_title">Χρωματίστε το λογότυπο του Reddit</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Els extrems són totalment arrodonits</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Els extrems tenen cantonades arrodonides</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botó de cerca</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">La cerca és un botó rounding al costat de la barra de navegació en telèfons. Per posar-la dins de la barra, afegeix \"Cerca\" a \"Edita la barra de navegació\"</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">La cerca és un botó rodó al costat de la barra de navegació, o sota el raïl lateral en tabletes. Per posar-lo dins de la barra, afegeix Cerca en Edita la barra de navegació</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">La cerca és a la part superior d\'Inici</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Cercar</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostra les etiquetes</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Per defecte</string>
   <string name="morphe_view_count_entry_show">Mostrar</string>
   <string name="morphe_view_count_entry_hide">Ocultar</string>
+  <string name="morphe_hide_feed_post_username_title">Ocultar noms d\'usuari als feeds</string>
+  <string name="morphe_hide_feed_post_username_summary">Oculta el nom d\'usuari i l\'antiguitat de la publicació al capçallet de les publicacions dels feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Ocultar avatars d\'usuari als feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Oculta l\'avatar de l\'usuari al capçallet de les publicacions dels feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Oculta les icones de subreddit als feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Oculta la icona de subreddit al capçalet de les publicacions dels feeds</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Oculta les insígnies de moderador als feeds</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Oculta les insígnies de moderador i d\'administrador al capçalet de les publicacions dels feeds</string>
+  <string name="morphe_hide_feed_post_header_title">Oculta el capçallet de la publicació als feeds de subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Oculta tot el capçallet, inclòs el botó del menú, de les publicacions que mostren l\'autor, com ara als feeds de subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ocultar el botó de Premi</string>
   <string name="morphe_hide_post_award_button_summary">Amaga el botó de Premi en publicacions i comentaris</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Resposta a pantalla completa</string>
   <string name="morphe_full_screen_reply_summary">Les respostes s\'obren en l\'editor de pantalla completa antic, que mostra el comentari al qual estàs responent. Toca Cita a sota per citar tot el comentari, o selecciona una part per citar-la. El retall d\'imatges no està disponible allà</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Descargues del botó de Repostejar</string>
-  <string name="morphe_repost_button_download_summary">El botó de Repostejar a continuació descarrega la imatge, el vídeo o l\'element de la galeria amb un sol toc. L\'opció Repostejar encara és available al menú de Compartir</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Primer botó ràpid</string>
+  <string name="morphe_quick_button_1_summary">El primer dels dos botons després del botó de comentari, que a l\'app és Repostar</string>
+  <string name="morphe_quick_button_2_title">Segon botó ràpid</string>
+  <string name="morphe_quick_button_2_summary">El segon dels dos botons després del botó de comentari, que a l\'app és Compartir</string>
+  <string name="morphe_quick_button_entry_none">Cap (ocultar)</string>
+  <string name="morphe_quick_button_entry_repost">Republicar</string>
+  <string name="morphe_quick_button_entry_share">Compartir</string>
+  <string name="morphe_quick_button_entry_download">Descàrrega</string>
+  <string name="morphe_quick_button_entry_copy_link">Copiar l\'enllaç</string>
+  <string name="morphe_quick_button_entry_copy_text">Copiar el text</string>
+  <string name="morphe_quick_button_entry_award">Premi</string>
+  <string name="morphe_quick_button_entry_save">Desar</string>
+  <string name="morphe_quick_button_entry_follow">Seguir la publicació</string>
+  <string name="morphe_quick_button_entry_hide">Ocultar</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desactivar la finestra emergent de captures de pantalla</string>
   <string name="morphe_disable_screenshot_popup_summary">Desactiva la finestra emergent que apareix quan es fa una captura de pantalla</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Accepta automàticament l\'advertència de contingut per adults en obrir una publicació +18. Requereix que el contingut per adults estigui habilitat a la configuració de Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Elimina el diàleg de suggeriment de notificació</string>
   <string name="morphe_remove_notification_dialog_summary">Descarta automàticament el diàleg de suggeriment de notificació quan visites un subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Desactiva permanentment el contingut NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Desactiva el contingut NSFW i els resultats de cerca NSFW per a tots els comptes i la navegació anònima. Això no es pot desfer</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"El contingut NSFW i els resultats de cerca NSFW es desactivaran per a tots els comptes i la navegació anònima.
+
+Això no es pot desactivar des de l'aplicació. Només es pot desfer esborrant les dades de l'aplicació."</string>
+  <string name="morphe_nsfw_blocked_title">El contingut NSFW està desactivat permanentment</string>
+  <string name="morphe_nsfw_blocked_message">Aquest contingut no està disponible perquè el contingut NSFW està desactivat permanentment.</string>
   <string name="morphe_remove_nsfw_dialog_title">Elimina el diàleg d\'advertència NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Accepta automàticament l\'avís de contingut NSFW quan visites un subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primari)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Secundari)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Terciari)</string>
+  <string name="morphe_theme_wallpaper_title">Utilitza els colors del fons de pantalla</string>
+  <string name="morphe_theme_wallpaper_summary_off">Establix els fons i el color d\'accent amb colors del teu fons de pantalla</string>
+  <string name="morphe_theme_wallpaper_summary_on">Els colors del tema segueixen el teu fons de pantalla</string>
+  <string name="morphe_theme_wallpaper_applied">Tema establert amb els colors del teu fons de pantalla</string>
+  <string name="morphe_theme_material_you_strength_title">Intensitat del color de Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Clar</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Mitjà</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Viu</string>
   <string name="morphe_theme_entry_dark_pink">Rosa fosc the</string>
   <string name="morphe_theme_entry_dark_blue">Blau fosc</string>
   <string name="morphe_theme_entry_dark_green">Verd fosc</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Taronja clar</string>
   <string name="morphe_theme_entry_light_red">Vermell clar</string>
   <string name="morphe_theme_accent_title">Color d\'accent</string>
+  <string name="morphe_theme_accent_summary">Enllaços, resaltats, vots positius i botons omplits</string>
   <string name="morphe_theme_accent_color_title">Color d\'accent personalitzat</string>
   <string name="morphe_theme_accent_color_summary">Color dels enllaços, ressalts, el taronja de vots positius i els botons omplits</string>
-  <string name="morphe_theme_dark_title">Fons del tema fosc</string>
+  <string name="morphe_theme_dark_title">Tema fosc: fons principal</string>
+  <string name="morphe_theme_dark_summary">Darrere dels feeds, publicacions i comentaris</string>
   <string name="morphe_theme_dark_color_title">Fons fosc personalitzat</string>
   <string name="morphe_theme_dark_color_summary">Color de fons del tema fosc</string>
-  <string name="morphe_theme_dark_secondary_title">Fons secundari del tema fosc</string>
+  <string name="morphe_theme_dark_secondary_title">Tema fosc: quadres i botons</string>
+  <string name="morphe_theme_dark_secondary_summary">Camp de cerca, botons, targetes i altres quadres en relleu</string>
   <string name="morphe_theme_dark_secondary_color_title">Fons secundari fosc personalitzat</string>
   <string name="morphe_theme_dark_secondary_color_summary">Camp de cerca, botons i caixes ressaltades del tema fosc</string>
-  <string name="morphe_theme_light_title">Fons del tema clar</string>
+  <string name="morphe_theme_light_title">Tema clar: fons principal</string>
+  <string name="morphe_theme_light_summary">Darrere dels feeds, publicacions i comentaris</string>
   <string name="morphe_theme_light_color_title">Fons clar personalitzat</string>
   <string name="morphe_theme_light_color_summary">Color de fons del tema clar</string>
-  <string name="morphe_theme_light_secondary_title">Fons secundari del tema clar</string>
+  <string name="morphe_theme_light_secondary_title">Tema clar: caixes i botons</string>
+  <string name="morphe_theme_light_secondary_summary">Camp de cerca, botons, targetes i altres caixes ressaltades</string>
   <string name="morphe_theme_light_secondary_color_title">Fons secundari clar personalitzat</string>
   <string name="morphe_theme_light_secondary_color_summary">Camp de cerca, botons i caixes en relieve del tema clar</string>
   <string name="morphe_theme_logo_title">Coloreja el logotip de Reddit</string>

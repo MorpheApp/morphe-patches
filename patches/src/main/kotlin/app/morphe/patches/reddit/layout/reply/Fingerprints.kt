@@ -73,9 +73,34 @@ private object ButtonStyleToStringFingerprint : Fingerprint(
 )
 
 /**
- * Creates the button styles. toString returns "Secondary" for the style with id 7.
+ * Creates the button styles. toString returns "Secondary" for the style with id 6.
+ * 2026.49.0+
  */
 internal object ButtonStyleSecondaryFingerprint : Fingerprint(
+    classFingerprint = ButtonStyleToStringFingerprint,
+    name = "<clinit>",
+    filters = listOf(
+        literal(6),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            name = "<init>",
+            parameters = listOf("I"),
+            location = MatchAfterWithin(5)
+        ),
+        fieldAccess(
+            opcode = Opcode.SPUT_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Creates the button styles. toString returns "Secondary" for the style with id 7.
+ * Before 2026.49.0, which removed the Brand style.
+ */
+internal object ButtonStyleSecondaryLegacyFingerprint : Fingerprint(
     classFingerprint = ButtonStyleToStringFingerprint,
     name = "<clinit>",
     filters = listOf(

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">两端完全圆润</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">两端具有圆角</string>
   <string name="morphe_glass_navigation_bar_search_button_title">搜索按钮</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">在手机上，搜索是一个位于导航栏旁边的圆形按钮。要将其放入栏内，请在“编辑导航栏”中添加“搜索”</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">搜索是一个位于导航栏旁边的圆形按钮，或者在平板电脑上位于侧轨下方。要将其放入导航栏中，请在“编辑导航栏”中添加“搜索”</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">搜索位于首页顶部</string>
   <string name="morphe_glass_navigation_bar_search_button_label">搜索</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">显示标签</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">默认</string>
   <string name="morphe_view_count_entry_show">显示</string>
   <string name="morphe_view_count_entry_hide">隐藏</string>
+  <string name="morphe_hide_feed_post_username_title">在动态中隐藏用户名</string>
+  <string name="morphe_hide_feed_post_username_summary">隐藏动态中帖子头部的用户名和发布时间</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">在动态中隐藏用户头像</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">隐藏动态中帖子头部的用户头像</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">在 Feed 中隐藏 subreddit 图标</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">隐藏 Feed 中帖子顶部的 subreddit 图标</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">在 Feed 中隐藏版主徽章</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">隐藏 Feed 中帖子顶部的版主和管理员徽章</string>
+  <string name="morphe_hide_feed_post_header_title">在 subreddit Feed 中隐藏帖子页眉</string>
+  <string name="morphe_hide_feed_post_header_summary">隐藏显示作者的帖子的整个页眉，包括菜单按钮，例如在 subreddit feed 中</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">隐藏奖励按钮</string>
   <string name="morphe_hide_post_award_button_summary">隐藏帖子和评论上的奖励按钮</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">全屏回复</string>
   <string name="morphe_full_screen_reply_summary">回复将在旧版全屏编辑器中打开，其中会显示您正在回复的评论。点击其下方的“引用”可引用整个评论，或选择部分内容进行引用。该编辑器不支持图像裁剪</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">转发按钮下载</string>
-  <string name="morphe_repost_button_download_summary">帖子下方的转发按钮可通过一次点击下载图片、视频或相册项目。转发功能仍然保留在分享菜单中</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">第一个快速按钮</string>
+  <string name="morphe_quick_button_1_summary">评论按钮后的两个按钮中的第一个，在应用中为“转发”</string>
+  <string name="morphe_quick_button_2_title">第二个快速按钮</string>
+  <string name="morphe_quick_button_2_summary">评论按钮后的两个按钮中的第二个，在应用中为“分享”</string>
+  <string name="morphe_quick_button_entry_none">无 (隐藏)</string>
+  <string name="morphe_quick_button_entry_repost">转发</string>
+  <string name="morphe_quick_button_entry_share">分享</string>
+  <string name="morphe_quick_button_entry_download">下载</string>
+  <string name="morphe_quick_button_entry_copy_link">复制链接</string>
+  <string name="morphe_quick_button_entry_copy_text">复制文本</string>
+  <string name="morphe_quick_button_entry_award">赠送奖赏</string>
+  <string name="morphe_quick_button_entry_save">保存</string>
+  <string name="morphe_quick_button_entry_follow">关注帖子</string>
+  <string name="morphe_quick_button_entry_hide">隐藏</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">禁用截图弹窗</string>
   <string name="morphe_disable_screenshot_popup_summary">禁用在截屏时出现的弹窗</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">在打开 18+ 帖子时自动接受成人内容警告。要求在 Reddit 设置中启用成人内容</string>
   <string name="morphe_remove_notification_dialog_title">移除通知建议对话框</string>
   <string name="morphe_remove_notification_dialog_summary">在访问subreddit时自动关闭通知建议对话框</string>
+  <string name="morphe_permanently_disable_nsfw_title">永久禁用 NSFW 内容</string>
+  <string name="morphe_permanently_disable_nsfw_summary">为所有账号和匿名浏览禁用 NSFW 内容及 NSFW 搜索结果。此操作无法撤销</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"所有账号和匿名浏览将禁用 NSFW 内容及 NSFW 搜索结果。
+
+此项设置无法在应用内关闭。只有清除应用数据才能撤销此操作。"</string>
+  <string name="morphe_nsfw_blocked_title">NSFW 内容已被永久禁用</string>
+  <string name="morphe_nsfw_blocked_message">由于 NSFW 内容已被永久禁用，该内容不可用。</string>
   <string name="morphe_remove_nsfw_dialog_title">移除 NSFW 警告对话框</string>
   <string name="morphe_remove_nsfw_dialog_summary">访问 subreddit 时自动接受 NSFW 内容警告</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (主色)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (次要)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (第三色)</string>
+  <string name="morphe_theme_wallpaper_title">使用壁纸颜色</string>
+  <string name="morphe_theme_wallpaper_summary_off">将背景和强调色设置为来自壁纸的颜色</string>
+  <string name="morphe_theme_wallpaper_summary_on">主题颜色随壁纸而变</string>
+  <string name="morphe_theme_wallpaper_applied">主题已设置为您的壁纸颜色</string>
+  <string name="morphe_theme_material_you_strength_title">Material You 颜色强度</string>
+  <string name="morphe_theme_material_you_strength_entry_light">浅色</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">中等</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">鲜艳</string>
   <string name="morphe_theme_entry_dark_pink">深粉色</string>
   <string name="morphe_theme_entry_dark_blue">深蓝色</string>
   <string name="morphe_theme_entry_dark_green">深绿色</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">浅橙色</string>
   <string name="morphe_theme_entry_light_red">浅红色</string>
   <string name="morphe_theme_accent_title">强调色</string>
+  <string name="morphe_theme_accent_summary">链接、高亮、赞成票和填充按钮</string>
   <string name="morphe_theme_accent_color_title">自定义强调色</string>
   <string name="morphe_theme_accent_color_summary">链接、高亮、点赞橙色和填充按钮的颜色</string>
-  <string name="morphe_theme_dark_title">深色主题背景</string>
+  <string name="morphe_theme_dark_title">深色主题：主背景</string>
+  <string name="morphe_theme_dark_summary">馈送、帖子和评论的背景</string>
   <string name="morphe_theme_dark_color_title">自定义深色背景</string>
   <string name="morphe_theme_dark_color_summary">深色主题的背景颜色</string>
-  <string name="morphe_theme_dark_secondary_title">深色主题次级背景</string>
+  <string name="morphe_theme_dark_secondary_title">深色主题：方框和按钮</string>
+  <string name="morphe_theme_dark_secondary_summary">搜索字段、按钮、卡片和其他凸起方框</string>
   <string name="morphe_theme_dark_secondary_color_title">自定义深色次级背景</string>
   <string name="morphe_theme_dark_secondary_color_summary">深色主题的搜索字段、按钮和凸起框</string>
-  <string name="morphe_theme_light_title">浅色主题背景</string>
+  <string name="morphe_theme_light_title">浅色主题：主背景</string>
+  <string name="morphe_theme_light_summary">在信息流、帖子和评论之后</string>
   <string name="morphe_theme_light_color_title">自定义浅色背景</string>
   <string name="morphe_theme_light_color_summary">浅色主题的背景颜色</string>
-  <string name="morphe_theme_light_secondary_title">浅色主题次级背景</string>
+  <string name="morphe_theme_light_secondary_title">浅色主题：方框和按钮</string>
+  <string name="morphe_theme_light_secondary_summary">搜索字段、按钮、卡片和其他凸起方框</string>
   <string name="morphe_theme_light_secondary_color_title">自定义浅色次级背景</string>
   <string name="morphe_theme_light_secondary_color_summary">浅色主题的搜索字段、按钮和凸起框</string>
   <string name="morphe_theme_logo_title">为 Reddit 标志着色</string>

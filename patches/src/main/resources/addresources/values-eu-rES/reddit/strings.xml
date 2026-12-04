@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Muturrek guztiz biribildu</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Muturrek ertain borobilak dituzte</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Bilatu botoia</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Bilaketa telefonoetan nabigazio-barraren ondoan dagoen botoi zirkulartsu bat da. Barraztik sartzeko, gehitu Bilaketa Nabigazio-barra editatu atalean</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Bilaketa nabigazio-barrutarik ondo dagoen botoi birrutsoko bat da, edo tabletetan, albo-barrutarik azpian. Barrutarik barruan jartzeko, gehitu Bilaketa Nabigazio-barra Editatu atalean</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Bilaketa Home-ren goiko aldean dago</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Bilatu</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Labelak erakutsi</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Lehenetsia</string>
   <string name="morphe_view_count_entry_show">Erakutsi</string>
   <string name="morphe_view_count_entry_hide">Ezkutatu</string>
+  <string name="morphe_hide_feed_post_username_title">Ezagutze-izenak ezkutatu feed-etan tackles</string>
+  <string name="morphe_hide_feed_post_username_summary">Feed-etako postuen goiburuan ezagutze-izena eta postuen antigutnea ezkutatzen ditu</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Erabiltzaileen avatarrak ezkutatu feed-etan</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Feed-etako postuen goiburuan erabiltzailearen avatara ezkutatzen du</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Ezkutatu subreddit-en ikonoak feed-etan</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Feed-etan, postuen goiburuan subreddit-en ikonoa ezkutatzen du</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Ezkutatu mod-insigniak feed-etan</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Feed-etan, postuen goiburuan moderadore eta administratzaile insigniak ezkutatzen ditu</string>
+  <string name="morphe_hide_feed_post_header_title">Ezkutatu postuaren goiburua subreddit feed-etan</string>
+  <string name="morphe_hide_feed_post_header_summary">Postuen goiburua osoa ezkutatzen du, menu-botona barne, egitasuna erakutsi duten postuetan, subreddit feed-etan bezalakoetan</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ezkutatu Saria botoia</string>
   <string name="morphe_hide_post_award_button_summary">Postak eta komentarioetan Saria botoia ezagutua utzi</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Erantzun pantaila osoan</string>
   <string name="morphe_full_screen_reply_summary">Erantzunak pantaila osoko editore zaharkendutzean irekitzen dira, eta horrek erantzun ari dizuon komentaria erakusten du. Tapatu azpiako Aizpatu botoia komentario osoa aizpatzeko, edo parte bat hautatu hori aizpatzeko. Irudien mozketa ez dago horretan eskuragarri</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Berpostatu botoiak deskargatzen ditu</string>
-  <string name="morphe_repost_button_download_summary">Beheko Berpostatu botoiak irudia, bideoa edo galeria-elementua deskargatzen ditu ukitze bakarrekin. Berpostatua Partaitu menuan dago oraindik</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Lehen botoi azkarra</string>
+  <string name="morphe_quick_button_1_summary">Komentario botoiaren ondorengo bi botoietako lehena, aplikazioan Berrespain botoia dena</string>
+  <string name="morphe_quick_button_2_title">Bigarren botoi azkarra</string>
+  <string name="morphe_quick_button_2_summary">Komentario botoiaren ondorengo bi botoietako bigarrena, aplikazioan Partekatu botoia dena</string>
+  <string name="morphe_quick_button_entry_none">Ezik (ezkutuko)</string>
+  <string name="morphe_quick_button_entry_repost">Berrespartu</string>
+  <string name="morphe_quick_button_entry_share">Partekatu</string>
+  <string name="morphe_quick_button_entry_download">Deskargatu</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopiatu esteka</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopiatu testua</string>
+  <string name="morphe_quick_button_entry_award">Sariatu</string>
+  <string name="morphe_quick_button_entry_save">Gorde</string>
+  <string name="morphe_quick_button_entry_follow">Jarraitu postua</string>
+  <string name="morphe_quick_button_entry_hide">Ezkutatu</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
   <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ post bat irekitzean helduen edukizko ohartupena automatikoki onartzen du. Reddit-en konfigurazioan helduen edukizkoa aktibatuta izatea behar du</string>
   <string name="morphe_remove_notification_dialog_title">Kendu jakinarazpen-iradokizunaren elkarrizketa-koadroa</string>
   <string name="morphe_remove_notification_dialog_summary">Jakinarazpen-iradokizunaren elkarrizketa automatikoki ixten du subreddit bat bisitatzean</string>
+  <string name="morphe_permanently_disable_nsfw_title">Desgaitu betirako NSFW edukia</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Desgaitzen du NSFW edukia eta NSFW bilaketen emaitzak kontu guztirako eta aipatze gabeko arakastan. Ezin da honi bide atzera egin</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW edukia eta NSFW bilaketen emaitzak desgaituko dira kontu guztirako eta aipatze gabeko arakastan.
+
+Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo egiten du."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW edukia betirako desgaituta dago</string>
+  <string name="morphe_nsfw_blocked_message">Eduki hau eskuragarri ez da, NSFW edukia betirako desgaituta dagoelako.</string>
   <string name="morphe_remove_nsfw_dialog_title">Kendu NSFW ohartarazpen elkarrizketa-koadroa</string>
   <string name="morphe_remove_nsfw_dialog_summary">NSFW edukiaren abisua automatikoki onartzen du subreddit bat bisitatzean</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primaria)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Sekundaria)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Terziaria)</string>
+  <string name="morphe_theme_wallpaper_title">Erabili hormigoi-paperaren koloreak</string>
+  <string name="morphe_theme_wallpaper_summary_off">Kokoak eta kolore nabarmena zure hormigoi-paperreko koloreetan konfiguratu</string>
+  <string name="morphe_theme_wallpaper_summary_on">Temaren koloreak zure hormigoi-paperrari jarraitzen dio</string>
+  <string name="morphe_theme_wallpaper_applied">Tema zure hormigoi-paperraren koloreetan konfiguratuta dago</string>
+  <string name="morphe_theme_material_you_strength_title">Material You kolore-indarra</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Argia</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Erdi</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Bibatsu</string>
   <string name="morphe_theme_entry_dark_pink">ArtoDate pink</string>
   <string name="morphe_theme_entry_dark_blue">Urdin iluna</string>
   <string name="morphe_theme_entry_dark_green">Berde iluna</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Laranja argia</string>
   <string name="morphe_theme_entry_light_red">Gorri argia</string>
   <string name="morphe_theme_accent_title">Azentu kolorea</string>
+  <string name="morphe_theme_accent_summary">Estekak, nabarmenduak, botoi positiboak eta botoi betetakoak</string>
   <string name="morphe_theme_accent_color_title">Azentu-kolore pertsonalizatua</string>
   <string name="morphe_theme_accent_color_summary">Estekien, nabarmenen, botoi positiboen laranja kolorearen eta botoi betetuen kolorea</string>
-  <string name="morphe_theme_dark_title">Gai ilunaren atzeko planoa</string>
+  <string name="morphe_theme_dark_title">Gaia iluna: atzeko plano nagusia</string>
+  <string name="morphe_theme_dark_summary">Feed-en, postuen eta komentarioen atzean</string>
   <string name="morphe_theme_dark_color_title">Atzeko plano iluna pertsonalizatua</string>
   <string name="morphe_theme_dark_color_summary">Gai ilunaren atzeko planoaren kolorea</string>
-  <string name="morphe_theme_dark_secondary_title">Gai iluneko atzeko plano segundarioa</string>
+  <string name="morphe_theme_dark_secondary_title">Gaia iluna: kaxa eta botoiak</string>
+  <string name="morphe_theme_dark_secondary_summary">Bilaketa-eremua, botoiak, txartelak eta beste kaxa altzagarriak</string>
   <string name="morphe_theme_dark_secondary_color_title">Atzeko plano ilun segundario pertsonalizatua</string>
   <string name="morphe_theme_dark_secondary_color_summary">Gai iluneko bilaketa-erokia, botoiak eta kaxa nabarmenduak</string>
-  <string name="morphe_theme_light_title">Gai argiaren atzeko planoa</string>
+  <string name="morphe_theme_light_title">Gaia argia: atzeko plano nagusia</string>
+  <string name="morphe_theme_light_summary">Feed-en, post-en eta komentarioen atzean</string>
   <string name="morphe_theme_light_color_title">Atzeko plano argi pertsonalizatua</string>
   <string name="morphe_theme_light_color_summary">Gai argiaren atzeko planoaren kolorea</string>
-  <string name="morphe_theme_light_secondary_title">Gai argiko atzeko plano segundarioa</string>
+  <string name="morphe_theme_light_secondary_title">Tema argia: kaxa eta botoiak</string>
+  <string name="morphe_theme_light_secondary_summary">Bilaketa-eredua, botoiak, txartelak eta beste kaxa altxatuta batzuk</string>
   <string name="morphe_theme_light_secondary_color_title">Atzeko plano argi segundario pertsonalizatua</string>
   <string name="morphe_theme_light_secondary_color_summary">Tema argiko bilatzaile-eremua, botoiak eta kaxa nabarmenak</string>
   <string name="morphe_theme_logo_title">Colorea Reddit logoa</string>

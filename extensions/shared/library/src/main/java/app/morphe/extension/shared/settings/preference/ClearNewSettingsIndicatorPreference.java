@@ -44,16 +44,12 @@ public class ClearNewSettingsIndicatorPreference extends Preference {
     @Override
     protected void onClick() {
         try {
-            CustomDialog.create(getContext(),
-                    str("morphe_settings_new_indicator_clear_dialog_title"),
-                    str("morphe_settings_new_indicator_clear_dialog_message"),
-                    null,
-                    null,
-                    this::clear,
-                    () -> { },
-                    null,
-                    null,
-                    true).first.show();
+            new CustomDialog.Builder(getContext())
+                    .setTitle(str("morphe_settings_new_indicator_clear_dialog_title"))
+                    .setMessage(str("morphe_settings_new_indicator_clear_dialog_message"))
+                    .setOkButton(this::clear)
+                    .setCancelButton()
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "onClick failure", ex);
         }

@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -73,20 +72,12 @@ public class VideoEffectCustomEffectsPreference extends Preference {
     private void showEffectsDialog() {
         try {
             Context context = getContext();
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    getTitle() != null ? getTitle().toString() : "",
-                    null,
-                    null,
-                    str("morphe_settings_close"),
-                    () -> {},
-                    null,
-                    str("morphe_video_effects_custom_add"),
-                    () -> showEditDialog(null),
-                    true
-            );
-            Dialog dialog = dialogPair.first;
-            LinearLayout mainLayout = dialogPair.second;
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(getTitle() != null ? getTitle().toString() : "")
+                    .setOkButton(str("morphe_settings_close"))
+                    .setNeutralButton(str("morphe_video_effects_custom_add"), () -> showEditDialog(null))
+                    .build();
+            Dialog dialog = customDialog.getDialog();
 
             LinearLayout rows = new LinearLayout(context);
             rows.setOrientation(LinearLayout.VERTICAL);
@@ -95,17 +86,19 @@ public class VideoEffectCustomEffectsPreference extends Preference {
             addEffectRows(context, dialog, rows);
 
             // Before the dialog buttons.
-            mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+            customDialog.addContent(scrollView,
                     new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
             if (isDefaultEffectMissing()) {
-                Button restore = CustomDialog.createButton(context, dialog,
-                        str("morphe_video_effects_custom_restore"),
-                        this::restoreDefaultEffects, false, true);
+                Button restore = CustomDialog.createButton(context,
+                        str("morphe_video_effects_custom_restore"), () -> {
+                            restoreDefaultEffects();
+                            dialog.dismiss();
+                        });
                 LinearLayout.LayoutParams restoreParams = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp36);
                 restoreParams.setMargins(0, Dim.dp8, 0, 0);
-                mainLayout.addView(restore, mainLayout.getChildCount() - 1, restoreParams);
+                customDialog.addContent(restore, restoreParams);
             }
 
             dialog.show();
@@ -197,25 +190,19 @@ public class VideoEffectCustomEffectsPreference extends Preference {
     }
 
     private void confirmDelete(Context context, String name, Runnable onDeleted) {
-        CustomDialog.create(
-                context,
-                str("morphe_video_effects_custom_delete_title"),
-                str("morphe_video_effects_custom_delete_message", name),
-                null,
-                str("morphe_settings_delete"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_video_effects_custom_delete_title"))
+                .setMessage(str("morphe_video_effects_custom_delete_message", name))
+                .setOkButton(str("morphe_settings_delete"), () -> {
                     try {
                         deleteEffect(name);
                         onDeleted.run();
                     } catch (Exception ex) {
                         Logger.printException(() -> "Could not delete custom video effect", ex);
                     }
-                },
-                () -> {},
-                null,
-                null,
-                false
-        ).first.show();
+                })
+                .setCancelButton()
+                .show();
     }
 
     private void deleteEffect(String name) {

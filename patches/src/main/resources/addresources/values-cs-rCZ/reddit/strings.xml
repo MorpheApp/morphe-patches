@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Konce jsou zcela kulaté</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Konce mají zaoblené rohy</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Tlačítko Hledání</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Vyhledávání je kulaté tlačítko vedle navigační lišty v telefonech. Chcete-li jej umístit dovnitř lišty, přidejte Vyhledávání v Upravit navigační lištu</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Vyhledávání je kulaté tlačítko vedle navigační lišty, nebo u tabletů pod bočním panelem. Chcete-li jej umístit do lišty, přidejte Vyhledávání v položce Upravit navigační lištu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Hledání se nachází v horní části Domů</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Hledat</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Zobrazit popisky</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Výchozí</string>
   <string name="morphe_view_count_entry_show">Zobrazit</string>
   <string name="morphe_view_count_entry_hide">Skrýt</string>
+  <string name="morphe_hide_feed_post_username_title">Skrýt uživatelská jména v kanálech</string>
+  <string name="morphe_hide_feed_post_username_summary">Skryje uživatelské jméno a stáří příspěvku v záhlaví příspěvků v kanálech</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Skrýt avatary uživatelů v kanálech</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Skryje avatar uživatele v záhlaví příspěvků v kanálech</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Skrýt ikony subredditů ve feedech</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Skryje ikonu subredditu v záhlaví příspěvků ve feedech</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Skrýt odznaky moderátorů ve feedech</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Skryje odznaky moderátorů a administrátorů v záhlaví příspěvků ve feedech</string>
+  <string name="morphe_hide_feed_post_header_title">Skrýt záhlaví příspěvků v feedech subredditů</string>
+  <string name="morphe_hide_feed_post_header_summary">Skryje celou záhlaví, včetně tlačítka menu, u příspěvků, které zobrazují autora, například v feedech subredditů</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Skrýt tlačítko Odměna</string>
   <string name="morphe_hide_post_award_button_summary">Skryje tlačítko Odměna u příspěvků a komentářů</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Odpověď na celou obrazovku</string>
   <string name="morphe_full_screen_reply_summary">Odpovědi se otevírají ve starším editoru na celou obrazovku, který zobrazuje komentář, na který odpovídáte. Klepněte pod něj na Citovat pro citování celého komentáře, nebo vyberte jeho část pro citování pouze této části. Ořezávání obrázků zde není k dispozici</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Tlačítko Repost stahuje</string>
-  <string name="morphe_repost_button_download_summary">Tlačítko Repost pod příspěvky jedním klepnutím stahuje obrázek, video nebo položku galerie. Repost je stále k dispozici v menu Sdílet</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">První rychlé tlačítko</string>
+  <string name="morphe_quick_button_1_summary">První ze dvou tlačítek za tlačítkem pro komentář, což je v aplikaci Znovu sdílet</string>
+  <string name="morphe_quick_button_2_title">Druhé rychlé tlačítko</string>
+  <string name="morphe_quick_button_2_summary">Druhé ze dvou tlačítek za tlačítkem pro komentář, což je v aplikaci Sdílet</string>
+  <string name="morphe_quick_button_entry_none">Žádné (skrýt)</string>
+  <string name="morphe_quick_button_entry_repost">Znovu sdílet</string>
+  <string name="morphe_quick_button_entry_share">Sdílet</string>
+  <string name="morphe_quick_button_entry_download">Stáhnout</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopírovat odkaz</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopírovat text</string>
+  <string name="morphe_quick_button_entry_award">Odměnit</string>
+  <string name="morphe_quick_button_entry_save">Uložit</string>
+  <string name="morphe_quick_button_entry_follow">Sledovat příspěvek</string>
+  <string name="morphe_quick_button_entry_hide">Skrýt</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Zakázat vyskakovací okno pro screenshot</string>
   <string name="morphe_disable_screenshot_popup_summary">Zakáže vyskakovací okno, které se zobrazí při pořízení screenshotu</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automaticky potvrzuje varování o obsahu pro dospělé při otevírání příspěvku 18+. Vyžaduje, aby byl obsah pro dospělé povolen v nastavení Redditu</string>
   <string name="morphe_remove_notification_dialog_title">Odstranit dialogové okno s návrhem oznámení</string>
   <string name="morphe_remove_notification_dialog_summary">Automaticky zavře dialog s návrhy oznámení při návštěvě subredditu</string>
+  <string name="morphe_permanently_disable_nsfw_title">Trvale zakázat obsah NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Zakáže obsah NSFW a výsledky vyhledávání NSFW pro všechny účty i anonymní prohlížení. Tento krok nelze vrátit</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Obsah NSFW a výsledky vyhledávání NSFW budou zakázány pro všechny účty i anonymní prohlížení.
+
+V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vymazáním dat aplikace."</string>
+  <string name="morphe_nsfw_blocked_title">Obsah NSFW je trvale zakázán</string>
+  <string name="morphe_nsfw_blocked_message">Tento obsah není k dispozici, protože je obsah NSFW trvale zakázán.</string>
   <string name="morphe_remove_nsfw_dialog_title">Odstranit dialogové okno s upozorněním NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automaticky akceptuje upozornění na obsah NSFW při návštěvě subredditu</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (primární)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (sekundární)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (terciární)</string>
+  <string name="morphe_theme_wallpaper_title">Použít barvy tapety</string>
+  <string name="morphe_theme_wallpaper_summary_off">Nastavte pozadí a akcentní barvu podle barev vaší tapety</string>
+  <string name="morphe_theme_wallpaper_summary_on">Barvy motivu odpovídají vaší tapetě</string>
+  <string name="morphe_theme_wallpaper_applied">Motiv nastaven podle barev vaší tapety</string>
+  <string name="morphe_theme_material_you_strength_title">Intenzita barev Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Světlý</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Střední</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Živý</string>
   <string name="morphe_theme_entry_dark_pink">Tmavě růžová</string>
   <string name="morphe_theme_entry_dark_blue">Tmavě modrá</string>
   <string name="morphe_theme_entry_dark_green">Tmavě zelená</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Světle oranžová</string>
   <string name="morphe_theme_entry_light_red">Světle červená</string>
   <string name="morphe_theme_accent_title">Zvýrazněná barva</string>
+  <string name="morphe_theme_accent_summary">Odkazy, zvýraznění, hlasy nahoru a vyplněná tlačítka</string>
   <string name="morphe_theme_accent_color_title">Vlastní zvýrazněná barva</string>
   <string name="morphe_theme_accent_color_summary">Barva odkazů, zvýraznění, oranžové barvy pro hlasování nahoru a vyplněných tlačítek</string>
-  <string name="morphe_theme_dark_title">Pozadí tmavého motivu</string>
+  <string name="morphe_theme_dark_title">Tmavý režim: hlavní pozadí</string>
+  <string name="morphe_theme_dark_summary">Za feedy, příspěvky a komentáře</string>
   <string name="morphe_theme_dark_color_title">Vlastní tmavé pozadí</string>
   <string name="morphe_theme_dark_color_summary">Barva pozadí tmavého motivu</string>
-  <string name="morphe_theme_dark_secondary_title">Sekundární pozadí tmavého motivu</string>
+  <string name="morphe_theme_dark_secondary_title">Tmavý režim: rámečky a tlačítka</string>
+  <string name="morphe_theme_dark_secondary_summary">Vyhledávací pole, tlačítka, karty a další vystouplé rámečky</string>
   <string name="morphe_theme_dark_secondary_color_title">Vlastní tmavé sekundární pozadí</string>
   <string name="morphe_theme_dark_secondary_color_summary">Vyhledávací pole, tlačítka a vyvýšené boxy tmavého motivu</string>
-  <string name="morphe_theme_light_title">Pozadí světlého motivu</string>
+  <string name="morphe_theme_light_title">Světlý režim: hlavní pozadí</string>
+  <string name="morphe_theme_light_summary">Za feedy, příspěvky a komentáře</string>
   <string name="morphe_theme_light_color_title">Vlastní světlé pozadí</string>
   <string name="morphe_theme_light_color_summary">Barva pozadí světlého motivu</string>
-  <string name="morphe_theme_light_secondary_title">Sekundární pozadí světlého motivu</string>
+  <string name="morphe_theme_light_secondary_title">Světlé téma: rámečky a tlačítka</string>
+  <string name="morphe_theme_light_secondary_summary">Vyhledávací pole, tlačítka, karty a další vyvýšené rámečky</string>
   <string name="morphe_theme_light_secondary_color_title">Vlastní světlé sekundární pozadí</string>
   <string name="morphe_theme_light_secondary_color_summary">Vyhledávací pole, tlačítka a vystouplé boxy světlého motivu</string>
   <string name="morphe_theme_logo_title">Zbarvěte logo Redditu</string>

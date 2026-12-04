@@ -126,6 +126,7 @@ internal object MiniplayerDragAndDropFingerprint : Fingerprint(
  * 21.38+ also read the animated expand feature flag here, 21.30 to 21.35 do not.
  */
 internal object MiniplayerAnimatedExpandFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("I"),
@@ -328,6 +329,38 @@ internal object MiniplayerSnapToCornerFingerprint : Fingerprint(
             returnType = "V",
             location = MatchAfterWithin(5)
         )
+    )
+)
+
+/**
+ * Moves the miniplayer with the animation:
+ * `destination.set(rect); if (animator.isRunning()) animator.cancel(); animator.start();`
+ */
+internal object MiniplayerAnimateToFingerprint : Fingerprint(
+    definingClass = { miniplayerControllerType() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;"
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterWithin(3)
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/animation/ValueAnimator;",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            smali = "Landroid/animation/ValueAnimator;->isRunning()Z",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(smali = "Landroid/animation/ValueAnimator;->start()V")
     )
 )
 
@@ -710,6 +743,55 @@ internal object MiniplayerControlsVisibilityFingerprint : Fingerprint(
 )
 
 /**
+ * Measures the minimal miniplayer container in the bounds of the bar, while YouTube shows it.
+ */
+internal object MiniplayerContainerMeasureFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    name = "onMeasure",
+    filters = listOf(
+        // Whether the container is shown.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // The container.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/view/View;", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Sets which views of the watch layout are shown, on every measure. 21.39+ also hides the minimal
+ * miniplayer container once it is faded out, earlier versions only fade it.
+ */
+internal object MiniplayerContainerVisibilityFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(reference = { MiniplayerContainerMeasureFingerprint.instructionMatches[7].fieldReference }),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/view/View;", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Landroid/view/View;", "Z"),
+            returnType = "V",
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
  * Reports the height the snackbars and the other bottom messages take, for every frame they slide.
  * The first call passes it on, once every check has allowed it. YouTube moves its own miniplayer
  * up by it.
@@ -780,5 +862,19 @@ internal object PlaybackStartDescriptorBuilderFingerprint : Fingerprint(
         // Video ID list.
         fieldAccess(definingClass = "this", opcode = Opcode.IGET_OBJECT, type = "Ljava/util/List;"),
         methodCall(definingClass = "Ljava/util/List;", name = "get")
+    )
+)
+
+/**
+ * Brings the children of the watch layout to the front in the order YouTube draws them.
+ */
+internal object WatchLayoutChildrenOrderFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront"),
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront"),
+        methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront")
     )
 )

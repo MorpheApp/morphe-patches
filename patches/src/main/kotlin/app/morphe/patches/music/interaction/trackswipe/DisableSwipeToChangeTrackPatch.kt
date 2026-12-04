@@ -14,16 +14,15 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.findInstructionIndicesReversed
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -46,7 +45,7 @@ val disableSwipeToChangeTrackPatch = patch(
         PreferenceScreen.PLAYER.addPreferences(
             SwitchPreference("morphe_music_disable_player_swipe_to_change_track", summary = true)
         )
-        PreferenceScreen.addMiniplayerPreferences(
+        PreferenceScreen.MINIPLAYER.addPreferences(
             SwitchPreference(
                 "morphe_music_disable_miniplayer_swipe_to_change_track",
                 titleKey = "morphe_music_disable_player_swipe_to_change_track_title",
@@ -93,16 +92,14 @@ val disableSwipeToChangeTrackPatch = patch(
                 fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = VIEW_PAGER_CLASS)
             ).forEach { index ->
                 val pagerRegister = getInstruction<TwoRegisterInstruction>(index).registerA
-                val freeRegister = getFreeRegisterProvider(index + 1, pagerRegister)
-                    .getFreeRegister4Bit()
 
                 addInstructions(
                     index + 1,
                     """
-                        const/4 v$freeRegister, 0x1
-                        invoke-static { v$pagerRegister, v$freeRegister }, $EXTENSION_CLASS->isUserInputEnabled(Landroid/view/View;Z)Z
-                        move-result v$freeRegister
-                        invoke-virtual { v$pagerRegister, v$freeRegister }, $setUserInputEnabledMethod
+                        const/4 t0, 0x1
+                        invoke-static { v$pagerRegister, t0 }, $EXTENSION_CLASS->isUserInputEnabled(Landroid/view/View;Z)Z
+                        move-result t0
+                        invoke-virtual { v$pagerRegister, t0 }, $setUserInputEnabledMethod
                     """
                 )
             }

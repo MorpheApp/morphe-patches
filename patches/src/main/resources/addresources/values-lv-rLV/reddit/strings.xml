@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Gali ir pilnībā apaļi</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Galiem ir noapaļoti stūri</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Meklēšanas poga</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Tālāk phones navigācijas joslas blakus atrodas apa meklēšanas poga. Lai to novietotu joslas iekšpusē, pievienojiet Meklēšanu sadaļā Rediģēt navigācijas joslu</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Meklēšana ir apa poga blakus navigācijas joslai vai planšu sānu joslas apakšā. Lai novietotu to joslas iekšpusē, pievienojiet Meklēšanu sadaļā Rediģēt navigācijas joslu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Meklēšana atrodas augšā Sākuma lapā</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Meklēt</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Rādīt etiķetes</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Noklusējuma</string>
   <string name="morphe_view_count_entry_show">Rādīt</string>
   <string name="morphe_view_count_entry_hide">Slēpt</string>
+  <string name="morphe_hide_feed_post_username_title">Slēpt lietotājvārdus plūsmās</string>
+  <string name="morphe_hide_feed_post_username_summary">Slēpj lietotājvārdu un ieraksta vecumu ierakstu galvenajā daļā plūsmās</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Slēpt lietotāju avatarus plūsmās</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Slēpj lietotāja avataru ierakstu galvenajā daļā plūsmās</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Slēpt subreddit ikonas plūsmēs</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Slēpj subreddit ikonu ierakstu galvenajā daļā plūsmēs</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Slēpt moderatora aplcīmēs plūsmēs</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Slēpj moderatoru un administratoru aplcīmes ierakstu galvenajā daļā plūsmēs</string>
+  <string name="morphe_hide_feed_post_header_title">Slēpt ieraksta galveni subredditu plūdumos</string>
+  <string name="morphe_hide_feed_post_header_summary">Slēpj visu galveni, ieskaitot izvēlnes pogu, ierakstiem, kas rāda autoru, piemēram, subredditu plūdumos</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Slēpt pogu Balva</string>
   <string name="morphe_hide_post_award_button_summary">Slēpj balvas pogu publicaciones un komentāros</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Pilna ekrāna atbilde</string>
   <string name="morphe_full_screen_reply_summary">Atbildes tiek atvērtas vecajā pilna ekrāna redaktorā, kurā redzams komentārs, kuram atbildat. Pieskarieties tam zem esošajai \"Quote\" (Citēt), lai citētu visu komentāru, vai atlasiet daļu no tā, lai citētu tikai to. Attēlu apgriešana tur nav pieejama</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Pārpublicēšanas pogas lejupielādē</string>
-  <string name="morphe_repost_button_download_summary">Zemāk esošā pārpublicēšanas poga ar vienu pieskarumu lejupielādē attēlu, video vai galerijas elementu. Pārpublicēšana joprojām ir pieejama kopīgošanas izvēlnē</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Pirmā ātrā poga</string>
+  <string name="morphe_quick_button_1_summary">Pirmā no divām pogām pēc komentāra pogas, kas lietotnē ir Repost</string>
+  <string name="morphe_quick_button_2_title">Otrā ātrā poga</string>
+  <string name="morphe_quick_button_2_summary">Otrā no divām pogām pēc komentāra pogas, kas lietotnē ir Share</string>
+  <string name="morphe_quick_button_entry_none">Nekāds (slēpt)</string>
+  <string name="morphe_quick_button_entry_repost">Repostēt</string>
+  <string name="morphe_quick_button_entry_share">Kopīgot</string>
+  <string name="morphe_quick_button_entry_download">Lejupielādēt</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopēt saiti</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopēt tekstu</string>
+  <string name="morphe_quick_button_entry_award">Apdabāšana</string>
+  <string name="morphe_quick_button_entry_save">Saglabāt</string>
+  <string name="morphe_quick_button_entry_follow">Sekot ierakstam</string>
+  <string name="morphe_quick_button_entry_hide">Slēpt</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Atslēgt ekrānuzņēmuma uznirstošo logu</string>
   <string name="morphe_disable_screenshot_popup_summary">Atslēgt uznirstošo logu, kas parādās, veicot ekrānuzņēmumu</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automātiski apstiprina brīdinājumu par pieaugušo saturu, atverot ierakstu 18+. Nepieciešams, lai Reddit iestatījumos būtu iespējots pieaugušo saturs</string>
   <string name="morphe_remove_notification_dialog_title">Noņemt paziņojumu par ieteikumiem</string>
   <string name="morphe_remove_notification_dialog_summary">Automātiski aizver paziņojumu ieteikumu dialogu, apmeklējot subredditu</string>
+  <string name="morphe_permanently_disable_nsfw_title">Pastāvīgi deaktivēt NSFW saturu</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Deaktivē NSFW saturu un NSFW meklēšanas rezultātus visiem kontiem un anonīmai pārlūkošanai. Šo darbību nevar atsaukt</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW saturs un NSFW meklēšanas rezultāti tiks deaktivēti visiem kontiem un anonīmai pārlūkošanai.
+
+Šo iestatījumu nevar izmainīt lietotnē. To var atsaukt tikai, izdzēšot lietotnes datus."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW saturs ir pastāvīgi deaktivēts</string>
+  <string name="morphe_nsfw_blocked_message">Šis saturs nav pieejams, jo NSFW saturs ir pastāvīgi deaktivēts.</string>
   <string name="morphe_remove_nsfw_dialog_title">Noņemt NSFW brīdinājuma dialogu</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automātiski apstiprina NSFW satura brīdinājumu, apmeklējot subredditu</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primārā)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Sekundārā)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Terciārā)</string>
+  <string name="morphe_theme_wallpaper_title">Izmantot tapetes krāsas</string>
+  <string name="morphe_theme_wallpaper_summary_off">Iestatīt fonu un akcentu krāsu pēc jūsu tapetes krāsām</string>
+  <string name="morphe_theme_wallpaper_summary_on">Tēmas krāsas pielāgojas jūsu tapetēm</string>
+  <string name="morphe_theme_wallpaper_applied">Tēma iestatīta pēc jūsu tapetes krāsām</string>
+  <string name="morphe_theme_material_you_strength_title">Material You krāsu intensitāte</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Gaiša</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Vidējs</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Spilgts</string>
   <string name="morphe_theme_entry_dark_pink">Tumši rozā</string>
   <string name="morphe_theme_entry_dark_blue">Tumši zils</string>
   <string name="morphe_theme_entry_dark_green">Tumši zaļs</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Gaiši oranžs</string>
   <string name="morphe_theme_entry_light_red">Gaiši sarkanā</string>
   <string name="morphe_theme_accent_title">Akcentkrāsa</string>
+  <string name="morphe_theme_accent_summary">Saites, izceltumi, balsīšanas \"par\" un aizpildītas pogas</string>
   <string name="morphe_theme_accent_color_title">Pielāgota akcentkrāsa</string>
   <string name="morphe_theme_accent_color_summary">Saites, izceltumu, balsošanas oranžās krāsas un aizpildīto pogu krāsa</string>
-  <string name="morphe_theme_dark_title">Tumšās tēmas fons</string>
+  <string name="morphe_theme_dark_title">Tumšā tēma: galvenais fons</string>
+  <string name="morphe_theme_dark_summary">Aiz plūsmām, ierakstiem un komentāriem</string>
   <string name="morphe_theme_dark_color_title">Pielāgots tumšs fons</string>
   <string name="morphe_theme_dark_color_summary">Tumšās tēmas fona krāsa</string>
-  <string name="morphe_theme_dark_secondary_title">Tumšās tēmas sekundārais fons</string>
+  <string name="morphe_theme_dark_secondary_title">Tumšā tēma: kastes un pogas</string>
+  <string name="morphe_theme_dark_secondary_summary">Meklēšanas lauks, pogas, kartes un citas izceltas kastes</string>
   <string name="morphe_theme_dark_secondary_color_title">Pielāgots tumšs sekundārais fons</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tumšās tēmas meklēšanas lauks, pogas un izceltās kastes</string>
-  <string name="morphe_theme_light_title">Gaišās tēmas fons</string>
+  <string name="morphe_theme_light_title">Gaišā tēma: galvenais fons</string>
+  <string name="morphe_theme_light_summary">Aiz plūsmām, ierakstiem un komentāriem</string>
   <string name="morphe_theme_light_color_title">Pielāgots gaišs fons</string>
   <string name="morphe_theme_light_color_summary">Gaišās tēmas fona krāsa</string>
-  <string name="morphe_theme_light_secondary_title">Gaišās tēmas sekundārais fons</string>
+  <string name="morphe_theme_light_secondary_title">Gaišā tēma: kastes un pogas</string>
+  <string name="morphe_theme_light_secondary_summary">Meklēšanas lauks, pogas, kartes un citas izceltas kastes</string>
   <string name="morphe_theme_light_secondary_color_title">Pielāgots gaišs sekundārais fons</string>
   <string name="morphe_theme_light_secondary_color_summary">Gaišās tēmas meklēšanas lauks, pogas un izceltie laukumi</string>
   <string name="morphe_theme_logo_title">Krasojiet Reddit logotipu</string>

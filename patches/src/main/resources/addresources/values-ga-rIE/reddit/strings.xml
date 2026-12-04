@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -65,10 +67,10 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Coinnigh an barra le feiceáil agus tú ag scrollú</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Coinníonn an barra nascleanúna bun feiceálach agus tú ag scrollú</string>
-  <string name="morphe_swipe_bottom_bar_title">Sleamnaigh an barra chun na físealaíocht a athrú</string>
-  <string name="morphe_swipe_bottom_bar_summary">Sleamnaigh síos ar an mbarra nascleanúna síosáin chun ligtiú dó dul i bhfolach agus tú ag scrollú, nó sleamnaigh aníos chun go mbeadh sé ina fhisible</string>
-  <string name="morphe_swipe_bottom_bar_pinned_toast">Fanann an barra nascleanúna ina fhisible agus tú ag scrollú</string>
-  <string name="morphe_swipe_bottom_bar_unpinned_toast">Téann an barra nascleanúna i bhfolach agus tú ag scrollú</string>
+  <string name="morphe_swipe_bottom_bar_title">Svaidhpeáil an barra chun an infheictheacht a athrú</string>
+  <string name="morphe_swipe_bottom_bar_summary">Svaidhpeáil síos ar an mbarra nascleanúna ag bun an scáileáin chun é a cheilt agus tú ag scrollú, nó svaidhpeáil suas chun é a choinneáil le feiceáil.</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">Fanann an barra nascleanúna le feiceáil agus tú ag scrollú</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">Imíonn an barra nascleanúna agus tú ag scrollú</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Cnaipí ardchodarsnachta</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Taispeánann sé na cnaipí sa bharra nascleanúna nach bhfuil roghnaithe, chomh maith leis na cluaisíní ag an mbarr, i ndath dubh sa mhód éadrom agus i ndath bán sa mhód dorcha, in áit a bheith liath.</string>
@@ -152,7 +154,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_title">Stíl bheá shaincheaptha</string>
   <string name="morphe_glass_navigation_bar_summary">Taispeánann sé an barra nascleanúna mar chapsúl ar snámh os cionn an fhotha. Ar tháibléid, tá an chuma chéanna ar an ráille taoibh.</string>
   <string name="morphe_glass_navigation_bar_blur_title">Doiléire</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">An méid a bhíonn an leathanach taobh thiar den bharra doiléir nuair a bhíonn an éifeacht socraithe ar Sioctha (Android 12 agus níos déanaí). Ag 0, agus roimh Android 12, bíonn dath ar an mbarra.</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Cé mhéad atá an leathanach taobh thiar den bharra doiléir nuair a bhíonn an éifeacht Siocaithe (Android 12 agus níos déanaí). Ag 0, agus roimh Android 12, bíonn dath ar an mbarra.</string>
   <string name="morphe_glass_navigation_bar_color_title">Dath</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Uath</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Solas</string>
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Tá na foircinn go hiomlán cruinn</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Tá coirnéil chruinn ag na foircinn</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Cnaipe cuardaigh</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Is cnaipe cruinn é an cuardach atá suite in aice leis an mbarra nascleanúna ar ghutháin. Chun é a chur taobh istigh den bharra, cuir an cuardach leis in \'Cuir an barra nascleanúna in eagar\'</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Is cnaipe cruinn é an cuardach atá suite in aice leis an mbarra nascleanúna, nó faoin mbarra taoibh ar tháibléid. Chun é a chur taobh istigh den bharra, cuir an Cuardach leis tríd an mbarra nascleanúna a chur in eagar.</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tá an cuardach ag barr an bhaile</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Cuardaigh</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Taispeáin lipéid</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Réamhshocrú</string>
   <string name="morphe_view_count_entry_show">Taispeáin</string>
   <string name="morphe_view_count_entry_hide">Folaigh</string>
+  <string name="morphe_hide_feed_post_username_title">Folaigh ainmneacha úsáideora i bhfothaí</string>
+  <string name="morphe_hide_feed_post_username_summary">Folaíonn sé ainm an úsáideora agus aois an phoist i gceanntásc na bpostálacha sna fothaí</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Folaigh abhatár úsáideoirí i bhfothaí</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Folaíonn sé abhatár an úsáideora i gceanntásc na bpostálacha sna fothaí</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Folaigh deilbhíní subreddit i bhfothaí</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Folaíonn sé deilbhín an subreddit i gceanntásc na bpostálacha sna fothaí</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Folaigh suaitheantais mhodhnóra i bhfothaí</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Folaíonn sé suaitheantais mhodhnóra agus riarthóra i gceanntásc na bpostálacha sna fothaí</string>
+  <string name="morphe_hide_feed_post_header_title">Folaigh ceanntásc an phoist i bhfothaí subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Folaíonn sé an ceanntásc iomlán, an cnaipe roghchláir san áireamh, de phoist a thaispeánann an t-údar, amhail i bhfothaí subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Folaigh an cnaipe Duaise</string>
   <string name="morphe_hide_post_award_button_summary">Folaíonn sé an cnaipe Duais ar phoist agus ar thráchtanna</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Freagra lánscáileáin</string>
   <string name="morphe_full_screen_reply_summary">Osclaítear freagraí san eagarthóir níos sine a líonann an scáileán; taispeánann sé seo an trácht a bhfuil tú ag freagairt dó. Beartaigh ar \'Luaigh\' faoina bhun chun an trácht ar fad a lua, nó roghnaigh cuid de chun an chuid sin a lua. Ní féidir íomhánna a bhearradh san eagarthóir sin.</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Íoslódálann an cnaipe athphostála</string>
-  <string name="morphe_repost_button_download_summary">Íoslódálann an cnaipe Athphostáil faoi phoist an íomhá, an físeán nó an mhír gailearaí le sconna amháin. Tá an athphostáil fós sa roghchlár Comhroinnte</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">An chéad chnaipe gasta</string>
+  <string name="morphe_quick_button_1_summary">An chéad cheann den dá chnaipe i ndiaidh an chnaipe tráchta, arb é Athphostáil san aip é.</string>
+  <string name="morphe_quick_button_2_title">An dara cnaipe gasta</string>
+  <string name="morphe_quick_button_2_summary">An dara ceann den dá chnaipe i ndiaidh an chnaipe tráchta, arb é Comhroinn san aip é.</string>
+  <string name="morphe_quick_button_entry_none">Dada (folaigh)</string>
+  <string name="morphe_quick_button_entry_repost">Athphostáil</string>
+  <string name="morphe_quick_button_entry_share">Comhroinn</string>
+  <string name="morphe_quick_button_entry_download">Íoslódáil</string>
+  <string name="morphe_quick_button_entry_copy_link">Cóipeáil nasc</string>
+  <string name="morphe_quick_button_entry_copy_text">Cóipeáil téacs</string>
+  <string name="morphe_quick_button_entry_award">Gradam</string>
+  <string name="morphe_quick_button_entry_save">Sábháil</string>
+  <string name="morphe_quick_button_entry_follow">Lean an post</string>
+  <string name="morphe_quick_button_entry_hide">Folaigh</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Díchumasaigh seat scáileán preab aníos</string>
   <string name="morphe_disable_screenshot_popup_summary">Díchumasaíonn sé an preab aníos a thaispeántar agus seat scáileán á thógáil</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Glacann sé go huathoibríoch leis an rabhadh faoi ábhar do dhaoine fásta nuair a osclaítear postáil atá beartaithe do dhaoine 18+ nó níos sine. Éilíonn sé go mbeadh ábhar do dhaoine fásta cumasaithe i socruithe Reddit.</string>
   <string name="morphe_remove_notification_dialog_title">Bain an dialóg moladh fógra</string>
   <string name="morphe_remove_notification_dialog_summary">Diúltaíonn sé go huathoibríoch don chomhrá moladh fógra nuair a thugtar cuairt ar fho-reddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Díchumasaigh ábhar NSFW go buan</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Díchumasaíonn sé ábhar agus torthaí cuardaigh atá míchuí don ionad oibre (NSFW) do gach cuntas agus do bhrabhsáil gan ainm. Ní féidir é seo a chealú.</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Beidh ábhar agus torthaí cuardaigh nach bhfuil oiriúnach don ionad oibre (NSFW) díchumasaithe do gach cuntas agus do bhrabhsáil gan ainm.
+
+Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí shonraí na haipe a ghlanadh."</string>
+  <string name="morphe_nsfw_blocked_title">Tá ábhar NSFW díchumasaithe go buan</string>
+  <string name="morphe_nsfw_blocked_message">Níl an t-ábhar seo ar fáil toisc go bhfuil ábhar nach bhfuil oiriúnach don ionad oibre (NSFW) díchumasaithe go buan.</string>
   <string name="morphe_remove_nsfw_dialog_title">Bain an comhrá rabhaidh NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Glacann sé go huathoibríoch leis an rabhadh faoi ábhar NSFW nuair a thugtar cuairt ar fho-reddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Príomh)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Tánaisteach)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Tríúla)</string>
+  <string name="morphe_theme_wallpaper_title">Úsáid dathanna cúlbhrat</string>
+  <string name="morphe_theme_wallpaper_summary_off">Socraigh na cúlraí agus an dath béime le dathanna ó do chúlbhrat</string>
+  <string name="morphe_theme_wallpaper_summary_on">Leanann dathanna téama do chúlbhrat</string>
+  <string name="morphe_theme_wallpaper_applied">Téama socraithe do dathanna cúlbhrat</string>
+  <string name="morphe_theme_material_you_strength_title">Neart datha Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Solas</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Meánach</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Beoga</string>
   <string name="morphe_theme_entry_dark_pink">Bándearg dorcha</string>
   <string name="morphe_theme_entry_dark_blue">Gorm dorcha</string>
   <string name="morphe_theme_entry_dark_green">Glas dorcha</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Oráiste éadrom</string>
   <string name="morphe_theme_entry_light_red">Dearg éadrom</string>
   <string name="morphe_theme_accent_title">Dath béime</string>
+  <string name="morphe_theme_accent_summary">Naisc, buaicphointí, vótaí dearfacha agus cnaipí líonta</string>
   <string name="morphe_theme_accent_color_title">Dath béime saincheaptha</string>
   <string name="morphe_theme_accent_color_summary">Dath na naisc, na míreanna aibhsithe, an dath oráiste a bhaineann le vótaí dearfacha, agus cnaipí atá líonta le dath</string>
-  <string name="morphe_theme_dark_title">Cúlra téama dorcha</string>
+  <string name="morphe_theme_dark_title">Téama dorcha: cúlra príomha</string>
+  <string name="morphe_theme_dark_summary">Taobh thiar d’fhothaí, de phoist agus de thuairimí</string>
   <string name="morphe_theme_dark_color_title">Cúlra dorcha saincheaptha</string>
   <string name="morphe_theme_dark_color_summary">Dath cúlra an téama dhorcha</string>
-  <string name="morphe_theme_dark_secondary_title">Cúlra tánaisteach téama dorcha</string>
+  <string name="morphe_theme_dark_secondary_title">Téama dorcha: boscaí agus cnaipí</string>
+  <string name="morphe_theme_dark_secondary_summary">Réimse cuardaigh, cnaipí, cártaí agus boscaí ardaithe eile</string>
   <string name="morphe_theme_dark_secondary_color_title">Cúlra tánaisteach dorcha saincheaptha</string>
   <string name="morphe_theme_dark_secondary_color_summary">Réimse cuardaigh, cnaipí agus boscaí ardaithe sa téama dorcha</string>
-  <string name="morphe_theme_light_title">Cúlra an téama éadrom</string>
+  <string name="morphe_theme_light_title">Téama éadrom: cúlra príomha</string>
+  <string name="morphe_theme_light_summary">Taobh thiar d’fhothaí, de phoist agus de thuairimí</string>
   <string name="morphe_theme_light_color_title">Cúlra éadrom saincheaptha</string>
   <string name="morphe_theme_light_color_summary">Dath cúlra an téama éadrom</string>
-  <string name="morphe_theme_light_secondary_title">Cúlra tánaisteach an téama éadrom</string>
+  <string name="morphe_theme_light_secondary_title">Téama éadrom: boscaí agus cnaipí</string>
+  <string name="morphe_theme_light_secondary_summary">Réimse cuardaigh, cnaipí, cártaí agus boscaí ardaithe eile</string>
   <string name="morphe_theme_light_secondary_color_title">Cúlra tánaisteach saincheaptha éadrom</string>
   <string name="morphe_theme_light_secondary_color_summary">Réimse cuardaigh, cnaipí agus boscaí ardaithe den téama éadrom</string>
   <string name="morphe_theme_logo_title">Dathaigh lógó Reddit</string>
@@ -440,17 +484,17 @@ Second \"item\" text"</string>
   <string name="morphe_hide_trending_shelves_summary">Folaíonn sé na seilfeanna Treochta ó mholtaí beatha agus cuardaigh</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">Pictiúr-i-bpictiúr</string>
-  <string name="morphe_video_pip_summary_on">Nuair a fhágann tú an app agus físeán i scáileán iomlán ag seinne, osclaítear é i bhfuinneog bheag</string>
-  <string name="morphe_video_pip_summary_off">Stopann físeáin i scáileán iomlán nuair a fhágann tú an app</string>
+  <string name="morphe_video_pip_summary_on">Má fhágann tú an aip fad is atá físeán lánscáileáin á sheinm, osclófar é i bhfuinneog bheag.</string>
+  <string name="morphe_video_pip_summary_off">Cuirtear físeáin lánscáileáin ar sos nuair a fhágann tú an aip</string>
   <string name="morphe_video_background_playback_title">Seinm sa chúlra</string>
-  <string name="morphe_video_background_playback_summary_on">Nuair nach osclaítear fuinneog bheag, coinníonn físeán i scáileán iomlán a bhíonn ag seinne a fhuaim nuair a fhágann tú an app. Stopaigh é ón nfógra</string>
-  <string name="morphe_video_background_playback_summary_off">Stopann físeáin i scáileán iomlán nuair a fhágann tú an app</string>
-  <string name="morphe_video_pip_skip_nsfw_title">Scaip físeáin NSFW</string>
-  <string name="morphe_video_pip_skip_nsfw_summary_on">Stopann físeáin NSFW mar is gnáth: gan bhfuinneog bheag agus gan seinn i gcúlra</string>
-  <string name="morphe_video_pip_skip_nsfw_summary_off">Úsáideann físeáin NSFW pictiúr-i-bpictiúr agus seinn i gcúlra freis</string>
-  <string name="morphe_video_background_channel">Físeán an chúlra</string>
-  <string name="morphe_video_background_title">Ag seinneadh sa chúlra</string>
-  <string name="morphe_video_background_text">Tapáil chun filleadh ar an bhfíseán</string>
+  <string name="morphe_video_background_playback_summary_on">Mura n-osclaítear fuinneog bheag, leanann físeán atá á sheinm ar lánscáileán ag seinm fuaime tar éis duit an aip a fhágáil. Is féidir é a chur ar sos ón bhfógra</string>
+  <string name="morphe_video_background_playback_summary_off">Stadann físeáin lánscáileáin nuair a fhágann tú an aip</string>
+  <string name="morphe_video_pip_skip_nsfw_title">Scipeáil físeáin NSFW</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">Cuirtear físeáin NSFW ar sos mar is gnách: ní bhíonn fuinneog bheag ann ná athsheinm sa chúlra</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">Úsáideann físeáin NSFW pictiúr-i-bpictiúr agus athsheinm cúlra freisin.</string>
+  <string name="morphe_video_background_channel">Físeán cúlra</string>
+  <string name="morphe_video_background_title">Tapáil chun filleadh ar an bhfíseán</string>
+  <string name="morphe_video_background_text">Beartaigh chun filleadh ar an bhfíseán</string>
   <string name="morphe_video_background_pause">Sos</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Folaigh an tseilf \'Físeáin duit\'</string>

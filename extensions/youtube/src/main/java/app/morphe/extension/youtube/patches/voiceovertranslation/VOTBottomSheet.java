@@ -278,12 +278,11 @@ public final class VOTBottomSheet {
 
             row.setOnClickListener(v -> {
                 if (isOpenRouter && Settings.VOT_OPENROUTER_API_KEY.get().trim().isEmpty()) {
-                    CustomDialog.create(context,
-                                    str("morphe_vot_openrouter_not_configured_title"),
-                                    str("morphe_vot_openrouter_not_configured_message"),
-                                    null, null, () -> {}, null,
-                                    null, null, false)
-                            .first.show();
+                    new CustomDialog.Builder(context)
+                            .setTitle(str("morphe_vot_openrouter_not_configured_title"))
+                            .setMessage(str("morphe_vot_openrouter_not_configured_message"))
+                            .setOkButton()
+                            .show();
                     return;
                 }
                 Settings.VOT_TRANSLATION_SERVICE.save(value);

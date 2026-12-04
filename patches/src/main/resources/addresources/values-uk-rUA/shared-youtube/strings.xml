@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -41,7 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_color_dark_entry_15">Темно-червоний</string>
   <string name="morphe_theme_color_dark_custom_title">Власний фон темної теми</string>
   <string name="morphe_theme_color_dark_custom_summary">Встановити колір фону темної теми</string>
-  <string name="morphe_theme_color_entry_1">За замовчуванням</string>
+  <string name="morphe_theme_color_entry_1">Типовий для застосунку</string>
   <string name="morphe_theme_color_entry_4">Material You (нейтральний)</string>
   <string name="morphe_theme_color_entry_5">Material You (основний)</string>
   <string name="morphe_theme_color_entry_6">Material You (вторинний)</string>
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Типовий клієнт</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Використовувати QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Використовувати QuackJS замість yt-dlp-ejs (WebView) для деобфускації</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Скриптлети рушія JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Код JavaScript, що виконується в рушії JavaScript WebView (V8) перед завантаженням JavaScript-коду плеєра
+
+Рушій деобфускує відеопотоки лише тих клієнтів, яким це необхідно"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Помилка скриптлетів рушія JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Скриптлети сторінок вебсайту</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Код JavaScript, що виконується на сторінці вебсайту, яку клієнти Web і Mobile Web відкривають для отримання сеансу потокового відтворення, коли сторінка починає завантажуватися
+
+Помилка може зупинити відеопотоки цих клієнтів"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Виконується один раз на кожній сторінці під час її завантаження, перед плеєром сторінки
+// Помилка показується у спливному повідомленні. Перезапустіть застосунок після внесення змін
+
+// Задати значення до того, як плеєр сторінки його прочитає
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Обгорнути функцію сторінки, наприклад її мережеві запити
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Змінити дані, які читає сторінка
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Виконати код після завантаження сторінки. console.error показується в журналі налагодження
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Помилка скриптлетів сторінки вебсайту: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Вхід у \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" потребує окремого входу. Натисніть тут, щоб продовжити</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">Виберіть кнопки, які з\'являються на нижній панелі навігації</string>
   <string name="morphe_toolbar_screen_title">Панель інструментів</string>
   <string name="morphe_toolbar_screen_summary">Виберіть, які компоненти з\'являються на панелі інструментів</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Вміст</string>
+  <string name="morphe_settings_group_playback_title">Відтворення</string>
+  <string name="morphe_settings_group_integrations_title">Інтеграції</string>
+  <string name="morphe_settings_group_app_title">Застосунок</string>
+  <string name="morphe_comments_screen_title">Коментарі</string>
+  <string name="morphe_feed_screen_title">Стрічка</string>
+  <string name="morphe_player_screen_title">Плеєр</string>
+  <string name="morphe_video_screen_title">Відео</string>
+  <string name="morphe_general_title">Загальні</string>
+  <string name="morphe_navigation_screen_title">Навігація</string>
+  <string name="morphe_privacy_screen_title">Конфіденційність і посилання</string>
+  <string name="morphe_morphe_settings_screen_title">Налаштування та резервне копіювання</string>
+  <string name="morphe_settings_search_bar_title">Показувати рядок пошуку в налаштуваннях</string>
+  <string name="morphe_settings_search_bar_summary">Екран налаштувань відображає рядок пошуку з кнопками \"Мова\" та \"Про\", замість назви налаштувань і кнопки пошуку</string>
+  <string name="morphe_video_quality_category_title">Якість</string>
+  <string name="morphe_video_audio_category_title">Аудіо</string>
+  <string name="morphe_video_picture_category_title">Зображення</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 секунда</string>
   <string name="morphe_duration_2s">2 секунди</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">Підписки</string>
   <string name="morphe_change_start_page_title">Початкова сторінка</string>
   <string name="morphe_action_buttons_screen_title">Кнопки дій</string>
-  <string name="morphe_comments_screen_title">Коментарі</string>
-  <string name="morphe_feed_screen_title">Стрічка</string>
   <string name="morphe_flyout_menu_screen_title">Висувне меню</string>
-  <string name="morphe_general_title">Загальні</string>
   <string name="morphe_miniplayer_screen_title">Міні плеєр</string>
-  <string name="morphe_player_screen_title">Плеєр</string>
-  <string name="morphe_video_screen_title">Відео</string>
   <string name="morphe_appearance_title">Вигляд</string>
   <string name="morphe_cancel">Скасувати</string>
   <string name="morphe_comments_screen_summary">Виберіть, які компоненти показувати в розділі коментарів</string>

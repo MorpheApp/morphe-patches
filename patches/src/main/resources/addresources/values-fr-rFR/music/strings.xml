@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activer le bouton de bascule audio/vidéo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Essayez de basculer entre la Version Audio et le Clip Vidéo Officiel</string>
-  <string name="morphe_music_audio_video_switch_no_video">Aucun clip vidéo trouvé pour cette chanson</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Aucune chanson trouvée pour ce clip vidéo</string>
   <string name="morphe_music_auto_song_version_title">Toujours lire la version audio de la chanson</string>
   <string name="morphe_music_auto_song_version_summary">Remplace les clips vidéo officiels dans la file d\'attente par la chanson correspondante. Nécessite que le paramètre de l\'application \'Ne pas lire les clips vidéo\' soit activé. Les morceaux sans correspondance exacte restent inchangés.</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Affiche le bouton \'Boucle\' à la place du bouton \'Aléatoire\' dans la notification multimédia et l\'écran de verrouillage</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Paroles</string>
+  <string name="morphe_advanced_screen_title">Avancé</string>
   <string name="morphe_music_app_language_title">Langue de YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Langue du système</string>
   <string name="morphe_music_app_language_summary_unsupported">Nécessite Android 13 ou version ultérieure</string>
@@ -157,7 +158,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Masquer le libellé \'S\'abonner à Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Masquer les promotions Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Masquer le sélecteur \'Audio / Vidéo\'</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Masquer l\'étagère \'Demander de la musique\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Masque le bouton \'Télécharger\' dans les épisodes de podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Masquer l\'étagère \'Explorer\'</string>
   <string name="morphe_music_hide_filter_bar_title">Masquer la barre de filtres</string>
@@ -168,11 +169,12 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panneau des paroles</string>
   <string name="morphe_music_hide_new_from_shelf_title">Masquer l\'étagère \'Nouveauté de\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Masquer les étagères de playlists</string>
-  <string name="morphe_music_hide_repeat_button_title">Masquer le bouton \'Répéter\'</string>
-  <string name="morphe_music_hide_shuffle_button_title">Masquer le bouton \'Aléatoire\'</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Masquer l\'étagère \'Accès rapide\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Masquer la section \'Vous aimerez aussi\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Masquer l\'étagère \'Vos téléchargements\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Masquer le sélecteur \'Audio / Vidéo\'</string>
+  <string name="morphe_music_hide_repeat_button_title">Masquer le bouton \'Répéter\'</string>
+  <string name="morphe_music_hide_shuffle_button_title">Masquer le bouton \'Aléatoire\'</string>
   <string name="morphe_music_hide_comments_context_title">Masquer le message de contexte</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Fondu enchaîné</string>
@@ -277,6 +279,9 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_ab_loop_toast_start">Début de la boucle défini à %s</string>
   <string name="morphe_music_ab_loop_toast_end">Fin de la boucle définie à %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Boucle effacée</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Pas de mix automatique</string>
+  <string name="morphe_music_no_automatic_mix_summary">Lit une seule chanson isolément au lieu de lancer un mix. Le mix ne se lance ensuite que si la lecture automatique est activée</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Action lors de l\'appui sur un morceau de la playlist</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Lire la playlist</string>
@@ -1029,7 +1034,6 @@ L'activation du fondu enchaîné modifie ces paramètres pour vous. L'applicatio
   <string name="morphe_music_crossfade_setup_dialog_title">Configurer le fondu enchaîné</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Le fondu enchaîné nécessite le patch \'Spoof video streams\'. Patchez à nouveau l\'application en l\'incluant</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Afficher le morceau en cours de lecture sur votre profil Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence affiche le morceau en cours de lecture sur votre profil Discord
 
 Si l'application Discord est installée sur cet appareil, le morceau s'affiche sur le compte auquel vous êtes connecté. Sinon, connectez-vous avec votre compte Discord
@@ -1067,10 +1071,30 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_music_discord_rpc_templates_category_title">Texte</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animer fluidement les mots synchronisés</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Met chaque mot en évidence avec un balayage doux, une lueur et un léger soulèvement lorsqu\'il est chanté. Désactivez pour économiser la batterie ou pour obtenir un remplissage net sur les appareils plus lents</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Lire sur YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Recherche sur YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Introuvable sur YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Aucun lien Spotify trouvé</string>
+  <string name="morphe_music_open_music_links_share_label">Lire sur YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Recherche sur YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Introuvable sur YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Aucun lien Spotify, Apple Music ou Deezer trouvé</string>
+  <string name="morphe_music_background_audio_video_search_title">Recherche en arrière-plan</string>
+  <string name="morphe_music_background_audio_video_search_summary">Recherche l\'autre version de chaque morceau pendant sa lecture afin d\'accélérer le basculement et qu\'un point sur le bouton de bascule indique qu\'un clip vidéo a été trouvé. Consomme davantage de données mobiles et de batterie</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Rechercher uniquement en Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">La recherche en arrière-plan est suspendue sur les données mobiles. Appuyer sur le bouton de bascule lance tout de même la recherche</string>
+  <string name="morphe_music_audio_video_switch_versions">Choisir une version</string>
+  <string name="morphe_music_audio_video_switch_search_again">Rechercher à nouveau</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Afficher la vidéo actuelle</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Impossible de changer de version dans la file d\'attente actuelle</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Contrôle intelligent du volume sonore</string>
+  <string name="morphe_music_smart_loudness_summary">Ajoute \'Contrôle intelligent du volume sonore\' dans le menu du lecteur afin de modifier le niveau sonore cible. N\'a aucun effet lorsque la lecture est diffusée sur une enceinte Sonos ou lorsque la normalisation du volume sonore est désactivée</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Niveau sonore cible</string>
+  <string name="morphe_music_smart_loudness_max_gain">Amplification maximale</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Une amplification supérieure à +3 dB peut entraîner une distorsion. L\'amplification maximale actuelle est de +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Réduire automatiquement la distorsion</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limite l\'amplification à +2 dB. Une amplification supérieure sans cette option nécessite une confirmation</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Amplifier le volume des morceaux peu sonores jusqu\'à +%1$d dB ? Les passages les plus forts sont compressés et le Fondu enchaîné limite la superposition des morceaux, toutefois l\'audio peut toujours saturer et se distordre.</string>
 </resources>

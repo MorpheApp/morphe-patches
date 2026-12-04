@@ -10,10 +10,8 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-import android.app.Activity;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.support.v7.widget.RecyclerView;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -31,7 +29,6 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -47,6 +44,7 @@ import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
@@ -120,17 +118,10 @@ public final class LayoutComponentsFilter extends Filter {
     private static final int SUBSCRIBE_BUTTON_VIEW_MODEL_FIELD = 518912898;
 
     /**
-     * Field numbers of the chips in the channel filter bar element,
-     * and of the fields of a chip: its id, the group of the chips that exclude each other
-     * (the 'Members only' and 'Public' chips), and its text.
+     * Field numbers of the chips in the channel filter bar element, and of the id of a chip.
      */
     private static final int[] CHANNEL_CHIP_PATH = {37117, 1, 2222};
     private static final int CHANNEL_CHIP_ID_FIELD = 1;
-    private static final int CHANNEL_CHIP_GROUP_FIELD = 4;
-    private static final int CHANNEL_CHIP_TEXT_FIELD = 7;
-    private static final int CHANNEL_CHIP_TEXT_MODEL_FIELD = 515398970;
-    private static final int CHANNEL_CHIP_TEXT_LABEL_FIELD = 1;
-    private static final int CHANNEL_CHIP_TEXT_SELECTED_FIELD = 3;
 
     /**
      * Browse id of the community page of a channel, which shows only community posts.
@@ -165,11 +156,6 @@ public final class LayoutComponentsFilter extends Filter {
     private static final FrameLayout.LayoutParams EMPTY_LAYOUT_PARAMS = new FrameLayout.LayoutParams(0, 0);
     private static final boolean HIDE_SHOW_MORE_BUTTON_ENABLED = Settings.HIDE_SHOW_MORE_BUTTON.get();
 
-    /**
-     * Texts of the download item of the menus. Newer app versions also have the second text.
-     */
-    private static final String[] FLYOUT_DOWNLOAD_TEXTS = {"add_video_to_offline", "menu_add_to_offline"};
-
     private static final boolean HIDE_YOUTUBE_DOODLES_ENABLED = Settings.HIDE_YOUTUBE_DOODLES.get();
 
     /**
@@ -196,11 +182,18 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String MEMBERS_ONLY_BADGE_ICON = "yt_fill_experimental_star_circle";
 
     /**
+     * Icon of the 'Members only' badge in older app versions, such as 20.26.
+     */
+    private static final String MEMBERS_ONLY_BADGE_LEGACY_ICON = "yt_fill_memberships_black";
+
+    /**
      * ID of the 'Members only' chip of the channel filter bar.
      */
     private static final String MEMBERS_ONLY_CHIP_ID = "EhAKDgoD6gEACgcaBQoDggEA";
 
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
+
+    private static final String FIRST_CONTAINER_PATH = "|CellType|ContainerType|";
 
     /**
      * Data of the buttons below a post, in the model of the post: the like and dislike buttons,
@@ -230,12 +223,6 @@ public final class LayoutComponentsFilter extends Filter {
     private static final int[] POST_COMMENTS_COMMAND_PATH = {3, 1, 169495254, 138681778, 10, 3};
 
     private static final String POST_DETAIL_BROWSE_ID = "FEpost_detail";
-
-    /**
-     * The 'Public' chip is laid out after its filter bar is loaded, so it's searched again until it's shown.
-     */
-    private static final long PUBLIC_CHIP_SEARCH_INTERVAL_MS = 100;
-    private static final int PUBLIC_CHIP_SEARCH_MAX_ATTEMPTS = 30;
 
     /**
      * Delimiters between the sections of a feed subtitle.
@@ -366,19 +353,6 @@ public final class LayoutComponentsFilter extends Filter {
             POST_COMMENTS_COMMAND_PREFIX
     );
 
-    /**
-     * Incremented for each filter bar loaded without the 'Public' chip selected,
-     * so only the search of the last loaded filter bar continues.
-     */
-    private static int publicChipSearchId;
-
-    /**
-     * The list of the channel tab where the 'Public' chip was last selected. Selecting or deselecting
-     * a chip loads the filter bar again in the same list, so the chip is selected only once for each
-     * opened tab, and the user can deselect it.
-     */
-    private static WeakReference<View> publicChipSelectedListRef = new WeakReference<>(null);
-
     private static final AtomicInteger singleItemInformationPanelIndex = new AtomicInteger(-1);
 
     /**
@@ -414,6 +388,8 @@ public final class LayoutComponentsFilter extends Filter {
     private final ByteArrayFilterGroupList linearLayoutGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup liveStream;
     private final ByteArrayFilterGroup liveStreamBuffer;
+    private final StringFilterGroup membersOnlyVideo;
+    private final ByteArrayFilterGroup membersOnlyVideoBuffer;
     private final StringFilterGroup notificationsMenuHeader;
     private final ByteArrayFilterGroup notificationsMenuHeaderBuffer;
     private final StringFilterGroup notifyMe;
@@ -532,6 +508,21 @@ public final class LayoutComponentsFilter extends Filter {
                 "yt_outline_experimental_live_black"
         );
 
+        // Feed, channel page and related video items. The feed cards of the newer layout are lockups,
+        // and the videos of the channel tabs are compact videos.
+        membersOnlyVideo = new StringFilterGroup(
+                Settings.HIDE_MEMBERS_ONLY_VIDEOS,
+                "compact_video.e",
+                "lockup.e",
+                "video_lockup_with_attachment.e"
+        );
+
+        membersOnlyVideoBuffer = new ByteArrayFilterGroup(
+                null,
+                MEMBERS_ONLY_BADGE_ICON,
+                MEMBERS_ONLY_BADGE_LEGACY_ICON
+        );
+
         final var privacyPolicyToS = new StringFilterGroup(
                 Settings.HIDE_ACCOUNT_MENU_PRIVACY_TOS_FOOTER,
                 "privacy_tos_cell.e"
@@ -550,6 +541,7 @@ public final class LayoutComponentsFilter extends Filter {
                 linearLayout,
                 liveChatReplay,
                 liveStream,
+                membersOnlyVideo,
                 privacyPolicyToS,
                 seekEduOverlay
         );
@@ -1008,6 +1000,15 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
+     * @return If the path is the first container below the root of the element:
+     *         {@code identifier|CellType|ContainerType|}.
+     */
+    private static boolean isFirstContainer(String identifier, CharSequence path) {
+        return path.length() == identifier.length() + FIRST_CONTAINER_PATH.length()
+                && Utils.endsWith(path, FIRST_CONTAINER_PATH);
+    }
+
+    /**
      * Hiding only the content of a button leaves the button and the container that wraps it,
      * and their flex style keeps the space of the button and shrinks the other buttons.
      * The buffer of a container holds the buffers of all its children,
@@ -1196,6 +1197,18 @@ public final class LayoutComponentsFilter extends Filter {
             // Only check the whole lockup. The buffers of its nested components include
             // a shared list of icon names that also has the 'LIVE' badge icon.
             return isLockupRoot(path) && liveStreamBuffer.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == membersOnlyVideo) {
+            // The text of the badge is localized, so the video is found by the icon of the badge.
+            // Only newer app versions have the icon in the root of the video, but all have it
+            // in the first container below the root, which holds the whole video.
+            if (isFirstContainer(identifier, path) && membersOnlyVideoBuffer.check(buffer).isFiltered()) {
+                // Not the root, so the list item would stay in the list as an empty item.
+                LithoFilterPatch.removeFilteredElementListItem(contextInterface);
+                return true;
+            }
+            return false;
         }
 
         if (matchedGroup == notificationsMenuHeader) {
@@ -1662,6 +1675,8 @@ public final class LayoutComponentsFilter extends Filter {
      * <p>
      * Leaves the filtered items out of the items of a popup menu, as the list popup menu
      * ignores the zero height of a hidden item and only keeps its text hidden.
+     * Also called with the items that replace the placeholder of a conditional item of a menu,
+     * such as the download item, once they are loaded in the background.
      *
      * @param menuItems resolved items of one item of the menu
      */
@@ -1765,12 +1780,12 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      * Removes the 'Members only' chip from the data of the channel filter bar, so the filter bar lays out
-     * the other chips without the empty space of the hidden chip, and selects the 'Public' chip
-     * so the members only videos that can not be watched are not shown.
+     * the other chips without the empty space of the hidden chip. The chip would only show
+     * an empty list when the members only videos are hidden.
      */
     public static byte[] hideMembersOnlyChip(byte[] bytes) {
         try {
-            if (!Settings.HIDE_MEMBERS_ONLY_CHIP.get()
+            if (!Settings.HIDE_MEMBERS_ONLY_VIDEOS.get()
                     || !channelChipBarBuffer.check(bytes).isFiltered()
                     || !membersOnlyChipIdBuffer.check(bytes).isFiltered()) {
                 return bytes;
@@ -1793,7 +1808,6 @@ public final class LayoutComponentsFilter extends Filter {
                 return bytes;
             }
 
-            String group = chipField(membersOnlyChip, CHANNEL_CHIP_GROUP_FIELD);
             // The chip is the only field of its list item.
             ProtoNode membersOnlyItem = membersOnlyChip.getParent();
             if (membersOnlyItem == null) {
@@ -1801,15 +1815,6 @@ public final class LayoutComponentsFilter extends Filter {
             }
             membersOnlyItem.remove();
             Logger.printDebug(() -> "Removed 'Members only' chip");
-
-            if (group != null) {
-                for (ProtoNode chip : chips) {
-                    if (chip != membersOnlyChip && group.equals(chipField(chip, CHANNEL_CHIP_GROUP_FIELD))) {
-                        selectPublicChip(chip);
-                        break;
-                    }
-                }
-            }
 
             return ProtoNode.write(element);
         } catch (Exception ex) {
@@ -1826,89 +1831,6 @@ public final class LayoutComponentsFilter extends Filter {
     private static String chipField(ProtoNode chip, int fieldNumber) {
         ProtoNode field = ProtoNode.field(chip.children, fieldNumber);
         return field == null ? null : field.decodeText();
-    }
-
-    /**
-     * Taps the 'Public' chip if it's not selected, once for each opened channel tab.
-     * Selecting a chip loads the filtered videos and then the filter bar again, with the chip selected.
-     */
-    private static void selectPublicChip(ProtoNode publicChip) {
-        List<ProtoNode> text = ProtoNode.message(publicChip.children,
-                CHANNEL_CHIP_TEXT_FIELD, CHANNEL_CHIP_TEXT_MODEL_FIELD);
-        ProtoNode selected = ProtoNode.field(text, CHANNEL_CHIP_TEXT_SELECTED_FIELD);
-        if (selected != null && Long.valueOf(1).equals(selected.getVarint())) {
-            return;
-        }
-
-        ProtoNode labelField = ProtoNode.field(text, CHANNEL_CHIP_TEXT_LABEL_FIELD);
-        String label = labelField == null ? null : labelField.decodeText();
-        if (label == null) {
-            return;
-        }
-
-        Utils.runOnMainThread(() -> tapPublicChip(label, ++publicChipSearchId, PUBLIC_CHIP_SEARCH_MAX_ATTEMPTS));
-    }
-
-    /**
-     * Taps the 'Public' chip view, which has the chip text as its content description,
-     * unless the chip was already selected in its list.
-     */
-    private static void tapPublicChip(String label, final int searchId, final int attemptsLeft) {
-        try {
-            if (searchId != publicChipSearchId) {
-                return;
-            }
-
-            Activity activity = Utils.getActivity();
-            if (activity == null) {
-                return;
-            }
-
-            View chip = Utils.getChildView((ViewGroup) activity.getWindow().getDecorView(), true,
-                    view -> view.isClickable() && view.isShown()
-                            && TextUtils.equals(label, view.getContentDescription()));
-            if (chip == null) {
-                if (attemptsLeft > 1) {
-                    Utils.runOnMainThreadDelayed(() -> tapPublicChip(label, searchId, attemptsLeft - 1),
-                            PUBLIC_CHIP_SEARCH_INTERVAL_MS);
-                } else {
-                    Logger.printDebug(() -> "Could not find chip: " + label);
-                }
-                return;
-            }
-
-            View list = getChannelTabList(chip);
-            if (list == null || list == publicChipSelectedListRef.get()) {
-                Logger.printDebug(() -> "Not selecting chip again in the same list: " + label);
-                return;
-            }
-            publicChipSelectedListRef = new WeakReference<>(list);
-
-            Logger.printDebug(() -> "Selecting chip: " + label);
-            chip.performClick();
-        } catch (Exception ex) {
-            Logger.printException(() -> "tapPublicChip failure", ex);
-        }
-    }
-
-    /**
-     * The chips are in a horizontal list, which is an item of the list of the channel tab.
-     * Both lists stay the same when a chip is selected, and are new for each opened tab.
-     *
-     * @return The list of the channel tab, or null if the chip is not inside two lists.
-     */
-    @Nullable
-    private static View getChannelTabList(View chip) {
-        boolean isInChipList = false;
-        for (ViewParent parent = chip.getParent(); parent != null; parent = parent.getParent()) {
-            if (parent instanceof RecyclerView list) {
-                if (isInChipList) {
-                    return list;
-                }
-                isInChipList = true;
-            }
-        }
-        return null;
     }
 
     /**
@@ -2245,23 +2167,14 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * The download item shows a placeholder while the state of the download is loaded in the background,
-     * and shows its real text only about a second after the menu opens. A filter of the download text
-     * therefore also hides the placeholder, otherwise the item is shown and then collapses.
+     * and the app then replaces the placeholder with the items of that state, such as the download item
+     * or the items of a downloaded video. The placeholder is therefore never filtered, otherwise the menu
+     * leaves it out and never shows the items it is replaced with. Those items are filtered instead.
      */
     public static boolean isFlyoutMenuFiltered(String menuTitle) {
-        final boolean isDownloadPlaceholder = menuTitle.equals(ResourceUtils.getString("menu_offline_placeholder"));
-
         for (String filter : flyoutMenuFilterStrings) {
             if (menuTitle.equalsIgnoreCase(filter)) {
                 return true;
-            }
-            if (isDownloadPlaceholder) {
-                for (String downloadText : FLYOUT_DOWNLOAD_TEXTS) {
-                    if (ResourceUtils.getStringIdentifier(downloadText) != 0
-                            && filter.equalsIgnoreCase(ResourceUtils.getString(downloadText))) {
-                        return true;
-                    }
-                }
             }
         }
 

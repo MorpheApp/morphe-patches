@@ -21,13 +21,14 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
-import app.morphe.patches.youtube.shared.PlaybackSpeedOnItemClickParentFingerprint
 import app.morphe.patches.youtube.shared.VideoQualityChangedFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+/**
+ * Click on an item of the playback speed menu, which reads the speed of the item.
+ */
 internal object PlaybackSpeedOnItemClickFingerprint : Fingerprint(
-    classFingerprint = PlaybackSpeedOnItemClickParentFingerprint,
     name = "onItemClick",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -214,17 +215,13 @@ internal object MdxSeekFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("J", "L"),
-    filters = OpcodesFilter.opcodesToFilters(
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.MOVE_RESULT,
-        Opcode.RETURN,
-    ),
-    custom = { methodDef, _ ->
-        // The instruction count is necessary here to avoid matching the relative version
-        // of the seek method we're after, which has the same function signature as the
-        // regular one, is in the same class, and even has the exact same 3 opcodes pattern.
-        methodDef.implementation!!.instructions.count() == 3
-    }
+    // The relative seek method has the same signature and ends with the same 3 opcodes,
+    // but this method has only these 3 instructions.
+    filters = listOf(
+        opcode(Opcode.INVOKE_VIRTUAL, location = MatchFirst()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN, location = MatchAfterImmediately())
+    )
 )
 
 internal object MdxPlayerDirectorSetVideoStageFingerprint : Fingerprint(

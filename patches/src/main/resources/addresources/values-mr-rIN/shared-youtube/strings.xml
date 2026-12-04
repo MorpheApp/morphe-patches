@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView उघडण्यासाठी OK वर टॅप क
   <string name="morphe_spoof_video_streams_client_type_title">डीफॉल्ट क्लायंट</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS वापरा</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuscation साठी yt-dlp-ejs (WebView) ऐवजी QuackJS वापरा</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript इंजिन स्क्रिप्टलेट्स</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"प्लेअर JavaScript लोड होण्यापूर्वी WebView (V8) च्या JavaScript इंजिनमध्ये चालवलेला JavaScript कोड
+
+इंजिन केवळ अशा क्लायंटच्या व्हिडिओ स्ट्रीम्स डीओबफस्केट करते ज्यांना त्याची आवश्यकता असते"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript इंजिन स्क्रिप्टलेट्स अयशस्वी झाले: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">वेबसाइट पेज स्क्रिप्टलेट्स</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"जेव्हा पेज लोड होऊ लागते, तेव्हा स्ट्रीमिंग सेशन मिळवण्यासाठी वेब आणि मोबाईल वेब क्लायंट उघडतात त्या वेबसाइट पेजमध्ये JavaScript कोड चालतो
+
+एखादी त्रुटी या क्लायंटचे व्हिडिओ स्ट्रीम थांबवू शकते"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// प्रत्येक पेजमध्ये एकदा चालते, जेव्हा पेज लोड होऊ लागते, पेजच्या प्लेयरच्या आधी
+// त्रुटी नोटिफिकेशनमध्ये दाखवली जाते. बदलांनंतर ॲप रीस्टार्ट करा
+
+// पेजच्या प्लेयरने ते वाचण्यापूर्वी एक व्हॅल्यू सेट करा
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// पेजचे फंक्शन रॅप करा, जसे की त्याचे नेटवर्क रिक्वेस्ट
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// पेज वाचत असलेला डेटा बदला
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// पेज लोड झाल्यावर कोड चालवा. console.error डीबग लॉगमध्ये दाखवला जातो
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">वेबसाइट पेज स्क्रिप्टलेट्स अयशस्वी झाले: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' साइन इन</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' साठी स्वतंत्र साइन-इन आवश्यक आहे. पुढे जाण्यासाठी येथे टॅप करा</string>
@@ -403,6 +439,24 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_navigation_bar_screen_summary">तळ नेव्हिगेशन बारमध्ये कोणती बटणे दिसतील ते निवडा</string>
   <string name="morphe_toolbar_screen_title">टूलबार</string>
   <string name="morphe_toolbar_screen_summary">टूलबारमध्ये कोणते घटक दिसावेत ते निवडा</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">सामग्री</string>
+  <string name="morphe_settings_group_playback_title">प्लेबॅक</string>
+  <string name="morphe_settings_group_integrations_title">इंटिग्रेशन्स</string>
+  <string name="morphe_settings_group_app_title">ॲप</string>
+  <string name="morphe_comments_screen_title">कमेंट्स</string>
+  <string name="morphe_feed_screen_title">फीड</string>
+  <string name="morphe_player_screen_title">प्लेयर</string>
+  <string name="morphe_video_screen_title">व्हिडिओ</string>
+  <string name="morphe_general_title">सामान्य</string>
+  <string name="morphe_navigation_screen_title">नेव्हिगेशन</string>
+  <string name="morphe_privacy_screen_title">गोपनीयता &amp; लिंक्स</string>
+  <string name="morphe_morphe_settings_screen_title">सेटिंग्ज &amp; बॅकअप</string>
+  <string name="morphe_settings_search_bar_title">सेटिंग्जमध्ये शोध बार दाखवा</string>
+  <string name="morphe_settings_search_bar_summary">सेटिंग्ज स्क्रीनवर सेटिंग्जचे नाव आणि शोध बटणाऐवजी, भाषा आणि बद्दल बटणांसह शोध बार दिसतो</string>
+  <string name="morphe_video_quality_category_title">गुणवत्ता</string>
+  <string name="morphe_video_audio_category_title">ऑडिओ</string>
+  <string name="morphe_video_picture_category_title">चित्र</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">१ सेकंद</string>
   <string name="morphe_duration_2s">२ सेकंद</string>
@@ -423,13 +477,8 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_change_start_page_entry_subscriptions">सबस्क्रिप्शन्स</string>
   <string name="morphe_change_start_page_title">स्टार्ट पेज</string>
   <string name="morphe_action_buttons_screen_title">ॲक्शन बटणे</string>
-  <string name="morphe_comments_screen_title">कमेंट्स</string>
-  <string name="morphe_feed_screen_title">फीड</string>
   <string name="morphe_flyout_menu_screen_title">फ्लायआउट मेनू</string>
-  <string name="morphe_general_title">सामान्य</string>
   <string name="morphe_miniplayer_screen_title">मिनीप्लेअर</string>
-  <string name="morphe_player_screen_title">प्लेयर</string>
-  <string name="morphe_video_screen_title">व्हिडिओ</string>
   <string name="morphe_appearance_title">दिसणे</string>
   <string name="morphe_cancel">रद्द करा</string>
   <string name="morphe_comments_screen_summary">कमेंट सेक्शनमध्ये कोणते घटक दिसतील ते निवडा</string>

@@ -9,7 +9,6 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Outline;
@@ -17,7 +16,6 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -294,21 +292,21 @@ final class LyricsAppearanceUi {
         wrap.addView(pickerView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(220)));
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context, title, null, null,
-                str("morphe_settings_save"),
-                () -> onPicked.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)),
-                () -> { },
-                null, null, true);
-
         ScrollView scroll = new ScrollView(context);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.addView(wrap);
         int maxH = Math.min(Dim.dp(320), context.getResources().getDisplayMetrics().heightPixels * 2 / 3);
-        dialogPair.second.addView(scroll, dialogPair.second.getChildCount() - 1,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, maxH));
+
+        CustomDialog dialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .addContent(scroll, new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, maxH))
+                .setOkButton(str("morphe_settings_save"),
+                        () -> onPicked.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)))
+                .setCancelButton()
+                .build();
         try {
-            dialogPair.first.show();
+            dialog.show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printDebug(() -> "Could not show color picker dialog", ex);
         }
@@ -333,30 +331,24 @@ final class LyricsAppearanceUi {
             Runnable onReset,
             Runnable onCleanup,
             String errorLogMessage) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                title,
-                null,
-                null,
-                str("morphe_settings_save"),
-                onSave,
-                () -> { },
-                str("morphe_settings_reset"),
-                onReset,
-                true
-        );
-
         ScrollView scroll = new ScrollView(context);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.addView(content);
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        dialogPair.second.addView(scroll, Math.max(0, dialogPair.second.getChildCount() - 1), scrollParams);
 
-        dialogPair.first.setOnDismissListener(d -> onCleanup.run());
+        CustomDialog dialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .addContent(scroll, scrollParams)
+                .setOkButton(str("morphe_settings_save"), onSave)
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), onReset)
+                .build();
+
+        dialog.getDialog().setOnDismissListener(d -> onCleanup.run());
         try {
-            dialogPair.first.show();
+            dialog.show();
         } catch (WindowManager.BadTokenException ex) {
             onCleanup.run();
             Logger.printDebug(() -> errorLogMessage, ex);

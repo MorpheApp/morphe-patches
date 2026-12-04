@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">無法為此影片開啟「Ask」</string>
   <string name="morphe_ask_summarize_flyout_menu_title">在彈出式選單中加入「Ask」項目</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">在資訊流彈出式選單中加入影片摘要項目</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"使用「詢問」需要登入帳戶。
-
-在不支援「詢問」功能的國家/地區，系統會顯示摘要和建議問題，但無法輸入問題。"</string>
   <string name="morphe_ask_summarize_loading">正在摘要影片……</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">您的帳戶或目前所在國家/地區不支援「Ask」功能</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">使用第三方下載應用程式下載影片、播客或歌曲</string>
   <string name="morphe_download_force_4k_summary">即使 YouTube 判定此裝置無法播放，仍提供 1440p 和 4K 下載</string>
+  <string name="morphe_download_audio_language_title">偏好的下載音訊語言</string>
+  <string name="morphe_download_audio_language_summary">沒有此語言音訊軌的影片將儲存預設軌道</string>
+  <string name="morphe_download_audio_language_summary_default">下載將儲存影片的預設音訊軌道</string>
+  <string name="morphe_download_audio_language_entry_default">預設音訊軌道</string>
   <string name="morphe_download_quality_about_title">1080p 不可用</string>
-  <string name="morphe_download_quality_about_summary">如果應用程式內下載未提供 1080p，請在「雜項」設定中開啟「模擬裝置尺寸」</string>
+  <string name="morphe_download_quality_about_summary">如果應用程式內下載不提供 1080p，請在「進階設定」中開啟「偽裝裝置尺寸」</string>
   <string name="morphe_export_download_failed">無法匯出影片</string>
   <string name="morphe_export_download_folder_title">匯出已儲存的影片</string>
   <string name="morphe_export_download_folder_summary">"使用應用程式內下載彈出式選單，將應用程式內儲存的影片匯出到裝置儲存空間。點擊此處以更改匯出資料夾
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">影片匯出進度 %s</string>
   <string name="morphe_export_download_started">正在匯出影片</string>
   <string name="morphe_external_downloader_mark_watched_title">將下載內容標記為已觀看</string>
-  <string name="morphe_external_downloader_mark_watched_summary">使用外部下載器下載的影片將新增到您的 YouTube 觀看記錄中</string>
+  <string name="morphe_external_downloader_mark_watched_summary">您下載的影片將新增到您的 YouTube 觀看記錄中</string>
   <string name="morphe_external_downloader_overlay_button_title">顯示播放器覆蓋層下載按鈕</string>
   <string name="morphe_external_downloader_overlay_button_summary">在影片播放器中顯示一個按鈕，該按鈕可開啟您的外部下載器</string>
   <string name="morphe_external_downloader_quick_audio">音訊</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">記住循環播放影片</string>
   <string name="morphe_do_not_remember_loop_video_summary">防止儲存循環播放影片的目前狀態，以供後續影片使用</string>
   <string name="morphe_loop_video_title">啟用循環播放影片</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">在功能表顯示標記為已觀看</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">在動態饋送中影片的功能表中新增一個項目，可將影片新增到您的觀看記錄而無需播放</string>
+  <string name="morphe_mark_as_watched_flyout_action">標記為已觀看</string>
+  <string name="morphe_mark_as_watched_done">已標記為已觀看</string>
+  <string name="morphe_mark_as_watched_failed">無法標記為已觀看</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">清除佇列</string>
   <string name="morphe_native_playlist_queue_cleared">佇列已清除</string>
@@ -424,6 +432,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">啟用平滑進度條</string>
   <string name="morphe_smooth_seekbar_summary">影片播放時，進度條會連續移動，而不是每秒跳轉一次</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">區域</string>
+  <string name="morphe_swipe_seek_category_title">尋找</string>
+  <string name="morphe_swipe_behavior_category_title">行為</string>
+  <string name="morphe_swipe_overlay_category_title">疊加層</string>
   <string name="morphe_swipe_brightness_sensitivity_title">亮度滑動靈敏度</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">較高的數值需要更頻繁的滑動才能改變亮度</string>
   <string name="morphe_swipe_change_video_title">啟用滑動切換影片</string>
@@ -563,7 +575,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">隱藏首頁按鈕</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"這將完全隱藏導覽列，包括「您」分頁。
 
-若要進入設定，請透過「一般」→「工具列」→「顯示設定按鈕」啟用設定按鈕"</string>
+若要存取設定，請透過「導覽」→「工具列」→「顯示設定按鈕」啟用設定按鈕"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">隱藏新內容圓點</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">隱藏通知按鈕</string>
@@ -644,7 +656,6 @@ Second \"item\" text"</string>
 必須提供「字幕 cookies」"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">字幕</string>
-  <string name="morphe_captions_screen_summary">管理自動字幕和字幕 Cookie</string>
   <string name="morphe_captions_advanced_title">進階</string>
   <string name="morphe_captions_advanced_summary">Cookie與轉錄選項</string>
   <string name="morphe_captions_languages_title">語言與翻譯</string>
@@ -655,7 +666,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">在畫中畫模式下顯示字幕</string>
   <string name="morphe_copy_transcript_title">複製轉錄稿</string>
-  <string name="morphe_copy_transcript_summary">在轉錄稿面板中新增一個按鈕，可複製與字幕語言相同的轉錄稿</string>
   <string name="morphe_copy_transcript_copied">逐字稿已複製到剪貼簿</string>
   <string name="morphe_copy_transcript_empty">沒有可用的逐字稿</string>
   <string name="morphe_copy_transcript_error">無法複製逐字稿</string>
@@ -663,8 +673,10 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">在 Shorts 的選單中新增「複製逐字稿」項目</string>
   <string name="morphe_copy_transcript_timestamps_title">包含時間戳記</string>
   <string name="morphe_copy_transcript_timestamps_summary">複製的逐字稿每一行都以其時間開始</string>
+  <string name="morphe_copy_transcript_chapters_title">包含章節</string>
+  <string name="morphe_copy_transcript_chapters_summary">複製的逐字稿會在每段內容前加上章節標題</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">偏好字幕語言</string>
+  <string name="morphe_preferred_caption_language_title">偏好的字幕語言</string>
   <string name="morphe_preferred_caption_language_summary">自動選取每個影片的字幕語言。</string>
   <string name="morphe_preferred_caption_language_entry_off">關閉</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
@@ -788,7 +800,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">留言區</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">停用動態消息自動重新整理</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">防止動態消息在過時後自動重新整理</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">防止首頁和訂閱內容 feed 在過期後自動重新整理</string>
   <string name="morphe_disable_home_button_feed_refresh_title">停用主頁按鈕饋送重新整理</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">防止在兩次點擊主頁按鈕時重新整理主頁饋送。饋送僅會捲動至頂端</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -939,6 +951,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">隱藏直播</string>
   <string name="morphe_hide_live_streams_summary">隱藏首頁動態和搜尋結果中目前正在直播的影片</string>
   <string name="morphe_hide_medical_panels_title">隱藏醫療資訊面板</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">隱藏「僅限會員」影片</string>
+  <string name="morphe_hide_members_only_videos_summary">在動態、頻道頁面和相關影片中隱藏帶有頻道會員「僅限會員」徽章的影片，以及頻道篩選列中的「僅限會員」標籤</string>
   <string name="morphe_hide_mix_playlists_title">隱藏合輯</string>
   <string name="morphe_hide_movies_section_title">隱藏電影版面</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1009,8 +1024,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">隱藏「加入」按鈕</string>
   <string name="morphe_hide_links_preview_title">隱藏連結預覽</string>
   <string name="morphe_hide_links_preview_summary">隱藏頻道標頭中的可點擊網頁連結</string>
-  <string name="morphe_hide_members_only_chip_title">隱藏「僅限會員」標籤</string>
-  <string name="morphe_hide_members_only_chip_summary">在頻道篩選列中隱藏「僅限會員」標記並選擇「公開」標記</string>
   <string name="morphe_hide_members_shelf_title">隱藏會員專屬區塊</string>
   <string name="morphe_hide_members_shelf_summary">隱藏頻道成員清單</string>
   <string name="morphe_hide_posts_shelf_title">隱藏貼文區塊</string>
@@ -1669,6 +1682,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">精簡</string>
   <string name="morphe_video_action_bar_layout_entry_4">經典雙列</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">限制：經典版面會恢復為舊式『更多影片』覆蓋層</string>
+  <string name="morphe_show_full_video_title_title">顯示完整影片標題</string>
+  <string name="morphe_show_full_video_title_summary">將較長的影片標題在播放器下方以兩行而非一行顯示</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">如果您最近變更了帳戶登入詳細資訊，請解除安裝並重新安裝 MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1789,7 +1804,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">Morphe 訊息（如玩家按鈕的確認）會顯示於 YouTube Snackbar，而非彈出式視窗</string>
   <string name="morphe_restore_old_settings_menus_title">還原舊版設定選單</string>
   <string name="morphe_settings_screen_07_seekbar_title">跳轉列</string>
+  <string name="morphe_seekbar_screen_summary">自訂影片進度條的外觀與行為</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">滑動控制</string>
+  <string name="morphe_swipe_controls_screen_summary">在影片播放器上滑動以更改亮度、音量、速度或快進/快退</string>
+  <string name="morphe_gestures_screen_title">手勢</string>
+  <string name="morphe_video_speed_category_title">播放速度</string>
+  <string name="morphe_player_fullscreen_category_title">全螢幕</string>
+  <string name="morphe_player_autoplay_category_title">自動播放與循環</string>
+  <string name="morphe_player_background_category_title">背景播放</string>
+  <string name="morphe_player_end_screen_category_title">結束畫面</string>
+  <string name="morphe_player_components_category_title">播放器元件</string>
+  <string name="morphe_feed_thumbnails_category_title">縮圖</string>
+  <string name="morphe_feed_video_menu_category_title">影片選單</string>
+  <string name="morphe_feed_posts_category_title">貼文</string>
+  <string name="morphe_feed_playlists_category_title">播放清單</string>
   <string name="morphe_shorts_player_screen_title">Shorts 播放器</string>
   <string name="morphe_shorts_player_screen_summary">選擇要在 Shorts 播放器中顯示哪些元件</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

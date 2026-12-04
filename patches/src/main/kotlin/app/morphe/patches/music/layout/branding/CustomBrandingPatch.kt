@@ -37,7 +37,7 @@ private val startupAnimationPatch = patch {
     dependsOn(settingsPatch, lottieAnimationPatch, startupAnimationResourcePatch)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             ListPreference("morphe_splash_screen_style")
         )
 
@@ -84,7 +84,7 @@ val customBrandingPatch = baseCustomBrandingPatch(
     mainActivityOnCreateFingerprint = MusicActivityOnCreateFingerprint,
     mainActivityName = MUSIC_MAIN_ACTIVITY_NAME,
     activityAliasNameWithIntents = MUSIC_MAIN_ACTIVITY_NAME,
-    preferenceScreen = PreferenceScreen.GENERAL,
+    preferenceScreen = PreferenceScreen.APPEARANCE,
 
     block = {
         dependsOn(

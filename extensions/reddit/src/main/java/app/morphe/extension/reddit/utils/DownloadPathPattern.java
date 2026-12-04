@@ -29,12 +29,14 @@ public final class DownloadPathPattern {
     public static final String TOKEN_SUBREDDIT = "{subreddit}";
     public static final String TOKEN_AUTHOR = "{author}";
     public static final String TOKEN_POST_ID = "{postid}";
+    public static final String TOKEN_INDEX = "{index}";
     public static final String TOKEN_TYPE = "{type}";
     public static final String TOKEN_ORIGINAL = "{original}";
     public static final String TOKEN_DATE = "{date}";
     public static final String TOKEN_TIME = "{time}";
     public static final String[] TOKENS = {
-            TOKEN_ACCOUNT, TOKEN_SUBREDDIT, TOKEN_AUTHOR, TOKEN_POST_ID, TOKEN_TYPE, TOKEN_ORIGINAL, TOKEN_DATE, TOKEN_TIME
+            TOKEN_ACCOUNT, TOKEN_SUBREDDIT, TOKEN_AUTHOR, TOKEN_POST_ID, TOKEN_INDEX,
+            TOKEN_TYPE, TOKEN_ORIGINAL, TOKEN_DATE, TOKEN_TIME
     };
 
     private static final String UNKNOWN_TOKEN_VALUE = "unknown";
@@ -55,7 +57,7 @@ public final class DownloadPathPattern {
      * Null values are replaced with {@link #UNKNOWN_TOKEN_VALUE}.
      */
     public record Values(@Nullable String account, @Nullable String subreddit, @Nullable String author,
-                         @Nullable String postId, @Nullable String type, @Nullable String original,
+                         @Nullable String postId, int index, @Nullable String type, @Nullable String original,
                          LocalDateTime time) {
     }
 
@@ -134,7 +136,10 @@ public final class DownloadPathPattern {
     }
 
     private static String expandTokens(String pattern, Values values) {
-        return pattern
+        String expanded = values.index > 1
+                ? pattern.replace(TOKEN_INDEX, String.valueOf(values.index))
+                : pattern.replaceAll("[-_ .]\\{index\\}|\\{index\\}[-_ .]|\\{index\\}", "");
+        return expanded
                 .replace(TOKEN_ACCOUNT, getTokenValue(values.account))
                 .replace(TOKEN_SUBREDDIT, getTokenValue(values.subreddit))
                 .replace(TOKEN_AUTHOR, getTokenValue(values.author))

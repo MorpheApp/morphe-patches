@@ -33,6 +33,10 @@ internal object Constants {
                 isExperimental = true
             ),
             AppTarget(
+                version = "21.35.448",
+                minSdk = 29
+            ),
+            AppTarget(
                 version = "21.30.216",
                 minSdk = 29
             ),
@@ -42,10 +46,6 @@ internal object Constants {
             ),
             AppTarget(
                 version = "21.23.492", // Last version for Android 9.0
-                minSdk = 28
-            ),
-            AppTarget(
-                version = "20.51.39",
                 minSdk = 28
             ),
             AppTarget(

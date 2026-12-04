@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">預設用戶端</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">使用 QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">使用 QuackJS 代替 yt-dlp-ejs (WebView) 進行反混淆</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript 引擎指令碼片段</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"在播放器 JavaScript 載入前，於 WebView (V8) 的 JavaScript 引擎中執行的 JavaScript 程式碼
+
+引擎僅會對需要解混淆的用戶端視訊串流進行解混淆"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript 引擎指令碼片段失敗：%s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">網站頁面指令碼片段</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript 程式碼會在 Web 和 Mobile Web 用戶端開啟以獲取串流工作階段的網站頁面開始載入時執行
+
+錯誤可能會停止這些用戶端的視訊串流"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// 在每個頁面開始載入時、在頁面播放器之前執行一次
+// 錯誤將顯示在 Toast 通知中。更改後請重新啟動應用程式
+
+// 在頁面播放器讀取值之前設定值
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// 包裝頁面函數，例如其網路請求
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// 更改頁面讀取的數據
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// 頁面載入後執行程式碼。console.error 會顯示在除錯日誌中
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">網站頁面指令碼執行失敗：%s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" 登入</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" 需要單獨登入。請點擊此處繼續</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">選擇要在底部導覽列中顯示哪些按鈕</string>
   <string name="morphe_toolbar_screen_title">工具列</string>
   <string name="morphe_toolbar_screen_summary">選擇工具列中顯示的元件</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">內容</string>
+  <string name="morphe_settings_group_playback_title">播放</string>
+  <string name="morphe_settings_group_integrations_title">整合</string>
+  <string name="morphe_settings_group_app_title">應用程式</string>
+  <string name="morphe_comments_screen_title">留言區</string>
+  <string name="morphe_feed_screen_title">推薦內容</string>
+  <string name="morphe_player_screen_title">播放器</string>
+  <string name="morphe_video_screen_title">影片</string>
+  <string name="morphe_general_title">一般</string>
+  <string name="morphe_navigation_screen_title">導覽</string>
+  <string name="morphe_privacy_screen_title">隱私權 &amp; 連結</string>
+  <string name="morphe_morphe_settings_screen_title">設定 &amp; 備份</string>
+  <string name="morphe_settings_search_bar_title">在設定中顯示搜尋欄</string>
+  <string name="morphe_settings_search_bar_summary">設定畫面顯示包含「語言」和「關於」按鈕的搜尋欄，而非設定名稱和搜尋按鈕</string>
+  <string name="morphe_video_quality_category_title">畫質</string>
+  <string name="morphe_video_audio_category_title">音訊</string>
+  <string name="morphe_video_picture_category_title">畫面</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 秒</string>
   <string name="morphe_duration_2s">2 秒</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">訂閱內容</string>
   <string name="morphe_change_start_page_title">起始頁</string>
   <string name="morphe_action_buttons_screen_title">動作按鈕</string>
-  <string name="morphe_comments_screen_title">留言區</string>
-  <string name="morphe_feed_screen_title">推薦內容</string>
   <string name="morphe_flyout_menu_screen_title">彈出式選單</string>
-  <string name="morphe_general_title">一般</string>
   <string name="morphe_miniplayer_screen_title">迷你播放器</string>
-  <string name="morphe_player_screen_title">播放器</string>
-  <string name="morphe_video_screen_title">影片</string>
   <string name="morphe_appearance_title">外觀</string>
   <string name="morphe_cancel">取消</string>
   <string name="morphe_comments_screen_summary">選擇要在評論區中顯示哪些元件</string>

@@ -12,11 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Dialog;
 import android.content.Context;
 import android.text.InputType;
-import android.util.Pair;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -64,19 +62,14 @@ public final class SearchDialog {
             editText.setText(text);
             editText.setSelection(text.length());
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    title,
-                    null,
-                    editText,
-                    str("morphe_search"),
-                    () -> onSearch.accept(editText.getText().toString()),
-                    () -> {},
-                    clearButtonText,
-                    onClear,
-                    true
-            );
-            Dialog dialog = dialogPair.first;
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(title)
+                    .setEditText(editText)
+                    .setOkButton(str("morphe_search"), () -> onSearch.accept(editText.getText().toString()))
+                    .setCancelButton()
+                    .setNeutralButton(clearButtonText, onClear)
+                    .build();
+            Dialog dialog = customDialog.getDialog();
             Window window = dialog.getWindow();
             if (window != null) {
                 window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Iespējot audio/video pārslēgumu</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Mēģiniet pārslēgties starp audio celiņa versiju un oficiālo mūzikas video</string>
-  <string name="morphe_music_audio_video_switch_no_video">Šai dziesmai nav atrasts mūzikas klipa</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Šim mūzikas klipam nav atrasta dziesma</string>
   <string name="morphe_music_auto_song_version_title">Vienmēr atskaņot dziesmas versiju</string>
   <string name="morphe_music_auto_song_version_summary">Aizstāj oficiālos mūzikas video rindā ar atbilstošo dziesmu. aprasa: lietotnes iestatījumam \"Neatskaņot mūzikas video\" ir jābūt ieslēgtam. Dziesmas bez precīza atbilstošuma paliek nemainītas</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Mediju paziņojumā un ekrāna bloķētājā rāda atkārtošanas pogu nejaušas izvēles pogas vietā</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Sārudze</string>
+  <string name="morphe_advanced_screen_title">Papildu iestatījumi</string>
   <string name="morphe_music_app_language_title">YouTube Music valoda</string>
   <string name="morphe_music_app_language_summary_default">Sistēmas valoda</string>
   <string name="morphe_music_app_language_summary_unsupported">Nepieciešams Android 13 vai jaunāka versija</string>
@@ -157,7 +158,7 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Slēpt etiķeti \'Iegūt Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Slēpt Music Premium reklāmas</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Slēpt Audio / Video pārslēgumu</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Slēpt plaktu \"Lūgt mūziku\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Slēpj lejupielādes pogu podkāstu šovā</string>
   <string name="morphe_music_hide_explore_shelf_title">Slēpt Explore plauktu</string>
   <string name="morphe_music_hide_filter_bar_title">Slēpt filtra joslu</string>
@@ -168,11 +169,12 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Dziesmu tekstu panelis</string>
   <string name="morphe_music_hide_new_from_shelf_title">Slēpt plauktu \"Jaunumi no\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Slēpt atskaņošanas saraksta plauktus</string>
-  <string name="morphe_music_hide_repeat_button_title">Slēpt atkārtošanas pogu</string>
-  <string name="morphe_music_hide_shuffle_button_title">Slēpt nejaušas secības pogu</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Slēpt plauktu \"Ātrā izvēle\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Slēpt sadaļu \"Jums var patikt arī\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Slēpt plauktu \"Tavas lejupielādētās datnes\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Slēpt Audio / Video pārslēgumu</string>
+  <string name="morphe_music_hide_repeat_button_title">Slēpt atkārtošanas pogu</string>
+  <string name="morphe_music_hide_shuffle_button_title">Slēpt nejaušas secības pogu</string>
   <string name="morphe_music_hide_comments_context_title">Slēpt konteksta ziņojumu</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Krosfeids</string>
@@ -277,6 +279,9 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_ab_loop_toast_start">Cilpas sākums iestatīts uz %s</string>
   <string name="morphe_music_ab_loop_toast_end">Cilpas beigas iestatītas uz %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Loop notīrīta</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Nav automātiskam miksam</string>
+  <string name="morphe_music_no_automatic_mix_summary">Atskaņo vienu dziesmu atsevišķi, nevis sāk miksu. Mikss tiek atskaņots pēc tās tikai tad, ja ir ieslēgts automātiskais atskaņojums</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Atskaņināšanas saraksta trekam pieskaršanās darbība</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Atskaņot sarakstu</string>
@@ -1029,7 +1034,6 @@ Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no ie
   <string name="morphe_music_crossfade_setup_dialog_title">Iestatīt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Krosfeidam ir nepieciešams pats \'Spoof video streams\'. Atjaunojiet lietotnes patu, iekļaujot to.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Rādīt atskaņotā izpildījuma informāciju savā Discord profilā</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā trekā jūsu Discord profilā
 
 Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
@@ -1067,10 +1071,30 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulato
   <string name="morphe_music_discord_rpc_templates_category_title">Teksts</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Gluds sinhronizēto vārdu animēšana</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Izceļ katru vārdu ar mīkstu pāreju, mirdzēšanu un nelielu pacelšanu dziesmā. Izslēdziet, lai ietaupītu akumulatora uzlādi vai lai nodrošinātu precīzāku attēlošanu lēnakās ierīcēs</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Atskaņot YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Meklē YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Music servisā neatrasts</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify saite neatrasta</string>
+  <string name="morphe_music_open_music_links_share_label">Atskaņot YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Meklē YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Netika atrasts YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music vai Deezer saites netika atrasta</string>
+  <string name="morphe_music_background_audio_video_search_title">Meklēt fonā</string>
+  <string name="morphe_music_background_audio_video_search_summary">Atskaņošanas laikā tiek meklēta cita katra trekā versija, lai pārslēgšana būtu ātrāka, un punkts uz pārslēgēja rāda, ka ir atrasts mūzikas klips. Patērē vairāk datu un akumulatora</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Meklēt tikai Wi-Fi tīklā</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Meklēšana fonā mobilajai datu pārsaistei ir apturēta. Pārslēgēja nospiešana joprojām aktivizē meklēšanu</string>
+  <string name="morphe_music_audio_video_switch_versions">Izvēlieties versiju</string>
+  <string name="morphe_music_audio_video_switch_search_again">Meklēt vēlreiz</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Rādīt pašreizējo video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Neizdevās pārslēgt versijas pašreizējā rindā</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Intelligent skaļuma kontrole</string>
+  <string name="morphe_music_smart_loudness_summary">Pievieno intelligentu skaļuma kontroli atskaidnieja izvēlnei, lai mainītu mērķskaļumu. Nav ietekmes, straumojot uz Sonos skaļrunu vai, ja skaļuma normalizācija ir deaktivēta</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Mērķskaļums</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimālā pastärkums</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Pastärkums virs +3 dB var izraisīt kropļojumu. Pašreizējais maksimālais pastärkums ir +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Automātiski samazināt kropļojumu</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Ierobežo pastärkumu līdz +2 dB. Augstākam pastärkumam bez šīs funkcijas nepieciešams apstiprinājums</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Pastärkt klusas skaņu ierakstus līdz +%1$d dB? Skaļās daļas tiek komprimētas un Crossfade ierobežo pārklājošos ierakstus, taču audio joprojām var pārpurvuties un kropļoties.</string>
 </resources>

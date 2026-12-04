@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Virkja hljóð-/myndskipti</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Reyna að skipta á milli hljóðútgáfu og opinbers tónlistarmyndbands</string>
-  <string name="morphe_music_audio_video_switch_no_video">Enginn tónlistvídeó fannst fyrir þessari lögn</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Engin lög fundust fyrir þennan tónlistvídeó</string>
   <string name="morphe_music_auto_song_version_title">Spila alltaf útgáfu lagsins</string>
   <string name="morphe_music_auto_song_version_summary">Kemur í stað opinberra tónlistmyndbanda í raðgreiningu með viðeigandi laguðu útgáfu. Krefst þess að stillingin „Ekki spila tónlistmyndbönd“ sé virk í forritinu. Lög án nákvæmrar samsvarandi útgáfur verða óbreytt</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Sýnir Loop hnapp í stað Shuffle hnapps í miðlatilkynningu og á læsingarskjá</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Textar</string>
+  <string name="morphe_advanced_screen_title">Ítarlegar stillingar</string>
   <string name="morphe_music_app_language_title">Tungumál YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Tungumál kerfisins</string>
   <string name="morphe_music_app_language_summary_unsupported">Krefst Android 13 eða nýrri</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">Fela merkið \'Fá Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Fela kynningar á Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Fela Audio / Video rofann</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Fela \'Beð um tónlist\' röðina</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Felur niðurhalshnappinn í podcastþætti</string>
   <string name="morphe_music_hide_explore_shelf_title">Fela Explore-röðina</string>
   <string name="morphe_music_hide_filter_bar_title">Fela síubjálka</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Textaspjald</string>
   <string name="morphe_music_hide_new_from_shelf_title">Fela \'Nýtt frá\' röðina</string>
   <string name="morphe_music_hide_playlist_shelves_title">Fela spilunarlistaraðir</string>
-  <string name="morphe_music_hide_repeat_button_title">Fela endurtaka-hnappinn</string>
-  <string name="morphe_music_hide_shuffle_button_title">Fela handahófshnappinn</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Fela \'Speed dial\'-röðina</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Fela hlutann „Þér gæti líkað“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Fela „Þínar niðurhalingar“-hilluna</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Fela Audio / Video rofann</string>
+  <string name="morphe_music_hide_repeat_button_title">Fela endurtaka-hnappinn</string>
+  <string name="morphe_music_hide_shuffle_button_title">Fela handahófshnappinn</string>
   <string name="morphe_music_hide_comments_context_title">Fela samhengis skilaboð</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Krossfade</string>
@@ -277,6 +279,9 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_ab_loop_toast_start">Upphaf lykkju stillt á %s</string>
   <string name="morphe_music_ab_loop_toast_end">Lok lykkju stillt á %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Hringrás hreinsuð</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Engin sjálfvirk blanda</string>
+  <string name="morphe_music_no_automatic_mix_summary">Spilar einu lagu í stað þess að hefja blöndu. Blandan spilar eftir því aðeins ef sjálfspilun er virk</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Aðgerð þegar smellt er á lag í spilunarlista</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Spila spilunarlistann</string>
@@ -1029,7 +1034,6 @@ Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið e
   <string name="morphe_music_crossfade_setup_dialog_title">Setja upp crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade þarf \'Spoof video streams\' patchið. Patchið appið aftur með því.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Sýna núverandi lag á Discord-prófílnum þínum</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence sýnir lagið sem spilar á Discord-prófílnum þínum
 
 Ef Discord-appið er uppsett á þessu tæki sýnir það lagið á þeirri aðgerð sem skráð er inn. Að annan vegna, skráðu þig inn með Discord-aðgerð þinni
@@ -1067,10 +1071,30 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_music_discord_rpc_templates_category_title">Texti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anímera samstillt orð smjöðlega</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hágæfir hverju orði með mjúkum sveiflu, glóa og örlitlu lyftingu þegar það er sungið. Slökktu til að spara rafhlöðu eða fyrir skarplegra fyllingu á hægari tækjum</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Spila á YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Leita í YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Fannst ekki á YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Enginn Spotify-hlekkur fannst</string>
+  <string name="morphe_music_open_music_links_share_label">Spila á YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Leita í YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Fannst ekki á YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Enginn tengill fannst hjá Spotify, Apple Music eða Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Leita í bakgrunni</string>
+  <string name="morphe_music_background_audio_video_search_summary">Leitar að öðru útgáfu af hverju lagi á meðan það spilar, svo skipti gangi hraðar og punktur á rofan sýnir að tónlistmyndvarð var fundin. Notað er meira gögn og rafmagn</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Leita eingöngu með Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Leit í bakgrunni er stöðvuð á farsímagögnum. Með því að smella á rofan er samt leitað</string>
+  <string name="morphe_music_audio_video_switch_versions">Veldu útgáfu</string>
+  <string name="morphe_music_audio_video_switch_search_again">Leita aftur</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Sýna núverandi myndband</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Gat ekki skipt um útgáfu í núverandi raðliðun</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Snjall hljóðstýring</string>
+  <string name="morphe_music_smart_loudness_summary">Bætir snjallri hljóðstýringu við valmynd spilara til að breyta hljóðmarkmiðinu. Engin áhrif þegar streymið er sent á Sonos-háttara eða ef hljóðjöfnun er afsett</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Hljóðmarkmið</string>
+  <string name="morphe_music_smart_loudness_max_gain">Hámarksaukning</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Aukning yfir +3 dB getur valdið sprungu. Núverandi hámarksaukning er +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Minnka sprungu sjálfkrafa</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Takmarkar aukningu við +2 dB. Hærri aukning án þessa þarf að staðfesta</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Auka hljóð láttra laga upp í +%1$d dB? Háttum hlutum er þrýst saman og Crossfade takmarkar lag sem overlapast, en hljóðinu getur samt sprungið.</string>
 </resources>

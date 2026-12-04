@@ -53,6 +53,14 @@ public final class NavigationBar {
     }
 
     /**
+     * Implemented on the native browse fragment, which Android tags on its root view.
+     */
+    public interface BrowsePage {
+        @Nullable
+        String patch_getBrowseId();
+    }
+
+    /**
      * Interface to be notified when the navigation button changes.
      */
     public interface OnNavigationButtonChangedListener {

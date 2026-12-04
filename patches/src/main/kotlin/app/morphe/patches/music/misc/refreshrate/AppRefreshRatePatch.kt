@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.refreshrate.baseAppRefreshRatePatch
 
 @Suppress("unused")
 val appRefreshRatePatch = baseAppRefreshRatePatch(
-    preferenceScreen = PreferenceScreen.MISC,
+    preferenceScreen = PreferenceScreen.APPEARANCE,
     useRefreshRateType = false,
     block = {
         dependsOn(

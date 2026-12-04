@@ -115,6 +115,12 @@ public final class MiniplayerPatch {
         Rect patch_getMiniplayerRect();
 
         /**
+         * @return The rect the miniplayer moves to at the end of its animation,
+         *         or the rect it has now if it is not moving.
+         */
+        Rect patch_getMiniplayerDestinationRect();
+
+        /**
          * @param corner Index of the corner: top left, top right, bottom left or bottom right.
          * @return A new rect of the miniplayer at the corner.
          */
@@ -139,6 +145,11 @@ public final class MiniplayerPatch {
     private static int miniplayerOffscreenState = 0;
     private static float flingVelocityX;
     private static float flingVelocityY;
+    /**
+     * The corners when the layout or the bottom bar last changed.
+     */
+    @Nullable
+    private static MiniplayerCorners lastCorners;
 
     static {
         // YT appears to use the device screen dip width, plus an unknown fixed horizontal padding size.
@@ -374,25 +385,39 @@ public final class MiniplayerPatch {
 
     private static void keepPosition(MiniplayerCornerController controller, Rect bounds,
                                      boolean keepHorizontalPosition) {
+        // Kept also during the transitions, which place the miniplayer at its corner.
+        MiniplayerCorners corners = new MiniplayerCorners(controller);
+        MiniplayerCorners previousCorners = lastCorners;
+        lastCorners = corners;
+
         // Fullscreen, picture in picture and the transitions also change the layout.
         if (PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) return;
-
-        MiniplayerCorners corners = new MiniplayerCorners(controller);
         if (!corners.isFloatingOnScreen()) return;
 
-        Rect current = corners.current;
         final int width = bounds.width();
         // A different width is a rotation, a split screen or a size change, and not a scroll.
-        if (width != current.width()) return;
+        if (width != corners.current.width()) return;
 
+        // Where the miniplayer is going, and not where the animation started by the previous
+        // change of the bottom bar has moved it so far, which also overshoots the corner.
+        // A miniplayer moved above the keyboard is where it was before, as the corners of the
+        // previous change do not know about the keyboard.
+        Rect destination = MinimalMiniplayerPatch.getRestingBounds(
+                controller.patch_getMiniplayerDestinationRect());
         final int left = keepHorizontalPosition
-                ? clamp(current.left,
+                ? clamp(destination.left,
                         Math.min(corners.topLeft.left, corners.topRight.left),
                         Math.max(corners.topLeft.left, corners.topRight.left))
                 : bounds.left;
         final boolean leftSide = corners.isLeftSide(
-                keepHorizontalPosition ? current.centerX() : bounds.centerX());
-        final int top = corners.clampTop(leftSide, current.top);
+                keepHorizontalPosition ? destination.centerX() : bounds.centerX());
+        // A miniplayer at the bottom corner stays at the bottom corner when the navigation bar
+        // hides or shows, as it does without this setting.
+        final boolean atBottomCorner = previousCorners != null
+                && destination.top == (leftSide ? previousCorners.bottomLeft : previousCorners.bottomRight).top;
+        final int top = atBottomCorner
+                ? (leftSide ? corners.bottomLeft : corners.bottomRight).top
+                : corners.clampTop(leftSide, destination.top);
 
         bounds.offsetTo(left, top);
     }

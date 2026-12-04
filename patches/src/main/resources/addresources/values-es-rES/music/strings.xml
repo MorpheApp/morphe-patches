@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activar cambio de audio/vídeo</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Intenta cambiar entre la versión de pista de audio y el vídeo musical oficial</string>
-  <string name="morphe_music_audio_video_switch_no_video">No se encontró video musical para esta canción</string>
-  <string name="morphe_music_audio_video_switch_no_audio">No se encontró canción para este video musical</string>
   <string name="morphe_music_auto_song_version_title">Reproducir siempre la versión de la canción</string>
   <string name="morphe_music_auto_song_version_summary">Sustituye los vídeos musicales oficiales en la cola por la canción correspondiente. Requiere que el ajuste de la aplicación \"No reproducir vídeos musicales\" esté activado. Las pistas sin una coincidencia exacta permanecen sin cambios</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Muestra el botón de Bucle en lugar del botón Aleatorio en la notificación de medios y en la pantalla de bloqueo</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Letras</string>
+  <string name="morphe_advanced_screen_title">Avanzado</string>
   <string name="morphe_music_app_language_title">Idioma de YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Idioma del sistema</string>
   <string name="morphe_music_app_language_summary_unsupported">Requiere Android 13 o posterior</string>
@@ -157,7 +158,7 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ocultar etiqueta \'Obtener Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ocultar promociones de Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ocultar selector Audio / Vídeo</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ocultar estantería \'Pedir música\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Oculta el botón Descargar en la página del podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Ocultar estantería Explorar</string>
   <string name="morphe_music_hide_filter_bar_title">Ocultar barra de filtro</string>
@@ -168,11 +169,12 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel de letras</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ocultar estantería \'Novedades de\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ocultar estanterías de listas de reproducción</string>
-  <string name="morphe_music_hide_repeat_button_title">Ocultar botón Repetir</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ocultar botón Aleatorio</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ocultar estantería \'Acceso rápido\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ocultar sección \'Quizás también te guste\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ocultar estantería \"Tus descargas\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ocultar selector Audio / Vídeo</string>
+  <string name="morphe_music_hide_repeat_button_title">Ocultar botón Repetir</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ocultar botón Aleatorio</string>
   <string name="morphe_music_hide_comments_context_title">Ocultar mensaje de contexto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Fundido entre canciones</string>
@@ -277,6 +279,9 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_ab_loop_toast_start">Inicio del bucle establecido en %s</string>
   <string name="morphe_music_ab_loop_toast_end">Final del bucle establecido en %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Bucle borrado</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Sin mezcla automática</string>
+  <string name="morphe_music_no_automatic_mix_summary">Reproduce una sola canción en lugar de iniciar una mezcla. La mezcla se reproducirá después solo si la reproducción automática está activada</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Acción al pulsar una pista de la lista de reproducción</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Reproducir la lista de reproducción</string>
@@ -1029,7 +1034,6 @@ Activar el fundido entre canciones cambiará estos ajustes por ti. La aplicació
   <string name="morphe_music_crossfade_setup_dialog_title">Configurar fundido entre canciones</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">El fundido entre canciones necesita el parche \'Spoof video streams\'. Parchea la aplicación de nuevo incluyéndolo.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Muestra la pista que se está reproduciendo en tu perfil de Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence muestra la pista que se está reproduciendo en tu perfil de Discord
 
 Si la aplicación de Discord está instalada en este dispositivo, mostrará la pista en la cuenta en la que haya iniciado sesión. De lo contrario, inicia sesión con tu cuenta de Discord
@@ -1067,10 +1071,30 @@ Para que siga funcionando durante la reproducción en segundo plano, establece e
   <string name="morphe_music_discord_rpc_templates_category_title">Texto</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animar palabras sincronizadas suavemente</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Resalta cada palabra con un barrido suave, brillo y un ligero levantamiento mientras se canta. Desactívalo para ahorrar batería o para un relleno nítido en dispositivos más lentos</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Reproducir en YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Buscando en YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">No se encontró en YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">No se encontró ningún enlace de Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">Reproducir en YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Buscando en YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">No se encontró en YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">No se encontró ningún enlace de Spotify, Apple Music o Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Buscar en segundo plano</string>
+  <string name="morphe_music_background_audio_video_search_summary">Busca la otra versión de cada pista mientras se reproduce, para que el cambio sea más rápido y un punto en el interruptor indique que se encontró un video musical. Consume más datos y batería</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Buscar solo con Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">La búsqueda en segundo plano está pausada con datos móviles. Tocar el interruptor sigue realizando la búsqueda</string>
+  <string name="morphe_music_audio_video_switch_versions">Elegir una versión</string>
+  <string name="morphe_music_audio_video_switch_search_again">Buscar de nuevo</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Mostrar vídeo actual</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">No se pudieron cambiar las versiones en la cola actual</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Control de volumen inteligente তোর</string>
+  <string name="morphe_music_smart_loudness_summary">Añade el control de volumen inteligente al menú del reproductor para cambiar el objetivo de volumen. No tiene efecto mientras se transmite a un altavoz Sonos o con la normalización de volumen desactivada</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Objetivo de volumen</string>
+  <string name="morphe_music_smart_loudness_max_gain">Aumento máximo</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Un aumento superior a +3 dB puede causar distorsión. El aumento máximo actual es de +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reducir la distorsión automáticamente</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limita el aumento a +2 dB. Un aumento mayor sin esta opción debe ser confirmado</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">¿Aumentar las pistas silenciosas hasta +%1$d dB? Las partes fuertes se comprimen y el Crossfade limita las pistas superpuestas, pero el audio aun así puede saturarse y distorsionarse.</string>
 </resources>

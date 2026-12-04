@@ -1,6 +1,6 @@
 package app.morphe.patches.youtube.interaction.seekbar
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -19,12 +19,12 @@ val disablePreciseSeekingGesturePatch = patch(
     )
 
     execute {
-        PreferenceScreen.SEEKBAR.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             SwitchPreference("morphe_disable_precise_seeking_gesture", summary = true),
         )
 
         AllowSwipingUpGestureFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->isGestureDisabled()Z
@@ -38,7 +38,7 @@ val disablePreciseSeekingGesturePatch = patch(
         }
 
         ShowSwipingUpGuideFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->isGestureDisabled()Z

@@ -44,18 +44,14 @@ public final class ExportFolderPreference extends Preference {
             return;
         }
 
-        CustomDialog.create(
-                getContext(),
-                str("morphe_export_download_folder_dialog_title"),
-                OfflineVideoExporter.getFolderName(),
-                null,
-                str("morphe_export_download_folder_change"),
-                () -> fragment.pickFolderActivity(this::setFolder),
-                () -> {},
-                str("morphe_settings_reset"),
-                () -> setFolder(null),
-                true
-        ).first.show();
+        new CustomDialog.Builder(getContext())
+                .setTitle(str("morphe_export_download_folder_dialog_title"))
+                .setMessage(OfflineVideoExporter.getFolderName())
+                .setOkButton(str("morphe_export_download_folder_change"),
+                        () -> fragment.pickFolderActivity(this::setFolder))
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> setFolder(null))
+                .show();
     }
 
     /**

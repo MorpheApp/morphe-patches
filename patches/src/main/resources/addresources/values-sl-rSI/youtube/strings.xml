@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Ni bilo mogoče odpreti funkcije Zastavi za ta video</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Dodaj element Zastavi v pojavni meni</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Doda element za povzetek videoposnetka v pojavni meni vira</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Za funkcijo Vprašaj je potreben prijavljen račun.
-
-V državah, kjer funkcija Vprašaj ni na voljo, sta prikazana povzetek in predlagana vprašanja, vendar vprašanja vpisati ni mogoče."</string>
   <string name="morphe_ask_summarize_loading">Povzetje videa poteka...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Funkcija Zastavi ni na voljo za vaš račun ali trenutno državo</string>
@@ -126,8 +124,12 @@ V državah, kjer funkcija Vprašaj ni na voljo, sta prikazana povzetek in predla
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Prenesite videoposnetke, podkaste ali pesmi z aplikacijami za prenos tretje osebe</string>
   <string name="morphe_download_force_4k_summary">Omogoča prenose v 1440p in 4K, tudi če YouTube ugotovi, da ta naprava ne lahko predvaja teh videov</string>
+  <string name="morphe_download_audio_language_title">Prednostni jezik za j jezikovni zapis zvoka</string>
+  <string name="morphe_download_audio_language_summary">Videi brez zvočne proge v tem jeziku shranijo privzeto progo</string>
+  <string name="morphe_download_audio_language_summary_default">Prenosi shranijo privzeto zvočno progo videa</string>
+  <string name="morphe_download_audio_language_entry_default">Privzeta zvočna proga</string>
   <string name="morphe_download_quality_about_title">1080p ni na voljo</string>
-  <string name="morphe_download_quality_about_summary">Če v aplikaciji nimajo na voljo 1080p, v nastavitvah Razno vklopite \"Pos simulate dimenzije naprave\"</string>
+  <string name="morphe_download_quality_about_summary">Če v aplikaciji niso na voljo prenosniki v razločljivosti 1080p, vnaprej v Napreditnih nastavitvah vklopite »Posimuliiraj dimenzije naprave«</string>
   <string name="morphe_export_download_failed">Videoposnetka ni bilo mogoče izvoziti</string>
   <string name="morphe_export_download_folder_title">Izvozi shranjene videoposnetke</string>
   <string name="morphe_export_download_folder_summary">"Izvozite v aplikaciji shranjene videoposnetke v pomnilnik naprave prek menija za prenose v aplikaciji. Dotaknite se tukaj za spremembo izvozne mape
@@ -138,7 +140,7 @@ Izvozna mapa: %s"</string>
   <string name="morphe_export_download_saved">Videoposnetek izvožen v %s</string>
   <string name="morphe_export_download_started">Izvoz videoposnetka</string>
   <string name="morphe_external_downloader_mark_watched_title">Označi prenose kot ogledane</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Videoposnetki, preneseni z zunanjim prenašalnikom, so dodani v zgodovino ogledov na YouTubu</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Preneseni videoposnetki so dodani v vašo zgodovino ogledov na YouTubu</string>
   <string name="morphe_external_downloader_overlay_button_title">Prikaži gumb za prenos na prekrivanju predvajalnika</string>
   <string name="morphe_external_downloader_overlay_button_summary">Prikaže gumb v video predvajalniku, ki odpre vaš zunanji program za prenos</string>
   <string name="morphe_external_downloader_quick_audio">Avdio</string>
@@ -245,6 +247,12 @@ Izvozna mapa: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">Ne zapomni si ponavljajočega videoposnetka</string>
   <string name="morphe_do_not_remember_loop_video_summary">Prepreči shranjevanje trenutnega stanja ponavljajočega videoposnetka za naslednje videoposnetke</string>
   <string name="morphe_loop_video_title">Omogoči zanko videa</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Prikaži »Označit kot ogledano« v menijih</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">V menije videoposnetkov v povzetekih doda možnost, ki videoposnetek doda v vašo zgodovino ogledov, ne da bi ga predvajala</string>
+  <string name="morphe_mark_as_watched_flyout_action">Označit kot ogledano</string>
+  <string name="morphe_mark_as_watched_done">Označeno kot ogledano</string>
+  <string name="morphe_mark_as_watched_failed">Ni bilo mogoče označiti kot ogledano</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Počisti čakalno vrsto</string>
   <string name="morphe_native_playlist_queue_cleared">Čakalna vrsta je počiščena</string>
@@ -426,6 +434,10 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <string name="morphe_smooth_seekbar_title">Omogoči gladko drsnik iskanja</string>
   <string name="morphe_smooth_seekbar_summary">Napredek drsnika iskanja se med predvajanjem videa premika neprekinjeno, namesto da bi preskakoval enkrat na sekundo</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Zone</string>
+  <string name="morphe_swipe_seek_category_title">Iskanje</string>
+  <string name="morphe_swipe_behavior_category_title">Obnašanje</string>
+  <string name="morphe_swipe_overlay_category_title">Prekrivanje</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Občutljivost geste za svetlost</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Višje vrednosti zahtevajo več pomikov za vsako stopnjo svetlosti</string>
   <string name="morphe_swipe_change_video_title">Omogoči drsenje za spreminjanje videoposnetkov</string>
@@ -565,7 +577,7 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <string name="morphe_hide_home_button_title">Skrij gumb Domov</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"To popolnoma skrije navigacijsko vrstico, vključno z zavihkom »Vi«.
 
-Za dostop do nastavitev omogočite gumb Nastavitve prek Splošno → Orodna vrstica → Prikaži gumb Nastavitve"</string>
+Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vrstica → Prikaži gumb Nastavitve"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Skrij piko za novo vsebino</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Skrij gumb Obvestila</string>
@@ -630,8 +642,8 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Splošno → Orodna vrst
   <string name="morphe_auto_captions_style_entry_3">Prikaži, ko je izključen zvok</string>
   <string name="morphe_auto_captions_style_entry_4">Pokaži, ko je izklopljen zvok</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Dodatni jeziki za samodejno prevajanje</string>
-  <string name="morphe_auto_translate_additional_languages_summary">V meniju za samodejni prevod doda več jezikov</string>
+  <string name="morphe_auto_translate_additional_languages_title">Dodatni jeziki za samodejni prevod</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Doda več jezikov v meni za samodejni prevod</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Piškotki z napisi</string>
   <string name="morphe_caption_cookies_summary">Piškotki, ki jih je treba nastaviti v zahtevah Timed Text API (Caption Data API)</string>
@@ -646,7 +658,6 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Splošno → Orodna vrst
 'Piškotki za podnapise' morajo biti navedeni"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Napiski</string>
-  <string name="morphe_captions_screen_summary">Upravljaj samodejne podnapise in piškotke podnapisov</string>
   <string name="morphe_captions_advanced_title">Napredne nastavitve</string>
   <string name="morphe_captions_advanced_summary">Možnosti za piškotke in prepise</string>
   <string name="morphe_captions_languages_title">Jezik in prevajanje</string>
@@ -657,7 +668,6 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Splošno → Orodna vrst
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Prikaži podnapise v načinu slika v sliki</string>
   <string name="morphe_copy_transcript_title">Kopiraj prepis</string>
-  <string name="morphe_copy_transcript_summary">V ploščo s prepisom doda gumb, ki kopira prepis v jeziku podnapisov</string>
   <string name="morphe_copy_transcript_copied">Prepis je kopiran v odložišče</string>
   <string name="morphe_copy_transcript_empty">Prepis ni na voljo</string>
   <string name="morphe_copy_transcript_error">Prepisa ni bilo mogoče kopirati</string>
@@ -665,9 +675,11 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Splošno → Orodna vrst
   <string name="morphe_copy_transcript_shorts_flyout_summary">V menije Shorts doda možnost Kopiraj prepis</string>
   <string name="morphe_copy_transcript_timestamps_title">Vključi časovne žigove</string>
   <string name="morphe_copy_transcript_timestamps_summary">Vsaka vrstica kopiranega prepisa se začne z časovnim žigom</string>
+  <string name="morphe_copy_transcript_chapters_title">Vključi poglavja</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopiran prepis ima naslov vsakega poglavja pred njegovimi vrsticami</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Prednostni jezik podnapisov</string>
-  <string name="morphe_preferred_caption_language_summary">Za vsak video samodejno izbere jezik podnapisov</string>
+  <string name="morphe_preferred_caption_language_title">Prednostni jezik podnaslovov</string>
+  <string name="morphe_preferred_caption_language_summary">Za vsak videoposnetek samodejno izbere jezik podnaslovov</string>
   <string name="morphe_preferred_caption_language_entry_off">Izklopljeno</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Nekateri prevodi podnapisov niso na voljo. Prikažemo razpoložljive podnapise.</string>
@@ -790,7 +802,7 @@ Spremembe vključujejo:
   <string name="morphe_feed_card_layout_comments">Komentarji</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Onemogoči samodejno osveževanje virov</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Preprečuje, da se viri samodejno osvežujejo, potem ko postanejo zastareli</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Preprečuje samodejno osvežitev feedov Domov in Naročnine, ko postanejo zastareli</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Onemogoči osvežitev vira na gumbu Domov</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Prepreči osvežitev domovga vira, ko gumb Domov zapravite dvakrat. Vir se le pomakne na vrh</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +953,9 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <string name="morphe_hide_live_streams_title">Skrij prenose v živo</string>
   <string name="morphe_hide_live_streams_summary">Skrije videoposnetke, ki so trenutno v živo, v domačem viru in rezultatih iskanja</string>
   <string name="morphe_hide_medical_panels_title">Skrij zdravstvene plošče</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Skrij videoposnetke \"Samo za člane\"</string>
+  <string name="morphe_hide_members_only_videos_summary">V feedih, na straneh kanalov in pri povezanih videoposnetkih skrije videoposnetke z oznako \"Samo za člane\" za članstva kanalov ter oznako \"Samo za člane\" v vrstici filtrov kanala</string>
   <string name="morphe_hide_mix_playlists_title">Skrij sezname mešanih skladb</string>
   <string name="morphe_hide_movies_section_title">Skrij razdelek s filmi</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1026,6 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <string name="morphe_hide_join_button_title">Skrij Gumb \'Pridruži se\'</string>
   <string name="morphe_hide_links_preview_title">Skrij predoglede povezav</string>
   <string name="morphe_hide_links_preview_summary">Skrije klikljive spletne povezave v glavi kanala</string>
-  <string name="morphe_hide_members_only_chip_title">Skrij oznako \'Samo za člane\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Skrije žeton \"Le za člane\" v vrstici filtrov kanala in izbere žeton \"Javna\"</string>
   <string name="morphe_hide_members_shelf_title">Skrij seznam članov</string>
   <string name="morphe_hide_members_shelf_summary">Skrije seznam članov kanala</string>
   <string name="morphe_hide_posts_shelf_title">Skrij polico z objavami</string>
@@ -1671,6 +1684,8 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_video_action_bar_layout_entry_3">Minimalističen</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klasični dve vrstici</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Omejitev: klasične postavitve se vrnejo k staremu slogu prekrivanja »Več videov«</string>
+  <string name="morphe_show_full_video_title_title">Prikaži celoten naslov videa</string>
+  <string name="morphe_show_full_video_title_summary">Dolge naslove videov pod predvajalnikom prikaže v dveh vrsticah namesto ene</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Če ste nedavno spremenili prijavn podatke svojega računa, odstranite in ponovno namestite MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1806,20 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_native_snackbar_summary">Sporočila Morphe, kot je potrditev gumba predvajalnika, se prikažejo v YouTube snackbaru namesto v pojavnem oknu</string>
   <string name="morphe_restore_old_settings_menus_title">Povrni stare nastavitve zaslona YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Iskalna vrstica</string>
+  <string name="morphe_seekbar_screen_summary">Prilagodite videz in obnašanje vrstice napredka videa</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Nadzor s potezami</string>
+  <string name="morphe_swipe_controls_screen_summary">Povlecite po predvajalniku videa za spremembo svetline, glasnosti in hitrosti ali za pomik</string>
+  <string name="morphe_gestures_screen_title">Žestike</string>
+  <string name="morphe_video_speed_category_title">Hitrost predvajanja</string>
+  <string name="morphe_player_fullscreen_category_title">Poln zaslon</string>
+  <string name="morphe_player_autoplay_category_title">Samodejno predvajanje in ponovitev</string>
+  <string name="morphe_player_background_category_title">Predvajanje v ozadju</string>
+  <string name="morphe_player_end_screen_category_title">Zaključni zaslon</string>
+  <string name="morphe_player_components_category_title">Sestavnice predvajalnika</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniature</string>
+  <string name="morphe_feed_video_menu_category_title">Videomeni</string>
+  <string name="morphe_feed_posts_category_title">Objave</string>
+  <string name="morphe_feed_playlists_category_title">Seznami predvajanja</string>
   <string name="morphe_shorts_player_screen_title">Predvajalnik Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Izberite, katere komponente se pojavijo v predvajalniku Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

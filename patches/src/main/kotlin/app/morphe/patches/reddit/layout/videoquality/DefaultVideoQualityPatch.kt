@@ -9,12 +9,10 @@ package app.morphe.patches.reddit.layout.videoquality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -102,14 +100,13 @@ val defaultVideoQualityPatch = patch(
             CacheAwareTrackSelectionUpdateFingerprint.let {
                 it.method.apply {
                     val index = it.instructionMatches.last().index + 1
-                    val register = findFreeRegister(index)
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         """
                             invoke-static { }, $EXTENSION_CLASS->isCacheAwareTrackSelectionEnabled()Z
-                            move-result v$register
-                            if-nez v$register, :cache_aware
+                            move-result t0
+                            if-nez t0, :cache_aware
                             return-void
                             :cache_aware
                             nop

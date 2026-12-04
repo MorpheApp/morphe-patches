@@ -20,7 +20,7 @@ private const val CREATE_MARKDOWN_CONTINUATION =
     $$"Lcom/reddit/comment/data/repository/RedditCommentRepository$createMarkdown$1;"
 
 /**
- * Pointer input handler of a comment.
+ * Pointer input handler of a comment, before 2026.49.0.
  */
 internal object CommentGestureInvokeFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/comments/elements/usercomment/composables/",
@@ -33,6 +33,8 @@ internal object CommentGestureInvokeFingerprint : Fingerprint(
 )
 
 /**
+ * Before 2026.49.0.
+ *
  * Parameters are the double tap, haptic feedback, long press, press and tap handlers.
  */
 internal object CommentGestureConstructorFingerprint : Fingerprint(
@@ -44,6 +46,40 @@ internal object CommentGestureConstructorFingerprint : Fingerprint(
         "Lkotlin/jvm/functions/Function0;",
         "Lkotlin/jvm/functions/Function0;",
         "Lkotlin/jvm/functions/Function0;"
+    )
+)
+
+/**
+ * 2026.49.0+
+ *
+ * Comment layout, which creates its pointer input handler with a shared lambda class.
+ * Its parameters are the handler type, the haptic feedback, the long press and the tap handlers.
+ */
+internal object CommentGestureHandlerFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/comments/elements/usercomment/composables/",
+    name = "invoke",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf(
+                "Ljava/lang/Object;",
+                "I",
+                "Ljava/lang/Object;",
+                "Ljava/lang/Object;"
+            )
+        ),
+        // Modifier.pointerInput
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(
+                "L",
+                "Ljava/lang/Object;",
+                "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;"
+            ),
+            location = MatchAfterWithin(3)
+        ),
+        string("comment_layout", location = MatchAfterWithin(5))
     )
 )
 

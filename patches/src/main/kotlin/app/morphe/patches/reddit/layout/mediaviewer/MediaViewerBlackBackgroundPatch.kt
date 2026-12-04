@@ -11,7 +11,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -95,24 +94,15 @@ val mediaViewerBlackBackgroundPatch = patch(
                     val composerRegister = themeRead.registerC
                     val readLocal = (themeRead as ReferenceInstruction).reference
 
-                    // The shape is loaded right before the background call, so its register is free.
-                    val shapeIndex = backgroundIndex - 1
-                    if (getInstruction(shapeIndex).opcode != Opcode.SGET_OBJECT) {
-                        throw PatchException("Unexpected video player background shape")
-                    }
-                    val freeRegister = getInstruction<OneRegisterInstruction>(shapeIndex).registerA
                     val colorRegister = getInstruction<FiveRegisterInstruction>(backgroundIndex).registerD
-                    if (maxOf(composerRegister, freeRegister, colorRegister + 1) > 15) {
-                        throw PatchException("Video player background registers out of range")
-                    }
 
                     addInstructions(
-                        shapeIndex,
+                        backgroundIndex,
                         """
-                            sget-object v$freeRegister, $localContextField
-                            invoke-virtual { v$composerRegister, v$freeRegister }, $readLocal
-                            move-result-object v$freeRegister
-                            invoke-static { v$colorRegister, v${colorRegister + 1}, v$freeRegister }, $EXTENSION_CLASS->getVideoPlayerBackgroundColor(JLjava/lang/Object;)J
+                            sget-object t0, $localContextField
+                            invoke-virtual { v$composerRegister, t0 }, $readLocal
+                            move-result-object t0
+                            invoke-static { v$colorRegister, v${colorRegister + 1}, t0 }, $EXTENSION_CLASS->getVideoPlayerBackgroundColor(JLjava/lang/Object;)J
                             move-result-wide v$colorRegister
                         """
                     )

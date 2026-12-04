@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Napauta OK avataksesi Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Oletusasiakasohjelma</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Käytä QuackJS:ää</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Käytä deobfuskointiin QuackJS:ää yt-dlp-ejs:n (WebView) sijaan</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-moottorin scriptletit</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"WebViewn (V8) JavaScript-moottorissa suoritettava JavaScript-koodi ennen soittimen JavaScriptin lataamista
+
+Moottori purkaa hämärryksen vain niiden asiakkaiden videovirroista, jotka sitä vaativat"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-moottorin scriptletit epäonnistuivat: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Verkkosivujen sivuskriptit</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-koodi, jota suoritetaan verkkosivulla, jonka Web- ja Mobile Web -asiakasohjelmat avaavat suoratoistoistunnon saamiseksi, kun sivun lataus alkaa
+
+Virhe voi pysäyttää näiden asiakasohjelmien videovirrat"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Suoritetaan kerran jokaisella sivulla, kun sivu alkaa latautua, ennen sivun soitinta
+// Virhe näytetään ilmoituksessa. Käynnistä sovellus uudelleen muutoksen jälkeen
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Verkkosivun skriptileikkeiden suoritus epäonnistui: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' -kirjautuminen</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' vaatii erillisen kirjautumisen. Napauta tästä jatkaaksesi</string>
@@ -403,6 +439,24 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_navigation_bar_screen_summary">Valitse, mitkä painikkeet näkyvät alanavigointipalkissa</string>
   <string name="morphe_toolbar_screen_title">Työkalupalkki</string>
   <string name="morphe_toolbar_screen_summary">Valitse, mitkä komponentit näkyvät työkalupalkissa</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Sisältö</string>
+  <string name="morphe_settings_group_playback_title">Toisto</string>
+  <string name="morphe_settings_group_integrations_title">Integraatiot</string>
+  <string name="morphe_settings_group_app_title">Sovellus</string>
+  <string name="morphe_comments_screen_title">Kommentit</string>
+  <string name="morphe_feed_screen_title">Syöte</string>
+  <string name="morphe_player_screen_title">Soitin</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Yleiset</string>
+  <string name="morphe_navigation_screen_title">Navigointi</string>
+  <string name="morphe_privacy_screen_title">Tietosuoja &amp; linkit</string>
+  <string name="morphe_morphe_settings_screen_title">Asetukset &amp; varmuuskopiointi</string>
+  <string name="morphe_settings_search_bar_title">Näytä hakupalkki asetuksissa</string>
+  <string name="morphe_settings_search_bar_summary">Asetusnäytöllä näkyy hakupalkki sekä Kieli- ja Tietoja-painikkeet asetusten nimen ja hakupainikkeen sijaan</string>
+  <string name="morphe_video_quality_category_title">Laatu</string>
+  <string name="morphe_video_audio_category_title">Ääni</string>
+  <string name="morphe_video_picture_category_title">Kuva</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunti</string>
   <string name="morphe_duration_2s">2 sekuntia</string>
@@ -423,13 +477,8 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_change_start_page_entry_subscriptions">Tilaukset</string>
   <string name="morphe_change_start_page_title">Aloitussivu</string>
   <string name="morphe_action_buttons_screen_title">Toimintopainikkeet</string>
-  <string name="morphe_comments_screen_title">Kommentit</string>
-  <string name="morphe_feed_screen_title">Syöte</string>
   <string name="morphe_flyout_menu_screen_title">Ponnahdusvalikko</string>
-  <string name="morphe_general_title">Yleiset</string>
   <string name="morphe_miniplayer_screen_title">Minisoitin</string>
-  <string name="morphe_player_screen_title">Soitin</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Ulkoasu</string>
   <string name="morphe_cancel">Peruuta</string>
   <string name="morphe_comments_screen_summary">Valitse, mitkä komponentit näkyvät kommenttiosiossa</string>

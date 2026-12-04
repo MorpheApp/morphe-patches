@@ -1,17 +1,20 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ *
+ * https://github.com/MorpheApp/morphe-patches/pull/1780
+ * https://github.com/MorpheApp/morphe-patches/pull/5068
+ * https://github.com/MorpheApp/morphe-patches/pull/5730
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.patches.youtube.misc.fix.videoactionbar
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -26,6 +29,8 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.request.buildRequestPatch
 import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.spoof.addMediaSessionOverride
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.parseProtoInstructions
 import app.morphe.patches.youtube.layout.hide.relatedvideos.watchNextResultsFingerprint
@@ -73,16 +78,19 @@ internal val restoreOldVideoActionBarPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            ListPreference("morphe_video_action_bar_layout")
+            noTitleUnsortedPreferenceCategory(
+                ListPreference("morphe_video_action_bar_layout"),
+                SwitchPreference("morphe_show_full_video_title", summary = true),
+            )
         )
 
         // The layout of the action bar is a field of its element, so the Classic and Minimal layouts
         // do not depend on the layout that the server sends.
         hookElement("$EXTENSION_CLASS->setVideoActionBarLayout")
 
-        // The channel name below the title of the watch page opens the channel
-        // instead of the description, as the rest of the text below the title does.
-        hookElement("$EXTENSION_CLASS->removeSubtitleChannelCommand")
+        // The channel name below the title of the watch page opens the channel instead of the
+        // description, as the rest of the text below the title does. Also shows the full title.
+        hookElement("$EXTENSION_CLASS->setVideoMetadata")
 
         // The two rows of the Classic Two-Rows layout are two elements, and the server sends one.
         watchNextResultsFingerprint(
@@ -94,9 +102,11 @@ internal val restoreOldVideoActionBarPatch = patch(
         ).let {
             val sectionsField = it.instructionMatches.first().fieldReference
             val sectionClass = it.instructionMatches.last().fieldReference.definingClass
-            val makeImmutableMethod = classDefBy(sectionsField.type).methods.single { method ->
-                method.returnType == "V" && method.parameterTypes.isEmpty()
-            }
+            val makeImmutableMethod = Fingerprint(
+                definingClass = sectionsField.type,
+                returnType = "V",
+                parameters = listOf()
+            ).originalMethod
 
             it.method.apply {
                 val helperMethod = it.classDef.addMethod(

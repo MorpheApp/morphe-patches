@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.suspensionbanner
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -32,7 +31,7 @@ val hideSuspensionBannerPatch = patch(
 
     execute {
         if (is_2026_37_0_or_greater) {
-            ShouldShowSuspendedBannerFingerprint.method.addInstructionsWithLabels(
+            ShouldShowSuspendedBannerFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->hideSuspensionBanner()Z

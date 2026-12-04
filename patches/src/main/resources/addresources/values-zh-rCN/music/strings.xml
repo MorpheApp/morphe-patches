@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">启用音频/视频切换</string>
   <string name="morphe_music_enable_audio_video_switch_summary">尝试切换音轨版本和官方音乐视频</string>
-  <string name="morphe_music_audio_video_switch_no_video">未找到该歌曲的音乐视频</string>
-  <string name="morphe_music_audio_video_switch_no_audio">未找到该音乐视频的歌曲</string>
   <string name="morphe_music_auto_song_version_title">始终播放歌曲版本</string>
   <string name="morphe_music_auto_song_version_summary">将队列中的官方音乐视频替换为匹配的歌曲。需要开启应用设置中的“不播放音乐视频”。没有精确匹配的曲目将保持不变</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">在媒体通知和锁屏界面中，显示循环播放按钮而非随机播放按钮</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">歌词</string>
+  <string name="morphe_advanced_screen_title">高级</string>
   <string name="morphe_music_app_language_title">YouTube Music 语言</string>
   <string name="morphe_music_app_language_summary_default">系统语言</string>
   <string name="morphe_music_app_language_summary_unsupported">需要 Android 13 或更高版本</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">隐藏“订阅 Music Premium”标签</string>
   <string name="morphe_music_hide_music_premium_promotions_title">隐藏 Music Premium 促销推广</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">隐藏音视频切换开关</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">隐藏“请求音乐”内容</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">隐藏播客节目中的下载按钮</string>
   <string name="morphe_music_hide_explore_shelf_title">隐藏探索区域</string>
   <string name="morphe_music_hide_filter_bar_title">隐藏过滤栏</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌词面板</string>
   <string name="morphe_music_hide_new_from_shelf_title">隐藏“最新”区域</string>
   <string name="morphe_music_hide_playlist_shelves_title">隐藏歌单展示区域</string>
-  <string name="morphe_music_hide_repeat_button_title">隐藏重复播放按钮</string>
-  <string name="morphe_music_hide_shuffle_button_title">隐藏随机播放按钮</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">隐藏“快速拨号”区域</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">隐藏“猜你喜欢”板块</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">隐藏“你的下载”内容</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">隐藏音视频切换开关</string>
+  <string name="morphe_music_hide_repeat_button_title">隐藏重复播放按钮</string>
+  <string name="morphe_music_hide_shuffle_button_title">隐藏随机播放按钮</string>
   <string name="morphe_music_hide_comments_context_title">隐藏上下文信息</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">淡入淡出</string>
@@ -277,6 +279,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">循环起点已设置为 %s</string>
   <string name="morphe_music_ab_loop_toast_end">循环终点已设置为 %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">循环已清除</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">无自动混音</string>
+  <string name="morphe_music_no_automatic_mix_summary">单独播放单首歌曲，而不是开始混音。只有在开启自动播放时，混音才会在此之后播放</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">播放列表曲目点按操作</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">播放该播放列表</string>
@@ -1029,7 +1034,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">设置淡入淡出</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">淡入淡出需要“伪造视频流”补丁。请包含该补丁再次对应用进行补丁处理。</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">在您的 Discord 个人资料中显示正在播放的曲目</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord 状态显示将在您的 Discord 个人资料上显示正在播放的曲目
 
 如果此设备上安装了 Discord 应用，它将显示在已登录的账户上。否则，请登录您的 Discord 账户
@@ -1067,10 +1071,30 @@ Second \"item\" text"</string>
   <string name="morphe_music_discord_rpc_templates_category_title">文本</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">平滑地动画同步词汇</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">在演唱时，通过柔和的扫掠、发光和轻微提升来突出显示每个单词。关闭此项以节省电量，或在低端设备上使用清晰的填充效果</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">在 YouTube Music 上播放</string>
-  <string name="morphe_music_open_spotify_links_searching">正在搜索 YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">在 YouTube Music 上未找到</string>
-  <string name="morphe_music_open_spotify_links_no_link">未找到 Spotify 链接</string>
+  <string name="morphe_music_open_music_links_share_label">在 YouTube Music 上播放</string>
+  <string name="morphe_music_open_music_links_searching">正在搜索 YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">在 YouTube Music 上未找到</string>
+  <string name="morphe_music_open_music_links_no_link">未找到 Spotify、Apple Music 或 Deezer 链接</string>
+  <string name="morphe_music_background_audio_video_search_title">后台搜索</string>
+  <string name="morphe_music_background_audio_video_search_summary">在播放时搜索每个曲目的另一个版本，从而加快切换速度，且切换按钮上的圆点表示已找到音乐视频。会消耗更多数据和电量</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">仅在 Wi-Fi 下搜索</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">使用移动数据时，后台搜索将暂停。点击切换按钮仍可进行搜索</string>
+  <string name="morphe_music_audio_video_switch_versions">选择版本</string>
+  <string name="morphe_music_audio_video_switch_search_again">再次搜索</string>
+  <string name="morphe_music_audio_video_switch_current_picture">显示当前视频</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">无法在当前队列中切换版本</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">智能响度控制</string>
+  <string name="morphe_music_smart_loudness_summary">在播放器菜单中添加智能响度控制，以更改响度目标。在向 Sonos 扬声器串流或禁用响度标准化时无效</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">响度目标</string>
+  <string name="morphe_music_smart_loudness_max_gain">最大增益</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">高于 +3 dB 的增益可能会导致失真。当前最大增益为 +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">自动减少失真</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">将增益限制在 +2 dB。若不启用此项且增益较高，则需要确认</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">将安静曲目的增益提升至 +%1$d dB？虽然响亮部分已被压缩且淡入淡出限制了重叠曲目，但音频仍可能出现削波和失真。</string>
 </resources>

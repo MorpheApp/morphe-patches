@@ -23,7 +23,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -65,6 +64,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch;
@@ -251,8 +251,8 @@ final class OnTheGoSheet {
         panel.addView(top, matchWidth(0));
 
         View handle = new View(context);
-        ShapeDrawable handleBackground = new ShapeDrawable(new RoundRectShape(Dim.roundedCorners(4), null, null));
-        handleBackground.getPaint().setColor(Utils.adjustColorBrightness(backgroundColor, 0.9f, 1.25f));
+        ShapeDrawable handleBackground = CustomDialog.createRoundedBackground(4,
+                Utils.adjustColorBrightness(backgroundColor, 0.9f, 1.25f));
         handle.setBackground(handleBackground);
         LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
         handleParams.gravity = Gravity.CENTER_HORIZONTAL;

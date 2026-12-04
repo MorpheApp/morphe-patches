@@ -15,34 +15,60 @@ import app.morphe.patcher.patch.resourceXml
 private const val LEGACY_STYLE_PREFIX = "MorpheThemeLegacy"
 
 /**
- * A Material You preset, with the system palette and shades of its dark and light backgrounds,
- * the same as the Compose screens use.
+ * Shades of the system palettes, light to dark.
+ */
+private val SHADE_LADDER = listOf(0, 10, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000)
+
+/**
+ * Strength of the Material You presets, with the shades of their dark and light backgrounds.
+ * Same as ThemeStrength of the extension.
+ */
+private enum class LegacyStrength(
+    val styleName: String,
+    val neutralDarkShade: Int,
+    val neutralLightShade: Int,
+    val accentDarkShade: Int,
+    val accentLightShade: Int
+) {
+    LIGHT("Light", 900, 50, 900, 100),
+    MEDIUM("Medium", 900, 100, 800, 200),
+    VIVID("Vivid", 800, 200, 700, 300)
+}
+
+/**
+ * A Material You preset, with the system palette of its backgrounds, the same as the Compose screens use.
  */
 private class LegacyPreset(
     val name: String,
     val palette: String,
-    val darkShade: Int,
-    val lightShade: Int
-)
+    val isNeutral: Boolean = false
+) {
+    fun baseShade(dark: Boolean, strength: LegacyStrength): Int = when {
+        isNeutral && dark -> strength.neutralDarkShade
+        isNeutral -> strength.neutralLightShade
+        dark -> strength.accentDarkShade
+        else -> strength.accentLightShade
+    }
+}
 
 private val LEGACY_PRESETS = listOf(
-    LegacyPreset("Neutral", "system_neutral1", 900, 100),
-    LegacyPreset("Primary", "system_accent1", 800, 200),
-    LegacyPreset("Secondary", "system_accent2", 800, 200),
-    LegacyPreset("Tertiary", "system_accent3", 800, 200)
+    LegacyPreset("Neutral", "system_neutral1", isNeutral = true),
+    LegacyPreset("Primary", "system_accent1"),
+    LegacyPreset("Secondary", "system_accent2"),
+    LegacyPreset("Tertiary", "system_accent3")
 )
 
 /**
- * Background attributes, with the offset of their shade from the background shade
+ * Background attributes, with the step offset of their shade on [SHADE_LADDER]
  * in the dark and the light theme.
  */
 private val BACKGROUND_ATTRIBUTES = listOf(
     Triple("rdt_ds_color_canvas", 0, 0),
     Triple("rdt_ds_color_tone8", 0, 0),
-    Triple("rdt_ds_color_tone7", -100, 0),
-    Triple("rdt_ds_color_tone6", -100, 100),
-    Triple("rdt_ds_color_tone5", -200, 200),
-    Triple("rdt_ds_color_tone4", -200, 200)
+    Triple("rdt_ds_color_tone7", -1, 0),
+    Triple("rdt_ds_color_tone6", -1, 1),
+    Triple("rdt_ds_color_tone5", -2, 2),
+    Triple("rdt_ds_color_tone4", -2, 2)
 )
 
 /**
@@ -63,14 +89,16 @@ private val TEXT_ATTRIBUTES = listOf(
  * so the styles are empty on older versions.
  */
 internal fun addLegacyThemeStyles() {
-    fun styleName(preset: LegacyPreset, dark: Boolean) =
-        LEGACY_STYLE_PREFIX + (if (dark) "Dark" else "Light") + preset.name
+    fun styleName(preset: LegacyPreset, dark: Boolean, strength: LegacyStrength) =
+        LEGACY_STYLE_PREFIX + (if (dark) "Dark" else "Light") + strength.styleName + preset.name
 
     resourceXml("res/values/styles.xml", copy = false).use { styles ->
         LEGACY_PRESETS.forEach { preset ->
             listOf(false, true).forEach { dark ->
-                styles.root.appendChild("style") {
-                    setAttribute("name", styleName(preset, dark))
+                LegacyStrength.entries.forEach { strength ->
+                    styles.root.appendChild("style") {
+                        setAttribute("name", styleName(preset, dark, strength))
+                    }
                 }
             }
         }
@@ -79,19 +107,22 @@ internal fun addLegacyThemeStyles() {
     resourceXml("res/values-v34/styles.xml", copy = false).use { styles ->
         LEGACY_PRESETS.forEach { preset ->
             listOf(false, true).forEach { dark ->
-                val shade = if (dark) preset.darkShade else preset.lightShade
-                val colors = BACKGROUND_ATTRIBUTES.map { (attribute, darkOffset, lightOffset) ->
-                    attribute to "${preset.palette}_${shade + if (dark) darkOffset else lightOffset}"
-                } + TEXT_ATTRIBUTES.map { (attribute, light, darkColor) ->
-                    attribute to if (dark) darkColor else light
-                }
+                LegacyStrength.entries.forEach { strength ->
+                    val baseIndex = SHADE_LADDER.indexOf(preset.baseShade(dark, strength))
+                    val colors = BACKGROUND_ATTRIBUTES.map { (attribute, darkStep, lightStep) ->
+                        val shade = SHADE_LADDER[baseIndex + if (dark) darkStep else lightStep]
+                        attribute to "${preset.palette}_$shade"
+                    } + TEXT_ATTRIBUTES.map { (attribute, light, darkColor) ->
+                        attribute to if (dark) darkColor else light
+                    }
 
-                styles.root.appendChild("style") {
-                    setAttribute("name", styleName(preset, dark))
-                    colors.forEach { (attribute, color) ->
-                        appendChild("item") {
-                            setAttribute("name", attribute)
-                            text = "@android:color/$color"
+                    styles.root.appendChild("style") {
+                        setAttribute("name", styleName(preset, dark, strength))
+                        colors.forEach { (attribute, color) ->
+                            appendChild("item") {
+                                setAttribute("name", attribute)
+                                text = "@android:color/$color"
+                            }
                         }
                     }
                 }

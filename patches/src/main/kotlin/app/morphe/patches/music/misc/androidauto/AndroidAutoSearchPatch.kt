@@ -11,11 +11,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.music.interaction.jam.implementsType
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -156,11 +155,10 @@ private fun hookSearchRequests() {
                 instruction.getReference<FieldReference>()?.definingClass == searchRequestClass.type
     }.index
     // Existing jumps to this instruction must also run the hook before YTM sends the request.
-    val hookResultRegister = handleSearchRequestMethod.findFreeRegister(networkSearchStartIndex)
     handleSearchRequestMethod.addInstructionsAtControlFlowLabel(networkSearchStartIndex, """
         invoke-static { p1 }, $SEARCH_PATCH_CLASS->handleSearch($SEARCH_REQUEST)Z
-        move-result v$hookResultRegister
-        if-eqz v$hookResultRegister, :native_search
+        move-result t0
+        if-eqz t0, :native_search
         return-void
         :native_search
         nop
@@ -170,11 +168,10 @@ private fun hookSearchRequests() {
     handleSearchRequestMethod.addInstructions(0, """
         invoke-static { p1 }, $SEARCH_PATCH_CLASS->onSearchRequest($SEARCH_REQUEST)V
     """)
-    val completionRegister = deliverSearchResultsMethod.findFreeRegister(0)
     deliverSearchResultsMethod.addInstructions(0, """
         invoke-static { p0 }, $SEARCH_PATCH_CLASS->onSearchResult($SEARCH_REQUEST)Z
-        move-result v$completionRegister
-        if-nez v$completionRegister, :deliver_results
+        move-result t0
+        if-nez t0, :deliver_results
         return-void
         :deliver_results
         nop

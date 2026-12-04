@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -44,6 +46,7 @@ Second \"item\" text"</string>
   <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
   <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
   <!-- interaction.loop.loopVideoPatch -->
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <!-- layout.playlisttags.playlistTagsPatch -->
@@ -104,6 +107,8 @@ Second \"item\" text"</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <!-- Shared YouTube Music strings -->
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
 </resources>

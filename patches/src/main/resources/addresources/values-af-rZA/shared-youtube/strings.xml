@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Tik OK om Android System WebView oop te maak."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Standaard kliënt</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Gebruik QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Gebruik QuackJS in plaas van yt-dlp-ejs (WebView) vir deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-enjin-skriptlets</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-kode wat in die JavaScript-enjin van WebView (V8) gestart word, voordat die speler-JavaScript gelaai word
+
+Die enjin deobfuskateer slegs die videostrome van kliënte wat dit vereis"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-enjin-skriptlets het misluk: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Webwerfbladsy-skriptlets</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-kode wat in die webwerfblad gestuur word wat die Web- en Mobiele Web-kliënte oopmaak om die stromingsessie te kry, wanneer die blad begin laai
+
+'n Fout kan die videostrome van hierdie kliënte stop"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Loop een keer in elke blad, wanneer die blad begin laai, voor die speler van die blad
+// 'n Fout word in 'n kennisgewing gewys. Herstart die toepassing na 'n verandering
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Webwerfblad-skriptlets het misluk: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' teken in</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' vereis \'n aparte aantekeningsproses. Tik hier om voort te gaan</string>
@@ -403,6 +439,24 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_navigation_bar_screen_summary">Kies watter knoppies in die onderste navigasiebalk verskyn</string>
   <string name="morphe_toolbar_screen_title">Nutsbalk</string>
   <string name="morphe_toolbar_screen_summary">Kies watter komponente in die wenkbalk verskyn</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Inhoud</string>
+  <string name="morphe_settings_group_playback_title">Terugspeel</string>
+  <string name="morphe_settings_group_integrations_title">Integrasies</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Kommentaar</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Speler</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Algemeen</string>
+  <string name="morphe_navigation_screen_title">Navigasie</string>
+  <string name="morphe_privacy_screen_title">Privaatheid &amp; skakels</string>
+  <string name="morphe_morphe_settings_screen_title">Instellings &amp; rugsteun</string>
+  <string name="morphe_settings_search_bar_title">Wys soekbalk in instellings</string>
+  <string name="morphe_settings_search_bar_summary">Instellingskerm wys \'n soekbalk met Taal- en Oor-knoppies, in plaas van die instellingsnaam en \'n soekknoppie</string>
+  <string name="morphe_video_quality_category_title">Kwaliteit</string>
+  <string name="morphe_video_audio_category_title">Oudio</string>
+  <string name="morphe_video_picture_category_title">Prent</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekonde</string>
   <string name="morphe_duration_2s">2 sekondes</string>
@@ -423,13 +477,8 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_change_start_page_entry_subscriptions">Intekeninge</string>
   <string name="morphe_change_start_page_title">Beginbladsy</string>
   <string name="morphe_action_buttons_screen_title">Aksieknoppies</string>
-  <string name="morphe_comments_screen_title">Kommentaar</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Vloumenu</string>
-  <string name="morphe_general_title">Algemeen</string>
   <string name="morphe_miniplayer_screen_title">Mini-speler</string>
-  <string name="morphe_player_screen_title">Speler</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Voorkoms</string>
   <string name="morphe_cancel">Kanselleer</string>
   <string name="morphe_comments_screen_summary">Kies watter komponente in die kommentaarafdeling verskyn</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Tidak dapat membuka Tanya untuk video ini</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Tambahkan item Tanya ke menu flyout</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Menambahkan item ringkasan video ke menu flyout feed</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Tanya memerlukan akun yang sudah login.
-
-Di negara tempat Tanya tidak tersedia, ringkasan dan pertanyaan yang disarankan akan ditampilkan, tetapi pertanyaan tidak dapat diketik."</string>
   <string name="morphe_ask_summarize_loading">Meringkas video...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Tanya tidak tersedia untuk akun atau negara Anda saat ini</string>
@@ -126,8 +124,12 @@ Di negara tempat Tanya tidak tersedia, ringkasan dan pertanyaan yang disarankan 
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Unduh video, podcast, atau lagu menggunakan aplikasi pihak ketiga</string>
   <string name="morphe_download_force_4k_summary">Menawarkan download 1440p dan 4K meskipun YouTube memutuskan bahwa perangkat ini tidak dapat memutarnya</string>
+  <string name="morphe_download_audio_language_title">Bahasa audio unduhan yang diprioritaskan</string>
+  <string name="morphe_download_audio_language_summary">Video tanpa trek audio dalam bahasa ini akan menyimpan trek default</string>
+  <string name="morphe_download_audio_language_summary_default">Unduhan menyimpan trek audio default dari video</string>
+  <string name="morphe_download_audio_language_entry_default">Trek audio default</string>
   <string name="morphe_download_quality_about_title">1080p tidak tersedia</string>
-  <string name="morphe_download_quality_about_summary">Jika unduhan dalam aplikasi tidak menawarkan 1080p, aktifkan \'Samarkan dimensi perangkat\' di pengaturan Lain-lain</string>
+  <string name="morphe_download_quality_about_summary">Jika unduhan dalam aplikasi tidak menawarkan 1080p, aktifkan \'Meniru dimensi perangkat\' di setelan Lanjutan</string>
   <string name="morphe_export_download_failed">Tidak dapat mengekspor video</string>
   <string name="morphe_export_download_folder_title">Ekspor video yang disimpan</string>
   <string name="morphe_export_download_folder_summary">"Ekspor video yang disimpan di dalam aplikasi ke penyimpanan perangkat Anda menggunakan menu flyout unduhan di dalam aplikasi. Ketuk di sini untuk mengganti folder ekspor
@@ -138,7 +140,7 @@ Folder ekspor: %s"</string>
   <string name="morphe_export_download_saved">Video diekspor ke %s</string>
   <string name="morphe_export_download_started">Mengekspor video</string>
   <string name="morphe_external_downloader_mark_watched_title">Tandai unduhan sebagai sudah ditonton</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Video yang diunduh menggunakan pengunduh eksternal akan ditambahkan ke riwayat tontonan YouTube Anda</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Video yang Anda unduh akan ditambahkan ke riwayat tontonan YouTube Anda</string>
   <string name="morphe_external_downloader_overlay_button_title">Tampilkan tombol unduh di hamparan pemutar</string>
   <string name="morphe_external_downloader_overlay_button_summary">Menampilkan tombol di pemutar video yang membuka pengunduh eksternal Anda</string>
   <string name="morphe_external_downloader_quick_audio">Audio</string>
@@ -245,6 +247,12 @@ Folder ekspor: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">Jangan ingat perulangan video</string>
   <string name="morphe_do_not_remember_loop_video_summary">Cegah agar status perulangan video saat ini tidak disimpan untuk video-video berikutnya</string>
   <string name="morphe_loop_video_title">Aktifkan pengulangan video</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Tampilkan tandai sebagai sudah ditonton di menu</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Menambahkan item ke menu video di feed yang menambahkan video ke riwayat tontonan Anda tanpa memutarnya</string>
+  <string name="morphe_mark_as_watched_flyout_action">Tandai sebagai sudah ditonton</string>
+  <string name="morphe_mark_as_watched_done">Ditandai sebagai sudah ditonton</string>
+  <string name="morphe_mark_as_watched_failed">Tidak dapat menandai sebagai sudah ditonton</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Hapus antrean</string>
   <string name="morphe_native_playlist_queue_cleared">Antrean dibersihkan</string>
@@ -426,6 +434,10 @@ Untuk mengatasinya, aktifkan 'Palsukan aliran video' dan ubah 'Klien bawaan' men
   <string name="morphe_smooth_seekbar_title">Aktifkan seekbar halus</string>
   <string name="morphe_smooth_seekbar_summary">Progres seekbar bergerak terus-menerus saat video diputar, alih-alih melompat sekali per detik</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Zona</string>
+  <string name="morphe_swipe_seek_category_title">Mencari</string>
+  <string name="morphe_swipe_behavior_category_title">Perilaku</string>
+  <string name="morphe_swipe_overlay_category_title">Hamparan</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Sensitivitas usap kecerahan</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Nilai yang lebih tinggi memerlukan lebih banyak usapan per langkah kecerahan</string>
   <string name="morphe_swipe_change_video_title">Aktifkan usapan untuk beralih video</string>
@@ -565,7 +577,7 @@ Untuk mengatasinya, aktifkan 'Palsukan aliran video' dan ubah 'Klien bawaan' men
   <string name="morphe_hide_home_button_title">Sembunyikan tombol Beranda</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ini sepenuhnya menyembunyikan bilah navigasi, termasuk tab 'Anda'.
 
-Untuk mengakses Setelan, aktifkan tombol Setelan melalui Umum → Bilah Alat → Tampilkan tombol Setelan"</string>
+Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat → Tampilkan tombol Setelan"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Sembunyikan titik konten baru</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Sembunyikan tombol Notifikasi</string>
@@ -646,7 +658,6 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Umum → Bilah Alat →
 'Cookie teks' harus disertakan"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Teks</string>
-  <string name="morphe_captions_screen_summary">Kelola teks otomatis dan cookie teks</string>
   <string name="morphe_captions_advanced_title">Lanjutan</string>
   <string name="morphe_captions_advanced_summary">Setelan cookie dan transkrip</string>
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
@@ -657,7 +668,6 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Umum → Bilah Alat →
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Tampilkan teks dalam picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Salin transkrip</string>
-  <string name="morphe_copy_transcript_summary">Menambahkan tombol ke panel transkrip yang menyalin transkrip dalam bahasa teks terjemahan</string>
   <string name="morphe_copy_transcript_copied">Transkrip disalin ke papan klip</string>
   <string name="morphe_copy_transcript_empty">Tidak ada transkrip yang tersedia</string>
   <string name="morphe_copy_transcript_error">Tidak dapat menyalin transkrip</string>
@@ -665,6 +675,9 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Umum → Bilah Alat →
   <string name="morphe_copy_transcript_shorts_flyout_summary">Menambahkan item Salin transkrip ke menu Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Sertakan stempel waktu</string>
   <string name="morphe_copy_transcript_timestamps_summary">Setiap baris transkrip yang disalin dimulai dengan waktunya</string>
+  <string name="morphe_copy_transcript_chapters_title">Sertakan bab</string>
+  <string name="morphe_copy_transcript_chapters_summary">Transkrip yang disalin memiliki judul setiap bab sebelum barisnya</string>
+  <string name="morphe_copy_transcript_language_title">Bahasa</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Bahasa teks pilihan</string>
   <string name="morphe_preferred_caption_language_summary">Memilih bahasa teks secara otomatis untuk setiap video</string>
@@ -790,7 +803,7 @@ Perubahan mencakup:
   <string name="morphe_feed_card_layout_comments">Komentar</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Nonaktifkan penyegaran feed otomatis</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Mencegah feed agar tidak disegarkan secara otomatis setelah kedaluwarsa</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Mencegah feed Beranda dan Subscription disegarkan secara otomatis setelah menjadi usang</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Nonaktifkan penyegaran feed tombol Beranda</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Mencegah feed Beranda disegarkan saat tombol Beranda diketuk dua kali. Feed hanya akan digulir ke atas</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -940,6 +953,9 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_live_streams_title">Sembunyikan siaran langsung</string>
   <string name="morphe_hide_live_streams_summary">Menyembunyikan video yang sedang ditayangkan langsung di feed beranda dan hasil penelusuran</string>
   <string name="morphe_hide_medical_panels_title">Sembunyikan panel medis</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Sembunyikan video \'Khusus pelanggan\'</string>
+  <string name="morphe_hide_members_only_videos_summary">Menyembunyikan video dengan lencana \'Khusus pelanggan\' dari keanggotaan channel di feed, halaman channel dan video terkait, serta chip \'Khusus pelanggan\' pada bilah filter channel</string>
   <string name="morphe_hide_mix_playlists_title">Sembunyikan daftar putar campuran</string>
   <string name="morphe_hide_movies_section_title">Sembunyikan bagian film</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1010,8 +1026,6 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_join_button_title">Sembunyikan tombol Gabung</string>
   <string name="morphe_hide_links_preview_title">Sembunyikan pratinjau tautan</string>
   <string name="morphe_hide_links_preview_summary">Menyembunyikan tautan web yang dapat diklik di header saluran</string>
-  <string name="morphe_hide_members_only_chip_title">Sembunyikan chip \'Khusus pelanggan\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Menyembunyikan chip \'Khusus pelanggan\' di bilah filter saluran dan memilih chip \'Publik\'</string>
   <string name="morphe_hide_members_shelf_title">Sembunyikan rak pelanggan</string>
   <string name="morphe_hide_members_shelf_summary">Menyembunyikan daftar pelanggan saluran</string>
   <string name="morphe_hide_posts_shelf_title">Sembunyikan rak postingan</string>
@@ -1670,6 +1684,8 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_video_action_bar_layout_entry_3">Minimalis</string>
   <string name="morphe_video_action_bar_layout_entry_4">Dua Baris Klasik</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Batasan: Tata letak Klasik kembali ke overlay \'Video lainnya\' gaya lama</string>
+  <string name="morphe_show_full_video_title_title">Tampilkan judul video lengkap</string>
+  <string name="morphe_show_full_video_title_summary">Menampilkan judul video yang panjang di bawah pemutar dalam dua baris, bukan satu</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Jika Anda baru saja mengubah detail login akun Anda, copot dan pasang ulang MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1790,7 +1806,20 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_native_snackbar_summary">Pesan Morphe, seperti konfirmasi tombol pemutar, ditampilkan di snackbar YouTube, bukan popup</string>
   <string name="morphe_restore_old_settings_menus_title">Pulihkan layar setelan lama YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Bilah geser</string>
+  <string name="morphe_seekbar_screen_summary">Sesuaikan tampilan dan perilaku bilah progres video</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Kontrol usap</string>
+  <string name="morphe_swipe_controls_screen_summary">Geser pada pemutar video untuk mengubah kecerahan, volume dan kecepatan, atau untuk mencari</string>
+  <string name="morphe_gestures_screen_title">Gestur</string>
+  <string name="morphe_video_speed_category_title">Kecepatan pemutaran</string>
+  <string name="morphe_player_fullscreen_category_title">Layar penuh</string>
+  <string name="morphe_player_autoplay_category_title">Putar otomatis dan loop</string>
+  <string name="morphe_player_background_category_title">Pemutaran latar belakang</string>
+  <string name="morphe_player_end_screen_category_title">Layar akhir</string>
+  <string name="morphe_player_components_category_title">Komponen pemutar</string>
+  <string name="morphe_feed_thumbnails_category_title">Thumbnail</string>
+  <string name="morphe_feed_video_menu_category_title">Menu video</string>
+  <string name="morphe_feed_posts_category_title">Postingan</string>
+  <string name="morphe_feed_playlists_category_title">Daftar Putar</string>
   <string name="morphe_shorts_player_screen_title">Pemutar Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Pilih komponen mana yang muncul di pemutar Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

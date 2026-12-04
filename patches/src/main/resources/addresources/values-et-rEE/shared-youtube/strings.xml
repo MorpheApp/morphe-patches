@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Puudutage OK, et avada Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Vaikimisi klient</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Kasuta QuackJS-i</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Kasuta deobfuskatsiooni jaoks QuackJS-i asemel yt-dlp-ejs-i (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScripti mootori skriptletid</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScripti kood, mis käivitatakse WebView'i (V8) JavaScripti mootoris enne mängija JavaScripti laadimist
+
+Mootor desobfusteerib ainult nende klientide videovoolid, kellel seda on vaja"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScripti mootori skriptletid ebaõnnestusid: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veebilehe skriptid</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScripti kood, mida käivitatakse veebilehel, mille Web- ja Mobile Web-kliendid avavad voimingu seansi saamiseks, kui leht hakkab laadima
+
+Viga võib peatada nende klientide videovoimud"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Käivitatakse üks kord igas lehes, kui leht hakkab laadima, enne lehe mängijat
+// Viga kuvatakse teavituses. Pärast muutmist taaskäivitage rakendus
+
+// Määrake väärtus enne, kui lehe mängija seda loeb
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Mähige lehe funktsioon, näiteks selle võrgupäringud
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Muutke andmeid, mida leht loeb
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Käivitage kood pärast lehe laadimist. console.error kuvatakse debugi logis
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veebilehe skriptletid ebaõnnestusid: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" sisselogimine</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' nõuab eraldi sisselogimist. Jätkamiseks puudutage siin</string>
@@ -403,6 +439,24 @@ Vaadatud video ID saadetakse Return YouTube Dislike API-le ning teie meeldimis- 
   <string name="morphe_navigation_bar_screen_summary">Vali, millised nupud kuvatakse alumisel navigeerimisribal</string>
   <string name="morphe_toolbar_screen_title">Tööriistariba</string>
   <string name="morphe_toolbar_screen_summary">Vali, millised komponendid kuvatakse tööriistade ribal</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Sisu</string>
+  <string name="morphe_settings_group_playback_title">Taasesitus</string>
+  <string name="morphe_settings_group_integrations_title">Integratsioonid</string>
+  <string name="morphe_settings_group_app_title">Rakendus</string>
+  <string name="morphe_comments_screen_title">Kommentaarid</string>
+  <string name="morphe_feed_screen_title">Voog</string>
+  <string name="morphe_player_screen_title">Pleier</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Üldine</string>
+  <string name="morphe_navigation_screen_title">Navigeerimine</string>
+  <string name="morphe_privacy_screen_title">Privaatsus &amp; lingid</string>
+  <string name="morphe_morphe_settings_screen_title">Seaded &amp; varundamine</string>
+  <string name="morphe_settings_search_bar_title">Kuva otsinguriba seadete menüüs</string>
+  <string name="morphe_settings_search_bar_summary">Seadete ekraanil kuvatakse otsinguriba koos keele ja teabe nuppidega, mitte seadete nime ja otsingu nuppu</string>
+  <string name="morphe_video_quality_category_title">Kvaliteet</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Pilt</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekund</string>
   <string name="morphe_duration_2s">2 sekundit</string>
@@ -423,13 +477,8 @@ Vaadatud video ID saadetakse Return YouTube Dislike API-le ning teie meeldimis- 
   <string name="morphe_change_start_page_entry_subscriptions">Tellimused</string>
   <string name="morphe_change_start_page_title">Avaleht</string>
   <string name="morphe_action_buttons_screen_title">Toimingunupud</string>
-  <string name="morphe_comments_screen_title">Kommentaarid</string>
-  <string name="morphe_feed_screen_title">Voog</string>
   <string name="morphe_flyout_menu_screen_title">Hüpikmenüü</string>
-  <string name="morphe_general_title">Üldine</string>
   <string name="morphe_miniplayer_screen_title">Minipleier</string>
-  <string name="morphe_player_screen_title">Pleier</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Välimus</string>
   <string name="morphe_cancel">Tühista</string>
   <string name="morphe_comments_screen_summary">Vali, millised komponendid kommentaaride jaotises kuvatakse</string>

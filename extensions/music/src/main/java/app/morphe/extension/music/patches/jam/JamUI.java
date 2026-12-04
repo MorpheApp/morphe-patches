@@ -25,7 +25,6 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.text.InputFilter;
 import android.util.Base64;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -156,14 +155,14 @@ public final class JamUI {
                 dp(c, 24),
                 input.getPaddingBottom()
         );
-        Pair<Dialog, LinearLayout> ui = createDialog(
+        CustomDialog ui = createDialog(
                 c,
                 str("morphe_music_jam_companion_package_title"),
                 str("morphe_music_jam_package_message"),
                 input,
                 str("morphe_cancel")
         );
-        Dialog dialog = ui.first;
+        Dialog dialog = ui.getDialog();
         addDialogButton(ui, str("morphe_music_jam_use_package"), false, () -> {
             String value = input.getText().toString().trim();
             if (!validPackage(value)) {
@@ -499,62 +498,45 @@ public final class JamUI {
     }
 
     /** Shared dialog styling with custom content and actions that may keep validation open. */
-    static Pair<Dialog, LinearLayout> createDialog(
+    static CustomDialog createDialog(
             Context c,
             String title,
             String message,
             View content,
             String closeLabel
     ) {
-        Pair<Dialog, LinearLayout> ui = CustomDialog.create(
-                c,
-                title,
-                message,
-                null,
-                closeLabel,
-                () -> {},
-                null,
-                null,
-                null,
-                false
-        );
+        CustomDialog.Builder builder = new CustomDialog.Builder(c)
+                .setTitle(title)
+                .setMessage(message)
+                .setOkButton(closeLabel);
         if (content != null) {
             ScrollView scroll = new ScrollView(c);
             scroll.setFillViewport(true);
             scroll.addView(content);
-            // Insert before the helper's closing button row.
-            ui.second.addView(
-                    scroll,
-                    ui.second.getChildCount() - 1,
-                    new LinearLayout.LayoutParams(-1, -2)
-            );
+            builder.addContent(scroll);
         }
-        return ui;
+        return builder.build();
     }
 
     static void addDialogButton(
-            Pair<Dialog, LinearLayout> ui,
+            CustomDialog ui,
             String label,
             boolean dismiss,
             Runnable action
     ) {
-        Button button = CustomDialog.createButton(
-                ui.second.getContext(),
-                ui.first,
-                label,
-                action,
-                false,
-                dismiss
-        );
-        button.setMinHeight(dp(ui.second.getContext(), 48));
+        Button button = CustomDialog.createButton(ui.getContext(), label, () -> {
+            action.run();
+            if (dismiss) ui.dismiss();
+        });
+        button.setMinHeight(dp(ui.getContext(), 48));
         button.setSingleLine(false);
         button.setEllipsize(null);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 -1,
                 -2
         );
-        params.topMargin = dp(ui.second.getContext(), 8);
-        ui.second.addView(button, ui.second.getChildCount() - 1, params);
+        params.topMargin = dp(ui.getContext(), 8);
+        ui.addContent(button, params);
     }
 
     static Dialog choiceDialog(
@@ -563,7 +545,7 @@ public final class JamUI {
             String[] labels,
             IntConsumer selected
     ) {
-        Pair<Dialog, LinearLayout> ui = createDialog(
+        CustomDialog ui = createDialog(
                 c,
                 title,
                 null,
@@ -574,7 +556,7 @@ public final class JamUI {
             final int index = i;
             addDialogButton(ui, labels[i], true, () -> selected.accept(index));
         }
-        return ui.first;
+        return ui.getDialog();
     }
 
     private static void startLayer(Context c) {
@@ -663,14 +645,14 @@ public final class JamUI {
                 new InputFilter.LengthFilter(512),
         });
         content.addView(input, new LinearLayout.LayoutParams(-1, dp(c, 56)));
-        Pair<Dialog, LinearLayout> ui = createDialog(
+        CustomDialog ui = createDialog(
                 c,
                 str("morphe_music_jam_join_with_code"),
                 null,
                 content,
                 str("morphe_cancel")
         );
-        Dialog dialog = ui.first;
+        Dialog dialog = ui.getDialog();
         addDialogButton(ui, str("morphe_music_jam_scan_qr"), true, () -> {
             try {
                 Activity a = activity(c);
@@ -736,7 +718,7 @@ public final class JamUI {
                                 60000
                 );
                 text.setTextColor(ThemeUtils.getAppForegroundColor());
-                Pair<Dialog, LinearLayout> ui = createDialog(
+                CustomDialog ui = createDialog(
                         c,
                         str("morphe_music_jam_join_your_jam"),
                         String.format(
@@ -765,7 +747,7 @@ public final class JamUI {
                 addDialogButton(ui, str("morphe_music_jam_show_qr"), true, () ->
                         showQr(c, r)
                 );
-                ui.first.show();
+                ui.show();
             } else showQr(c, r);
         });
     }
@@ -781,7 +763,7 @@ public final class JamUI {
         );
         image.setAdjustViewBounds(true);
         image.setPadding(24, 24, 24, 24);
-        Pair<Dialog, LinearLayout> ui = createDialog(
+        CustomDialog ui = createDialog(
                 c,
                 str("morphe_music_jam_invite_title"),
                 str("morphe_music_jam_invite_message"),
@@ -798,7 +780,7 @@ public final class JamUI {
                         )
                 )
         );
-        ui.first.show();
+        ui.show();
     }
 
     public static boolean offer(YouTubeMusicBridge.QueueAccess access, byte[] bytes) {

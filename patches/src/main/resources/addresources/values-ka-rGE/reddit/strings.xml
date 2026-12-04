@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ბოლოები სრულად მრგვალია</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ბოლოებს აქვს მომრგვალებული კუთხეები</string>
   <string name="morphe_glass_navigation_bar_search_button_title">ძებნის ღილაკი</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">ძებნა არის მრგვალი ღილაკი ნავიგაციის პანელის გვერდით ტელეფონებში. მისი პანელში მოსათავსებლად, დაამატეთ ძებნა ნავიგაციის პანელის რედაქტირებაში</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">ძებნა არის მრგვალი ღილაკი ნავიგაციის პანელის გვერდით, ან პლანშეტებზე გვერდითა პანელის ქვემოთ. მისი პანელში მოსაქცევად, დაამატეთ ძებნა ნავიგაციის პანელის რედაქტირებაში</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ძებნა არის მთავარი გვერდის ზედა ნაწილში</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ძებნა</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ლეიბლების ჩვენება</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">ნაგულისხმები</string>
   <string name="morphe_view_count_entry_show">ჩვენება</string>
   <string name="morphe_view_count_entry_hide">დამალვა</string>
+  <string name="morphe_hide_feed_post_username_title">მომხმარებელთა სახელების დამალვა ფიდებში</string>
+  <string name="morphe_hide_feed_post_username_summary">მალავს მომხმარებლის სახელსა და პოსტის ასაკს ფიდებში პოსტების სათაურში</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">მომხმარებელთა ავატარების დამალვა ფიდებში</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">მალავს მომხმარებლის ავატარს ფიდებში პოსტების სათაურში</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">subreddit-ისა ღილაკების დამალვა ფიდებში</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">მალავს subreddit-ის ღილაკს ფიდებში პოსტების სათაურში</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">მოდერატორის ნიშნების დამალვა ფიდებში</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">მალავს მოდერატორისა და ადმინისტრატორის ნიშნებს ფიდებში პოსტების სათაურში</string>
+  <string name="morphe_hide_feed_post_header_title">მალეთ პოსტის ჰედერი საბრედიტის ფიდებში</string>
+  <string name="morphe_hide_feed_post_header_summary">მალებს მთლიან ჰედერს, მენიუს ღილაკის ჩათვლით, იმ პოსტების შემთხვევაში, რომლებიც აჩვენებენ ავტორს, მაგალითად, საბრედიტის ფიდებში</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">ჯილდოს ღილაკის დამალვა</string>
   <string name="morphe_hide_post_award_button_summary">მალავს ჯილდოს ღილაკს პოსტებსა და კომენტარებში</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">სრულეკრანიანი პასუხი</string>
   <string name="morphe_full_screen_reply_summary">პასუხები იხსნება ძველ სრულეკრანიან რედაქტორში, რომელიც აჩვენებს კომენტარს, რომელსაც პასუხობთ. დააჭირეთ მის ქვემოთ მოცემულ ციტატას მთლიანი კომენტარის ციტირებისთვის, ან შეირჩიეთ მისი ნაწილი მხოლოდ ამის ციტირებისთვის. სურათების ჩამოჭრა იქ ხელმისაწვდომი არ არის</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">გადაგზავნილის ღილაკით ჩამოტვირთვა</string>
-  <string name="morphe_repost_button_download_summary">გადმოწერის ღილაკი პოსტების ქვემოთ ერთი შეხებით ჩამოტვირთავს სურათს, ვიდეოს ან გალერეის ელემენტს. Repost კვლავ ხელმისაწვდომია გაზიარების მენიუში</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">პირველი სწრაფი ღილაკი</string>
+  <string name="morphe_quick_button_1_summary">კომენტარის ღილაკის შემდეგ მოთავსებული ორი ღილაკიდან პირველი, რომელიც აპლიკაციაში არის \"გავრცელება\"</string>
+  <string name="morphe_quick_button_2_title">მეორე სწრაფი ღილაკი</string>
+  <string name="morphe_quick_button_2_summary">კომენტარის ღილაკის შემდეგ მოთავსებული ორი ღილაკიდან მეორე, რომელიც აპლიკაციაში არის \"გაზიარება\"</string>
+  <string name="morphe_quick_button_entry_none">არცერთი (დამალვა)</string>
+  <string name="morphe_quick_button_entry_repost">გადაპოსტვა</string>
+  <string name="morphe_quick_button_entry_share">გაზიარება</string>
+  <string name="morphe_quick_button_entry_download">ჩამოტვირთვა</string>
+  <string name="morphe_quick_button_entry_copy_link">ბმულის კოპირება</string>
+  <string name="morphe_quick_button_entry_copy_text">ტექსტის კოპირება</string>
+  <string name="morphe_quick_button_entry_award">ჯილდო</string>
+  <string name="morphe_quick_button_entry_save">შენახვა</string>
+  <string name="morphe_quick_button_entry_follow">პოსტის თვალყურის დევნება</string>
+  <string name="morphe_quick_button_entry_hide">დამალვა</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">სქრინშოთის ფანჯრის გამორთვა</string>
   <string name="morphe_disable_screenshot_popup_summary">გამორთავს ფანჯარას, რომელიც ჩნდება სქრინშოთის გადაღებისას</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">ავტომატურად ეთანხმება ზრდასრულთა კონტენტის გაფრთხილებას 18+ პოსტის გახსნისას. საჭიროებს ზრდასრულთა კონტენტის ჩართვას Reddit-ის პარამეტრებში</string>
   <string name="morphe_remove_notification_dialog_title">შეტყობინების შეთავაზების დიალოგის წაშლა</string>
   <string name="morphe_remove_notification_dialog_summary">ავტომატურად ხურავს შეტყობინების შეთავაზების დიალოგის ფანჯარას subreddit-ის მონახულებისას</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW კონტენტის მუდმივად გათიშვა</string>
+  <string name="morphe_permanently_disable_nsfw_summary">რთავს NSFW კონტენტსა და NSFW ძიების შედეგებს ყველა ანგარიშისთვის და ანონიმური ბრაუზინგისთვის. ამ მოქმედების გაუქმება შეუძლებელია</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW კონტენტი და NSFW ძიების შედეგები გაითიშება ყველა ანგარიშისთვის და ანონიმური ბრაუზინგისთვის.
+
+ამის ჩართვა აპლიკაციაში შეუძლებელია. ამის გასაუკვეთებლად საჭიროა მხოლოდ აპლიკაციის მონაცემების გასუფთავება."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW კონტენტი მუდმივად გათიშულია</string>
+  <string name="morphe_nsfw_blocked_message">ეს კონტენტი მიუწვდომელია, რადგან NSFW კონტენტი მუდმივად გათიშულია.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW გაფრთხილების დიალოგის წაშლა</string>
   <string name="morphe_remove_nsfw_dialog_summary">ავტომატურად ადასტურებს NSFW კონტენტის გაფრთხილებას subreddit-ის მონახულებისას</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (ძირითადი)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (მეორადი)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (მესამე)</string>
+  <string name="morphe_theme_wallpaper_title">გამოიყენეთ შპალერის ფერები</string>
+  <string name="morphe_theme_wallpaper_summary_off">დააყენეთ ფონი და აქცენტის ფერი თქვენი შპალერის ფერების მიხედვით</string>
+  <string name="morphe_theme_wallpaper_summary_on">თემის ფერები მიყვება თქვენს შპალერს</string>
+  <string name="morphe_theme_wallpaper_applied">თემა დაყენებულია თქვენი შპალერის ფერებზე</string>
+  <string name="morphe_theme_material_you_strength_title">Material You-ს ფერის ინტენსივობა</string>
+  <string name="morphe_theme_material_you_strength_entry_light">ღია</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">საშუალო</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">კაშკაშა</string>
   <string name="morphe_theme_entry_dark_pink">მუქი ვარდისფერი</string>
   <string name="morphe_theme_entry_dark_blue">მუქი ლურჯი</string>
   <string name="morphe_theme_entry_dark_green">მუქი მწვანე</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">ღია ნარინჯისფერი</string>
   <string name="morphe_theme_entry_light_red">ღია წითელი</string>
   <string name="morphe_theme_accent_title">აქცენტის ფერი</string>
+  <string name="morphe_theme_accent_summary">ბმულები, გამოკვეთილები, ხმები და შევსებული ღილაკები</string>
   <string name="morphe_theme_accent_color_title">აქცენტის პერსონალური ფერი</string>
   <string name="morphe_theme_accent_color_summary">ბმულების, გამორჩეული ელემენტების, დაფიქსირებული ნარინჯისფრისა და შევსებული ღილაკების ფერი</string>
-  <string name="morphe_theme_dark_title">ბნელი თემის ფონი</string>
+  <string name="morphe_theme_dark_title">ბნელი თემა: მთავარი ფონი</string>
+  <string name="morphe_theme_dark_summary">ფიდების, პოსტებისა და კომენტარების უკან</string>
   <string name="morphe_theme_dark_color_title">მუქი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_dark_color_summary">მუქი თემის ფონის ფერი</string>
-  <string name="morphe_theme_dark_secondary_title">ბნელი თემის მეორად ფონი</string>
+  <string name="morphe_theme_dark_secondary_title">ბნელი თემა: ჩარჩოები და ღილაკები</string>
+  <string name="morphe_theme_dark_secondary_summary">ძებნის ველი, ღილაკები, ბარათები და სხვა ამობურცული ჩარჩოები</string>
   <string name="morphe_theme_dark_secondary_color_title">ბნელი მეორადი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_dark_secondary_color_summary">ბნელი თემის საძიებო ველი, ღილაკები და ამაღლებული ჩარჩოები</string>
-  <string name="morphe_theme_light_title">ღია თემის ფონი</string>
+  <string name="morphe_theme_light_title">ღია თემა: მთავარი ფონი</string>
+  <string name="morphe_theme_light_summary">ფიდების, პოსტებისა და კომენტარების უკან</string>
   <string name="morphe_theme_light_color_title">ღია ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_light_color_summary">ღია თემის ფონის ფერი</string>
-  <string name="morphe_theme_light_secondary_title">ღია თემის მეორად ფონი</string>
+  <string name="morphe_theme_light_secondary_title">ღია თემა: ჩარჩოები და ღილაკები</string>
+  <string name="morphe_theme_light_secondary_summary">ძებნის ველი, ღილაკები, ბარათები და სხვა ამოსწეული ჩარჩოები</string>
   <string name="morphe_theme_light_secondary_color_title">ღია მეორადი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_light_secondary_color_summary">სინათლის თემის ძებნის ველი, ღილაკები და ამაღლებული ბლოკები</string>
   <string name="morphe_theme_logo_title">შეფერილი Reddit-ის ლოგო</string>

@@ -46,7 +46,7 @@ val disablePlaylistAutoplayPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             SwitchPreference("morphe_disable_playlist_autoplay", summary = true)
         )
 

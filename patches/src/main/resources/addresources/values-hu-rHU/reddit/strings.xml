@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">A végek teljesen kerekek</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">A végek lekerekített sarkúak</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Kereső gomb</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">A Keresés telefonokon egy kerek gomb a navigációs sáv mellett. Ahhoz, hogy a sávba kerüljön, adja hozzá a Keresést a Navigációs sáv szerkesztése menüpontban</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">A keresés egy kerek gomb a navigációs sáv mellett, vagy táblagépeken az oldalsáv alatt. Ahhoz, hogy a sávba kerüljön, adj hozzá Keresést a Navigációs sáv szerkesztése menüpontban</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">A kereső a Kezdőlap tetején található</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Keresés</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Címkék megjelenítése</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Alapértelmezett</string>
   <string name="morphe_view_count_entry_show">Mutasd</string>
   <string name="morphe_view_count_entry_hide">Elrejtés</string>
+  <string name="morphe_hide_feed_post_username_title">Felhasználónév elrejtése a feedekben</string>
+  <string name="morphe_hide_feed_post_username_summary">Elrejti a felhasználónév és a bejegyzés korát a feedekben található bejegyzések fejlétrzben</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Felhasználói avatarok elrejtése a feedekben</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Elrejti a felhasználói avatart a feedekben található bejegyzések fejlétrzben</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Subreddit ikonok elrejtése a hírfolyamokban</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Elrejti a subreddit ikont a hírfolyamokban található bejegyzések fejlétrzében</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Mod jelvények elrejtése a hírfolyamokban</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Elrejti a moderátor és admin jelvényeket a hírfolyamokban található bejegyzések fejlétrzében</string>
+  <string name="morphe_hide_feed_post_header_title">Bejegyzések fejléce ki 숨ítása a subreddit feedekben</string>
+  <string name="morphe_hide_feed_post_header_summary">Elrejti a bejegyzések teljes fejlécet, beleértve a menügombot is, olyan bejegyzéseknél, amelyek megjelenítik a szerzőt, például a subreddit feedekben</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Díj gomb elrejtése</string>
   <string name="morphe_hide_post_award_button_summary">Elrejti a díjazás gombját a bejegyzéseknél és kommenteknél</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Teljes képernyős válasz</string>
   <string name="morphe_full_screen_reply_summary">A válaszok a régebbi teljes képernyős szerkesztőben nyílnak meg, amely megjeleníti a hozzászólást, amelyre replieszolsz. Koppints alatta a Idézés gombra a teljes hozzászólás idézéséhez, vagy jelölj ki egy részét annak idézéséhez. A képek vágása itt nem érhető el</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">A Repost gomb letöltései</string>
-  <string name="morphe_repost_button_download_summary">A bejegyzések alatti Repost gomb egyetlen koppintással letölti a képet, videót vagy galériaelemet. A Repost továbbra is elérhető a Megosztás menüben</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Első gyors gomb</string>
+  <string name="morphe_quick_button_1_summary">A komment gomb utáni két gomb közül az első, amely az alkalmazásban az Újrapostálás</string>
+  <string name="morphe_quick_button_2_title">Második gyors gomb</string>
+  <string name="morphe_quick_button_2_summary">A komment gomb utáni két gomb közül a második, amely az alkalmazásban a Megosztás</string>
+  <string name="morphe_quick_button_entry_none">Nincs (elrejtés)</string>
+  <string name="morphe_quick_button_entry_repost">Újrapostolás</string>
+  <string name="morphe_quick_button_entry_share">Megosztás</string>
+  <string name="morphe_quick_button_entry_download">Letöltés</string>
+  <string name="morphe_quick_button_entry_copy_link">Link másolása</string>
+  <string name="morphe_quick_button_entry_copy_text">Szöveg másolása</string>
+  <string name="morphe_quick_button_entry_award">Díj adása</string>
+  <string name="morphe_quick_button_entry_save">Mentés</string>
+  <string name="morphe_quick_button_entry_follow">Bejegyzés követése</string>
+  <string name="morphe_quick_button_entry_hide">Elrejtés</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Képernyőfotó-felugró párbeszéd letiltása</string>
   <string name="morphe_disable_screenshot_popup_summary">Letiltja a képernyőfotó készítésekor megjelenő felugró párbeszédet</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatikusan elfogadja a felnőtt tartalom figyelmeztetést 18+ posztok megnyitásakor. Ehhez a felnőtt tartalomnak engedélyezve kell lennie a Reddit beállításokban</string>
   <string name="morphe_remove_notification_dialog_title">Értesítési javaslat ablak eltávolítása</string>
   <string name="morphe_remove_notification_dialog_summary">Automatikusan elutasítja az értesítési javaslatok ablakot egy subreddit felkeresésekor</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW tartalmak végleges tiltása</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Tiltja az NSFW tartalmakat és az NSFW keresési eredményeket minden fiók számára és az anonim böngészésnél is. Ez a művelet visszafordíthatatlan</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Az NSFW tartalmak és az NSFW keresési eredmények minden fiók számára és az anonim böngészésnél is le lesz tiltszve.
+
+Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlése tudja visszaállítani."</string>
+  <string name="morphe_nsfw_blocked_title">Az NSFW tartalmak véglegesen le vannak tiltva</string>
+  <string name="morphe_nsfw_blocked_message">Ez a tartalom nem érhető el, mert az NSFW tartalmak véglegesen le vannak tiltva.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW tartalomra figyelmeztető ablak elrejtése</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automatikusan elfogadja az NSFW-figyelmeztetést egy subreddit felkeresésekor</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Elsődleges)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Másodlagos)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (terciár)</string>
+  <string name="morphe_theme_wallpaper_title">Képernyővédő színek használata</string>
+  <string name="morphe_theme_wallpaper_summary_off">Állítsa a háttérszíneket és a kiemelő színt a képernyővédője színeire</string>
+  <string name="morphe_theme_wallpaper_summary_on">A téma színei a képernyővédőt követik</string>
+  <string name="morphe_theme_wallpaper_applied">Téma beállítva a képernyővédő színeire</string>
+  <string name="morphe_theme_material_you_strength_title">Material You színintenzitás</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Világos</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Közepes</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Élénk</string>
   <string name="morphe_theme_entry_dark_pink">Sötét rózsaszín</string>
   <string name="morphe_theme_entry_dark_blue">Sötétkék</string>
   <string name="morphe_theme_entry_dark_green">Sötétzöld</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Világosnarancs</string>
   <string name="morphe_theme_entry_light_red">Világospiros</string>
   <string name="morphe_theme_accent_title">Kiemelőszín</string>
+  <string name="morphe_theme_accent_summary">Linkek, kiemelések, upvote-ok és kitöltött gombok</string>
   <string name="morphe_theme_accent_color_title">Egyéni kiemelő szín</string>
   <string name="morphe_theme_accent_color_summary">A linkek, kiemelések, az upvote narancssárgája és a kitöltött gombok színe</string>
-  <string name="morphe_theme_dark_title">Sötét téma háttér</string>
+  <string name="morphe_theme_dark_title">Sötét téma: fő háttér</string>
+  <string name="morphe_theme_dark_summary">Hírcsatornák, bejegyzések és kommentek mögött</string>
   <string name="morphe_theme_dark_color_title">Egyedi sötét háttér</string>
   <string name="morphe_theme_dark_color_summary">A sötét téma háttérszíne</string>
-  <string name="morphe_theme_dark_secondary_title">Sötét téma másodlagos háttér</string>
+  <string name="morphe_theme_dark_secondary_title">Sötét téma: dobozok és gombok</string>
+  <string name="morphe_theme_dark_secondary_summary">Keresőmező, gombok, kártyák és egyéb kiemelkedő dobozok</string>
   <string name="morphe_theme_dark_secondary_color_title">Egyedi sötét másodlagos háttér</string>
   <string name="morphe_theme_dark_secondary_color_summary">A sötét téma keresőmezője, gombjai és emelt dobozai</string>
-  <string name="morphe_theme_light_title">Világos téma háttér</string>
+  <string name="morphe_theme_light_title">Világos téma: fő háttér</string>
+  <string name="morphe_theme_light_summary">A hírsímek, bejegyzések és kommentek hátterében</string>
   <string name="morphe_theme_light_color_title">Egyedi világos háttér</string>
   <string name="morphe_theme_light_color_summary">A világos téma háttérszíne</string>
-  <string name="morphe_theme_light_secondary_title">Világos téma másodlagos háttér</string>
+  <string name="morphe_theme_light_secondary_title">Világos téma: dobozok és gombok</string>
+  <string name="morphe_theme_light_secondary_summary">Keresőmező, gombok, kártyák és egyéb kiemelkedő dobozok</string>
   <string name="morphe_theme_light_secondary_color_title">Egyedi világos másodlagos háttér</string>
   <string name="morphe_theme_light_secondary_color_summary">A világos téma keresőmezője, gombjai és emelt dobozai</string>
   <string name="morphe_theme_logo_title">Színezd a Reddit logóját</string>

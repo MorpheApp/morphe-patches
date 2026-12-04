@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.MediaSessionSetMetadataFingerprint
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
@@ -85,13 +84,11 @@ internal val videoTitlesHookPatch = patch(
                 val videoIdInstruction = getInstruction<TwoRegisterInstruction>(videoIdIndex)
                 val videoIdRegister = videoIdInstruction.registerA
                 val viewHolderRegister = videoIdInstruction.registerB
-                val titleViewRegister = findFreeRegister(insertIndex, videoIdRegister, viewHolderRegister)
-
                 addInstructions(
                     insertIndex,
                     """
-                        iget-object v$titleViewRegister, v$viewHolderRegister, $titleViewField
-                        invoke-static { v$titleViewRegister, v$videoIdRegister }, $EXTENSION_CLASS->restoreOriginalTitle(Landroid/widget/TextView;Ljava/lang/String;)V
+                        iget-object t0, v$viewHolderRegister, $titleViewField
+                        invoke-static { t0, v$videoIdRegister }, $EXTENSION_CLASS->restoreOriginalTitle(Landroid/widget/TextView;Ljava/lang/String;)V
                     """
                 )
             }
@@ -114,15 +111,13 @@ internal val videoTitlesHookPatch = patch(
                 val setTitleMatch = it.instructionMatches.last()
                 val insertIndex = setTitleMatch.index + 1
                 val titleViewRegister = setTitleMatch.getInstruction<FiveRegisterInstruction>().registerC
-                val videoIdRegister = findFreeRegister(insertIndex, endScreenRegister, titleViewRegister)
-
                 addInstructions(
                     insertIndex,
                     """
                         invoke-virtual { v$endScreenRegister }, $rendererGetter
-                        move-result-object v$videoIdRegister
-                        iget-object v$videoIdRegister, v$videoIdRegister, $videoIdField
-                        invoke-static { v$titleViewRegister, v$videoIdRegister }, $EXTENSION_CLASS->restoreOriginalTitle(Landroid/widget/TextView;Ljava/lang/String;)V
+                        move-result-object t0
+                        iget-object t0, t0, $videoIdField
+                        invoke-static { v$titleViewRegister, t0 }, $EXTENSION_CLASS->restoreOriginalTitle(Landroid/widget/TextView;Ljava/lang/String;)V
                     """
                 )
             }
@@ -209,15 +204,12 @@ internal fun hookCompactVideoTitle(extensionMethod: String) {
 
             val insertIndex = titleSetterMatch.index + 1
             val presenterRegister = titleSetterMatch.getInstruction<FiveRegisterInstruction>().registerC
-            val titleViewRegister = findFreeRegister(insertIndex, rendererRegister, presenterRegister)
-            val videoIdRegister = findFreeRegister(insertIndex, rendererRegister, presenterRegister, titleViewRegister)
-
             addInstructions(
                 insertIndex,
                 """
-                    iget-object v$titleViewRegister, v$presenterRegister, $titleViewField
-                    iget-object v$videoIdRegister, v$rendererRegister, $videoIdField
-                    invoke-static { v$titleViewRegister, v$videoIdRegister }, $extensionMethod(Landroid/widget/TextView;Ljava/lang/String;)V
+                    iget-object t0, v$presenterRegister, $titleViewField
+                    iget-object t1, v$rendererRegister, $videoIdField
+                    invoke-static { t0, t1 }, $extensionMethod(Landroid/widget/TextView;Ljava/lang/String;)V
                 """
             )
         }

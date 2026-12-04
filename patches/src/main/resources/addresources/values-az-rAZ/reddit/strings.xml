@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -65,6 +67,10 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Sürüşdürərkən zolağı görünən saxla</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Sürüşdürərkən aşağı fəaliyyət zolağını görünən saxlayır</string>
+  <string name="morphe_swipe_bottom_bar_title">Görünürlüyü dəyişdirmək üçün zolağı sürüşdür</string>
+  <string name="morphe_swipe_bottom_bar_summary">Sürüşdürərkən aşağı fəaliyyət zolağının gizlənməsinə icazə vermək üçün onu aşağı sürüşdür, yaxud görünən saxlamaq üçün yuxarı sürüşdür</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">Sürüşdürmə zamanı fəaliyyət zolağı görünən qalır</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">Fəaliyyət zolağı sürüşdürərkən gizlənir</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Yüksək ziddiyyətli düymələr</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Naviqasiya zolağının seçilməmiş düymələrini və yuxarı səhifələri boz əvəzinə işıqlı rejimdə qara, qaranlıq rejimdə isə ağ rəngdə göstərir</string>
@@ -176,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Uclar tamamilə yuvarlaqdır</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ucların yuvarlaq küncləri var</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Axtarış düyməsi</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Axtarış telefonlarda fəaliyyət zolağının yanında dairəvi düymədir. Onu zolağın içinə yerləşdirmək üçün Fəaliyyət zolağına düzəliş etdə Axtarışı əlavə et</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Axtarış fəaliyyət zolağının yanında və ya planşetlərdə yan relsin altında dairəvi düymədir. Onu zolağın içinə yerləşdirmək üçün Fəaliyyət zolağına düzəliş etdə Axtarışı əlavə et</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Axtarış Əsas Səhifənin yuxarısındadır</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Axtarış</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Etiketləri göstər</string>
@@ -307,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">İlkin</string>
   <string name="morphe_view_count_entry_show">Göstər</string>
   <string name="morphe_view_count_entry_hide">Gizlət</string>
+  <string name="morphe_hide_feed_post_username_title">Lentlərdə istifadəçi adlarını gizlət</string>
+  <string name="morphe_hide_feed_post_username_summary">Lentlərdəki paylaşımların başlıyında istifadəçi adını və paylaşım vaxtını gizlədir</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Lentlərdə istifadəçi avatarlarını gizlət</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Lentələrdəki paylaşımların başlığında istifadəçi avatarını gizlədir</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Lentələrdə subreddit ikonlarını gizlət</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Lentələrdəki paylaşımların başlığında subreddit ikonunu gizlədir</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Lentələrdə moderator nişanlarını gizlət</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Lentlərdəki postların başlığında moderator və admin nişanlarını gizlədir</string>
+  <string name="morphe_hide_feed_post_header_title">Subreddit lentlərində post başlığını gizlət</string>
+  <string name="morphe_hide_feed_post_header_summary">Subreddit lentlərində olduğu kimi, müəllifi göstərən postların menyu düyməsi də daxil olmaqla bütün başlığını gizlədir</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Mükafat düyməsini gizlət</string>
   <string name="morphe_hide_post_award_button_summary">Postlarda və şərhlərdə Mükafat düyməsini gizlədir</string>
@@ -332,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Tam ekran cavab</string>
   <string name="morphe_full_screen_reply_summary">Cavablar cavab verdiyiniz şərhi göstərən köhnə tam ekranlı redaktorda açılır. Bütün şərhi sitat gətirmək üçün altındakı Sitat gətirə toxun və ya bir hissəsini sitat gətirmək üçün həmin hissəni seç. Şəkil qırpma orada mövcud deyil</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Yenidən paylaş düyməsi yükləmələri</string>
-  <string name="morphe_repost_button_download_summary">Postların altındakı Yenidən paylaş düyməsi şəkil, video və ya qalereya elementini bir toxunuşla yükləyir. Yenidən paylaş hələ də Paylaş menyusundadır</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Birinci sürətli düymə</string>
+  <string name="morphe_quick_button_1_summary">Şərh düyməsindən sonrakı iki düymədən birincisi, tətbiqdə \"Yenidən paylaş\" düyməsidir</string>
+  <string name="morphe_quick_button_2_title">İkinci sürətli düymə</string>
+  <string name="morphe_quick_button_2_summary">Şərh düyməsindən sonrakı iki düymədən ikincisi, tətbiqdə \"Paylaş\" düyməsidir</string>
+  <string name="morphe_quick_button_entry_none">Yoxdur (gizlət)</string>
+  <string name="morphe_quick_button_entry_repost">Yenidən paylaş</string>
+  <string name="morphe_quick_button_entry_share">Paylaş</string>
+  <string name="morphe_quick_button_entry_download">Yüklə</string>
+  <string name="morphe_quick_button_entry_copy_link">Linki köçür</string>
+  <string name="morphe_quick_button_entry_copy_text">Mətni köçür</string>
+  <string name="morphe_quick_button_entry_award">Mükafatlandır</string>
+  <string name="morphe_quick_button_entry_save">Yadda saxla</string>
+  <string name="morphe_quick_button_entry_follow">Postu izlə</string>
+  <string name="morphe_quick_button_entry_hide">Gizlət</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Ekran görüntüsü ani görüntüsün qapat</string>
   <string name="morphe_disable_screenshot_popup_summary">Ekran görüntüsü çəkərkən görünən ani görüntünü qapadır</string>
@@ -383,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ postu açarkən yetkin məzmun xəbərdarlığını avtomatik qəbul edir. Reddit tənzimləmələrində yetkin məzmunun aktiv olması tələb olunur</string>
   <string name="morphe_remove_notification_dialog_title">Bildiriş təklifi dialoqunu sil</string>
   <string name="morphe_remove_notification_dialog_summary">Subreddit-i ziyarət etdikdə bildiriş təklifi dialoqun birbaşa ləğv edir</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW məzmununu həmişəlik qapat</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Bütün hesablar və gizli araşdırma üçün NSFW məzmunu və NSFW axtarış nəticələrini qapadır. Bunu geri almaq mümkün deyil</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Bütün hesablar və gizli araşdırma üçün NSFW məzmunu və NSFW axtarış nəticələri bağlanacaq.
+
+​Bunu tətbiqdə qapatmaq mümkün deyil. Yalnız tətbiq məlumatlarını təmizləmək bunu geri qaytarır."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW məzmunu həmişəlik bağlıdır</string>
+  <string name="morphe_nsfw_blocked_message">NSFW məzmunu həmişəlik bağlandığı üçün bu məzmun əlçatmazdır.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW xəbərdarlıq dialoqunu sil</string>
   <string name="morphe_remove_nsfw_dialog_summary">Subreddit-i ziyarət etdikdə NSFW məzmun xəbərdarlığın birbaşa qəbul edir</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -402,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Əsas)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (İkinci dərəcəli)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Üçüncü dərəcəli)</string>
+  <string name="morphe_theme_wallpaper_title">Divar kağızı rənglərini istifadə et</string>
+  <string name="morphe_theme_wallpaper_summary_off">Arxa planları və cila rəngini divar kağızınızdakı rənglərə təyin edin</string>
+  <string name="morphe_theme_wallpaper_summary_on">Kolorit rəngləri divar kağızınızı izləyir</string>
+  <string name="morphe_theme_wallpaper_applied">Kolorit divar kağızı rənglərinizə təyin edilib</string>
+  <string name="morphe_theme_material_you_strength_title">Material You rəng intensivliyi</string>
+  <string name="morphe_theme_material_you_strength_entry_light">İşıqlı</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Orta</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Parlaq</string>
   <string name="morphe_theme_entry_dark_pink">Tünd çəhrayı</string>
   <string name="morphe_theme_entry_dark_blue">Tünd mavi</string>
   <string name="morphe_theme_entry_dark_green">Tünd yaşıl</string>
@@ -415,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Açıq narıncı</string>
   <string name="morphe_theme_entry_light_red">Açıq qırmızı</string>
   <string name="morphe_theme_accent_title">Cila rəngi</string>
+  <string name="morphe_theme_accent_summary">Linklər, vurğulamalar, müsbət səslər və doldurulmuş düymələr</string>
   <string name="morphe_theme_accent_color_title">Xüsusi vurğu rəngi</string>
   <string name="morphe_theme_accent_color_summary">Linklərin, vurğuların, müsbət səs narıncısının və dolu düymələrin rəngi</string>
-  <string name="morphe_theme_dark_title">Qara kolorit fonu</string>
+  <string name="morphe_theme_dark_title">Qaranlıq kolorit: əsas fon</string>
+  <string name="morphe_theme_dark_summary">Lentlərin, postların və şərhlərin arxasında</string>
   <string name="morphe_theme_dark_color_title">Fərdi qaranlıq fon</string>
   <string name="morphe_theme_dark_color_summary">Qaranlıq koloritin fon rəngi</string>
-  <string name="morphe_theme_dark_secondary_title">Qaranlıq kolorit ikinci dərəcəli fon</string>
+  <string name="morphe_theme_dark_secondary_title">Qaranlıq kolorit: qutular və düymələr</string>
+  <string name="morphe_theme_dark_secondary_summary">Axtarış sahəsi, düymələr, kartlar və digər qaldırılmış qutular</string>
   <string name="morphe_theme_dark_secondary_color_title">Fərdi qaranlıq ikinci dərəcəli fon</string>
   <string name="morphe_theme_dark_secondary_color_summary">Qaranlıq temanın axtarış sahəsi, düymələri və qabarıq qutuları</string>
-  <string name="morphe_theme_light_title">İşıqlı kolorit fonu</string>
+  <string name="morphe_theme_light_title">İşıqlı kolorit: əsas fon</string>
+  <string name="morphe_theme_light_summary">Lentlərin, postların və şərhlərin arxasında</string>
   <string name="morphe_theme_light_color_title">Fərdi işıqlı fon</string>
   <string name="morphe_theme_light_color_summary">İşıqlı koloritin fon rəngi</string>
-  <string name="morphe_theme_light_secondary_title">İşıqlı kolorit ikinci dərəcəli fon</string>
+  <string name="morphe_theme_light_secondary_title">İşıqlı kolorit: qutular və düymələr</string>
+  <string name="morphe_theme_light_secondary_summary">Axtarış sahəsi, düymələr, kartlar və digər qaldırılmış qutular</string>
   <string name="morphe_theme_light_secondary_color_title">Fərdi işıqlı ikinci dərəcəli fon</string>
   <string name="morphe_theme_light_secondary_color_summary">İşıqlı temanın axtarış sahəsi, düymələri və qabarıq qutuları</string>
   <string name="morphe_theme_logo_title">Reddit simvolunu rəngləndir</string>
@@ -435,7 +483,18 @@ Second \"item\" text"</string>
   <string name="morphe_hide_trending_shelves_title">Trenddə olan bölmələrin gizlət</string>
   <string name="morphe_hide_trending_shelves_summary">Trend bölmələri axın və axtarış təkliflərindən gizlədir</string>
   <!-- layout.videopip.videoPipPatch -->
+  <string name="morphe_video_pip_title">Şəkil içində şəkil</string>
+  <string name="morphe_video_pip_summary_on">Tam ekran video oynadılarkən tətbiqdən çıxdıqda onu kiçik pəncərədə açır</string>
+  <string name="morphe_video_pip_summary_off">Tətbiqdən çıxdığınız zaman tam ekran videoları fasilə edir</string>
   <string name="morphe_video_background_playback_title">Fon oynatma</string>
+  <string name="morphe_video_background_playback_summary_on">Kiçik pəncərə açılmadıqda, tam ekran video siz tətbiqdən çıxdıqdan sonra səsini davam etdirir. Onu bildirişdən dayandır</string>
+  <string name="morphe_video_background_playback_summary_off">Tətbiqdən çıxdığınız zaman tam ekran videoları dayandırılır</string>
+  <string name="morphe_video_pip_skip_nsfw_title">NSFW videolarını ötür</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW videoları həmişəki kimi fasilə verir: kiçik pəncərə və fon oynatma yoxdur</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW videoları da şəkil içində şəkil və fon oynatma istifadə edir</string>
+  <string name="morphe_video_background_channel">Arxa plan videosu</string>
+  <string name="morphe_video_background_title">Fonda oynadılır</string>
+  <string name="morphe_video_background_text">Videoya qayıtmaq üçün toxun</string>
   <string name="morphe_video_background_pause">Fasilə ver</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'Sizin üçün videolar\' bölməsini gizlət</string>

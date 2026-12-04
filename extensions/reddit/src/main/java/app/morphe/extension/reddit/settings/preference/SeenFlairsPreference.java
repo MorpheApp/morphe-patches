@@ -9,12 +9,10 @@ package app.morphe.extension.reddit.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.preference.Preference;
-import android.util.Pair;
 import android.util.SparseBooleanArray;
 import android.view.Gravity;
 import android.view.View;
@@ -24,6 +22,7 @@ import android.widget.CheckedTextView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -73,45 +72,21 @@ public final class SeenFlairsPreference extends Preference {
         }
 
         if (choices.isEmpty()) {
-            CustomDialog.create(
-                    context,
-                    str("morphe_flair_filters_seen_title"),
-                    str("morphe_flair_filters_seen_empty"),
-                    null,
-                    null,
-                    () -> {},
-                    null,
-                    null,
-                    null,
-                    false
-            ).first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_flair_filters_seen_title"))
+                    .setMessage(str("morphe_flair_filters_seen_empty"))
+                    .setOkButton()
+                    .show();
             return;
         }
 
-        ListView listView = new ListView(context);
-        listView.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
-        listView.setDivider(null);
-        listView.setAdapter(new ArrayAdapter<>(context, 0, choices) {
-            @Override
-            public View getView(int position, @Nullable View convertView, ViewGroup parent) {
-                CheckedTextView row = convertView instanceof CheckedTextView checkedTextView
-                        ? checkedTextView
-                        : createRow(context);
-                row.setText(choices.get(position));
-                return row;
-            }
-        });
-        for (int i = 0, size = rules.size(); i < size; i++) {
-            listView.setItemChecked(i, true);
-        }
+        ListView listView = createChoiceList(context, choices, rules.size());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_flair_filters_seen_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_seen_title"))
+                .addContent(listView,
+                        new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     SparseBooleanArray checked = listView.getCheckedItemPositions();
                     List<String> selected = new ArrayList<>();
                     for (int i = 0, size = choices.size(); i < size; i++) {
@@ -122,20 +97,37 @@ public final class SeenFlairsPreference extends Preference {
                     if (!Objects.equals(selected, rules)) {
                         FlairFiltersPreference.saveRules(selected);
                     }
-                },
-                () -> {},
-                null,
-                null,
-                false
-        );
-
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
-
-        dialogPair.first.show();
+                })
+                .setCancelButton()
+                .show();
     }
 
+    /**
+     * @param checkedCount How many choices from the start of the list are checked.
+     */
+    private static ListView createChoiceList(Context context, List<String> choices, int checkedCount) {
+        ListView listView = new ListView(context);
+        listView.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
+        listView.setDivider(null);
+        listView.setAdapter(new ArrayAdapter<>(context, 0, choices) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                CheckedTextView row = convertView instanceof CheckedTextView checkedTextView
+                        ? checkedTextView
+                        : createRow(context);
+                row.setText(choices.get(position));
+                return row;
+            }
+        });
+        for (int i = 0; i < checkedCount; i++) {
+            listView.setItemChecked(i, true);
+        }
+        return listView;
+    }
+
+    // TypedArray is closeable only from Android 12, so try-with-resources fails on older versions.
+    @SuppressWarnings("resource")
     private static CheckedTextView createRow(Context context) {
         CheckedTextView row = new CheckedTextView(context);
         row.setTextSize(16);

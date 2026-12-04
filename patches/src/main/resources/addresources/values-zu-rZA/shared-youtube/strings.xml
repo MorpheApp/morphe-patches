@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Chofoza u-OK ukuze uvule i-Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">I-client eyisisekelo</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Sebenzisa i-QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Sebenzisa i-QuackJS esikhundleni se-yt-dlp-ejs (WebView) ukuze u-deobfuscate</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Ama-scriptlet e-engine ye-JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Ikhodi ye-JavaScript eqala e-engine ye-JavaScript ye-WebView V8, ngaphambi kokuthi i-JavaScript ye-player ilandwe
+
+I-engine ihlanza amagama amastrima evidiyo amaklayenti adinga lokhu kuphela"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Ama-scriptlet e-engine ye-JavaScript ahlulekile: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Ama-scriptlet ekhasini lewebhusayithi</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Ikhodi ye-JavaScript esebenza ekhasini lewebhusayithi elivulwa ama-Web ne-Mobile Web clients ukuze lithole iseshini yokuguza, lapho ikhasi liqala ukulodwa
+
+Iphutha lingamisa ukugeza kwevidiyo kwala ma-clients"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Isebenza kanye kulelo khasi, lapho ikhasi liqala ukulodwa, ngaphambi komdlali wekhasi
+// Iphutha lisongeka kwi-notification. Qala futhi i-app ngemva kokushintsha
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Ama-scriptlets ekhasi lewebhusayithi ahlulekile: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Uku-sign in kwe-\'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' idinga ukungena okuhlukile. Thinta lapha ukuze uqhubeke</string>
@@ -403,6 +439,24 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_navigation_bar_screen_summary">Khetha ukuthi yiziphi izinkinobho ezivela kubha yokuhamba engaphansi</string>
   <string name="morphe_toolbar_screen_title">I-Toolbar</string>
   <string name="morphe_toolbar_screen_summary">Khetha ukuthi yiziphi izinto ezivela ku-toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Okuqukethwe</string>
+  <string name="morphe_settings_group_playback_title">Ukudlala</string>
+  <string name="morphe_settings_group_integrations_title">Ukuhlanganiswa</string>
+  <string name="morphe_settings_group_app_title">I-App</string>
+  <string name="morphe_comments_screen_title">Imibono</string>
+  <string name="morphe_feed_screen_title">I-fidi</string>
+  <string name="morphe_player_screen_title">Umdlali</string>
+  <string name="morphe_video_screen_title">Ividiyo</string>
+  <string name="morphe_general_title">Okujwayelekile</string>
+  <string name="morphe_navigation_screen_title">Ukuzulazula</string>
+  <string name="morphe_privacy_screen_title">Ubumfihlo &amp; izixhumelo</string>
+  <string name="morphe_morphe_settings_screen_title">Izilungiselelo &amp; uku-backup</string>
+  <string name="morphe_settings_search_bar_title">Khombisa ibha yokusesha kuzilungiselelo</string>
+  <string name="morphe_settings_search_bar_summary">Isikrin sezilungiselelo sikhombisa ibha yokusesha enezininkinque zeLimi kanye ne-About, esikhundleni segama lezungiselelo neninkinque yokusesha</string>
+  <string name="morphe_video_quality_category_title">Ikhwalithi</string>
+  <string name="morphe_video_audio_category_title"> Umsindo</string>
+  <string name="morphe_video_picture_category_title">Isithombe</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 isekhondi</string>
   <string name="morphe_duration_2s">2 amasekhondi</string>
@@ -423,13 +477,8 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_change_start_page_entry_subscriptions">Ukubhalisa</string>
   <string name="morphe_change_start_page_title">Ikhasi lokuqala</string>
   <string name="morphe_action_buttons_screen_title">Izinkinobho zezenzo</string>
-  <string name="morphe_comments_screen_title">Imibono</string>
-  <string name="morphe_feed_screen_title">I-fidi</string>
   <string name="morphe_flyout_menu_screen_title">Imenyu ephumayo</string>
-  <string name="morphe_general_title">Okujwayelekile</string>
   <string name="morphe_miniplayer_screen_title">Umdlali omncane</string>
-  <string name="morphe_player_screen_title">Umdlali</string>
-  <string name="morphe_video_screen_title">Ividiyo</string>
   <string name="morphe_appearance_title">Ukubonakala</string>
   <string name="morphe_cancel">Khansela</string>
   <string name="morphe_comments_screen_summary">Khetha ukuthi yiziphi izinto ezivela esigabeni semicabango</string>

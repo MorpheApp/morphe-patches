@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Povolit přepínání audia/videa</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Pokusit se přepínat mezi verzí zvukové stopy a oficiálním hudebním videem</string>
-  <string name="morphe_music_audio_video_switch_no_video">Pro tuto skladbu nebyl nalezen žádný hudební videoklip</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Pro tento hudební videoklip nebyla nalezena žádná skladba</string>
   <string name="morphe_music_auto_song_version_title">Vždy přehrávat verzi skladby</string>
   <string name="morphe_music_auto_song_version_summary">Nahrazuje oficiální hudebná videa ve frontě odpovídající skladbou. Vyžaduje zapnuté nastavení aplikace \"Nepřehrávat hudebná videa\". Skladby bez přesné shody zůstanou nezměněny</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Složka pro export: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">V oznámení o médiích a na obrazovce zámku zobrazí tlačítko Opakovat místo tlačítka Náhodné přehrávání</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Text písně</string>
+  <string name="morphe_advanced_screen_title">Pokročilé</string>
   <string name="morphe_music_app_language_title">Jazyk YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Jazyk systému</string>
   <string name="morphe_music_app_language_summary_unsupported">Vyžaduje Android 13 nebo novější</string>
@@ -157,7 +158,7 @@ Složka pro export: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Skrýt štítek „Získat Music Premium“</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Skrýt nabídky Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Skrýt přepínač zvuku/videa</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Skrýt panel „Žádost o hudbu“</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Skryje tlačítko Stáhnout v podcastu</string>
   <string name="morphe_music_hide_explore_shelf_title">Skrýt sekci prozkoumat</string>
   <string name="morphe_music_hide_filter_bar_title">Skrýt panel filtrů</string>
@@ -168,11 +169,12 @@ Složka pro export: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel s textem</string>
   <string name="morphe_music_hide_new_from_shelf_title">Skrýt sekci „Novinky“</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skrýt sekce playlistů</string>
-  <string name="morphe_music_hide_repeat_button_title">Skrýt tlačítko opakování</string>
-  <string name="morphe_music_hide_shuffle_button_title">Skrýt tlačítko náhodného přehrávání</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skrýt sekci rychlé volby</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skrýt sekci „Mohlo by se vám líbit“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skrýt panel „Vaše stahované soubory“</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Skrýt přepínač zvuku/videa</string>
+  <string name="morphe_music_hide_repeat_button_title">Skrýt tlačítko opakování</string>
+  <string name="morphe_music_hide_shuffle_button_title">Skrýt tlačítko náhodného přehrávání</string>
   <string name="morphe_music_hide_comments_context_title">Skrýt zprávu kontextu</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Prolínání</string>
@@ -277,6 +279,9 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_ab_loop_toast_start">Začátek smyčky nastaven na %s</string>
   <string name="morphe_music_ab_loop_toast_end">Konec smyčky nastaven na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Smyčka vymazána</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Žádné automatické mixování</string>
+  <string name="morphe_music_no_automatic_mix_summary">Přehrá samostatně jednu skladbu místo spuštění mixu. Mix se přehraje až poté, pokud je zapnuto automatické přehrávání</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Akce při klepnutí na skladbu v seznamu</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Přehrát seznam skladeb</string>
@@ -1029,7 +1034,6 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Prolínání vyžaduje patch \"Spoof video streams\". Patch aplikaci znovu i s tímto patchem.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Zobrazujte přehrávanou skladbu ve svém profilu na Discordu</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávanou skladbu ve vašem profilu na Discordu
 
 Pokud je v tomto zařízení nainstalována aplikace Discord, zobrazí se skladba na účtu, na kterém je přihlášeno. V opačném případě se přihlaste svým účtem Discord
@@ -1067,10 +1071,30 @@ Aby funkce fungovala i při přehrávání na pozadí, nastavte spotřebu bateri
   <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Plynulá animace synchronizovaných slov</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Zvýrazňuje každé slovo jemným přejem, zářením a mírným zdvižením v okamžiku, kdy je zpíváno. Vypněte pro úsporu baterie nebo pro ostré vyplnění na pomalejších zařízeních</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Přehrát na YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Hledání v YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Na YouTube Music nenalezeno</string>
-  <string name="morphe_music_open_spotify_links_no_link">Nenalezen žádný odkaz na Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">Přehrát na YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Hledání v YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Na YouTube Music nenalezeno</string>
+  <string name="morphe_music_open_music_links_no_link">Nenalezen žádný odkaz na Spotify, Apple Music ani Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Hledat na pozadí</string>
+  <string name="morphe_music_background_audio_video_search_summary">Během přehrávání skladby hledá její jinou verzi, aby bylo přepínání rychlejší; tečka u přepínače signalizuje, že byl nalezen hudební videoklip. Spotřebuje více dat a energie baterie</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Hledat pouze přes Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Hledání na pozadí je při použití mobilních dat pozastaveno. Klepnutím na přepínač se vyhledávání spustí i tak</string>
+  <string name="morphe_music_audio_video_switch_versions">Vybrat verzi</string>
+  <string name="morphe_music_audio_video_switch_search_again">Hledat znovu</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Zobrazit aktuální video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">V aktuální frontě nebylo možné přepnout verze</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Chytrá kontrola hlasitosti</string>
+  <string name="morphe_music_smart_loudness_summary">Do menu přehrávače přidá chytrou kontrolu hlasitosti pro změnu cílové hlasitosti. Nemá žádný efekt při streamování na reproduktor Sonos nebo při zakázané normalizaci hlasitosti</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Cílová hlasitost</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maximální zesílení</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Zesílení nad +3 dB může způsobit zkreslení. Aktuální maximální zesílení je +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Automaticky redukovat zkreslení</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Omezí zesílení na +2 dB. Vyšší zesílení bez této funkce vyžaduje potvrzení</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Zesílit tiché skladby až o +%1$d dB? Hlasité části jsou komprimovány a Crossfade omezuje překrývající se skladby, ale zvuk může stále klipovat a zkreslovat.</string>
 </resources>

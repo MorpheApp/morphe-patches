@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Nospiediet OK, lai atvērtu Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Noklusējuma klients</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Izmantot QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskācijai izmantot QuackJS vietā yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript dzinēja skripti</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kods, kas tiek izdarīts WebView (V8) JavaScript dzinējā pirms spēlētāja JavaScript faila ielādes
+
+Dzinējs atšifrē tikai to klientu video plūdes, kuriem tas ir nepieciešams"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript dzinēja skriptu kļūda: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Tīmekļa lapas skripti</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kods, kas tiek izdarīts tīmekļa vietnes lapā, kuru Web un Mobile Web klienti atver, lai iegūtu straumēšanas sesiju, kad lapa sāk ielādēties
+
+Kļūda var apturēt šo klientu video straumes"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Tiek izdarīts vienreiz katrā lapā, kad lapa sāk ielādēties, pirms lapas spēlēja
+// Kļūda tiek rādīta paziņojumā. Pēc izmaiņām restartējiet lietotni
+
+// Iestatiet vērtību, pirms lapas spēlērs to nolasa
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Apsedziet lapas funkciju, piemēram, tās tīkla pieprasījumus
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Mainiet datus, kurus lapa nolasa
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Izdariet kodu, kad lapa ir ielādēta. console.error tiek rādīts atlabas žurnālā
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Tīmekļa vietnes lapas skriptu kļūda: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Piecelgšanās \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' prasīta atsevišķa pierakstīšanās. Pieskarieties šeit, lai turpinātu</string>
@@ -403,6 +439,24 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_navigation_bar_screen_summary">Izvēlieties, kuras pogas rādīt apakšējā navigācijas joslā</string>
   <string name="morphe_toolbar_screen_title">Rīkjosla</string>
   <string name="morphe_toolbar_screen_summary">Izvēlieties, kuras komponentes parādās rīkjoslā</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Satura</string>
+  <string name="morphe_settings_group_playback_title">Atgrozīšana</string>
+  <string name="morphe_settings_group_integrations_title">Integrācijas</string>
+  <string name="morphe_settings_group_app_title">Lietotne</string>
+  <string name="morphe_comments_screen_title">Komentāri</string>
+  <string name="morphe_feed_screen_title">Plūsma</string>
+  <string name="morphe_player_screen_title">Atskaņotājs</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Vispārīgi</string>
+  <string name="morphe_navigation_screen_title">Navigācija</string>
+  <string name="morphe_privacy_screen_title">Privātums &amp; saites</string>
+  <string name="morphe_morphe_settings_screen_title">Iestatījumi &amp; rezervkopija</string>
+  <string name="morphe_settings_search_bar_title">Rādīt meklēšanas joslu iestatījumos</string>
+  <string name="morphe_settings_search_bar_summary">Iestatījumu ekrānā tiek rādīta meklēšanas josla ar pogām \"Valoda\" un \"Par\", vietā par iestatījumu nosaukumu un meklēšanas pogu</string>
+  <string name="morphe_video_quality_category_title">Kvalitāte</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Attēls</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunde</string>
   <string name="morphe_duration_2s">2 sekundes</string>
@@ -423,13 +477,8 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_change_start_page_entry_subscriptions">Abonementi</string>
   <string name="morphe_change_start_page_title">Sākuma lapa</string>
   <string name="morphe_action_buttons_screen_title">Rīcības pogas</string>
-  <string name="morphe_comments_screen_title">Komentāri</string>
-  <string name="morphe_feed_screen_title">Plūsma</string>
   <string name="morphe_flyout_menu_screen_title">Uznirstošā izvēlne</string>
-  <string name="morphe_general_title">Vispārīgi</string>
   <string name="morphe_miniplayer_screen_title">Miniatūrais atskaņotājs</string>
-  <string name="morphe_player_screen_title">Atskaņotājs</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Izskats</string>
   <string name="morphe_cancel">Atcelt</string>
   <string name="morphe_comments_screen_summary">Izvēlieties, kuras komponentes parādās komentāru sadaļā</string>

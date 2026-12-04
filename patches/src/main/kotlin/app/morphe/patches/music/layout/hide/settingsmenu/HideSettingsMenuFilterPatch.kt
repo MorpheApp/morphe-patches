@@ -7,10 +7,8 @@
 
 package app.morphe.patches.music.layout.hide.settingsmenu
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.SETTINGS_HEADERS_FRAGMENT_CLASS
@@ -38,7 +36,7 @@ val hideSettingsMenuFilterPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             NonInteractivePreference(
                 key = "morphe_music_settings_menu_filter",
                 titleKey = "morphe_settings_menu_filter_screen_title",
@@ -55,35 +53,27 @@ val hideSettingsMenuFilterPatch = patch(
         // peer is read again from it.
         SettingsHeadersOnCreatePreferencesFingerprint.let {
             val peerMethod = it.instructionMatches.first().methodReference
-            val fragmentField = it.instructionMatches.last()
-                .fieldReference
+            val fragmentField = it.instructionMatches.last().fieldReference
 
             it.method.apply {
-                val insertIndex = implementation!!.instructions.size - 1
-                val registerProvider = getFreeRegisterProvider(insertIndex,
-                    3, p0Register)
-                val free1 = registerProvider.getFreeRegister()
-                val free2 = registerProvider.getFreeRegister()
-                val free3 = registerProvider.getFreeRegister()
-
-                addInstructionsWithLabels(
-                    insertIndex,
+                addInstructions(
+                    implementation!!.instructions.size - 1,
                     """
                         invoke-virtual { p0 }, $peerMethod
-                        move-result-object v$free1
-                        iget-object v$free1, v$free1, $fragmentField
-                        invoke-virtual { v$free1 }, $SETTINGS_HEADERS_FRAGMENT_CLASS->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
-                        move-result-object v$free1
-                        if-eqz v$free1, :ignore
+                        move-result-object t0
+                        iget-object t0, t0, $fragmentField
+                        invoke-virtual { t0 }, $SETTINGS_HEADERS_FRAGMENT_CLASS->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
+                        move-result-object t0
+                        if-eqz t0, :ignore
 
                         invoke-static { }, $EXTENSION_CLASS->getNeedles()[Ljava/lang/String;
-                        move-result-object v$free2
-                        if-eqz v$free2, :ignore
+                        move-result-object t1
+                        if-eqz t1, :ignore
 
                         invoke-static { }, $SETTINGS_MENU_FILTER_CLASS->beginCapture()V
 
-                        const/4 v$free3, 0x0
-                        invoke-virtual { v$free1, v$free2, v$free3 }, $HIDE_MATCHING_METHOD
+                        const/4 t2, 0x0
+                        invoke-virtual { t0, t1, t2 }, $HIDE_MATCHING_METHOD
 
                         invoke-static { }, $SETTINGS_MENU_FILTER_CLASS->endCapture()V
 

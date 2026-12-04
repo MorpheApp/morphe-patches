@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">প্রান্তগুলো সম্পূর্ণ গোলাকার</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">প্রান্তগুলোর কোণা গোলাকার</string>
   <string name="morphe_glass_navigation_bar_search_button_title">অনুসন্ধান বোতাম</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">ফোনের ক্ষেত্রে সার্চ হলো নেভিগেশন বারের পাশে থাকা একটি গোলাকার বোতাম। এটিকে বারের ভেতরে রাখতে, Edit navigation bar-এ Search যোগ করুন</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">সার্চ হলো নেভিগেশন বারের পাশে একটি গোল বোতাম, অথবা ট্যাবলেটে সাইড রেইলের নিচে থাকে। এটিকে বারের ভেতরে রাখতে, \'Edit navigation bar\'-এ সার্চ যোগ করুন</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">অনুসন্ধান হোম-এর একদম উপরে থাকে</string>
   <string name="morphe_glass_navigation_bar_search_button_label">অনুসন্ধান</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">লেবেল দেখান</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">ডিফল্ট</string>
   <string name="morphe_view_count_entry_show">দেখান</string>
   <string name="morphe_view_count_entry_hide">লুকান</string>
+  <string name="morphe_hide_feed_post_username_title">ফিডগুলিতে ব্যবহারকারীর নাম লুকান</string>
+  <string name="morphe_hide_feed_post_username_summary">ফিডগুলির পোস্টের হেডারে ব্যবহারকারীর নাম এবং পোস্টের বয়স লুকায়</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">ফিডগুলিতে ব্যবহারকারীর অবতার লুকান</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">ফিডগুলির পোস্টের হেডারে ব্যবহারকারীর অবতার লুকায়</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">ফিডগুলিতে subreddit আইকনগুলো হাইড করুন</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">ফিডগুলির পোস্টের হেডারে subreddit আইকনটি হাইড করে</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">ফিডগুলিতে মড ব্যাজগুলো হাইড করুন</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">ফিডগুলির পোস্টের হেডারে মডারেটর এবং অ্যাডমিন ব্যাজগুলো হাইড করে</string>
+  <string name="morphe_hide_feed_post_header_title">subreddit ফিড-এ পোস্ট হেডার হাইড করুন</string>
+  <string name="morphe_hide_feed_post_header_summary">subreddit ফিড-এর মতো যেসব পোস্টে লেখকের নাম থাকে, সেগুলোর মেনু বাটনসহ সম্পূর্ণ হেডার হাইড করে</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Award বোতামটি লুকান</string>
   <string name="morphe_hide_post_award_button_summary">পোস্ট এবং কমেন্ট থেকে অ্যাওয়ার্ড বোতামটি লুকিয়ে রাখে</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">ফুল-স্ক্রিন রিপ্লাই</string>
   <string name="morphe_full_screen_reply_summary">উত্তরগুলো পুরনো ফুল-স্ক্রিন এডিটরে খোলে, যেখানে আপনি যে কমেন্টের উত্তর দিচ্ছেন তা দেখা যায়। পুরো কমেন্টটি উদ্ধৃত করতে তার নিচে Quote-এ ট্যাপ করুন, অথবা তার কিছু অংশ নির্বাচন করে সেটি উদ্ধৃত করুন। সেখানে ইমেজ ক্রপিং উপলব্ধ নয়</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">রিপোস্ট বাটনের ডাউনলোডস</string>
-  <string name="morphe_repost_button_download_summary">পোস্টের নিচের রিপোস্ট বাটনটি এক ট্যাপে ইমেজ, ভিডিও বা গ্যালারি আইটেম ডাউনলোড করে। রিপোস্ট এখনও শেয়ার মেনুতে রয়েছে</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">প্রথম কুইক বাটন</string>
+  <string name="morphe_quick_button_1_summary">কমেন্ট বাটনের পরের দুটি বাটনের মধ্যে প্রথমটি, যা অ্যাপে Repost হিসেবে থাকে</string>
+  <string name="morphe_quick_button_2_title">দ্বিতীয় কুইক বাটন</string>
+  <string name="morphe_quick_button_2_summary">কমেন্ট বাটনের পরের দুটি বাটনের মধ্যে দ্বিতীয়টি, যা অ্যাপে Share হিসেবে থাকে</string>
+  <string name="morphe_quick_button_entry_none">কোনটিই নয় (হাইড করুন)</string>
+  <string name="morphe_quick_button_entry_repost">রিপোস্ট করুন</string>
+  <string name="morphe_quick_button_entry_share">শেয়ার করুন</string>
+  <string name="morphe_quick_button_entry_download">ডাউনলোড করুন</string>
+  <string name="morphe_quick_button_entry_copy_link">লিঙ্ক কপি করুন</string>
+  <string name="morphe_quick_button_entry_copy_text">টেক্সট কপি করুন</string>
+  <string name="morphe_quick_button_entry_award">পুরস্কার দিন</string>
+  <string name="morphe_quick_button_entry_save">সংরক্ষণ করুন</string>
+  <string name="morphe_quick_button_entry_follow">পোস্টটি অনুসরণ করুন</string>
+  <string name="morphe_quick_button_entry_hide">লুকান</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">স্ক্রিনশট পপআপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_screenshot_popup_summary">স্ক্রিনশট নেওয়ার সময় যে পপআপটি দেখা যায় সেটি নিষ্ক্রিয় করা হয়েছে</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">১৮+ পোস্ট খোলার সময় স্বয়ংক্রিয়ভাবে ম্যাচিউর কন্টেন্ট সতর্কতা গ্রহণ করে। এর জন্য Reddit সেটিংসে ম্যাচিউর কন্টেন্ট এনাবল করা থাকা প্রয়োজন</string>
   <string name="morphe_remove_notification_dialog_title">নোটিফিকেশন পরামর্শ ডায়ালগ সরান</string>
   <string name="morphe_remove_notification_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে নোটিফিকেশন পরামর্শ ডায়ালগটি খারিজ করে দেয়</string>
+  <string name="morphe_permanently_disable_nsfw_title">স্থায়ীভাবে NSFW কন্টেন্ট নিষ্ক্রিয় করুন</string>
+  <string name="morphe_permanently_disable_nsfw_summary">সমস্ত অ্যাকাউন্ট এবং বেনামী ব্রাউজিংয়ের জন্য NSFW কন্টেন্ট এবং NSFW সার্চ ফলাফল নিষ্ক্রিয় করে। এটি আর পরিবর্তন করা যাবে না</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"সমস্ত অ্যাকাউন্ট এবং বেনামী ব্রাউজিংয়ের জন্য NSFW কন্টেন্ট এবং NSFW সার্চ ফলাফল নিষ্ক্রিয় করা হবে।
+
+এটি অ্যাপের ভেতর থেকে বন্ধ করা যাবে না। শুধুমাত্র অ্যাপ ডাটা ক্লিয়ার করলে এটি বাতিল হবে।"</string>
+  <string name="morphe_nsfw_blocked_title">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা হয়েছে</string>
+  <string name="morphe_nsfw_blocked_message">NSFW কন্টেন্ট স্থায়ীভাবে নিষ্ক্রিয় করা থাকায় এই কন্টেন্টটি পাওয়া যাচ্ছে না।</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW সতর্কতা ডায়ালগ সরান</string>
   <string name="morphe_remove_nsfw_dialog_summary">সাবরেডিট ভিজিট করার সময় স্বয়ংক্রিয়ভাবে NSFW বিষয়বস্তু সতর্কতা গ্রহণ করে</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">মেটেরিয়াল ইউ (প্রাইমারি)</string>
   <string name="morphe_theme_entry_material_you_secondary">মেটেরিয়াল ইউ (সেকেন্ডারি)</string>
   <string name="morphe_theme_entry_material_you_tertiary">মেটেরিয়াল ইউ (টারশিয়ারি)</string>
+  <string name="morphe_theme_wallpaper_title">ওয়ালপেপার কালার ব্যবহার করুন</string>
+  <string name="morphe_theme_wallpaper_summary_off">ব্যাকগ্রাউন্ড এবং অ্যাকসেন্ট কালার আপনার ওয়ালপেপারের রঙ অনুযায়ী সেট করুন</string>
+  <string name="morphe_theme_wallpaper_summary_on">থিমের রঙ আপনার ওয়ালপেপার অনুযায়ী পরিবর্তিত হবে</string>
+  <string name="morphe_theme_wallpaper_applied">থিম আপনার ওয়ালপেপারের রঙে সেট করা হয়েছে</string>
+  <string name="morphe_theme_material_you_strength_title">Material You কালার স্ট্রেংথ</string>
+  <string name="morphe_theme_material_you_strength_entry_light">হালকা</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">মাঝারি</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">প্রাণবন্ত</string>
   <string name="morphe_theme_entry_dark_pink">গাঢ় গোলাপি</string>
   <string name="morphe_theme_entry_dark_blue">গাঢ় নীল</string>
   <string name="morphe_theme_entry_dark_green">গাঢ় সবুজ</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">হালকা কমলা</string>
   <string name="morphe_theme_entry_light_red">হালকা লাল</string>
   <string name="morphe_theme_accent_title">অ্যাকসেন্ট রং</string>
+  <string name="morphe_theme_accent_summary">লিঙ্ক, হাইলাইট, আপভোট এবং ভরাট করা বোতাম</string>
   <string name="morphe_theme_accent_color_title">কাস্টম এক্সেন্ট কালার</string>
   <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অরেঞ্জ এবং ফিলড বোতামের রঙ</string>
-  <string name="morphe_theme_dark_title">ডার্ক থিম ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_dark_title">ডার্ক থিম: প্রধান ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_dark_summary">ফিড, পোস্ট এবং কমেন্টের পিছনে</string>
   <string name="morphe_theme_dark_color_title">কাস্টম গাঢ় পটভূমি</string>
   <string name="morphe_theme_dark_color_summary">ডার্ক থিমের ব্যাকগ্রাউন্ড রঙ</string>
-  <string name="morphe_theme_dark_secondary_title">ডার্ক থিমের সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_dark_secondary_title">ডার্ক থিম: বক্স এবং বোতাম</string>
+  <string name="morphe_theme_dark_secondary_summary">সার্চ ফিল্ড, বোতাম, কার্ড এবং অন্যান্য রেইজড বক্স</string>
   <string name="morphe_theme_dark_secondary_color_title">কাস্টম ডার্ক সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
   <string name="morphe_theme_dark_secondary_color_summary">ডার্ক থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্স</string>
-  <string name="morphe_theme_light_title">লাইট থিম ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_light_title">লাইট থিম: প্রধান ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_light_summary">ফিড, পোস্ট এবং কমেন্টগুলোর পেছনে</string>
   <string name="morphe_theme_light_color_title">কাস্টম হালকা পটভূমি</string>
   <string name="morphe_theme_light_color_summary">হালকা থিমের পটভূমির রঙ</string>
-  <string name="morphe_theme_light_secondary_title">লাইট থিমের সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
+  <string name="morphe_theme_light_secondary_title">লাইট থিম: বক্স এবং বাটন</string>
+  <string name="morphe_theme_light_secondary_summary">সার্চ ফিল্ড, বাটন, কার্ড এবং অন্যান্য রেইজড বক্স</string>
   <string name="morphe_theme_light_secondary_color_title">কাস্টম লাইট সেকেন্ডারি ব্যাকগ্রাউন্ড</string>
   <string name="morphe_theme_light_secondary_color_summary">লাইট থিমের সার্চ ফিল্ড, বোতাম এবং রেইজড বক্সসমূহ</string>
   <string name="morphe_theme_logo_title">Reddit লোগোর রং পরিবর্তন করুন</string>

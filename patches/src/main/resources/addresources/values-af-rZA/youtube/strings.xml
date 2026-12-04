@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Kon nie Ask vir hierdie video open nie</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Voeg Ask-item by vlieëmenu</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Voeg \'n video-opsomming-item by die voer-vlieëmenu</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Vra vereis 'n ingetekende rekening.
-
-In lande waar Vra nie beskikbaar is nie, word die opsomming en voorgestelde vrae gewys, maar 'n vraag kan nie getik word nie."</string>
   <string name="morphe_ask_summarize_loading">Vat die video op...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Ask is nie beskikbaar vir jou rekening of huidige land nie</string>
@@ -126,8 +124,12 @@ In lande waar Vra nie beskikbaar is nie, word die opsomming en voorgestelde vrae
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Laai video\'s, podkaste of liedjies af met derdeparty-aflaai-programme</string>
   <string name="morphe_download_force_4k_summary">Bied 1440p- en 4K-aflaai\'s aan selfs as YouTube besluit hierdie toestel dit nie kan speel nie</string>
+  <string name="morphe_download_audio_language_title">Voorkeur-laaftaal vir aflaai</string>
+  <string name="morphe_download_audio_language_summary">Video\'s sonder \'n oudiotraak in hierdie taal stoor die standaardtraak</string>
+  <string name="morphe_download_audio_language_summary_default">Aflaaiings stoor die standaard oudiotraak van die video</string>
+  <string name="morphe_download_audio_language_entry_default">Standaard oudiotraak</string>
   <string name="morphe_download_quality_about_title">1080p nie beskikbaar nie</string>
-  <string name="morphe_download_quality_about_summary">As in-app aflaai geen 1080p bied nie, skakel \'Vervals toesteldimensies\' aan in Diversiteit-instellings</string>
+  <string name="morphe_download_quality_about_summary">As in-app-aflaaie nie 1080p bied nie, skakel \'Spoof toestelafmetings\' in Gevorderde instellings aan</string>
   <string name="morphe_export_download_failed">Kon nie die video uitvoer nie</string>
   <string name="morphe_export_download_folder_title">Voer gestoorde video\'s uit</string>
   <string name="morphe_export_download_folder_summary">"Voer in-app gestoorde video's uit na jou toestel se stoorplek deur die in-app aflaai-spyskaart te gebruik. Tik hier om die uitvoergids te verander
@@ -138,7 +140,7 @@ Uitvoergids: %s"</string>
   <string name="morphe_export_download_saved">Video uitgevoer na %s</string>
   <string name="morphe_export_download_started">Voer video uit</string>
   <string name="morphe_external_downloader_mark_watched_title">Merk aflaaiings as gekyk</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Video\'s wat met \'n eksterne aflaai-program afgelaai is, word by jou YouTube-kykgeskiedenis gevoeg</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Video\'s wat jy aflaai, word by jou YouTube-kykgeskiedenis gevoeg</string>
   <string name="morphe_external_downloader_overlay_button_title">Wys speler-oorlade-aflaai-knoppie</string>
   <string name="morphe_external_downloader_overlay_button_summary">Wys \'n knoppie in die video-speler wat jou eksterne aflaailaar oopmaak</string>
   <string name="morphe_external_downloader_quick_audio">Klank</string>
@@ -245,6 +247,12 @@ Uitvoergids: %s"</string>
   <string name="morphe_do_not_remember_loop_video_title">Moenie lusvideo onthou nie</string>
   <string name="morphe_do_not_remember_loop_video_summary">Verhoed dat die huidige toestand van lusvideo\'s vir daaropvolgende video\'s gestoor word</string>
   <string name="morphe_loop_video_title">Aktiveer lusvideo</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Wys \'merk as gekyk\' in spyskaarte</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Voeg \'n item by die spyskaarte van video\'s in die voere wat die video by jou kykgeskiedenis voeg sonder om dit te speel</string>
+  <string name="morphe_mark_as_watched_flyout_action">Merk as gekyk</string>
+  <string name="morphe_mark_as_watched_done">Gemerke as gekyk</string>
+  <string name="morphe_mark_as_watched_failed">Kon nie as gekyk merk nie</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Maak wagtelys skoon</string>
   <string name="morphe_native_playlist_queue_cleared">Wagtelys skoongemaak</string>
@@ -426,6 +434,10 @@ Om dit reg te stel, skakel 'Vervals videostrome' aan en verander die 'Verstekkli
   <string name="morphe_smooth_seekbar_title">Aktiveer gladde soekbalk</string>
   <string name="morphe_smooth_seekbar_summary">Die soekbalk-vordering beweeg kontinuerlik terwyl die video speel, in plaas daarvan om een keer per sekonde te spring</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Sones</string>
+  <string name="morphe_swipe_seek_category_title">Soek</string>
+  <string name="morphe_swipe_behavior_category_title">Gedrag</string>
+  <string name="morphe_swipe_overlay_category_title">Oorlaai</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Helderheid swiepsensitiwiteit</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Hoër waardes vereis meer swiep per helderheidsvlak</string>
   <string name="morphe_swipe_change_video_title">Aktiveer swiep om video\'s te verander</string>
@@ -565,7 +577,7 @@ Om dit reg te stel, skakel 'Vervals videostrome' aan en verander die 'Verstekkli
   <string name="morphe_hide_home_button_title">Verberg Tuis-knoppie</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dit steek die navigasiebalk heeltemal weg, insluitend die 'Jy'-tab.
 
-Om toegang tot Instellings te kry, aktiveer die Instellings-knoppie via Algemeen → Gereedskapbalk → Wys Instellings-knoppie"</string>
+Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightarrow$ Gereedskapbalk $\rightarrow$ Wys Instellings-knoppie"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Versteek nuwe inhoudkolletjie</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Verberg Kennisgewings-knoppie</string>
@@ -630,8 +642,8 @@ Om toegang tot Instellings te kry, aktiveer die Instellings-knoppie via Algemeen
   <string name="morphe_auto_captions_style_entry_3">Wys wanneer ontdemp</string>
   <string name="morphe_auto_captions_style_entry_4">Wys wanneer gedemp</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
-  <string name="morphe_auto_translate_additional_languages_title">Aanvullende outo-vertaaltale</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Voeg meer tale by die outo-vertalings kieslys</string>
+  <string name="morphe_auto_translate_additional_languages_title">Bykomende outo-vertaal tale</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Voeg meer tale by die outomatiese vertaal-kieslys</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Ondertitelkoekies</string>
   <string name="morphe_caption_cookies_summary">Koekies wat in Timed Text API (Caption Data API) versoeke gestel moet word</string>
@@ -646,7 +658,6 @@ Om toegang tot Instellings te kry, aktiveer die Instellings-knoppie via Algemeen
 'Onderskrif-koekies' moet verskaf word"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Ondertitels</string>
-  <string name="morphe_captions_screen_summary">Bestuur outomatiese onderskrifte en onderskrifkoekies</string>
   <string name="morphe_captions_advanced_title">Gevorderd</string>
   <string name="morphe_captions_advanced_summary">Koekie- en transkripsieopsies</string>
   <string name="morphe_captions_languages_title">Taal en vertaling</string>
@@ -657,7 +668,7 @@ Om toegang tot Instellings te kry, aktiveer die Instellings-knoppie via Algemeen
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Wys onderskrifte in prent-in-prent</string>
   <string name="morphe_copy_transcript_title">Kopieer transkripsie</string>
-  <string name="morphe_copy_transcript_summary">Voeg \'n knoppie by die transkripsiepaneel wat die transkripsie in die taal van die onderskrifte kopieer</string>
+  <string name="morphe_copy_transcript_summary">Voeg \'n knoppie by die transkripsiepaneel wat die transkripsie kopieer in die taal waarin die paneel oopmaak. Hou die knoppie lank in om die opsies en taal van een kopie te verander</string>
   <string name="morphe_copy_transcript_copied">Transkripsie gekopieer na knipbord</string>
   <string name="morphe_copy_transcript_empty">Geen transkripsie beskikbaar nie</string>
   <string name="morphe_copy_transcript_error">Kon nie transkripsie kopieer nie</string>
@@ -665,8 +676,11 @@ Om toegang tot Instellings te kry, aktiveer die Instellings-knoppie via Algemeen
   <string name="morphe_copy_transcript_shorts_flyout_summary">Voeg \'n Kopieer transkripsie-item by die Shorts-spyskaar</string>
   <string name="morphe_copy_transcript_timestamps_title">Sluit tydstempels in</string>
   <string name="morphe_copy_transcript_timestamps_summary">Elke reël van \'n gekopieerde transkripsie begin met sy tydstempel</string>
+  <string name="morphe_copy_transcript_chapters_title">Sluit hoofstukke in</string>
+  <string name="morphe_copy_transcript_chapters_summary">\'n Gekopieerde transkripsie het die titel van elke hoofstuk voor sy lyne</string>
+  <string name="morphe_copy_transcript_language_title">Taal</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Voorkeur-onderskriftaal</string>
+  <string name="morphe_preferred_caption_language_title">Voorkeur ondertiteltaal</string>
   <string name="morphe_preferred_caption_language_summary">Selekteer outomaties \'n ondertitelingspraak vir elke video</string>
   <string name="morphe_preferred_caption_language_entry_off">Af</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
@@ -790,7 +804,7 @@ Veranderinge sluit in:
   <string name="morphe_feed_card_layout_comments">Kommentaar</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Deaktiveer outomatiese voerverversing</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Voorkom dat voere outomaties verfris word nadat hulle verouderd geraak het</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Voorkom dat die Tuis- en Inskrywingsfeeds outomaties verfris nadat hulle verouderd geraak het</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Deaktiveer Tuis-knoppie feed-verfrissing</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Verhoed dat die Tuis-feed verfris wanneer die Tuis-knoppie twee keer getik word. Die feed word slegs na bo geskrol</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +955,9 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_live_streams_title">Versteek regstreekse strome</string>
   <string name="morphe_hide_live_streams_summary">Versteek video\'s wat tans regstreeks is in die tuisvoer en soekresultate</string>
   <string name="morphe_hide_medical_panels_title">Verberg mediese panele</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Steek \"Video\'s net vir lede\" weg</string>
+  <string name="morphe_hide_members_only_videos_summary">Steek video\'s met die \"Video\'s net vir lede\"-kenteken van kanaallede in die feeds, kanaalbladsye en verwante video\'s, sowel as die \"Video\'s net vir lede\"-skyfie van die kanaalfilterbalk, weg</string>
   <string name="morphe_hide_mix_playlists_title">Verberg mengspeellyste</string>
   <string name="morphe_hide_movies_section_title">Verberg fliekafdeling</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1028,6 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_join_button_title">Verberg Aansluit-knoppie</string>
   <string name="morphe_hide_links_preview_title">Verberg skakelvoorskou</string>
   <string name="morphe_hide_links_preview_summary">Verberg die klikbare webskakels in die kanaalkop</string>
-  <string name="morphe_hide_members_only_chip_title">Verberg \'Slegs lede\'-skyfie</string>
-  <string name="morphe_hide_members_only_chip_summary">Steek die \'Slegs lede\'-skyfie in die kanaalfiltreerbuis weg en kies die \'Openbaar\'-skyfie</string>
   <string name="morphe_hide_members_shelf_title">Verberg ledemaatrak</string>
   <string name="morphe_hide_members_shelf_summary">Verberg die lys van kanaallede</string>
   <string name="morphe_hide_posts_shelf_title">Verberg plasingsrak</string>
@@ -1671,6 +1686,8 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_video_action_bar_layout_entry_3">Minimaal</string>
   <string name="morphe_video_action_bar_layout_entry_4">Klassieke dubbelry</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Beperking: Klassieke uitlegte gaan terug na ou styl \'Meer video\'s\' oorvleueling</string>
+  <string name="morphe_show_full_video_title_title">Wys volledige videotitel</string>
+  <string name="morphe_show_full_video_title_summary">Wys lang videotitels onder die speler op twee lyne in plaas van een</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">As jy onlangs jou rekeningaanmeldingsbesonderhede verander het, oninstalleer en herinstalleer MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1808,20 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_native_snackbar_summary">Morphe-boodskappe, soos die bevestiging van \'n spelerknoppie, word in die YouTube-snackbar vertoon in plaas van \'n opspringvenster</string>
   <string name="morphe_restore_old_settings_menus_title">Herstel ou YouTube-instellingskerm</string>
   <string name="morphe_settings_screen_07_seekbar_title">Soekbalk</string>
+  <string name="morphe_seekbar_screen_summary">Pas die voorkoms en gedrag van die videovorderingsbalk aan</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Swiepbeheer</string>
+  <string name="morphe_swipe_controls_screen_summary">Vee oor die videospeler om helderheid, volume en spoed te verander, of om te soek</string>
+  <string name="morphe_gestures_screen_title">Gebare</string>
+  <string name="morphe_video_speed_category_title">Afspeelspoed</string>
+  <string name="morphe_player_fullscreen_category_title">Volskerm</string>
+  <string name="morphe_player_autoplay_category_title">Outomatiese afspeel en lus</string>
+  <string name="morphe_player_background_category_title">Agtergrondterugspeeling</string>
+  <string name="morphe_player_end_screen_category_title">Eindskerm</string>
+  <string name="morphe_player_components_category_title">Spelerkomponente</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniature</string>
+  <string name="morphe_feed_video_menu_category_title">Videomenu</string>
+  <string name="morphe_feed_posts_category_title">Plasinge</string>
+  <string name="morphe_feed_playlists_category_title">Speellyste</string>
   <string name="morphe_shorts_player_screen_title">Shorts-speler</string>
   <string name="morphe_shorts_player_screen_summary">Kies watter komponente in die Shorts-speler verskyn</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

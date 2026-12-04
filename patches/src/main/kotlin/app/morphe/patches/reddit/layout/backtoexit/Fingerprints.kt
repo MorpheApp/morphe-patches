@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.backtoexit
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
@@ -43,7 +44,12 @@ internal object HomeBackPressedFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         // Exit hint toast was shown less than the maximum number of times.
         newInstance($$"Lcom/reddit/feedslegacy/switcher/impl/exitapp/ExitAppToastSharedPreferences$toastSeenTotalCount$1;"),
-        opcode(Opcode.IF_EQZ, location = MatchAfterWithin(5)),
+        // 2026.49.0+ inverts the branch.
+        anyInstruction(
+            opcode(Opcode.IF_EQZ),
+            opcode(Opcode.IF_NEZ),
+            location = MatchAfterWithin(5)
+        ),
         string("onBackPressedHandler"),
         newInstance($$"Lcom/reddit/feedslegacy/switcher/impl/exitapp/RedditExitAppOnDoubleBackClickDelegate$handleAppExit$1;")
     )

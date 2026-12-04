@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Δεν ήταν δυνατόν να ανοιχτεί η Ask για αυτό το βίντεο</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Προσθήκη στοιχείου Ask στο μενού flyout</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Προσθέτει στοιχείο σύνοψης βίντεο στο μενού flyout της ροής</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Η λειτουργία Ρώτησε απαιτεί σύνδεση σε λογαριασμό.
-
-Στις χώρες όπου η λειτουργία Ρώτησε δεν είναι διαθέσιμη, εμφανίζονται η σύνοψη και οι προτεινόμενες ερωτήσεις, αλλά δεν είναι δυνατή η πληκτρολόγηση ερώτησης."</string>
   <string name="morphe_ask_summarize_loading">Σύνοψη του βίντεο...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Η Ask δεν είναι διαθέσιμη για τον λογαριασμό ή την τρέχουσα χώρα σας</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Κάντε λήψη βίντεο, podcast ή τραγούδια με εφαρμογές λήψης τρίτων</string>
   <string name="morphe_download_force_4k_summary">Προσφέρει λήψεις 1440p και 4K ακόμα και αν το YouTube αποφασίσει ότι αυτή η συσκευή δεν μπορεί να τις αναπαράγει</string>
+  <string name="morphe_download_audio_language_title">Προτιμώμενη γλώσσα λήψης ήχου</string>
+  <string name="morphe_download_audio_language_summary">Τα βίντεο χωρίς κομμάτι ήχου σε αυτή τη γλώσσα αποθηκεύουν το προεπιλεγμένο κομμάτι</string>
+  <string name="morphe_download_audio_language_summary_default">Οι λήψεις αποθηκεύουν το προεπιλεγμένο κομμάτι ήχου του βίντεο</string>
+  <string name="morphe_download_audio_language_entry_default">Προεπιλεγμένο κομμάτι ήχου</string>
   <string name="morphe_download_quality_about_title">Το 1080p δεν είναι διαθέσιμο</string>
-  <string name="morphe_download_quality_about_summary">Εάν οι λήψεις εντός της εφαρμογής δεν προσφέρουν 1080p, ενεργοποιήστε την επιλογή \"Προσομοίωση διαστάσεων συσκευής\" στις Διάφορες ρυθμίσεις</string>
+  <string name="morphe_download_quality_about_summary">Εάν οι λήψεις εντός της εφαρμογής δεν προσφέρουν 1080p, ενεργοποιήστε την επιλογή \"Προσποίηση διαστάσεων συσκευής\" στις Προθερμισμένες ρυθμίσεις</string>
   <string name="morphe_export_download_failed">Δεν ήταν δυνατή η εξαγωγή του βίντεο</string>
   <string name="morphe_export_download_folder_title">Εξαγωγή αποθηκευμένων βίντεο</string>
   <string name="morphe_export_download_folder_summary">"Εξάγετε τα βίντεο που αποθηκεύθηκαν στην εφαρμογή στην αποθήκευση της συσκευής σας χρησιμοποιώντας το αναδυόμενο μενού λήψιμο της εφαρμογής. Πατήστε εδώ για να αλλάξετε τον φάκελο εξαγωγής
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">Το βίντεο εξήχθη στο %s</string>
   <string name="morphe_export_download_started">Εξαγωγή βίντεο</string>
   <string name="morphe_external_downloader_mark_watched_title">Σήμανση λήψεων ως παρακολουθημένων</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Τα βίντεο που λήφθηκαν με ένα εξωτερικό πρόγραμμα λήψης προστίθενται στο ιστορικό προβολών του YouTube σας</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Τα βίντεο που κατεβάζετε προστίθενται στο ιστορικό προβολών του YouTube σας</string>
   <string name="morphe_external_downloader_overlay_button_title">Εμφάνιση κουμπιού λήψης για το overlay του player</string>
   <string name="morphe_external_downloader_overlay_button_summary">Εμφανίζει ένα κουμπί στον video player που ανοίγει το εξωτερικό πρόγραμμα λήψης σας</string>
   <string name="morphe_external_downloader_quick_audio">Ήχος</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">Να μην αποθηκεύεται η επανάληψη βίντεο</string>
   <string name="morphe_do_not_remember_loop_video_summary">Αποτρέψτε την αποθήκευση της τρέχουσας κατάστασης της επαναλαμβανόμενης αναπαραγωγής βίντεο για τα επόμενα βίντεο</string>
   <string name="morphe_loop_video_title">Αυτόματη επανάληψη βίντεο</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Εμφάνιση επιλογής «Σήμανση ως προβολή» στα μενού</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Προσθέτει ένα στοιχείο στα μενού των βίντεο στις ροές, το οποίο προσθέτει το βίντεο στο ιστορικό προβολών σας χωρίς να το αναπαράγει</string>
+  <string name="morphe_mark_as_watched_flyout_action">Σήμανση ως προβολή</string>
+  <string name="morphe_mark_as_watched_done">Σημάχθηκε ως προβολή</string>
+  <string name="morphe_mark_as_watched_failed">Δεν ήταν δυνατή η σήμανση ως προβολή</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Εκκαθάριση ουράς</string>
   <string name="morphe_native_playlist_queue_cleared">Η ουρά εκκαθαρίστηκε</string>
@@ -426,6 +434,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">Ενεργοποίηση ομαλής γραμμής προόδου</string>
   <string name="morphe_smooth_seekbar_summary">Η πρόοδος της γραμμής προόδου κινείται συνεχώς κατά τη διάρκεια της αναπαραγωγής του βίντεο, αντί να μεταπηδά μία φορά ανά δευτερόλεπτο</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Ζώνες</string>
+  <string name="morphe_swipe_seek_category_title">Αναζήτηση</string>
+  <string name="morphe_swipe_behavior_category_title">Συμπεριφορά</string>
+  <string name="morphe_swipe_overlay_category_title">Επικάλυψη</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Ευαισθησία σάρωσης φωτεινότητας</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Υψηλότερες τιμές απαιτούν περισσότερες σαρώσεις ανά βήμα φωτεινότητας</string>
   <string name="morphe_swipe_change_video_title">Χειρονομία εναλλαγής βίντεο στην πλήρη οθόνη</string>
@@ -563,9 +575,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Εμφανίζει τις Συνδρομές στη γραμμή πλοήγησης, εάν το YouTube τις μεταφέρει σε μια καρτέλα στο πάνω μέρος της Αρχικής</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Απόκρυψη κουμπιού «Αρχική»</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"Αυτό κρύβει πλήρως τη γραμμή πλοήγησης, συμπεριλαμβανομένης της καρτέλας 'Εσείς'.
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"Αυτό κρύβει πλήρως τη γραμμή πλοήγησης, συμπεριλαμβανομένης της καρτέλας \"Εσείς\".
 
-Για να έχετε πρόσβαση στις Ρυθμίσεις, ενεργοποιήστε το κουμπί Ρυθμίσεις μέσω Γενικά → Γραμμή εργαλείων → Εμφάνιση κουμπιού Ρυθμίσεων"</string>
+Για να έχετε πρόσβαση στις Ρυθμίσεις, ενεργοποιήστε το κουμπί Ρυθμίσεις μέσω Πλοήγηση → Γραμμή εργαλείων → Εμφάνιση κουμπιού Ρυθμίσεις"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Απόκρυψη κουκκίδας νέου περιεχομένου</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Απόκρυψη κουμπιού «Ειδοποιήσεις»</string>
@@ -631,7 +643,7 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Εμφάνιση όταν είναι σε σίγαση</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Πρόσθετες γλώσσες αυτόματης μετάφρασης</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Προσθέτει περισσότερες γλώσσες στο μενού αυτομάτης μετάφρασης</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Προσθέτει περισσότερες γλώσσες στο μενού αυτόματης μετάφρασης</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Cookies υποτίτλων</string>
   <string name="morphe_caption_cookies_summary">Cookies που θα οριστούν στις αιτήσεις Timed Text API (Caption Data API)</string>
@@ -646,7 +658,6 @@ Second \"item\" text"</string>
 Πρέπει να παρέχονται 'Cookies υποτίτλων'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Υπότιτλοι</string>
-  <string name="morphe_captions_screen_summary">Διαχείριση αυτόματων υποτίτλων και cookies υποτίτλων</string>
   <string name="morphe_captions_advanced_title">Προχωρημένα</string>
   <string name="morphe_captions_advanced_summary">Επιλογές cookie και μεταγραφής</string>
   <string name="morphe_captions_languages_title">Γλώσσα και μετάφραση</string>
@@ -657,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Εμφάνιση υποτίτλων σε εικόνα μέσα σε εικόνα</string>
   <string name="morphe_copy_transcript_title">Αντιγραφή μεταγραφής</string>
-  <string name="morphe_copy_transcript_summary">Προσθέτει ένα κουμπί στο πάνελ μεταγραφής που αντιγράφει τη μεταγραφή στη γλώσσα των υπότιτλων</string>
   <string name="morphe_copy_transcript_copied">Η από renders αντιγράφηκε στο πρόχειρο</string>
   <string name="morphe_copy_transcript_empty">Δεν υπάρχει διαθέσιμη από renders</string>
   <string name="morphe_copy_transcript_error">Δεν ήταν δυνατή η αντιγραφή της από renders</string>
@@ -665,8 +675,11 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Προσθέτει ένα στοιχείο Αντιγραφή από renders στα μενού των Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Περίληψη χρονικών σημειώσεων</string>
   <string name="morphe_copy_transcript_timestamps_summary">Κάθε γραμμή μιας αντιγραμμένης από renders ξεκινά με τον χρόνο της</string>
+  <string name="morphe_copy_transcript_chapters_title">Περίληψη κεφαλαίων</string>
+  <string name="morphe_copy_transcript_chapters_summary">Μια αντιγραμμένη απόκριση περιλαμβάνει τον τίτλο κάθε κεφαλαίου πριν από τις γραμμές του</string>
+  <string name="morphe_copy_transcript_language_title">Γλώσσα</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_title">Προτιμώμενη γλώσσα υποτίτλων</string>
+  <string name="morphe_preferred_caption_language_title">Προτιμώμενη γλώσσα υπότιτλων</string>
   <string name="morphe_preferred_caption_language_summary">Επιλέγει αυτόματα μια γλώσσα υπότιτλων για κάθε βίντεο</string>
   <string name="morphe_preferred_caption_language_entry_off">Ανενεργό</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
@@ -790,7 +803,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Σχόλια</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Απενεργοποίηση αυτόματης ανανέωσης ροής</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Αποτρέπει την αυτόματη ανανέωση των ροών όταν αυτές καταστούν ξεπερασμένες</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Εμποδίζει τις ροές Αρχική και Εγγραφές να ανανεώνονται αυτόματα αφού γίνουν παλιές</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Απενεργοποίηση ανανέωσης feed του κουμπιού Αρχική</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Εμποδίζει την ανανέωση του feed της Αρχικής όταν το κουμπί Αρχική πατηθεί δύο φορές. Το feed απλώς μετακινείται στην κορυφή</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +954,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Απόκρυψη ζωντανών μεταδόσεων</string>
   <string name="morphe_hide_live_streams_summary">Αποκρύπτει βίντεο που είναι ζωντανά τώρα στην αρχική ροή και στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_medical_panels_title">Πάνελ ιατρικών πληροφοριών</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Απόκρυψη βίντεο \"Μόνο για μέλη\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Απόκρυψη βίντεο με το σήμα \"Μόνο για μέλη\" των συνδρομών καναλιού στις ροές, στις σελίδες καναλιών και στα σχετικά βίντεο, καθώς και του chip \"Μόνο για μέλη\" στη γραμμή φίλτρου του καναλιού</string>
   <string name="morphe_hide_mix_playlists_title">Απόκρυψη \"Λίστες αναπαραγωγής μίξης\"</string>
   <string name="morphe_hide_movies_section_title">Απόκρυψη \"Ενότητας ταινιών\"</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1027,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Κουμπί «Συμμετοχή»</string>
   <string name="morphe_hide_links_preview_title">Προεπισκόπηση συνδέσμων</string>
   <string name="morphe_hide_links_preview_summary">Απόκρυψη των συνδέσμων ιστού στην κεφαλίδα του καναλιού</string>
-  <string name="morphe_hide_members_only_chip_title">Απόκρυψη ετικέτας \'Μόνο για μέλη\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Κρύβει το chip \"Μόνο για μέλη\" στη γραμμή φίλτρου καναλιού και επιλέγει το chip \"Δημόσιο\"</string>
   <string name="morphe_hide_members_shelf_title">Ενότητα μελών</string>
   <string name="morphe_hide_members_shelf_summary">Απόκρυψη της λίστας μελών του καναλιού</string>
   <string name="morphe_hide_posts_shelf_title">Απόκρυψη ραφιού δημοσιεύσεων</string>
@@ -1671,6 +1685,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">Μινιμαλιστική</string>
   <string name="morphe_video_action_bar_layout_entry_4">Κλασική δύο γραμμές</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Περιορισμός: Οι κλασικές διάταξεις επιστρέφουν στο παλιό στυλ επικάλυψης \"Περισσότερα βίντεο\"</string>
+  <string name="morphe_show_full_video_title_title">Εμφάνιση πλήρους τίτλου βίντεο</string>
+  <string name="morphe_show_full_video_title_summary">Εμφανίζει μεγάλους τίτλους βίντεο κάτω από τον πρόγραμμα αναπαραγωγής σε δύο γραμμές αντί για μία</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Εάν αλλάξατε πρόσφατα τα στοιχεία σύνδεσης του λογαριασμού σας, απεγκαταστήστε και εγκαταστήστε ξανά το MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1807,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">Τα μηνύματα του Morphe, όπως η επιβεβαίωση ενός κουμπιού αναπαραγωγής, εμφανίζονται στο snackbar του YouTube αντί για παράθυρο διαλόγου</string>
   <string name="morphe_restore_old_settings_menus_title">Επαναφορά του παλιού μενού ρυθμίσεων YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Γραμμή προόδου</string>
+  <string name="morphe_seekbar_screen_summary">Προσαρμόστε την εμφάνιση και τη συμπεριφορά της γραμμής προόδου του βίντεο</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Έλεγχος με σάρωση οθόνης</string>
+  <string name="morphe_swipe_controls_screen_summary">Σύρετε στον αναπαραγωγέα βίντεο για να αλλάξετε τη φωτεινότητα, την ένταση του ήχου και την ταχύτητα ή για να μεταβείτε σε άλλο σημείο</string>
+  <string name="morphe_gestures_screen_title">Χειρονομίες</string>
+  <string name="morphe_video_speed_category_title">Ταχύτητα αναπαραγωγής</string>
+  <string name="morphe_player_fullscreen_category_title">Πλήρης οθόνη</string>
+  <string name="morphe_player_autoplay_category_title">Αυτόματη αναπαραγωγή και επανάληψη</string>
+  <string name="morphe_player_background_category_title">Αναπαραγωγή στο υπόβαθρο</string>
+  <string name="morphe_player_end_screen_category_title">Τελική οθόνη</string>
+  <string name="morphe_player_components_category_title">Συστατικά προγράμματος αναπαραγωγής</string>
+  <string name="morphe_feed_thumbnails_category_title">Μικρογραφίες</string>
+  <string name="morphe_feed_video_menu_category_title">Μενού βίντεο</string>
+  <string name="morphe_feed_posts_category_title">Αναρτήσεις</string>
+  <string name="morphe_feed_playlists_category_title">Λίστες αναπαραγωγής</string>
   <string name="morphe_shorts_player_screen_title">Οθόνη αναπαραγωγής Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στον προβολέα Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

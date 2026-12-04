@@ -9,15 +9,10 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.util.Pair;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -394,45 +389,19 @@ public final class CopyTextPatch {
      */
     private static void showSelectTextDialog(Context context, String text) {
         try {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_copy_select_text_dialog_title"), // Title.
-                    text, // Message.
-                    null, // No EditText.
-                    str("morphe_copy_select_text_copy_all"), // OK button text.
-                    () -> {
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_copy_select_text_dialog_title"))
+                    .setMessage(text)
+                    .setMessageSelectable()
+                    .setOkButton(str("morphe_copy_select_text_copy_all"), () -> {
                         Utils.setClipboard(text);
                         Utils.showSnackbarShort(str("morphe_copy_select_text_success"));
-                    },
-                    () -> {}, // Cancel button action (dismiss only).
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true  // Dismiss dialog when onNeutralClick.
-            );
-            TextView messageView = findTextView(dialogPair.second, text);
-            if (messageView != null) {
-                messageView.setTextIsSelectable(true);
-            }
-            dialogPair.first.show();
+                    })
+                    .setCancelButton()
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "showSelectTextDialog failure", ex);
         }
-    }
-
-    @Nullable
-    private static TextView findTextView(View view, String text) {
-        if (view instanceof TextView textView && text.contentEquals(textView.getText())) {
-            return textView;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                TextView found = findTextView(group.getChildAt(i), text);
-                if (found != null) {
-                    return found;
-                }
-            }
-        }
-        return null;
     }
 
     /**

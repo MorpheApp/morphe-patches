@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Аудио/видео ауыстырып қосуды қосу</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Аудио жолағының нұсқасы мен ресми музыкалық бейнебаянды ауыстырып көріңіз</string>
-  <string name="morphe_music_audio_video_switch_no_video">Бұл ән үшін музыкалық бейнебаян табылмады</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Бұл музыкалық бейнебаян үшін ән табылмады</string>
   <string name="morphe_music_auto_song_version_title">Әрқашан ән нұсқасын ойнату</string>
   <string name="morphe_music_auto_song_version_summary">Кезектегі ресми музыкалық клиптерді сәйкес келетін әнмен алмастырады. Қосымшадағы \"Музыкалық клиптерді ойнатпау\" баптауы қосулы болуы керек. Дәл сәйкестігі жоқ тректер өзгеріссіз қалады</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Медиа хабарламада және бұғатталған экранда Араластыру түймесінің орнына Қайталау түймесін көрсетеді</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Мәтіндер</string>
+  <string name="morphe_advanced_screen_title">Кеңейтілген</string>
   <string name="morphe_music_app_language_title">YouTube Music тілі</string>
   <string name="morphe_music_app_language_summary_default">Жүйе тілі</string>
   <string name="morphe_music_app_language_summary_unsupported">Android 13 немесе одан кейінгі нұсқасы қажет</string>
@@ -157,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\"Music Premium алу\" таңбасын жасыру</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Music Premium жарнамаларын жасыру</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео ауыстырып қосу түймесін жасыру</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\"Музыка сұраңыз\" сөресін жасыру</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Подкаст шоуында Жүктеу түймесін жасырады</string>
   <string name="morphe_music_hide_explore_shelf_title">«Explore» сөресін жасыру</string>
   <string name="morphe_music_hide_filter_bar_title">Сүзгі жолағын жасыру</string>
@@ -168,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Мәтіндер панелі</string>
   <string name="morphe_music_hide_new_from_shelf_title">«New from» сөресін жасыру</string>
   <string name="morphe_music_hide_playlist_shelves_title">Плейлист сөрелерін жасыру</string>
-  <string name="morphe_music_hide_repeat_button_title">Қайталау түймесін жасыру</string>
-  <string name="morphe_music_hide_shuffle_button_title">Араластыру түймесін жасыру</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">«Speed dial» сөресін жасыру</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'Сізге ұнауы мүмкін\' бөлімін жасыру</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\"Жүктемелеріңіз\" сөресін жасыру</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео ауыстырып қосу түймесін жасыру</string>
+  <string name="morphe_music_hide_repeat_button_title">Қайталау түймесін жасыру</string>
+  <string name="morphe_music_hide_shuffle_button_title">Араластыру түймесін жасыру</string>
   <string name="morphe_music_hide_comments_context_title">Контекстік хабарламаны жасыру</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
@@ -277,6 +279,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ab_loop_toast_start">Циклдің басталуы %s мәніне орнатылды</string>
   <string name="morphe_music_ab_loop_toast_end">Циклдің соңы %s мәніне орнатылды</string>
   <string name="morphe_music_ab_loop_toast_cleared">Цикл тазартылды</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Автоматты микс жоқ</string>
+  <string name="morphe_music_no_automatic_mix_summary">Микс бастаудың орнына бір ғана әнді ойнатады. Автоойнату қосулы болса ғана, микс одан кейін ойнатылады</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Плейлист трегін басу әрекеті</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Плейлистті ойнату</string>
@@ -1029,7 +1034,6 @@ Crossfade-ті қосу бұл параметрлерді сіз үшін өзг
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ті баптау</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade үшін \'Видео ағындарын имитациялау\' патчы қажет. Қолданбаны осы патчты қосып қайта патчтеңіз.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Discord профиліңізде ойналып жатқан тректі көрсету</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence профиліңізде ойналып жатқан тректі көрсетеді
 
 Егер осы құрылғыға Discord қолданбасы орнатылған болса, ол кіріс жасалған аккаунтта тректі көрсетеді. Әйтпесе, Discord аккаунтыңызбен кіріс жасаңыз
@@ -1067,10 +1071,30 @@ Crossfade-ті қосу бұл параметрлерді сіз үшін өзг
   <string name="morphe_music_discord_rpc_templates_category_title">Мәтін</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Синхрондалған сөздерді бірқалыпты анимациялау</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Әр сөз айтылған кезде оны жұмсақ жылжу, жарқырау және сәл көтерілу арқылы ерекшелейді. Батареяны үнемдеу үшін немесе баяу құрылғыларда анық толтыру үшін өшіріңіз</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">YouTube Music-та ойнату</string>
-  <string name="morphe_music_open_spotify_links_searching">YouTube Music-тен іздеу</string>
-  <string name="morphe_music_open_spotify_links_not_found">YouTube Music-тен табылмады</string>
-  <string name="morphe_music_open_spotify_links_no_link">Spotify сілтемесі табылмады</string>
+  <string name="morphe_music_open_music_links_share_label">YouTube Music-те ойнату</string>
+  <string name="morphe_music_open_music_links_searching">YouTube Music-тен іздеуде</string>
+  <string name="morphe_music_open_music_links_not_found">YouTube Music-тен табылмады</string>
+  <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music немесе Deezer сілтемелері табылмады</string>
+  <string name="morphe_music_background_audio_video_search_title">Фондада іздеу</string>
+  <string name="morphe_music_background_audio_video_search_summary">Трек ойнатылып тұрғанда оның басқа нұсқасын іздейді, сондықтан ауыстыру жылдамырақ болады және ауыстырып-қосқыштағы нүкте музыкалық бейнеролик табылғанын көрсетеді. Көбірек деректер мен батарея қуатын жұмсайды</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Тек Wi-Fi желісінде іздеу</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Мобильді деректерде фонда іздеу тоқтатылды. Ауыстырып-қосқышты бассаңыз, іздеу әлі де жұмыс істейді</string>
+  <string name="morphe_music_audio_video_switch_versions">Нұсқаны таңдаңыз</string>
+  <string name="morphe_music_audio_video_switch_search_again">Қайта іздеу</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Ағымдағы бейнені көрсету</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Ағымдағы кезекте нұсқаларды ауыстыру мүмкін болмады</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Дыбыс деңгейін ақылды басқару</string>
+  <string name="morphe_music_smart_loudness_summary">Дыбыс деңгейінің нысанасын өзгерту үшін плеер мәзіріне Дыбыс деңгейін ақылды басқаруды қосады. Sonos динамигіне стриминг жасағанда немесе дыбыс деңгейін нормализациялау өшірілгенде әсер етпейді</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Дыбыс деңгейінің нысанасы</string>
+  <string name="morphe_music_smart_loudness_max_gain">Максималды күшейту</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d дБ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 дБ-ден жоғары күшейту дыбысты бұзуы мүмкін. Қазіргі максималды күшейту +%1$d дБ</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Бұзылуды автоматты түрде азайту</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Күшейтуді +2 дБ-пен шектейді. Бұл функциясыз жоғары күшейтуді растау қажет</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Тыныш тректерді +%1$d дБ-ге дейін күшейту керек пе? Дауысты бөліктер сығылады және Crossfade қайталанатын тректерді шектейді, бірақ аудио әлі де қиылып, бұзылуы мүмкін.</string>
 </resources>

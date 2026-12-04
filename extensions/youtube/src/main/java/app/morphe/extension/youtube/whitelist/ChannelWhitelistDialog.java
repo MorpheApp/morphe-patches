@@ -162,8 +162,9 @@ public final class ChannelWhitelistDialog {
         nameText.setSingleLine(true);
         row.addView(nameText);
 
-        Button button = CustomDialog.createButton(
-                context, null, buttonText, onButtonClick, isButtonPrimary, false);
+        Button button = isButtonPrimary
+                ? CustomDialog.createAccentButton(context, buttonText, onButtonClick)
+                : CustomDialog.createButton(context, buttonText, onButtonClick);
         LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp36);
         buttonParams.leftMargin = Dim.dp8;

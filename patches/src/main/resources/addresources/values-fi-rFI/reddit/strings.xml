@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Päät ovat täysin pyöreät</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Päissä on pyöristetyt kulmat</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Haku-painike</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Haku on pyöreä painike navigointipalkin vieressä puhelimissa. Jos haluat sijoittaa sen palkin sisälle, lisää Haku kohtaan Muokkaa navigointipalkkia</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Haku on pyöreä painike navigointipalkin vieressä tai tableteilla sivupalkin alapuolella. Siirtääksesi sen palkin sisälle, lisää Haku kohdasta Muokkaa navigointipalkkia</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Haku sijaitsee Etusivun yläosassa</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Haku</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Näytä selitteet</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Oletus</string>
   <string name="morphe_view_count_entry_show">Näytä</string>
   <string name="morphe_view_count_entry_hide">Piilota</string>
+  <string name="morphe_hide_feed_post_username_title">Piilota käyttäjänimet syötteissä</string>
+  <string name="morphe_hide_feed_post_username_summary">Piilottaa käyttäjänimen ja julkaisun iän syötteiden julkaisujen yläreunasta</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Piilota käyttäjien avatarit syötteissä</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Piilottaa käyttäjän avatarin syötteiden julkaisujen yläreunasta</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Piilota subreddit-kuvakkeet syötteistä</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Piilottaa subreddit-kuvakkeen syötteiden postausten otsikosta</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Piilota moderaattorimerkinnät syötteistä</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Piilottaa moderaattori- ja ylläpitäjämerkinnät syötteiden postausten otsikosta</string>
+  <string name="morphe_hide_feed_post_header_title">Piilota postauksen ylätunniste subreddit-syötteissä</string>
+  <string name="morphe_hide_feed_post_header_summary">Piilottaa koko ylätunnisteen, mukaan lukien valikkopainikkeen, postauksista, joissa näytetään kirjoittaja, kuten subreddit-syötteissä</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Piilota Palkinto-painike</string>
   <string name="morphe_hide_post_award_button_summary">Piilottaa palkintopainikkeen julkaisuista ja kommenteista</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Koko näytön vastaus</string>
   <string name="morphe_full_screen_reply_summary">Vastaukset avautuvat vanhaan koko näytön muokkaimeen, joka näyttää kommentin, johon vastaat. Napauta sen alla olevaa Lainaa lainataksesi koko kommentin tai valitse osa siitä lainataksesi vain kyseisen kohdan. Kuvan rajaus ei ole käytettävissä tässä muokkaimessa</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Uudelleenpostaus-painikkeen lataukset</string>
-  <string name="morphe_repost_button_download_summary">Julkaisujen alla oleva Uudelleenpostaus-painike lataa kuvan, videon tai gallerian kohteen yhdellä napautuksella. Uudelleenpostaus löytyy edelleen Jaa-valikosta</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Ensimmäinen pikanäppäin</string>
+  <string name="morphe_quick_button_1_summary">Ensimmäinen kahdesta kommenttinäppäimen jälkeisestä painikkeesta, joka on sovelluksessa Repost</string>
+  <string name="morphe_quick_button_2_title">Toinen pikanäppäin</string>
+  <string name="morphe_quick_button_2_summary">Toinen kahdesta kommenttinäppäimen jälkeisestä painikkeesta, joka on sovelluksessa Jaa</string>
+  <string name="morphe_quick_button_entry_none">Ei mitään (piilota)</string>
+  <string name="morphe_quick_button_entry_repost">Jaa uudelleen</string>
+  <string name="morphe_quick_button_entry_share">Jaa</string>
+  <string name="morphe_quick_button_entry_download">Lataa</string>
+  <string name="morphe_quick_button_entry_copy_link">Kopioi linkki</string>
+  <string name="morphe_quick_button_entry_copy_text">Kopioi teksti</string>
+  <string name="morphe_quick_button_entry_award">Palkitse</string>
+  <string name="morphe_quick_button_entry_save">Tallenna</string>
+  <string name="morphe_quick_button_entry_follow">Seuraa julkaisua</string>
+  <string name="morphe_quick_button_entry_hide">Piilota</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Poista näyttökuvapop-up käytöstä</string>
   <string name="morphe_disable_screenshot_popup_summary">Poistaa näyttökuvan ottamisen yhteydessä näkyvän pop-upin käytöstä</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Hyväksyy automaattisesti aikuisille suunnatun sisällön varoituksen 18+ -postauksen avaamisessa. Edellyttää, että aikuisille suunnattu sisältö on sallittu Redditin asetuksissa</string>
   <string name="morphe_remove_notification_dialog_title">Poista ilmoituspyyntödialogi</string>
   <string name="morphe_remove_notification_dialog_summary">Poistaa ilmoitusehdotusikkunan automaattisesti vieraillessa aliryhmässä</string>
+  <string name="morphe_permanently_disable_nsfw_title">Poista NSFW-sisältö pysyvästi käytöstä</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Poistaa NSFW-sisällön ja NSFW-hakutulokset käytöstä kaikilta tileiltä ja nimettömältä selaukselta. Tätä ei voi peruuttaa</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW-sisältö ja NSFW-hakutulokset poistetaan käytöstä kaikilla tileillä ja nimettömällä selauksella.
+
+Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen tyhjentäminen peruuttaa tämän."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW-sisältö on poistettu pysyvästi käytöstä</string>
+  <string name="morphe_nsfw_blocked_message">Tämä sisältö ei ole saatavilla, koska NSFW-sisältö on poistettu pysyvästi käytöstä.</string>
   <string name="morphe_remove_nsfw_dialog_title">Poista NSFW-varoitusdialogi</string>
   <string name="morphe_remove_nsfw_dialog_summary">Hyväksyy automaattisesti NSFW-sisällön varoituksen vieraillessa subredditissä.</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Ensisijainen)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Toissijainen)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Kolmannenjainen)</string>
+  <string name="morphe_theme_wallpaper_title">Käytä taustakuvan värejä</string>
+  <string name="morphe_theme_wallpaper_summary_off">Aseta taustat ja korostusväri taustakuvan väreiksi</string>
+  <string name="morphe_theme_wallpaper_summary_on">Teeman värit seuraavat taustakuvaasi</string>
+  <string name="morphe_theme_wallpaper_applied">Teema on asetettu taustakuvan väreihin</string>
+  <string name="morphe_theme_material_you_strength_title">Material You -värien voimakkuus</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Vaalea</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Keskivahva</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Kirkas</string>
   <string name="morphe_theme_entry_dark_pink">Tummanpunainen</string>
   <string name="morphe_theme_entry_dark_blue">Tummansininen</string>
   <string name="morphe_theme_entry_dark_green">Tummavihreä</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Vaalea oranssi</string>
   <string name="morphe_theme_entry_light_red">Vaalea punainen</string>
   <string name="morphe_theme_accent_title">Korostusväri</string>
+  <string name="morphe_theme_accent_summary">Linkit, korostukset, ylääänet ja täytetyt painikkeet</string>
   <string name="morphe_theme_accent_color_title">Mukautettu korostusväri</string>
   <string name="morphe_theme_accent_color_summary">Linkkien, korostusten, ylääänten oranssin ja täytettyjen painikkeiden väri</string>
-  <string name="morphe_theme_dark_title">Tumman teeman tausta</string>
+  <string name="morphe_theme_dark_title">Tumma teema: päätausta</string>
+  <string name="morphe_theme_dark_summary">Syötteiden, postausten ja kommenttien taustalla</string>
   <string name="morphe_theme_dark_color_title">Mukautettu tumma tausta</string>
   <string name="morphe_theme_dark_color_summary">Tumman teeman taustaväri</string>
-  <string name="morphe_theme_dark_secondary_title">Tumman teeman toissijainen tausta</string>
+  <string name="morphe_theme_dark_secondary_title">Tumma teema: laatikot ja painikkeet</string>
+  <string name="morphe_theme_dark_secondary_summary">Hakukenttä, painikkeet, kortit ja muut kohotetut laatikot</string>
   <string name="morphe_theme_dark_secondary_color_title">Mukautettu tumma toissijainen tausta</string>
   <string name="morphe_theme_dark_secondary_color_summary">Tumman teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
-  <string name="morphe_theme_light_title">Vaalean teeman tausta</string>
+  <string name="morphe_theme_light_title">Vaalea teema: päätausta</string>
+  <string name="morphe_theme_light_summary">Syötteiden, julkaisujen ja kommenttien taustalla</string>
   <string name="morphe_theme_light_color_title">Mukautettu vaalea tausta</string>
   <string name="morphe_theme_light_color_summary">Vaalean teeman taustaväri</string>
-  <string name="morphe_theme_light_secondary_title">Vaalean teeman toissijainen tausta</string>
+  <string name="morphe_theme_light_secondary_title">Vaalea teema: ruudut ja painikkeet</string>
+  <string name="morphe_theme_light_secondary_summary">Hakukenttä, painikkeet, kortit ja muut kohotetut ruudut</string>
   <string name="morphe_theme_light_secondary_color_title">Mukautettu vaalea toissijainen tausta</string>
   <string name="morphe_theme_light_secondary_color_summary">Vaalean teeman hakukenttä, painikkeet ja kohotetut laatikot</string>
   <string name="morphe_theme_logo_title">Värjää Reddit-logo</string>

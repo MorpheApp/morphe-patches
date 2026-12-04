@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">किनारे पूरी तरह से गोल हैं</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">किनारों के कोने गोल हैं</string>
   <string name="morphe_glass_navigation_bar_search_button_title">खोज बटन</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">फ़ोन पर सर्च नेविगेशन बार के बगल में एक गोल बटन है। इसे बार के अंदर रखने के लिए, Edit navigation bar में Search जोड़ें</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">खोज नेविगेशन बार के बगल में एक गोल बटन है, या टैबलेट पर साइड रेल के नीचे है। इसे बार के अंदर रखने के लिए, नेविगेशन बार एडिट करें में खोज जोड़ें</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">खोज होम के शीर्ष पर है</string>
   <string name="morphe_glass_navigation_bar_search_button_label">खोजें</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">लेबल दिखाएँ</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">डिफ़ॉल्ट</string>
   <string name="morphe_view_count_entry_show">दिखाएं</string>
   <string name="morphe_view_count_entry_hide">छुपायें</string>
+  <string name="morphe_hide_feed_post_username_title">फीड्स में यूजरनेम छुपाएं</string>
+  <string name="morphe_hide_feed_post_username_summary">फीड्स में पोस्ट के हेडर में यूजरनेम और पोस्ट की आयु को छुपाता है</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">फीड्स में यूजर अवतार छुपाएं</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">फीड्स में पोस्ट के हेडर में यूजर अवतार को छुपाता है</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">फ़ीड्स में subreddit आइकन छिपाएं</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">फ़ीड्स में पोस्ट के हेडर में subreddit आइकन छिपाता है</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">फ़ीड्स में mod बैज छिपाएं</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">फ़ीड्स में पोस्ट के हेडर में मॉडरेटर और एडमिन बैज छिपाता है</string>
+  <string name="morphe_hide_feed_post_header_title">Subreddit फ़ीड में पोस्ट हेडर छिपाएं</string>
+  <string name="morphe_hide_feed_post_header_summary">उन पोस्ट के पूरे हेडर को छिपाता है जिनमें लेखक दिखाई देता है, जैसे कि subreddit फ़ीड में, इसमें मेनू बटन भी शामिल है</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">अवॉर्ड बटन छुपाएं</string>
   <string name="morphe_hide_post_award_button_summary">पोस्ट और कमेंट्स पर अवॉर्ड बटन को छिपाता है</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">फुल-स्क्रीन रिप्लाई</string>
   <string name="morphe_full_screen_reply_summary">जवाब पुराने फुल-स्क्रीन एडिटर में खुलते हैं, जो उस कमेंट को दिखाते हैं जिसका आप जवाब दे रहे हैं। पूरे कमेंट को कोट करने के लिए उसके नीचे Quote पर टैप करें, या उसके किसी हिस्से को कोट करने के लिए उसे चुनें। वहां इमेज क्रॉपिंग उपलब्ध नहीं है</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">रीपोस्ट बटन डाउनलोड</string>
-  <string name="morphe_repost_button_download_summary">पोस्ट के नीचे दिया गया रीपोस्ट बटन एक टैप में इमेज, वीडियो या गैलरी आइटम को डाउनलोड करता है। रीपोस्ट अभी भी शेयर मेनू में उपलब्ध है</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">पहला क्विक बटन</string>
+  <string name="morphe_quick_button_1_summary">कमेंट बटन के बाद दो बटनों में से पहला, जो ऐप में Repost है</string>
+  <string name="morphe_quick_button_2_title">दूसरा क्विक बटन</string>
+  <string name="morphe_quick_button_2_summary">कमेंट बटन के बाद दो बटनों में से दूसरा, जो ऐप में Share है</string>
+  <string name="morphe_quick_button_entry_none">कोई नहीं (छिपाएं)</string>
+  <string name="morphe_quick_button_entry_repost">रीपोस्ट करें</string>
+  <string name="morphe_quick_button_entry_share">शेयर करें</string>
+  <string name="morphe_quick_button_entry_download">डाउनलोड करें</string>
+  <string name="morphe_quick_button_entry_copy_link">लिंक कॉपी करें</string>
+  <string name="morphe_quick_button_entry_copy_text">टेक्स्ट कॉपी करें</string>
+  <string name="morphe_quick_button_entry_award">पुरस्कार दें</string>
+  <string name="morphe_quick_button_entry_save">सेव करें</string>
+  <string name="morphe_quick_button_entry_follow">पोस्ट को फॉलो करें</string>
+  <string name="morphe_quick_button_entry_hide">छुपायें</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">स्क्रीनशॉट पॉपअप बंद करें</string>
   <string name="morphe_disable_screenshot_popup_summary">स्क्रीनशॉट लेने पर दिखाई देने वाले पॉपअप को बंद करता है</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ पोस्ट खोलते समय मैच्योर कंटेंट चेतावनी को स्वचालित रूप से स्वीकार करता है। इसके लिए Reddit सेटिंग्स में मैच्योर कंटेंट सक्षम होना आवश्यक है</string>
   <string name="morphe_remove_notification_dialog_title">नोटिफ़िकेशन सुझाव डायलॉग हटाएँ</string>
   <string name="morphe_remove_notification_dialog_summary">किसी सबरेडिट पर जाने पर नोटिफ़िकेशन सुझाव डायलॉग अपने आप हटा देता है</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW कंटेंट को स्थायी रूप से अक्षम करें</string>
+  <string name="morphe_permanently_disable_nsfw_summary">सभी खातों और गुमनाम ब्राउजिंग के लिए NSFW कंटेंट और NSFW खोज परिणामों को अक्षम करता है। इसे वापस नहीं बदला जा सकता</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"सभी खातों और गुमनाम ब्राउजिंग के लिए NSFW कंटेंट और NSFW खोज परिणाम अक्षम कर दिए जाएंगे।
+
+इसे ऐप में बंद नहीं किया जा सकता। केवल ऐप डेटा साफ़ करने से ही इसे वापस बदला जा सकता है।"</string>
+  <string name="morphe_nsfw_blocked_title">NSFW कंटेंट स्थायी रूप से अक्षम है</string>
+  <string name="morphe_nsfw_blocked_message">यह कंटेंट उपलब्ध नहीं है क्योंकि NSFW कंटेंट स्थायी रूप से अक्षम है।</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW चेतावनी डायलॉग हटाएँ</string>
   <string name="morphe_remove_nsfw_dialog_summary">किसी सबरेडिट पर जाने पर NSFW कंटेंट की चेतावनी अपने आप स्वीकार कर लेता है</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">मटेरियल यू (प्राइमरी)</string>
   <string name="morphe_theme_entry_material_you_secondary">मटेरियल यू (सेकेंडरी)</string>
   <string name="morphe_theme_entry_material_you_tertiary">मटेरियल यू (टर्शियरी)</string>
+  <string name="morphe_theme_wallpaper_title">वॉलपेपर रंगों का उपयोग करें</string>
+  <string name="morphe_theme_wallpaper_summary_off">बैकग्राउंड और एक्सेंट रंग को आपके वॉलपेपर के रंगों पर सेट करें</string>
+  <string name="morphe_theme_wallpaper_summary_on">थीम के रंग आपके वॉलपेपर के अनुसार होंगे</string>
+  <string name="morphe_theme_wallpaper_applied">थीम आपके वॉलपेपर रंगों पर सेट है</string>
+  <string name="morphe_theme_material_you_strength_title">Material You रंग की तीव्रता</string>
+  <string name="morphe_theme_material_you_strength_entry_light">लाइट</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">मध्यम</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">विविड</string>
   <string name="morphe_theme_entry_dark_pink">गहरा गुलाबी</string>
   <string name="morphe_theme_entry_dark_blue">गहरा नीला</string>
   <string name="morphe_theme_entry_dark_green">गहरा हरा</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">हल्का नारंगी</string>
   <string name="morphe_theme_entry_light_red">हल्का लाल</string>
   <string name="morphe_theme_accent_title">एक्सेंट रंग</string>
+  <string name="morphe_theme_accent_summary">लिंक, हाइलाइट्स, अपवोट्स और भरे हुए बटन</string>
   <string name="morphe_theme_accent_color_title">कस्टम एक्सेंट रंग</string>
   <string name="morphe_theme_accent_color_summary">लिंक्स, हाइलाइट्स, अपवोट ऑरेंज और फ़िल्ड बटनों का रंग</string>
-  <string name="morphe_theme_dark_title">डार्क थीम बैकग्राउंड</string>
+  <string name="morphe_theme_dark_title">डार्क थीम: मुख्य बैकग्राउंड</string>
+  <string name="morphe_theme_dark_summary">फीड, पोस्ट और कमेंट्स के पीछे</string>
   <string name="morphe_theme_dark_color_title">कस्टम डार्क बैकग्राउंड</string>
   <string name="morphe_theme_dark_color_summary">डार्क थीम का बैकग्राउंड कलर</string>
-  <string name="morphe_theme_dark_secondary_title">डार्क थीम सेकेंडरी बैकग्राउंड</string>
+  <string name="morphe_theme_dark_secondary_title">डार्क थीम: बॉक्स और बटन</string>
+  <string name="morphe_theme_dark_secondary_summary">सर्च फ़ील्ड, बटन, कार्ड और अन्य उभरे हुए बॉक्स</string>
   <string name="morphe_theme_dark_secondary_color_title">कस्टम डार्क सेकेंडरी बैकग्राउंड</string>
   <string name="morphe_theme_dark_secondary_color_summary">डार्क थीम के सर्च फील्ड, बटन और रेज़्ड बॉक्स</string>
-  <string name="morphe_theme_light_title">लाइट थीम बैकग्राउंड</string>
+  <string name="morphe_theme_light_title">लाइट थीम: मुख्य बैकग्राउंड</string>
+  <string name="morphe_theme_light_summary">फीड, पोस्ट और कमेंट्स के पीछे</string>
   <string name="morphe_theme_light_color_title">कस्टम हल्की पृष्ठभूमि</string>
   <string name="morphe_theme_light_color_summary">लाइट थीम का बैकग्राउंड कलर</string>
-  <string name="morphe_theme_light_secondary_title">लाइट थीम सेकेंडरी बैकग्राउंड</string>
+  <string name="morphe_theme_light_secondary_title">लाइट थीम: बॉक्स और बटन</string>
+  <string name="morphe_theme_light_secondary_summary">सर्च फ़ील्ड, बटन, कार्ड और अन्य उभरे हुए बॉक्स</string>
   <string name="morphe_theme_light_secondary_color_title">कस्टम लाइट सेकेंडरी बैकग्राउंड</string>
   <string name="morphe_theme_light_secondary_color_summary">लाइट थीम के सर्च फ़ील्ड, बटन और रेज़्ड बॉक्स</string>
   <string name="morphe_theme_logo_title">Reddit लोगो को रंग दें</string>

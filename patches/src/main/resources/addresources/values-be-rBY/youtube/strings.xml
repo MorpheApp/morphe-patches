@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Не ўдалося адкрыць функцыю \"Задаць пытанне\" для гэтага відэа</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Дадаць пункт «Спытаць» у выпадаючае меню</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Дадае пункт «Падсумаваць відэа» у выпадаючае меню стужкі</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Для выкарыстання функцыі \"Задаць пытанне\" патрабуецца ўваход у ўліковы запіс.
-
-У краінах, дзе функцыя \"Задаць пытанне\" недаступная, паказваюцца рэзюме і прапанаваныя пытанні, але ўвесці ўласнае пытанне немагчыма."</string>
   <string name="morphe_ask_summarize_loading">Стварына ў retaльныя вынікі відэа...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Функцыя \"Задаць пытанне\" недаступная для вашага ўліковага запісу або бягучай краіны</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Спампаваць відэа, падкасты або песні з дапамогай старонніх праграм для спампоўкі</string>
   <string name="morphe_download_force_4k_summary">Прапануе спампоўку ў 1440p і 4K, нават калі YouTube вырашае, што гэтая прылада не можа іх прайграваць</string>
+  <string name="morphe_download_audio_language_title">Пераважная мова загрузкі аўдыя</string>
+  <string name="morphe_download_audio_language_summary">Відэа без аўдыядарожкі гэтай мовай захаваюць дарожку па змаўчанні</string>
+  <string name="morphe_download_audio_language_summary_default">Загрузкі захаваюць аўдыядарожку відэа па змаўчанні</string>
+  <string name="morphe_download_audio_language_entry_default">Аўдыядарожка па змаўчанні</string>
   <string name="morphe_download_quality_about_title">1080p недаступна</string>
-  <string name="morphe_download_quality_about_summary">Калі ў загрузках у праграме няма 1080p, увільчыце \"Імітаваць памеры прылады\" ў наладах \"Разнастайнае\"</string>
+  <string name="morphe_download_quality_about_summary">Калі ў загрузках у праграме няма 1080p, уключыце \"Імітацыю памераў прылады\" ў пашырэных наладках</string>
   <string name="morphe_export_download_failed">Не ўдалося экспартаваць відэа</string>
   <string name="morphe_export_download_folder_title">Экспартаваць захаваныя відэа</string>
   <string name="morphe_export_download_folder_summary">"Экспартуйце відэа, захаваныя ў праграме, у памяць вашай прылады з дапамогой выпадаючага меню загрузкі. Націсніце тут, каб змяніць папку экспарту
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">Відэа экспартавана ў %s</string>
   <string name="morphe_export_download_started">Экспартаванне відэа</string>
   <string name="morphe_external_downloader_mark_watched_title">Адзначаць загрузкі як праглянутыя</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Відэа, загружаныя з дапамогай знешняга загрузчыка, дадаюцца ў гісторыю прагляду YouTube</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Відэа, якія вы спампоўваеце, дадаюцца ў вашу гісторыю прагляду YouTube</string>
   <string name="morphe_external_downloader_overlay_button_title">Паказаць кнопку спампоўкі ў накладання плеяра</string>
   <string name="morphe_external_downloader_overlay_button_summary">Паказвае кнопку ў відэаплееры, якая адкрывае ваш знешні загрузчык</string>
   <string name="morphe_external_downloader_quick_audio">Аудыё</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">Не запамінаць цыклаванне відэа</string>
   <string name="morphe_do_not_remember_loop_video_summary">Забароніць захаванне бягучага стану цыклавання відэа для наступных відэа</string>
   <string name="morphe_loop_video_title">Уключыць зацыкліванне відэа</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Паказваць \"Пазначыць як праглянутае\" ў меню</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Дадае пункт у меню відэа ў стужках, які дадае відэа ў вашу гісторыю прагляду без яго запуску</string>
+  <string name="morphe_mark_as_watched_flyout_action">Пазначыць як праглянутае</string>
+  <string name="morphe_mark_as_watched_done">Пазначана як праглянутае</string>
+  <string name="morphe_mark_as_watched_failed">Не ўдалося пазначыць як праглянутае</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Ачысціць чаргу</string>
   <string name="morphe_native_playlist_queue_cleared">Чарга ачышчана</string>
@@ -426,6 +434,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">Уключаць плаўны паўзунок перамоткі</string>
   <string name="morphe_smooth_seekbar_summary">Прагрэс паўзунка перамоткі рухаецца бесперапынна падчас пракрыслоўка відэа, замест таго каб скакаць раз у секунду</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Зоны</string>
+  <string name="morphe_swipe_seek_category_title">Пераматыванне</string>
+  <string name="morphe_swipe_behavior_category_title">Паводзіны</string>
+  <string name="morphe_swipe_overlay_category_title">Накладка</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Адчувальнасць прагортвання яркасці</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Большыя значэнні патрабуюць больш прагортванняў для кожнага кроку яркасці</string>
   <string name="morphe_swipe_change_video_title">Уключаць прагортванне для змены відэа</string>
@@ -565,7 +577,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">Схаваць кнопку \"Галоўная\"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Гэта цалкам схавае панэль навігацыі, уключаючы ўкладку \"Вы\".
 
-Каб атрымаць доступ да Налад, уключыце кнопку Налад праз Агульныя → Панэль інструментаў → Паказаць кнопку Налад"</string>
+Каб атрымаць доступ да Налад, уключыце кнопку Налад праз Навігацыя → Панэль інструментаў → Паказваць кнопку Налад"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Схаваць кропку новага кантэнту</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Схаваць кнопку \"Апавяшчэнні\"</string>
@@ -646,7 +658,6 @@ Second \"item\" text"</string>
 Павінны быць прадстаўлены «cookies субтытраў»"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтытры</string>
-  <string name="morphe_captions_screen_summary">Кіраваць аўтаматычнымі субтытрамі і файлы cookie субтытраў</string>
   <string name="morphe_captions_advanced_title">Пашыраныя</string>
   <string name="morphe_captions_advanced_summary">Параметры кукі і стэнаграмы</string>
   <string name="morphe_captions_languages_title">Мова і пераклад</string>
@@ -657,7 +668,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Паказваць субтытры ў рэжыме „карціна ў карціне“</string>
   <string name="morphe_copy_transcript_title">Капіяваць транскрыпцыю</string>
-  <string name="morphe_copy_transcript_summary">Дадае кнопку ў панэль транскрыпцыі, якая капіюе транскрыпцыю мовай субтытраў</string>
+  <string name="morphe_copy_transcript_summary">Дадае кнопку на панэль транскрыпцыі, якая капіюе транскрыпцыю той мовай, на якой адкрываецца панэль. Зацісніце кнопку, каб змяніць налады і мову адзінкапнаго капіявання</string>
   <string name="morphe_copy_transcript_copied">Транскрыпцыя скапіявана ў буфер абмену</string>
   <string name="morphe_copy_transcript_empty">Транскрыпцыя недаступная</string>
   <string name="morphe_copy_transcript_error">Не ўдалося скапіяваць транскрыпцыю</string>
@@ -665,6 +676,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Дадае пункт \"Скапіяваць транскрыпцыю\" ў меню Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Уключаць часовыя меткі</string>
   <string name="morphe_copy_transcript_timestamps_summary">Кожны радок скапіяванай транскрыпцыі пачынаецца з часу</string>
+  <string name="morphe_copy_transcript_chapters_title">Уключаць раздзелы</string>
+  <string name="morphe_copy_transcript_chapters_summary">У скапіяванай транскрыпцыі перад радкамі кожнага раздзела пазначаны яго загаловак</string>
+  <string name="morphe_copy_transcript_language_title">Мова</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Пераважная мова субтытраў</string>
   <string name="morphe_preferred_caption_language_summary">Аўтаматычна выбірае мову субтытраў для кожнага відэа</string>
@@ -790,7 +804,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Каментары</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Адключыць аўтаматычнае абнаўленне стужкі</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Запабігае аўтаматычнаму абнаўленню стужак пасля таго, як яны састарэюць</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Забягае аўтаматычнае абнаўленне стужкі \"Галоўная\" і \"Падпіскі\" пасля таго, як яны састарэюць</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Адключыць абнаўленне стужкі кнопкай \"Галоўная\"</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Забараняе абнаўленне галоўнай стужкі пры двойным націсканні на кнопку \"Галоўная\". Стужка проста пракручваецца ўверх</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +955,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Хаваць прамыя трансляцыі</string>
   <string name="morphe_hide_live_streams_summary">Хавае відэа, якія ідуць у прамым эфіры зараз, у стужцы галоўнай старонкі і выніках пошуку</string>
   <string name="morphe_hide_medical_panels_title">Схаваць медыцынскія панэлі</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Схаваць відэа \"Толькі для ўдзельнікаў\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Схаваць відэа з пазначкай \"Толькі для ўдзельнікаў\" спонсорства канала ў стужках, на старонках каналаў і ў павязаных відэа, а таксама кнопку \"Толькі для ўдзельнікаў\" у панэлі фільтраў канала</string>
   <string name="morphe_hide_mix_playlists_title">Схаваць мікс-плэйлісты</string>
   <string name="morphe_hide_movies_section_title">Схаваць раздзел з фільмамі</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1028,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Схаваць кнопку «Далучыцца»</string>
   <string name="morphe_hide_links_preview_title">Схаваць папярэдны прагляд спасылак</string>
   <string name="morphe_hide_links_preview_summary">Схаваць клікальныя вэб-спасылкі ў загалоўку канала</string>
-  <string name="morphe_hide_members_only_chip_title">Схаваць плашку \"Толькі для ўдзельнікаў\"</string>
-  <string name="morphe_hide_members_only_chip_summary">Хавае чып \"Толькі для удзельнікаў\" у панэлі фільтраў канала і выбірае чып \"Публічныя\"</string>
   <string name="morphe_hide_members_shelf_title">Схаваць паліцу ўдзельнікаў</string>
   <string name="morphe_hide_members_shelf_summary">Схаваць спіс удзельнікаў канала</string>
   <string name="morphe_hide_posts_shelf_title">Схаваць паліцу пастоў</string>
@@ -1671,6 +1686,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">Мінімалістычны</string>
   <string name="morphe_video_action_bar_layout_entry_4">Класічны двухрадоўны</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Абмежаванне: класічныя макеты вяртаюцца да старой накладкі «Больш відэа»</string>
+  <string name="morphe_show_full_video_title_title">Паказваць поўны загаловак відэа</string>
+  <string name="morphe_show_full_video_title_summary">Паказвае доўгія загалоўкі відэа пад плеярам у два радкі замест аднаго</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Калі вы нядаўна змянілі даныя для ўваходу ў свой уліковы запіс, выдаліце і паўторна ўсталюйце MicroG</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1808,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">Паведамленні Morphe, такія як пацверджанне кнопкі плэера, паказваюцца ў snackbar YouTube замест ўсплывальнага акна</string>
   <string name="morphe_restore_old_settings_menus_title">Аднавіць стары экран налад YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Панэль перамоткі</string>
+  <string name="morphe_seekbar_screen_summary">Настройце выгляд і паводзіны палоскі прагрэсу відэа</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Кіраванне свайпамі</string>
+  <string name="morphe_swipe_controls_screen_summary">Праводзіце па відэапрайгравальніку, каб змяніць яскравасць, гучнасць і хуткасць або каб пераматываць</string>
+  <string name="morphe_gestures_screen_title">Жэсты</string>
+  <string name="morphe_video_speed_category_title">Хуткасць прайгравання</string>
+  <string name="morphe_player_fullscreen_category_title">Поўны экран</string>
+  <string name="morphe_player_autoplay_category_title">Аўтапрайграванне і цыкл</string>
+  <string name="morphe_player_background_category_title">Фонавае прайграванне</string>
+  <string name="morphe_player_end_screen_category_title">Экран завяршэння</string>
+  <string name="morphe_player_components_category_title">Кампаненты плеера</string>
+  <string name="morphe_feed_thumbnails_category_title">Мініатюры</string>
+  <string name="morphe_feed_video_menu_category_title">Відэаменю</string>
+  <string name="morphe_feed_posts_category_title">Посты</string>
+  <string name="morphe_feed_playlists_category_title">Плейлісты</string>
   <string name="morphe_shorts_player_screen_title">Прайгравальнік Shorts</string>
   <string name="morphe_shorts_player_screen_summary">Выбірайце, якія кампаненты будуць адлюстроўвацца ў плееры Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

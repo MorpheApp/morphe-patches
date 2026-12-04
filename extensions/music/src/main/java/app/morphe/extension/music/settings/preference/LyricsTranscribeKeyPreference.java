@@ -15,7 +15,6 @@ import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -121,22 +120,17 @@ public class LyricsTranscribeKeyPreference extends Preference {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        final Button getKeyButton = CustomDialog.createButton(context, null,
+        final Button getKeyButton = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
-                () -> ThemedInput.openInBrowser(context, DASHBOARD_URL, "QuickLRC dashboard button"),
-                false, false);
+                () -> ThemedInput.openInBrowser(context, DASHBOARD_URL, "QuickLRC dashboard button"));
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
         getKeyParams.topMargin = Dim.dp12;
         content.addView(getKeyButton, getKeyParams);
 
-        final Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_music_lyrics_transcribe_key_title"),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_transcribe_key_title"))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     final String key = keyInput.getText().toString().trim();
                     if (key.isEmpty()) {
                         // Saving nothing clears it, which is also what the reset button does.
@@ -158,20 +152,17 @@ public class LyricsTranscribeKeyPreference extends Preference {
                             onSaved.run();
                         }
                     });
-                },
-                null,
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     Settings.LYRICS_TRANSCRIBE_KEY.resetToDefault();
                     keyInput.setText("");
                     Utils.showToastShort(str("morphe_music_lyrics_transcribe_key_cleared"));
-                },
-                false
-        );
+                })
+                .keepOpenOnNeutralClick()
+                .build();
 
-        final Dialog dialog = dialogPair.first;
-        final LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        final Dialog dialog = customDialog.getDialog();
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

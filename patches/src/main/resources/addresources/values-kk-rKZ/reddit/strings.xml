@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Шеттері толық дөңгелек</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Шеттері дөңгеленген</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Іздеу түймесі</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Іздеу — телефондарда навигациялық жолақтың жанындағы дөңгелек батырма. Оны жолақтың ішіне қою үшін «Навигациялық жолақты өңдеу» бөлімінде «Іздеуді» қосыңыз</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Іздеу — навигациялық жолақтың жанындағы немесе планшеттердегі бүйірлік панельдің астындағы дөңгелек батырма. Оны жолақтың ішіне қою үшін «Навигациялық жолақты өңдеу» бөлімінде «Іздеуді» қосыңыз</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Іздеу Басты беттің жоғарғы жағында орналасқан</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Іздеу</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Таңбаларды көрсету</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Әдепкі</string>
   <string name="morphe_view_count_entry_show">Көрсету</string>
   <string name="morphe_view_count_entry_hide">Жасыру</string>
+  <string name="morphe_hide_feed_post_username_title">Ленталардағы пайдаланушы есімдерін жасыру</string>
+  <string name="morphe_hide_feed_post_username_summary">Ленталардағы жазбалардың тақырыбында пайдаланушы есімін және жазбаның жарияланған уақытын жасырады</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Ленталардағы пайдаланушы аватарларын жасыру</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Ленталардағы жазбалардың тақырыбында пайдаланушы аватарын жасырады</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Лентада subreddit белгішелерін жасыру</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Лентадағы жазбалардың тақырыбында subreddit белгішесін жасырады</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Лентада модератор белгілерін жасыру</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Лентадағы жазбалардың тақырыбында модератор және әкім белгілерін жасырады</string>
+  <string name="morphe_hide_feed_post_header_title">Subreddit ленталарында жазбаның жоғарғы бөлігін жасыру</string>
+  <string name="morphe_hide_feed_post_header_summary">Subreddit ленталарындағы сияқты, авторы көрсетілген жазбалардың мәзір батырмасын қоса алғанда, бүкіл жоғарғы бөлігін жасырады</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Сыйлық түймесін жасыру</string>
   <string name="morphe_hide_post_award_button_summary">Жазбалар мен пікірлердегі «Сыйлық» батырмасын жасырады</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Толық экранды жауап</string>
   <string name="morphe_full_screen_reply_summary">Жауаптар сіз жауап беріп жатқан пікірімді көрсететін ескі толық экранды редакторда ашылады. Пікірдің tamamын дәйексөз ретінде келтіру үшін оның астындағы \"Дәйексөз\" батырмасын басыңыз немесе оның бір бөлігін таңдап, соны дәйексөз ретінде пайдаланыңыз. Онда кескінді қию мүмкіндігі жоқ</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Қайта жариялау батырмасы арқылы жүктеу</string>
-  <string name="morphe_repost_button_download_summary">Жазбалардың төменгі жағындағы Қайта жариялау батырмасы бір түрту арқылы суретті, бейнені немесе галерея элементін жүктейді. Қайта жариялау әлі де «Бөлісу» мәзірінде бар</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Бірінші жылдам батырма</string>
+  <string name="morphe_quick_button_1_summary">Пікір батырмасынан кейінгі екі батырманың біріншісі, ол қолданбадағы Қайта жариялау батырмасы</string>
+  <string name="morphe_quick_button_2_title">Екінші жылдам батырма</string>
+  <string name="morphe_quick_button_2_summary">Пікір батырмасынан кейінгі екі батырманың екіншісі, ол қолданбадағы Бөлісу батырмасы</string>
+  <string name="morphe_quick_button_entry_none">Жоқ (жасыру)</string>
+  <string name="morphe_quick_button_entry_repost">Қайта жариялау</string>
+  <string name="morphe_quick_button_entry_share">Бөлісу</string>
+  <string name="morphe_quick_button_entry_download">Жүктеу</string>
+  <string name="morphe_quick_button_entry_copy_link">Сілтемені көшіру</string>
+  <string name="morphe_quick_button_entry_copy_text">Мәтінді көшіру</string>
+  <string name="morphe_quick_button_entry_award">Марапаттау</string>
+  <string name="morphe_quick_button_entry_save">Сақтау</string>
+  <string name="morphe_quick_button_entry_follow">Жазбаны бақылау</string>
+  <string name="morphe_quick_button_entry_hide">Жасыру</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншот терезесін өшіру</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасағанда пайда болатын терезені өшіреді</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ жазбаны ашқанда ересектерге арналған мазмұн туралы ескертуді автоматты түрде қабылдайды. Reddit баптауларында ересектерге арналған мазмұн қосу қажет</string>
   <string name="morphe_remove_notification_dialog_title">Хабарлама ұсынысы диалогын жою</string>
   <string name="morphe_remove_notification_dialog_summary">Subreddit-ке кірген кезде хабарлама ұсынысы диалогын автоматты түрде жабады</string>
+  <string name="morphe_permanently_disable_nsfw_title">NSFW мазмұнын біржола өшіру</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Барлық аккаунттар мен анонимді браузинг үшін NSFW мазмұнын және NSFW іздеу нәтижелерін өшіреді. Бұл әрекетті қайтару мүмкін емес</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Барлық аккаунттар мен анонимді браузинг үшін NSFW мазмұны және NSFW іздеу нәтижелері өшіріледі.
+
+Бұны қолданбада өшіру мүмкін емес. Тек қолданба деректерін тазалау арқылы қайтаруға болады."</string>
+  <string name="morphe_nsfw_blocked_title">NSFW мазмұны біржола өшірілді</string>
+  <string name="morphe_nsfw_blocked_message">NSFW мазмұны біржола өшірілгендіктен, бұл мазмұн қолжетімсіз.</string>
   <string name="morphe_remove_nsfw_dialog_title">NSFW ескерту диалогын жою</string>
   <string name="morphe_remove_nsfw_dialog_summary">Subreddit-ке кірген кезде NSFW контент ескертуін автоматты түрде қабылдайды</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Негізгі)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Екінші)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Үшінші)</string>
+  <string name="morphe_theme_wallpaper_title">Тұсқағаз түстерін қолдану</string>
+  <string name="morphe_theme_wallpaper_summary_off">Фондар мен акценттік түсті тұсқағазыңыздағы түстерге сәйкестендіріңіз</string>
+  <string name="morphe_theme_wallpaper_summary_on">Тақырып түстері тұсқағазыңызға сәйкес келеді</string>
+  <string name="morphe_theme_wallpaper_applied">Тақырып тұсқағаз түстеріне орнатылды</string>
+  <string name="morphe_theme_material_you_strength_title">Material You түсінің қарқындылығы</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Ашық</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Орташа</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Ашық-жарық</string>
   <string name="morphe_theme_entry_dark_pink">Қою қызғылт</string>
   <string name="morphe_theme_entry_dark_blue">Қою көк</string>
   <string name="morphe_theme_entry_dark_green">Қою жасыл</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Ашық қызғылт сары</string>
   <string name="morphe_theme_entry_light_red">Ашық қызыл</string>
   <string name="morphe_theme_accent_title">Акценттік түс</string>
+  <string name="morphe_theme_accent_summary">Сілтемелер, ерекшелеулер, дауыстар және толтырылған түймелер</string>
   <string name="morphe_theme_accent_color_title">Жеке accent түсі</string>
   <string name="morphe_theme_accent_color_summary">Сілтемелердің, ерекшелеулердің, дауыс беру қызғылт сары түсінің және толтырылған батырмалардың түсі</string>
-  <string name="morphe_theme_dark_title">Қараңғы тақырыптың фоны</string>
+  <string name="morphe_theme_dark_title">Қараңғы тақырып: негізгі фон</string>
+  <string name="morphe_theme_dark_summary">Ленталардың, жазбалардың және пікірлердің артында</string>
   <string name="morphe_theme_dark_color_title">Теңшелетін қою фон</string>
   <string name="morphe_theme_dark_color_summary">Қою тақырыптың фон түсі</string>
-  <string name="morphe_theme_dark_secondary_title">Қою тақырыптың қосалқы фоны</string>
+  <string name="morphe_theme_dark_secondary_title">Қараңғы тақырып: қораптар мен түймелер</string>
+  <string name="morphe_theme_dark_secondary_summary">Іздеу өрісі, түймелер, карталар және басқа көтерілген қораптар</string>
   <string name="morphe_theme_dark_secondary_color_title">Теңшелетін қою қосалқы фон</string>
   <string name="morphe_theme_dark_secondary_color_summary">Қою тақырыптың іздеу өрісі, батырмалары және көтерілген қораптары</string>
-  <string name="morphe_theme_light_title">Ашық тақырып фоны</string>
+  <string name="morphe_theme_light_title">Ашық тақырып: негізгі фон</string>
+  <string name="morphe_theme_light_summary">Та feeds, жазбалар және пікірлердің артында</string>
   <string name="morphe_theme_light_color_title">Теңшелетін ашық фон</string>
   <string name="morphe_theme_light_color_summary">Ашық тақырыптың фон түсі</string>
-  <string name="morphe_theme_light_secondary_title">Ашық тақырыптың қосалқы фоны</string>
+  <string name="morphe_theme_light_secondary_title">Жарық тақырып: қораптар мен түймелер</string>
+  <string name="morphe_theme_light_secondary_summary">Іздеу өрісі, түймелер, карталар және басқа көтерілген қораптар</string>
   <string name="morphe_theme_light_secondary_color_title">Теңшелетін ашық қосалқы фон</string>
   <string name="morphe_theme_light_secondary_color_summary">Жарық тақырыптың іздеу өрісі, батырмалары және көтерілген қораптары</string>
   <string name="morphe_theme_logo_title">Reddit логотипін бояңыз</string>

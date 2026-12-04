@@ -42,6 +42,14 @@ public class ChaptersHookPatch {
     }
 
     /**
+     * @return The chapters of the video that is playing, or null if it has none.
+     */
+    @Nullable
+    public static TimelineMarker[] getChapterMarkers() {
+        return chapterMarkers;
+    }
+
+    /**
      * Injection point.
      */
     public static void newVideoLoaded(@Nullable String videoId) {

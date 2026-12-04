@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">לקוח ברירת מחדל</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">השתמש ב-QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">השתמש ב-QuackJS במקום ב-yt-dlp-ejs (WebView) עבור ביטול ערפול</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">סקריפטלטים של מנוע JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"קוד JavaScript שרץ במנוע ה-JavaScript של WebView (V8), לפני טעינת ה-JavaScript של הנגן
+
+המנוע מבצע דה-אובפוסקציה רק לזרמי הווידאו של לקוחות שדורשים זאת"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">הסקריפטלטים של מנוע JavaScript נכשלו: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">סקריפטים של דפי אתר</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"קוד JavaScript שרץ בדף האתר שבו לקוחות Web ו-Mobile Web פותחים כדי לקבל את הפעלת הזרמת הווידאו, כאשר הדף מתחיל להיטען
+
+שגיאה עלולה להפסיק את הזרמות הווידאו של לקוחות אלה"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// רץ פעם אחת בכל דף, כאשר הדף מתחיל להיטען, לפני נגן הדף
+// שגיאה מוצגת בהודעת toast. הפעל מחדש את האפליקציה לאחר שינוי
+
+// הגדר ערך לפני שנגן הדף קורא אותו
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// עטוף פונקציה של הדף, כגון בקשות הרשת שלו
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// שנה את הנתונים שהדף קורא
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// הרץ קוד ברגע שהדף נטען. console.error מוצג ביומן הניפוי
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">סקריפטים של דף אתר נכשלו: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">כניסה ל-Android VR</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" דורש כניסה נפרדת. הקש כאן כדי להמשיך</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">בחר אילו כפתורים יופיעו בסרגל הניווט התחתון</string>
   <string name="morphe_toolbar_screen_title">סרגל כלים</string>
   <string name="morphe_toolbar_screen_summary">בחר אילו רכיבים יופיעו בסרגל הכלים</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">תוכן</string>
+  <string name="morphe_settings_group_playback_title">השמעה</string>
+  <string name="morphe_settings_group_integrations_title">אינטגרציות</string>
+  <string name="morphe_settings_group_app_title">אפליקציה</string>
+  <string name="morphe_comments_screen_title">תגובות</string>
+  <string name="morphe_feed_screen_title">פיד</string>
+  <string name="morphe_player_screen_title">נגן</string>
+  <string name="morphe_video_screen_title">סרטון</string>
+  <string name="morphe_general_title">כללי</string>
+  <string name="morphe_navigation_screen_title">ניווט</string>
+  <string name="morphe_privacy_screen_title">פרטיות &amp; קישורים</string>
+  <string name="morphe_morphe_settings_screen_title">הגדרות &amp; גיבוי</string>
+  <string name="morphe_settings_search_bar_title">הצג סרגל חיפוש בהגדרות</string>
+  <string name="morphe_settings_search_bar_summary">מסך ההגדרות מציג סרגל חיפוש עם כפתורי שפה ואודות, במקום את שם ההגדרות וכפתור חיפוש</string>
+  <string name="morphe_video_quality_category_title">איכות</string>
+  <string name="morphe_video_audio_category_title">שמע</string>
+  <string name="morphe_video_picture_category_title">תמונה</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">שנייה אחת</string>
   <string name="morphe_duration_2s">2 שניות</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">מינויים</string>
   <string name="morphe_change_start_page_title">דף התחלה</string>
   <string name="morphe_action_buttons_screen_title">לחצני פעולה</string>
-  <string name="morphe_comments_screen_title">תגובות</string>
-  <string name="morphe_feed_screen_title">פיד</string>
   <string name="morphe_flyout_menu_screen_title">תפריט נשלף</string>
-  <string name="morphe_general_title">כללי</string>
   <string name="morphe_miniplayer_screen_title">מיני-נגן</string>
-  <string name="morphe_player_screen_title">נגן</string>
-  <string name="morphe_video_screen_title">סרטון</string>
   <string name="morphe_appearance_title">מראה</string>
   <string name="morphe_cancel">בטל</string>
   <string name="morphe_comments_screen_summary">בחר אילו רכיבים יופיעו בסעיף התגובות</string>

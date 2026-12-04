@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">As extremidades são totalmente arredondadas</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">As extremidades têm cantos arredondados</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Botão Pesquisar</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">A Pesquisa é um botão redondo ao lado da barra de navegação em telefones. Para colocá-la dentro da barra, adicione Pesquisa em Editar barra de navegação</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">A Pesquisa é um botão redondo ao lado da barra de navegação ou abaixo da barra lateral em tablets. Para colocá-la na barra, adicione Pesquisa em Editar barra de navegação</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Pesquisar fica no topo da Página Inicial</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Procurar</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostrar rótulos</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Padrão</string>
   <string name="morphe_view_count_entry_show">Mostrar</string>
   <string name="morphe_view_count_entry_hide">Ocultar</string>
+  <string name="morphe_hide_feed_post_username_title">Ocultar nomes de usuário nos feeds</string>
+  <string name="morphe_hide_feed_post_username_summary">Oculta o nome de usuário e a idade da postagem no cabeçalho de postagens nos feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Ocultar avatares de usuário nos feeds</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Oculta o avatar do usuário no cabeçalho de postagens nos feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Ocultar ícones de subreddit nos feeds</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Oculta o ícone do subreddit no cabeçalho das postagens nos feeds</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Ocultar emblemas de mod nos feeds</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Oculta emblemas de moderadores e administradores no cabeçalho das postagens nos feeds</string>
+  <string name="morphe_hide_feed_post_header_title">Ocultar cabeçalho da publicação nos feeds de subreddits</string>
+  <string name="morphe_hide_feed_post_header_summary">Oculta todo o cabeçalho, incluindo o botão de menu, de publicações que mostram o autor, como nos feeds de subreddits</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Ocultar botão Prêmio </string>
   <string name="morphe_hide_post_award_button_summary">Oculta o botão Prêmio em posts e comentários</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Resposta em tela cheia</string>
   <string name="morphe_full_screen_reply_summary">As respostas abrem no editor de tela cheia antigo, que mostra o comentário ao qual você está respondendo. Toque em Citar abaixo dele para citar o comentário inteiro, ou selecione parte dele para citar. O corte de imagem não está disponível lá</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Downloads do botão Repostar</string>
-  <string name="morphe_repost_button_download_summary">O botão Repostar abaixo das postagens faz o download da imagem, vídeo ou item da galeria com um toque. O Repostar ainda está no menu Compartilhar</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Primeiro botão rápido</string>
+  <string name="morphe_quick_button_1_summary">O primeiro dos dois botões após o botão de comentário, que é o Repostar no app</string>
+  <string name="morphe_quick_button_2_title">Segundo botão rápido</string>
+  <string name="morphe_quick_button_2_summary">O segundo dos dois botões após o botão de comentário, que é o Compartilhar no app</string>
+  <string name="morphe_quick_button_entry_none">Nenhum (ocultar)</string>
+  <string name="morphe_quick_button_entry_repost">Republicar</string>
+  <string name="morphe_quick_button_entry_share">Compartilhar</string>
+  <string name="morphe_quick_button_entry_download">Baixar</string>
+  <string name="morphe_quick_button_entry_copy_link">Copiar link</string>
+  <string name="morphe_quick_button_entry_copy_text">Copiar texto</string>
+  <string name="morphe_quick_button_entry_award">Premiar</string>
+  <string name="morphe_quick_button_entry_save">Salvar</string>
+  <string name="morphe_quick_button_entry_follow">Seguir publicação</string>
+  <string name="morphe_quick_button_entry_hide">Ocultar</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desabilitar popup de captura de tela</string>
   <string name="morphe_disable_screenshot_popup_summary">Desabilita o popup que aparece ao tirar uma captura de tela</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Aceita automaticamente o aviso de conteúdo adulto ao abrir um post 18+. Requer que o conteúdo adulto esteja habilitado nas configurações do Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Remover diálogo de sugestão de notificação</string>
   <string name="morphe_remove_notification_dialog_summary">Fecha automaticamente a caixa de diálogo de sugestão de notificação ao visitar um subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Desativar permanentemente conteúdo NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Desativa o conteúdo NSFW e os resultados de pesquisa NSFW para todas as contas e navegação anônima. Isso não pode ser desfeito</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"O conteúdo NSFW e os resultados de pesquisa NSFW serão desativados para todas as contas e navegação anônima.
+
+Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do aplicativo desfaz essa ação."</string>
+  <string name="morphe_nsfw_blocked_title">Conteúdo NSFW desativado permanentemente</string>
+  <string name="morphe_nsfw_blocked_message">Este conteúdo está indisponível porque o conteúdo NSFW está desativado permanentemente.</string>
   <string name="morphe_remove_nsfw_dialog_title">Remover diálogo de aviso NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Aceita automaticamente o aviso de conteúdo NSFW ao visitar um subreddit</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (Primário)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (Secundário)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (Terciário)</string>
+  <string name="morphe_theme_wallpaper_title">Usar cores do papel de parede</string>
+  <string name="morphe_theme_wallpaper_summary_off">Defina os planos de fundo e a cor de destaque para cores do seu papel de parede</string>
+  <string name="morphe_theme_wallpaper_summary_on">As cores do tema seguem o seu papel de parede</string>
+  <string name="morphe_theme_wallpaper_applied">Tema definido para as cores do seu papel de parede</string>
+  <string name="morphe_theme_material_you_strength_title">Intensidade de cor do Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Claro</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Médio</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Vívido</string>
   <string name="morphe_theme_entry_dark_pink">Rosa escuro</string>
   <string name="morphe_theme_entry_dark_blue">Azul escuro</string>
   <string name="morphe_theme_entry_dark_green">Verde escuro</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Laranja claro</string>
   <string name="morphe_theme_entry_light_red">Vermelho claro</string>
   <string name="morphe_theme_accent_title">Cor de destaque</string>
+  <string name="morphe_theme_accent_summary">Links, destaques, votos positivos e botões preenchidos</string>
   <string name="morphe_theme_accent_color_title">Cor de destaque personalizada</string>
   <string name="morphe_theme_accent_color_summary">Cor de links, destaques, de votos positivos em laranja e de botões preenchidos</string>
-  <string name="morphe_theme_dark_title">Fundo do tema escuro</string>
+  <string name="morphe_theme_dark_title">Tema escuro: fundo principal</string>
+  <string name="morphe_theme_dark_summary">Atrás de feeds, publicações e comentários</string>
   <string name="morphe_theme_dark_color_title">Fundo escuro personalizado</string>
   <string name="morphe_theme_dark_color_summary">Cor de fundo do tema escuro</string>
-  <string name="morphe_theme_dark_secondary_title">Fundo secundário do tema escuro</string>
+  <string name="morphe_theme_dark_secondary_title">Tema escuro: caixas e botões</string>
+  <string name="morphe_theme_dark_secondary_summary">Campo de busca, botões, cartões e outras caixas elevadas</string>
   <string name="morphe_theme_dark_secondary_color_title">Fundo escuro secundário personalizado</string>
   <string name="morphe_theme_dark_secondary_color_summary">Campo de busca, botões e caixas elevadas do tema escuro</string>
-  <string name="morphe_theme_light_title">Fundo do tema claro</string>
+  <string name="morphe_theme_light_title">Tema claro: plano de fundo principal</string>
+  <string name="morphe_theme_light_summary">Atrás de feeds, posts e comentários</string>
   <string name="morphe_theme_light_color_title">Fundo claro personalizado</string>
   <string name="morphe_theme_light_color_summary">Cor de fundo do tema claro</string>
-  <string name="morphe_theme_light_secondary_title">Fundo secundário do tema claro</string>
+  <string name="morphe_theme_light_secondary_title">Tema claro: caixas e botões</string>
+  <string name="morphe_theme_light_secondary_summary">Campo de pesquisa, botões, cartões e outras caixas elevadas</string>
   <string name="morphe_theme_light_secondary_color_title">Fundo claro secundário personalizado</string>
   <string name="morphe_theme_light_secondary_color_summary">Campo de pesquisa, botões e caixas elevadas do tema claro</string>
   <string name="morphe_theme_logo_title">Cor do logo do Reddit</string>
@@ -530,7 +574,7 @@ Second \"item\" text"</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Barra lateral</string>
   <string name="morphe_screen_filters_title">Filtros</string>
-  <string name="morphe_about_summary">Versão do patch e links oficiais</string>
+  <string name="morphe_about_summary">Versão das modificações  e links oficiais</string>
   <string name="morphe_ads_screen_summary">Anúncios do feed e de comentários</string>
   <string name="morphe_app_downgrade_dialog_message">"Esta instalação do Reddit foi rebaixada de &lt;b&gt;%1$s&lt;/b&gt; para &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;

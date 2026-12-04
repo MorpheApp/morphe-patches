@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Activează comutarea audio/video</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Încearcă să comute între versiunea audio și videoclipul muzical oficial</string>
-  <string name="morphe_music_audio_video_switch_no_video">Nu a fost găsit niciun videoclip muzical pentru această piesă</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Nu a fost găsită nicio piesă pentru acest videoclip muzical</string>
   <string name="morphe_music_auto_song_version_title">Redu întotdeauna versiunea melodiei</string>
   <string name="morphe_music_auto_song_version_summary">Înlocuiește videoclipurile muzicale oficiale din coadă cu melodia corespunzătoare. Necesită ca setarea aplicației „Nu reda videoclipuri muzicale” să fie activată. Piesele fără o potrivire exactă rămân neschimbate</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Folder de export: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Afișează butonul Loop în locul butonului Shuffle în notificarea media și pe ecranul de blocare</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Versuri</string>
+  <string name="morphe_advanced_screen_title">Avansat</string>
   <string name="morphe_music_app_language_title">Limba YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Limba sistemului</string>
   <string name="morphe_music_app_language_summary_unsupported">Necesită Android 13 sau o versiune ulterioară</string>
@@ -157,7 +158,7 @@ Folder de export: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ascunde eticheta „Obține Music Premium”</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ascunde promoțiile Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ascunde comutatorul Audio / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ascunde raftul „Cere muzică”</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Ascunde butonul de descărcare din emisiunea de podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Ascunde raftul Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Ascunde bara de filtre</string>
@@ -168,11 +169,12 @@ Folder de export: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panou versuri</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ascunde raftul „New from”</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ascunde rafturile listelor de redare</string>
-  <string name="morphe_music_hide_repeat_button_title">Ascunde butonul Repetare</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ascunde butonul Aleatoriu</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ascunde raftul „Speed dial”</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ascunde secțiunea „Vă poate plăcea și”</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ascunde raftul „Descărcările tale”</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ascunde comutatorul Audio / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Ascunde butonul Repetare</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ascunde butonul Aleatoriu</string>
   <string name="morphe_music_hide_comments_context_title">Ascunde mesajul de context</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Estompare încrucișată</string>
@@ -277,6 +279,9 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_ab_loop_toast_start">Începutul buclei a fost setat la %s</string>
   <string name="morphe_music_ab_loop_toast_end">Sfârșitul buclei a fost setat la %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Buclă ștersă</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Fără mixaj automat</string>
+  <string name="morphe_music_no_automatic_mix_summary">Redă o singură piesă în detrimentul pornirii unui mix. Mixajul va fi redat ulterior doar dacă redarea automată este activată</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Acțiune la atingerea unei melodii din lista de redare</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Redă lista de redare</string>
@@ -1024,7 +1029,6 @@ Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni 
   <string name="morphe_music_crossfade_setup_dialog_title">Configurare crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade necesită patch-ul \"Spoof video streams\". Patchuieți aplicația din nou cu acesta inclus.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Afișează piesa redată pe profilul tău de Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence afișează piesa redată pe profilul tău de Discord
 
  Dacă aplicația Discord este instalată pe acest dispozitiv, aceasta afișează piesa pe contul în care este autentificată. În caz contrar, autentifică-te cu contul tău de Discord
@@ -1062,10 +1066,30 @@ Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni 
   <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animarea fluidă a cuvintelor sincronizate</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Evidențiază fiecare cuvânt cu o trecere soft, strălucire și o ușoară ridicare în momentul în care este cântat. Dezactivează pentru a economisi bateria sau pentru o afișare rapidă pe dispozitivele mai lente</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Redu pe YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Căutare pe YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Nu a fost găsit pe YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Nu a fost găsit niciun link Spotify</string>
+  <string name="morphe_music_open_music_links_share_label">Redu pe YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Se caută pe YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Nu a fost găsit pe YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Nu a fost găsit niciun link Spotify, Apple Music sau Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Căutare în fundal</string>
+  <string name="morphe_music_background_audio_video_search_summary">Caută cealaltă versiune a fiecărei piese în timp ce aceasta este redată, astfel încât comutarea să fie mai rapidă, iar un punct de pe comutator să indice că a fost găsit un videoclip muzical. Consumă mai multe date și baterie</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Căutare doar prin Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Căutarea în fundal este suspendată pe datele mobile. Atingerea comutatorului va efectua totuși căutarea</string>
+  <string name="morphe_music_audio_video_switch_versions">Alege o versiune</string>
+  <string name="morphe_music_audio_video_switch_search_again">Caută din nou</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Afișează videoclipul curent</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Nu s-au putut schimba versiunile în coada curentă</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Control inteligent al intensității sonore</string>
+  <string name="morphe_music_smart_loudness_summary">Adaugă controlul inteligent al intensității sonore în meniul playerului pentru a modifica ținta de intensitate. Nu are niciun efect în timpul streaming-ului către o difuzor Sonos sau cu normalizarea intensității sonore dezactivată</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Ținta de intensitate sonoră</string>
+  <string name="morphe_music_smart_loudness_max_gain">Boost maxim</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Un boost peste +3 dB poate produce distorsiuni. Boost-ul maxim actual este de +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reducerea automată a distorsiunilor</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limitează boost-ul la +2 dB. Un boost mai ridicat fără această setare trebuie confirmat</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Să boosteze melodiile liniștite până la +%1$d dB? Părțile zgomotoase sunt comprimate, iar Crossfade limitează suprapunerea melodiilor, însă audio-ul poate prezenta în continuare clipping și distorsiuni.</string>
 </resources>

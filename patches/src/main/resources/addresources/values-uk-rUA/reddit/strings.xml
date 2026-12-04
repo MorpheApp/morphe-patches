@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -65,8 +67,8 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Залишає нижню панель навігації видимою під час прокручування</string>
-  <string name="morphe_swipe_bottom_bar_title">Проведіть по панелі, щоб змінити видимість</string>
-  <string name="morphe_swipe_bottom_bar_summary">Проведіть вниз по нижній панелі навігації, щоб вона приховувалася під час прокручування, або проведіть вгору, щоб вона залишалася видимою</string>
+  <string name="morphe_swipe_bottom_bar_title">Жест по панелі для зміни видимості</string>
+  <string name="morphe_swipe_bottom_bar_summary">Жест униз по нижній панелі навігації дозволяє їй ховатися під час прокручування, а жест угору утримує її видимою</string>
   <string name="morphe_swipe_bottom_bar_pinned_toast">Панель навігації залишається видимою під час прокручування</string>
   <string name="morphe_swipe_bottom_bar_unpinned_toast">Панель навігації приховується під час прокручування</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
@@ -180,7 +182,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Краї повністю круглі</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Краї мають закруглені кути</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Кнопка \"Пошук\"</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Пошук - це кругла кнопка поруч із панеллю навігації на телефонах. Щоб помістити її всередину панелі, додайте \"Пошук\" у розділі \"Редагувати панель навігації\"</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Пошук - це кругла кнопка поруч із панеллю навігації або під бічною панеллю на планшетах. Щоб помістити її всередину панелі, додайте \"Пошук\" у розділі \"Редагувати панель навігації\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пошук угорі головного екрана</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Пошук</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показувати підписи</string>
@@ -219,7 +221,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_invalid">Недійсний регулярний вираз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимальна висота медіа в стрічці</string>
-  <string name="morphe_feed_media_max_height_summary">Максимальна висота зображень, відео та галерей у стрічці, як кратне їхньої ширини. Вищі медіа обрізаються. 1.33 це типове значення Reddit</string>
+  <string name="morphe_feed_media_max_height_summary">Максимальна висота зображень, відео та галерей у стрічці, як кратне їхньої ширини. Вищі медіа обрізаються. Типове значення Reddit: 1.33</string>
   <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
   <string name="morphe_hide_join_conversation_button_title">Приховати кнопку \"Переглянути обговорення\"</string>
   <string name="morphe_hide_join_conversation_button_summary">Приховує кнопку \"Переглянути обговорення\" внизу переглядача медіа</string>
@@ -311,6 +313,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">Типово</string>
   <string name="morphe_view_count_entry_show">Показати</string>
   <string name="morphe_view_count_entry_hide">Приховати</string>
+  <string name="morphe_hide_feed_post_username_title">Приховати імена користувачів у стрічках</string>
+  <string name="morphe_hide_feed_post_username_summary">Приховує ім\'я користувача та час публікації в заголовку дописів у стрічках</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Приховати аватари користувачів у стрічках</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Приховує аватар користувача в заголовку дописів у стрічках</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Приховати значки сабреддітів у стрічках</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Приховує значок сабреддіту в заголовку дописів у стрічках</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Приховати значки модераторів у стрічках</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Приховує значки модераторів та адміністраторів у заголовку дописів у стрічках</string>
+  <string name="morphe_hide_feed_post_header_title">Приховати заголовок допису в стрічках сабреддітів</string>
+  <string name="morphe_hide_feed_post_header_summary">Приховує весь заголовок, включно з кнопкою меню, у дописів, які показують автора, наприклад у стрічках сабреддітів</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Приховати кнопку \"Нагорода\"</string>
   <string name="morphe_hide_post_award_button_summary">Приховує кнопку \"Нагорода\" в дописах і коментарях</string>
@@ -336,9 +348,21 @@ Second \"item\" text"</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Повноекранна відповідь</string>
   <string name="morphe_full_screen_reply_summary">Відповіді відкриваються в старішому повноекранному редакторі, який показує коментар, на який ви відповідаєте. Натисніть \"Цитата\" під ним, щоб процитувати весь коментар, або виберіть його частину, щоб процитувати її. Обрізання зображень там недоступне</string>
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
-  <string name="morphe_repost_button_download_title">Завантаження через кнопку Repost</string>
-  <string name="morphe_repost_button_download_summary">Кнопка Repost під дописами завантажує зображення, відео або елемент галереї одним натисканням. Repost усе ще доступний у меню \"Поділитися\"</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Перша швидка кнопка</string>
+  <string name="morphe_quick_button_1_summary">Перша з двох кнопок після кнопки коментарів. У застосунку це Repost</string>
+  <string name="morphe_quick_button_2_title">Друга швидка кнопка</string>
+  <string name="morphe_quick_button_2_summary">Друга з двох кнопок після кнопки коментарів. У застосунку це Share</string>
+  <string name="morphe_quick_button_entry_none">Немає (приховати)</string>
+  <string name="morphe_quick_button_entry_repost">Repost</string>
+  <string name="morphe_quick_button_entry_share">Поділитися</string>
+  <string name="morphe_quick_button_entry_download">Завантажити</string>
+  <string name="morphe_quick_button_entry_copy_link">Копіювати посилання</string>
+  <string name="morphe_quick_button_entry_copy_text">Копіювати текст</string>
+  <string name="morphe_quick_button_entry_award">Нагорода</string>
+  <string name="morphe_quick_button_entry_save">Зберегти</string>
+  <string name="morphe_quick_button_entry_follow">Стежити за дописом</string>
+  <string name="morphe_quick_button_entry_hide">Приховати</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімку екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Вимикає спливаюче вікно, яке з\'являється під час створення знімка екрана</string>
@@ -387,6 +411,13 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_summary">Автоматично приймає попередження про контент для дорослих під час відкриття допису 18+. Потребує ввімкненого контенту для дорослих у налаштуваннях Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Видалити діалог пропозиції сповіщень</string>
   <string name="morphe_remove_notification_dialog_summary">Автоматично закриває діалог пропозиції сповіщень при відвідуванні субредіту</string>
+  <string name="morphe_permanently_disable_nsfw_title">Назавжди вимкнути контент NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Вимикає контент NSFW та результати пошуку NSFW для всіх облікових записів і анонімного перегляду. Цю дію неможливо скасувати</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Контент NSFW та результати пошуку NSFW будуть вимкнені для всіх облікових записів і анонімного перегляду.
+
+Це не можна вимкнути в застосунку. Скасувати це можна лише очищенням даних застосунку."</string>
+  <string name="morphe_nsfw_blocked_title">Контент NSFW вимкнено назавжди</string>
+  <string name="morphe_nsfw_blocked_message">Цей контент недоступний, оскільки контент NSFW вимкнено назавжди.</string>
   <string name="morphe_remove_nsfw_dialog_title">Видалити діалог попередження NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматично підтверджує попередження про контент для дорослих при відвідуванні субредіту</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
@@ -406,6 +437,14 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_material_you_primary">Material You (основний)</string>
   <string name="morphe_theme_entry_material_you_secondary">Material You (вторинний)</string>
   <string name="morphe_theme_entry_material_you_tertiary">Material You (третинний)</string>
+  <string name="morphe_theme_wallpaper_title">Використовувати кольори шпалер</string>
+  <string name="morphe_theme_wallpaper_summary_off">Задає кольори фону та акцентний колір за кольорами ваших шпалер</string>
+  <string name="morphe_theme_wallpaper_summary_on">Кольори теми відповідають вашим шпалерам</string>
+  <string name="morphe_theme_wallpaper_applied">Тему встановлено відповідно до кольорів ваших шпалер</string>
+  <string name="morphe_theme_material_you_strength_title">Насиченість кольорів Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Слабка</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Середня</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Яскрава</string>
   <string name="morphe_theme_entry_dark_pink">Темно-рожевий</string>
   <string name="morphe_theme_entry_dark_blue">Темно-синій</string>
   <string name="morphe_theme_entry_dark_green">Темно-зелений</string>
@@ -419,18 +458,23 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Світло-помаранчевий</string>
   <string name="morphe_theme_entry_light_red">Світло-червоний</string>
   <string name="morphe_theme_accent_title">Акцентний колір</string>
+  <string name="morphe_theme_accent_summary">Посилання, виділення, голоси \"за\" та заповнені кнопки</string>
   <string name="morphe_theme_accent_color_title">Власний акцентний колір</string>
   <string name="morphe_theme_accent_color_summary">Колір посилань, виділення, помаранчевого кольору голосу \"за\" та заповнених кнопок</string>
-  <string name="morphe_theme_dark_title">Фон темної теми</string>
+  <string name="morphe_theme_dark_title">Темна тема: основний фон</string>
+  <string name="morphe_theme_dark_summary">Фон стрічок, дописів та коментарів</string>
   <string name="morphe_theme_dark_color_title">Власний фон темної теми</string>
   <string name="morphe_theme_dark_color_summary">Колір фону темної теми</string>
-  <string name="morphe_theme_dark_secondary_title">Додатковий фон темної теми</string>
+  <string name="morphe_theme_dark_secondary_title">Темна тема: блоки та кнопки</string>
+  <string name="morphe_theme_dark_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_dark_secondary_color_title">Власний додатковий фон темної теми</string>
   <string name="morphe_theme_dark_secondary_color_summary">Поле пошуку, кнопки та виділені блоки темної теми</string>
-  <string name="morphe_theme_light_title">Фон світлої теми</string>
+  <string name="morphe_theme_light_title">Світла тема: основний фон</string>
+  <string name="morphe_theme_light_summary">Фон стрічок, дописів та коментарів</string>
   <string name="morphe_theme_light_color_title">Власний фон світлої теми</string>
   <string name="morphe_theme_light_color_summary">Колір фону світлої теми</string>
-  <string name="morphe_theme_light_secondary_title">Додатковий фон світлої теми</string>
+  <string name="morphe_theme_light_secondary_title">Світла тема: блоки та кнопки</string>
+  <string name="morphe_theme_light_secondary_summary">Поле пошуку, кнопки, картки та інші виділені блоки</string>
   <string name="morphe_theme_light_secondary_color_title">Власний додатковий фон світлої теми</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле пошуку, кнопки та виділені блоки світлої теми</string>
   <string name="morphe_theme_logo_title">Фарбувати логотип Reddit</string>
@@ -440,11 +484,11 @@ Second \"item\" text"</string>
   <string name="morphe_hide_trending_shelves_summary">Приховує панелі \"Популярне\" зі стрічки та пошукових підказок</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">Картинка в картинці</string>
-  <string name="morphe_video_pip_summary_on">Вихід із програми під час відтворення відео на весь екран відкриває його в маленькому вікні</string>
-  <string name="morphe_video_pip_summary_off">Відео на весь екран ставиться на паузу, коли ви виходите з програми</string>
+  <string name="morphe_video_pip_summary_on">Вихід із застосунку під час відтворення відео на весь екран відкриває його в маленькому вікні</string>
+  <string name="morphe_video_pip_summary_off">Відео на весь екран ставиться на паузу, коли ви виходите із застосунку</string>
   <string name="morphe_video_background_playback_title">Фонове відтворення</string>
-  <string name="morphe_video_background_playback_summary_on">Якщо маленьке вікно не відкривається, відео на весь екран продовжує відтворювати звук після виходу з програми. Поставте його на паузу через сповіщення</string>
-  <string name="morphe_video_background_playback_summary_off">Відео на весь екран зупиняються, коли ви виходите з програми</string>
+  <string name="morphe_video_background_playback_summary_on">Якщо маленьке вікно не відкривається, відео на весь екран продовжує відтворювати звук після виходу із застосунку. Поставте його на паузу через сповіщення</string>
+  <string name="morphe_video_background_playback_summary_off">Відео на весь екран зупиняються, коли ви виходите із застосунку</string>
   <string name="morphe_video_pip_skip_nsfw_title">Пропускати NSFW-відео</string>
   <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW-відео ставляться на паузу як зазвичай: без маленького вікна та фонового відтворення</string>
   <string name="morphe_video_pip_skip_nsfw_summary_off">NSFW-відео також використовують режим \"Картинка в картинці\" та фонове відтворення</string>

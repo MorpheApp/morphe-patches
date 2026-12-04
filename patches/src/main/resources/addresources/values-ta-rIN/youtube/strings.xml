@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -20,10 +22,6 @@ Second \"item\" text"</string>
   <!-- interaction.ask.askFlyoutMenuPatch -->
   <!-- 'Summarize the video' should be translated using the same localized wording YouTube displays for the suggestion of the Ask panel. -->
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"Ask பயன்படுத்த உள்நுழைந்த கணக்கு தேவை.
-
-Ask வசதி இல்லாத நாடுகளில், சுருக்கம் மற்றும் பரிந்துரைக்கப்பட்ட கேள்விகள் காட்டப்படும், ஆனால் கேள்விகளைத் தட்டச்சு செய்ய முடியாது."</string>
   <string name="morphe_ask_summarize_loading">வீடியோ சுருக்கப்படுகிறது...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <!-- interaction.autoplay.autoplayControlPatch -->
@@ -82,8 +80,12 @@ Ask வசதி இல்லாத நாடுகளில், சுருக
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">இந்தக் கருவியில் இயக்க முடியாது என்று YouTube முடிவு செய்தாலும், 1440p மற்றும் 4K பதிவிறக்கங்களை வழங்குகிறது</string>
+  <string name="morphe_download_audio_language_title">விருப்பமான ஆடியோ பதிவிறக்க மொழி</string>
+  <string name="morphe_download_audio_language_summary">இந்த மொழியில் ஆடியோ டிராக் இல்லாத வீடியோக்கள் இயல்புநிலை டிராக்கைச் சேமிக்கும்</string>
+  <string name="morphe_download_audio_language_summary_default">பதிவிறக்கங்கள் வீடியோவின் இயல்புநிலை ஆடியோ டிராக்கைச் சேமிக்கும்</string>
+  <string name="morphe_download_audio_language_entry_default">இயல்புநிலை ஆடியோ டிராக்</string>
   <string name="morphe_download_quality_about_title">1080p கிடைக்கவில்லை</string>
-  <string name="morphe_download_quality_about_summary">உள்-செயலி பதிவிறக்கங்கள் 1080p-ஐ வழங்கவில்லை என்றால், இதர அமைப்புகளில் \'சாதன அளவுகளைப் போலியமை\' என்பதை இயக்கவும்</string>
+  <string name="morphe_download_quality_about_summary">ஆப்-உள் பதிவிறக்கங்கள் 1080p-ஐ வழங்கவில்லை என்றால், மேம்பட்ட அமைப்புகளில் \' Spoof device dimensions\' என்பதை ஆன் செய்யவும்</string>
   <string name="morphe_export_download_failed">வீடியோவை ஏற்றுமதி செய்ய முடியவில்லை</string>
   <string name="morphe_export_download_folder_title">சேமிக்கப்பட்ட வீடியோக்களை ஏற்றுமதி செய்</string>
   <string name="morphe_export_download_folder_summary">"உள்-செயலி பதிவிறக்கங்கள் flyout மெனுவைப் பயன்படுத்தி, செயலியினுள் சேமிக்கப்பட்ட வீடியோக்களை உங்கள் சாதனச் சேமிப்பகத்திற்கு ஏற்றுமதி செய்யவும். ஏற்றுமதி கோப்புறையை மாற்ற இங்கே தட்டவும்
@@ -93,6 +95,7 @@ Ask வசதி இல்லாத நாடுகளில், சுருக
   <string name="morphe_export_download_progress">வீடியோ ஏற்றுமதி செய்யப்படுகிறது: %s%%</string>
   <string name="morphe_export_download_saved">வீடியோ %s-க்கு ஏற்றுமதி செய்யப்பட்டது</string>
   <string name="morphe_export_download_started">வீடியோ ஏற்றுமதி செய்யப்படுகிறது</string>
+  <string name="morphe_external_downloader_mark_watched_summary">நீங்கள் பதிவிறக்கம் செய்யும் வீடியோக்கள் உங்கள் YouTube பார்க்கும் வரலாற்றில் சேர்க்கப்படும்</string>
   <string name="morphe_feed_download_flyout_button_title">ஃபிளைஅவுட் பதிவிறக்க மெனு உருடியை வலுக்கட்டாயமாக்கு</string>
   <string name="morphe_feed_download_flyout_button_summary">பதிவிறக்க விருப்பம் இல்லாத ஃபீட் வீடியோக்களின் மெனுக்களில் பதிவிறக்க உருடியைச் சேர்க்கிறது</string>
   <string name="morphe_shorts_download_flyout_button_summary">Shorts பிளேயரின் மெனுவில் பதிவிறக்க உருப்படியைச் சேர்க்கிறது</string>
@@ -164,6 +167,12 @@ Ask வசதி இல்லாத நாடுகளில், சுருக
   <string name="morphe_loop_count_playlists_summary">ஒரு ப்ளேலிஸ்ட்டின் ஒவ்வொரு வீடியோவும் நீங்கள் தேர்ந்தெடுத்த லூப் எண்ணிக்கையை வைத்திருக்கும், மேலும் ப்ளேலிஸ்ட் அதை மீண்டும் இயக்கும்போது Loop video ஆன் ஆகும். இது ஆஃப் செய்யப்பட்டிருந்தால், லூப் எண்ணிக்கை தற்போது இயங்கும் வீடியோவிற்கு மட்டுமே பொருந்தும்</string>
   <!-- interaction.loop.loopVideoButtonPatch -->
   <!-- interaction.loop.loopVideoPatch -->
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">மெனுக்களில் \'பார்த்ததாகக் குறி\' என்பதைக்காட்டு</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">ஃபீட்களில் உள்ள வீடியோக்களின் மெனுக்களில் ஒரு உருப்படியைச் சேர்க்கிறது, இது வீடியோவை இயக்காமலேயே உங்கள் பார்க்கும் வரலாற்றில் சேர்க்கும்</string>
+  <string name="morphe_mark_as_watched_flyout_action">பார்த்ததாகக் குறி</string>
+  <string name="morphe_mark_as_watched_done">பார்த்ததாகக் குறிக்கப்பட்டது</string>
+  <string name="morphe_mark_as_watched_failed">பார்த்ததாகக் குறிக்க முடியவில்லை</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -250,6 +259,10 @@ Ask வசதி இல்லாத நாடுகளில், சுருக
   <string name="morphe_smooth_seekbar_title">மென்மையான சீக் பாரை இயக்கு</string>
   <string name="morphe_smooth_seekbar_summary">வீடியோ இயங்கும்போது, சீக் பார் முன்னேற்றம் வினாடிக்கு ஒருமுறை குதிப்பதற்குப் பதிலாகத் தொடர்ச்சியாக நகரும்</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">மண்டலங்கள்</string>
+  <string name="morphe_swipe_seek_category_title">தேடுதல்</string>
+  <string name="morphe_swipe_behavior_category_title">நடத்தை</string>
+  <string name="morphe_swipe_overlay_category_title">ஓவர்லே</string>
   <string name="morphe_swipe_haptic_feedback_summary">ஸ்வைப் செய்கையைத் தொடங்கும் போது அழுத்திப் பிடித்தால் அதிர்வுகள் ஏற்படும்</string>
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the player menu item. -->
   <string name="morphe_swipe_seek_title">தேடுவதற்கு ஸ்வைப் செய்யவும்</string>
@@ -287,9 +300,9 @@ Ask வசதி இல்லாத நாடுகளில், சுருக
   <!-- 'Thanks' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"இது 'You' டேப் உட்பட நேவிகேஷன் பாரை முழுமையாக மறைக்கிறது.
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"இது 'நீங்கள்' டேப் உட்பட நேவிகேஷன் பாரை முழுமையாக மறைக்கும்.
 
-Settings-ஐ அணுக, General → Toolbar → Show Settings button மூலம் Settings பொத்தானைச் செயல்படுத்தவும்"</string>
+Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வழியாக Settings பட்டனை இயக்கவும்"</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Shorts' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -322,6 +335,7 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <string name="morphe_auto_captions_style_entry_default">இயல்பானது</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">கூடுதல் தானியங்கி மொழிபெயர்ப்பு மொழிகள்</string>
+  <string name="morphe_auto_translate_additional_languages_summary">தானியங்கி மொழிபெயர்ப்பு மெனுவில் கூடுதல் மொழிகளைச் சேர்க்கிறது</string>
   <!-- layout.captions.captionCookiesPatch -->
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_advanced_title">மேம்பட்டவை</string>
@@ -333,7 +347,6 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <string name="morphe_caption_scale_summary">ஒற்றை-மொழி மற்றும் இருமொழி தலைப்புகளுக்குப் பொருந்தும்</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_copy_transcript_title">டிரான்ஸ்கிரிப்ட்டை நகலெடுங்கள்</string>
-  <string name="morphe_copy_transcript_summary">கேப்ஷன்களின் மொழியில் உள்ள டிரான்ஸ்கிரிப்ட்டை நகலெடுக்கும் பொத்தானை டிரான்ஸ்கிரிப்ட் பேனலில் சேர்க்கிறது</string>
   <string name="morphe_copy_transcript_copied">டிரான்ஸ்கிரிப்ட் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
   <string name="morphe_copy_transcript_empty">டிரான்ஸ்கிரிப்ட் கிடைக்கவில்லை</string>
   <string name="morphe_copy_transcript_error">டிரான்ஸ்கிரிப்ட்டை நகலெடுக்க முடியவில்லை</string>
@@ -341,8 +354,11 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts மெனுக்களில் டிரான்ஸ்கிரிப்ட்டை நகலெடுக்கும் விருப்பத்தைச் சேர்க்கிறது</string>
   <string name="morphe_copy_transcript_timestamps_title">நேர முத்திரைகளைச் சேர்த்துக்கொள்</string>
   <string name="morphe_copy_transcript_timestamps_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டின் ஒவ்வொரு வரியும் அதன் நேரத்துடன் தொடங்கும்</string>
+  <string name="morphe_copy_transcript_chapters_title">அத்தியாயங்களைச் சேர்க்கவும்</string>
+  <string name="morphe_copy_transcript_chapters_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டில், அதன் வரிகளுக்கு முன்னால் ஒவ்வொரு அத்தியாயத்தின் தலைப்பு இருக்கும்</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
-  <string name="morphe_preferred_caption_language_summary">ஒவ்வொரு வீடியோவிற்கும் ஒரு தலைப்பு மொழியைத் தானாகவே தேர்ந்தெடுக்கும்</string>
+  <string name="morphe_preferred_caption_language_title">விருப்பமான தலைப்பு மொழி</string>
+  <string name="morphe_preferred_caption_language_summary">ஒவ்வொரு வீடியோவிற்கும் ஒரு தலைப்பு மொழியைத் தானாகவே தேர்வு செய்கிறது</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">சில தலைப்பு மொழிபெயர்ப்புகள் கிடைக்கவில்லை. கிடைக்கக்கூடிய தலைப்புகள் காண்பிக்கப்படுகின்றன.</string>
   <string name="morphe_caption_blocks_too_large">இரண்டு தலைப்பு மொழிகளும் இந்த பிளேயரில் பொருந்தவில்லை. முதன்மை மொழி காண்பிக்கப்படுகிறது.</string>
@@ -424,6 +440,7 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <string name="morphe_feed_card_layout_entry_4">அவதார் ஒளியுடன் கூடிய கார்டுகள்</string>
   <string name="morphe_feed_card_layout_entry_5">பிடி, கருத்து மற்றும் சேமிப்பு பொத்தான்கள் மற்றும் அவதார் ஒளியுடன் கூடிய கார்டுகள்</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
+  <string name="morphe_disable_auto_feed_refresh_summary">முகப்பு மற்றும் சந்தாக்கள் ஃபீட்கள் காலாவதியான பிறகு தானாகவே புதுப்பிக்கப்படுவதைத் தடுக்கிறது</string>
   <string name="morphe_disable_home_button_feed_refresh_title">ஹோம் பொத்தான் ஃபீட் புதுப்பிப்பை முடக்கவும்</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">ஹோம் பொத்தானை இருமுறை தட்டும்போது ஹோம் ஃபீட் புதுப்பிக்கப்படுவதைத் தடுக்கிறது. ஃபீட் மேல் பகுதிக்கு மட்டும் ஸ்க்ரோல் செய்யப்படும்</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -478,6 +495,9 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
           for the card in the Messages section at the top of the Notifications tab. -->
   <!-- 'Latest videos' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Home feed for refreshing the feed. -->
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'உறுப்பினர்களுக்கு மட்டும்\' வீடியோக்களை மறைக்கவும்</string>
+  <string name="morphe_hide_members_only_videos_summary">ஃபீட்கள், சேனல் பக்கங்கள் மற்றும் தொடர்புடைய வீடியோக்களில் சேனல் உறுப்பினர் சேர்க்கைகளின் \'உறுப்பினர்களுக்கு மட்டும்\' பேட்ஜ் கொண்ட வீடியோக்களையும், சேனல் வடிகட்டி பட்டியில் உள்ள \'உறுப்பினர்களுக்கு மட்டும்\' சிப்பையும் மறைக்கிறது</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Subscriptions feed for future live streams or unreleased videos. -->
@@ -500,7 +520,6 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <!-- https://logos.fandom.com/wiki/YouTube/Yoodles -->
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
-  <string name="morphe_hide_members_only_chip_summary">சேனல் வடிகட்டி பட்டியில் \'உறுப்பினர்களுக்கு மட்டும்\' சிப்பை மறைத்து \'பொது\' சிப்பைத் தேர்ந்தெடுக்கிறது</string>
   <!-- 'Store' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_disable_comment_replies_collapse_title">பதில்கள் சுருக்கப்படுவதை முடக்கவும்</string>
   <string name="morphe_disable_comment_replies_collapse_summary">ஒரு கமெண்ட்டைத் தட்டும்போது அதன் பதில்கள் சுருக்கப்படாது அல்லது அவை தனிப் பக்கத்தில் திறக்கப்படாது, மேலும் ஒரு பதிலைத் தட்டும்போது அது சுருக்கப்படாது</string>
@@ -802,6 +821,8 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <string name="morphe_video_action_bar_layout_entry_3">குறைந்தபட்சம்</string>
   <string name="morphe_video_action_bar_layout_entry_4">கிளாசிக் இரண்டு வரிகள்</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">கட்டுப்பாடு: கிளாசிக் லேஅவுட்கள் பழைய பாணி \'கூடுதல் வீடியோக்கள்\' ஓவர்லேக்குத் திரும்பும்</string>
+  <string name="morphe_show_full_video_title_title">முழு வீடியோ தலைப்பைக் காட்டு</string>
+  <string name="morphe_show_full_video_title_summary">நீளமான வீடியோ தலைப்புகளை பிளேயருக்குக் கீழே ஒரு வரிக்குப் பதிலாக இரண்டு வரிகளில் காட்டுகிறது</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <!-- misc.links.bypassLinkRedirectsPatch -->
   <!-- misc.links.openLinksExternallyPatch -->
@@ -913,6 +934,19 @@ Settings-ஐ அணுக, General → Toolbar → Show Settings button மூ�
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube snackbar-இல் செய்திகளைக் காட்டு</string>
   <string name="morphe_native_snackbar_summary">பிளேயர் பொத்தானின் உறுதிப்படுத்தல் போன்ற Morphe செய்திகள், பாப்-அப்-க்கு பதிலாக YouTube snackbar-இல் காட்டப்படும்</string>
+  <string name="morphe_seekbar_screen_summary">வீடியோ முன்னேற்றப் பட்டையின் தோற்றம் மற்றும் செயல்பாட்டைத் தனிப்பயனாக்கவும்</string>
+  <string name="morphe_swipe_controls_screen_summary">பிரகாசம், சத்தம் மற்றும் வேகத்தை மாற்ற அல்லது தேட வீடியோ பிளேயரில் ஸ்வைப் செய்யவும்</string>
+  <string name="morphe_gestures_screen_title">சைகைகள்</string>
+  <string name="morphe_video_speed_category_title">இயக்க வேகம்</string>
+  <string name="morphe_player_fullscreen_category_title">முழுத்திரை</string>
+  <string name="morphe_player_autoplay_category_title">தானாக இயக்குதல் மற்றும் லூப்</string>
+  <string name="morphe_player_background_category_title">பின்னணி இயக்கம்</string>
+  <string name="morphe_player_end_screen_category_title">முடிவுத் திரை</string>
+  <string name="morphe_player_components_category_title">பிளேயர் கூறுகள்</string>
+  <string name="morphe_feed_thumbnails_category_title">தம்பினைல்கள்</string>
+  <string name="morphe_feed_video_menu_category_title">வீடியோ மெனு</string>
+  <string name="morphe_feed_posts_category_title">பதிவுகள்</string>
+  <string name="morphe_feed_playlists_category_title">பிளேலிஸ்ட்கள்</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <!-- misc.spoof.spoofVideoStreamsPatch -->

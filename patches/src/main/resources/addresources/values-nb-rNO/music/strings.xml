@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -118,8 +120,6 @@ Second \"item\" text"</string>
   <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
   <string name="morphe_music_enable_audio_video_switch_title">Aktiver lyd/videobryter</string>
   <string name="morphe_music_enable_audio_video_switch_summary">Prøv å bytte lydsporversjon og offisiell musikkvideo</string>
-  <string name="morphe_music_audio_video_switch_no_video">Ingen musikkvideo funnet for denne sangen</string>
-  <string name="morphe_music_audio_video_switch_no_audio">Ingen sang funnet for denne musikkvideoen</string>
   <string name="morphe_music_auto_song_version_title">Spill alltid sangversjonen</string>
   <string name="morphe_music_auto_song_version_summary">Erstatter offisielle musikkvideoer i køen med den matchende sangen. Krever at app-innstillingen \"Ikke spill av musikkvideoer\" er på. Spor uten en nøyaktig match forblir uendret</string>
   <!-- interaction.downloads.downloadsPatch -->
@@ -150,6 +150,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Viser Loop-knappen i stedet for Shuffle-knappen i medievarsling og på låsskjermen</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_settings_music_screen_04_lyrics_title">Sangtekster</string>
+  <string name="morphe_advanced_screen_title">Avansert</string>
   <string name="morphe_music_app_language_title">Språk for YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Systemspråk</string>
   <string name="morphe_music_app_language_summary_unsupported">Krever Android 13 eller nyere</string>
@@ -157,7 +158,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Skjul «Skaff Music Premium»-etikett</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Skjul Music Premium-kampanjer</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Skjul Lyd-/Video-bryter</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Skjul hylle for \"Be om musikk\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Skjuler nedlastingsknappen i podkastprogrammet</string>
   <string name="morphe_music_hide_explore_shelf_title">Skjul Utforsk-hyllen</string>
   <string name="morphe_music_hide_filter_bar_title">Skjul filterlinjen</string>
@@ -168,11 +169,12 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Tekstpanel</string>
   <string name="morphe_music_hide_new_from_shelf_title">Skjul \'Nytt fra\'-hyllen</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skjul spillelistehyller</string>
-  <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
-  <string name="morphe_music_hide_shuffle_button_title">Skjul bland-knappen</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skjul \'Raskt valg\'-hyllen</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skjul \"Du vil kanskje også like\"-delen</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skjul hyllen \"Dine nedlastinger\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Skjul Lyd-/Video-bryter</string>
+  <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
+  <string name="morphe_music_hide_shuffle_button_title">Skjul bland-knappen</string>
   <string name="morphe_music_hide_comments_context_title">Skjul kontekstmelding</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Overgang</string>
@@ -277,6 +279,9 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_ab_loop_toast_start">Sløyfestart er satt til %s</string>
   <string name="morphe_music_ab_loop_toast_end">Sløyfeslutt er satt til %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Løkke ryddet</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Ingen automatisk miks</string>
+  <string name="morphe_music_no_automatic_mix_summary">Spiller en enkelt sang alene i stedet for å starte en miks. Miksen spilles etterpå kun hvis avspilling er på</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Handling for trykk på spor i spillelisten</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Spill av spillelisten</string>
@@ -1029,7 +1034,6 @@ Ved å slå på crossfade endres disse innstillingene for deg. Appen starter på
   <string name="morphe_music_crossfade_setup_dialog_title">Konfigurer crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade krever \'Spoof video streams\'-patchen. Patch appen på nytt med denne inkludert.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_summary">Vis sporet som spilles på Discord-profilen din</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence viser sporet som spilles på Discord-profilen din
 
 Hvis Discord-appen er installert på denne enheten, vises sporet på kontoen den er logget inn på. Logg ellers inn med Discord-kontoen din
@@ -1067,10 +1071,30 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animer synkroniserte ord jevnt</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Uthever hvert ord med en myk sveip, glød og et lett løft når det synges. Slå av for å spare batteri eller for en skarpere utfylling på tregere enheter</string>
-  <!-- misc.spotify.openSpotifyLinksPatch -->
+  <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
-  <string name="morphe_music_open_spotify_links_share_label">Spill på YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_searching">Søker i YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_not_found">Ikke funnet på YouTube Music</string>
-  <string name="morphe_music_open_spotify_links_no_link">Ingen Spotify-lenke funnet</string>
+  <string name="morphe_music_open_music_links_share_label">Spill av på YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Søker i YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Ikke funnet på YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Ingen Spotify-, Apple Music- eller Deezer-lenke funnet</string>
+  <string name="morphe_music_background_audio_video_search_title">Søk i bakgrunnen</string>
+  <string name="morphe_music_background_audio_video_search_summary">Leter etter den andre versjonen av hvert spor mens det spilles, slik at bytting går raskere, og et punkt på bryteren viser at en musikkvideo ble funnet. Bruker mer data og batteri</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Søk kun over Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Søk i bakgrunnen er satt på pause ved bruk av mobildata. Ved å trykke på bryteren utføres søket likevel</string>
+  <string name="morphe_music_audio_video_switch_versions">Velg en versjon</string>
+  <string name="morphe_music_audio_video_switch_search_again">Søk igjen</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Vis gjeldende video</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Kunne ikke bytte versjoner i gjeldende kø</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Smart lydstyrkekontroll</string>
+  <string name="morphe_music_smart_loudness_summary">Legger til Smart lydstyrkekontroll i spiller-menyen for å endre målet for lydstyrke. Har ingen effekt ved strømming til en Sonos-høyttaler eller når normalisering av lydstyrke er deaktivert</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Mål for lydstyrke</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimal forsterkning</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">En forsterkning over +3 dB kan forårsake forvrengning. Gjeldende maksimal forsterkning er +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reduser forvrengning automatisk</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenser forsterkningen til +2 dB. En høyere forsterkning uten dette må bekreftes</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Forsterkne lave spor med opptil +%1$d dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
 </resources>

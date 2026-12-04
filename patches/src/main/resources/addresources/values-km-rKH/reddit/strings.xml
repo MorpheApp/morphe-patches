@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -67,7 +69,8 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <!-- layout.reply.fullScreenReplyPatch -->
-  <!-- layout.repostdownload.repostButtonDownloadPatch -->
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_entry_download">ដោនឡូដ</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <!-- layout.sidebar.hideSidebarComponentsPatch -->

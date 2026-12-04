@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">이 동영상에서 \'질문하기\'를 열 수 없습니다</string>
   <string name="morphe_ask_summarize_flyout_menu_title">메뉴 구성요소에 \'질문하기\' 항목 추가하기</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">피드 메뉴 구성요소에 동영상을 요약할 수 있는 \'질문하기\' 항목을 추가합니다</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"질문하기 기능을 사용하려면 로그인이 필요합니다.
-
-질문하기 기능을 사용할 수 없는 국가에서는 요약과 추천 질문이 표시되지만, 직접 질문을 입력할 수는 없습니다."</string>
   <string name="morphe_ask_summarize_loading">동영상 요약 중...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">\'질문하기\'는 사용자 계정 또는 현재 국가에서 사용할 수 없습니다</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">서드파티 다운로드 앱을 사용하여 동영상, 팟캐스트 또는 노래를 다운로드할 수 있습니다</string>
   <string name="morphe_download_force_4k_summary">YouTube에서 이 기기가 재생할 수 없다고 판단하더라도 1440p 및 4K 다운로드를 제공합니다</string>
+  <string name="morphe_download_audio_language_title">선호하는 오디오 다운로드 언어 설정</string>
+  <string name="morphe_download_audio_language_summary">해당 언어의 오디오 트랙이 없는 동영상은 기본 트랙으로 저장됩니다</string>
+  <string name="morphe_download_audio_language_summary_default">동영상의 기본 오디오 트랙으로 저장됩니다</string>
+  <string name="morphe_download_audio_language_entry_default">기본 오디오 트랙</string>
   <string name="morphe_download_quality_about_title">1080p를 사용할 수 없음</string>
-  <string name="morphe_download_quality_about_summary">앱 내 다운로드에서 1080p를 제공하지 않는 경우, 기타 설정에서 \'기기 치수 모방\'을 켜세요</string>
+  <string name="morphe_download_quality_about_summary">앱 내 다운로드에서 1080p를 제공하지 않는 경우, 고급 설정에서 \'기기 치수 모방\'을 켜세요</string>
   <string name="morphe_export_download_failed">동영상을 내보낼 수 없습니다</string>
   <string name="morphe_export_download_folder_title">저장된 동영상 내보내기</string>
   <string name="morphe_export_download_folder_summary">"앱 내 '오프라인 저장' 메뉴를 사용하여 앱에 저장된 동영상을 기기 저장소로 내보낼 수 있습니다. 내보내기 폴더를 변경하려면 여기를 탭하세요
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">동영상을 \'%s\'로 내보냈습니다</string>
   <string name="morphe_export_download_started">동영상을 내보내는 중</string>
   <string name="morphe_external_downloader_mark_watched_title">다운로드한 영상을 시청 완료로 표시하기</string>
-  <string name="morphe_external_downloader_mark_watched_summary">외부 다운로더를 사용하여 다운로드한 동영상을 YouTube 시청 기록에 추가합니다</string>
+  <string name="morphe_external_downloader_mark_watched_summary">다운로드한 동영상이 YouTube 시청 기록에 추가됩니다</string>
   <string name="morphe_external_downloader_overlay_button_title">플레이어 오버레이 다운로드 버튼 표시하기</string>
   <string name="morphe_external_downloader_overlay_button_summary">동영상 플레이어에서 외부 다운로더를 실행하는 버튼을 표시합니다</string>
   <string name="morphe_external_downloader_quick_audio">오디오</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">동영상 연속 재생 저장하지 않기</string>
   <string name="morphe_do_not_remember_loop_video_summary">현재 동영상 연속 재생 상태가 다음 동영상에 저장되지 않도록 방지합니다</string>
   <string name="morphe_loop_video_title">동영상 연속 재생 활성화하기</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">메뉴에 시청함으로 표시 표시</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">피드의 동영상 메뉴에 항목을 추가하여 동영상을 재생하지 않고도 시청 기록에 추가할 수 있게 합니다</string>
+  <string name="morphe_mark_as_watched_flyout_action">시청함으로 표시</string>
+  <string name="morphe_mark_as_watched_done">시청함으로 표시됨</string>
+  <string name="morphe_mark_as_watched_failed">시청 완료로 표시할 수 없습니다</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">현재 재생목록 지우기</string>
   <string name="morphe_native_playlist_queue_cleared">현재 재생목록이 지워졌습니다</string>
@@ -428,6 +436,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">부드러운 재생바 활성화</string>
   <string name="morphe_smooth_seekbar_summary">동영상이 재생되는 동안 재생바 진행 표시가 초 단위로 끊기지 않고 연속적으로 이동합니다</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">영역</string>
+  <string name="morphe_swipe_seek_category_title">탐색</string>
+  <string name="morphe_swipe_behavior_category_title">동작</string>
+  <string name="morphe_swipe_overlay_category_title">오버레이</string>
   <string name="morphe_swipe_brightness_sensitivity_title">밝기 스와이프 민감도</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">값이 높을수록 밝기 단계를 변경하려면 더 많이 스와이프해야 합니다</string>
   <string name="morphe_swipe_change_video_title">스와이프 제스처로 동영상 전환하기</string>
@@ -567,7 +579,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">홈 버튼 숨기기</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"'내 페이지' 탭을 포함한 하단바 메뉴가 완전히 숨겨집니다
 
-설정에 접근하려면, '일반 → 툴바 → 설정 버튼 표시하기'를 통해 설정 버튼을 활성화하세요"</string>
+설정에 접근하려면, '탐색 → 툴바 → 설정 버튼 표시하기'를 통해 설정 버튼을 활성화하세요"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">새 콘텐츠 알림점 숨기기</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">알림 버튼 숨기기</string>
@@ -648,7 +660,6 @@ Second \"item\" text"</string>
 '자막 쿠키'를 반드시 설정해야 합니다"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">자막</string>
-  <string name="morphe_captions_screen_summary">자동 자막 및 자막 쿠키를 관리할 수 있습니다</string>
   <string name="morphe_captions_advanced_title">고급</string>
   <string name="morphe_captions_advanced_summary">쿠키 및 자막 옵션</string>
   <string name="morphe_captions_languages_title">언어 및 번역</string>
@@ -659,7 +670,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">PIP 모드에 자막 표시하기</string>
   <string name="morphe_copy_transcript_title">스크립트 복사</string>
-  <string name="morphe_copy_transcript_summary">자막 언어로 스크립트를 복사하는 버튼을 스크립트 패널에 추가합니다</string>
   <string name="morphe_copy_transcript_copied">스크립트가 클립보드에 복사되었습니다</string>
   <string name="morphe_copy_transcript_empty">사용 가능한 스크립트가 없습니다</string>
   <string name="morphe_copy_transcript_error">스크립트를 복사할 수 없습니다</string>
@@ -667,6 +677,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts 메뉴에 \'스크립트 복사\' 항목을 추가합니다</string>
   <string name="morphe_copy_transcript_timestamps_title">타임스탬프 포함</string>
   <string name="morphe_copy_transcript_timestamps_summary">복사된 스크립트의 각 줄은 시간 정보로 시작합니다</string>
+  <string name="morphe_copy_transcript_chapters_title">챕터 포함</string>
+  <string name="morphe_copy_transcript_chapters_summary">복사된 스크립트의 각 줄 앞에는 챕터 제목이 포함됩니다</string>
+  <string name="morphe_copy_transcript_language_title">언어</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">선호하는 자막 언어 설정</string>
   <string name="morphe_preferred_caption_language_summary">동영상마다 자막 언어를 자동으로 선택합니다</string>
@@ -792,7 +805,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">댓글</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">자동 피드 새로고침 비활성화하기</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">피드가 만료된 후 자동으로 새로 고쳐지지 않도록 합니다</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">홈 및 구독 피드가 만료된 후 자동으로 새로 고쳐지지 않도록 합니다</string>
   <string name="morphe_disable_home_button_feed_refresh_title">홈 버튼 피드 새로고침 비활성화</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">홈 버튼을 두 번 탭했을 때 홈 피드가 새로고침되는 것을 방지합니다. 피드는 상단으로 스크롤만 됩니다</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -942,6 +955,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">실시간 스트림 숨기기</string>
   <string name="morphe_hide_live_streams_summary">홈 피드 및 검색 결과에서 현재 라이브 중인 동영상을 숨깁니다</string>
   <string name="morphe_hide_medical_panels_title">보건 패널 숨기기</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'회원 전용\' 동영상 숨기기</string>
+  <string name="morphe_hide_members_only_videos_summary">피드, 채널 페이지 및 관련 동영상에서 채널 멤버십의 \'회원 전용\' 배지가 표시된 동영상과 채널 필터 바의 \'회원 전용\' 칩을 숨깁니다</string>
   <string name="morphe_hide_mix_playlists_title">믹스 재생목록 숨기기</string>
   <string name="morphe_hide_movies_section_title">영화 선반 숨기기</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1012,8 +1028,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">가입 버튼 숨기기</string>
   <string name="morphe_hide_links_preview_title">링크 미리보기 숨기기</string>
   <string name="morphe_hide_links_preview_summary">채널 헤더에서 클릭 가능한 웹 링크를 숨깁니다</string>
-  <string name="morphe_hide_members_only_chip_title">\'회원 전용\' 주제 숨기기</string>
-  <string name="morphe_hide_members_only_chip_summary">채널 필터 바에서 \'회원 전용\' 칩을 숨기고 \'공개\' 칩을 선택합니다</string>
   <string name="morphe_hide_members_shelf_title">채널 회원 선반 숨기기</string>
   <string name="morphe_hide_members_shelf_summary">채널 회원 목록을 숨깁니다</string>
   <string name="morphe_hide_posts_shelf_title">게시물 선반 숨기기</string>
@@ -1672,6 +1686,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">최소화</string>
   <string name="morphe_video_action_bar_layout_entry_4">클래식 두 줄</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">제한 사항: 클래식 레이아웃에서는 기존의 \'동영상 더보기\' 오버레이 스타일로 되돌아갑니다</string>
+  <string name="morphe_show_full_video_title_title">전체 동영상 제목 표시</string>
+  <string name="morphe_show_full_video_title_summary">긴 동영상 제목을 플레이어 아래에 한 줄 대신 두 줄로 표시합니다</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">최근에 계정 로그인 정보를 변경했다면 MicroG를 제거하고 다시 설치하세요</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1792,7 +1808,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">플레이어 버튼 확인 메시지와 같은 Morphe 메시지를 팝업창 대신 YouTube 스낵바(팝업 메시지바)에 표시합니다</string>
   <string name="morphe_restore_old_settings_menus_title">이전 YouTube 설정 메뉴 복원하기</string>
   <string name="morphe_settings_screen_07_seekbar_title">재생바</string>
+  <string name="morphe_seekbar_screen_summary">동영상 재생 바의 외형과 동작을 설정할 수 있습니다</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">스와이프 제스처</string>
+  <string name="morphe_swipe_controls_screen_summary">동영상 플레이어를 스와이프하여 밝기, 볼륨, 속도를 조절하거나 탐색할 수 있습니다</string>
+  <string name="morphe_gestures_screen_title">제스처</string>
+  <string name="morphe_video_speed_category_title">재생 속도</string>
+  <string name="morphe_player_fullscreen_category_title">전체 화면</string>
+  <string name="morphe_player_autoplay_category_title">자동 재생 및 반복 재생</string>
+  <string name="morphe_player_background_category_title">백그라운드 재생</string>
+  <string name="morphe_player_end_screen_category_title">종료 화면</string>
+  <string name="morphe_player_components_category_title">플레이어 구성 요소</string>
+  <string name="morphe_feed_thumbnails_category_title">썸네일</string>
+  <string name="morphe_feed_video_menu_category_title">동영상 메뉴</string>
+  <string name="morphe_feed_posts_category_title">게시물</string>
+  <string name="morphe_feed_playlists_category_title">재생목록</string>
   <string name="morphe_shorts_player_screen_title">Shorts 플레이어</string>
   <string name="morphe_shorts_player_screen_summary">Shorts 플레이어에 표시할 구성 요소를 설정할 수 있습니다</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->

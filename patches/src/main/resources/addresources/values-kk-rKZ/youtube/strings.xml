@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -33,10 +35,6 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_failed">Осы видео үшін Сұрауды ашу мүмкін болмады</string>
   <string name="morphe_ask_summarize_flyout_menu_title">Жалпы мәзірге Сұрау элементін қосу</string>
   <string name="morphe_ask_summarize_flyout_menu_summary">Лента мәзіріне бейнені қысқаша мазмұндау элементін қосады</string>
-  <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
-  <string name="morphe_ask_summarize_flyout_menu_user_dialog_message">"«Сұрау» функциясын пайдалану үшін жүйеге кіру қажет.
-
-«Сұрау» қолжетімді емес елдерде қысқаша мазмұндау және ұсынылған сұрақтар көрсетіледі, бірақ сұрақ жазу мүмкін емес."</string>
   <string name="morphe_ask_summarize_loading">Видеоны қысқаша мазмұндау...</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
   <string name="morphe_ask_summarize_unavailable">Сұрау функциясы сіздің аккаунтыңыз немесе ағымдағы еліңіз үшін қолжетімді емес</string>
@@ -126,8 +124,12 @@ Second \"item\" text"</string>
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_external_downloader_screen_summary">Бейнелерді, подкасттарды немесе әндерді үшінші тараптың жүктеу қосымшалары арқылы жүктеңіз</string>
   <string name="morphe_download_force_4k_summary">YouTube бұл құрылғы оларды ойната алмайды деп шешсе де, 1440p және 4K сапасында жүктеу мүмкіндігін ұсынады</string>
+  <string name="morphe_download_audio_language_title">Таңдаулы аудио жүктеу тілі</string>
+  <string name="morphe_download_audio_language_summary">Осы тілдегі аудио жолағы жоқ бейнелер үшін әдепкі жолақ сақталады</string>
+  <string name="morphe_download_audio_language_summary_default">Жүктеу кезінде бейнедегі әдепкі аудио жолақ сақталады</string>
+  <string name="morphe_download_audio_language_entry_default">Әдепкі аудио жолақ</string>
   <string name="morphe_download_quality_about_title">1080p қолжетімді емес</string>
-  <string name="morphe_download_quality_about_summary">Егер қосымша ішіндегі жүктеулер 1080p ұсынбаса, «Әртүрлі» параметрлерінде «Құрылғы өлшемдерін имитациялау» функциясын қосыңыз</string>
+  <string name="morphe_download_quality_about_summary">Егер қолданба ішіндегі жүктеулер 1080p ұсынбаса, Кеңейтілген баптаулардағы \"Құрылғы өлшемдерін имитациялау\" функциясын қосыңыз</string>
   <string name="morphe_export_download_failed">Бейнені экспорттау мүмкін болмады</string>
   <string name="morphe_export_download_folder_title">Сақталған видеоларды экспорттау</string>
   <string name="morphe_export_download_folder_summary">"Қосымшада сақталған видеоларды жүктеу мәзірі арқылы құрылғыңыздың жадына экспорттаңыз. Экспорттау папкасын өзгерту үшін осында түртіңіз
@@ -138,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_saved">Бейне %s жеріне экспортталды</string>
   <string name="morphe_export_download_started">Видео экспортталуда</string>
   <string name="morphe_external_downloader_mark_watched_title">Жүктелген файлдарды қаралды деп белгілеу</string>
-  <string name="morphe_external_downloader_mark_watched_summary">Сыртқы жүктегішпен жүктелген бейнелер YouTube қарау тарихыңызға қосылады</string>
+  <string name="morphe_external_downloader_mark_watched_summary">Жүктеген видеоларыңыз YouTube қарау тарихыңызға қосылады</string>
   <string name="morphe_external_downloader_overlay_button_title">Плеер қабатындағы жүктеу түймесін көрсету</string>
   <string name="morphe_external_downloader_overlay_button_summary">Бейне плеерінде сыртқы жүктегішті ашатын түймені көрсетеді</string>
   <string name="morphe_external_downloader_quick_audio">Аудио</string>
@@ -245,6 +247,12 @@ Second \"item\" text"</string>
   <string name="morphe_do_not_remember_loop_video_title">Бейне қайталануын есте сақтамау</string>
   <string name="morphe_do_not_remember_loop_video_summary">Бейне қайталануының ағымдағы күйінің келесі бейнелер үшін сақталуын болдырмау</string>
   <string name="morphe_loop_video_title">Бейнені қайталап ойнатуды қосу</string>
+  <!-- interaction.markwatched.markAsWatchedPatch -->
+  <string name="morphe_mark_as_watched_flyout_button_title">Мәзірлерде \"қаралды\" деп белгілеуді көрсету</string>
+  <string name="morphe_mark_as_watched_flyout_button_summary">Таغذірлердегі видео мәзірлеріне видеоны ойнатпай-ақ қарау тарихыңызға қосатын элементті қосады</string>
+  <string name="morphe_mark_as_watched_flyout_action">Қаралды деп белгілеу</string>
+  <string name="morphe_mark_as_watched_done">Қаралды деп белгіленді</string>
+  <string name="morphe_mark_as_watched_failed">Қаралды деп белгілеу мүмкін болмады</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Кезекті тазалау</string>
   <string name="morphe_native_playlist_queue_cleared">Кезек тазартылды</string>
@@ -426,6 +434,10 @@ Second \"item\" text"</string>
   <string name="morphe_smooth_seekbar_title">Сызықтық іздеу жолағын тегістеуді қосу</string>
   <string name="morphe_smooth_seekbar_summary">Бейне ойнатылғанда іздеу жолағының прогресі секунд сайын секірудің орнына үздіксіз қозғалады</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
+  <string name="morphe_swipe_zones_category_title">Аймақтар</string>
+  <string name="morphe_swipe_seek_category_title">Іздеу</string>
+  <string name="morphe_swipe_behavior_category_title">Мінез-құлық</string>
+  <string name="morphe_swipe_overlay_category_title">Қабат</string>
   <string name="morphe_swipe_brightness_sensitivity_title">Жарықтылықты сырғыту сезімталдығы</string>
   <string name="morphe_swipe_brightness_sensitivity_summary">Жоғары мәндер жарықтылық қадамына көбірек сырғытуды талап етеді</string>
   <string name="morphe_swipe_change_video_title">Бейнелерді ауыстыру үшін сырғытуды қосу</string>
@@ -563,9 +575,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Егер YouTube оны Басты беттің жоғарғы қойындысына ауыстырса, навигациялық жолақта Жазылымдарды көрсетеді</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Басты бет түймесін жасыру</string>
-  <string name="morphe_hide_navigation_bar_user_dialog_message">"Бұл навигациялық панельді, соның ішінде \"Сіз\" қойындысын толықтай жасырады.
+  <string name="morphe_hide_navigation_bar_user_dialog_message">"Бұл навигациялық панельді, соның ішінде \"Сіз\" қойындысын толығымен жасырады.
 
-Баптауларға кіру үшін Жалпы → Құралдар панелі → Баптаулар батырмасын көрсету арқылы Баптаулар батырмасын қосыңыз"</string>
+Баптауларға кіру үшін Навигация → Құралдар панелі → Баптаулар түймесін көрсету арқылы Баптаулар түймесін қосыңыз"</string>
   <string name="morphe_hide_navigation_new_content_dot_title">Жаңа мазмұн нүктесін жасыру</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_notifications_button_title">Хабарламалар түймесін жасыру</string>
@@ -631,7 +643,7 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Дыбыс өшірілгенде көрсету</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Қосымша автоматты аудару тілдері</string>
-  <string name="morphe_auto_translate_additional_languages_summary">Авто-аударма мәзіріне көбірек тілдерді қосады</string>
+  <string name="morphe_auto_translate_additional_languages_summary">Автоматты аудару мәзіріне қосымша тілдерді қосады</string>
   <!-- layout.captions.captionCookiesPatch -->
   <string name="morphe_caption_cookies_title">Субтитр кукилері</string>
   <string name="morphe_caption_cookies_summary">Timed Text API (Caption Data API) сұраныстарында орнатылатын cookie файлдары</string>
@@ -646,7 +658,6 @@ Second \"item\" text"</string>
 «Субтитр cookie-лері» көрсетілуі тиіс"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтитрлер</string>
-  <string name="morphe_captions_screen_summary">Автоматты субтитрлерді және субтитр куки-файлдарын басқару</string>
   <string name="morphe_captions_advanced_title">Кеңейтілген</string>
   <string name="morphe_captions_advanced_summary">Cookie және транскрипт параметрлері</string>
   <string name="morphe_captions_languages_title">Тіл және аударма</string>
@@ -657,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Суреттегі сурет режимінде субтитрлерді көрсету</string>
   <string name="morphe_copy_transcript_title">Транскриптты көшіру</string>
-  <string name="morphe_copy_transcript_summary">Транскрипт панеліне субтитрлер тіліндегі транскриптты көшіретін батырманы қосады</string>
   <string name="morphe_copy_transcript_copied">Транскрипт буферге көшірілді</string>
   <string name="morphe_copy_transcript_empty">Транскрипт қолжетімді емес</string>
   <string name="morphe_copy_transcript_error">Транскриптті көшіру мүмкін болмады</string>
@@ -665,9 +675,12 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts мәзірлеріне «Транскриптті көшіру» тармағын қосады</string>
   <string name="morphe_copy_transcript_timestamps_title">Уақыт белгілерін қосу</string>
   <string name="morphe_copy_transcript_timestamps_summary">Көшірілген транскрипттің әр жолы өз уақытымен басталады</string>
+  <string name="morphe_copy_transcript_chapters_title">Тарауларды қосу</string>
+  <string name="morphe_copy_transcript_chapters_summary">Көшірілген транскриптте әрбір тараудың жолдарынан бұрын оның тақырыбы болады</string>
+  <string name="morphe_copy_transcript_language_title">Тіл</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Таңдаулы субтитр тілі</string>
-  <string name="morphe_preferred_caption_language_summary">Әрбір бейне үшін субтитр тілін автоматты түрде таңдайды</string>
+  <string name="morphe_preferred_caption_language_summary">Әр бейне үшін субтитр тілін автоматты түрде таңдайды</string>
   <string name="morphe_preferred_caption_language_entry_off">Өшіру</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Кейбір субтитрлер аудармалары қолжетімсіз. Қолжетімді субтитрлер көрсетілуде.</string>
@@ -790,7 +803,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Пікірлер</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Лентаның автоматты жаңартылуын өшіру</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Ленталар ескіргеннен кейін олардың автоматты түрде жаңартылуын болдырмайды</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Басты бет пен Жазылымдар ленталары ескіргеннен кейін олардың автоматты түрде жаңартылуын болдырмайды</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Басты бет батырмасының лентасын жаңартуды өшіру</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Басты бет батырмасын екі рет басқанда Басты бет лентасының жаңартылуын болдырмайды. Лента тек жоғарғы жағына жылжиды</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -941,6 +954,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Тікелей эфирлерді жасыру</string>
   <string name="morphe_hide_live_streams_summary">Басты лентада және іздеу нәтижелерінде қазір тікелей эфирде жүрген бейнелерді жасырады</string>
   <string name="morphe_hide_medical_panels_title">Медициналық панельдерді жасыру</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\"Тек мүшелерге арналған\" бейнелерді жасыру</string>
+  <string name="morphe_hide_members_only_videos_summary">Та feeds-те, арна беттерінде және ұсынылған бейнелерде арна мүшелігінің \"Тек мүшелерге арналған\" белгісі бар бейнелерді, сондай-ақ арна сүзгісі жолағындағы \"Тек мүшелерге арналған\" чипін жасырады</string>
   <string name="morphe_hide_mix_playlists_title">Микс плейлисттерін жасыру</string>
   <string name="morphe_hide_movies_section_title">Фильмдер бөлімін жасыру</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1011,8 +1027,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Қосылу түймесін жасыру</string>
   <string name="morphe_hide_links_preview_title">Сілтемелер алдын ала қарауын жасыру</string>
   <string name="morphe_hide_links_preview_summary">Арнаның жоғарғы бөлігіндегі басылатын веб-сілтемелерді жасырады</string>
-  <string name="morphe_hide_members_only_chip_title">\"Тек мүшелер үшін\" белгісін жасыру</string>
-  <string name="morphe_hide_members_only_chip_summary">Арна сүзгі жолағындағы \"Тек мүшелерге\" чипін жасырады және \"Жалпыға бірдей\" чипін таңдайды</string>
   <string name="morphe_hide_members_shelf_title">Мүшелер сөресін жасыру</string>
   <string name="morphe_hide_members_shelf_summary">Арна мүшелерінің тізімін жасырады</string>
   <string name="morphe_hide_posts_shelf_title">Жазбалар сөресін жасыру</string>
@@ -1671,6 +1685,8 @@ Second \"item\" text"</string>
   <string name="morphe_video_action_bar_layout_entry_3">Минималистік</string>
   <string name="morphe_video_action_bar_layout_entry_4">Классикалық екі жолды</string>
   <string name="morphe_video_action_bar_layout_user_dialog_message">Шектеу: Классикалық макеттер ескі стильдегі «Көбірек бейнелер» қабатына қайтады</string>
+  <string name="morphe_show_full_video_title_title">Видеоның толық тақырыбын көрсету</string>
+  <string name="morphe_show_full_video_title_summary">Ұзын видео тақырыптарын плеердің астында бір жолдың орнына екі жолмен көрсетеді</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Егер сіз жақында аккаунт кіріс деректерін өзгерткен болсаңыз, онда MicroG қолданбасын жойып, қайта орнатыңыз</string>
   <!-- misc.links.bypassLinkRedirectsPatch -->
@@ -1791,7 +1807,20 @@ Second \"item\" text"</string>
   <string name="morphe_native_snackbar_summary">Morphe хабарламалары, мысалы, плеер түймесінің расталуы, қалқымалы терезенің орнына YouTube snackbar-ында көрсетіледі</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube-тің ескі баптаулар экранын қалпына келтіру</string>
   <string name="morphe_settings_screen_07_seekbar_title">Іздеу жолағы</string>
+  <string name="morphe_seekbar_screen_summary">Видео прогресс жолағының сыртқы түрі мен жұмысын баптаңыз</string>
   <string name="morphe_settings_screen_08_swipe_controls_title">Сырғыту басқаруы</string>
+  <string name="morphe_swipe_controls_screen_summary">Жарықтықты, дыбыс деңгейін және жылдамдықты өзгерту немесе орай жылжыту үшін видеоплеерде сырғытыңыз</string>
+  <string name="morphe_gestures_screen_title">Жесттер</string>
+  <string name="morphe_video_speed_category_title">Ойнату жылдамдығы</string>
+  <string name="morphe_player_fullscreen_category_title">Толық экран</string>
+  <string name="morphe_player_autoplay_category_title">Автоойнату және қайталау</string>
+  <string name="morphe_player_background_category_title">Фондық ойнату</string>
+  <string name="morphe_player_end_screen_category_title">Соңғы экран</string>
+  <string name="morphe_player_components_category_title">Плеер компоненттері</string>
+  <string name="morphe_feed_thumbnails_category_title">Шағын суреттер</string>
+  <string name="morphe_feed_video_menu_category_title">Бейне мәзірі</string>
+  <string name="morphe_feed_posts_category_title">Жазбалар</string>
+  <string name="morphe_feed_playlists_category_title">Плейлисттер</string>
   <string name="morphe_shorts_player_screen_title">Shorts плееры</string>
   <string name="morphe_shorts_player_screen_summary">Shorts плеерінде қай компоненттер пайда болатынын таңдаңыз</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
