@@ -1031,7 +1031,8 @@ public final class MusicGlassNavigationBar {
     }
 
     private static boolean isAncestorOf(View candidate, View target) {
-        for (ViewParent p = target; p instanceof View v; p = v.getParent()) {
+        if (candidate == target) return true;
+        for (ViewParent p = target.getParent(); p instanceof View v; p = v.getParent()) {
             if (v == candidate) return true;
         }
         return false;
