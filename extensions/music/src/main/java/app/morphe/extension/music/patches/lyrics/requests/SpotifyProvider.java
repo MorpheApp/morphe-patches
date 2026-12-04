@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -35,6 +37,7 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 public final class SpotifyProvider implements LyricsProvider {
@@ -78,6 +81,13 @@ public final class SpotifyProvider implements LyricsProvider {
      * Time the access token is refreshed, a minute before it expires.
      */
     private static volatile long accessTokenExpiry;
+    /**
+     * Whether Spotify refused the saved sp_dc cookie the last time an access token was fetched,
+     * such as after the user signed out or the account was closed.
+     */
+    private static volatile boolean spDcRejected;
+    /** The rejected token toast is shown once per app launch and saved token. */
+    private static volatile boolean spDcRejectedToastShown;
     @Nullable
     private static volatile String cachedClientToken;
     private static long clientTokenExpiry = 0;
@@ -317,6 +327,8 @@ public final class SpotifyProvider implements LyricsProvider {
     public static void invalidateToken() {
         cachedAccessToken = null;
         accessTokenExpiry = 0;
+        spDcRejected = false;
+        spDcRejectedToastShown = false;
         cachedClientToken = null;
         clientTokenExpiry = 0;
         cachedClientId = null;
@@ -331,6 +343,22 @@ public final class SpotifyProvider implements LyricsProvider {
             Logger.printDebug(() -> "Spotify access token rejected, fetching a new one for the next request");
             cachedAccessToken = null;
             accessTokenExpiry = 0;
+        }
+    }
+
+    /**
+     * @return If Spotify refused the saved sp_dc cookie the last time an access token was fetched.
+     */
+    public static boolean isTokenRejected() {
+        return spDcRejected;
+    }
+
+    private static void onSpDcRejected(String reason) {
+        Logger.printInfo(() -> "Spotify rejected the sp_dc token: " + reason);
+        spDcRejected = true;
+        if (!spDcRejectedToastShown) {
+            spDcRejectedToastShown = true;
+            Utils.showToastLong(str("morphe_music_spotify_token_toast_rejected"));
         }
     }
 
@@ -750,6 +778,11 @@ public final class SpotifyProvider implements LyricsProvider {
 
             final int code = connection.getResponseCode();
             if (code != 200) {
+                if (code == 401) {
+                    onSpDcRejected("HTTP 401");
+                } else {
+                    Logger.printDebug(() -> "Could not fetch Spotify access token: HTTP " + code);
+                }
                 return null;
             }
 
@@ -757,7 +790,14 @@ public final class SpotifyProvider implements LyricsProvider {
             JSONObject json = new JSONObject(body);
             final String token = json.optString("accessToken", "");
             if (token.trim().isEmpty()) {
+                Logger.printDebug(() -> "Spotify token response has no access token");
                 return null;
+            }
+            // An expired sp_dc gives an anonymous token, which cannot fetch lyrics.
+            if (json.optBoolean("isAnonymous", false)) {
+                onSpDcRejected("anonymous access token");
+            } else {
+                spDcRejected = false;
             }
             final long expiration = json.optLong("accessTokenExpirationTimestampMs", 0);
             accessTokenExpiry = (expiration > 0

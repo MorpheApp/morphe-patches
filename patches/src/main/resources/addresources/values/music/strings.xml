@@ -606,6 +606,7 @@ The database is licensed under the ODC Open Database License (ODbL). Entries fro
     <string name="morphe_music_spotify_canvas_summary">Shows the Spotify Canvas of the song as the background of the player, if the song has one. Requires a Spotify token. The title and artist of each song are sent to Spotify</string>
     <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
     <string name="morphe_music_animated_artwork_spotify_token_summary">The sp_dc cookie of Spotify. Spotify lyrics use the same token</string>
+    <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify no longer accepts this token. Tap to paste a new sp_dc cookie</string>
     <string name="morphe_music_apple_music_artwork_title">Apple Music animated artwork</string>
     <string name="morphe_music_apple_music_artwork_summary">Shows the animated album artwork of Apple Music in the player, if the album has one. The title, artist and album of each song are sent to Apple Music</string>
     <string name="morphe_music_animated_artwork_priority_title">Preferred artwork</string>
@@ -718,6 +719,7 @@ Steps:
     <string name="morphe_music_spotify_token_dialog_hint" translatable="false">sp_dc</string>
     <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc saved</string>
     <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc cleared</string>
+    <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc no longer works. Paste a new one in settings</string>
     <string name="morphe_music_spotify_token_toast_invalid">Spotify: invalid sp_dc - please check and try again</string>
     <string name="morphe_music_apple_token_optional_hint">Apple Music token is optional. Without it, Lyrically will be used as fallback</string>
     <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
