@@ -14,6 +14,7 @@ configurations.compileOnly { extendsFrom(providedByOtherExtensions) }
 configurations.testImplementation { extendsFrom(providedByOtherExtensions) }
 
 dependencies {
+    implementation(libs.libass.jni)
     // A program dependency, so R8 removes the annotations from the extension.
     implementation(libs.annotation)
     testImplementation(libs.junit)

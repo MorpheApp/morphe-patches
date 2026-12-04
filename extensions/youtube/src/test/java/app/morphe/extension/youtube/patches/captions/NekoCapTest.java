@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
 
@@ -28,8 +30,22 @@ public class NekoCapTest {
                   {"id":"id1","languageCode":"en","captionerName":"Duplicate"},
                   {"id":"../bad","languageCode":"en"}
                 ]
-                """));
+                """), true);
         assertEquals(List.of(new NekoCap.Track("id1", "pl_PL", "Draża", true, 3)), tracks);
+    }
+
+    @Test
+    public void advancedTracksAreListedOnlyWhenAssIsSupported() throws Exception {
+        var result = new JSONArray("""
+                [
+                  {"id":"plain","languageCode":"en","captionerName":"A"},
+                  {"id":"advanced","languageCode":"en","captionerName":"B","advanced":true}
+                ]
+                """);
+        assertEquals(List.of("plain", "advanced"),
+                NekoCap.readTracks(result, true).stream().map(NekoCap.Track::id).toList());
+        assertEquals(List.of("plain"),
+                NekoCap.readTracks(result, false).stream().map(NekoCap.Track::id).toList());
     }
 
     @Test
@@ -44,6 +60,19 @@ public class NekoCapTest {
         assertEquals(List.of(100L, 220L, 340L), timeline.starts());
         assertEquals(List.of(220L, 340L, 500L), timeline.ends());
         assertEquals(List.of("One", "One\nDeux", "Deux"), timeline.text());
+    }
+
+    @Test
+    public void missingAssLibraryDoesNotPreventPlainCaptionParsing() throws Exception {
+        var unavailable = assertThrows(NekoCap.LoadRejected.class,
+                () -> NekoCapAssLayer.open(new byte[0]));
+        assertEquals(NekoCap.Rejection.RAW_FORMAT, unavailable.reason);
+
+        var plain = NekoCap.readCaption(response(0, VIDEO, "id1",
+                """
+                {"tracks":[{"cues":[{"start":100,"end":340,"text":"One"}]}]}
+                """), VIDEO, "id1");
+        assertEquals(List.of("One"), plain.timeline().text());
     }
 
     @Test
@@ -91,7 +120,33 @@ public class NekoCapTest {
         assertEquals(0, NekoCapPlayback.cueAt(timeline, 100));
     }
 
+    @Test
+    public void decodesNekoCapLzPayloadWithoutDroppingAssTags() throws Exception {
+        // LZ-String 1.5.0 compressToBase64 fixture with Unicode and an animated ASS tag.
+        byte[] encoded = java.util.Base64.getDecoder().decode(
+                "NoZQxgTglgDgLgAgJIDsBmB7AugKACpRwA2ApgFwIBaAhoD6AAz4EKAg4IAKCnpoDTmgeVE7ACiANxIo4AZ1wARKNSIYA5gFdyCAAwAaFWRWbtAOm0atOgCz71EkmmoKicNRofq1AbwA6AWwxCAFAEZ1AEzqAOzqABwqAJQAvngkonA4QA==");
+        String script = new String(NekoCapAssData.decode(encoded), java.nio.charset.StandardCharsets.UTF_8);
+        assertEquals("""
+                [Script Info]
+                Title: Zażółć 日本語
+                [Events]
+                Dialogue: 0,0:00:00.00,0:00:04.00,Default,,0,0,0,,{\\move(10,20,70,80)}Test
+                """, script);
+        assertThrows(java.io.IOException.class,
+                () -> NekoCapAssData.decode(java.util.Arrays.copyOf(encoded, 20)));
+    }
 
+    @Test
+    public void acceptsOnlyTheExpectedHttpsFileOriginAndPath() {
+        var origin = "https://meow.nekocap.com";
+        assertTrue(NekoCapAssData.allowedUrl(java.net.URI.create(origin + "/parse/files/nekocap042/x-file")));
+        for (String invalid : List.of("http://meow.nekocap.com/parse/files/nekocap042/x",
+                "https://example.test/parse/files/nekocap042/x", origin + "/parse/files/another/x",
+                origin + "/parse/files/nekocap042/..", origin + "/parse/files/nekocap042/%2e%2e",
+                origin + "/parse/files/nekocap042/x?redirect=1")) {
+            assertFalse(invalid, NekoCapAssData.allowedUrl(java.net.URI.create(invalid)));
+        }
+    }
 
     private static void assertRejected(NekoCap.Rejection reason, JSONObject result) {
         assertEquals(reason, assertThrows(NekoCap.LoadRejected.class,
