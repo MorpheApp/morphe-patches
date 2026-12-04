@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -62,8 +61,8 @@ val captionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        val assSupported = is_21_15_or_greater && copyNekoCapAssResources()
         if (is_21_15_or_greater) {
-            copyNekoCapAssResources()
             hookCommunityCaptionMenu()
             resourceXml("res/values/styles.xml").use { styles ->
                 styles.root.appendChild("style") {
@@ -140,9 +139,7 @@ val captionsPatch = patch(
         )
         if (is_21_15_or_greater) {
             infoSections += "community"
-            if (resourceFile("assets/morphe/nekocap-ass/licenses/manifest.txt", copy = false).isFile) {
-                infoSections += "community_ass"
-            }
+            if (assSupported) infoSections += "community_ass"
         }
         infoSections += "export"
         infoSections += listOf("playback", "limitations", "credit")

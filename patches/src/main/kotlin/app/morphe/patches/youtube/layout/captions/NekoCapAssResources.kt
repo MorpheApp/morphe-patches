@@ -13,34 +13,34 @@ import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
 import app.morphe.util.inputStreamFromBundledResource
 
+// libass-jni native libraries, unpacked into the patches bundle by the build.
 private const val BUNDLE = "nekocap-ass"
+private val SUPPORTED_ABIS = setOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+private val LIBRARIES = listOf("libass.so", "libcaption_ass_bridge.so")
 
-internal fun copyNekoCapAssResources() {
+/**
+ * Adds the libass-jni native libraries for each ABI the app already has native libraries for.
+ *
+ * @return If the libraries were added.
+ */
+internal fun copyNekoCapAssResources(): Boolean {
     // Mount installs keep the stock package. Their APK does not supply new native libraries.
-    if (setOrGetFallbackPackageName(YOUTUBE_PACKAGE_NAME) == YOUTUBE_PACKAGE_NAME) return
+    if (setOrGetFallbackPackageName(YOUTUBE_PACKAGE_NAME) == YOUTUBE_PACKAGE_NAME) return false
 
-    val abis = listApkEntries("lib/").mapNotNull { path ->
-        path.split('/').takeIf { it.size == 3 && it[2].endsWith(".so") }?.get(1)
-    }.toSet().intersect(setOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
+    val abis = listApkEntries("lib/").mapNotNullTo(mutableSetOf()) { path ->
+        path.split('/').getOrNull(1)
+    } intersect SUPPORTED_ABIS
 
-    fun exists(path: String) = inputStreamFromBundledResource(BUNDLE, path)?.use { true } ?: false
-
-    val libraries = listOf("libcaption_ass_bridge.so", "libass.so")
-    val nativeFiles = abis.map { abi -> libraries.map { "lib/$abi/$it" } }
-        .filter { files -> files.all(::exists) }.flatten().associateWith { it }
-    if (nativeFiles.isEmpty()) return
-    val manifestPath = "licenses/manifest.txt"
-    val manifest = inputStreamFromBundledResource(BUNDLE, manifestPath)?.bufferedReader()?.use { it.readLines() }
-        ?: error("ASS bridge license manifest missing")
-    require(manifest.all { it.startsWith("licenses/") && !it.contains("..") })
-    val assets = (manifest + manifestPath).associateWith { "assets/morphe/nekocap-ass/$it" }
-    require(assets.keys.all(::exists)) { "ASS bridge licenses missing" }
-
-    (nativeFiles + assets).forEach { (source, destination) ->
-        val file = resourceFile(destination, copy = false)
-        file.parentFile.mkdirs()
-        checkNotNull(inputStreamFromBundledResource(BUNDLE, source)).use { from ->
-            file.outputStream().use(from::copyTo)
+    abis.forEach { abi ->
+        LIBRARIES.forEach { library ->
+            val path = "lib/$abi/$library"
+            val file = resourceFile(path, copy = false)
+            file.parentFile.mkdirs()
+            checkNotNull(inputStreamFromBundledResource(BUNDLE, path)) { "Missing $BUNDLE/$path" }.use { input ->
+                file.outputStream().use(input::copyTo)
+            }
         }
     }
+
+    return abis.isNotEmpty()
 }
