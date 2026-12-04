@@ -8,17 +8,18 @@ publisher styling handled by libass rather than Appearance overrides.
 
 ## Dependency and distribution
 
-The build pins the official **v0.1.0** native/source archives and SHA256SUMS.
-`prepareLibass` downloads and verifies them, checks paired metadata, source archive
-checksums and notices, and stages the Java API, four-ABI libraries and license
-assets. It does not rebuild or vendor native sources. Python 3 is required for
-this build step. An existing download cache can be supplied with
+The build pins the official **v0.1.0** native archive and SHA256SUMS.
+`prepareLibass` downloads and verifies them, checks the release metadata and
+native payload checksums, and stages the Java API, four-ABI libraries and license
+assets. It does not download, rebuild or vendor native sources. Python 3 is
+required for this build step. An existing download cache can be supplied with
 `-PlibassReleaseCache=/path/to/cache`; the same pinned checks apply.
 
-The MPP carries the native libraries and notices. The corresponding-source
-archive and its checksum are copied to `patches/build/libs/native-sources` for
-release publication alongside the MPP. Preserve equivalent access to these
-sources, GPLv3 and third-party notices, and FriBidi's LGPL source/relinking rights.
+The MPP carries the native libraries and notices. The corresponding source and
+its checksum are published with the
+[libass-jni v0.1.0 release](https://github.com/MorpheApp/libass-jni/releases/tag/v0.1.0),
+not with Morphe patches releases. Preserve equivalent access to these sources,
+GPLv3 and third-party notices, and FriBidi's LGPL source/relinking rights.
 No runtime hash check restricts modified replacement libraries.
 
 Run staging safeguards with `python3 -m unittest discover -s tools -p test_prepare_libass.py`.

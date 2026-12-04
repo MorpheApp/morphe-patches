@@ -71,9 +71,6 @@
         "assets": [
           {
             "path": "patches/build/libs/patches-!(*sources*|*javadoc*).mpp?(.asc)"
-          },
-          {
-            "path": "patches/build/libs/native-sources/*"
           }
         ],
         "successComment": false

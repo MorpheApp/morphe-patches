@@ -39,22 +39,21 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 release.read(archive, "payload")
 
-    def test_mismatched_source_release_is_rejected(self):
+    def test_mismatched_release_version_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             hashes = {}
-            for kind, version in (("native", "0.1.0"), ("source", "other")):
-                name = f"libass-jni-0.1.0-{kind}.tar.gz"
-                data = json.dumps({"version": version}).encode()
-                with tarfile.open(root / name, "w:gz") as archive:
-                    member = tarfile.TarInfo("release.json")
-                    member.size = len(data)
-                    archive.addfile(member, io.BytesIO(data))
-                hashes[name] = release.digest((root / name).read_bytes())
+            name = "libass-jni-0.1.0-native.tar.gz"
+            data = json.dumps({"version": "other"}).encode()
+            with tarfile.open(root / name, "w:gz") as archive:
+                member = tarfile.TarInfo("release.json")
+                member.size = len(data)
+                archive.addfile(member, io.BytesIO(data))
+            hashes[name] = release.digest((root / name).read_bytes())
             (root / "SHA256SUMS").write_text("".join(f"{sha}  {name}\n" for name, sha in hashes.items()))
             hashes["SHA256SUMS"] = release.digest((root / "SHA256SUMS").read_bytes())
             with patch.object(release, "HASHES", hashes):
-                with self.assertRaisesRegex(ValueError, "Native/source release mismatch"):
+                with self.assertRaisesRegex(ValueError, "Native release version mismatch"):
                     release.stage(root, root / "out")
             self.assertFalse((root / "out").exists())
 
