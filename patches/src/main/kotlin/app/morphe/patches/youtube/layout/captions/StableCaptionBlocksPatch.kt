@@ -1,6 +1,8 @@
 /*
  * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
  * https://github.com/MorpheApp/morphe-patches/pull/4149
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -15,8 +17,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -30,28 +36,38 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/StableCaptionBlocks;"
+    "Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks;"
 private const val EXTENSION_MENU_CLASS =
-    "Lapp/morphe/extension/youtube/patches/CaptionMenu;"
+    "Lapp/morphe/extension/youtube/patches/captions/CaptionMenu;"
 private const val EXTENSION_OVERLAY_CLASS =
-    "Lapp/morphe/extension/youtube/patches/DualCaptionOverlay;"
+    "Lapp/morphe/extension/youtube/patches/captions/DualCaptionOverlay;"
 private const val EXTENSION_STATE_CLASS =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$State;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$State;"
 private const val EXTENSION_FRAME_CLASS =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Frame;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Frame;"
 private const val EXTENSION_CUE_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Cue;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Cue;"
 private const val EXTENSION_ROW_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Row;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Row;"
 private const val EXTENSION_WINDOW_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Window;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Window;"
+private const val EXTENSION_VIEWPORT_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/captions/CaptionPosition$Viewport;"
+private const val EXTENSION_DARK_PAIR_CLASS =
+    "Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair;"
+private const val EXTENSION_DARK_PAIR_HISTORY_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/captions/DarkTextCaptionPair$TextHistory;"
 private const val EXTENSION_TIMELINE_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/StableCaptionBlocks$Timeline;"
+    $$"Lapp/morphe/extension/youtube/patches/captions/StableCaptionBlocks$Timeline;"
 
 internal val stableCaptionBlocksPatch = patch(
     description = "Shows automatic captions in stable blocks with optional bilingual translation.",
@@ -76,7 +92,7 @@ internal val stableCaptionBlocksPatch = patch(
             SwitchPreference("morphe_stable_caption_blocks", summary = true),
             ListPreference(
                 "morphe_secondary_caption_language",
-                tag = "app.morphe.extension.youtube.settings.preference.CaptionLanguagePreference",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionLanguagePreference",
                 entriesKey = null,
                 entryValuesKey = null,
             ),
@@ -118,10 +134,13 @@ internal val stableCaptionBlocksPatch = patch(
         val cueConstructor = CaptionCueConstructorFingerprint.method
         val defaultSettingsField = CaptionDefaultSettingsFingerprint.instructionMatches.first().fieldReference
 
-        val visibleSettingsField = CaptionSettingsVisibilityFingerprint.instructionMatches.first().fieldReference
+        val settingsFields = CaptionSettingsPlacementFingerprint
+            .instructionMatches.take(5).map { it.fieldReference }
+        val visibleSettingsField = settingsFields[3]
+        val anchorFields = settingsFields.take(3) + settingsFields[4]
+        check(anchorFields.distinct().size == anchorFields.size)
 
-        // Frame spans retain source metadata in native mode. Only block layouts use
-        // the default placement; ordinary captions keep the authored settings.
+        // Recenter generated blocks while retaining publisher-authored cue settings.
         mutableClassDefBy(cueType).apply {
             addPatchInterface(
                 EXTENSION_CUE_INTERFACE,
@@ -135,6 +154,83 @@ internal val stableCaptionBlocksPatch = patch(
                 """
                     iget-object v0, p0, $settingsField
                     iget-boolean v0, v0, $visibleSettingsField
+                    return v0
+                """
+            )
+
+            getCaptionAuthoredBackgroundFingerprint(cueType, settingsField.type).let {
+                val style = it.instructionMatches[2].fieldReference
+                val color = it.instructionMatches[3].fieldReference
+                val opacity = it.instructionMatches[5].fieldReference
+
+                addPatchInterface(
+                    EXTENSION_CUE_INTERFACE,
+                    "patch_hasAuthoredCaptionBackground",
+                    """
+                        iget-object v0, p0, $settingsField
+                        if-eqz v0, :absent
+                        iget-object v0, v0, $style
+                        if-eqz v0, :absent
+                        iget-object v1, v0, $color
+                        if-nez v1, :authored
+                        iget-object v1, v0, $opacity
+                        if-eqz v1, :absent
+                        :authored
+                        const/4 v0, 0x1
+                        return v0
+                        :absent
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+
+            val compareAnchors = anchorFields.joinToString("\n") { field ->
+                val read = if (field.type == "Z") "iget-boolean" else "iget"
+                """
+                    $read v2, v0, $field
+                    $read v3, v1, $field
+                    if-ne v2, v3, :authored
+                """
+            }
+            addPatchInterface(
+                EXTENSION_CUE_INTERFACE,
+                "patch_hasDefaultCaptionPlacement",
+                """
+                    iget-object v0, p0, $settingsField
+                    if-eqz v0, :authored
+                    sget-object v1, $defaultSettingsField
+                    $compareAnchors
+                    const/4 v0, 0x1
+                    return v0
+                    :authored
+                    const/4 v0, 0x0
+                    return v0
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_CUE_INTERFACE,
+                "patch_hasDefaultCaptionHorizontalPlacement",
+                """
+                    iget-object v0, p0, $settingsField
+                    if-eqz v0, :authored
+                    sget-object v1, $defaultSettingsField
+                    iget v2, v0, ${anchorFields[0]}
+                    iget v3, v1, ${anchorFields[0]}
+                    and-int/lit8 v2, v2, 0x7
+                    and-int/lit8 v3, v3, 0x7
+                    if-ne v2, v3, :authored
+                    iget v2, v0, ${anchorFields[1]}
+                    iget v3, v1, ${anchorFields[1]}
+                    if-ne v2, v3, :authored
+                    iget-boolean v2, v0, ${anchorFields[3]}
+                    iget-boolean v3, v1, ${anchorFields[3]}
+                    if-ne v2, v3, :authored
+                    const/4 v0, 0x1
+                    return v0
+                    :authored
+                    const/4 v0, 0x0
                     return v0
                 """
             )
@@ -167,7 +263,7 @@ internal val stableCaptionBlocksPatch = patch(
                 "patch_copyBlockFrame",
                 """
                     iget-object v6, p0, $settingsField
-                    invoke-virtual { p1 }, $EXTENSION_FRAME_CLASS->usesBlockLayout()Z
+                    invoke-virtual { p1 }, $EXTENSION_FRAME_CLASS->usesDefaultBlockPlacement()Z
                     move-result v0
                     if-eqz v0, :settings_ready
                     sget-object v6, $defaultSettingsField
@@ -203,7 +299,14 @@ internal val stableCaptionBlocksPatch = patch(
 
         // Row used to measure caption text.
         val rowType = CaptionRowLayoutFingerprint.classDef.type
+        val rowPaddingFlag = CaptionRowTextWidthFingerprint.instructionMatches[1].fieldReference
         mutableClassDefBy(rowType).apply {
+            addPatchInterface(
+                EXTENSION_ROW_INTERFACE,
+                "patch_usesCaptionRowPadding",
+                rowPaddingFlag
+            )
+
             addPatchInterface(
                 EXTENSION_ROW_INTERFACE,
                 "patch_getCaptionLayout",
@@ -232,6 +335,16 @@ internal val stableCaptionBlocksPatch = patch(
                 addInstruction(constructorIndex + 1, "move-result-object v$register")
                 removeInstruction(newInstanceIndex)
             }
+        }
+
+        CaptionRowMeasuredWidthFingerprint.let { width ->
+            val callIndex = width.instructionMatches.first().index
+            val registers = width.method.getInstruction(callIndex).registersUsed
+            width.method.replaceInstruction(
+                callIndex,
+                "invoke-static { v${registers[0]}, v${registers[1]} }, " +
+                        "$EXTENSION_CLASS->measuredLineWidth(Landroid/text/StaticLayout;I)F"
+            )
         }
 
         // Window lines are replaced with the block text before the window is measured.
@@ -273,18 +386,39 @@ internal val stableCaptionBlocksPatch = patch(
             }
         }
 
-        CaptionWindowMeasureFingerprint.method.apply {
-            addInstructions(
-                0,
-                "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->prepare(Landroid/view/View;I)V"
+        CaptionWindowMeasureFingerprint.method.let { nativeMeasure ->
+            // Keep the same width and height specs for the exceptional retry. The stock
+            // body may overwrite its parameter registers, so call it from a small wrapper.
+            val nativeBody = nativeMeasure.cloneMutable(
+                name = "patch_measureNativeCaption",
+                accessFlags = AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
             )
-
-            // Bilingual captions reserve their height after the native measurement.
-            findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-                addInstruction(
-                    index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_OVERLAY_CLASS->afterMeasure(Landroid/view/View;)V"
+            val wrapper = ImmutableMethod(
+                nativeMeasure.definingClass, nativeMeasure.name, nativeMeasure.parameters,
+                nativeMeasure.returnType, nativeMeasure.accessFlags, nativeMeasure.annotations,
+                nativeMeasure.hiddenApiRestrictions, MutableMethodImplementation(4),
+            ).toMutable().apply {
+                addInstructions(
+                    0,
+                    """
+                        invoke-static { p0, p1 }, Lapp/morphe/extension/youtube/patches/captions/CaptionViewportPatch;->limitWindowWidth(Landroid/view/View;I)I
+                        move-result p1
+                        invoke-static { p0, p1 }, $EXTENSION_CLASS->prepare(Landroid/view/View;I)V
+                        invoke-direct { p0, p1, p2 }, $nativeBody
+                        invoke-static { p0 }, $EXTENSION_CLASS->restoreAfterLayoutMismatch(Landroid/view/View;)Z
+                        move-result v0
+                        if-eqz v0, :overlay
+                        invoke-direct { p0, p1, p2 }, $nativeBody
+                        :overlay
+                        invoke-static { p0 }, $EXTENSION_OVERLAY_CLASS->afterMeasure(Landroid/view/View;)V
+                        return-void
+                    """
                 )
+            }
+            mutableClassDefBy(nativeMeasure.definingClass).methods.apply {
+                remove(nativeMeasure)
+                add(nativeBody)
+                add(wrapper)
             }
         }
 
@@ -308,7 +442,38 @@ internal val stableCaptionBlocksPatch = patch(
 
         // The overlay can shrink without a new layout of its caption windows,
         // such as in picture-in-picture while the video is paused.
-        getCaptionOverlayLayoutFingerprint(cueType).method.apply {
+        val viewportLayout = getCaptionOverlayLayoutFingerprint(cueType)
+        val dimensions = viewportLayout.instructionMatches.take(4)
+        val (xInset, yInset, innerWidth, innerHeight) = dimensions.map { it.methodReference }
+        val (xInsetCall, yInsetCall, widthCall, heightCall) = dimensions.map {
+            it.getInstruction<FiveRegisterInstruction>()
+        }
+        check(xInset == yInset && innerWidth == innerHeight && xInset != innerWidth &&
+                dimensions.all {
+                    it.instruction.opcode == Opcode.INVOKE_VIRTUAL &&
+                        it.getInstruction<FiveRegisterInstruction>().registerCount == 2
+                } &&
+                listOf(xInsetCall, yInsetCall, widthCall, heightCall).all {
+                    it.registerC == xInsetCall.registerC
+                } && xInsetCall.registerD == widthCall.registerD &&
+                yInsetCall.registerD == heightCall.registerD && xInsetCall.registerD != yInsetCall.registerD) {
+            "Caption viewport layout no longer applies matching inset/size calls on both axes"
+        }
+        mutableClassDefBy(viewportLayout.classDef.type).apply {
+            listOf("patch_getCaptionSafeInset" to yInset, "patch_getCaptionSafeSize" to innerHeight)
+                .forEach { (name, method) ->
+                    addPatchInterface(
+                        EXTENSION_VIEWPORT_INTERFACE,
+                        name,
+                        """
+                            invoke-virtual { p0, p1 }, $method
+                            move-result v0
+                            return v0
+                        """
+                    )
+                }
+        }
+        viewportLayout.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(
                     index,
@@ -349,7 +514,7 @@ internal val stableCaptionBlocksPatch = patch(
                     addInstructions(
                         indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
                         """
-                            invoke-static {}, $EXTENSION_CLASS->takeState()$EXTENSION_STATE_CLASS
+                            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->takeState(Ljava/lang/Object;)$EXTENSION_STATE_CLASS
                             move-result-object v0
                             iput-object v0, p0, $stateField
                         """
@@ -384,6 +549,8 @@ internal val stableCaptionBlocksPatch = patch(
                         return-object v1
                     """
                 )
+                hookDarkTextCaptionPair(sampler)
+
                 methods.add(sampler.cloneMutable(name = "patch_getOriginalCaptions"))
 
                 sampler.addInstructions(
@@ -401,6 +568,84 @@ internal val stableCaptionBlocksPatch = patch(
                     """
                 )
             }
+        }
+    }
+}
+
+/**
+ * Dark text that follows a transparent caption is shown with the text it replaces.
+ */
+private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
+    val reads = getCaptionSamplerTextReadsFingerprint(sampler).instructionMatches
+    val windowType = reads[0].fieldReference.definingClass
+    val historyType = reads[2].methodReference.definingClass
+
+    validateCaptionHistoryOperands(historyType)
+    val historyRead = reads[0].getInstruction<TwoRegisterInstruction>()
+    val zero = reads[1].getInstruction<OneRegisterInstruction>()
+    val search = reads[2].getInstruction<FiveRegisterInstruction>()
+    val textRead = reads[3].getInstruction<TwoRegisterInstruction>()
+    val first = reads[4].getInstruction<FiveRegisterInstruction>()
+    val second = reads[8].getInstruction<FiveRegisterInstruction>()
+    check(search.registerC == historyRead.registerA && search.registerF == zero.registerA &&
+            textRead.registerB == historyRead.registerA && textRead.registerA == first.registerC &&
+            first.registerC == second.registerC && reads[3].fieldReference ==
+                getCaptionTextHistoryConstructorFingerprint(historyType).instructionMatches[8].fieldReference) {
+        "Caption sampler text reads do not share the selected history"
+    }
+
+    getCaptionTextHistoryConstructorFingerprint(historyType).let {
+        mutableClassDefBy(historyType).apply {
+            listOf("patch_getDarkPairStarts", "patch_getDarkPairEnds", "patch_getDarkPairText")
+                .zip(listOf(2, 5, 8)).forEach { (name, index) ->
+                    addPatchInterface(EXTENSION_DARK_PAIR_HISTORY_INTERFACE, name, it.instructionMatches[index].fieldReference)
+                }
+        }
+    }
+
+    getCaptionTimelineWindowConstructorFingerprint(windowType, historyType).method.apply {
+        addInstructionsAtControlFlowLabel(
+            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+            "invoke-static/range { p1 .. p2 }, $EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY_INTERFACE)V"
+        )
+    }
+
+    CaptionWindowsConstructorFingerprint.method.apply {
+        addInstructionsAtControlFlowLabel(
+            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+            "invoke-static {}, $EXTENSION_DARK_PAIR_CLASS->finish()V"
+        )
+    }
+
+    listOf(reads[4], reads[8]).forEach { read ->
+        val call = read.getInstruction<FiveRegisterInstruction>()
+
+        sampler.replaceInstruction(
+            read.index,
+            "invoke-static { v${call.registerC}, v${call.registerD} }, " +
+                    "$EXTENSION_DARK_PAIR_CLASS->sampleText(Ljava/util/List;I)Ljava/lang/Object;"
+        )
+    }
+
+    setExtensionIsPatchIncluded(EXTENSION_DARK_PAIR_CLASS)
+}
+
+/** The three same-typed lists must retain their constructor argument identity. */
+internal fun validateCaptionHistoryOperands(historyType: String) {
+    val match = getCaptionTextHistoryConstructorFingerprint(historyType)
+    val constructor = match.method
+    check(constructor.parameterTypes.take(3) == List(3) { "Ljava/util/List;" }) {
+        "Unexpected caption history arguments"
+    }
+    val fields = mutableSetOf<Any>()
+    for (part in 0..2) {
+        val call = match.instructionMatches[part * 3].getInstruction<FiveRegisterInstruction>()
+        val result = match.instructionMatches[part * 3 + 1].getInstruction<OneRegisterInstruction>()
+        val store = match.instructionMatches[part * 3 + 2].getInstruction<TwoRegisterInstruction>()
+        check(call.registerCount == 1 && call.registerC == constructor.p0Register + part + 1 &&
+                result.registerA == store.registerA && store.registerB == constructor.p0Register &&
+                fields.add(match.instructionMatches[part * 3 + 2].fieldReference)) {
+            "Caption history list does not originate from its matching constructor argument"
         }
     }
 }
