@@ -63,14 +63,7 @@ public final class CaptionSettingsRows extends BaseAdapter {
         String key = item instanceof Preference preference ? preference.getKey() : "";
         boolean advanced = "morphe_captions_advanced".equals(key);
         if ((category && position != 0) || advanced) divider(row);
-        if (category) {
-            TextView title = content.findViewById(android.R.id.title);
-            if (title != null) {
-                title.setTextSize(13);
-                medium(title);
-                title.setTextColor(tone(.69f));
-            }
-        } else {
+        if (!category) {
             content.setMinimumHeight(dp(context, 48));
             TextView title = content.findViewById(android.R.id.title);
             if (title != null) {
