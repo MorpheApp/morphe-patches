@@ -1,21 +1,32 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.patches.smartdownloads;
 
 import android.content.Context;
 import android.os.StatFs;
-
-import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
+/**
+ * Storage optimization and multi-signal usage-based cleanup engine.
+ */
 public final class SmartCleanupEngine {
 
-    public static final long MIN_DEVICE_FREE_BYTES = 500L * 1024L * 1024L;
+    private static final long BYTES_PER_MB = 1024L * 1024L;
+    public static final long MIN_DEVICE_FREE_BYTES = 500L * BYTES_PER_MB;
     public static final int MIN_STORAGE_MB = 250;
 
     public static final String OPT_CONSERVATIVE = "conservative";
@@ -25,6 +36,11 @@ public final class SmartCleanupEngine {
     public static final String CLEANUP_AUTO = "auto";
     public static final String CLEANUP_MANUAL = "manual";
     public static final String CLEANUP_NEVER = "never";
+
+    private static final double CONSERVATIVE_BUDGET_RATIO = 0.80;
+    private static final long MIN_CONSERVATIVE_DAYS = 3L;
+    private static final long CONSERVATIVE_DAY_NUM = 3L;
+    private static final long CONSERVATIVE_DAY_DEN = 4L;
 
     private SmartCleanupEngine() {
     }
@@ -36,31 +52,32 @@ public final class SmartCleanupEngine {
             StatFs stat = new StatFs(context.getFilesDir().getAbsolutePath());
             return stat.getAvailableBytes();
         } catch (Exception ex) {
+            Logger.printDebug(() -> "SmartCleanupEngine: failed to read available storage", ex);
             return Long.MAX_VALUE;
         }
     }
 
-    public static long effectiveStorageBudgetBytes(long configuredBudgetBytes, @NonNull String optMode) {
+    public static long effectiveStorageBudgetBytes(final long configuredBudgetBytes, String optMode) {
         if (OPT_CONSERVATIVE.equals(optMode)) {
-            return (long) (configuredBudgetBytes * 0.80);
+            return (long) (configuredBudgetBytes * CONSERVATIVE_BUDGET_RATIO);
         }
         return configuredBudgetBytes;
     }
 
-    public static List<SmartDownloadTrack> findInactivityCandidates(@NonNull SmartDownloadStore store,
-                                                                    int inactivityDays,
-                                                                    @NonNull String optMode,
-                                                                    long nowMs) {
+    public static List<SmartDownloadTrack> findInactivityCandidates(SmartDownloadStore store,
+                                                                    final int inactivityDays,
+                                                                    String optMode,
+                                                                    final long nowMs) {
         if (inactivityDays <= 0) return List.of();
-        long effectiveDays = OPT_CONSERVATIVE.equals(optMode)
-                ? Math.max(3, (inactivityDays * 3L) / 4L)
+        final long effectiveDays = OPT_CONSERVATIVE.equals(optMode)
+                ? Math.max(MIN_CONSERVATIVE_DAYS, (inactivityDays * CONSERVATIVE_DAY_NUM) / CONSERVATIVE_DAY_DEN)
                 : inactivityDays;
-        long cutoffMs = nowMs - (effectiveDays * 86_400_000L);
+        final long cutoffMs = nowMs - TimeUnit.DAYS.toMillis(effectiveDays);
 
         List<SmartDownloadTrack> candidates = new ArrayList<>();
         for (SmartDownloadTrack t : store.getAllTracksSorted()) {
             if (!t.isCached || t.isEvictionProtected() || t.isLiked) continue;
-            if (t.lastPlayedMs > 0 && t.lastPlayedMs < cutoffMs) {
+            if (t.lastPlayedMs > 0L && t.lastPlayedMs < cutoffMs) {
                 candidates.add(t);
             }
         }
@@ -68,18 +85,18 @@ public final class SmartCleanupEngine {
         return candidates;
     }
 
-    public static List<SmartDownloadTrack> findCapacityEvictionCandidates(@NonNull SmartDownloadStore store,
-                                                                          int maxSongs,
-                                                                          long storageBudgetBytes,
-                                                                          @NonNull String optMode,
-                                                                          boolean reserveSlotForNewTrack,
-                                                                          long nowMs) {
-        long effectiveBudget = effectiveStorageBudgetBytes(storageBudgetBytes, optMode);
+    public static List<SmartDownloadTrack> findCapacityEvictionCandidates(SmartDownloadStore store,
+                                                                          final int maxSongs,
+                                                                          final long storageBudgetBytes,
+                                                                          String optMode,
+                                                                          final boolean reserveSlotForNewTrack,
+                                                                          final long nowMs) {
+        final long effectiveBudget = effectiveStorageBudgetBytes(storageBudgetBytes, optMode);
         long currentBytes = store.getTotalCachedStorageBytes();
         int currentCount = store.getCachedCount();
 
-        int targetMaxCount = reserveSlotForNewTrack ? Math.max(0, maxSongs - 1) : maxSongs;
-        long targetMaxBytes = reserveSlotForNewTrack
+        final int targetMaxCount = reserveSlotForNewTrack ? Math.max(0, maxSongs - 1) : maxSongs;
+        final long targetMaxBytes = reserveSlotForNewTrack
                 ? Math.max(0L, effectiveBudget - SmartDownloadTrack.DEFAULT_ESTIMATED_BYTES)
                 : effectiveBudget;
 
@@ -95,9 +112,9 @@ public final class SmartCleanupEngine {
         }
 
         eligible.sort((a, b) -> {
-            double ra = SmartScoringEngine.computeRetentionScore(a, nowMs);
-            double rb = SmartScoringEngine.computeRetentionScore(b, nowMs);
-            int cmp = Double.compare(ra, rb);
+            final double ra = SmartScoringEngine.computeRetentionScore(a, nowMs);
+            final double rb = SmartScoringEngine.computeRetentionScore(b, nowMs);
+            final int cmp = Double.compare(ra, rb);
             if (cmp != 0) return cmp;
             return Long.compare(a.lastPlayedMs, b.lastPlayedMs);
         });
@@ -114,12 +131,12 @@ public final class SmartCleanupEngine {
         return toEvict;
     }
 
-    public static List<SmartDownloadTrack> previewCleanupCandidates(@NonNull SmartDownloadStore store,
-                                                                    int inactivityDays,
-                                                                    int maxSongs,
-                                                                    long storageBudgetBytes,
-                                                                    @NonNull String optMode,
-                                                                    long nowMs) {
+    public static List<SmartDownloadTrack> previewCleanupCandidates(SmartDownloadStore store,
+                                                                    final int inactivityDays,
+                                                                    final int maxSongs,
+                                                                    final long storageBudgetBytes,
+                                                                    String optMode,
+                                                                    final long nowMs) {
         List<SmartDownloadTrack> combined = new ArrayList<>();
         Set<String> seen = new HashSet<>();
 
