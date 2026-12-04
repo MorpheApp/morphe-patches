@@ -29,6 +29,7 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -244,6 +245,43 @@ val disableAutoFeedRefreshPatch = patch(
                             move-result-object v$pageRegister
                             check-cast v$pageRegister, $fragmentType
                         """
+                    )
+                }
+            }
+
+            // On some app versions, such as 21.30, the pane navigator shows the pages in place of the fragment navigator.
+            listOf(
+                paneNavigatorShowPaneFingerprint(fragmentType),
+                paneNavigatorShowPaneWithEndpointFingerprint(fragmentType)
+            ).forEach { fingerprint ->
+                val replaceIndex = fingerprint.instructionMatches.last().index
+                fingerprint.method.apply {
+                    val call = getInstruction<FiveRegisterInstruction>(replaceIndex)
+                    val pageRegister = call.registerE
+                    // The page keeps the type the method gives it, as the method can use it after the call.
+                    val pageType = getInstruction<ReferenceInstruction>(
+                        indexOfFirstInstructionReversedOrThrow(replaceIndex) {
+                            opcode == Opcode.CHECK_CAST && (this as OneRegisterInstruction).registerA == pageRegister
+                        }
+                    ).reference
+
+                    replaceInstruction(
+                        replaceIndex,
+                        "invoke-static { v${call.registerC}, v${call.registerD}, v$pageRegister, v${call.registerF} }, " +
+                                "$EXTENSION_CLASS->showPane(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;"
+                    )
+                    addInstructions(
+                        replaceIndex + 1,
+                        """
+                            move-result-object v$pageRegister
+                            check-cast v$pageRegister, $pageType
+                        """
+                    )
+                    // The first parameter is the descriptor of the page. It is read at the start,
+                    // as the method can reuse its register, that can also be above v15.
+                    addInstructions(
+                        0,
+                        "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->setPaneEntry(Ljava/lang/Object;)V"
                     )
                 }
             }
