@@ -250,9 +250,11 @@ public final class MinimalMiniplayerPatch {
     private static Drawable barFill;
 
     /**
-     * The part of the player the video of type 1 is drawn in while the player slides.
+     * The part of the player the video of type 1 is drawn in while the player slides,
+     * and the radius of its corners.
      */
     private static final Rect slideClipBounds = new Rect();
+    private static float slideVideoCornerRadius;
     private static boolean slideClipped;
 
     /**
@@ -1478,8 +1480,7 @@ public final class MinimalMiniplayerPatch {
 
             if (uncover) {
                 watchPlayer.setClipBounds(slideClipped ? slideClipBounds : null);
-                roundVideo(watchPlayer, slideClipped ? slideClipBounds : null,
-                        glassCornerRadius(slideClipBounds.height()));
+                roundVideo(watchPlayer, slideClipped ? slideClipBounds : null, slideVideoCornerRadius);
                 return;
             }
 
@@ -1970,13 +1971,22 @@ public final class MinimalMiniplayerPatch {
 
         slideClipped = besideVideo;
         if (besideVideo) {
+            // The room the video has in the glass bar grows as far as the player is dragged towards the bar,
+            // as the contents fade in, so the video does not shrink at once when the player becomes the bar.
+            final float fadeStartHeight = width * 9 / 16f;
+            final int padding = GLASS_VIDEO_PADDING > 0 && fadeStartHeight > BAR_HEIGHT
+                    ? Math.round(GLASS_VIDEO_PADDING * Math.min(1f,
+                            Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT))))
+                    : 0;
+            final int paddedVideoWidth = videoWidthFor(height - 2 * padding);
             if (Utils.isRightToLeftLocale()) {
-                slideClipBounds.set(width - videoWidth, 0, width, height);
+                slideClipBounds.set(width - paddedVideoWidth - padding, padding, width - padding, height - padding);
             } else {
-                slideClipBounds.set(0, 0, videoWidth, height);
+                slideClipBounds.set(padding, padding, padding + paddedVideoWidth, height - padding);
             }
+            slideVideoCornerRadius = glassCornerRadius(height) - padding;
             watchPlayer.setClipBounds(slideClipBounds);
-            roundVideo(watchPlayer, slideClipBounds, glassCornerRadius(height));
+            roundVideo(watchPlayer, slideClipBounds, slideVideoCornerRadius);
         }
 
         if (GLASS) {
