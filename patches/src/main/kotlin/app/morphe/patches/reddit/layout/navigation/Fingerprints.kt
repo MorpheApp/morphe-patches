@@ -456,6 +456,13 @@ internal object MyAuthoredCustomFeedsListFingerprint : Fingerprint(
     )
 )
 
+internal object CustomFeedShortcutIncludedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;",
+    name = "isShortcutIncluded",
+    returnType = "Z",
+    parameters = listOf()
+)
+
 /**
  * Session getter of the bottom navigation screen.
  */

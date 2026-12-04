@@ -44,6 +44,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
@@ -95,7 +96,8 @@ public class RedditActivityHook {
      * Injection point.
      */
     public static String getSettingLabel() {
-        return MORPHE_LABEL;
+        String customName = SettingsNamePatch.getCustomSettingsName();
+        return customName != null ? customName : MORPHE_LABEL;
     }
 
     /**
@@ -477,7 +479,7 @@ public class RedditActivityHook {
             toolbarParent.setBackgroundColor(appBackgroundColor);
             RedditSettingsStyle.applyToolbarElevation(toolbarParent);
 
-            Toolbar toolbar = RedditSettingsStyle.createToolbar(activity, MORPHE_LABEL, this::closeSettings);
+            Toolbar toolbar = RedditSettingsStyle.createToolbar(activity, getSettingLabel(), this::closeSettings);
             toolbarParent.addView(toolbar);
 
             FrameLayout searchContainer = (FrameLayout) inflater.inflate(

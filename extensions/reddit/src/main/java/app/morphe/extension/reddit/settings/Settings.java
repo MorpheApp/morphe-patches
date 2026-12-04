@@ -79,6 +79,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<AutoModeratorComments> AUTOMODERATOR_COMMENTS = new EnumSetting<>("morphe_automoderator_comments", AutoModeratorComments.SHOW);
     public static final BooleanSetting COLLAPSE_ALL_COMMENTS = new BooleanSetting("morphe_collapse_all_comments", TRUE);
     public static final EnumSetting<CollapseAllScope> COLLAPSE_ALL_COMMENTS_SCOPE = new EnumSetting<>("morphe_collapse_all_comments_scope", CollapseAllScope.TOP_COMMENTS, parent(COLLAPSE_ALL_COMMENTS));
+    public static final BooleanSetting COLLAPSED_PAGE_HEADERS = new BooleanSetting("morphe_collapsed_page_headers", FALSE);
     public static final BooleanSetting COLORIZE_COMMENT_INDENT_LINES = new BooleanSetting("morphe_colorize_comment_indent_lines", FALSE);
     public static final EnumSetting<CommentLinePalette> COLORIZE_COMMENT_INDENT_LINES_PALETTE = new EnumSetting<>("morphe_colorize_comment_indent_lines_palette", CommentLinePalette.RAINBOW, parent(COLORIZE_COMMENT_INDENT_LINES));
     public static final BooleanSetting COMMENT_EMOJI_REPLY = new BooleanSetting("morphe_comment_emoji_reply", FALSE, true);
@@ -266,6 +267,8 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<QuickButton> QUICK_BUTTON_2 = new EnumSetting<>("morphe_quick_button_2", QuickButton.SHARE, true);
 
     // Sidebar
+    public static final BooleanSetting CUSTOM_FEEDS_SIDEBAR_COLLAPSED = new BooleanSetting("morphe_custom_feeds_sidebar_collapsed", FALSE);
+    public static final StringSetting CUSTOM_FEEDS_SIDEBAR_FEEDS = new StringSetting("morphe_custom_feeds_sidebar_feeds", "");
     public static final BooleanSetting CUSTOM_FEEDS_SIDEBAR_ROW = new BooleanSetting("morphe_custom_feeds_sidebar_row", FALSE, true);
     public static final BooleanSetting HIDE_ABOUT_SHELF = new BooleanSetting("morphe_hide_about_shelf", FALSE, true);
     public static final BooleanSetting HIDE_DISCOVER_COMMUNITIES_SHELF = new BooleanSetting("morphe_hide_discover_communities_shelf", FALSE, true);

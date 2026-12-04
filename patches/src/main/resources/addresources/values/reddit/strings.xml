@@ -169,6 +169,10 @@ Second \"item\" text"</string>
     <string name="morphe_full_width_feed_media_title">Full width feed media</string>
     <string name="morphe_full_width_feed_media_summary">Shows images and videos edge to edge in the feed and post details, without side padding and rounded corners</string>
 
+    <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+    <string name="morphe_collapsed_page_headers_title">Collapsed page headers</string>
+    <string name="morphe_collapsed_page_headers_summary">Communities, custom feeds and profiles open with the header collapsed into the top bar. Scroll up to show it</string>
+
     <!-- layout.glassnav.glassNavigationBarPatch -->
     <string name="morphe_glass_navigation_bar_screen_summary_on">On</string>
     <string name="morphe_glass_navigation_bar_screen_summary_off">Off</string>
@@ -418,6 +422,8 @@ Second \"item\" text"</string>
     <!-- layout.sidebar.customFeedsSidebarRowPatch -->
     <string name="morphe_custom_feeds_sidebar_row_title">Show Custom Feeds as its own row</string>
     <string name="morphe_custom_feeds_sidebar_row_summary">Moves Custom Feeds out of Communities to its own row above Favorites</string>
+    <string name="morphe_custom_feeds_sidebar_section_title">Show Custom Feeds as its own section</string>
+    <string name="morphe_custom_feeds_sidebar_section_summary">Moves Custom Feeds out of Communities to its own collapsible section above Favorites, with a row for each of your custom feeds. Open Custom Feeds once to fill in the list</string>
 
     <!-- layout.sidebar.hideSidebarComponentsPatch -->
     <string name="morphe_hide_about_shelf_title">Hide About shelf</string>

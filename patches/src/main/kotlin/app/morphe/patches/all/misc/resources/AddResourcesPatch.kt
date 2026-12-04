@@ -371,8 +371,8 @@ internal val addResourcesPatch = patch(
         }
 
         /**
-         * Names the translations file of the locale in a string resource of its values folder.
-         * The extension reads it to find the file, so Android matches the language of the app to a file
+         * Puts the name of the translations file of the locale in a string resource of its values folder.
+         * The extension reads it to find the file. Android then matches the language of the app to a file
          * as it would to translated string resources, including the old language codes of the folders
          * and its fallbacks between regions and scripts.
          */
@@ -403,19 +403,18 @@ internal val addResourcesPatch = patch(
             addTranslationsFileName(locale, "")
         }
 
-        // Only needed to convert strings files at patch time.
-        val defaultStringNames by lazy {
-            appsToInclude.flatMapTo(HashSet()) { app ->
-                inputStreamFromBundledResource("addresources", "values/$app/strings.xml")
-                    ?.use { TranslationsJson.readStrings(it) }.orEmpty().map { it.first }
-            }
+        val defaultStringNames = HashMap<String, List<String>>()
+
+        fun defaultStringNames(app: String) = defaultStringNames.getOrPut(app) {
+            inputStreamFromBundledResource("addresources", "values/$app/strings.xml")
+                ?.use { TranslationsJson.readNames(it) }.orEmpty()
         }
 
         /**
          * Writes the translated strings of all apps for the locale as one JSON object, which the extension
-         * reads in place of string resources. The build converted the strings of each app to a JSON object
-         * of its own, and they are joined here without parsing them. Patches built without that conversion
-         * are converted here instead, which is slower. Of two strings of the same name, the
+         * reads in place of string resources. The build converted the strings of each app to a JSON array
+         * of its own, and its texts are copied here without decoding them. Patches built without that
+         * conversion are converted here instead, which is slower. Of two strings of the same name, the
          * extension keeps the one of the later app.
          */
         fun addTranslations(locale: AppLocale) {
@@ -433,19 +432,17 @@ internal val addResourcesPatch = patch(
             joined.write('{'.code)
             appsToInclude.forEach { app ->
                 val srcFolderName = locale.getSrcLocaleFolderName()
-                val json = inputStreamFromBundledResource(
+                val names = defaultStringNames(app)
+                val texts = inputStreamFromBundledResource(
                     TRANSLATIONS_BUNDLED_DIR, "$srcFolderName/$app.json"
                 )?.use { it.readBytes() }
                     // Patches built without the conversion bundle the strings files instead.
                     ?: inputStreamFromBundledResource("addresources", "$srcFolderName/$app/strings.xml")?.use {
-                        TranslationsJson.convert(it, defaultStringNames)
+                        TranslationsJson.convert(it, names)
                     }
                     ?: return@forEach
 
-                // Each file is a JSON object with nothing around its braces.
-                if (json.size <= 2) return@forEach
-                if (joined.size() > 1) joined.write(','.code)
-                joined.write(json, 1, json.size - 2)
+                TranslationsJson.writeMembers(texts, names, joined)
             }
             joined.write('}'.code)
 
@@ -464,10 +461,14 @@ internal val addResourcesPatch = patch(
 }
 
 /**
- * Converts translated strings files to the JSON objects that [addResourcesPatch] adds to the app.
+ * Converts translated strings files to the JSON that [addResourcesPatch] adds to the app.
  *
  * The build runs [main] to convert the strings files of addresources, so patching only copies them.
  * Patches built without it are converted while patching.
+ *
+ * Each locale and app gets a JSON array of texts, in the order of the strings of the default locale of
+ * the app, with null for a string not translated. The names are left out, as repeating them in every
+ * locale would take a third of the size of the patches file.
  */
 internal object TranslationsJson {
 
@@ -481,10 +482,7 @@ internal object TranslationsJson {
         val source = File(args[0])
         val output = File(args[1]).resolve(TRANSLATIONS_BUNDLED_DIR)
 
-        val defaultNames = source.resolve("values").listFiles()!!.flatMapTo(HashSet()) { app ->
-            app.resolve("strings.xml").takeIf { it.isFile }
-                ?.inputStream()?.use { readStrings(it) }.orEmpty().map { it.first }
-        }
+        val defaultNames = HashMap<String, List<String>>()
 
         output.deleteRecursively()
         source.listFiles()!!.filter { it.name.startsWith("values-") }.forEach { locale ->
@@ -492,24 +490,68 @@ internal object TranslationsJson {
                 val file = app.resolve("strings.xml")
                 if (!file.isFile) return@forEach
 
+                val names = defaultNames.getOrPut(app.name) {
+                    source.resolve("values/${app.name}/strings.xml").takeIf { it.isFile }
+                        ?.inputStream()?.use { readNames(it) }.orEmpty()
+                }
+
                 val target = output.resolve("${locale.name}/${app.name}.json")
                 target.parentFile.mkdirs()
-                target.writeBytes(file.inputStream().use { convert(it, defaultNames) })
+                target.writeBytes(file.inputStream().use { convert(it, names) })
             }
         }
     }
 
     /**
-     * @param defaultNames Names of the strings of the default locale. Other strings are left out, as a string
-     *                     removed from the default locale stays translated until the next Crowdin sync.
-     * @return The strings of the strings file as a JSON object, with nothing around its braces.
+     * @return The names of the strings of a strings file of the default locale, in order.
      */
-    fun convert(strings: InputStream, defaultNames: Set<String>): ByteArray {
-        val seen = HashSet<String>()
-        return readStrings(strings)
-            .filter { (name, _) -> name in defaultNames && seen.add(name) }
-            .joinToString(",", "{", "}") { (name, text) -> json(name) + ":" + json(resolve(text)) }
-            .toByteArray()
+    fun readNames(strings: InputStream) = readStrings(strings).map { it.first }.distinct()
+
+    /**
+     * @param names Names of the strings of the default locale of the app, from [readNames]. Other strings
+     *              are left out, as a string removed from the default locale stays translated until the
+     *              next Crowdin sync.
+     * @return The texts of the strings file as a JSON array in the order of [names].
+     */
+    fun convert(strings: InputStream, names: List<String>): ByteArray {
+        val texts = HashMap<String, String>()
+        readStrings(strings).forEach { (name, text) -> texts.putIfAbsent(name, text) }
+
+        val array = names.map { name -> texts[name]?.let { json(resolve(it)) } }.dropLastWhile { it == null }
+        return array.joinToString(",", "[", "]") { it ?: "null" }.toByteArray()
+    }
+
+    /**
+     * Writes the texts of an array from [convert] to [output] as members of a JSON object, named by [names].
+     * The texts are copied as they are, so they are never decoded. [output] holds the object written so far,
+     * from its opening brace.
+     */
+    fun writeMembers(array: ByteArray, names: List<String>, output: ByteArrayOutputStream) {
+        val quote = '"'.code.toByte()
+        val backslash = '\\'.code.toByte()
+
+        // The array has no whitespace, so each element starts right after a comma.
+        var index = 1
+        var nameIndex = 0
+        while (index < array.size - 1) {
+            if (array[index] == quote) {
+                val start = index++
+                while (array[index] != quote) {
+                    if (array[index] == backslash) index++
+                    index++
+                }
+                index++
+
+                if (output.size() > 1) output.write(','.code)
+                output.write(json(names[nameIndex]).toByteArray())
+                output.write(':'.code)
+                output.write(array, start, index - start)
+            } else {
+                index += "null".length
+            }
+            nameIndex++
+            index++
+        }
     }
 
     /**
@@ -532,7 +574,7 @@ internal object TranslationsJson {
             }
 
             override fun characters(chars: CharArray, start: Int, length: Int) {
-                if (name != null) text.append(chars, start, length)
+                if (name != null) text.appendRange(chars, start, start + length)
             }
 
             override fun endElement(uri: String, localName: String, qName: String) {

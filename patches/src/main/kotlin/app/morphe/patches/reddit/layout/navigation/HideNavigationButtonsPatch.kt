@@ -46,7 +46,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch;"
@@ -72,12 +71,6 @@ private const val EXTENSION_SHORTCUTS_CLASS =
 private const val EXTENSION_SHORTCUT_HIGHLIGHT_CLASS =
     "Lapp/morphe/extension/reddit/patches/NavigationShortcutHighlight;"
 
-private const val EXTENSION_CUSTOM_FEED_CLASS =
-    "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;"
-
-private const val EXTENSION_CUSTOM_FEED_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/CustomFeedShortcut$CustomFeedInterface;"
-
 private const val EXTENSION_SHORTCUT_ICON_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$ShortcutIconInterface;"
 
@@ -96,8 +89,6 @@ private const val EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS =
 private const val EXTENSION_HEADER_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/SubredditCreateButtonPatch$HeaderState;"
 
-private const val MULTIREDDIT_CLASS = "Lcom/reddit/domain/model/Multireddit;"
-
 internal const val COMPOSABLE_LAMBDA_TYPE = "Landroidx/compose/runtime/internal/a;"
 
 @Suppress("unused")
@@ -108,7 +99,7 @@ val hideNavigationButtonsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch, composePatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch, customFeedsListPatch)
 
     execute {
         // region legacy method
@@ -569,31 +560,8 @@ val hideNavigationButtonsPatch = patch(
                 }
             }
 
-            // Custom feeds the app loads are offered in the Custom feed picker.
-            mutableClassDefBy(MULTIREDDIT_CLASS).apply {
-                addPatchInterface(
-                    EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getPath",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "path", "Ljava/lang/String;")
-                )
-                addPatchInterface(
-                    EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getDisplayName",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "displayName", "Ljava/lang/String;")
-                )
-            }
-
-            listOf(MyCustomFeedsListFingerprint, MyAuthoredCustomFeedsListFingerprint).forEach {
-                val listingMatch = it.instructionMatches.last()
-                // The first listing constructor argument is the list of custom feeds.
-                val feedsRegister = listingMatch.instruction.registersUsed[1]
-
-                it.method.addInstructions(
-                    listingMatch.index + 1,
-                    "invoke-static/range { v$feedsRegister .. v$feedsRegister }, " +
-                            "$EXTENSION_CUSTOM_FEED_CLASS->rememberFeeds(Ljava/util/List;)V"
-                )
-            }
+            // The Custom feed button offers the custom feeds the app loaded.
+            CustomFeedShortcutIncludedFingerprint.method.returnEarly(true)
 
             // Select the Favorite and Custom feed buttons while their page is shown.
             ScreenAttachFingerprint.method.addInstruction(
