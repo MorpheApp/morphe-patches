@@ -1350,10 +1350,32 @@ internal fun getLegacyPenHtmlFingerprint(penType: String, field: FieldReference,
     )
 ) {}
 
+/**
+ * Opening or closing HTML of the legacy caption pen, YouTube 21.49+. The parameter skips
+ * the builder when the pen has no color or italic. The closing method no longer reads the
+ * color field, so with [closing] it matches the italic tag and the color check after it.
+ */
+internal fun getLegacyPenHtml2149Fingerprint(penType: String, italicField: FieldReference, closing: Boolean) =
+    object : Fingerprint(
+        definingClass = penType,
+        returnType = "Ljava/lang/String;",
+        parameters = listOf("Z"),
+        filters = listOf(
+            newInstance("Ljava/lang/StringBuilder;"),
+            fieldAccess(reference = italicField),
+        ) + if (closing) listOf(
+            string("</I>", location = MatchAfterWithin(5)),
+            opcode(Opcode.IF_EQZ, location = MatchAfterWithin(5)),
+            string("</font>", location = MatchAfterWithin(3)),
+        ) else listOf(
+            string("<I>", location = MatchAfterWithin(5)),
+        )
+    ) {}
+
 /** Normalizes the legacy caption HTML before it is decoded. */
 internal object LegacyCaptionHtmlNormalizerFingerprint : Fingerprint(
     returnType = "Ljava/lang/CharSequence;",
-    parameters = listOf("Ljava/lang/String;"),
+    // 21.49+ adds a boolean parameter.
     filters = listOf(string("br/"), string("font"), string("color=")),
 )
 

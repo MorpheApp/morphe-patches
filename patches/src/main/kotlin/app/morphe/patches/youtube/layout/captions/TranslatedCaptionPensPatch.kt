@@ -106,10 +106,8 @@ internal val translatedCaptionPensPatch = patch(
             val color = fields[5].getInstruction<OneRegisterInstruction>().registerA
             val attributes = fields[4].getInstruction<FiveRegisterInstruction>().registerC
 
+            // 21.49+ moved the span builder to a static method of another class.
             val spans = Fingerprint(
-                definingClass = penLookup.definingClass,
-                returnType = "Ljava/lang/CharSequence;",
-                parameters = listOf("Ljava/lang/String;", penLookup.returnType),
                 filters = listOf(
                     methodCall(smali = "Landroid/text/style/RelativeSizeSpan;-><init>(F)V"),
                     methodCall(parameters = listOf("Landroid/text/SpannableStringBuilder;", "Ljava/lang/Object;"),

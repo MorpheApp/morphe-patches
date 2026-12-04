@@ -11,28 +11,28 @@ package app.morphe.patches.youtube.layout.captions
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.string
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.util.p0Register
+import app.morphe.patcher.string
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.util.findMethodFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val KNOWN_LANGUAGES =
     "Lapp/morphe/extension/youtube/patches/captions/KnownCaptionLanguages;"
@@ -339,8 +339,16 @@ private fun hookAcceptedAudioBuffer() {
     val inputFormat = errorMatches[2].fieldReference
     val configRead = errorMatches[1].getInstruction<TwoRegisterInstruction>()
     val formatRead = errorMatches[2].getInstruction<TwoRegisterInstruction>()
+    // Large sink methods (YouTube 21.49+) copy p0 to a low register first, because
+    // field instructions can only address v0-v15.
+    val sinkMethod = output.method
+    val thisRegister = configRead.registerB
+    val p0Copy = sinkMethod.implementation!!.instructions.first().takeIf {
+        it.opcode == Opcode.MOVE_OBJECT_FROM16 || it.opcode == Opcode.MOVE_OBJECT
+    } as? TwoRegisterInstruction
     check(error.originalMethod == output.originalMethod &&
-            configRead.registerB == output.method.p0Register &&
+            (thisRegister == sinkMethod.p0Register ||
+                    (p0Copy?.registerA == thisRegister && p0Copy.registerB == sinkMethod.p0Register)) &&
             configRead.registerA == formatRead.registerB &&
             activeConfig.type == inputFormat.definingClass) { "Audio configuration is not owned by the active sink" }
     val formatType = inputFormat.type
@@ -573,11 +581,12 @@ private fun hookAcceptedAudioBuffer() {
         :done
         return-void
     """)
-    val method = output.method
     val result = matches[1]
     val written = result.getInstruction<OneRegisterInstruction>().registerA
-    method.addInstruction(result.index + 1,
-        "invoke-virtual { p0, v$written }, ${output.classDef.type}->$helper(I)V")
+    // A non-range invoke can only address v0-v15.
+    check(thisRegister < 16 && written < 16) { "Audio sink registers out of invoke range" }
+    sinkMethod.addInstruction(result.index + 1,
+        "invoke-virtual { v$thisRegister, v$written }, ${output.classDef.type}->$helper(I)V")
 }
 
 private object PlaybackStatsFingerprint : Fingerprint(
