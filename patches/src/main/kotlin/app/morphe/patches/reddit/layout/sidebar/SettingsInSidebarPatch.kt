@@ -9,6 +9,7 @@ package app.morphe.patches.reddit.layout.sidebar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -95,6 +96,21 @@ val settingsInSidebarPatch = patch(
                     """
                 )
             }
+        }
+
+        CtaItemTitleSetTextFingerprint.let {
+            val setTextMatch = it.instructionMatches.last()
+            val (viewRegister, titleResIdRegister) = setTextMatch.instruction.registersUsed
+
+            val invoke = if (viewRegister < 16 && titleResIdRegister < 16) {
+                "invoke-static { v$viewRegister, v$titleResIdRegister }"
+            } else {
+                "invoke-static/range { v$viewRegister .. v$titleResIdRegister }"
+            }
+            it.method.replaceInstruction(
+                setTextMatch.index,
+                "$invoke, $EXTENSION_CLASS->setRowTitle(Landroid/widget/TextView;I)V"
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

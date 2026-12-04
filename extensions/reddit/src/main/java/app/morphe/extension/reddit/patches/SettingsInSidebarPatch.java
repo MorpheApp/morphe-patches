@@ -8,6 +8,7 @@
 package app.morphe.extension.reddit.patches;
 
 import android.app.Activity;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,7 @@ import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.patches.SettingsNamePatch;
 
 @SuppressWarnings("unused")
 public final class SettingsInSidebarPatch {
@@ -24,11 +26,14 @@ public final class SettingsInSidebarPatch {
      */
     private static final long SETTINGS_ROW_ID = Long.MIN_VALUE;
 
+    private static final int SETTINGS_ROW_TITLE_RES_ID =
+            ResourceUtils.getStringIdentifier("morphe_settings_title");
+
     /**
      * The rows of the app are immutable, so one row can be used for all sidebar lists.
      */
     private static final Object SETTINGS_ROW = createSettingsRow(
-            ResourceUtils.getStringIdentifier("morphe_settings_title"),
+            SETTINGS_ROW_TITLE_RES_ID,
             ResourceUtils.getDrawableIdentifier("morphe_settings_icon_reddit"),
             SETTINGS_ROW_ID
     );
@@ -74,6 +79,23 @@ public final class SettingsInSidebarPatch {
      */
     public static boolean isSettingsRow(Object row) {
         return row == SETTINGS_ROW;
+    }
+
+    /**
+     * Injection point. Sets the title of a sidebar call to action row, using the custom settings name for the Morphe row.
+     */
+    public static void setRowTitle(TextView view, int titleResId) {
+        view.setText(titleResId);
+        try {
+            if (titleResId == SETTINGS_ROW_TITLE_RES_ID) {
+                String name = SettingsNamePatch.getCustomSettingsName();
+                if (name != null) {
+                    view.setText(name);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setRowTitle failure", ex);
+        }
     }
 
     /**

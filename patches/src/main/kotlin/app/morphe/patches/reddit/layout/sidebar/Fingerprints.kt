@@ -413,3 +413,23 @@ internal object SectionIncludedFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf()
 )
+
+/**
+ * RecyclerView binder method that sets the title of a CTA sidebar row.
+ */
+internal object CtaItemTitleSetTextFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "I"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET,
+            reference = { CtaItemUiModelToStringFingerprint.instructionMatches.last().fieldReference }
+        ),
+        methodCall(
+            definingClass = "Landroid/widget/TextView;",
+            name = "setText",
+            parameters = listOf("I"),
+            location = MatchAfterImmediately()
+        )
+    )
+)
