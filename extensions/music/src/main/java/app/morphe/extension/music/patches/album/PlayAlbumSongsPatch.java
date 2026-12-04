@@ -308,15 +308,22 @@ public final class PlayAlbumSongsPatch {
                         response, CURRENT_VIDEO_ENDPOINT_FIELD), WATCH_ENDPOINT_FIELD),
                 WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD);
         long[] currentIndex = {NO_INDEX};
+        boolean[] hasRewrittenQueue = {false};
 
-        byte[] withSongs = AlbumProto.rewritePath(response, PLAYLIST_PANEL_PATH,
-                panel -> rewritePlaylistPanel(panel, currentEntryId, currentIndex));
-        if (withSongs == null) return null;
-
-        byte[] withCurrentSong = AlbumProto.rewritePath(withSongs,
-                new int[]{CURRENT_VIDEO_ENDPOINT_FIELD, WATCH_ENDPOINT_FIELD},
-                watchEndpoint -> rewriteCurrentTrack(watchEndpoint, currentIndex[0]));
-        return withCurrentSong == null ? withSongs : withCurrentSong;
+        // Both are rewritten in one pass, so the large response is copied only once. The album
+        // queue is rewritten first, as the current track needs its album position.
+        return AlbumProto.rewritePaths(response,
+                new int[][]{PLAYLIST_PANEL_PATH, {CURRENT_VIDEO_ENDPOINT_FIELD, WATCH_ENDPOINT_FIELD}},
+                new AlbumProto.Transform[]{
+                        panel -> {
+                            byte[] rewritten = rewritePlaylistPanel(panel, currentEntryId, currentIndex);
+                            if (rewritten != null) hasRewrittenQueue[0] = true;
+                            return rewritten;
+                        },
+                        watchEndpoint -> hasRewrittenQueue[0]
+                                ? rewriteCurrentTrack(watchEndpoint, currentIndex[0])
+                                : null
+                });
     }
 
     /**
@@ -491,7 +498,9 @@ public final class PlayAlbumSongsPatch {
             if (isFirstPage) {
                 firstPageEntries.add(entry);
             } else if (!firstPageEntries.contains(entry)) {
-                savedQueues.put(entry, panel);
+                // Each later page starts further into the album, so the first page that holds
+                // the entry keeps the most tracks before it.
+                savedQueues.putIfAbsent(entry, panel);
             }
         }
         return new AlbumQueuePage(songVideoIds, hasMore ? lastTrack : null);
